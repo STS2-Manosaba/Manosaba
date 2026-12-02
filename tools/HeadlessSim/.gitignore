@@ -1,0 +1,10 @@
+bin/
+obj/
+# simulation outputs (several GB); keep only the inputs the bot reads
+output/*
+!output/policy.json
+!output/elite_risk.json
+# run logs
+*.txt
+*.log
+*.out

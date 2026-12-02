@@ -173,6 +173,8 @@ def render_desc(card: "Card", text: str) -> str:
             s = re.sub(r"\{(IfUpgraded|InCombat|\w+):(?:show:)?([^{}|]*)\|([^{}]*)\}", lambda m: m.group(3), s)
             s = re.sub(r"\{(IfUpgraded|InCombat):[^{}|]*\}", "", s)
             s = re.sub(r"\{(\w+):energyIcons\(\)\}", lambda m: f"{vals.get(m.group(1), m.group(1))} 能量", s)
+            # Anan 的言靈圖示（遊戲內為圖示，網頁改寫成文字）
+            s = re.sub(r"\{(\w+):kotodamaIcons\(\)\}", lambda m: f"{vals.get(m.group(1), m.group(1))} 言靈", s)
             s = re.sub(r"\{energyPrefix[^{}]*\}|\{\w+:energyPrefix\([^{}]*\)\}", "", s)
             s = re.sub(r"\{singleStarIcon[^{}]*\}", "★", s)
             s = re.sub(r"\{Calculated\w*(?::[^{}]*)?\}", "（依當下數值）", s)

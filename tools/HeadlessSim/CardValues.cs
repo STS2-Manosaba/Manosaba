@@ -1,0 +1,144 @@
+using System.Globalization;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Models;
+
+/// <summary>
+/// 卡牌先驗價值：讀 tools/card_score/output/cards.csv 的 relative（相對同稀有度中位數，≈1.0 為合理），
+/// 給 bot 選牌、升級、移除使用；之後可由模擬結果回寫修正（overrides）。
+/// </summary>
+static class CardValues
+{
+    public record Entry(double Relative, double Score, double ScoreUpg);
+    static readonly Dictionary<string, Entry> ByName = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>單卡試煉得到的模擬品質（角色 → 卡 → ≈1 為平均），由 gauntlet_report.py 產生。</summary>
+    static Dictionary<string, Dictionary<string, double>> Sim = new();
+    /// <summary>目前模擬的角色（RunSim 設定），用來查角色專屬的模擬品質。</summary>
+    public static string? Character;
+    /// <summary>模擬品質的混合權重（0 = 只用靜態先驗）。</summary>
+    public static double SimWeight = 0.5;
+
+    public static void LoadSim(string path)
+    {
+        if (!File.Exists(path)) return;
+        Sim = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(path)) ?? new();
+        Console.WriteLine($"    sim card values: {Sim.Sum(kv => kv.Value.Count)} entries from {path}");
+    }
+
+    public static void Load(string csvPath)
+    {
+        if (!File.Exists(csvPath)) { Console.WriteLine($"[warn] 找不到 {csvPath}，卡牌先驗一律 1.0"); return; }
+        var lines = File.ReadAllLines(csvPath);
+        var header = SplitCsv(lines[0].TrimStart('﻿'));
+        int iName = header.IndexOf("name"), iRel = header.IndexOf("relative"), iScore = header.IndexOf("score"), iUpg = header.IndexOf("score_upg");
+        foreach (var line in lines.Skip(1))
+        {
+            var f = SplitCsv(line);
+            if (f.Count <= Math.Max(iRel, iUpg)) continue;
+            double P(int i) => double.TryParse(f[i], NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : double.NaN;
+            var rel = P(iRel);
+            if (double.IsNaN(rel)) continue;
+            ByName[f[iName]] = new Entry(rel, P(iScore), P(iUpg));
+        }
+    }
+
+    static List<string> SplitCsv(string line)
+    {
+        var r = new List<string>(); var sb = new System.Text.StringBuilder(); bool q = false;
+        foreach (var ch in line)
+        {
+            if (ch == '"') q = !q;
+            else if (ch == ',' && !q) { r.Add(sb.ToString()); sb.Clear(); }
+            else sb.Append(ch);
+        }
+        r.Add(sb.ToString());
+        return r;
+    }
+
+    /// <summary>卡牌品質（≈1 為同稀有度平均）。狀態／詛咒為負。</summary>
+    public static double Quality(CardModel c)
+    {
+        if (c.Type is CardType.Status or CardType.Curse) return -1.0;
+        var name = c.GetType().Name;
+        double q = ByName.TryGetValue(name, out var e) ? e.Relative : DefaultFor(c);
+        if (c.IsUpgraded && e != null && e.Score > 0 && !double.IsNaN(e.ScoreUpg)) q *= Math.Clamp(e.ScoreUpg / e.Score, 1.0, 2.0);
+        if (Character != null && Sim.TryGetValue(Character, out var sv) && sv.TryGetValue(name, out var s))
+            q = (1 - SimWeight) * q + SimWeight * s * (q / Math.Max(0.01, e?.Relative ?? q)); // 保留升級加成
+        return q;
+    }
+
+    /// <summary>升級收益（升級後與升級前的品質差）。</summary>
+    static readonly Dictionary<Type, bool> innateCache = new();
+
+    /// <summary>升級後才獲得固有（Innate）：實際複製一張標準卡升級後比對關鍵字（依類型快取）。</summary>
+    public static bool UpgradeGivesInnate(CardModel c)
+    {
+        var t = c.GetType();
+        if (innateCache.TryGetValue(t, out var b)) return b;
+        b = false;
+        try
+        {
+            var canon = ModelDb.AllCards.First(k => k.GetType() == t);
+            if (!canon.Keywords.Contains(CardKeyword.Innate))
+            {
+                var m = canon.ToMutable();
+                m.UpgradeInternal();
+                m.FinalizeUpgradeInternal();
+                b = m.Keywords.Contains(CardKeyword.Innate);
+            }
+        }
+        catch { }
+        return innateCache[t] = b;
+    }
+
+    /// <summary>升級優先度（--innate-upgrade）：能力牌升級得到固有 → 第一回合必定在手，越早打越好。</summary>
+    public static bool InnateUpgrade;
+    public static double InnateBonus = 0.6;
+
+    public static double UpgradePriority(CardModel c) =>
+        UpgradeGain(c) + (InnateUpgrade && c.IsUpgradable && c.Type == CardType.Power && UpgradeGivesInnate(c) ? InnateBonus : 0);
+
+    public static double UpgradeGain(CardModel c)
+    {
+        if (!c.IsUpgradable) return -1;
+        if (ByName.TryGetValue(c.GetType().Name, out var e) && e.Score > 0 && !double.IsNaN(e.ScoreUpg))
+            return e.Relative * (Math.Clamp(e.ScoreUpg / e.Score, 1.0, 2.0) - 1.0);
+        return 0.3;
+    }
+
+    static double DefaultFor(CardModel c)
+    {
+        // 起始牌（Strike/Defend 等 Basic）偏弱；其餘未知卡視為平均
+        return c.Rarity == CardRarity.Basic ? 0.6 : 1.0;
+    }
+
+    /// <summary>多人專用卡：單人模擬一律不選、不買、不測。</summary>
+    /// <summary>從戰鬥結果學到的出牌傾向（角色 → 卡 → 加到出牌評分的偏移；-99 代表不打）。</summary>
+    static Dictionary<string, Dictionary<string, double>> Bias = new();
+    /// <summary>學習時暫時覆寫某張卡的傾向。</summary>
+    public static (string card, double bias)? BiasOverride;
+
+    public static void LoadBias(string path)
+    {
+        if (!File.Exists(path)) return;
+        Bias = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(path)) ?? new();
+        Console.WriteLine($"    play bias: {Bias.Sum(kv => kv.Value.Count)} entries from {path}");
+    }
+
+    public static double PlayBias(CardModel c)
+    {
+        var name = c.GetType().Name;
+        if (BiasOverride is { } o && o.card == name) return o.bias;
+        return Character != null && Bias.TryGetValue(Character, out var b) && b.TryGetValue(name, out var v) ? v : 0;
+    }
+
+    public static bool IsMultiplayerOnly(CardModel c) => c.MultiplayerConstraint == CardMultiplayerConstraint.MultiplayerOnly;
+
+    /// <summary>需要玩家即時操作、bot 無法使用的卡（拿了只會多承受傷害）。</summary>
+    static readonly HashSet<string> Realtime = new() { "WitchIslandExpedition" };
+
+    /// <summary>單人模擬不選、不買、不測的卡：多人專用＋需即時操作。</summary>
+    public static bool IsExcluded(CardModel c) => IsMultiplayerOnly(c) || Realtime.Contains(c.GetType().Name);
+
+    public static bool IsBasicStrikeOrDefend(CardModel c) =>
+        c.Rarity == CardRarity.Basic && (c.Tags.Contains(CardTag.Strike) || c.Tags.Contains(CardTag.Defend));
+}

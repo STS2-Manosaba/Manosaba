@@ -6,7 +6,7 @@
 :root {
   --bg: #f3f5f7; --panel: #ffffff; --fg: #1b2430; --muted: #5d6b7a; --line: #d8dee5;
   --accent: #0f7b78; --accent-soft: #d9efee;
-  --strong: #c2581b; --strong-soft: #fbe5d6; --weak: #2f62b5; --weak-soft: #dde7f7;
+  --strong: #c2581b; --strong-soft: #fbe5d6; --weak: #2f62b5; --weak-soft: #dde7f7; --warn: #b4235a; --warn-soft: #fbe1ea;
   --mod: #0f7b78; --orig: #6b7685; --beta: #9a6a00;
   --font-body: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
   --font-display: "Space Grotesk", "Noto Sans TC", sans-serif;
@@ -15,11 +15,11 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #11161c; --panel: #19212a; --fg: #e4e9ef; --muted: #93a1b0; --line: #2c3742;
   --accent: #4fc3bd; --accent-soft: #163a3a; --strong: #f08a4b; --strong-soft: #3d2618;
-  --weak: #7fa8ee; --weak-soft: #1b2a44; --mod: #4fc3bd; --orig: #8f9aa8; --beta: #e0b24a; color-scheme: dark } }
+  --weak: #7fa8ee; --weak-soft: #1b2a44; --warn: #f27aa5; --warn-soft: #3d1a28; --mod: #4fc3bd; --orig: #8f9aa8; --beta: #e0b24a; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #11161c; --panel: #19212a; --fg: #e4e9ef; --muted: #93a1b0; --line: #2c3742;
   --accent: #4fc3bd; --accent-soft: #163a3a; --strong: #f08a4b; --strong-soft: #3d2618;
-  --weak: #7fa8ee; --weak-soft: #1b2a44; --mod: #4fc3bd; --orig: #8f9aa8; --beta: #e0b24a; color-scheme: dark }
+  --weak: #7fa8ee; --weak-soft: #1b2a44; --warn: #f27aa5; --warn-soft: #3d1a28; --mod: #4fc3bd; --orig: #8f9aa8; --beta: #e0b24a; color-scheme: dark }
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.55; margin: 0 }
 .wrap { max-width: 1240px; margin: 0 auto; padding-block: 28px 64px;
@@ -104,12 +104,32 @@ td.namecell { white-space: normal; min-width: 14em }
   .bar-meta span:not(.main) { display: none }
 }
 @media (prefers-reduced-motion: no-preference) { .track .fill { transition: width .25s ease } }
+/* 方法說明與靜態估算（參考）區塊 */
+.method ol { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; max-width: 85ch }
+.method ol li::marker { font-family: var(--font-mono); color: var(--accent) }
+details.ref { display: grid; gap: 14px }
+details.ref > summary { cursor: pointer; list-style: none; display: grid; gap: 4px; padding: 14px 20px; background: var(--panel); border: 1px dashed var(--line); border-radius: 10px }
+details.ref > summary::-webkit-details-marker { display: none }
+details.ref > summary h2 { font-size: 16px; color: var(--muted) }
+details.ref > summary h2::before { content: "▸ "; color: var(--accent) }
+details.ref[open] > summary h2::before { content: "▾ " }
+details.ref[open] > section { margin-top: 14px }
+details.static { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px }
+details.static > summary { cursor: pointer; color: var(--muted); font-size: 13px }
+.sub-h { font-family: var(--font-display); font-size: 15px; margin: 6px 0 0 }
+.pill.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; font-weight: 700 }
+tr.starter-weak td { background: var(--warn-soft) }
+.suggest { margin-top: 10px; padding: 10px 14px; border-left: 4px solid var(--warn); background: var(--warn-soft); border-radius: 0 8px 8px 0 }
+.suggest b.t { color: var(--warn) }
+.suggest ul { margin: 4px 0 0; padding-left: 1.2em }
+table.mini { width: auto; margin-top: 8px }
+table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
 </style>
 
 <div class="wrap">
   <header>
     <h1>Manosaba 卡牌強度</h1>
-    <p class="sub">每張卡的分數 = 效果價值（能量單位）× 關鍵字係數 ÷ 有效費用；相對強度 1.00 代表原版正式版同稀有度卡的中位數。模組與原版的能力牌、條件效果由各角色的分析 agent 估值，純數值卡由腳本自動計算。</p>
+    <p class="sub">每張卡的強度來自實際戰鬥模擬：用遊戲本體在無頭模式跑 A10 戰鬥，比較「牌組加入這張卡」與「不加」的勝負和損血。<b>模擬強度 1.00</b> 代表原版正式版同稀有度卡的中位數。</p>
   </header>
 
   <section aria-labelledby="fd-title" class="findings">
@@ -117,14 +137,26 @@ td.namecell { white-space: normal; min-width: 14em }
     __FINDINGS__
   </section>
 
+  <section aria-labelledby="me-title">
+    <h2 id="me-title">怎麼算的</h2>
+    <div class="method">
+      <ol>
+        <li><b>基準牌組</b>：從 bot 完整跑 A10 的對局中，取各角色在第一幕 Boss 前的真實牌組（含升級）與遺物，每個角色 <span class="num" id="mSnaps">–</span> 份，代表玩家已經組了一陣子牌的狀態。</li>
+        <li><b>戰鬥</b>：每份牌組打第一幕的菁英與 Boss，以及第二幕的全部遭遇（共 <span class="num" id="mEncs">–</span> 場），每場試 5 種打法取最好的一種。</li>
+        <li><b>配對比較</b>：同一份牌組、同一個隨機種子，分別「加入這張卡」與「不加」各打一次。效用 = 勝 1／敗 0，再減去損失的生命比例。兩者的差就是這張卡的 <b>Δ 效用</b>。</li>
+        <li><b>換算</b>：以原版 5 位正式角色同稀有度卡的 Δ 中位數為 1.00，依原版的分散程度縮放成模擬強度。</li>
+      </ol>
+      <p class="note">bot 會整回合規劃出牌、試多種打法，並內建各角色的機制規則（例如漢娜人偶的連動、對敵減傷換算格擋），但仍比熟練玩家保守。需要特定組合才發揮的卡、第三幕才有用的卡，以及 bot 不擅長的機制，模擬值可能偏低。每張卡旁的誤差範圍是 95% 信賴區間，區間跨過 1.00 的卡不宜判定強弱。</p>
+    </div>
+  </section>
+
   <section aria-labelledby="ov-title">
     <div class="head">
       <h2 id="ov-title">角色總覽</h2>
       <div class="controls">
         <div class="seg" role="group" aria-label="分數模式" id="mode">
-          <button type="button" data-mode="score" aria-pressed="true">合併</button>
-          <button type="button" data-mode="solo" aria-pressed="false">單人</button>
-          <button type="button" data-mode="multi" aria-pressed="false">多人</button>
+          <button type="button" data-mode="sim" aria-pressed="true">模擬強度</button>
+          <button type="button" data-mode="score" aria-pressed="false">靜態估算（參考）</button>
         </div>
         <div class="seg" role="group" aria-label="統計方式" id="agg">
           <button type="button" data-agg="median" aria-pressed="true">中位數</button>
@@ -144,17 +176,12 @@ td.namecell { white-space: normal; min-width: 14em }
     </div>
     <div class="axis" aria-hidden="true"><span></span><div class="ticks" id="ticks"></div><span></span></div>
     <div class="bars" id="bars"></div>
-    <p class="note">每位角色取卡牌相對強度的中位數（卡牌強度右偏，平均值會被少數強卡拉高）；不含 Ancient 特殊卡（魔女化 100 層後取得的卡、瑪格集齊後的「世界」）與精神創傷；瑪格的大阿爾克那以「普通＋罕見＋稀有」合併基準比較。多人限定卡不計入單人分數。點角色名可在下方卡牌清單篩選該角色。</p>
-  </section>
-
-  <section aria-labelledby="un-title" id="unSec" hidden>
-    <div class="head">
-      <h2 id="un-title">不確定性與敏感度</h2>
-      <span class="note" id="unMeta"></span>
+    <div id="perfWrap" hidden>
+      <h3 class="sub-h">A10 實戰表現</h3>
+      <p class="note">bot 完整跑 A10 三幕的結果（每位角色 <span class="num" id="perfRuns">–</span> 局）。<b>起始牌組階段</b>是第一幕前兩場普通戰平均損失的生命比例；超過 <span class="num">8%</span> 的角色標示為<span class="pill warn">起始牌組偏弱</span>，這類角色常在拿到好卡之前就被普通戰磨死，單看卡牌強度看不出來。</p>
+      <div class="scroll"><table id="perfTable"></table></div>
     </div>
-    <p class="note" id="unNote"></p>
-    <div class="scroll"><table id="unTable"></table></div>
-    <p class="note" id="unParams"></p>
+    <p class="note">每位角色取卡牌強度的中位數（強度右偏，平均值會被少數強卡拉高，可切換比較）。不含 Ancient 特殊卡與多人限定卡。點角色名可在下方卡牌清單篩選該角色。「靜態估算」是早期以卡面數值與 agent 估值算出的分數，只供對照，方法見頁尾。</p>
   </section>
 
   <section aria-labelledby="hm-title">
@@ -180,13 +207,28 @@ td.namecell { white-space: normal; min-width: 14em }
       <label class="f" for="fPool">角色 <select id="fPool"><option value="">全部</option></select></label>
       <label class="f" for="fRarity">稀有度 <select id="fRarity"><option value="">全部</option></select></label>
       <label class="f" for="fFlag">標記 <select id="fFlag"><option value="">全部</option><option value="strong">偏強</option><option value="weak">偏弱</option><option value="special">Ancient 特殊</option><option value="mp">多人限定</option><option value="none">無法評分</option></select></label>
-      <label class="f" for="fConf">信心 <select id="fConf"><option value="">全部</option><option value="auto">腳本自動</option><option value="agent-high">agent 高</option><option value="agent-medium">agent 中</option><option value="agent-low">agent 低</option><option value="manual">需手動</option></select></label>
+      <label class="f" for="fConf">模擬可信度 <select id="fConf"><option value="">全部</option><option value="sure">區間不跨 1.00</option><option value="unsure">區間跨過 1.00</option><option value="nosim">沒有模擬</option></select></label>
     </div>
     <div class="scroll"><table id="cards"></table></div>
   </section>
 
+  <details class="ref">
+  <summary><h2>靜態估算的方法（參考）</h2><span class="note">早期以卡面數值與 agent 估值計算的分數；模擬強度出來前的主要依據，現在只供對照。</span></summary>
+  <section aria-labelledby="st-title">
+    <h2 id="st-title" style="font-size:16px">計算方式</h2>
+    <p class="note">分數 = 效果價值（能量單位）× 關鍵字係數 ÷ 有效費用 × 類型係數；相對強度 = 分數 ÷ 原版同稀有度中位數。能力牌與條件效果由各角色的分析 agent 估值，純數值卡由腳本計算。這種算法看不到戰況（例如減傷在敵人不攻擊時沒有價值）、連動與 bot 實際能否用好，所以和模擬強度常有落差。</p>
+  </section>
+  <section aria-labelledby="un-title" id="unSec" hidden>
+    <div class="head">
+      <h2 id="un-title" style="font-size:16px">不確定性與敏感度（靜態）</h2>
+      <span class="note" id="unMeta"></span>
+    </div>
+    <p class="note" id="unNote"></p>
+    <div class="scroll"><table id="unTable"></table></div>
+    <p class="note" id="unParams"></p>
+  </section>
   <section aria-labelledby="cal-title">
-    <h2 id="cal-title">基準與校準</h2>
+    <h2 id="cal-title" style="font-size:16px">基準與校準（靜態）</h2>
     <div class="stats" id="calStats"></div>
     <div class="scroll"><table id="baseTable"></table></div>
     <h2 style="font-size:16px">交叉審核偏差修正</h2>
@@ -194,6 +236,7 @@ td.namecell { white-space: normal; min-width: 14em }
     <div class="scroll"><table id="biasTable"></table></div>
     <p class="note">有效費用與關鍵字係數由原版「腳本自動計算」的卡反推（假設原版多數卡強度相近）；消耗固定 ×0.85。類型係數讓原版攻擊／技能／能力三類的中位數一致。合併分數 = 單人 × 單人權重 + 多人 × 多人權重。權重與機制價值可在 tools/card_score/weights.json 調整後重跑 card_score.py 與 build_report.py。</p>
   </section>
+  </details>
 </div>
 
 <script id="report-data" type="application/json">__REPORT_DATA__</script>
@@ -209,8 +252,8 @@ td.namecell { white-space: normal; min-width: 14em }
   const RARITY = { Basic: "基本", Common: "普通", Uncommon: "罕見", Rare: "稀有", Normal: "塔羅（一般）", Ancient: "Ancient" };
   const BUCKETS = ["Basic", "Common", "Uncommon", "Rare", "Normal"];
   const SRC_COLOR = { mod: "var(--mod)", original: "var(--orig)", "original-beta": "var(--beta)" };
-  const MODE_FIELD = { score: "relative", solo: "rel_solo", multi: "rel_multi" };
-  const MODE_SCORE = { score: "score", solo: "solo", multi: "multi" };
+  const MODE_FIELD = { sim: "rel_sim", score: "relative", solo: "rel_solo", multi: "rel_multi" };
+  const MODE_SCORE = { sim: "rel_sim", score: "score", solo: "solo", multi: "multi" };
   const $ = (id) => document.getElementById(id);
   const fmt = (x, d = 2) => x == null ? "–" : Number(x).toFixed(d);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -218,7 +261,7 @@ td.namecell { white-space: normal; min-width: 14em }
     get(k, d) { try { const v = localStorage.getItem("cs-" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem("cs-" + k, JSON.stringify(v)); } catch {} }
   };
-  const state = { mode: store.get("mode", "score"), dim: store.get("dim", "bucket"), sort: store.get("sort", { key: "rel", dir: -1 }), open: new Set(), agg: store.get("agg", "median") };
+  const state = { mode: ["sim", "score"].includes(store.get("mode2", "sim")) ? store.get("mode2", "sim") : "sim", dim: store.get("dim", "bucket"), sort: store.get("sort", { key: "rel", dir: -1 }), open: new Set(), agg: store.get("agg", "median") };
   const aggOf = (xs) => state.agg === "mean" ? mean(xs) : median(xs);
   const aggName = () => state.agg === "mean" ? "平均" : "中位數";
   let DATA = null;
@@ -333,9 +376,64 @@ td.namecell { white-space: normal; min-width: 14em }
 
   const COLS = [
     ["pool", "角色"], ["title", "卡名"], ["rarity", "稀有度"], ["type", "類型"], ["cost", "費", "r"],
-    ["solo", "單人", "r"], ["multi", "多人", "r"], ["score", "合併", "r"], ["upg", "升級後", "r"],
-    ["rel", "相對強度", "r"], ["percentile", "百分位", "r"], ["confidence", "信心"], ["flag", "標記"]
+    ["rel_sim", "模擬強度", "r"], ["rel_lo", "95% 區間", "r"], ["sim_dwin", "Δ 勝率", "r"], ["relative", "靜態估算", "r"], ["flag", "標記"]
   ];
+  // ---- A10 實戰表現（merge_dsim.py 的 sim_meta.perf）----
+  const STARTER_WEAK = 0.08;
+  function renderPerf() {
+    const perf = DATA.sim_meta?.perf;
+    if (!perf) return;
+    $("perfWrap").hidden = false;
+    const rows = Object.entries(perf).sort((a, b) => b[1].win - a[1].win || b[1].act1 - a[1].act1);
+    $("perfRuns").textContent = rows[0]?.[1].runs ?? "–";
+    const pct = (x) => x == null ? "–" : `${Math.round(x * 100)}%`;
+    const VAN = new Set(["Ironclad", "Silent", "Regent", "Necrobinder", "Defect"]);
+    $("perfTable").innerHTML = `<thead><tr><th>角色</th><th class="r">第一幕通過</th><th class="r">三幕通關</th><th class="r">起始牌組階段每場損血</th><th></th></tr></thead><tbody>` +
+      rows.map(([k, p]) => { const weak = p.first2 != null && p.first2 >= STARTER_WEAK;
+        return `<tr class="${weak ? "starter-weak" : ""}"><td><i class="src" style="background:${SRC_COLOR[VAN.has(k) ? "original" : "mod"]}"></i>${esc(NAMES[k] || k)}</td>
+          <td class="r num">${pct(p.act1)}</td><td class="r num"><b>${pct(p.win)}</b></td><td class="r num">${pct(p.first2)}</td>
+          <td>${weak ? `<span class="pill warn">起始牌組偏弱</span>` : ""}</td></tr>`; }).join("") + "</tbody>";
+  }
+
+  // ---- 修改建議：只對 95% 區間整段在 1.00 一側的卡 ----
+  const VAR_ZH = { Damage: "傷害", Block: "格擋", Cards: "抽牌", Energy: "能量", StrengthLoss: "減力量", KotodamaGain: "言靈", Vulnerable: "易傷", Weak: "虛弱",
+    Heal: "回血", MajokaPower: "魔女化", Majoka: "魔女化", Repeat: "次數", Strength: "力量", Dexterity: "敏捷", Poison: "中毒", Summon: "召喚", Gold: "金幣" };
+  const parseVars = (s) => (s || "").split(";").map((x) => x.replace(/^custom:/, "").split("=")).filter((x) => x.length === 2 && !isNaN(parseFloat(x[1]))).map(([k, v]) => [k, parseFloat(v)]);
+  function suggest(c) {
+    if (c.rel_sim == null || c.rel_lo == null || !simSure(c) || c.bucket === "Ancient") return "";
+    const weak = c.rel_hi < 1;
+    const f = weak ? Math.min(2, Math.max(1.15, 1 / Math.max(c.rel_sim, 0.3))) : Math.max(0.5, Math.min(0.87, 1 / c.rel_sim));
+    const vars = parseVars(c.vars_s).filter(([k, v]) => v >= 2 && k !== "Repeat").slice(0, 2);
+    const items = vars.map(([k, v]) => { const nv = Math.max(1, Math.round(v * f)); return nv !== v ? `${esc(VAR_ZH[k] || k)} ${v} → <b class="num">${nv}</b>` : null; }).filter(Boolean);
+    const cost = Number(c.cost);
+    const lines = [];
+    if (items.length) lines.push(`數值調整：${items.join("、")}（約 ×${fmt(f)}）`);
+    if (weak && c.upg_s) lines.push(`或把升級效果（${esc(c.upg_s)}）直接給未升級版本`);
+    if (weak && cost >= 1) lines.push(`或降 1 費（${cost} → ${cost - 1}）`);
+    if (!weak && !isNaN(cost) && cost <= 2) lines.push(`或費用 +1（${cost} → ${cost + 1}）`);
+    if (!lines.length) lines.push(weak ? "主要效果需提升約 " + Math.round((f - 1) * 100) + "%" : "主要效果需降低約 " + Math.round((1 - f) * 100) + "%");
+    return `<div class="suggest"><b class="t">${weak ? "偏弱，修改建議" : "偏強，修改建議"}</b>（擇一即可）<ul>${lines.map((x) => `<li>${x}</li>`).join("")}</ul>
+      <div class="note">幅度以模擬強度粗估（假設強度大致與效果成正比），改完請重跑這張卡的試煉確認。${weak && c.confidence === "agent-low" ? "這張卡依賴特定組合，偏弱也可能是 bot 沒用好，建議先確認打法。" : ""}</div></div>`;
+  }
+
+  // 模擬可信度：95% 區間是否跨過 1.00
+  const simSure = (c) => c.rel_lo != null && c.rel_hi != null && (c.rel_lo > 1 || c.rel_hi < 1);
+  const TYPE_NAME = { normal: "普通戰", elite: "菁英", boss: "Boss" };
+  function simExplain(c) {
+    if (c.rel_sim == null) return `<div class="why"><b>模擬結果</b>：這張卡沒有戰鬥模擬資料（例如多人限定、基本牌或無法單獨加入牌組的卡），只有下方的靜態估算。</div>`;
+    const pct = (x) => x == null ? "–" : `${x >= 0 ? "+" : ""}${fmt(x * 100, 1)}%`;
+    const sgn = (x, d = 3) => x == null ? "–" : `${x >= 0 ? "+" : ""}${fmt(x, d)}`;
+    const by = c.sim_by || {};
+    const rows = ["normal", "elite", "boss"].filter((k) => by[k]).map((k) => `<tr><td>${TYPE_NAME[k]}</td><td class="r num">${by[k].n}</td><td class="r num">${pct(by[k].base_win)}</td><td class="r num">${pct(by[k].dwin)}</td><td class="r num">${sgn(by[k].du)}</td></tr>`).join("");
+    const sure = simSure(c);
+    const verdict = c.rel_lo == null ? "" : sure
+      ? (c.rel_lo > 1 ? "95% 區間整段高於 1.00，可以確定強於原版同稀有度的典型卡。" : "95% 區間整段低於 1.00，可以確定弱於原版同稀有度的典型卡。")
+      : "95% 區間跨過 1.00，和原版典型卡的差距在誤差內，不宜判定強弱。";
+    return `<div class="why"><b>模擬結果</b>：模擬強度 <b class="num">${fmt(c.rel_sim)}</b>${c.rel_lo != null ? `（95% 區間 <span class="num">${fmt(c.rel_lo)}～${fmt(c.rel_hi)}</span>）` : ""}，Δ 效用 <b class="num">${sgn(c.sim_du)}</b>${c.sim_se != null ? `（±${fmt(c.sim_se, 3)}）` : ""}，Δ 勝率 <b class="num">${pct(c.sim_dwin)}</b>。${verdict}
+      ${rows ? `<div class="scroll"><table class="mini"><thead><tr><th>遭遇類型</th><th class="r">場數</th><th class="r">不加卡勝率</th><th class="r">Δ 勝率</th><th class="r">Δ 效用</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}
+      ${c.sim_note ? `<div class="note">${esc(c.sim_note)}</div>` : ""}
+      <div class="note">${c.sim_snaps ? `基準牌組 ${c.sim_snaps} 份` : ""}${c.sim_chars > 1 ? `；共用卡取 ${c.sim_chars} 位角色試煉的平均` : ""}。「不加卡勝率」越接近 100%，加卡能改善的空間越小。</div>${suggest(c)}</div>`;
+  }
   // ---- 比對依據：分數拆解＋同級原版對照卡 ----
   const isRef = (c) => c.source === "original" && c.pool !== "Colorless" && c.relative != null && c.raw != null && c.bucket !== "Ancient" && c.bucket !== "Basic";
   const sameBucket = (c, o) => c.bucket === "Normal" ? ["Common", "Uncommon", "Rare"].includes(o.bucket) : o.bucket === c.bucket;
@@ -385,34 +483,35 @@ td.namecell { white-space: normal; min-width: 14em }
     return DATA.cards.filter((c) => (!q || (c.title + " " + c.name).toLowerCase().includes(q))
       && (!f.source || c.source === f.source) && (!f.pool || c.pool === f.pool)
       && (!f.rarity || c.bucket === f.rarity || c.rarity === f.rarity)
-      && (!f.conf || c.confidence === f.conf)
+      && (!f.conf || (f.conf === "nosim" ? c.rel_sim == null : c.rel_sim != null && (f.conf === "sure") === simSure(c)))
       && (!f.flag || (f.flag === "mp" ? c.mp === "MultiplayerOnly" : flagOf(c) === f.flag)));
   }
   function renderCards() {
     const { key, dir } = state.sort;
-    const val = (c) => key === "rel" ? relOf(c) : key === "flag" ? flagOf(c) : key === "pool" ? (NAMES[c.pool] || c.pool) : key === "title" ? (c.title || c.name) : c[key];
+    const val = (c) => key === "rel" ? relOf(c) : key === "flag" ? flagOf(c) : key === "pool" ? (NAMES[c.pool] || c.pool) : key === "title" ? (c.title || c.name) : key === "rarity" ? BUCKETS.indexOf(c.bucket) : c[key];
     const rows = cardRows().sort((a, b) => {
       const x = val(a), y = val(b);
       if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
       return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "zh-Hant")) * dir;
     });
-    $("cardCount").textContent = `${rows.length} 張（點一列看分數拆解、原版對照卡與估值理由）`;
+    $("cardCount").textContent = `${rows.length} 張（點一列看各遭遇類型的模擬結果與靜態估算）`;
     const head = `<tr>${COLS.map(([k, l, cls]) => `<th class="${cls || ""}"><button type="button" data-k="${k}" data-dir="${state.sort.key === k ? (dir > 0 ? "▲" : "▼") : ""}">${l}</button></th>`).join("")}</tr>`;
     const FLAG = { strong: ["偏強", "strong"], weak: ["偏弱", "weak"], special: ["Ancient", "special"], none: ["無法評分", ""], "": ["", ""] };
     const body = rows.length ? rows.map((c) => {
       const id = c.source + ":" + c.pool + ":" + c.name;
       const [fl, fc] = FLAG[flagOf(c)];
-      const conf = c.confidence.replace("agent-", "agent ");
+      const TYPE_ZH = { Attack: "攻擊", Skill: "技能", Power: "能力" };
+      const ci = c.rel_lo != null ? `<span class="${simSure(c) ? "" : "note"}">${fmt(c.rel_lo)}～${fmt(c.rel_hi)}</span>` : "–";
       const main = `<tr class="card-row" data-id="${esc(id)}">
         <td><i class="src" style="background:${SRC_COLOR[c.source]}"></i>${esc(NAMES[c.pool] || c.pool)}</td>
         <td class="namecell">${esc(c.title || c.name)}${c.title ? ` <span class="note">${esc(c.name)}</span>` : ""}${c.desc ? `<div class="desc">${esc(c.desc)}</div>` : ""}</td>
-        <td>${RARITY[c.bucket] || c.rarity}</td><td>${esc(c.type)}</td><td class="r num">${c.printed_cost != null ? `${esc(c.printed_cost)}<small class="note">→${esc(c.cost)}</small>` : esc(c.cost)}</td>
-        <td class="r num">${c.mp === "MultiplayerOnly" ? '<span class="note">多人限定</span>' : fmt(c.solo)}</td>
-        <td class="r num">${fmt(c.multi)}</td><td class="r num">${fmt(c.score)}</td><td class="r num">${fmt(c.upg)}</td>
-        <td class="r num"><b>${fmt(relOf(c))}</b></td><td class="r num">${fmt(c.percentile, 0)}</td>
-        <td class="${c.confidence.endsWith("low") ? "conf-low" : c.confidence.endsWith("high") ? "conf-high" : ""}">${esc(conf)}</td>
+        <td>${RARITY[c.bucket] || c.rarity}</td><td>${esc(TYPE_ZH[c.type] || c.type)}</td><td class="r num">${c.printed_cost != null ? `${esc(c.printed_cost)}<small class="note">→${esc(c.cost)}</small>` : esc(c.cost)}</td>
+        <td class="r num"><b>${fmt(c.rel_sim)}</b></td><td class="r num">${ci}</td>
+        <td class="r num">${c.sim_dwin == null ? "–" : `${c.sim_dwin >= 0 ? "+" : ""}${fmt(c.sim_dwin * 100, 1)}%`}</td>
+        <td class="r num note">${c.mp === "MultiplayerOnly" ? "多人限定" : fmt(c.relative)}</td>
         <td>${fl ? `<span class="pill ${fc}">${fl}</span>` : ""}</td></tr>`;
-      const det = state.open.has(id) ? `<tr class="detail"><td colspan="${COLS.length}">${explain(c)}<div class="why-notes"><b>估值理由</b>：${esc(c.notes || "（無備註）")}${c.keywords.length ? `<br>關鍵字：${esc(c.keywords.join("、"))}` : ""}</div></td></tr>` : "";
+      const det = state.open.has(id) ? `<tr class="detail"><td colspan="${COLS.length}">${simExplain(c)}
+        <details class="static"><summary>靜態估算（參考）：相對強度 ${fmt(c.relative)}・估值信心 ${esc(c.confidence.replace("agent-", "agent "))}</summary>${explain(c)}<div class="why-notes"><b>估值理由</b>：${esc(c.notes || "（無備註）")}${c.keywords.length ? `<br>關鍵字：${esc(c.keywords.join("、"))}` : ""}</div></details></td></tr>` : "";
       return main + det;
     }).join("") : `<tr><td colspan="${COLS.length}" class="empty">沒有符合篩選條件的卡。</td></tr>`;
     $("cards").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
@@ -457,14 +556,16 @@ td.namecell { white-space: normal; min-width: 14em }
     $("fPool").insertAdjacentHTML("beforeend", pools.map((p) => `<option value="${p}">${esc(NAMES[p] || p)}</option>`).join(""));
     $("fRarity").insertAdjacentHTML("beforeend", [...BUCKETS, "Ancient"].map((r) => `<option value="${r}">${RARITY[r]}</option>`).join(""));
     $("thStrong").value = store.get("thS", 1.8); $("thWeak").value = store.get("thW", 0.5);
-    document.querySelectorAll("#mode button").forEach((b) => b.addEventListener("click", () => { state.mode = b.dataset.mode; store.set("mode", state.mode); renderAll(); }));
+    document.querySelectorAll("#mode button").forEach((b) => b.addEventListener("click", () => { state.mode = b.dataset.mode; store.set("mode2", state.mode); renderAll(); }));
     document.querySelectorAll("#heatDim button").forEach((b) => b.addEventListener("click", () => { state.dim = b.dataset.dim; store.set("dim", state.dim); renderHeat(); }));
     ["thStrong", "thWeak"].forEach((id) => $(id).addEventListener("input", () => { store.set(id === "thStrong" ? "thS" : "thW", parseFloat($(id).value)); renderAll(); }));
     document.querySelectorAll("#agg button").forEach((b) => b.addEventListener("click", () => { state.agg = b.dataset.agg; store.set("agg", state.agg); renderAll(); }));
     state.noLow = store.get("noLow", false) === true; $("noLow").checked = state.noLow;
     $("noLow").addEventListener("change", () => { state.noLow = $("noLow").checked; store.set("noLow", state.noLow); renderOverview(); renderHeat(); });
     ["fSearch", "fSource", "fPool", "fRarity", "fFlag", "fConf"].forEach((id) => $(id).addEventListener("input", renderCards));
-    renderCal(); renderUncertainty(); renderAll();
+    const sm = data.sim_meta || {};
+    $("mSnaps").textContent = sm.snaps ?? "–"; $("mEncs").textContent = sm.encounters ?? "–";
+    renderCal(); renderUncertainty(); renderPerf(); renderAll();
   }
 
   try {

@@ -12,6 +12,21 @@ data = json.loads((HERE / "output" / "data.json").read_text(encoding="utf-8"))
 up = HERE / "output" / "uncertainty.json"   # uncertainty.py 的蒙地卡羅結果（可選）
 if up.exists():
     data["uncertainty"] = json.loads(up.read_text(encoding="utf-8"))
+sp = HERE / "output" / "sim.json"   # merge_sim.py 的戰鬥模擬結果（可選）
+if sp.exists():
+    sim = json.loads(sp.read_text(encoding="utf-8"))
+    data["sim_meta"] = sim["meta"]
+    for c in data["cards"]:
+        s = sim["cards"].get(f"{c['source']}|{c['pool']}|{c['name']}")
+        if s:
+            c.update({k: (None if isinstance(v, float) and v != v else v) for k, v in s.items()})
+# 卡牌數值與升級效果（修改建議用）
+import csv
+cv = {(r["source"], r["pool"], r["name"]): r for r in csv.DictReader(open(HERE / "output" / "cards.csv", encoding="utf-8-sig"))}
+for c in data["cards"]:
+    r = cv.get((c["source"], c["pool"], c["name"]))
+    if r:
+        c["vars_s"] = r.get("vars", ""); c["upg_s"] = r.get("upgrade", "")
 payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 tpl = (HERE / "report_template.html").read_text(encoding="utf-8")
 fp = HERE / "findings.html"   # 人工撰寫的重點結論（HTML 片段）

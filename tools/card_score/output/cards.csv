@@ -972,7 +972,7 @@ original,Silent,CorrosiveWave,腐蝕波,Rare,Skill,1,Self,2.05,1.86,2.33,2.91,1.
 original,Silent,Envenom,塗毒,Rare,Power,2,Self,1.65,1.65,1.65,2.59,0.8,33,正常,agent-medium,攻击未被格挡附1(2)毒，小刀流强,Envenom=1,Envenom+1,,,E:\slay_the_spire\decompile1118\src\Core\Models\Cards\Envenom.cs
 original,Silent,FanOfKnives,刀扇,Rare,Power,2,Self,2.03,1.88,2.26,2.33,0.99,48,正常,agent-medium,4(5)小刀+小刀改为全体,custom:Shivs=4,Shivs+1,,,E:\slay_the_spire\decompile1118\src\Core\Models\Cards\FanOfKnives.cs
 original,Silent,Flanking,夾擊,Rare,Skill,2,AnyEnemy,2.26,,2.26,4.66,1.1,59,正常,agent-medium,多人限定，其他玩家对目标攻击伤害翻倍,,cost-1,,,E:\slay_the_spire\decompile1118\src\Core\Models\Cards\Flanking.cs
-original,Silent,GrandFinale,華麗收場,Rare,Attack,0,AllEnemies,8.42,8.42,8.42,10.83,4.1,98,可能過強,agent-medium,全体60(75)伤，需抽牌堆为空，期望约50%,Damage=60,Damage+15,,,E:\slay_the_spire\decompile1118\src\Core\Models\Cards\GrandFinale.cs
+original,Silent,GrandFinale,華麗收場,Rare,Attack,0,AllEnemies,1.80,8.42,8.42,2.41,0.88,98,可能過強,agent-medium,全体60(75)伤，需抽牌堆为空，期望约50%,Damage=60,Damage+15,,,E:\slay_the_spire\decompile1118\src\Core\Models\Cards\GrandFinale.cs
 original,Silent,KnifeTrap,刀刃陷阱,Rare,Skill,2,AnyEnemy,1.62,1.62,1.62,2.07,0.79,30,正常,agent-low,打出消耗堆所有小刀，中盘约5张,CalculationBase=0;CalculationExtra=1,,,,E:\slay_the_spire\decompile1118\src\Core\Models\Cards\KnifeTrap.cs
 original,Silent,Malaise,萎靡,Rare,Skill,X,AnyEnemy,0.92,0.92,0.92,1.39,0.45,4,可能過弱,agent-medium,X 費期望：敵-X力量+X虛弱（升級X+1），消耗,,,Exhaust,,E:\slay_the_spire\decompile1118\src\Core\Models\Cards\Malaise.cs
 original,Silent,MasterPlanner,謀劃專家,Rare,Power,2,Self,1.41,1.41,1.41,2.54,0.69,18,正常,agent-low,技能获奇巧，需丢弃源,,cost-1,,,E:\slay_the_spire\decompile1118\src\Core\Models\Cards\MasterPlanner.cs

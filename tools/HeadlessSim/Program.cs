@@ -1,0 +1,365 @@
+using System.Runtime.Loader;
+using System.Text.Json;
+
+const string GameData = @"F:\SteamLibrary\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64";
+AssemblyLoadContext.Default.Resolving += (ctx, name) =>
+{
+    foreach (var dir in new[] { GameData, ModLoader.BaseLibDir, ModLoader.ModBin })
+    {
+        var p = Path.Combine(dir, name.Name + ".dll");
+        if (File.Exists(p)) return ctx.LoadFromAssemblyPath(p);
+    }
+    return null;
+};
+return await Cli.Main(args);
+
+/// <summary>
+/// 用法：
+///   HeadlessSim run  &lt;角色|all|mod&gt; [--runs N] [--seed S] [--policy p.json] [--acts K] [-v]
+///   HeadlessSim tune &lt;角色|all|mod&gt; [--runs N] [--iters K] [--policy in.json] [--out p.json] [--acts K]
+///   HeadlessSim card &lt;角色&gt; --card ClassName [--runs N] [--policy p.json] [--acts K]   （加入起始牌組的 A/B 比較）
+/// </summary>
+static class Cli
+{
+    static readonly string Root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, @"..\..\.."));
+    static readonly string OutDir = Path.Combine(Root, "output");
+
+    public static async Task<int> Main(string[] args)
+    {
+        if (args.Length < 2) { Console.WriteLine("用法見 Program.cs 的 Cli 說明"); return 1; }
+        string mode = args[0], who = args[1];
+        string? Opt(string name) { int i = Array.IndexOf(args, name); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
+        int runs = int.Parse(Opt("--runs") ?? "5");
+        RunSim.Verbose = args.Contains("-v");
+        RunSim.MaxActs = int.Parse(Opt("--acts") ?? "99");
+        GodotShims.Verbose = args.Contains("-vv");
+
+        Boot.Init(loadMods: !args.Contains("--no-mods"));
+        DeathTrace.Install();
+        SelectIntent.Install();
+        CardValues.Load(Path.Combine(Root, @"..\card_score\output\cards.csv"));
+        if (!args.Contains("--no-sim-values")) CardValues.LoadSim(Path.Combine(OutDir, "card_sim_values.json"));
+        CardValues.SimWeight = double.Parse(Opt("--sim-weight") ?? "0.5", System.Globalization.CultureInfo.InvariantCulture);
+        if (!args.Contains("--no-bias")) CardValues.LoadBias(Opt("--bias") ?? Path.Combine(OutDir, "play_bias.json"));
+        var policy = Policy.Load(Opt("--policy") ?? Path.Combine(OutDir, "policy.json"));
+        Directory.CreateDirectory(OutDir);
+        Tuner.Objective = Opt("--objective") ?? "bench";
+        RunSim.Ascension = int.Parse(Opt("--asc") ?? "0");
+        // 出牌實測效果：預設讀取 output/effects；--learn-effects 時把本程序量到的效果寫回
+        var fxDir = Opt("--effects") ?? Path.Combine(OutDir, "effects");
+        CardEffects.Enabled = !args.Contains("--no-effects");
+        if (CardEffects.Enabled) CardEffects.Load(fxDir);
+        RunSim.SearchVariants = int.Parse(Opt("--search") ?? "0");
+        RunSim.PathPlan = !args.Contains("--no-path-plan");
+        RunSim.EliteMin = args.Contains("--elite-min");
+        RelicRules.Enabled = !args.Contains("--no-relic-rules");
+        RelicRules.PuppetRules = !args.Contains("--no-puppet-rules");
+        RelicRules.OldRemove = args.Contains("--old-remove");
+        CardValues.InnateUpgrade = !args.Contains("--no-innate-upgrade");
+        Policy.PileAware = !args.Contains("--no-pile-aware");   // A10 驗證 +0.72±1.23（通關 71→76）→ 預設開
+        EncounterRules.Enabled = !args.Contains("--no-encounter-rules");
+        RunSim.ShopKnapsack = !args.Contains("--old-shop");
+        if (args.Contains("--archetype")) Archetype.Enabled = true;
+        if (args.Contains("--deck-strength")) RunSim.DeckStrength = true;
+        if (args.Contains("--boss-prep")) EncounterRules.BossPrep = true;
+        RunSim.RoomSnapshots = args.Contains("--room-snapshots");
+        RunSim.BossTrace = args.Contains("--boss-trace");
+        RunSim.FinalizeRelics = !args.Contains("--no-finalize-relics");
+        if (args.Contains("--no-event-fix")) RunSim.CombatEvents = false; else EventFixes.Install();
+        var erFile = Path.Combine(OutDir, Opt("--elite-risk") ?? "elite_risk.json");
+        if (!args.Contains("--no-elite-risk") && File.Exists(erFile)) RunSim.EliteRisk = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double[]>>(File.ReadAllText(erFile));
+        if (!args.Contains("--no-event-values") && File.Exists(Path.Combine(OutDir, "event_values.json"))) RunSim.EventValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(Path.Combine(OutDir, "event_values.json")));
+        CharacterRules.Enabled = args.Contains("--rules");
+        CardEffects.Learning = args.Contains("--learn-effects");
+        if (CardEffects.Learning) AppDomain.CurrentDomain.ProcessExit += (_, _) => CardEffects.Save(fxDir);
+
+        var chars = who switch
+        {
+            "all" => Boot.ModCharacters.ToList(),
+            "mod" => Boot.ModCharacters.ToList(),
+            "vanilla" => Boot.VanillaCharacters.ToList(),
+            _ => who.Split(',').ToList(),
+        };
+        int seedBase = int.Parse(Opt("--seed") ?? "1");
+
+        switch (mode)
+        {
+            case "run":
+            {
+                var all = new List<RunResult>();
+                foreach (var c in chars)
+                {
+                    var rs = new List<RunResult>();
+                    for (int i = 0; i < runs; i++)
+                    {
+                        var sw = System.Diagnostics.Stopwatch.StartNew();
+                        if (RunSim.Verbose) Console.WriteLine($"── {c} seed R{seedBase + i}");
+                        var r = await RunSim.Run(c, $"R{seedBase + i}", policy);
+                        rs.Add(r);
+                        Console.WriteLine($"{c,-16} R{seedBase + i,-4} {(r.Won ? "勝利" : "失敗")} act {r.Act + 1} floor {r.Floor,2} HP {r.Hp}/{r.MaxHp} deck {r.Deck.Count,2} relics {r.Relics.Count} " +
+                                          $"errors {r.Errors} {(r.Won ? "" : "死因 " + r.DeathCause)} ({sw.ElapsedMilliseconds} ms)");
+                        foreach (var e in r.ErrorMessages.Take(3)) Console.WriteLine("    ! " + e);
+                    }
+                    Console.WriteLine($"== {c}: {Tuner.Summary(rs)}, cardid repairs {RunSim.CardIdRepairs}, event fails {RunSim.EventFails}, event fixes {EventFixes.Fixed}, crafts {RelicRules.Crafts}");
+                    all.AddRange(rs);
+                }
+                var path = Opt("--json") ?? Path.Combine(OutDir, $"runs_{DateTime.Now:yyyyMMdd_HHmmss}.json");
+                File.WriteAllText(path, JsonSerializer.Serialize(all, new JsonSerializerOptions { WriteIndented = true, IncludeFields = true }));
+                Console.WriteLine($"結果：{path}");
+                return 0;
+            }
+            case "upgrades":
+            {
+                // 盤點升級內容：實際升級一張複製卡，比對費用／關鍵字／數值；輸出 output/upgrades.csv
+                var path = Path.Combine(OutDir, "upgrades.csv");
+                using var w = new StreamWriter(path);
+                w.WriteLine("character,card,type,cost,cost_delta,kw_added,kw_removed,var_changes,upgrade_gain");
+                foreach (var c in chars)
+                    foreach (var k in Boot.Character(c).CardPool.AllCards.Where(k => k.IsUpgradable).OrderBy(k => k.GetType().Name))
+                    {
+                        try
+                        {
+                            var m = k.ToMutable();
+                            int cost0 = m.EnergyCost.GetResolved();
+                            var kw0 = m.Keywords.ToHashSet();
+                            var v0 = m.DynamicVars.Values.ToDictionary(v => v.Name, v => v.BaseValue);
+                            m.UpgradeInternal(); m.FinalizeUpgradeInternal();
+                            int cost1 = m.EnergyCost.GetResolved();
+                            var kw1 = m.Keywords.ToHashSet();
+                            var vc = m.DynamicVars.Values.Where(v => !v0.TryGetValue(v.Name, out var b) || b != v.BaseValue)
+                                .Select(v => $"{v.Name}:{(v0.TryGetValue(v.Name, out var b) ? b : 0):0.##}->{v.BaseValue:0.##}");
+                            w.WriteLine($"{c},{k.GetType().Name},{k.Type},{cost0},{cost1 - cost0},{string.Join("|", kw1.Except(kw0))},{string.Join("|", kw0.Except(kw1))}," +
+                                        $"{string.Join("|", vc)},{CardValues.UpgradeGain(k):F3}");
+                        }
+                        catch (Exception e) { w.WriteLine($"{c},{k.GetType().Name},{k.Type},,,,,ERROR {e.GetType().Name},"); }
+                    }
+                Console.WriteLine($"輸出：{path}");
+                return 0;
+            }
+            case "potiongen":
+                // 列出打出時可能產生藥水的卡（PotionGen 的 IL 掃描結果）
+                foreach (var c in MegaCrit.Sts2.Core.Models.ModelDb.AllCards.Where(PotionGen.CardMayProcure).OrderBy(k => k.GetType().Name))
+                    Console.WriteLine($"  {c.GetType().Name}");
+                return 0;
+            case "archetypes":
+                foreach (var c in chars) { Console.WriteLine("== " + c); foreach (var l in Archetype.Describe(Boot.Character(c))) Console.WriteLine("  " + l); }
+                return 0;
+            case "innate":
+            {
+                // 列出各角色卡池中「升級後才獲得固有」的卡
+                foreach (var c in chars)
+                {
+                    var list = Boot.Character(c).CardPool.AllCards.Where(k => CardValues.UpgradeGivesInnate(k))
+                        .Select(k => $"{k.GetType().Name}({k.Type})").ToList();
+                    Console.WriteLine($"{c,-16} {list.Count,2}: {string.Join(", ", list)}");
+                }
+                return 0;
+            }
+            case "bench":
+            {
+                // 隨機牌組試煉：起始牌組 + 種子決定的 7 張卡池卡，打第 1 幕 18 場；輸出每個 (角色|種子) 的平均效用 ×100
+                var encs = Boot.Act1Encounters();
+                var scores = new Dictionary<string, double>();
+                foreach (var c in chars)
+                    for (int i = 0; i < runs; i++)
+                    {
+                        var s = $"B{seedBase + i}";
+                        var r = await RunSim.Gauntlet(c, s, policy, Boot.RandomDeck(c, s), encs);
+                        scores[$"{c}|{s}"] = r.Average(Utility) * 100;
+                    }
+                Console.WriteLine($"bench mean {scores.Values.Average():F2} over {scores.Count}");
+                if (Opt("--json") is { } jp) File.WriteAllText(jp, JsonSerializer.Serialize(scores));
+                return 0;
+            }
+            case "learnbias":
+            {
+                // 每張卡的出牌傾向：在含該卡的隨機牌組中試 {-3, 0, +1.5}，以配對比較選最好的（需優於 0 超過 1.5 SE）
+                var shard = (Opt("--shard") ?? "0/1").Split('/').Select(int.Parse).ToArray();
+                var encs = Boot.Act1Encounters();
+                var biases = new[] { -3.0, 0.0, 1.5 };
+                foreach (var c in chars)
+                {
+                    var mine = Boot.Pool(c).Where((_, i) => i % shard[1] == shard[0]).ToList();
+                    var path = Path.Combine(OutDir, $"bias_{c}_{shard[0]}of{shard[1]}.csv");
+                    using var w = new StreamWriter(path) { AutoFlush = true };
+                    w.WriteLine("character,card,best_bias,u_neg,u_zero,u_pos,se_neg,se_pos");
+                    foreach (var card in mine)
+                    {
+                        var name = card.GetType().Name;
+                        var u = new Dictionary<double, List<double>>();
+                        foreach (var b in biases)
+                        {
+                            CardValues.BiasOverride = (name, b);
+                            u[b] = new List<double>();
+                            for (int i = 0; i < runs; i++)
+                            {
+                                var s = $"L{seedBase + i}";
+                                var deck = Boot.RandomDeck(c, s, 6).Append(name).Append(name).ToList(); // 兩張，讓出牌時機更常發生
+                                var r = await RunSim.Gauntlet(c, s, policy, deck, encs);
+                                u[b].Add(r.Average(Utility) * 100);
+                            }
+                        }
+                        CardValues.BiasOverride = null;
+                        (double m, double se) Paired(double b)
+                        {
+                            var d = u[b].Zip(u[0.0], (x, y) => x - y).ToList();
+                            double m = d.Average();
+                            return (m, d.Count > 1 ? Math.Sqrt(d.Sum(x => (x - m) * (x - m)) / (d.Count - 1) / d.Count) : double.PositiveInfinity);
+                        }
+                        var (mn, sn) = Paired(-3); var (mp, sp) = Paired(1.5);
+                        double best = 0;
+                        if (mp > 1.5 * sp && mp >= mn) best = 1.5;
+                        else if (mn > 1.5 * sn) best = -3;
+                        w.WriteLine($"{c},{name},{best},{u[-3].Average():F2},{u[0].Average():F2},{u[1.5].Average():F2},{sn:F2},{sp:F2}");
+                        Console.WriteLine($"  {name,-28} best {best,4}  (-3:{mn:+0.0;-0.0}±{sn:F1}  +1.5:{mp:+0.0;-0.0}±{sp:F1})");
+                    }
+                }
+                return 0;
+            }
+            case "tune":
+                await Tuner.Tune(chars, runs, int.Parse(Opt("--iters") ?? "30"), policy,
+                    Opt("--out") ?? Path.Combine(OutDir, "policy.json"), seedBase);
+                return 0;
+            case "gauntlet":
+            {
+                // 單卡邊際價值：每張卡加入起始牌組，打第 1 幕全部普通／菁英／Boss 遭遇，與基準（不加卡）配對比較
+                var shard = (Opt("--shard") ?? "0/1").Split('/').Select(int.Parse).ToArray();
+                var acts = MegaCrit.Sts2.Core.Models.ActModel.GetDefaultList().ToList();
+                var act = acts.First();
+                // --snap-dir X：實戰牌組快照試煉。基準牌組取自 output/X/<角色>.json 中第一幕 Boss 前的牌組與遺物；
+                // 遭遇改為第一幕菁英＋Boss 與第二幕全部遭遇（更接近「玩家拿到這張卡之後」的戰鬥）。輸出 dgauntlet_*.csv
+                var snapDir = Opt("--snap-dir");
+                // --snap-act-map Char=2,...：指定角色改用第 N 幕 Boss 前的快照，打第 N 幕菁英＋Boss 與第 N+1 幕全部遭遇（牌組強的角色用，讓基準勝率落在敏感區間）
+                var snapActMap = (Opt("--snap-act-map") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries)
+                    .Select(x => x.Split('=')).ToDictionary(x => x[0], x => int.Parse(x[1]), StringComparer.OrdinalIgnoreCase);
+                List<string> EncsFor(int a1)   // a1：快照所在幕（1 起算）
+                {
+                    var A = acts[a1 - 1]; var B = acts[Math.Min(a1, acts.Count - 1)];
+                    foreach (var e in A.AllEliteEncounters.Concat(A.AllBossEncounters)) RunSim.EncAct[e.Id.Entry] = a1 - 1;
+                    foreach (var e in B.AllRegularEncounters.Concat(B.AllEliteEncounters).Concat(B.AllBossEncounters)) RunSim.EncAct[e.Id.Entry] = Math.Min(a1, acts.Count - 1);
+                    return A.AllEliteEncounters.Concat(A.AllBossEncounters).Select(e => e.Id.Entry)
+                        .Concat(B.AllRegularEncounters.Concat(B.AllEliteEncounters).Concat(B.AllBossEncounters).Select(e => e.Id.Entry))
+                        .Distinct().OrderBy(x => x).ToList();
+                }
+                var encs = snapDir == null
+                    ? act.AllRegularEncounters.Concat(act.AllEliteEncounters).Concat(act.AllBossEncounters).Select(e => e.Id.Entry).Distinct().OrderBy(x => x).ToList()
+                    : EncsFor(1);
+                // --anchor：所有角色都額外測 mod 共用卡（各 mod 角色卡池的交集），作為跨角色基準的錨
+                var anchorNames = new HashSet<string>();
+                if (args.Contains("--anchor"))
+                {
+                    HashSet<string>? inter = null;
+                    foreach (var mc in new[] { "HasumiLeia", "TonoHanna", "TachibanaSherry" })
+                    {
+                        var names = Boot.Character(mc).CardPool.AllCards.Select(k => k.GetType().Name).ToHashSet();
+                        inter = inter == null ? names : inter.Intersect(names).ToHashSet();
+                    }
+                    anchorNames = inter ?? anchorNames;
+                }
+                var seeds = Enumerable.Range(seedBase, runs).Select(i => snapDir == null ? $"G{i}" : $"S{i}").ToList();
+                var only = Opt("--cards")?.Split(',').ToHashSet(StringComparer.OrdinalIgnoreCase);
+                foreach (var c in chars)
+                {
+                    int snapAct = snapActMap.TryGetValue(c, out var sa) ? sa : 1;
+                    if (snapDir != null) encs = EncsFor(snapAct);
+                    var anchorCards = anchorNames.Count == 0 ? new List<MegaCrit.Sts2.Core.Models.CardModel>() : Boot.Character("HasumiLeia").CardPool.AllCards
+                        .Where(k => anchorNames.Contains(k.GetType().Name)).ToList();
+                    var pool = Boot.Character(c).CardPool.AllCards
+                        .Concat(anchorCards.Where(k => !Boot.Character(c).CardPool.AllCards.Any(x => x.GetType() == k.GetType())))
+                        .Where(k => k.Rarity is MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Common
+                                    or MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Uncommon
+                                    or MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Rare
+                                    or MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Ancient) // HoshoMago 的塔羅牌為 Ancient
+                        .Where(k => k.MultiplayerConstraint != MegaCrit.Sts2.Core.Entities.Cards.CardMultiplayerConstraint.MultiplayerOnly)
+                        .Where(k => only == null || only.Contains(k.GetType().Name))
+                        .OrderBy(k => k.GetType().Name).ToList();
+                    var mine = pool.Where((_, i) => i % shard[1] == shard[0]).ToList();
+                    // 情境試煉：--base-filter X --base-count N → 每個種子的基準牌組先放入 N 張名稱含 X 的隨機卡（例如人偶），
+                    // 測「在已有同類卡的牌組中」多加一張的邊際價值；輸出 ctxgauntlet_*.csv，不混入正式評分
+                    var baseFilter = Opt("--base-filter");
+                    int baseCount = int.Parse(Opt("--base-count") ?? "0");
+                    var basePool = baseFilter == null ? new List<string>() : Boot.Character(c).CardPool.AllCards
+                        .Where(k => (baseFilter.StartsWith("rarity:") ? k.Rarity.ToString() == baseFilter[7..] : System.Text.RegularExpressions.Regex.IsMatch(k.GetType().Name, baseFilter)) && !CardValues.IsExcluded(k))
+                        .Select(k => k.GetType().Name).OrderBy(x => x).ToList();
+                    var baseExtra = seeds.ToDictionary(s => s, s =>
+                    {
+                        var rnd = new Random(RunSim.StableHash(c + "/" + s + "/base"));
+                        return basePool.OrderBy(_ => rnd.Next()).Take(baseCount).ToList();
+                    });
+                    // 快照：每個種子對應一份第一幕 Boss 前的實戰牌組（從跑局中平均挑選）
+                    var snaps = new Dictionary<string, (List<string> deck, List<string> relics)>();
+                    if (snapDir != null)
+                    {
+                        var all = new List<(List<string>, List<string>)>();
+                        foreach (var r in System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(OutDir, snapDir, c + ".json"))).RootElement.EnumerateArray())
+                            foreach (var room in r.GetProperty("Rooms").EnumerateArray())
+                                if (room.GetProperty("Type").GetString() == "Boss" && room.GetProperty("Act").GetInt32() == snapAct
+                                    && room.TryGetProperty("Deck", out var d) && d.ValueKind == System.Text.Json.JsonValueKind.Array)
+                                    all.Add((d.EnumerateArray().Select(x => x.GetString()!.Split('|')[0]).ToList(),
+                                             room.GetProperty("Relics").EnumerateArray().Select(x => x.GetString()!.Split('|')[0]).ToList()));
+                        if (all.Count == 0) throw new InvalidOperationException($"{snapDir}/{c}.json 沒有第一幕 Boss 前的快照");
+                        for (int i = 0; i < seeds.Count; i++) snaps[seeds[i]] = all[(int)((long)i * all.Count / seeds.Count)];
+                    }
+                    void UseSnap(string s) { (RunSim.SnapDeck, RunSim.SnapRelics) = snaps.TryGetValue(s, out var sn) ? (sn.deck, sn.relics) : (null, null); }
+                    var path = Path.Combine(OutDir, (snapDir != null ? "dgauntlet_" : baseFilter == null ? "gauntlet_" : $"ctxgauntlet_{Opt("--ctx-tag") ?? baseFilter}{baseCount}_") + $"{c}_{shard[0]}of{shard[1]}.csv");
+                    using var w = new StreamWriter(path) { AutoFlush = true };
+                    w.WriteLine("character,card,rarity,type,cost,seed,encounter,win,hp_loss,turns,base_win,base_hp_loss,base_turns");
+                    var baseline = new Dictionary<string, List<(string enc, bool win, double hpLoss, int turns)>>();
+                    foreach (var s in seeds) { UseSnap(s); baseline[s] = await RunSim.Gauntlet(c, s, policy, baseExtra[s], encs); }
+                    Console.WriteLine($"[{c} shard {shard[0]}/{shard[1]}] {mine.Count} 張卡 × {seeds.Count} 種子 × {encs.Count} 遭遇；基準勝率 " +
+                                      $"{baseline.Values.SelectMany(x => x).Average(x => x.win ? 1.0 : 0):P0}");
+                    foreach (var card in mine)
+                    {
+                        var sw = System.Diagnostics.Stopwatch.StartNew();
+                        double du = 0; int n = 0;
+                        foreach (var s in seeds)
+                        {
+                            UseSnap(s);
+                            var r = await RunSim.Gauntlet(c, s, policy, baseExtra[s].Append(card.GetType().Name), encs);
+                            for (int i = 0; i < r.Count; i++)
+                            {
+                                var b = baseline[s][i];
+                                w.WriteLine($"{c},{card.GetType().Name},{card.Rarity},{card.Type},{(card.EnergyCost.CostsX ? "X" : card.EnergyCost.Canonical.ToString())},{s},{r[i].enc}," +
+                                            $"{(r[i].win ? 1 : 0)},{r[i].hpLoss:F4},{r[i].turns},{(b.win ? 1 : 0)},{b.hpLoss:F4},{b.turns}");
+                                du += Utility(r[i]) - Utility(b); n++;
+                            }
+                        }
+                        Console.WriteLine($"  {card.GetType().Name,-28} Δ={du / n:+0.000;-0.000} ({sw.ElapsedMilliseconds} ms)");
+                    }
+                    Console.WriteLine($"輸出：{path}");
+                }
+                return 0;
+            }
+            case "card":
+            {
+                var card = Opt("--card") ?? throw new ArgumentException("--card 必填");
+                var seeds = Enumerable.Range(seedBase, runs).Select(i => $"C{i}").ToList();
+                var a = new List<RunResult>(); var b = new List<RunResult>();
+                foreach (var c in chars)
+                    foreach (var s in seeds)
+                    {
+                        a.Add(await RunSim.Run(c, s, policy));
+                        b.Add(await RunSim.Run(c, s, policy, new[] { card }));
+                    }
+                double diff = b.Average(r => r.Score) - a.Average(r => r.Score);
+                Console.WriteLine($"基準：{Tuner.Summary(a)} score {a.Average(r => r.Score):F2}");
+                Console.WriteLine($"+{card}：{Tuner.Summary(b)} score {b.Average(r => r.Score):F2}");
+                Console.WriteLine($"差異 {diff:+0.00;-0.00}（配對標準誤 {PairedSe(a, b):F2}）");
+                return 0;
+            }
+        }
+        Console.WriteLine("未知模式 " + mode);
+        return 1;
+    }
+
+    /// <summary>單場效用：勝利 = 1 − 損血比例；戰敗 = −0.5。</summary>
+    public static double Utility((string enc, bool win, double hpLoss, int turns) r) => r.win ? 1 - r.hpLoss : -0.5;
+
+    static double PairedSe(List<RunResult> a, List<RunResult> b)
+    {
+        var d = a.Zip(b, (x, y) => y.Score - x.Score).ToList();
+        if (d.Count < 2) return double.NaN;
+        double m = d.Average();
+        return Math.Sqrt(d.Sum(x => (x - m) * (x - m)) / (d.Count - 1) / d.Count);
+    }
+}

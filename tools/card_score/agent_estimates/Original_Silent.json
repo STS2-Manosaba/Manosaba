@@ -374,12 +374,12 @@
    "reasoning": "永久2(3)敏捷，4-5回合"
   },
   "GrandFinale": {
-   "value": 7.0,
-   "value_upgraded": 9.0,
-   "value_multi": 7.0,
-   "value_multi_upgraded": 9.0,
+   "value": 1.5,
+   "value_upgraded": 2.0,
+   "value_multi": 1.5,
+   "value_multi_upgraded": 2.0,
    "confidence": "medium",
-   "reasoning": "全体60(75)伤，需抽牌堆为空，期望约50%"
+   "reasoning": "全体60(75)伤，需抽牌堆为空；一般牌组每场仅偶尔可打出，期望约10%（2026-12-02 由 50% 下修）"
   },
   "HandTrick": {
    "value": 1.6,

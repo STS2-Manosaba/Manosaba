@@ -1,0 +1,796 @@
+﻿using System.Text.Json;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Entities.CardRewardAlternatives;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
+using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.TestSupport;
+
+/// <summary>
+/// 可調參數的啟發式策略：出牌順序、目標、藥水、選牌（獎勵／升級／移除／戰鬥中選擇）、地圖路線、休息點、商店。
+/// 參數由 Tuner 以多次模擬的結果自動調整。
+/// </summary>
+sealed class Policy
+{
+    /// <summary>參數名稱 → (預設值, 下限, 上限)。</summary>
+    public static readonly Dictionary<string, (double def, double lo, double hi)> Spec = new()
+    {
+        // 出牌評分
+        ["w_quality"] = (1.0, 0, 4),        // 卡牌先驗品質
+        ["w_damage"] = (1.0, 0, 4),         // 每 10 點傷害
+        ["w_block"] = (1.5, 0, 5),          // 每 10 點「需要的」格檔
+
+        ["w_block_excess"] = (0.1, 0, 2),   // 每 10 點多餘格檔
+
+        ["w_power"] = (3.0, 0, 8),          // 能力牌（隨回合衰減）
+
+        ["power_decay"] = (0.25, 0, 1),     // 能力牌每回合衰減比例
+
+        ["w_kill"] = (2.0, 0, 8),           // 可擊殺目標
+
+        ["target_threat"] = (0.5, 0, 3),    // 選目標時意圖傷害的權重（相對剩餘 HP）
+
+        // 卡牌變數特徵（每單位的價值；由 bench 調參學習）
+
+        ["w_draw"] = (0.4, -1, 2),          // 每抽 1 張（Cards）
+
+        ["w_draw_pile"] = (1.0, 0, 3),      // --pile-aware：抽牌價值 += 此值 ×（抽牌堆平均品質 − 0.8）；抽牌堆空時看棄牌堆
+
+        ["w_energy"] = (0.8, -1, 3),        // 每 1 點能量
+
+        ["w_vuln"] = (0.3, -1, 2),          // 每層易傷
+        ["w_weak"] = (0.3, -1, 2),          // 每層虛弱
+        ["w_str"] = (0.6, -1, 3),           // 每層力量
+        ["w_dex"] = (0.5, -1, 3),           // 每層敏捷
+        ["w_dot"] = (0.15, -1, 1),          // 每層中毒／燃燒等持續傷害
+        ["w_heal"] = (0.08, -1, 1),         // 每點回復
+        ["w_hploss"] = (-0.12, -2, 1),      // 每點自傷
+        ["w_var_other"] = (0.05, -1, 1),    // 其他變數（多為 mod 機制層數）每單位
+
+        ["w_majoka"] = (0.04, -0.2, 0.3),   // 每層魔女化
+
+        ["w_majoka_cross"] = (2.0, 0, 6),   // 這張牌讓魔女化首次達到 100（取得角色魔法卡）
+
+        ["w_self_debuff"] = (0.0, 0, 1),     // 給自己的易傷／虛弱／中毒每層代價（0 = 舊行為：當成對敵效果加分）
+
+        ["w_self_debuff_payoff"] = (0.15, 0, 1), // 牌組有 LuckTransfer 時，自身減益每層的收益
+
+        ["w_equip_set"] = (4.0, 0, 8),      // 可可：打出裝備牌補齊套裝的加分（部分進度按比例；0 關閉）
+        ["w_equip_pick"] = (1.0, 0, 2),     // 可可：選卡時補齊同系列套裝部位的加分上限（0 關閉）
+        ["w_tarot_collect"] = (1.0, 0, 3),  // 瑪格：未擁有的塔羅種類選卡加分 × (0.5 + 已擁有種類/21)（0 關閉）
+        ["fan_safe_only"] = (1.0, 0, 1),    // 羽扇保留能量換金幣只在「只剩一隻敵人且格擋已足夠」時，並只留到本場剩餘可換次數（0 = 一律）
+        ["target_illusion"] = (0.0, 0, 1),  // 有其他敵人時，不攻擊不打人的 Illusion 召喚物（會復活）（0 關閉）
+        ["w_draw_energy"] = (0.4, 0, 2),    // 抽牌且打出後仍有能量可打抽到的牌時，每張額外加分（0 關閉）；A10 驗證 +0.35±1.01（通關 71→78）
+        ["w_float"] = (1.0, 0, 2),      // 漂浮換算格擋／未來減傷的倍率（0 關閉）
+
+        ["w_mahou_hold"] = (2.0, 0, 6),    // 魔法卡在魔女化 < 100 且牌組仍有魔女化來源時延後：扣 此值 ×（1 − 層數/100）（0 關閉）
+
+        // 整回合規劃
+        ["w_hp_taken"] = (0.25, 0, 1.5),    // 每承受 1 點傷害的代價（低血量時加倍）
+
+        ["plan_lethal_penalty"] = (50, 0, 200), // 計畫結果會被打死
+        // 依牌組需求選卡
+        ["w_need_block"] = (1.0, 0, 4),     // 牌組格檔密度不足時，格檔牌的加分
+
+        ["w_need_damage"] = (1.0, 0, 4),    // 牌組傷害密度不足時，攻擊牌的加分
+
+        ["w_need_aoe"] = (0.3, 0, 2),       // 牌組沒有群體攻擊時
+        ["power_cap_frac"] = (0.2, 0.05, 0.5), // 能力牌占比超過此值時扣分
+
+        // 藥水
+        ["potion_danger"] = (0.35, 0, 1),   // 未擋傷害 ≥ 這個比例 HP 時用藥水
+        // 選擇
+
+        ["combat_select_best"] = (0.7, 0, 1), // 戰鬥中選牌：>0.5 選高品質，否則選低品質
+        ["pick_threshold"] = (0.85, 0.3, 1.6), // 獎勵卡最低品質
+        ["deck_size_penalty"] = (0.012, 0, 0.05), // 牌組每多一張，門檻增加
+        // 地圖與房間
+
+        ["rest_heal_below"] = (0.5, 0.1, 0.95), // HP 比例低於此值休息，否則升級
+
+        ["elite_hp_min"] = (0.65, 0.2, 1.0),    // HP 比例 ≥ 此值才走菁英
+        ["w_elite"] = (1.5, -2, 4),
+        ["w_monster"] = (1.0, -2, 4),
+        ["w_unknown"] = (1.2, -2, 4),
+        ["w_rest"] = (2.0, -2, 6),              // 乘丁E(1 - HP 比侁E
+        ["w_shop"] = (1.0, -2, 4),              // 金幣 ≥ 100 時
+
+        ["w_treasure"] = (2.0, -2, 4),
+        // 整幕路線規劃（--path-plan）：價值單位約等於「一次卡牌獎勵」
+
+        ["pp_monster_loss"] = (0.12, 0.02, 0.4), // 普通戰預估損失 HP 比例（先驗，之後以本局實測更新）
+
+        ["pp_elite_mult"] = (2.5, 1, 5),          // 菁英損失 = 普通戰 × 此值
+        ["pp_elite_min"] = (0.0, 0, 0.6),         // 菁英預估損失下限（HP 比例），--elite-min 時用 0.35
+        ["pp_elite_death_pen"] = (30.0, 0, 100),
+        ["ev_fight_char_w"] = (3.0, 0, 10),       // 會開戰的事件選項：依本角色典型普通戰損失扣分（0 關閉）
+
+        ["pp_char_prior"] = (0.0, 0, 1),          // A10 驗證 −3.50±0.87，預設關。路線規劃的普通戰損失先驗改用本角色典型值（elite_risk 第三欄；0 = 全角色 pp_monster_loss）
+
+        ["w_glow"] = (1.0, 0, 4),                 // 卡牌發金光（加成條件成立）時的出牌加分（0 關閉）
+
+        ["w_puppet_enabler"] = (1.0, 0, 4),       // Hanna：手上人偶的前置人偶先打的加分（0 關閉）
+
+        ["w_puppet_future"] = (0.4, 0, 2),        // Hanna：受益人偶在抽牌堆／棄牌堆時，前置人偶的未來連動加分（0 關閉）
+
+        ["anan_retrieve"] = (1.0, 0, 1),         // Hanna：從消耗堆取牌時，敵人要攻擊就優先取回 Anan 人偶（0 關閉）
+
+        ["potion_pre_use"] = (1.0, 0, 1),         // 欄位已滿時，打出會產生藥水的牌之前先用掉一瓶（0 關閉）
+
+        ["select_choose_screen"] = (1.0, 0, 1),  // select_play_value 時也套用到「從生成選項選一張」（FromChooseACardScreen）
+
+        ["potion_heal_below"] = (0.5, 0, 1),      // potion_smart：血量低於此比例才用回血藥水（或戰鬥尾聲）
+
+        ["potion_block_leak"] = (0.3, 0, 1),      // potion_smart：漏傷 ≥ 藥水格擋 × 此值才用格擋藥水
+        ["potion_hallway"] = (0.0, 0, 1),        // potion_smart 時普通戰也依戰況用藥（0 = 普通戰只在欄位滿／瀕死時用）
+
+        ["potion_smart"] = (1.0, 0, 1),          // 依戰況逐瓶判斷用藥（0 = 舊規則：大戰第一回合／危險時全用）
+
+        ["select_play_value"] = (0.0, 0, 1),     // 戰鬥中一般選牌依打出價值排序、可多選時選到上限（0 = 舊行為：只看品質、只選 1 張）
+
+        ["vuln_rule"] = (0.0, 0, 1),             // 易傷先打並讓同組攻擊 ×1.5；A10 驗證 −0.28±0.49 → 預設關
+
+        ["w_reduce_block"] = (1.0, 0, 2),        // 對敵減傷（暫時減力量、虛弱）換算成本回合格擋的倍率（0 關閉）
+
+        ["select_intent"] = (1.0, 0, 1),        // 戰鬥選牌依用途：消耗／捨棄選最差、升級選收益最高（0 = 一律選最好）
+
+        ["ringing_rule"] = (1.0, 0, 1),          // Ringing（只能打 1 張）時只評估單張出牌（0 關閉）
+
+        ["pp_boss_death_pen"] = (0.0, 0, 100),    // 規劃路線時的 Boss 死亡風險懲罰（0 關閉）
+
+        ["pp_boss_death_base"] = (0.35, 0, 1),    // 本幕沒打菁英時的 Boss 死亡率（final2_a10 實測約 0.34）
+
+        ["pp_boss_elite_decay"] = (0.5, 0, 1),    // 每打一場菁英，Boss 死亡率乘上此值
+        ["w_boss_prep"] = (0.5, 0, 3),            // Boss 備戰選卡加分上限（EncounterRules.BossPick）
+
+        ["w_archetype"] = (0.6, 0, 3),           // 體系選卡加分上限（Archetype.Bonus 0..1 × 此值）
+
+        ["ev_fight_hp_min"] = (0.7, 0, 1),        // 事件戰鬥選項：HP 比例低於此值不打
+        ["ev_fight_death_max"] = (0.08, 0, 1),    // 事件戰鬥選項：本角色本幕實測菁英死亡率高於此值不打
+
+        ["pp_unknown_fight"] = (0.3, 0, 1),       // 問號房變成戰鬥的比例
+
+        ["pp_v_card"] = (1.0, 0, 3),
+        ["pp_v_relic"] = (3.0, 0, 8),
+        ["pp_v_unknown"] = (1.0, 0, 3),
+        ["pp_v_upgrade"] = (1.2, 0, 3),
+        ["pp_v_gold"] = (0.012, 0, 0.05),         // 商店：每枚金幣的價值
+        ["pp_w_hp_end"] = (8.0, 0, 20),           // 抵達 Boss 時 HP 比例的權重
+        ["pp_danger"] = (0.25, 0, 0.6),           // 進戰鬥前 HP 比例低於此值即視為高風險
+        ["pp_danger_pen"] = (6.0, 0, 20),
+        ["shop_remove_value"] = (1.2, 0, 3),    // 商店移除基礎卡的價值
+        ["shop_relic_value"] = (1.0, 0, 3),
+        ["relic_energy_gold"] = (0.25, 0, 1),    // 羽扇：保留 1 點能量換金幣的價值（--relic-rules）
+
+        ["relic_energy_value"] = (2.0, 0, 6),    // 羽扇 Lv4：每 100 金幣＝每場 +1 能量，花掉跨過百位的價值
+        ["relic_deathloop"] = (4.0, 0, 20),       // Hiro：尚未有死亡回溯時打出死亡回溯魔法的價值
+        ["relic_deathloop_hpw"] = (0.6, 0, 1),    // 有死亡回溯時，承受傷害代價的倍率
+        ["puppet_new"] = (0.5, 0, 3),           // 打出本場新的人偶種類（越接近 13 種越高）
+
+        ["puppet_order"] = (0.8, 0, 3),         // 人偶連動：夥伴先打
+        ["puppet_engine"] = (0.15, 0, 1),       // 可可／艾瑪人偶能力：每張人偶的價值
+        ["shop_potion_value"] = (0.3, 0, 2),
+    };
+
+    public Dictionary<string, double> P { get; } = Spec.ToDictionary(kv => kv.Key, kv => kv.Value.def);
+    public double this[string k] => P[k];
+
+    /// <summary>搜尋變體用：有藥水就用。</summary>
+    public bool PotionLiberal;
+    /// <summary>搜尋變體用：沒有即時效果（延遲／佈局型）的卡加分。</summary>
+    public double DelayedBonus;
+
+    public Policy Clone() { var p = new Policy { PotionLiberal = PotionLiberal, DelayedBonus = DelayedBonus }; foreach (var kv in P) p.P[kv.Key] = kv.Value; return p; }
+
+    public static Policy Load(string? path)
+    {
+        var p = new Policy();
+        if (path != null && File.Exists(path))
+            foreach (var kv in JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(path))!)
+                if (p.P.ContainsKey(kv.Key)) p.P[kv.Key] = kv.Value;
+        return p;
+    }
+
+    public void Save(string path) =>
+        File.WriteAllText(path, JsonSerializer.Serialize(P, new JsonSerializerOptions { WriteIndented = true }));
+
+    // ───────────── 戰鬥 ─────────────
+
+    public static int IncomingDamage(Player player, ICombatState combat)
+    {
+        int total = 0;
+        foreach (var e in combat.Enemies.Where(e => e.IsAlive && e.Monster != null))
+            foreach (var intent in e.Monster!.NextMove.Intents.OfType<AttackIntent>())
+            {
+                try { total += intent.GetTotalDamage(new[] { player.Creature }, e); } catch { }
+            }
+        return total;
+    }
+
+    /// <summary>
+    /// 攻擊段數（CalculatedHits：EmergencySuture 的狀態牌數、DeathPendulum…，在戰鬥中是實際次數，可為 0）
+
+    /// 原本只讀 Repeat 會當成 1 次；修正納入 --relic-rules 開關以便 A/B。
+
+    /// </summary>
+    internal static int Hits(CardModel c)
+    {
+        if (RelicRules.Enabled && c.CombatState != null && c.DynamicVars.TryGetValue("CalculatedHits", out var h)
+            && h is MegaCrit.Sts2.Core.Localization.DynamicVars.CalculatedVar cv)
+        {
+            try { return (int)Math.Max(0, cv.Calculate(null)); } catch { }
+        }
+        return (int)Math.Max(1, Var(c, "Repeat"));
+    }
+
+    internal static double Var(CardModel c, string key)
+    {
+        if (!c.DynamicVars.TryGetValue(key, out var v)) return 0;
+        var pv = (double)v.PreviewValue;
+        return pv > 0 ? pv : (double)v.BaseValue;
+    }
+
+    /// <summary>估計打出 card 的即時價值（未除以費用）。</summary>
+    public double PlayValue(CardModel c, Player player, ICombatState combat, int turn, int unmetIncoming, out Creature? target)
+    {
+        target = null;
+        var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
+        int hits = Hits(c);
+        double dmg = (Var(c, "Damage") + Var(c, "CalculatedDamage") + Var(c, "ExtraDamage")) * hits;
+        double block = Var(c, "Block") + Var(c, "CalculatedBlock");
+        double v = this["w_quality"] * CardValues.Quality(c) + Features(c, enemies.Count);
+        if (Var(c, "HpLoss") >= player.Creature.CurrentHp) return -1000;   // 自傷致死
+        v += CardValues.PlayBias(c);
+        if (c.TargetType == TargetType.AllEnemies) dmg *= Math.Max(1, enemies.Count);
+        if (dmg > 0)
+        {
+            v += this["w_damage"] * dmg / 10.0;
+            if (c.TargetType == TargetType.AnyEnemy && enemies.Count > 0)
+            {
+                // 先打能擊殺的；否則依 (剩餘 HP − 威脅) 最低
+
+                // Illusion（會復活的召喚物）：打倒只讓它少行動一回合，有其他敵人時不當成擊殺目標
+                bool skipIll = this["target_illusion"] > 0 && enemies.Any(e => !IsIllusion(e));
+                var killable = enemies.Where(e => e.CurrentHp + e.Block <= dmg && !(skipIll && IsIllusion(e) && ThreatOf(e, player) == 0))
+                    .OrderByDescending(e => ThreatOf(e, player)).FirstOrDefault();
+                target = killable ?? enemies.OrderBy(e => e.CurrentHp + e.Block - this["target_threat"] * ThreatOf(e, player) + (skipIll && IsIllusion(e) ? 1000 : 0)).First();
+                if (killable != null) v += this["w_kill"] * ((skipIll && IsIllusion(killable) ? 0 : 1) + ThreatOf(killable, player) / 10.0);
+            }
+        }
+        if (block > 0)
+        {
+            double useful = Math.Min(block, unmetIncoming);
+            v += this["w_block"] * useful / 10.0 + this["w_block_excess"] * (block - useful) / 10.0;
+        }
+        if (c.Type == CardType.Power) v += this["w_power"] * Math.Max(0, 1 - this["power_decay"] * (turn - 1));
+        if (c.TargetType == TargetType.AnyEnemy && target == null && enemies.Count > 0)
+        {
+            bool skipIll = this["target_illusion"] > 0 && enemies.Any(e => !IsIllusion(e));
+            target = enemies.OrderBy(e => e.CurrentHp + e.Block - this["target_threat"] * ThreatOf(e, player) + (skipIll && IsIllusion(e) ? 1000 : 0)).First();
+        }
+        if (c.TargetType == TargetType.AnyAlly) target = null;
+        return v;
+    }
+
+    static bool IsTarot(CardModel c)
+    {
+        for (var b = c.GetType().BaseType; b != null; b = b.BaseType)
+            if (b.Name == "HoshoMagoArcanaBase") return true;
+        return false;
+    }
+
+    static bool IsIllusion(Creature e) => e.Powers.Any(pw => pw.GetType().Name == "IllusionPower");
+
+    static readonly HashSet<string> HandledVars = new()
+    {
+        "Damage", "CalculatedDamage", "ExtraDamage", "Repeat", "Block", "CalculatedBlock",
+        "CalculationBase", "CalculationExtra", "Calculated", "Gold", "MaxHp",
+    };
+
+    /// <summary>卡牌其他變數（抽牌、能量、施加能力…）換算的價值；權重由 bench 調參學習。</summary>
+    double Features(CardModel c, int enemyCount)
+    {
+        double v = 0;
+        foreach (var dv in c.DynamicVars.Values)
+        {
+            var key = dv.Name;
+            if (HandledVars.Contains(key)) continue;
+            if (key is "StrengthLoss" or "EnemyStrengthLoss" && this["w_reduce_block"] > 0) continue;   // 已換算成本回合格擋
+
+            if (key == "FloatingPower" && this["w_float"] > 0) continue;   // 漂浮另外換算
+
+            double x = (double)(dv.PreviewValue > 0 ? dv.PreviewValue : dv.BaseValue);
+            if (x == 0) continue;
+            string w = key switch
+            {
+                "Cards" => "_draw",
+                "Energy" => "w_energy",
+                "VulnerablePower" => "w_vuln",
+                "WeakPower" => "w_weak",
+                "StrengthPower" => "w_str",
+                "DexterityPower" => "w_dex",
+                "PoisonPower" or "BurnPower" or "DoomPower" => "w_dot",
+                "Heal" => "w_heal",
+                "HpLoss" => "w_hploss",
+                "MajokaPower" => "w_majoka",
+                _ => "w_var_other",
+            };
+            double mult = c.TargetType == TargetType.AllEnemies && w is "w_vuln" or "w_weak" or "w_dot" ? Math.Max(1, enemyCount) : 1;
+            // 給自己的減益（米莉亞等）：不是對敵效果。牌組有轉移減益的牌（LuckTransfer）時算正收益，否則算代價
+            if (this["w_self_debuff"] > 0 && c.TargetType == TargetType.Self && w is "w_vuln" or "w_weak" or "w_dot")
+            {
+                v += (debuffPayoff ? this["w_self_debuff_payoff"] : -this["w_self_debuff"]) * x;
+                continue;
+            }
+            v += (w == "_draw" ? DrawWeight : this[w]) * x * mult;
+        }
+        return v;
+    }
+
+    /// <summary>本回合敵方攻擊因此卡減少的傷害：暫時減力量（StrengthLoss／EnemyStrengthLoss）每段少 N（以每段傷害為上限）；虛弱少 25%（已虛弱不重複）。
+
+    /// 單體卡取威脅最高的敵人、E/summary>
+    static double EnemyReduction(CardModel c, List<Creature> enemies, Player player)
+    {
+        double strLoss = Var(c, "StrengthLoss") + Var(c, "EnemyStrengthLoss");
+        double weak = Var(c, "WeakPower");
+        if (strLoss <= 0 && weak <= 0) return 0;
+        double Red(Creature e)
+        {
+            int total = ThreatOf(e, player);
+            if (total <= 0 || e.Monster == null) return 0;
+            int hitsE = e.Monster.NextMove.Intents.OfType<AttackIntent>().Sum(i => i is MultiAttackIntent m ? Math.Max(1, m.Repeats) : 1);
+            double r = Math.Min(total, strLoss * Math.Max(1, hitsE));
+            if (weak > 0 && !e.Powers.Any(pw => pw.GetType().Name == "WeakPower")) r = Math.Max(r, Math.Min(total, r + 0.25 * (total - r)));
+            return r;
+        }
+        return c.TargetType == TargetType.AllEnemies ? enemies.Sum(Red) : enemies.Select(Red).DefaultIfEmpty(0).Max();
+    }
+
+    /// <summary>Hanna 人偶連動：key 人偶用過後，value 人偶發金光（加成成立）。依 TonoHanna/Cards/*Puppet.cs 的 ShouldGlowGoldInternal。</summary>
+    static readonly Dictionary<string, string[]> PuppetUnlocks = new()
+    {
+        ["NoahPuppet"] = new[] { "AnAnPuppet" },
+        ["AnAnPuppet"] = new[] { "NoahPuppet" },
+        ["SherryPuppet"] = new[] { "HannaPuppet" },
+        ["HannaPuppet"] = new[] { "SherryPuppet" },
+        ["EmaPuppet"] = new[] { "AlisaPuppet", "HiroPuppet", "NanokaPuppet" },
+        ["MiriaPuppet"] = new[] { "LeiaPuppet" },   // Leia 需要 Miria「及」Coco 都用過；先打任一張都在推進條件
+        ["CocoPuppet"] = new[] { "LeiaPuppet" },
+    };
+
+    /// <summary>cards 中有另一張人偶以 c 為前置條件、且尚未發光（c 還沒用過）。</summary>
+    static bool PuppetEnables(CardModel c, IEnumerable<CardModel> hand)
+    {
+        if (!PuppetUnlocks.TryGetValue(c.GetType().Name, out var targets)) return false;
+        foreach (var k in hand)
+        {
+            if (k == c || !targets.Contains(k.GetType().Name)) continue;
+            bool g = false;
+            try { g = k.ShouldGlowGold; } catch { }
+            if (!g) return true;
+        }
+        return false;
+    }
+
+    /// <summary>牌組（本場所有牌堆）有把自身減益轉給敵人的牌。</summary>
+    bool debuffPayoff;
+    static readonly HashSet<string> DebuffTransfer = new() { "LuckTransfer" };
+
+    static readonly HashSet<string> MahouCards = new()
+    {
+        "DeathLoop", "GrandHeal", "LiquidManipulation", "SuperPunch", "MemorySharing", "SkyIsland", "Echoes",
+        "GazeGuiding", "HallucinationMagic", "FireJudgementCourt", "Brainwash", "Clairvoyance",
+    };
+
+    static bool Vulnerable(Creature e) => e.Powers.Any(pw => pw.GetType().Name == "VulnerablePower");
+
+    internal static int ThreatOf(Creature e, Player player)
+    {
+        if (e.Monster == null) return 0;
+        int t = 0;
+        foreach (var intent in e.Monster.NextMove.Intents.OfType<AttackIntent>())
+            try { t += intent.GetTotalDamage(new[] { player.Creature }, e); } catch { }
+        return t;
+    }
+
+    /// <summary>Draw piles are visible in game: draw value depends on what is left to draw (draw pile, else discard which reshuffles).</summary>
+    public static bool PileAware;
+    double drawW = double.NaN;
+    double DrawWeight => double.IsNaN(drawW) ? this["w_draw"] : drawW;
+
+    static double PileQuality(PlayerCombatState pcs)
+    {
+        var pile = pcs.DrawPile.Cards.Count > 0 ? pcs.DrawPile.Cards : pcs.DiscardPile.Cards;
+        if (pile.Count == 0) return 0;
+        return pile.Average(c => c.Type is CardType.Status or CardType.Curse ? -0.5 : CardValues.Quality(c));
+    }
+
+    public static int MajokaOf(Player player) =>
+        player.Creature.Powers.FirstOrDefault(p => p.GetType().Name == "MajokaPower")?.Amount ?? 0;
+
+    sealed record Cand(CardModel Card, int Cost, bool X, double Single, double Aoe, double Block, double Other, Creature? Target, int Priority, int Vuln = 0);
+
+    /// <summary>
+    /// 整回合規劃：列舉手牌在能量內的所有組合，模擬「傷害分配 → 擊殺 → 剩餘敵人意圖 − 格擋 = 承受傷害」，
+
+    /// 選總價值最高的組合，再從中挑先打的牌（抽牌／能量 → 能力 → 減益 → 攻擊 → 格擋）。每打一張就重新規劃。
+
+    /// </summary>
+    public (CardModel card, Creature? target)? ChooseCard(Player player, ICombatState combat, int turn, ISet<CardModel> tried)
+    {
+        var pcs = player.PlayerCombatState!;
+        int energy = pcs.Energy;
+        var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
+        int majoka = MajokaOf(player);
+        drawW = PileAware ? this["w_draw"] + this["w_draw_pile"] * (PileQuality(pcs) - 0.8) : double.NaN;
+        debuffPayoff = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => DebuffTransfer.Contains(k.GetType().Name));
+        // 自身減益層數（LuckTransfer 會以 ×4 轉給敵人）
+
+        double selfDebuff = player.Creature.Powers.Where(pw => pw.TypeForCurrentAmount == MegaCrit.Sts2.Core.Entities.Powers.PowerType.Debuff).Sum(pw => (double)Math.Max(0, pw.Amount));
+        var cands = new List<Cand>();
+        double handAtk = RelicRules.Enabled ? pcs.Hand.Cards.Where(k => k.Type == CardType.Attack)
+            .Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k)) : 0;
+        foreach (var c in pcs.Hand.Cards)
+        {
+            if (tried.Contains(c) || !c.CanPlay(out _, out _)) continue;
+            if (Var(c, "HpLoss") >= player.Creature.CurrentHp) continue;
+            // 轉移減益：沒有自身減益時打出無效
+
+            if (this["w_self_debuff"] > 0 && DebuffTransfer.Contains(c.GetType().Name) && selfDebuff <= 0) continue;
+            bool x = c.EnergyCost.CostsX;
+            int cost = x ? energy : Math.Max(0, c.EnergyCost.GetResolved());
+            int hits = Hits(c);
+            double dmg = (Var(c, "Damage") + Var(c, "CalculatedDamage") + Var(c, "ExtraDamage")) * hits;
+            double block = Var(c, "Block") + Var(c, "CalculatedBlock"); block += RelicRules.ExtraBlock(c, player);
+            double other = this["w_quality"] * CardValues.Quality(c) * 0.5 + Features(c, enemies.Count) + CardValues.PlayBias(c);
+            bool aoeFx = false;
+            var rule = CharacterRules.PlayBonus(c, player);
+            other += rule.other;
+            other += EncounterRules.PlayBonus(c, player, combat, this, hits);
+            other += RelicRules.PlayBonus(c, player, combat, this, cost, handAtk);
+            // 連動：卡牌發金光（遊戲標示加成條件成立，例如人偶搭檔已用過、魔女化 100）→ 趁現在打
+
+            bool glow = false;
+            try { glow = c.ShouldGlowGold; } catch { }
+            if (glow) other += this["w_glow"];
+            // 瑪格「世界」（保留）：抽牌堆空時打出即勝利 → 留到那時；條件成立時最優先
+            if (c.GetType().Name == "TheWorld") other += glow ? 100 : -5;
+            other += CocoRules.PlayBonus(c, player, this["w_equip_set"]);
+            // 小牌組：抽到的牌要有能量才能打。打出後還剩能量（或抽牌堆有 0 費牌）時，每張抽牌額外加分，上限為可用能量張數
+            if (this["w_draw_energy"] > 0 && (Var(c, "Cards") is var nd && nd > 0))
+            {
+                int left = energy - cost + (int)Var(c, "Energy");
+                var pile = pcs.DrawPile.Cards.Count > 0 ? pcs.DrawPile.Cards : pcs.DiscardPile.Cards;
+                double zero = pile.Count == 0 ? 0 : pile.Count(k => !k.EnergyCost.CostsX && k.EnergyCost.GetResolved() == 0 && k.Type is not (CardType.Status or CardType.Curse)) / (double)pile.Count;
+                other += this["w_draw_energy"] * Math.Min(nd, Math.Max(0, left) + nd * zero);
+            }
+            if (this["w_self_debuff"] > 0 && DebuffTransfer.Contains(c.GetType().Name))
+                other += this["w_vuln"] * Math.Max(1, Var(c, "Multiplier")) * selfDebuff;
+            // Hanna 人偶先後：手上另一張人偶以此人偶為前置條件且尚未發光 → 先打此人偶
+            bool enabler = this["w_puppet_enabler"] > 0 && PuppetEnables(c, pcs.Hand.Cards);
+            if (enabler) other += this["w_puppet_enabler"];
+            // 未來連動（較少）：受益人偶還在抽牌堆／棄牌堆 → 小加分；當下價值（例如安安的減傷換算格擋）照常另計
+
+            else if (this["w_puppet_future"] > 0 && PuppetEnables(c, pcs.DrawPile.Cards.Concat(pcs.DiscardPile.Cards)))
+                other += this["w_puppet_future"];
+            if (block <= 0) block = rule.block;
+            if (dmg <= 0) dmg = rule.dmg;
+            if (CardEffects.Get(c) is { } fx)
+            {
+                // 變數讀不到的效果改用實測平均
+
+                if (dmg <= 0 && fx.dmg > 0) { dmg = fx.dmg; if (fx.hits > 1.3) { aoeFx = true; dmg = fx.dmg / fx.hits; } }
+                if (block <= 0) block = fx.block;
+                if (Var(c, "Cards") <= 0) other += DrawWeight * fx.draw;
+                if (Var(c, "Energy") <= 0) other += this["w_energy"] * fx.energy;
+                if (Var(c, "HpLoss") <= 0) other += this["w_hploss"] * fx.hpLoss;
+                if (fx.dmg + fx.block + fx.draw + fx.energy < 0.5 && dmg <= 0 && block <= 0) other += DelayedBonus;
+            }
+            else
+            {
+                if (CardEffects.Learning) other += CardEffects.ExploreBonus;
+                if (dmg <= 0 && block <= 0) other += DelayedBonus;
+            }
+            if (c.Type == CardType.Power) other += this["w_power"] * Math.Max(0, 1 - this["power_decay"] * (turn - 1));
+            double mk = Var(c, "MajokaPower");
+            if (majoka < 100 && majoka + mk >= 100) other += this["w_majoka_cross"];
+            // 魔法卡（MajokaPower.mahouCardsMap）效果隨 min(魔女化/100, 1) 放大：層數不足且牌組還有魔女化來源時延後
+
+            if (this["w_mahou_hold"] > 0 && majoka < 100 && MahouCards.Contains(c.GetType().Name)
+                && pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => k != c && Var(k, "MajokaPower") > 0))
+                other -= this["w_mahou_hold"] * (1 - majoka / 100.0);
+            PlayValue(c, player, combat, turn, 0, out var tgt);
+            // 對敵人的減傷（暫時減力量、虛弱）換算成本回合格擋：敵人這回合不攻擊時價值趨近 0，帶消耗的牌自然留到需要時
+            if (this["w_reduce_block"] > 0 && c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies)
+                block += this["w_reduce_block"] * EnemyReduction(c, enemies, player);
+            // 漂浮（FloatingPower）：受到的攻擊傷害 −20%，每層撐一個敵方回合。尚未漂浮 → 本回合威脅 ×20% 換算格擋；其餘層數算未來減傷
+            if (this["w_float"] > 0 && Var(c, "FloatingPower") is var fl && fl > 0)
+            {
+                bool floating = player.Creature.Powers.Any(pw => pw.GetType().Name == "FloatingPower" && pw.Amount > 0);
+                double thr = enemies.Sum(e => ThreatOf(e, player));
+                if (!floating) block += this["w_float"] * 0.2 * thr;
+                other += this["w_float"] * 0.2 * Math.Max(thr, 8) * this["w_hp_taken"] * (fl - (floating ? 0 : 1));
+            }
+            int prio = Var(c, "Cards") > 0 || Var(c, "Energy") > 0 ? 0 : c.Type == CardType.Power ? 1 : dmg == 0 && block == 0 ? 2 : dmg > 0 ? 3 : 4;
+            if (enabler) prio = Math.Min(prio, 1);
+            bool aoe = c.TargetType == TargetType.AllEnemies || aoeFx;
+            // 易傷：0 無、1 單體、2 全體（目標已有易傷則不計）；上易傷的牌先於其他攻擊打出
+            int vuln = 0;
+            if (this["vuln_rule"] > 0 && Var(c, "VulnerablePower") > 0 && c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies)
+            {
+                bool all = c.TargetType == TargetType.AllEnemies;
+                bool already = all ? enemies.All(Vulnerable) : (tgt ?? enemies.FirstOrDefault()) is { } te && Vulnerable(te);
+                if (!already) { vuln = all ? 2 : 1; if (prio >= 2) prio = 2; }
+            }
+            cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, aoe ? dmg : 0, block, other, tgt, prio, vuln));
+        }
+        if (cands.Count == 0) return null;
+        if (cands.Count > 12) cands = cands.OrderByDescending(k => k.Other + k.Single / 10 + k.Aoe / 10 + k.Block / 10).Take(12).ToList();
+
+        double hpFrac = (double)player.Creature.CurrentHp / Math.Max(1, player.Creature.MaxHp);
+        double hpW = this["w_hp_taken"] * (1 + (1 - hpFrac));
+        double lethalHp = player.Creature.CurrentHp;
+        RelicRules.HpModel(player, this, ref hpW, ref lethalHp);
+        var threat = enemies.Select(e => ThreatOf(e, player)).ToArray();
+        bool anyReal = enemies.Any(e => !IsIllusion(e));
+        var ill = enemies.Select(e => this["target_illusion"] > 0 && anyReal && IsIllusion(e) && ThreatOf(e, player) == 0).ToArray();
+        double baseline = Evaluate(new List<Cand>());
+        double bestV = double.NegativeInfinity;
+        List<Cand>? bestSet = null;
+        int n = cands.Count;
+        // Ceremonial Beast 的 Ringing：本回合只能打 1 張牌 → 只評估單張組合
+        bool oneCard = this["ringing_rule"] > 0 && player.Creature.Powers.Any(pw => pw.GetType().Name == "RingingPower");
+        for (int mask = 1; mask < 1 << n; mask++)
+        {
+            if (oneCard && (mask & (mask - 1)) != 0) continue;
+            int cost = 0; bool hasX = false;
+            var set = new List<Cand>();
+            for (int i = 0; i < n; i++)
+                if ((mask & 1 << i) != 0) { set.Add(cands[i]); if (cands[i].X) hasX = true; else cost += cands[i].Cost; }
+            if (cost > energy || hasX && set.Count(k => k.X) > 1) continue;
+            double v = Evaluate(set);
+            if (v > bestV) { bestV = v; bestSet = set; }
+        }
+        if (bestSet == null || bestV <= baseline + 1e-6) return null;
+        var first = bestSet.OrderBy(k => k.X ? 9 : k.Priority).ThenByDescending(k => k.Other).First();
+        return (first.Card, first.Target);
+
+        double Evaluate(List<Cand> set)
+        {
+            double v = set.Sum(k => k.Other);
+            double aoe = set.Sum(k => k.Aoe), single = set.Sum(k => k.Single), block = set.Sum(k => k.Block);
+            // 同組出牌先上易傷：其他攻擊的單體傷害 ×1.5（全體易傷時群傷也 ×1.5）
+
+            if (set.Any(k => k.Vuln > 0))
+            {
+                var vc = set.Where(k => k.Vuln > 0).OrderByDescending(k => k.Vuln).First();
+                single = set.Sum(k => k == vc ? k.Single : k.Single * 1.5);
+                if (vc.Vuln == 2) aoe = set.Sum(k => k == vc ? k.Aoe : k.Aoe * 1.5);
+            }
+            // 擊殺模擬：群傷先套用，單體傷害依「威脅 / 剩餘 HP」高者優先集中
+            var hp = enemies.Select(e => (double)(e.CurrentHp + e.Block) - aoe).ToArray();
+            double dealt = aoe * enemies.Count;
+            var order = Enumerable.Range(0, enemies.Count).Where(i => hp[i] > 0)
+                .OrderBy(i => ill[i] ? 1 : 0).ThenByDescending(i => (threat[i] + 1) / Math.Max(1, hp[i])).ToList();
+            double pool = single;
+            foreach (var i in order)
+            {
+                if (pool <= 0) break;
+                double use = Math.Min(pool, hp[i]);
+                hp[i] -= use; pool -= use; dealt += use;
+            }
+            int kills = 0; double incoming = 0;
+            for (int i = 0; i < enemies.Count; i++)
+            {
+                if (hp[i] <= 0) { kills++; v += this["w_kill"] * ((ill[i] ? 0 : 1) + threat[i] / 10.0); }
+                else incoming += threat[i];
+            }
+            if (enemies.Count > 0 && kills == enemies.Count) return v + 100 + this["w_damage"] * dealt / 10.0; // 本回合結束戰鬥
+            double taken = Math.Max(0, incoming - player.Creature.Block - block);
+            double wasted = Math.Max(0, block - Math.Max(0, incoming - player.Creature.Block));
+            v += this["w_damage"] * dealt / 10.0 - hpW * taken + this["w_block_excess"] * wasted / 10.0;
+            if (taken >= lethalHp) v -= this["plan_lethal_penalty"];
+            return v;
+        }
+    }
+
+    /// <summary>
+    /// 選卡價值：卡牌品質，加上牌組目前缺什麼（格檔密度、傷害密度、群體攻擊、能力牌占比）。
+
+    /// </summary>
+    public double PickValue(CardModel c, Player? player, bool synergy = true)
+    {
+        double q = CardValues.Quality(c);
+        if (player == null || c.Type is CardType.Status or CardType.Curse) return q;
+        var deck = player.Deck.Cards.ToList();
+        int n = Math.Max(1, deck.Count);
+        double blockDen = deck.Sum(k => Var(k, "Block") + Var(k, "CalculatedBlock")) / n;
+        double dmgDen = deck.Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Math.Max(1, Var(k, "Repeat"))) / n;
+        bool hasAoe = deck.Any(k => k.TargetType == TargetType.AllEnemies && Var(k, "Damage") > 0);
+        int powers = deck.Count(k => k.Type == CardType.Power);
+        const double target = 3.0; // 起始牌組約 3 傷害、2.5 格檔／張
+        double cb = Var(c, "Block") + Var(c, "CalculatedBlock");
+        double cd = (Var(c, "Damage") + Var(c, "CalculatedDamage")) * Math.Max(1, Var(c, "Repeat"));
+        if (CardEffects.Get(c) is { } fx) { if (cb <= 0) cb = fx.block; if (cd <= 0) cd = fx.dmg; }
+        if (cb > 0) q += this["w_need_block"] * Math.Min(1, cb / 10) * Math.Max(0, target - blockDen) / target;
+        if (cd > 0) q += this["w_need_damage"] * Math.Min(1, cd / 12) * Math.Max(0, target - dmgDen) / target;
+        if (!hasAoe && c.TargetType == TargetType.AllEnemies && cd > 0) q += this["w_need_aoe"];
+        if (c.Type == CardType.Power && powers + 1 > this["power_cap_frac"] * n) q -= 0.3;
+        q += RelicRules.PickBonus(c, player);
+        if (synergy) q += this["w_archetype"] * Archetype.Bonus(c, player);
+        q += this["w_equip_pick"] * CocoRules.PickBonus(c, player);
+        // 瑪格：集滿其餘 21 種塔羅牌 → 塔羅牌組加入「世界」（抽牌堆空時打出即勝利）。未擁有的塔羅種類加分，越接近集滿越高
+        if (this["w_tarot_collect"] > 0 && IsTarot(c) && c.GetType().Name != "TheWorld")
+        {
+            var owned = deck.Where(IsTarot).Select(k => k.GetType().Name).ToHashSet();
+            if (!owned.Contains(c.GetType().Name) && !owned.Contains("TheWorld"))
+                q += this["w_tarot_collect"] * (0.5 + owned.Count / 21.0);
+        }   // 可可：補齊同系列套裝的部位（也影響拿不拿）   // 只影響「選哪張」，不影響「拿不拿」（門檻判斷傳 synergy: false）
+
+        q += this["w_boss_prep"] * EncounterRules.BossPick(c, player);
+        return q;
+    }
+
+    /// <summary>本回合要用幾瓶藥水：危險或大戰第一回合全用；藥水欄滿了用一瓶（避免新藥水浪費）。</summary>
+    static double PVar(PotionModel p, string key) =>
+        p.DynamicVars.TryGetValue(key, out var v) ? (double)v.BaseValue : 0;
+
+    /// <summary>
+    /// 依當下戰況逐瓶判斷要用哪些藥水（potion_smart=1，所有角色通用）：
+
+    /// 格擋：漏傷 ≥ 藥水格擋 ×0.6；回血：缺血夠多且（血量 &lt; 40% 或本回合手牌攻擊可結束戰鬥）；
+
+    /// 力量：手牌攻擊段數 × 力量 ≥ 8；傷害：可擊殺一隻或大戰；虛弱：敵方預告 ≥ 12；
+
+    /// 其他（抽牌、能量…）：大戰第一回合或危險時。瀕死時全部用掉；欄位滿時用當下價值最高的一瓶。
+
+    /// </summary>
+    public List<PotionModel> SmartPotions(Player player, ICombatState combat, int turn, bool bigFight, ISet<string> never, bool freeOne = false)
+    {
+        var res = new List<PotionModel>();
+        var pots = player.Potions.Where(p => !never.Contains(p.GetType().Name)).ToList();
+        if (pots.Count == 0) return res;
+        var c = player.Creature;
+        int unmet = Math.Max(0, IncomingDamage(player, combat) - c.Block);
+        if (unmet >= this["potion_danger"] * c.CurrentHp) return pots;   // 瀕死：全部用掉
+
+        var hand = player.PlayerCombatState?.Hand.Cards.ToList() ?? new();
+        var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
+        int atkHits = hand.Where(k => k.Type == CardType.Attack).Sum(Hits);
+        double handDmg = hand.Where(k => k.Type == CardType.Attack).Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k));
+        bool finishing = enemies.Count > 0 && enemies.Sum(e => e.CurrentHp + e.Block) <= handDmg;
+        int missing = c.MaxHp - c.CurrentHp;
+        int incoming = IncomingDamage(player, combat);
+
+        double Value(PotionModel p)
+        {
+            string n = p.GetType().Name;
+            double block = PVar(p, "Block"), heal = PVar(p, "Heal"), str = PVar(p, "StrengthPower") + PVar(p, "Strength"),
+                dmg = PVar(p, "Damage"), weak = PVar(p, "WeakPower");
+            if (n.Contains("Flex") && str <= 0) str = 2;
+            // 大戰第一回合：進攻／輔助藥水照舊規則直接用（避免帶著藥水死掉）；只有格擋、回血依狀況
+
+            if (bigFight && turn == 1 && block <= 0 && heal <= 0) return 1;
+            if (block > 0) return unmet > 0 && unmet >= this["potion_block_leak"] * block ? 1 + Math.Min(unmet, block) / 10.0 : 0;
+            if (heal > 0) return missing >= heal * 0.8 && (c.CurrentHp < this["potion_heal_below"] * c.MaxHp || finishing) ? 1 + heal / 10.0 : 0;
+            if (str > 0) return atkHits * str >= 8 ? 1 + atkHits * str / 10.0 : 0;
+            if (dmg > 0) return bigFight || enemies.Any(e => e.CurrentHp + e.Block <= dmg) ? 1 + dmg / 10.0 : 0;
+            if (weak > 0) return incoming >= 12 ? 1 + incoming / 20.0 : 0;
+            return bigFight && turn == 1 ? 1 : 0;                         // 抽牌、能量、未知：沿用大戰第一回合
+        }
+        // 只需騰出一格（即將產生藥水）：用當下價值最高的一瓶
+        if (freeOne) return new List<PotionModel> { pots.OrderByDescending(Value).First() };
+        // 普通戰把藥水留給菁英／Boss：只在欄位滿（下方）或瀕死（上方）時用；大戰才依戰況逐瓶判斷
+        if (bigFight || this["potion_hallway"] > 0)
+            foreach (var p in pots) if (Value(p) > 0) res.Add(p);
+        if (!player.HasOpenPotionSlots && res.Count == 0)               // 欄位滿：用當下價值最高的一瓶，避免新藥水浪費
+            res.Add(pots.OrderByDescending(Value).First());
+        return res;
+    }
+
+    public int PotionsToUse(Player player, ICombatState combat, int turn, bool bigFight)
+    {
+        int unmet = Math.Max(0, IncomingDamage(player, combat) - player.Creature.Block);
+        if ((bigFight && turn == 1) || unmet >= this["potion_danger"] * player.Creature.CurrentHp) return 99;
+        if (PotionLiberal || CharacterRules.PotionEngine(player)) return 1;
+        return player.HasOpenPotionSlots ? 0 : 1;
+    }
+}
+
+/// <summary>所有自動選擇的入口（實作遊戲的 ICardSelector），依 RunSim 設定的情境決定選擇方式。</summary>
+sealed class BotSelector : ICardSelector
+{
+    public enum Ctx { Combat, Reward, Upgrade, Remove, Event }
+    public Ctx Context = Ctx.Combat;
+    public Policy Policy;
+    public Player? Player;
+    public readonly List<string> Picks = new();
+    public readonly List<string> Skips = new();
+
+    public BotSelector(Policy p) => Policy = p;
+
+    /// <summary>卡上的自燃（ShitoCombustDynamicVar）目前倒數；沒有則 null。</summary>
+    static int? CombustLeft(CardModel c)
+    {
+        foreach (var dv in c.DynamicVars.Values)
+            if (dv.GetType().Name == "ShitoCombustDynamicVar" && dv.GetType().GetProperty("CurrentCombust")?.GetValue(dv) is decimal cur)
+                return (int)cur;
+        return null;
+    }
+
+    public Task<IEnumerable<CardModel>> GetSelectedCards(IEnumerable<CardModel> options, int minSelect, int maxSelect)
+    {
+        var list = options.ToList();
+        int n = Math.Clamp(Math.Max(minSelect, Math.Min(maxSelect, 1)), 0, list.Count);
+        var intent = SelectIntent.Current;
+        SelectIntent.Current = SelectIntent.Kind.Other;
+        if (Context == Ctx.Combat && Policy["select_intent"] > 0 && intent != SelectIntent.Kind.Other)
+        {
+            if (intent == SelectIntent.Kind.Upgrade)
+                return Task.FromResult(list.OrderByDescending(CardValues.UpgradePriority).Take(n).ToList().AsEnumerable());
+            // 消耗／捨棄／移除／變化：交出最差的（狀態、詛咒、基本牌優先）；可多選時，額外交出所有負價值牌（狀態／詛咒）
+
+            // 戰鬥中消耗不受「不可移除」限制（例如 Ascender's Bane），狀態／詛咒一律最先交出
+            double Worst(CardModel c) => c.Type is CardType.Status or CardType.Curse ? -10
+                : RelicRules.RemoveScore(c, Player) is var r && r < 50 ? r : CardValues.Quality(c);
+            var worst = list.OrderBy(Worst).ToList();
+            int bad = list.Count(c => c.Type is CardType.Status or CardType.Curse);
+            int k = Math.Clamp(Math.Max(n, Math.Min(maxSelect, bad)), 0, list.Count);
+            return Task.FromResult(worst.Take(k).ToList().AsEnumerable());
+        }
+        // 戰鬥中其他用途（選一張打出／加入手牌／保留／放到牌堆…）：依當下戰況的打出價值 + 品質排序；可多選時選到上限
+        // Hanna：Meruru 人偶從消耗堆取回牌時，敵人要攻擊就取回 Anan 人偶（全體減力量 + 取回回 3 血）
+
+        if (Context == Ctx.Combat && Policy["anan_retrieve"] > 0 && n >= 1 && Player?.Creature.CombatState is { } cs0
+            && list.FirstOrDefault(c => c.GetType().Name == "AnAnPuppet") is { } anan && Policy.IncomingDamage(Player, cs0) > 0)
+            return Task.FromResult(new[] { anan }.Concat(list.Where(c => c != anan).OrderByDescending(CardValues.Quality)).Take(n).ToList().AsEnumerable());
+        bool chooseScreen = SelectIntent.Method == "FromChooseACardScreen";
+        if (Context == Ctx.Combat && Policy["select_play_value"] > 0 && (!chooseScreen || Policy["select_choose_screen"] > 0)
+            && Player?.Creature.CombatState is { } cs && Player.PlayerCombatState is { } pcs)
+        {
+            int unmet = Math.Max(0, Policy.IncomingDamage(Player, cs) - Player.Creature.Block);
+            double Score(CardModel c)
+            {
+                double v = 0.5 * CardValues.Quality(c);
+                try { v += Policy.PlayValue(c, Player, cs, pcs.TurnNumber, unmet, out _); } catch { }
+                // Alisa 的 Ignite：自燃倒數越小越好（歸零即免費自動打出）
+
+                if (CombustLeft(c) is int left) v += 3.0 / Math.Max(1, left);
+                return v;
+            }
+            int m = maxSelect > 1 && maxSelect <= 10 ? Math.Min(maxSelect, list.Count) : n;   // 無上限（例如 999999999）不全選
+            var pick = list.OrderByDescending(Score).Take(Math.Max(n, m)).ToList();
+            if (RunSim.Trace) Console.WriteLine($"      [select] min {minSelect} max {maxSelect} options [{string.Join(", ", list.Select(c => $"{c.GetType().Name} {Score(c):F2}"))}] -> [{string.Join(", ", pick.Select(c => c.GetType().Name))}]");
+            return Task.FromResult(pick.AsEnumerable());
+        }
+        IEnumerable<CardModel> ordered = Context switch
+        {
+            Ctx.Upgrade => list.OrderByDescending(CardValues.UpgradePriority),
+            Ctx.Remove => list.OrderBy(c => RelicRules.RemoveScore(c, Player)),
+            Ctx.Event => list.OrderBy(c => RelicRules.RemoveScore(c, Player)),        // 事件多為移除／變化：交出最差的
+
+            _ => Policy["combat_select_best"] > 0.5 ? list.OrderByDescending(CardValues.Quality) : list.OrderBy(CardValues.Quality),
+        };
+        var res0 = ordered.Take(n).ToList();
+        if (RunSim.Trace && Context == Ctx.Combat) Console.WriteLine($"      [select-old] min {minSelect} max {maxSelect} options [{string.Join(", ", list.Select(c => c.GetType().Name))}] -> [{string.Join(", ", res0.Select(c => c.GetType().Name))}]");
+        return Task.FromResult(res0.AsEnumerable());
+    }
+
+    public CardRewardSelection GetSelectedCardReward(IReadOnlyList<CardCreationResult> options, IReadOnlyList<CardRewardAlternative> alternatives)
+    {
+        int deck = Player?.Deck.Cards.Count ?? 15;
+        double threshold = Policy["pick_threshold"] + Policy["deck_size_penalty"] * Math.Max(0, deck - 12);
+        var best = options.Select(o => o.Card).Where(c => !CardValues.IsExcluded(c)).OrderByDescending(c => Policy.PickValue(c, Player)).FirstOrDefault();
+        if (best != null && Policy.PickValue(best, Player, synergy: false) >= threshold)
+        {
+            Picks.Add(best.GetType().Name);
+            return new CardRewardSelection { card = best };
+        }
+        if (best != null) Skips.Add(string.Join("/", options.Select(o => o.Card.GetType().Name)));
+        return new CardRewardSelection();
+    }
+}
