@@ -57,5 +57,18 @@
   "MANOSABA-LOBBY_SETTINGS.murderous_percent": "殺人衝動の味方ダメージ %",
   "MANOSABA-LOBBY_SETTINGS.random_pool": "ランダム枠のキャラプール",
   "MANOSABA-LOBBY_SETTINGS.random_pool_manosaba_only": "Manosabaのみ",
-  "MANOSABA-LOBBY_SETTINGS.random_pool_all": "全プレイアブル（本編）"
+  "MANOSABA-LOBBY_SETTINGS.random_pool_all": "全プレイアブル（本編）",
+  "MANOSABA-AUTOPILOT_SETTINGS.title": "オート操作",
+  "MANOSABA-AUTOPILOT_ENABLED.title": "オート操作",
+  "MANOSABA-AUTOPILOT_ENABLED.hover.title": "オート操作",
+  "MANOSABA-AUTOPILOT_ENABLED.hover.desc": "シングルプレイ専用。bot が冒険を代行します：カードのプレイ、ポーションの使用、報酬の獲得、ルート選択、イベント、休憩所、ショップ、宝箱まで、すべて通常の画面とアニメーションで行われます。冒険中は左上のボタンでいつでもオン／オフを切り替えられます。Manosaba のキャラクター専用です。",
+  "MANOSABA-AUTOPILOT_ENABLED.buttonOn": "オート操作：オン",
+  "MANOSABA-AUTOPILOT_ENABLED.buttonOff": "オート操作：オフ",
+  "MANOSABA-AUTOPILOT_ENABLED.paused": "オート操作を一時停止しました（エラー）",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.title": "オート操作の間隔",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.title": "操作間隔",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.desc": "オート操作の各アクションの間の待ち時間です。長くすると、カードや選択を一つずつ確認しやすくなります。",
+  "MANOSABA-AUTOPILOT_CAPTURE.button": "この場面を記録",
+  "MANOSABA-AUTOPILOT_CAPTURE.done": "記録しました",
+  "MANOSABA-AUTOPILOT_CAPTURE.failed": "記録に失敗しました"
 }

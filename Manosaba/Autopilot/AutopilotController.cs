@@ -1,0 +1,379 @@
+using Godot;
+using Manosaba.Config;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Logging;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Multiplayer.Game;
+using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.Runs;
+
+namespace Manosaba.Autopilot;
+
+/// <summary>
+/// 遊戲內自動操作（單人模式、Manosaba 模組角色限定）。畫面左上角的按鈕以滑鼠開關，可在冒險中途隨時開啟或暫停。
+/// 每一幀檢查目前狀態（戰鬥回合、最上層畫面、地圖、房間），一次只執行一個步驟，全部透過與玩家相同的 UI 入口
+/// （出牌、點按鈕、選卡），所以動畫、獎勵畫面、地圖移動、商店購買都照真實流程呈現。
+/// 決策與 tools/HeadlessSim 的 bot 共用同一份程式（Policy、BotSelector、Decisions）。
+/// </summary>
+public sealed partial class AutopilotController : Node
+{
+    private static AutopilotController? _instance;
+    private static bool _installPending;
+
+    /// <summary>是否啟用（與設定介面的「自動操作」同一個值）。</summary>
+    public static bool Active
+    {
+        get => ManosabaConfig.AutopilotEnabled;
+        private set => ManosabaConfig.AutopilotEnabled = value;
+    }
+
+    private static int StepDelayMs => (int)Math.Clamp(ManosabaConfig.AutopilotStepDelayMs, 50, 3000);
+
+    private bool _busy;
+    private ulong _cooldownUntil;
+    private ICombatState? _lastCombat;
+    private int _lastTurn;
+
+    private CanvasLayer? _layer;
+    private Button? _toggleButton;
+    private Button? _captureButton;
+    private Label? _statusLabel;
+    private ulong _statusUntil;
+
+    public static void EnsureInstalled()
+    {
+        if (_instance != null && GodotObject.IsInstanceValid(_instance)) return;
+        if (_installPending) return;
+        if (Engine.GetMainLoop() is not SceneTree tree || tree.Root == null) return;
+        _installPending = true;
+        _instance = new AutopilotController { Name = nameof(AutopilotController) };
+        tree.Root.CallDeferred(Node.MethodName.AddChild, _instance);
+    }
+
+    public override void _EnterTree()
+    {
+        if (ReferenceEquals(_instance, this)) _installPending = false;
+    }
+
+    public override void _Ready()
+    {
+        _layer = new CanvasLayer { Layer = 100, Visible = false };
+        AddChild(_layer);
+        var box = new HBoxContainer { Position = new Vector2(20, 96) };
+        box.AddThemeConstantOverride("separation", 8);
+        _layer.AddChild(box);
+
+        _toggleButton = MakeButton();
+        _toggleButton.Pressed += OnTogglePressed;
+        box.AddChild(_toggleButton);
+
+        _captureButton = MakeButton();
+        _captureButton.Pressed += OnCapturePressed;
+        box.AddChild(_captureButton);
+
+        _statusLabel = new Label { Visible = false, VerticalAlignment = VerticalAlignment.Center };
+        _statusLabel.AddThemeFontSizeOverride("font_size", 18);
+        _statusLabel.AddThemeColorOverride("font_color", new Color(1f, 0.85f, 0.35f));
+        _statusLabel.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0));
+        _statusLabel.AddThemeConstantOverride("outline_size", 5);
+        box.AddChild(_statusLabel);
+    }
+
+    private static Button MakeButton()
+    {
+        var b = new Button { FocusMode = Control.FocusModeEnum.None, MouseFilter = Control.MouseFilterEnum.Stop };
+        b.AddThemeFontSizeOverride("font_size", 18);
+        return b;
+    }
+
+    private static string Text(string key, string fallback) =>
+        LocString.GetIfExists("settings_ui", "MANOSABA-" + key)?.GetFormattedText() ?? fallback;
+
+    private void OnTogglePressed()
+    {
+        Active = !Active;
+        // 重新開啟時，目前這個回合也交給 bot
+        _lastCombat = null;
+        _lastTurn = 0;
+        LogDecision(Active ? "== autopilot on" : "== autopilot off");
+    }
+
+    private void OnCapturePressed()
+    {
+        string? path = CaptureCase();
+        ShowStatus(path != null ? Text("AUTOPILOT_CAPTURE.done", "Saved") : Text("AUTOPILOT_CAPTURE.failed", "Save failed"));
+    }
+
+    private void ShowStatus(string text)
+    {
+        if (_statusLabel == null) return;
+        _statusLabel.Text = text;
+        _statusLabel.Visible = true;
+        _statusUntil = Time.GetTicksMsec() + 2500;
+    }
+
+    public override void _Process(double delta)
+    {
+        bool usable = TryGetRun(out var run, out var player);
+        UpdateUi(usable);
+        if (!usable) return;
+        TrackFights(run!, player!);
+        if (!Active || _busy || Time.GetTicksMsec() < _cooldownUntil) return;
+
+        Func<Task>? step;
+        try { step = NextStep(run!, player!); }
+        catch (Exception e) { Fail("plan", e); return; }
+        if (step == null) return;
+        _busy = true;
+        _ = RunStep(step);
+    }
+
+    private void UpdateUi(bool usable)
+    {
+        if (_layer == null) return;
+        _layer.Visible = usable;
+        if (!usable) return;
+        _toggleButton!.Text = Active ? Text("AUTOPILOT_ENABLED.buttonOn", "Auto: ON") : Text("AUTOPILOT_ENABLED.buttonOff", "Auto: OFF");
+        _captureButton!.Text = Text("AUTOPILOT_CAPTURE.button", "Record this step");
+        if (_statusLabel!.Visible && Time.GetTicksMsec() > _statusUntil) _statusLabel.Visible = false;
+    }
+
+    private async Task RunStep(Func<Task> step)
+    {
+        try { await step(); }
+        catch (Exception e) { Fail("step", e); }
+        finally
+        {
+            _busy = false;
+            _cooldownUntil = Time.GetTicksMsec() + (ulong)StepDelayMs;
+        }
+    }
+
+    /// <summary>出錯時暫停自動操作並交還玩家，避免卡住。</summary>
+    private void Fail(string where, Exception e)
+    {
+        Log.Error($"[Manosaba Autopilot] {where} failed, autopilot paused: {e}");
+        LogDecision($"!! {where} failed: {e.GetType().Name}: {e.Message}");
+        Active = false;
+        ShowStatus(Text("AUTOPILOT_ENABLED.paused", "Autopilot paused (error)"));
+    }
+
+    private static bool TryGetRun(out RunState? run, out Player? player)
+    {
+        run = null;
+        player = null;
+        if (!RunManager.Instance.IsInProgress) return false;
+        if (RunManager.Instance.NetService?.Type != NetGameType.Singleplayer) return false;
+        run = RunManager.Instance.DebugOnlyGetState();
+        player = LocalContext.GetMe(run);
+        return run != null && player != null && AutopilotBrain.IsSupported(player);
+    }
+
+    /// <summary>決定下一個步驟；null 表示目前沒有要做的事（等待動畫、等待玩家、或不支援的畫面）。</summary>
+    private Func<Task>? NextStep(RunState run, Player player)
+    {
+        if (AutopilotBrain.BasePolicy is not { } policy) return null;
+        CardValues.Character = player.Character.GetType().Name;
+        if (player.Creature.IsDead) return null;
+
+        var top = TopOverlay();
+        if (CombatManager.Instance.IsInProgress)
+        {
+            if (top != null) return OverlayStep(top, run, player, policy);
+            return CombatStep(run, player, policy);
+        }
+        if (top != null) return OverlayStep(top, run, player, policy);
+        if (MapStep(run, player, policy) is { } map) return map;
+        return RoomStep(run, player, policy);
+    }
+
+    // ───────────── 戰鬥 ─────────────
+
+    private Func<Task>? CombatStep(RunState run, Player player, Policy basePolicy)
+    {
+        var combat = player.Creature.CombatState;
+        var pcs = player.PlayerCombatState;
+        if (combat == null || pcs == null || pcs.Phase != PlayerTurnPhase.Play) return null;
+        if (ReferenceEquals(combat, _lastCombat) && pcs.TurnNumber <= _lastTurn) return null;
+        _lastCombat = combat;
+        _lastTurn = pcs.TurnNumber;
+        return () => PlayTurn(run, player, combat, basePolicy);
+    }
+
+    private static bool StillMyTurn(Player player, int turn) =>
+        Active && CombatManager.Instance.IsInProgress && !player.Creature.IsDead
+        && player.PlayerCombatState is { Phase: PlayerTurnPhase.Play } pcs && pcs.TurnNumber == turn;
+
+    private async Task Pause(int ms) => await ToSignal(GetTree().CreateTimer(ms / 1000.0), SceneTreeTimer.SignalName.Timeout);
+
+    private async Task PlayTurn(RunState run, Player player, ICombatState combat, Policy basePolicy)
+    {
+        int turn = player.PlayerCombatState!.TurnNumber;
+        var roomType = run.CurrentRoom?.RoomType;
+        bool boss = roomType == RoomType.Boss;
+        bool big = boss || roomType == RoomType.Elite;
+        var policy = Policy.Style(basePolicy, CardValues.Character, boss);
+
+        await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+        await Pause(StepDelayMs);
+        if (!StillMyTurn(player, turn)) return;
+        LogDecision($"T{turn} HP {player.Creature.CurrentHp}/{player.Creature.MaxHp} block {player.Creature.Block} energy {player.PlayerCombatState!.Energy} incoming {Policy.IncomingDamage(player, combat)}");
+
+        // 自己回合內出牌引發的選牌（例如「消耗一張手牌」）由 bot 直接決定；回合外與戰鬥後的選擇畫面另由畫面處理照常顯示
+        var selector = new BotSelector(policy) { Player = player, Context = BotSelector.Ctx.Combat };
+        using (CardSelectCmd.PushSelector(selector))
+        {
+            if (player.Potions.Any() && policy["potion_smart"] > 0)
+            {
+                await RelicRules.CraftPotions(player);
+                await UsePotions(player, combat, policy.SmartPotions(player, combat, turn, big, AutopilotBrain.NeverUsePotions), turn);
+            }
+
+            var tried = new HashSet<CardModel>();
+            for (int guard = 0; guard < 40 && StillMyTurn(player, turn); guard++)
+            {
+                var pick = policy.ChooseCard(player, combat, turn, tried);
+                if (pick == null) break;
+                tried.Add(pick.Value.card);
+                // 藥水欄已滿且這張牌會產生藥水：先合成，仍滿就用掉當下價值最高的一瓶
+                if (policy["potion_pre_use"] > 0 && !player.HasOpenPotionSlots && player.Potions.Any() && PotionGen.CardMayProcure(pick.Value.card))
+                {
+                    await RelicRules.CraftPotions(player);
+                    if (!player.HasOpenPotionSlots)
+                        await UsePotions(player, combat, policy.SmartPotions(player, combat, turn, big, AutopilotBrain.NeverUsePotions, freeOne: true), turn);
+                }
+                if (!StillMyTurn(player, turn)) break;
+                if (!pick.Value.card.TryManualPlay(pick.Value.target)) continue;
+                LogDecision($"  play {CardName(pick.Value.card)}{(pick.Value.target != null ? " -> " + pick.Value.target.Monster?.GetType().Name : "")}");
+                await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+                await Pause(StepDelayMs);
+            }
+        }
+
+        if (StillMyTurn(player, turn))
+        {
+            LogDecision("  end turn");
+            PlayerCmd.EndTurn(player, canBackOut: false);
+        }
+    }
+
+    private async Task UsePotions(Player player, ICombatState combat, List<PotionModel> potions, int turn)
+    {
+        foreach (var potion in potions)
+        {
+            if (!StillMyTurn(player, turn)) return;
+            Creature? target = null;
+            if (potion.TargetType == TargetType.AnyEnemy)
+                target = combat.Enemies.Where(e => e.IsAlive).OrderBy(e => e.CurrentHp).FirstOrDefault();
+            else if (potion.TargetType is TargetType.AnyAlly or TargetType.Self or TargetType.AnyPlayer)
+                target = player.Creature;
+            if (potion.TargetType == TargetType.AnyEnemy && target == null) continue;
+            LogDecision($"  potion {potion.GetType().Name}");
+            potion.EnqueueManualUse(target);
+            await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+            await Pause(StepDelayMs);
+        }
+    }
+
+    // ───────────── 本局戰鬥紀錄（路線規劃用） ─────────────
+
+    private RunState? _fightRun;
+    private readonly List<Decisions.Fight> _fights = [];
+    private ICombatState? _fightCombat;
+    private (int act, string type, int hpBefore, int maxHp)? _fightStart;
+
+    /// <summary>記錄本局每場戰鬥的損血（Decisions.PlanPath 以此估計後續戰鬥的損失）。存檔讀檔後從頭累積。</summary>
+    private void TrackFights(RunState run, Player player)
+    {
+        if (!ReferenceEquals(run, _fightRun))
+        {
+            _fightRun = run;
+            _fights.Clear();
+            _fightCombat = null;
+            _fightStart = null;
+            _eventChosen.Clear();
+            _rooms.Clear();
+            _screens.Clear();
+            Decisions.Ascension = run.AscensionLevel;
+            _rng = new System.Random(run.Rng.StringSeed.GetHashCode());
+        }
+        var combat = player.Creature.CombatState;
+        if (CombatManager.Instance.IsInProgress && combat != null && !ReferenceEquals(combat, _fightCombat))
+        {
+            _fightCombat = combat;
+            _fightStart = (run.CurrentActIndex + 1, run.CurrentRoom?.RoomType.ToString() ?? "Monster", player.Creature.CurrentHp, player.Creature.MaxHp);
+        }
+        else if (!CombatManager.Instance.IsInProgress && _fightStart is { } s)
+        {
+            _fights.Add(new Decisions.Fight(s.act, s.type, Math.Max(0, s.hpBefore - player.Creature.CurrentHp) / (double)Math.Max(1, s.maxHp)));
+            LogDecision($"fight done ({s.type}) HP {s.hpBefore} -> {player.Creature.CurrentHp}");
+            _fightStart = null;
+        }
+    }
+
+    // ───────────── 決策紀錄與案例記錄 ─────────────
+
+    private static readonly LinkedList<string> RecentDecisions = new();
+
+    internal static string CardName(CardModel c) => c.GetType().Name + (c.IsUpgraded ? "+" : "");
+
+    internal static void LogDecision(string line)
+    {
+        string stamped = $"{DateTime.Now:HH:mm:ss} {line}";
+        RecentDecisions.AddLast(stamped);
+        while (RecentDecisions.Count > 60) RecentDecisions.RemoveFirst();
+        try
+        {
+            Directory.CreateDirectory(LogDir);
+            File.AppendAllText(Path.Combine(LogDir, "decisions.log"), stamped + System.Environment.NewLine);
+        }
+        catch
+        {
+            // 記錄失敗不影響自動操作
+        }
+    }
+
+    private static string LogDir => Path.Combine(OS.GetUserDataDir(), "manosaba_autopilot");
+
+    /// <summary>「記錄這一步」：把目前局面與最近的 bot 決策寫進 cases.log，方便回報 bot 打得不好的地方。</summary>
+    private static string? CaptureCase()
+    {
+        try
+        {
+            if (!TryGetRun(out var run, out var player)) return null;
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine($"===== {DateTime.Now:yyyy-MM-dd HH:mm:ss} {player!.Character.GetType().Name} A{run!.AscensionLevel} act {run.CurrentActIndex + 1} floor {run.TotalFloor} room {run.CurrentRoom?.RoomType}");
+            sb.AppendLine($"HP {player.Creature.CurrentHp}/{player.Creature.MaxHp} gold {player.Gold}");
+            sb.AppendLine("deck: " + string.Join(", ", player.Deck.Cards.Select(CardName)));
+            sb.AppendLine("relics: " + string.Join(", ", player.Relics.Select(r => r.GetType().Name)));
+            sb.AppendLine("potions: " + string.Join(", ", player.Potions.Select(p => p.GetType().Name)));
+            if (CombatManager.Instance.IsInProgress && player.Creature.CombatState is { } combat && player.PlayerCombatState is { } pcs)
+            {
+                sb.AppendLine($"turn {pcs.TurnNumber} energy {pcs.Energy} block {player.Creature.Block} incoming {Policy.IncomingDamage(player, combat)}");
+                sb.AppendLine("hand: " + string.Join(", ", pcs.Hand.Cards.Select(CardName)));
+                sb.AppendLine("player powers: " + string.Join(", ", player.Creature.Powers.Select(pw => pw.GetType().Name + " " + pw.Amount)));
+                foreach (var e in combat.Enemies.Where(e => e.IsAlive))
+                    sb.AppendLine($"enemy {e.Monster?.GetType().Name} HP {e.CurrentHp}/{e.MaxHp} block {e.Block} intents [{string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))}] powers [{string.Join(", ", e.Powers.Select(pw => pw.GetType().Name + " " + pw.Amount))}]");
+            }
+            if (TopOverlay() is { } top) sb.AppendLine("screen: " + top.GetType().Name);
+            sb.AppendLine("recent decisions:");
+            foreach (var l in RecentDecisions) sb.AppendLine("  " + l);
+            Directory.CreateDirectory(LogDir);
+            string path = Path.Combine(LogDir, "cases.log");
+            File.AppendAllText(path, sb.ToString());
+            Log.Info($"[Manosaba Autopilot] case recorded to {path}");
+            return path;
+        }
+        catch (Exception e)
+        {
+            Log.Error($"[Manosaba Autopilot] capture failed: {e}");
+            return null;
+        }
+    }
+}

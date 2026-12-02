@@ -20,14 +20,23 @@ static class CardValues
     public static void LoadSim(string path)
     {
         if (!File.Exists(path)) return;
-        Sim = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(path)) ?? new();
+        LoadSimJson(File.ReadAllText(path));
         Console.WriteLine($"    sim card values: {Sim.Sum(kv => kv.Value.Count)} entries from {path}");
     }
+
+    public static void LoadSimJson(string json) =>
+        Sim = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(json) ?? new();
 
     public static void Load(string csvPath)
     {
         if (!File.Exists(csvPath)) { Console.WriteLine($"[warn] 找不到 {csvPath}，卡牌先驗一律 1.0"); return; }
-        var lines = File.ReadAllLines(csvPath);
+        LoadCsvLines(File.ReadAllLines(csvPath));
+    }
+
+    /// <summary>以 cards.csv 內容載入（自動戰鬥從 mod 內嵌資源讀取）。</summary>
+    public static void LoadCsvLines(string[] lines)
+    {
+        if (lines.Length == 0) return;
         var header = SplitCsv(lines[0].TrimStart('﻿'));
         int iName = header.IndexOf("name"), iRel = header.IndexOf("relative"), iScore = header.IndexOf("score"), iUpg = header.IndexOf("score_upg");
         foreach (var line in lines.Skip(1))
@@ -120,9 +129,12 @@ static class CardValues
     public static void LoadBias(string path)
     {
         if (!File.Exists(path)) return;
-        Bias = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(path)) ?? new();
+        LoadBiasJson(File.ReadAllText(path));
         Console.WriteLine($"    play bias: {Bias.Sum(kv => kv.Value.Count)} entries from {path}");
     }
+
+    public static void LoadBiasJson(string json) =>
+        Bias = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(json) ?? new();
 
     public static double PlayBias(CardModel c)
     {

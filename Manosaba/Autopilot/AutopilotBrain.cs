@@ -1,0 +1,68 @@
+using System.Reflection;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Logging;
+
+namespace Manosaba.Autopilot;
+
+/// <summary>
+/// 自動戰鬥的決策核心：與 tools/HeadlessSim 共用同一份 bot 程式（Policy、BotSelector、CardValues…，見 Manosaba.csproj 的連結編譯），
+/// 資料（卡牌先驗、模擬品質、出牌傾向、權重）以內嵌資源載入。設定值比照模擬器預設（Program.cs）。
+/// </summary>
+internal static class AutopilotBrain
+{
+    private static Policy? _policy;
+    private static bool _initFailed;
+
+    /// <summary>不可使用的藥水：殺死魔女的藥對 Manosaba 角色使用會立即死亡，只用於合成。</summary>
+    public static readonly HashSet<string> NeverUsePotions = ["Tredecim"];
+
+    public static Policy? BasePolicy
+    {
+        get
+        {
+            if (_policy == null && !_initFailed) Init();
+            return _policy;
+        }
+    }
+
+    private static void Init()
+    {
+        try
+        {
+            if (ReadResource("cards.csv") is { } csv)
+                CardValues.LoadCsvLines(csv.Split('\n').Select(l => l.TrimEnd('\r')).Where(l => l.Length > 0).ToArray());
+            if (ReadResource("card_sim_values.json") is { } sim) CardValues.LoadSimJson(sim);
+            if (ReadResource("play_bias.json") is { } bias) CardValues.LoadBiasJson(bias);
+            _policy = Policy.FromJson(ReadResource("policy.json"));
+            if (ReadResource("elite_risk.json") is { } er)
+                Decisions.EliteRisk = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double[]>>(er);
+            if (ReadResource("event_values.json") is { } evv)
+                Decisions.EventValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(evv);
+
+            // 與模擬器預設一致（tools/HeadlessSim/Program.cs）
+            Policy.PileAware = true;
+            RelicRules.Enabled = true;
+            RelicRules.PuppetRules = true;
+            CardValues.InnateUpgrade = true;
+            EncounterRules.Enabled = true;
+            CardEffects.Enabled = false;   // 只在模擬器學習實測效果
+            SelectIntent.Install();
+        }
+        catch (Exception e)
+        {
+            _initFailed = true;
+            Log.Error($"[Manosaba Autopilot] init failed: {e}");
+        }
+    }
+
+    private static string? ReadResource(string name)
+    {
+        using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("Manosaba.Autopilot." + name);
+        if (s == null) return null;
+        using var r = new StreamReader(s);
+        return r.ReadToEnd();
+    }
+
+    /// <summary>自動戰鬥只支援 Manosaba 模組角色（原版角色不支援）。</summary>
+    public static bool IsSupported(Player player) => player.Character.GetType().Assembly == typeof(Entry).Assembly;
+}

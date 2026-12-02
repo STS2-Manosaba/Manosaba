@@ -57,5 +57,18 @@
   "MANOSABA-LOBBY_SETTINGS.murderous_percent": "杀人冲动友伤 %",
   "MANOSABA-LOBBY_SETTINGS.random_pool": "随机占位角色池",
   "MANOSABA-LOBBY_SETTINGS.random_pool_manosaba_only": "仅 Manosaba 自机",
-  "MANOSABA-LOBBY_SETTINGS.random_pool_all": "全部可选角色（原版）"
+  "MANOSABA-LOBBY_SETTINGS.random_pool_all": "全部可选角色（原版）",
+  "MANOSABA-AUTOPILOT_SETTINGS.title": "自动操作",
+  "MANOSABA-AUTOPILOT_ENABLED.title": "自动操作",
+  "MANOSABA-AUTOPILOT_ENABLED.hover.title": "自动操作",
+  "MANOSABA-AUTOPILOT_ENABLED.hover.desc": "仅限单人模式。由 bot 代为进行冒险：出牌、使用药水、领取奖励、选择路线、事件、休息处、商店与宝箱，全部经由正常的画面与动画呈现。冒险中可随时用左上角的按钮开关。仅支援 Manosaba 角色。",
+  "MANOSABA-AUTOPILOT_ENABLED.buttonOn": "自动操作：开",
+  "MANOSABA-AUTOPILOT_ENABLED.buttonOff": "自动操作：关",
+  "MANOSABA-AUTOPILOT_ENABLED.paused": "自动操作已暂停（发生错误）",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.title": "自动操作间隔",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.title": "操作间隔",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.desc": "自动操作每个动作之间的等待时间。调高可以更容易看清每张牌与每个选择。",
+  "MANOSABA-AUTOPILOT_CAPTURE.button": "记录这一步",
+  "MANOSABA-AUTOPILOT_CAPTURE.done": "已记录",
+  "MANOSABA-AUTOPILOT_CAPTURE.failed": "记录失败"
 }

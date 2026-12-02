@@ -62,6 +62,7 @@ sealed class Policy
         ["w_equip_pick"] = (1.0, 0, 2),     // 可可：選卡時補齊同系列套裝部位的加分上限（0 關閉）
         ["w_tarot_collect"] = (1.0, 0, 3),  // 瑪格：未擁有的塔羅種類選卡加分 × (0.5 + 已擁有種類/21)（0 關閉）
         ["fan_safe_only"] = (1.0, 0, 1),    // 羽扇保留能量換金幣只在「只剩一隻敵人且格擋已足夠」時，並只留到本場剩餘可換次數（0 = 一律）
+        ["w_style"] = (1.0, 0, 1),          // 只打一次（search 0）時套用角色打法偏向（RunSim.Style）；0 = 關
         ["target_illusion"] = (0.0, 0, 1),  // 有其他敵人時，不攻擊不打人的 Illusion 召喚物（會復活）（0 關閉）
         ["w_draw_energy"] = (0.4, 0, 2),    // 抽牌且打出後仍有能量可打抽到的牌時，每張額外加分（0 關閉）；A10 驗證 +0.35±1.01（通關 71→78）
         ["w_float"] = (1.0, 0, 2),      // 漂浮換算格擋／未來減傷的倍率（0 關閉）
@@ -185,13 +186,40 @@ sealed class Policy
 
     public Policy Clone() { var p = new Policy { PotionLiberal = PotionLiberal, DelayedBonus = DelayedBonus }; foreach (var kv in P) p.P[kv.Key] = kv.Value; return p; }
 
-    public static Policy Load(string? path)
+    public static Policy Load(string? path) => FromJson(path != null && File.Exists(path) ? File.ReadAllText(path) : null);
+
+    /// <summary>以 JSON 覆寫預設參數（自動戰鬥從 mod 內嵌資源讀取）。</summary>
+    public static Policy FromJson(string? json)
     {
         var p = new Policy();
-        if (path != null && File.Exists(path))
-            foreach (var kv in JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(path))!)
+        if (!string.IsNullOrWhiteSpace(json))
+            foreach (var kv in JsonSerializer.Deserialize<Dictionary<string, double>>(json)!)
                 if (p.P.ContainsKey(kv.Key)) p.P[kv.Key] = kv.Value;
         return p;
+    }
+
+    /// <summary>決策細節輸出到主控台（模擬器以 SIM_TRACE=1 開啟）。</summary>
+    public static bool Trace = Environment.GetEnvironmentVariable("SIM_TRACE") == "1";
+
+    /// <summary>
+    /// 只打一次（模擬器 search 0／遊戲內自動戰鬥）時套用的角色打法偏向，取自 search 5 各打法勝出比例明顯偏高的角色：
+    /// 佈局（希羅 16%、安安 12%、梅露露 12%，平均 7%）、進攻（雪莉 14.5%，平均 10%），Boss 戰防守（18% vs 普通戰 15%）。
+    /// 強度約為搜尋變體的一半；只調模組角色。w_style = 0 關閉。
+    /// </summary>
+    public static Policy Style(Policy p, string? character, bool boss)
+    {
+        double s = p.P.TryGetValue("w_style", out var ws) ? ws : 1.0;
+        if (s <= 0) return p;
+        var q = p.Clone();
+        switch (character)
+        {
+            case "NikaidoHiro" or "NatsumeAnan" or "HikamiMeruru":
+                q.P["w_power"] = p["w_power"] * (1 + 0.5 * s); q.P["w_majoka"] = p["w_majoka"] * (1 + 0.5 * s); q.DelayedBonus = Math.Max(q.DelayedBonus, 0.5 * s); break;
+            case "TachibanaSherry":
+                q.P["w_hp_taken"] = p["w_hp_taken"] * (1 - 0.3 * s); q.P["w_damage"] = p["w_damage"] * (1 + 0.25 * s); break;
+        }
+        if (boss) q.P["w_hp_taken"] = q.P["w_hp_taken"] * (1 + 0.3 * s);
+        return q;
     }
 
     public void Save(string path) =>
@@ -764,7 +792,7 @@ sealed class BotSelector : ICardSelector
             }
             int m = maxSelect > 1 && maxSelect <= 10 ? Math.Min(maxSelect, list.Count) : n;   // 無上限（例如 999999999）不全選
             var pick = list.OrderByDescending(Score).Take(Math.Max(n, m)).ToList();
-            if (RunSim.Trace) Console.WriteLine($"      [select] min {minSelect} max {maxSelect} options [{string.Join(", ", list.Select(c => $"{c.GetType().Name} {Score(c):F2}"))}] -> [{string.Join(", ", pick.Select(c => c.GetType().Name))}]");
+            if (Policy.Trace) Console.WriteLine($"      [select] min {minSelect} max {maxSelect} options [{string.Join(", ", list.Select(c => $"{c.GetType().Name} {Score(c):F2}"))}] -> [{string.Join(", ", pick.Select(c => c.GetType().Name))}]");
             return Task.FromResult(pick.AsEnumerable());
         }
         IEnumerable<CardModel> ordered = Context switch
@@ -776,7 +804,7 @@ sealed class BotSelector : ICardSelector
             _ => Policy["combat_select_best"] > 0.5 ? list.OrderByDescending(CardValues.Quality) : list.OrderBy(CardValues.Quality),
         };
         var res0 = ordered.Take(n).ToList();
-        if (RunSim.Trace && Context == Ctx.Combat) Console.WriteLine($"      [select-old] min {minSelect} max {maxSelect} options [{string.Join(", ", list.Select(c => c.GetType().Name))}] -> [{string.Join(", ", res0.Select(c => c.GetType().Name))}]");
+        if (Policy.Trace && Context == Ctx.Combat) Console.WriteLine($"      [select-old] min {minSelect} max {maxSelect} options [{string.Join(", ", list.Select(c => c.GetType().Name))}] -> [{string.Join(", ", res0.Select(c => c.GetType().Name))}]");
         return Task.FromResult(res0.AsEnumerable());
     }
 

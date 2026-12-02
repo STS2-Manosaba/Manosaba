@@ -83,6 +83,7 @@ public class Entry
         // Must run even when PatchAll fails — Godot scenes reference scripts from this assembly.
         ScriptManagerBridge.LookupScriptsInAssembly(typeof(Entry).Assembly);
         PerfectGuardInputTracker.EnsureInstalled();
+        Manosaba.Autopilot.AutopilotController.EnsureInstalled();
         CharacterSfxRegistry.Register(TachibanaSherry.CharacterId, SherrySfx.Instance);
         CharacterSfxRegistry.Register(SaekiMiria.CharacterId, SaekiMiriaSfx.Instance);
         CharacterSfxRegistry.Register(HasumiLeia.CharacterId, HasumiLeiaSfx.Instance);

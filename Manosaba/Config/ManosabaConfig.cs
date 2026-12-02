@@ -95,6 +95,14 @@ public sealed class ManosabaConfig : SimpleModConfig
     [ConfigHoverTip]
     public static ManosabaFxPlayMode DieVictoryBgmFrequency { get; set; } = ManosabaFxPlayMode.EveryTime;
 
+    [ConfigSection("AutopilotSettings")]
+    [ConfigHoverTip]
+    public static bool AutopilotEnabled { get; set; } = false;
+
+    [ConfigSlider(100, 1500, 50, Format = "{0:0} ms")]
+    [ConfigHoverTip]
+    public static double AutopilotStepDelayMs { get; set; } = 400d;
+
     public static float GetManosabaSfxVolume()
     {
         return (float)Math.Clamp(ManosabaSfxVolumePercent / 100d, 0d, 1d);

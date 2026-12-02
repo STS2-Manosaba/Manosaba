@@ -57,5 +57,18 @@
   "MANOSABA-LOBBY_SETTINGS.murderous_percent": "Murderous Impulse ally dmg %",
   "MANOSABA-LOBBY_SETTINGS.random_pool": "Random slot pool",
   "MANOSABA-LOBBY_SETTINGS.random_pool_manosaba_only": "Manosaba only",
-  "MANOSABA-LOBBY_SETTINGS.random_pool_all": "All characters (vanilla)"
+  "MANOSABA-LOBBY_SETTINGS.random_pool_all": "All characters (vanilla)",
+  "MANOSABA-AUTOPILOT_SETTINGS.title": "Autopilot",
+  "MANOSABA-AUTOPILOT_ENABLED.title": "Autopilot",
+  "MANOSABA-AUTOPILOT_ENABLED.hover.title": "Autopilot",
+  "MANOSABA-AUTOPILOT_ENABLED.hover.desc": "Single player only. The bot plays the run for you: cards, potions, rewards, map route, events, rest sites, shops and chests, all through the normal screens and animations. Use the button at the top left during a run to turn it on or off at any time. Manosaba characters only.",
+  "MANOSABA-AUTOPILOT_ENABLED.buttonOn": "Autopilot: ON",
+  "MANOSABA-AUTOPILOT_ENABLED.buttonOff": "Autopilot: OFF",
+  "MANOSABA-AUTOPILOT_ENABLED.paused": "Autopilot paused (error)",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.title": "Autopilot Step Delay",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.title": "Step Delay",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.desc": "Wait time between autopilot actions. Raise it to follow each card and choice more easily.",
+  "MANOSABA-AUTOPILOT_CAPTURE.button": "Record this step",
+  "MANOSABA-AUTOPILOT_CAPTURE.done": "Recorded",
+  "MANOSABA-AUTOPILOT_CAPTURE.failed": "Record failed"
 }

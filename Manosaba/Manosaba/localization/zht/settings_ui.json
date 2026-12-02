@@ -57,5 +57,18 @@
   "MANOSABA-LOBBY_SETTINGS.murderous_percent": "殺人衝動友傷 %",
   "MANOSABA-LOBBY_SETTINGS.random_pool": "隨機占位角色池",
   "MANOSABA-LOBBY_SETTINGS.random_pool_manosaba_only": "僅 Manosaba 自機",
-  "MANOSABA-LOBBY_SETTINGS.random_pool_all": "全部可選角色（原版）"
+  "MANOSABA-LOBBY_SETTINGS.random_pool_all": "全部可選角色（原版）",
+  "MANOSABA-AUTOPILOT_SETTINGS.title": "自動操作",
+  "MANOSABA-AUTOPILOT_ENABLED.title": "自動操作",
+  "MANOSABA-AUTOPILOT_ENABLED.hover.title": "自動操作",
+  "MANOSABA-AUTOPILOT_ENABLED.hover.desc": "僅限單人模式。由 bot 代為進行冒險：出牌、使用藥水、領取獎勵、選擇路線、事件、休息處、商店與寶箱，全部經由正常的畫面與動畫呈現。冒險中可隨時用左上角的按鈕開關。僅支援 Manosaba 角色。",
+  "MANOSABA-AUTOPILOT_ENABLED.buttonOn": "自動操作：開",
+  "MANOSABA-AUTOPILOT_ENABLED.buttonOff": "自動操作：關",
+  "MANOSABA-AUTOPILOT_ENABLED.paused": "自動操作已暫停（發生錯誤）",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.title": "自動操作間隔",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.title": "操作間隔",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.desc": "自動操作每個動作之間的等待時間。調高可以更容易看清每張牌與每個選擇。",
+  "MANOSABA-AUTOPILOT_CAPTURE.button": "記錄這一步",
+  "MANOSABA-AUTOPILOT_CAPTURE.done": "已記錄",
+  "MANOSABA-AUTOPILOT_CAPTURE.failed": "記錄失敗"
 }

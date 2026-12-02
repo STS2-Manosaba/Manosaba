@@ -57,5 +57,18 @@
   "MANOSABA-LOBBY_SETTINGS.murderous_percent": "살인 충동 아군 피해 %",
   "MANOSABA-LOBBY_SETTINGS.random_pool": "랜덤 슬롯 캐릭터 풀",
   "MANOSABA-LOBBY_SETTINGS.random_pool_manosaba_only": "마법소녀의 마녀재판만",
-  "MANOSABA-LOBBY_SETTINGS.random_pool_all": "전체 플레이 가능 (본편)"
+  "MANOSABA-LOBBY_SETTINGS.random_pool_all": "전체 플레이 가능 (본편)",
+  "MANOSABA-AUTOPILOT_SETTINGS.title": "자동 조작",
+  "MANOSABA-AUTOPILOT_ENABLED.title": "자동 조작",
+  "MANOSABA-AUTOPILOT_ENABLED.hover.title": "자동 조작",
+  "MANOSABA-AUTOPILOT_ENABLED.hover.desc": "싱글 플레이 전용입니다. bot이 모험을 대신 진행합니다. 카드 사용, 포션 사용, 보상 획득, 경로 선택, 이벤트, 휴식처, 상점, 보물상자까지 모두 일반 화면과 애니메이션으로 진행됩니다. 모험 중 왼쪽 위 버튼으로 언제든지 켜고 끌 수 있습니다. 마법소녀의 마녀재판 캐릭터 전용입니다.",
+  "MANOSABA-AUTOPILOT_ENABLED.buttonOn": "자동 조작: 켜짐",
+  "MANOSABA-AUTOPILOT_ENABLED.buttonOff": "자동 조작: 꺼짐",
+  "MANOSABA-AUTOPILOT_ENABLED.paused": "자동 조작 일시 정지 (오류 발생)",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.title": "자동 조작 간격",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.title": "조작 간격",
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.desc": "자동 조작의 각 동작 사이 대기 시간입니다. 늘리면 카드와 선택을 하나씩 확인하기 쉬워집니다.",
+  "MANOSABA-AUTOPILOT_CAPTURE.button": "이 장면 기록",
+  "MANOSABA-AUTOPILOT_CAPTURE.done": "기록했습니다",
+  "MANOSABA-AUTOPILOT_CAPTURE.failed": "기록 실패"
 }

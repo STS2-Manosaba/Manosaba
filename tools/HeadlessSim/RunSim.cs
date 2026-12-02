@@ -52,9 +52,9 @@ static class RunSim
     static readonly MethodInfo CreateRoom = AccessTools.Method(typeof(RunManager), "CreateRoom");
 
     public static bool Verbose;
-    public static bool Trace = Environment.GetEnvironmentVariable("SIM_TRACE") == "1";
+    public static bool Trace => Policy.Trace;
     public static int MaxActs = 99;
-    public static int Ascension;
+    public static int Ascension { get => Decisions.Ascension; set => Decisions.Ascension = value; }
 
     public static async Task<RunResult> Run(string character, string seed, Policy policy, IEnumerable<string>? extraDeck = null)
     {
@@ -314,10 +314,10 @@ static class RunSim
     /// <summary>驗證用：菁英預估損失下限 0.35（--elite-min）。</summary>
     public static bool RoomSnapshots, BossTrace;
     public static bool FinalizeRelics = true;
-    public static bool EliteMin;
+    public static bool EliteMin { get => Decisions.EliteMin; set => Decisions.EliteMin = value; }
     /// <summary>"角色|難度(0/10)|幕" → [菁英平均損失 HP 比例, 菁英戰死亡率]；--no-elite-risk 時為 null。</summary>
-    public static Dictionary<string, double[]>? EliteRisk;
-    public static bool DeckStrength = false;   // --deck-strength 開；A10 驗證 −2.17±0.80
+    public static Dictionary<string, double[]>? EliteRisk { get => Decisions.EliteRisk; set => Decisions.EliteRisk = value; }
+    public static bool DeckStrength { get => Decisions.DeckStrength; set => Decisions.DeckStrength = value; }   // --deck-strength 開；A10 驗證 −2.17±0.80
     /// <summary>目前房間的下一步是 Boss（休息點據此決定回血）。</summary>
     static bool PreBoss;
 
@@ -328,58 +328,8 @@ static class RunSim
     static MapPoint? PlanPath(List<MapPoint> kids, Player player, Policy p, RunResult res, int act)
     {
         double max = player.Creature.MaxHp;
-        var mons = res.Rooms.Where(r => r.Act == act + 1 && r.Type == "Monster").Select(r => Math.Max(0, r.HpBefore - r.HpAfter) / max).ToList();
-        double prior = p["pp_monster_loss"];
-        // 角色專屬路線：先驗改用本角色本幕的典型普通戰損失（起始牌組弱的角色一開局就偏向事件／商店／營火）
-        if (p["pp_char_prior"] > 0 && EliteRisk != null
-            && EliteRisk.TryGetValue($"{res.Character}|{(Ascension >= 5 ? 10 : 0)}|{act + 1}", out var erp) && erp.Length > 2 && erp[2] > 0)
-            prior = erp[2];
-        double L = (mons.Sum() + prior * 2) / (mons.Count + 2);
-        var els = res.Rooms.Where(r => r.Act == act + 1 && r.Type == "Elite").Select(r => Math.Max(0, r.HpBefore - r.HpAfter) / max).ToList();
-        double LE = Math.Max(EliteMin ? 0.35 : p["pp_elite_min"], (els.Sum() + L * p["pp_elite_mult"] * 2) / (els.Count + 2));
-        // 依角色 × 難度 × 幕的實測菁英風險（elite_risk.py 由完整跑局產生）：損失取較大者，死亡率另計懲罰
-        double eliteDeath = 0;
-        if (EliteRisk != null && EliteRisk.TryGetValue($"{res.Character}|{(Ascension >= 5 ? 10 : 0)}|{act + 1}", out var er))
-        {
-            // 牌組強度修正（--no-deck-strength 關）：本局普通戰實測損失 ÷ 該角色典型損失，至少 2 場才算；強牌組降低菁英風險、弱牌組提高
-            double f = 1;
-            if (DeckStrength && er.Length > 2 && er[2] > 0 && mons.Count >= 2)
-                f = Math.Clamp((mons.Sum() + er[2] * 2) / (mons.Count + 2) / er[2], 0.4, 2.0);
-            LE = Math.Max(LE, er[0] * f);
-            eliteDeath = Math.Min(1, er[1] * f);
-        }
-
-        double Fight(double hp, double loss, ref double v)
-        {
-            if (hp < p["pp_danger"]) v -= p["pp_danger_pen"] * (p["pp_danger"] - hp) / p["pp_danger"];
-            return hp - loss;
-        }
-        int n = 0;
-        // 本幕已打的菁英數：牌組強度代理，影響 Boss 死亡率
-        int elites0 = els.Count;
-        // Boss 死亡風險：base × decay^菁英數 × (1.5 − 入場 HP)，乘上懲罰（pp_boss_death_pen=0 關閉）
-        double BossDeathPen(int ne, double hp) =>
-            p["pp_boss_death_pen"] * p["pp_boss_death_base"] * Math.Pow(p["pp_boss_elite_decay"], ne) * (1.5 - Math.Clamp(hp, 0, 1));
-        double Best(MapPoint m, double hp, double gold, int ne)
-        {
-            if (++n > 200000) return 0;
-            double v = 0;
-            switch (m.PointType)
-            {
-                case MapPointType.Monster: hp = Fight(hp, L, ref v); v += p["pp_v_card"]; gold += 15; break;
-                case MapPointType.Elite: ne++; v -= eliteDeath * p["pp_elite_death_pen"] * (1.5 - Math.Min(1, hp)); hp = Fight(hp, LE, ref v); v += p["pp_v_relic"] + p["pp_v_card"]; gold += 30; break;
-                case MapPointType.Unknown: hp = Fight(hp, L * p["pp_unknown_fight"], ref v); v += p["pp_v_unknown"]; break;
-                case MapPointType.RestSite: if (hp < p["rest_heal_below"] + 0.1) hp = Math.Min(1, hp + 0.3); else v += p["pp_v_upgrade"]; break;
-                case MapPointType.Shop: v += p["pp_v_gold"] * gold; gold = 0; break;
-                case MapPointType.Treasure: v += p["pp_v_relic"]; break;
-                case MapPointType.Boss: return hp <= 0 ? -100 : p["pp_w_hp_end"] * hp - BossDeathPen(ne, hp);
-            }
-            if (hp <= 0) return -100 + v;
-            if (m.Children.Count == 0) return v + p["pp_w_hp_end"] * hp - BossDeathPen(ne, hp);
-            return v + m.Children.Max(c => Best(c, hp, gold, ne));
-        }
-        double hp0 = player.Creature.CurrentHp / max;
-        return kids.OrderByDescending(k => Best(k, hp0, player.Gold, elites0)).ThenBy(k => k.coord.col).First();
+        var fights = res.Rooms.Select(r => new Decisions.Fight(r.Act, r.Type, Math.Max(0, r.HpBefore - r.HpAfter) / max)).ToList();
+        return Decisions.PlanPath(kids, player, p, fights, res.Character, act);
     }
 
     static MapPoint? ChoosePath(MapPoint from, Player player, Policy p, System.Random rng, RunResult res, int act)
@@ -460,6 +410,7 @@ static class RunSim
         sel.Context = BotSelector.Ctx.Combat;
         bool big = room.RoomType is RoomType.Elite or RoomType.Boss;
         BigFight = big;
+        if (SearchVariants == 0) policy = Policy.Style(policy, CardValues.Character, room.RoomType == RoomType.Boss);
         int turns = 0;
         var tl = BossTrace ? new List<string>() : null;   // Boss 戰全部保留；其他戰鬥只在死亡時保留
         if (tl != null) log.TurnLog = tl;
@@ -590,12 +541,8 @@ static class RunSim
 
     // ───────────── 其他房間 ─────────────
 
-    /// <summary>選了之後會開戰的事件選項（直接 FIGHT，或像 DENSE_VEGETATION 的 REST 先回血再強制開戰）。</summary>
-    static bool LeadsToFight(string ev, string key) =>
-        key.EndsWith(".FIGHT") || ev == "DENSE_VEGETATION" && key.EndsWith(".REST");
-
     /// <summary>事件選項學習值（output/event_values.json，--event-values 開啟）。</summary>
-    public static Dictionary<string, double>? EventValues;
+    public static Dictionary<string, double>? EventValues { get => Decisions.EventValues; set => Decisions.EventValues = value; }
 
     static async Task Event(RunState run, Player player, EventRoom room, Policy policy0, BotSelector sel, RunResult res, RoomLog log, System.Random rng)
     {
@@ -620,36 +567,9 @@ static class RunSim
         var failed = new HashSet<string>();
         for (int i = 0; i < 20 && !ev.IsFinished && !player.Creature.IsDead; i++)
         {
-            var opts = ev.CurrentOptions.Where(o => !o.IsLocked && !failed.Contains(o.TextKey)).ToList();
-            var safe = opts.Where(o => o.WillKillPlayer == null || !o.WillKillPlayer(player)).ToList();
-            if (safe.Count > 0) opts = safe;
-            if (opts.Count == 0) break;
-            // 事件戰鬥選項（*.FIGHT）視同菁英：血量不足或本角色本幕菁英死亡率高時改選其他選項
-            if (CombatEvents && opts.Count > 1)
-            {
-                double hpFrac = (double)player.Creature.CurrentHp / player.Creature.MaxHp;
-                double death = EliteRisk != null && EliteRisk.TryGetValue($"{res.Character}|{(Ascension >= 5 ? 10 : 0)}|{run.CurrentActIndex + 1}", out var er) ? er[1] : 0.1;
-                if (hpFrac < policy0["ev_fight_hp_min"] || death > policy0["ev_fight_death_max"])
-                {
-                    var noFight = opts.Where(o => !o.TextKey.EndsWith(".FIGHT")).ToList();
-                    if (noFight.Count > 0) opts = noFight;
-                }
-            }
-            var opt = opts[rng.Next(opts.Count)];
-            if (EventValues != null && i == 0)
-            {
-                // 學到的選項價值（event_values.py）：只在本事件有任何選項上榜時使用，未上榜選項視為 0
-                var known = opts.Select(o => (o, v: EventValues.TryGetValue(ev.Id.Entry + "|" + o.TextKey.Split('.').Last(), out var x) ? (double?)x : null)).ToList();
-                // 會接著強制開戰的選項（*.FIGHT、DENSE_VEGETATION 的 REST）：學到的價值是全角色平均，
-                // 依本角色本幕典型普通戰損失（elite_risk 第三欄）扣分 → 起始牌組弱的角色避開
-                if (policy0["ev_fight_char_w"] > 0 && EliteRisk != null
-                    && EliteRisk.TryGetValue($"{res.Character}|{(Ascension >= 5 ? 10 : 0)}|{run.CurrentActIndex + 1}", out var er2) && er2.Length > 2)
-                {
-                    double pen = policy0["ev_fight_char_w"] * Math.Max(0, er2[2] - 0.06) / 0.06;
-                    known = known.Select(k => (k.o, k.v is { } v && LeadsToFight(ev.Id.Entry, k.o.TextKey) ? v - pen : k.v)).ToList();
-                }
-                if (known.Any(k => k.v != null)) opt = known.OrderByDescending(k => k.v ?? 0).First().o;
-            }
+            var opt = Decisions.EventPick(ev.Id.Entry, ev.CurrentOptions.Where(o => !o.IsLocked && !failed.Contains(o.TextKey)).ToList(),
+                player, policy0, res.Character, run.CurrentActIndex, i == 0, rng, CombatEvents);
+            if (opt == null) break;
             chosen.Add(opt.TextKey);
             if (!CombatEvents) { await opt.Chosen(); }
             else
@@ -686,14 +606,7 @@ static class RunSim
     {
         await Hook.AfterRoomEntered(run, room);
         var opts = RestSiteOption.Generate(player);
-        double hpFrac = (double)player.Creature.CurrentHp / player.Creature.MaxHp;
-        bool canUpgrade = player.Deck.Cards.Any(c => c.IsUpgradable);
-        double healBelow = PathPlan && PreBoss ? Math.Max(p["rest_heal_below"], 0.8) : p["rest_heal_below"];
-        healBelow = RelicRules.HealBelow(player, healBelow, PreBoss);
-        RestSiteOption? pick = hpFrac < healBelow || !canUpgrade
-            ? opts.OfType<HealRestSiteOption>().FirstOrDefault()
-            : opts.OfType<SmithRestSiteOption>().FirstOrDefault();
-        pick ??= opts.FirstOrDefault();
+        var pick = Decisions.RestPick(opts, player, p, PreBoss, PathPlan);
         if (pick == null) return;
         sel.Context = pick is SmithRestSiteOption ? BotSelector.Ctx.Upgrade : BotSelector.Ctx.Event;
         log.Detail = pick.GetType().Name.Replace("RestSiteOption", "");
@@ -710,38 +623,13 @@ static class RunSim
     /// </summary>
     static async Task ShopPlan(Player player, MerchantInventory inv, Policy p, BotSelector sel, List<string> bought)
     {
-        int deck = player.Deck.Cards.Count;
-        double threshold = p["pick_threshold"] + p["deck_size_penalty"] * Math.Max(0, deck - 12);
-        var items = new List<(MerchantEntry e, double v, BotSelector.Ctx ctx, string name)>();
-        if (inv.CardRemovalEntry is { } rem && player.Deck.Cards.Any(c => RelicRules.RemoveScore(c, player) < 0.7))
-            items.Add((rem, p["shop_remove_value"] * (RelicRules.Enabled && !RelicRules.OldRemove && player.Deck.Cards.Any(k => k.Type == CardType.Curse && k.IsRemovable) ? 2 : 1), BotSelector.Ctx.Remove, "remove"));
-        foreach (var ce in inv.CardEntries.Where(e => e.CreationResult != null && !CardValues.IsExcluded(e.CreationResult.Card)))
+        foreach (var (e, ctx, name) in Decisions.ShopPlan(player, inv, p))
         {
-            double q = p.PickValue(ce.CreationResult!.Card, player, synergy: false) - threshold;
-            if (q > 0) items.Add((ce, q, BotSelector.Ctx.Reward, ce.CreationResult.Card.GetType().Name));
-        }
-        foreach (var re in inv.RelicEntries.Where(e => e.Model != null))
-            items.Add((re, p["shop_relic_value"], BotSelector.Ctx.Reward, re.Model!.GetType().Name));
-        int freeSlots = player.MaxPotionCount - player.Potions.Count();
-        foreach (var pe in inv.PotionEntries.Where(e => e.Model != null).Take(Math.Max(0, freeSlots)))
-            items.Add((pe, p["shop_potion_value"], BotSelector.Ctx.Reward, pe.Model!.GetType().Name));
-        items = items.OrderByDescending(x => x.v).Take(14).ToList();
-        int gold = player.Gold, bestMask = 0;
-        double bestV = 0;
-        for (int mask = 1; mask < 1 << items.Count; mask++)
-        {
-            int cost = 0; double v = 0;
-            for (int i = 0; i < items.Count; i++) if ((mask >> i & 1) != 0) { cost += items[i].e.Cost; v += items[i].v; }
-            if (cost <= gold && v - RelicRules.SpendCost(player, cost, p) > bestV + 1e-9) { bestV = v - RelicRules.SpendCost(player, cost, p); bestMask = mask; }
-        }
-        // 先買移除（價格會隨次數上漲，且不影響其他項目），再依價值由高到低買
-        foreach (var i in Enumerable.Range(0, items.Count).Where(i => (bestMask >> i & 1) != 0).OrderBy(i => items[i].name == "remove" ? 0 : 1).ThenByDescending(i => items[i].v))
-        {
-            if (!items[i].e.EnoughGold) continue;
-            sel.Context = items[i].ctx;
-            if (!await items[i].e.OnTryPurchaseWrapper(inv)) continue;
+            if (!e.EnoughGold) continue;
+            sel.Context = ctx;
+            if (!await e.OnTryPurchaseWrapper(inv)) continue;
             await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
-            bought.Add(items[i].name);
+            bought.Add(name);
         }
     }
 
