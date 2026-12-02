@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Entities.Potions;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Merchant;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -20,6 +22,20 @@ static class Decisions
     public static Dictionary<string, double[]>? EliteRisk;
     /// <summary>事件選項學習值（event_values.json）。</summary>
     public static Dictionary<string, double>? EventValues;
+    /// <summary>Relic values learned from logged runs (relic_values.json, score delta).</summary>
+    public static Dictionary<string, double>? RelicValues;
+
+    /// <summary>Shop/selection relic value: base shop_relic_value plus learned delta (relic_learn_w per 5 score points).</summary>
+    public static double RelicValue(RelicModel r, Policy p)
+    {
+        double v = p["shop_relic_value"];
+        if (RelicValues != null && RelicValues.TryGetValue(r.GetType().Name, out var d)) v += p["relic_learn_w"] * d / 5;
+        return v;
+    }
+
+    /// <summary>Shop potion value: base shop_potion_value scaled by rarity when potion_rarity is on.</summary>
+    public static double PotionValue(PotionModel m, Policy p) =>
+        p["shop_potion_value"] * (p["potion_rarity"] > 0 ? m.Rarity switch { PotionRarity.Rare => 1.8, PotionRarity.Uncommon => 1.35, _ => 1.0 } : 1.0);
     /// <summary>--elite-min：菁英損失下限 0.35。</summary>
     public static bool EliteMin;
     /// <summary>--deck-strength（A10 驗證 −2.17±0.80，預設關）。</summary>
@@ -107,8 +123,7 @@ static class Decisions
     /// </summary>
     public static List<(MerchantEntry e, BotSelector.Ctx ctx, string name)> ShopPlan(Player player, MerchantInventory inv, Policy p)
     {
-        int deck = player.Deck.Cards.Count;
-        double threshold = p["pick_threshold"] + p["deck_size_penalty"] * Math.Max(0, deck - 12);
+        double threshold = p.PickThreshold(player);
         var items = new List<(MerchantEntry e, double v, BotSelector.Ctx ctx, string name)>();
         if (inv.CardRemovalEntry is { } rem && player.Deck.Cards.Any(c => RelicRules.RemoveScore(c, player) < 0.7))
             items.Add((rem, p["shop_remove_value"] * (RelicRules.Enabled && !RelicRules.OldRemove && player.Deck.Cards.Any(k => k.Type == CardType.Curse && k.IsRemovable) ? 2 : 1), BotSelector.Ctx.Remove, "remove"));
@@ -118,11 +133,11 @@ static class Decisions
             if (q > 0) items.Add((ce, q, BotSelector.Ctx.Reward, ce.CreationResult.Card.GetType().Name));
         }
         foreach (var re in inv.RelicEntries.Where(e => e.Model != null))
-            items.Add((re, p["shop_relic_value"], BotSelector.Ctx.Reward, re.Model!.GetType().Name));
+            items.Add((re, RelicValue(re.Model!, p), BotSelector.Ctx.Reward, re.Model!.GetType().Name));
         int freeSlots = player.MaxPotionCount - player.Potions.Count();
-        foreach (var pe in inv.PotionEntries.Where(e => e.Model != null).Take(Math.Max(0, freeSlots)))
-            items.Add((pe, p["shop_potion_value"], BotSelector.Ctx.Reward, pe.Model!.GetType().Name));
-        items = items.OrderByDescending(x => x.v).Take(14).ToList();
+        foreach (var pe in inv.PotionEntries.Where(e => e.Model != null).OrderByDescending(e => PotionValue(e.Model!, p)).Take(Math.Max(0, freeSlots)))
+            items.Add((pe, PotionValue(pe.Model!, p), BotSelector.Ctx.Reward, pe.Model!.GetType().Name));
+        items = items.Where(x => x.v > 0).OrderByDescending(x => x.v).Take(14).ToList();
         int gold = player.Gold, bestMask = 0;
         double bestV = 0;
         for (int mask = 1; mask < 1 << items.Count; mask++)

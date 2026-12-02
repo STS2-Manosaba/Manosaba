@@ -61,7 +61,7 @@
   "MANOSABA-AUTOPILOT_SETTINGS.title": "自動操作",
   "MANOSABA-AUTOPILOT_ENABLED.title": "自動操作",
   "MANOSABA-AUTOPILOT_ENABLED.hover.title": "自動操作",
-  "MANOSABA-AUTOPILOT_ENABLED.hover.desc": "僅限單人模式。由 bot 代為進行冒險：出牌、使用藥水、領取獎勵、選擇路線、事件、休息處、商店與寶箱，全部經由正常的畫面與動畫呈現。冒險中可隨時用左上角的按鈕開關。僅支援 Manosaba 角色。",
+  "MANOSABA-AUTOPILOT_ENABLED.hover.desc": "僅限單人模式。由 bot 代為進行冒險：出牌、使用藥水、領取獎勵、選擇路線、事件、休息處、商店與寶箱，全部經由正常的畫面與動畫呈現。冒險中可隨時用左上角的按鈕開關。僅支援 Manosaba 角色。啟動遊戲、開始或繼續冒險時一律為關閉。",
   "MANOSABA-AUTOPILOT_ENABLED.buttonOn": "自動操作：開",
   "MANOSABA-AUTOPILOT_ENABLED.buttonOff": "自動操作：關",
   "MANOSABA-AUTOPILOT_ENABLED.paused": "自動操作已暫停（發生錯誤）",

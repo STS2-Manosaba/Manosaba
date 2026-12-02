@@ -68,6 +68,8 @@ static class Cli
         if (args.Contains("--no-event-fix")) RunSim.CombatEvents = false; else EventFixes.Install();
         var erFile = Path.Combine(OutDir, Opt("--elite-risk") ?? "elite_risk.json");
         if (!args.Contains("--no-elite-risk") && File.Exists(erFile)) RunSim.EliteRisk = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double[]>>(File.ReadAllText(erFile));
+        if (File.Exists(Path.Combine(OutDir, "late_values.json"))) Policy.LateValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(Path.Combine(OutDir, "late_values.json")));
+        if (!args.Contains("--no-relic-values") && File.Exists(Path.Combine(OutDir, "relic_values.json"))) Decisions.RelicValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(Path.Combine(OutDir, "relic_values.json")));
         if (!args.Contains("--no-event-values") && File.Exists(Path.Combine(OutDir, "event_values.json"))) RunSim.EventValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(Path.Combine(OutDir, "event_values.json")));
         CharacterRules.Enabled = args.Contains("--rules");
         CardEffects.Learning = args.Contains("--learn-effects");
@@ -271,6 +273,7 @@ static class Cli
                                     or MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Rare
                                     or MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Ancient) // HoshoMago 的塔羅牌為 Ancient
                         .Where(k => k.MultiplayerConstraint != MegaCrit.Sts2.Core.Entities.Cards.CardMultiplayerConstraint.MultiplayerOnly)
+                        .Where(k => !CardValues.IsExcluded(k))   // realtime cards (WitchIslandExpedition) are unusable by the bot
                         .Where(k => only == null || only.Contains(k.GetType().Name))
                         .OrderBy(k => k.GetType().Name).ToList();
                     var mine = pool.Where((_, i) => i % shard[1] == shard[0]).ToList();

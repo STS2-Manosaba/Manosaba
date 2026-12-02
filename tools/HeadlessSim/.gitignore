@@ -11,3 +11,5 @@ output/*
 *.txt
 *.log
 *.out
+!output/relic_values.json
+!output/late_values.json

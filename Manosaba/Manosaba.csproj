@@ -121,6 +121,8 @@
 		<EmbeddedResource Include="..\tools\HeadlessSim\output\policy.json" LogicalName="Manosaba.Autopilot.policy.json" />
 		<EmbeddedResource Include="..\tools\HeadlessSim\output\elite_risk.json" LogicalName="Manosaba.Autopilot.elite_risk.json" Condition="Exists('..\tools\HeadlessSim\output\elite_risk.json')" />
 		<EmbeddedResource Include="..\tools\HeadlessSim\output\event_values.json" LogicalName="Manosaba.Autopilot.event_values.json" Condition="Exists('..\tools\HeadlessSim\output\event_values.json')" />
+		<EmbeddedResource Include="..\tools\HeadlessSim\output\relic_values.json" LogicalName="Manosaba.Autopilot.relic_values.json" Condition="Exists('..\tools\HeadlessSim\output\relic_values.json')" />
+		<EmbeddedResource Include="..\tools\HeadlessSim\output\late_values.json" LogicalName="Manosaba.Autopilot.late_values.json" Condition="Exists('..\tools\HeadlessSim\output\late_values.json')" />
 	</ItemGroup>
 
 	<ItemGroup>

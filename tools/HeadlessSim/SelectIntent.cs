@@ -2,6 +2,8 @@ using System.Reflection;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Models;
 
 /// <summary>
 /// 選牌用途：遊戲在 CardSelectorPrefs.Prompt 標明這次選牌是要消耗、捨棄、移除、變化、升級還是其他，
@@ -25,9 +27,47 @@ static class SelectIntent
     /// <summary>目前選牌的 CardSelectCmd 入口名稱（例如 FromChooseACardScreen）。</summary>
     public static string Method = "";
 
+    /// <summary>目前附魔選牌的附魔 Id（FromDeckForEnchantment；遊戲內由附魔畫面設定），其他入口為 null。</summary>
+    public static string? Enchantment;
+
+    /// <summary>
+    /// 附魔適配度：依附魔效果挑對象，不只看卡牌品質。
+    /// 每次打出都生效的附魔（加傷害、加格擋、完美契合…）放在常打的牌；能力牌與消耗牌每場只打一次，價值低。
+    /// 開場自動打出／固有保留適合能力牌；失去消耗只對消耗牌有效。
+    /// </summary>
+    public static double EnchantFit(string? enchant, CardModel c)
+    {
+        double q = CardValues.Quality(c);
+        if (enchant == null) return CardValues.UpgradePriority(c);
+        bool power = c.Type == CardType.Power;
+        bool exhaust = c.Keywords.Contains(CardKeyword.Exhaust);
+        double plays = power || exhaust ? 1 : 3;                 // 每場預期打出次數（粗估）
+        double dmg = Policy.Var(c, "Damage") * Math.Max(1, Policy.Var(c, "Repeat"));
+        double blk = Policy.Var(c, "Block");
+        int cost = c.EnergyCost.CostsX ? 2 : c.EnergyCost.Canonical;
+        string e = enchant.ToUpperInvariant();
+        double fit = e switch
+        {
+            _ when e.Contains("PERFECT_FIT") => power || exhaust ? -5 : q * 2 + (cost <= 1 ? 0.5 : 0),   // 洗牌時置頂：要反覆抽到的牌
+            _ when e.Contains("IMBUED") => power ? q * 3 : c.Type == CardType.Attack || blk > 0 ? q : -1,  // 開場自動打出
+            _ when e.Contains("ROYALLY_APPROVED") => power ? q * 2.5 : q * 1.2,                           // 固有＋保留
+            _ when e.Contains("SOULS_POWER") => exhaust ? q * 3 : -5,                                      // 失去消耗
+            _ when e.Contains("SHARP") || e.Contains("INSTINCT") || e.Contains("MOMENTUM") || e.Contains("VIGOROUS")
+                   || e.Contains("CORRUPTED") || e.Contains("INKY") =>
+                c.Type == CardType.Attack ? plays * (1 + dmg / 10) * Math.Max(1, Policy.Var(c, "Repeat")) : -5,
+            _ when e.Contains("NIMBLE") || e.Contains("GOOPY") => blk > 0 ? plays * (1 + blk / 8) : -5,
+            _ when e.Contains("ADROIT") || e.Contains("SWIFT") || e.Contains("SOWN") || e.Contains("STEADY") => plays + q,
+            _ when e.Contains("SLITHER") || e.Contains("SLUMBERING") => cost >= 2 ? cost + q : -2,
+            _ when e.Contains("TEZCATARA") => cost + q,
+            _ => CardValues.UpgradePriority(c),
+        };
+        return fit;
+    }
+
     static void Pre(MethodBase __originalMethod, object[] __args)
     {
         Method = __originalMethod.Name;
+        Enchantment = __args.OfType<EnchantmentModel>().FirstOrDefault()?.Id.Entry;
         var prefs = __args.OfType<CardSelectorPrefs>().FirstOrDefault();
         bool hasPrefs = __args.Any(a => a is CardSelectorPrefs);
         Current = __originalMethod.Name switch

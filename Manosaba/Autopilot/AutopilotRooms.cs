@@ -25,6 +25,13 @@ public sealed partial class AutopilotController
     private static readonly MethodInfo? MerchantSlotSelect = AccessTools.Method(typeof(NMerchantSlot), "OnSelected");
 
     private System.Random _rng = new(1);
+    /// <summary>點地圖節點時的已造訪數；房間切換前（或逾時前）暫停其他步驟。-1 = 無。</summary>
+    private ulong _travelRoom;
+    private ulong _travelUntil;
+
+    /// <summary>Instance id of the current room node (changes when a new room loads).</summary>
+    private static ulong CurrentRoomId() =>
+        Root.GetNodeOrNull(RoomRoot.TrimEnd('/')) is { } rc && rc.GetChildCount() > 0 ? rc.GetChild(rc.GetChildCount() - 1).GetInstanceId() : 0;
     private readonly HashSet<EventModel> _eventChosen = [];
 
     /// <summary>每個房間節點實例的進度（休息處已選、寶箱已開、商店購買清單…）。</summary>
@@ -34,6 +41,7 @@ public sealed partial class AutopilotController
     {
         public bool Done;
         public bool Opened;
+        public bool Taken;
         public Queue<(MerchantEntry e, BotSelector.Ctx ctx, string name)>? Shop;
         public Task? Pending;
     }
@@ -69,12 +77,22 @@ public sealed partial class AutopilotController
             if (kids.Count == 0) kids = points.Where(p => p.Point.coord.row == 0).Select(p => p.Point).ToList();
         }
         else kids = CurrentPoint(run)?.Children.ToList() ?? [];
+        // 以地圖上實際可點的格子為準：例如第二幕起點的先史事件本身就要點（第一幕的 Neow 會自動進入）
+        var enabled = points.Where(p => p.IsEnabled && p.IsVisibleInTree()).Select(p => p.Point).ToList();
+        if (enabled.Count > 0 && !kids.Any(k => enabled.Any(e => e.coord.Equals(k.coord)))) kids = enabled;
+        else if (enabled.Count > 0) kids = kids.Where(k => enabled.Any(e => e.coord.Equals(k.coord))).ToList();
         kids = kids.OrderBy(c => c.coord.row).ThenBy(c => c.coord.col).ToList();
         if (kids.Count == 0) return null;
         var choice = kids.Count == 1 ? kids[0] : Decisions.PlanPath(kids, player, policy, _fights, CardValues.Character ?? "", run.CurrentActIndex);
         var node = points.FirstOrDefault(p => p.Point.coord.Equals(choice.coord));
         if (!Usable(node)) return null;
-        return Click(node!, $"map -> {choice.PointType} ({choice.coord.row},{choice.coord.col}) of [{string.Join(", ", kids.Select(k => k.PointType))}]");
+        var click = Click(node!, $"map -> {choice.PointType} ({choice.coord.row},{choice.coord.col}) of [{string.Join(", ", kids.Select(k => k.PointType))}]");
+        return async () =>
+        {
+            _travelRoom = CurrentRoomId();
+            _travelUntil = Time.GetTicksMsec() + 8000;
+            await click();
+        };
     }
 
     private Func<Task>? RoomStep(RunState run, Player player, Policy policy)
@@ -83,6 +101,11 @@ public sealed partial class AutopilotController
         if (Root.GetNodeOrNull<NRestSiteRoom>(RoomRoot + "RestSiteRoom") is { } rest && rest.IsVisibleInTree()) return RestStep(rest, run, player, policy);
         if (Root.GetNodeOrNull<NMerchantRoom>(RoomRoot + "MerchantRoom") is { } shop && shop.IsVisibleInTree()) return ShopStep(shop, player, policy);
         if (Root.GetNodeOrNull<NTreasureRoom>(RoomRoot + "TreasureRoom") is { } chest && chest.IsVisibleInTree()) return TreasureStep(chest);
+        // 其他有「前進」鈕的房間（例如打完 Boss 回到戰鬥房間，按前進進入下一幕）
+        if (Root.GetNodeOrNull(RoomRoot.TrimEnd('/')) is { } rc)
+            foreach (var child in rc.GetChildren())
+                if (child is IRoomWithProceedButton pr && child is CanvasItem ci && ci.IsVisibleInTree() && Usable(pr.ProceedButton))
+                    return Click(pr.ProceedButton, $"{child.Name} proceed");
         return null;
     }
 
@@ -148,7 +171,12 @@ public sealed partial class AutopilotController
             return Click(chest!, "open chest");
         }
         var relic = UiHelper.FindAll<NTreasureRoomRelicHolder>(room).FirstOrDefault(h => Usable(h));
-        if (relic != null) return Click(relic, "take relic");
+        if (relic != null && !st.Taken)
+        {
+            var take = Click(relic, "take relic");
+            return () => { st.Taken = true; return take(); };
+        }
+        if (relic != null) return null;
         return Usable(room.ProceedButton) ? Click(room.ProceedButton, "treasure proceed") : null;
     }
 

@@ -48,7 +48,18 @@ static class EncounterRules
         // Crusher／Rocket（Rage）：每打一張攻擊，敵人獲得 N 格檔
         if (attack && Enemy(combat, "RagePower") is > 0 and var rage) v -= dmgW * rage;
         // Spiny Toad（Thorns）：每段攻擊反彈 N 傷害
-        if (attack && Enemy(combat, "ThornsPower") is > 0 and var thorns) v -= hpW * thorns * hits * (c.TargetType == TargetType.AllEnemies ? 1 : 0.5);
+        // 荊棘傷害會先被格檔吸收：只計「超出敵方預告後剩餘格檔」的部分；手上還有攻擊時，格檔牌多一份吸收荊棘的價值（先補格檔再攻擊）
+        if (Enemy(combat, "ThornsPower") is > 0 and var thorns)
+        {
+            int surplus = Math.Max(0, player.Creature.Block - Policy.IncomingDamage(player, combat));
+            if (attack)
+                v -= hpW * Math.Max(0, thorns * hits * (c.TargetType == TargetType.AllEnemies ? 1 : 0.5) - surplus);
+            else if (p["thorns_block"] > 0 && c.DynamicVars.TryGetValue("Block", out var bv) && bv.BaseValue > 0)
+            {
+                double pending = player.PlayerCombatState!.Hand.Cards.Where(k => k != c && k.Type == CardType.Attack).Sum(_ => thorns * 0.5);
+                v += p["thorns_block"] * hpW * Math.Min((double)bv.BaseValue, Math.Max(0, pending - surplus));
+            }
+        }
         // Entomancer（PersonalHive）：每段攻擊把 N 張暈眩塞進抽牌堆
         if (attack && Enemy(combat, "PersonalHivePower") is > 0 and var hive) v -= 0.3 * hive * hits;
         // Globe Head（Galvanic）：打出帶電卡受到 N 傷害

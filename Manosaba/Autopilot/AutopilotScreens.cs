@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Nodes.Relics;
 using System.Reflection;
 using Godot;
 using HarmonyLib;
@@ -86,7 +87,7 @@ public sealed partial class AutopilotController
             NCardGridSelectionScreen s => GridStep(s, player, policy),
             NChooseACardSelectionScreen s => ChooseACardStep(s, player, policy),
             NChooseABundleSelectionScreen s => BundleStep(s, player, policy),
-            NChooseARelicSelection s => RelicChoiceStep(s),
+            NChooseARelicSelection s => RelicChoiceStep(s, policy),
             NCrystalSphereScreen s => CrystalSphereStep(s),
             NGameOverScreen => GameOverStep(),
             _ => null,   // 不認得的畫面：交給玩家
@@ -165,9 +166,15 @@ public sealed partial class AutopilotController
                 _ => BotSelector.Ctx.Event,
             };
             var options = holders.Select(h => h.CardModel!).Distinct().ToList();
+            // 附魔畫面：依附魔類型挑對象（例如完美契合放常抽的牌，不放能力牌）
+            if (screen is NDeckEnchantSelectScreen && AccessTools.Field(screen.GetType(), "_enchantment")?.GetValue(screen) is EnchantmentModel ench)
+            {
+                SelectIntent.Enchantment = ench.Id.Entry;
+                SelectIntent.Method = "FromDeckForEnchantment";
+            }
             var selector = new BotSelector(policy) { Player = player, Context = ctx };
             st.Plan = selector.GetSelectedCards(options, min, max).GetAwaiter().GetResult().ToList();
-            LogDecision($"select ({screen.GetType().Name}, {ctx}, intent {intent}, {min}-{max}) -> [{string.Join(", ", st.Plan.Select(CardName))}]");
+            LogDecision($"select ({screen.GetType().Name}, {ctx}, intent {intent}{(screen is NDeckEnchantSelectScreen ? ", enchant " + SelectIntent.Enchantment : "")}, {min}-{max}) -> [{string.Join(", ", st.Plan.Select(CardName))}]");
         }
 
         if (st.Pressed < st.Plan.Count)
@@ -201,8 +208,14 @@ public sealed partial class AutopilotController
         return Click(best.Hitbox, $"bundle [{string.Join(", ", best.Bundle.Select(CardName))}]");
     }
 
-    private static Func<Task>? RelicChoiceStep(NChooseARelicSelection screen)
+    private static Func<Task>? RelicChoiceStep(NChooseARelicSelection screen, Policy policy)
     {
+        var holders = UiHelper.FindAll<NRelicBasicHolder>(screen).Where(h => Usable(h) && h.Relic?.Model != null).ToList();
+        if (holders.Count > 0)
+        {
+            var best = holders.OrderByDescending(h => Decisions.RelicValue(h.Relic.Model, policy)).First();
+            return Click(best, $"choose relic {best.Relic.Model.GetType().Name} of [{string.Join(", ", holders.Select(h => $"{h.Relic.Model.GetType().Name} {Decisions.RelicValue(h.Relic.Model, policy):0.00}"))}]");
+        }
         var button = UiHelper.FindAll<NClickableControl>(screen).FirstOrDefault(Usable);
         return button != null ? Click(button, "choose relic") : null;
     }

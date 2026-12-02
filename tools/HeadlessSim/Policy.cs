@@ -88,6 +88,15 @@ sealed class Policy
         ["combat_select_best"] = (0.7, 0, 1), // 戰鬥中選牌：>0.5 選高品質，否則選低品質
         ["pick_threshold"] = (0.85, 0.3, 1.6), // 獎勵卡最低品質
         ["deck_size_penalty"] = (0.012, 0, 0.05), // 牌組每多一張，門檻增加
+        ["dark_sight"] = (1.0, 0, 1),           // Nanoka DarkSight: no attack damage this turn (played last)
+        ["guard_rule"] = (1.0, 0, 1),           // Nanoka Ribbon guard absorbs unblocked damage and grants majoka
+        ["guard_cost"] = (0.3, 0, 1),           // cost of 1 guard HP relative to 1 player HP
+        ["energy_need"] = (1.0, 0, 1),          // energy-gain cards valued only when the turn plan needs the energy
+        ["enchant_fit"] = (1.0, 0, 1),          // enchant target chosen by enchantment type (SelectIntent.EnchantFit)
+        ["late_pick_w"] = (0.0, 0, 3),          // late-game pick bonus weight (late_values.json)
+        ["x_per_energy"] = (1.0, 0, 1),         // X-cost cards: effect scales with energy left when played; never play at 0 energy
+        ["thorns_block"] = (1.0, 0, 2),         // thorns: block cards gain value for absorbing thorns from attacks still in hand
+        ["thin_cantrip"] = (1.0, 0, 1),         // pick threshold ignores 0-cost draw cards (cantrips)
         // 地圖與房間
 
         ["rest_heal_below"] = (0.5, 0.1, 0.95), // HP 比例低於此值休息，否則升級
@@ -174,6 +183,8 @@ sealed class Policy
         ["puppet_order"] = (0.8, 0, 3),         // 人偶連動：夥伴先打
         ["puppet_engine"] = (0.15, 0, 1),       // 可可／艾瑪人偶能力：每張人偶的價值
         ["shop_potion_value"] = (0.3, 0, 2),
+        ["relic_learn_w"] = (1.0, 0, 3),        // learned relic value weight (relic_values.json)
+        ["potion_rarity"] = (1.0, 0, 1),        // scale shop potion value by rarity
     };
 
     public Dictionary<string, double> P { get; } = Spec.ToDictionary(kv => kv.Key, kv => kv.Value.def);
@@ -440,7 +451,10 @@ sealed class Policy
     public static int MajokaOf(Player player) =>
         player.Creature.Powers.FirstOrDefault(p => p.GetType().Name == "MajokaPower")?.Amount ?? 0;
 
-    sealed record Cand(CardModel Card, int Cost, bool X, double Single, double Aoe, double Block, double Other, Creature? Target, int Priority, int Vuln = 0);
+    /// <summary>Cards that end the turn (DarkSight: discard hand, end turn, no attack damage this turn) are played last.</summary>
+    static bool EndsTurn(CardModel c) => c.GetType().Name == "DarkSight";
+
+    sealed record Cand(CardModel Card, int Cost, bool X, double Single, double Aoe, double Block, double Other, Creature? Target, int Priority, int Vuln = 0, double Gain = 0);
 
     /// <summary>
     /// 整回合規劃：列舉手牌在能量內的所有組合，模擬「傷害分配 → 擊殺 → 剩餘敵人意圖 − 格擋 = 承受傷害」，
@@ -554,7 +568,17 @@ sealed class Policy
                 bool already = all ? enemies.All(Vulnerable) : (tgt ?? enemies.FirstOrDefault()) is { } te && Vulnerable(te);
                 if (!already) { vuln = all ? 2 : 1; if (prio >= 2) prio = 2; }
             }
-            cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, aoe ? dmg : 0, block, other, tgt, prio, vuln));
+            // X 費：效果依打出時剩餘能量計算。這裡換算成「每 1 點能量」的值，組合評估時再乘上剩餘能量（x_per_energy=0 為舊行為）
+            if (x && this["x_per_energy"] > 0)
+            {
+                bool scaled = c.DynamicVars.ContainsKey("CalculatedHits") && hits >= Math.Max(1, energy) && energy > 1;
+                double per = scaled ? 1.0 / Math.Max(1, energy) : 1.0;
+                dmg *= per; block *= per;
+            }
+            // energy gain counts only when the rest of the chosen set needs it (energy_need=1): no flat bonus, budget grows instead
+            double gain = 0;
+            if (this["energy_need"] > 0 && !x && Var(c, "Energy") is var eg && eg > 0) { gain = eg; other -= this["w_energy"] * eg; }
+            cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, aoe ? dmg : 0, block, other, tgt, prio, vuln, gain));
         }
         if (cands.Count == 0) return null;
         if (cands.Count > 12) cands = cands.OrderByDescending(k => k.Other + k.Single / 10 + k.Aoe / 10 + k.Block / 10).Take(12).ToList();
@@ -566,6 +590,17 @@ sealed class Policy
         var threat = enemies.Select(e => ThreatOf(e, player)).ToArray();
         bool anyReal = enemies.Any(e => !IsIllusion(e));
         var ill = enemies.Select(e => this["target_illusion"] > 0 && anyReal && IsIllusion(e) && ThreatOf(e, player) == 0).ToArray();
+        // Nanoka Ribbon guard: unblocked damage goes to the guard (alive, or first time this combat summons it);
+        // each guard hit gives +10 majoka (until 100). Damage to the guard is cheap, so the bot need not over-block.
+        double guardHp = 0;
+        if (this["guard_rule"] > 0 && player.Relics.FirstOrDefault(r => r.GetType().Name == "Ribbon") is { } ribbon)
+        {
+            var g = pcs.Pets.FirstOrDefault(pt => pt.Monster?.GetType().Name == "Jailer" && pt.IsAlive);
+            if (g != null) guardHp = g.CurrentHp;
+            else if (ribbon.GetType().GetField("_hasSummonedThisCombat", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(ribbon) is false
+                     && ribbon.DynamicVars.TryGetValue("Summon", out var sv)) guardHp = (double)sv.BaseValue;
+        }
+        double guardMajoka = majoka < 100 ? this["w_majoka"] * 10 : 0;
         double baseline = Evaluate(new List<Cand>());
         double bestV = double.NegativeInfinity;
         List<Cand>? bestSet = null;
@@ -579,12 +614,20 @@ sealed class Policy
             var set = new List<Cand>();
             for (int i = 0; i < n; i++)
                 if ((mask & 1 << i) != 0) { set.Add(cands[i]); if (cands[i].X) hasX = true; else cost += cands[i].Cost; }
-            if (cost > energy || hasX && set.Count(k => k.X) > 1) continue;
+            int gains = (int)set.Sum(k => k.Gain);
+            if (cost > energy + gains || hasX && set.Count(k => k.X) > 1) continue;
+            if (hasX && this["x_per_energy"] > 0)
+            {
+                int rem = energy + gains - cost;
+                if (rem <= 0) continue;   // X 費牌在 0 能量時打出沒有效果
+                for (int i = 0; i < set.Count; i++)
+                    if (set[i].X) set[i] = set[i] with { Single = set[i].Single * rem, Aoe = set[i].Aoe * rem, Block = set[i].Block * rem };
+            }
             double v = Evaluate(set);
             if (v > bestV) { bestV = v; bestSet = set; }
         }
         if (bestSet == null || bestV <= baseline + 1e-6) return null;
-        var first = bestSet.OrderBy(k => k.X ? 9 : k.Priority).ThenByDescending(k => k.Other).First();
+        var first = bestSet.OrderBy(k => k.X || EndsTurn(k.Card) ? 9 : k.Priority).ThenByDescending(k => k.Other).First();
         return (first.Card, first.Target);
 
         double Evaluate(List<Cand> set)
@@ -612,14 +655,17 @@ sealed class Policy
                 hp[i] -= use; pool -= use; dealt += use;
             }
             int kills = 0; double incoming = 0;
+            bool noAttack = this["dark_sight"] > 0 && set.Any(k => k.Card.GetType().Name == "DarkSight");
             for (int i = 0; i < enemies.Count; i++)
             {
                 if (hp[i] <= 0) { kills++; v += this["w_kill"] * ((ill[i] ? 0 : 1) + threat[i] / 10.0); }
-                else incoming += threat[i];
+                else if (!noAttack) incoming += threat[i];
             }
             if (enemies.Count > 0 && kills == enemies.Count) return v + 100 + this["w_damage"] * dealt / 10.0; // 本回合結束戰鬥
             double taken = Math.Max(0, incoming - player.Creature.Block - block);
             double wasted = Math.Max(0, block - Math.Max(0, incoming - player.Creature.Block));
+            double toGuard = Math.Min(taken, guardHp);
+            if (toGuard > 0) { taken -= toGuard; v += -this["guard_cost"] * hpW * toGuard + guardMajoka; }
             v += this["w_damage"] * dealt / 10.0 - hpW * taken + this["w_block_excess"] * wasted / 10.0;
             if (taken >= lethalHp) v -= this["plan_lethal_penalty"];
             return v;
@@ -630,6 +676,20 @@ sealed class Policy
     /// 選卡價值：卡牌品質，加上牌組目前缺什麼（格檔密度、傷害密度、群體攻擊、能力牌占比）。
 
     /// </summary>
+    /// <summary>Cantrip: 0-cost card that draws at least one (replaces itself, does not dilute the deck).</summary>
+    public static bool IsCantrip(CardModel c) => c.EnergyCost.Canonical == 0 && Var(c, "Cards") >= 1;
+
+    /// <summary>Deck size used for the pick threshold: thin_cantrip=1 ignores cantrips.</summary>
+    public int EffectiveDeckSize(Player player) =>
+        player.Deck.Cards.Count(c => !(this["thin_cantrip"] > 0 && IsCantrip(c)));
+
+    /// <summary>Reward/shop pick threshold: base + deck_size_penalty per card above 12 (effective size).</summary>
+    public double PickThreshold(Player player) =>
+        this["pick_threshold"] + this["deck_size_penalty"] * Math.Max(0, EffectiveDeckSize(player) - 12);
+
+    /// <summary>Late-game pick bonus per character and card (late_values.json).</summary>
+    public static Dictionary<string, Dictionary<string, double>>? LateValues;
+
     public double PickValue(CardModel c, Player? player, bool synergy = true)
     {
         double q = CardValues.Quality(c);
@@ -660,6 +720,10 @@ sealed class Policy
         }   // 可可：補齊同系列套裝的部位（也影響拿不拿）   // 只影響「選哪張」，不影響「拿不拿」（門檻判斷傳 synergy: false）
 
         q += this["w_boss_prep"] * EncounterRules.BossPick(c, player);
+        // late-game value (late_values.py: z-score change from act-1 to act-2 snapshot gauntlet); 0.1 per z
+        if (this["late_pick_w"] > 0 && LateValues != null && CardValues.Character is { } ch
+            && LateValues.TryGetValue(ch, out var lv) && lv.TryGetValue(c.GetType().Name, out var lb))
+            q += this["late_pick_w"] * 0.1 * lb;
         return q;
     }
 
@@ -795,7 +859,9 @@ sealed class BotSelector : ICardSelector
             if (Policy.Trace) Console.WriteLine($"      [select] min {minSelect} max {maxSelect} options [{string.Join(", ", list.Select(c => $"{c.GetType().Name} {Score(c):F2}"))}] -> [{string.Join(", ", pick.Select(c => c.GetType().Name))}]");
             return Task.FromResult(pick.AsEnumerable());
         }
-        IEnumerable<CardModel> ordered = Context switch
+        // 附魔（任何情境，例如事件給的附魔）：依附魔類型挑對象；舊行為在事件情境會交出最差的牌
+        bool enchanting = SelectIntent.Enchantment != null && SelectIntent.Method == "FromDeckForEnchantment" && Policy["enchant_fit"] > 0;
+        IEnumerable<CardModel> ordered = enchanting ? list.OrderByDescending(c => SelectIntent.EnchantFit(SelectIntent.Enchantment, c)) : Context switch
         {
             Ctx.Upgrade => list.OrderByDescending(CardValues.UpgradePriority),
             Ctx.Remove => list.OrderBy(c => RelicRules.RemoveScore(c, Player)),
@@ -810,8 +876,7 @@ sealed class BotSelector : ICardSelector
 
     public CardRewardSelection GetSelectedCardReward(IReadOnlyList<CardCreationResult> options, IReadOnlyList<CardRewardAlternative> alternatives)
     {
-        int deck = Player?.Deck.Cards.Count ?? 15;
-        double threshold = Policy["pick_threshold"] + Policy["deck_size_penalty"] * Math.Max(0, deck - 12);
+        double threshold = Player != null ? Policy.PickThreshold(Player) : Policy["pick_threshold"];
         var best = options.Select(o => o.Card).Where(c => !CardValues.IsExcluded(c)).OrderByDescending(c => Policy.PickValue(c, Player)).FirstOrDefault();
         if (best != null && Policy.PickValue(best, Player, synergy: false) >= threshold)
         {

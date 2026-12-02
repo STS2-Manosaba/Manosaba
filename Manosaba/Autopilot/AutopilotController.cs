@@ -1,3 +1,6 @@
+using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
+using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using Godot;
 using Manosaba.Config;
 using MegaCrit.Sts2.Core.Combat;
@@ -33,6 +36,16 @@ public sealed partial class AutopilotController : Node
         private set => ManosabaConfig.AutopilotEnabled = value;
     }
 
+    /// <summary>Out of combat: minimum time a screen must be unchanged before acting, and pause after each action.</summary>
+    private static int SettleMs => Math.Max(500, StepDelayMs);
+    private string _sig = "";
+    private ulong _sigSince;
+    private bool _outOfCombatStep;
+
+    /// <summary>Count of visible enabled clickable controls under a node (options fading in change the signature).</summary>
+    private static int VisibleButtons(Node? n) =>
+        n == null ? 0 : UiHelper.FindAll<NClickableControl>(n).Count(c => c.IsEnabled && c.IsVisibleInTree());
+
     private static int StepDelayMs => (int)Math.Clamp(ManosabaConfig.AutopilotStepDelayMs, 50, 3000);
 
     private bool _busy;
@@ -52,6 +65,7 @@ public sealed partial class AutopilotController : Node
         if (_installPending) return;
         if (Engine.GetMainLoop() is not SceneTree tree || tree.Root == null) return;
         _installPending = true;
+        ManosabaConfig.AutopilotEnabled = false;   // never start the game with autopilot on
         _instance = new AutopilotController { Name = nameof(AutopilotController) };
         tree.Root.CallDeferred(Node.MethodName.AddChild, _instance);
     }
@@ -124,14 +138,60 @@ public sealed partial class AutopilotController : Node
         UpdateUi(usable);
         if (!usable) return;
         TrackFights(run!, player!);
+        // 戰鬥中全程由 bot 決定選牌（例如回合開始時遺物要求消耗一張手牌，發生在出牌階段之前）
+        bool wantSelector = Active && CombatManager.Instance.IsInProgress;
+        if (wantSelector && _combatSelector == null && AutopilotBrain.BasePolicy is { } bp)
+            _combatSelector = CardSelectCmd.PushSelector(new BotSelector(bp) { Player = player, Context = BotSelector.Ctx.Combat });
+        else if (!wantSelector && _combatSelector != null && !_busy)
+        {
+            _combatSelector.Dispose();
+            _combatSelector = null;
+        }
         if (!Active || _busy || Time.GetTicksMsec() < _cooldownUntil) return;
 
         Func<Task>? step;
         try { step = NextStep(run!, player!); }
         catch (Exception e) { Fail("plan", e); return; }
-        if (step == null) return;
+        if (step == null)
+        {
+            // 開著卻長時間沒有動作：記錄一次當下畫面狀態，方便找出卡住的畫面
+            ulong now = Time.GetTicksMsec();
+            // 敵人回合（或回合轉換中）本來就在等，不算卡住
+            bool waitingEnemy = CombatManager.Instance.IsInProgress && player!.PlayerCombatState?.Phase != PlayerTurnPhase.Play;
+            if (waitingEnemy) _idleSince = 0;
+            else if (_idleSince == 0) _idleSince = now;
+            else if (!_idleLogged && now - _idleSince > 6000) { _idleLogged = true; LogDecision("?? idle: " + StateDump(run!)); }
+            return;
+        }
+        _idleSince = 0;
+        _idleLogged = false;
         _busy = true;
         _ = RunStep(step);
+    }
+
+    private IDisposable? _combatSelector;
+    private ulong _idleSince;
+    private bool _idleLogged;
+
+    /// <summary>診斷用：最上層畫面、地圖狀態、房間節點與其前進鈕、戰鬥與幕數。</summary>
+    private string StateDump(RunState run)
+    {
+        var parts = new List<string>();
+        try
+        {
+            var top = TopOverlay();
+            parts.Add($"top={top?.GetType().Name ?? "-"}{(top is CanvasItem tc ? (tc.IsVisibleInTree() ? "" : "(hidden)") : "")}");
+            var m = NMapScreen.Instance;
+            parts.Add(m == null ? "map=-" : $"map open={m.IsOpen} vis={m.IsVisibleInTree()} travel={m.IsTravelEnabled} traveling={m.IsTraveling} points={UiHelper.FindAll<NMapPoint>(m).Count(p => p.IsEnabled)}");
+            parts.Add($"act={run.CurrentActIndex} visited={run.VisitedMapCoords.Count} room={run.CurrentRoom?.RoomType} combat={CombatManager.Instance.IsInProgress}");
+            if (Root.GetNodeOrNull(RoomRoot.TrimEnd('/')) is { } rc)
+                foreach (var ch in rc.GetChildren())
+                    parts.Add($"roomnode={ch.Name}:{ch.GetType().Name} vis={(ch as CanvasItem)?.IsVisibleInTree()}"
+                        + (ch is IRoomWithProceedButton pr ? $" proceed(en={pr.ProceedButton?.IsEnabled} vis={pr.ProceedButton?.IsVisibleInTree()})" : ""));
+            parts.Add($"sig={_sig} travelLock={_travelRoom}");
+        }
+        catch (Exception e) { parts.Add("dump failed: " + e.Message); }
+        return string.Join(" | ", parts);
     }
 
     private void UpdateUi(bool usable)
@@ -151,7 +211,8 @@ public sealed partial class AutopilotController : Node
         finally
         {
             _busy = false;
-            _cooldownUntil = Time.GetTicksMsec() + (ulong)StepDelayMs;
+            _cooldownUntil = Time.GetTicksMsec() + (ulong)(_outOfCombatStep ? SettleMs : StepDelayMs);
+            _outOfCombatStep = false;
         }
     }
 
@@ -183,14 +244,32 @@ public sealed partial class AutopilotController : Node
         if (player.Creature.IsDead) return null;
 
         var top = TopOverlay();
+        var mapScreen = NMapScreen.Instance;
+        bool mapOpen = mapScreen != null && mapScreen.IsOpen && mapScreen.IsVisibleInTree();
         if (CombatManager.Instance.IsInProgress)
         {
+            // 地圖蓋在戰鬥上（例如移動途中又被按開）：先關閉
+            if (mapOpen)
+                return () => { LogDecision("close map (in combat)"); mapScreen!.Close(); return Task.CompletedTask; };
             if (top != null) return OverlayStep(top, run, player, policy);
             return CombatStep(run, player, policy);
         }
-        if (top != null) return OverlayStep(top, run, player, policy);
-        if (MapStep(run, player, policy) is { } map) return map;
-        return RoomStep(run, player, policy);
+        // 剛點了地圖節點：等房間切換完成，避免再按到舊房間的前進鈕把地圖重新打開
+        ulong roomId = CurrentRoomId();
+        if (_travelRoom != 0)
+        {
+            if ((roomId == _travelRoom || mapOpen) && Time.GetTicksMsec() < _travelUntil) return null;
+            _travelRoom = 0;
+        }
+        // Screen must stay unchanged for SettleMs before acting (lets animations finish and the player see options)
+        string sig = $"{top?.GetInstanceId()}|{mapOpen}|{roomId}|{VisibleButtons(top ?? (Node?)Root.GetNodeOrNull(RoomRoot))}";
+        ulong now = Time.GetTicksMsec();
+        if (sig != _sig) { _sig = sig; _sigSince = now; return null; }
+        if (now - _sigSince < (ulong)SettleMs) return null;
+        // 地圖開著時只處理地圖（獎勵畫面在地圖下方仍會是最上層 overlay，不能再按它的前進）
+        var step = mapOpen ? MapStep(run, player, policy) : top != null ? OverlayStep(top, run, player, policy) : RoomStep(run, player, policy);
+        _outOfCombatStep = step != null;
+        return step;
     }
 
     // ───────────── 戰鬥 ─────────────
@@ -294,6 +373,8 @@ public sealed partial class AutopilotController : Node
         if (!ReferenceEquals(run, _fightRun))
         {
             _fightRun = run;
+            // new run or continued save: always start with autopilot off so the player can react
+            if (Active) { Active = false; LogDecision("== autopilot off (run started/loaded)"); }
             _fights.Clear();
             _fightCombat = null;
             _fightStart = null;
