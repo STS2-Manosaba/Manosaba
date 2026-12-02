@@ -53,7 +53,13 @@ static class EncounterRules
         {
             int surplus = Math.Max(0, player.Creature.Block - Policy.IncomingDamage(player, combat));
             if (attack)
-                v -= hpW * Math.Max(0, thorns * hits * (c.TargetType == TargetType.AllEnemies ? 1 : 0.5) - surplus);
+            {
+                // 單體攻擊打到有荊棘敵人的機率 ≈ 有荊棘的存活敵人比例（只有一隻時必中）；全體攻擊每隻有荊棘的都會反傷
+                var alive = combat.Enemies.Where(e => e.IsAlive).ToList();
+                int thornEnemies = alive.Count(e => e.Powers.Any(pw => pw.GetType().Name == "ThornsPower" && pw.Amount > 0));
+                double hitShare = c.TargetType == TargetType.AllEnemies ? thornEnemies : thornEnemies / (double)Math.Max(1, alive.Count);
+                v -= hpW * Math.Max(0, thorns * hits * hitShare - surplus);
+            }
             else if (p["thorns_block"] > 0 && c.DynamicVars.TryGetValue("Block", out var bv) && bv.BaseValue > 0)
             {
                 double pending = player.PlayerCombatState!.Hand.Cards.Where(k => k != c && k.Type == CardType.Attack).Sum(_ => thorns * 0.5);

@@ -14,6 +14,7 @@ import csv
 import glob
 import json
 import math
+import os
 import statistics as st
 import sys
 from collections import defaultdict
@@ -149,7 +150,7 @@ for card, lst in shared.items():
 
 # 各角色 A10 實戰表現（快照來源的完整跑局）：第一幕通過率、通關率、起始牌組階段（前兩場普通戰）平均損失生命比例
 perf = {}
-RUNS = OUT / "final4_a10"
+RUNS = OUT / os.environ.get("PERF_RUNS", "final4_a10")
 for f in RUNS.glob("*.json"):
     rs = json.load(open(f, encoding="utf-8"))
     first2 = []

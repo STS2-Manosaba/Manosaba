@@ -88,6 +88,14 @@ sealed class Policy
         ["combat_select_best"] = (0.7, 0, 1), // 戰鬥中選牌：>0.5 選高品質，否則選低品質
         ["pick_threshold"] = (0.85, 0.3, 1.6), // 獎勵卡最低品質
         ["deck_size_penalty"] = (0.012, 0, 0.05), // 牌組每多一張，門檻增加
+        ["w_clue"] = (0.2, 0, 1),               // Sherry 疑點每層
+        ["rapier_rule"] = (1.0, 0, 1),          // Leia Rapier：被格擋的攻擊傷害有 60%（每級 +10%）反擊攻擊者（+2.08±2.07）
+        ["sword_rule"] = (0.0, 0, 1),           // Leia 劍技連動（二刀、SmoothMove、StrongSake）：A10 −3.19±1.77 → 關
+        ["w_hiding"] = (0.05, 0, 2),             // Coco Hiding per stack
+        ["w_livestream"] = (0.05, 0, 2),        // Coco Live Stream Mode per stack
+        ["fireball_rule"] = (1.0, 0, 1),        // Alisa 火球環繞吸收格擋後的傷害（每層 3 點）
+        ["fireball_cost"] = (1.0, 0, 2),        // 每消耗 1 層火球的代價
+        ["ignite_pick"] = (1.0, 0, 1),          // 點火：選倒數最小的燃燒牌
         ["sus_rule"] = (1.0, 0, 2),             // Ema 等：嫌疑超過門檻後每回合 Bad End 傷害的代價
         ["choose_play"] = (1.0, 0, 1),          // combat choose-a-card screens (skills): pick by play value in the current situation
         ["w_skill_card"] = (0.0, 0, 8),         // 給予技能按鈕的能力牌（首回合價值，隨回合遞減）
@@ -180,6 +188,12 @@ sealed class Policy
         ["pp_danger_pen"] = (6.0, 0, 20),
         ["shop_remove_value"] = (1.2, 0, 3),    // 商店移除基礎卡的價值
         ["shop_relic_value"] = (1.0, 0, 3),
+        ["event_card_aware"] = (1.0, 0, 1),
+        ["event_rules"] = (1.0, 0, 1),
+        ["potion_swap"] = (1.0, 0, 1),          // potion slots full + potion reward: discard the worst potion if the new one is better
+        ["potion_swap_margin"] = (0.05, 0, 1),  // minimum value gain to swap          // situational event rules (card offers, heal by missing HP, unseen events)    // events that remove a shown card (Slippery Bridge): keep good cards by paying HP
+        ["shop_reserve"] = (1.0, 0, 2),
+        ["shop_reserve_act"] = (1.0, 0, 2),     // reserve gold only from this act index on (0 = act 1); act 1 spends freely         // 之後還有商店時，留錢給下一次移除的價值比例（最後一間商店不留）
         ["relic_energy_gold"] = (0.25, 0, 1),    // 羽扇：保留 1 點能量換金幣的價值（--relic-rules）
 
         ["relic_energy_value"] = (2.0, 0, 6),    // 羽扇 Lv4：每 100 金幣＝每場 +1 能量，花掉跨過百位的價值
@@ -362,6 +376,9 @@ sealed class Policy
                 "Heal" => "w_heal",
                 "HpLoss" => "w_hploss",
                 "MajokaPower" => "w_majoka",
+                "CluePower" => "w_clue",                // Sherry：每 5 層 +1 力量與 1 次調查時刻（放大鏡：力量另減受到的攻擊傷害）
+                "HidingPower" => "w_hiding",            // Coco: each turn +1 block +1 majoka per stack (lasts the combat)
+                "LiveStreamModePower" => "w_livestream", // Coco: end of turn damage = stacks, then -1 stack; hit enemies become fans
                 _ => "w_var_other",
             };
             double mult = c.TargetType == TargetType.AllEnemies && w is "w_vuln" or "w_weak" or "w_dot" ? Math.Max(1, enemyCount) : 1;
@@ -457,6 +474,10 @@ sealed class Policy
 
     public static int MajokaOf(Player player) =>
         player.Creature.Powers.FirstOrDefault(p => p.GetType().Name == "MajokaPower")?.Amount ?? 0;
+
+    /// <summary>Leia 劍技牌（ManosabaKeywords.SwordTechnique）。</summary>
+    static readonly HashSet<string> SwordCards = new() { "ExtremeDash", "FinalAttack", "GuardBreak", "Linear", "Lunge", "ParallelSting", "QuadruplePain",
+        "SmoothMove", "StarburstStream", "StardustMirage", "StarSplash", "StrikeHasumiLeia", "StrongSake", "SweepingEdge" };
 
     /// <summary>Cards that end the turn (DarkSight: discard hand, end turn, no attack damage this turn) are played last.</summary>
     static bool EndsTurn(CardModel c) => c.GetType().Name == "DarkSight";
@@ -593,6 +614,14 @@ sealed class Policy
                 bool already = all ? enemies.All(Vulnerable) : (tgt ?? enemies.FirstOrDefault()) is { } te && Vulnerable(te);
                 if (!already) { vuln = all ? 2 : 1; if (prio >= 2) prio = 2; }
             }
+            // Leia 劍技連動：二刀（SecondSword／TreeBranchSecondSword）劍技攻擊再打一次 30%；
+            // SmoothMove 打出劍技牌抽層數張；StrongSake 打出劍技牌下回合獲得層數能量
+            if (this["sword_rule"] > 0 && c.Type != CardType.Power && SwordCards.Contains(c.GetType().Name))
+            {
+                int Pw(string n) => player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == n)?.Amount ?? 0;
+                if (c.Type == CardType.Attack && (Pw("SecondSwordPower") > 0 || Pw("TreeBranchSecondSwordPower") > 0)) dmg *= 1.3;
+                other += DrawWeight * Pw("SmoothMovePower") + this["w_energy"] * 0.7 * Pw("StrongSakePower");
+            }
             // X 費：效果依打出時剩餘能量計算。這裡換算成「每 1 點能量」的值，組合評估時再乘上剩餘能量（x_per_energy=0 為舊行為）
             if (x && this["x_per_energy"] > 0)
             {
@@ -626,6 +655,11 @@ sealed class Policy
                      && ribbon.DynamicVars.TryGetValue("Summon", out var sv)) guardHp = (double)sv.BaseValue;
         }
         double guardMajoka = majoka < 100 ? this["w_majoka"] * 10 : 0;
+        // Alisa 火球環繞：格擋之後每消耗 1 層少受最多 3 點傷害（只算整層）→ 隱藏的格擋；消耗層數有代價（LegIrons Lv4 回合結束依層數回血）
+        double rapier = 0;
+        if (this["rapier_rule"] > 0 && player.Relics.FirstOrDefault(r => r.GetType().Name == "Rapier") is { } rap)
+            rapier = 0.6 + 0.1 * Math.Max(0, RelicRules.Level(rap) - 1);
+        int fireball = this["fireball_rule"] > 0 ? player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "FireballSwarmPower")?.Amount ?? 0 : 0;
         double baseline = Evaluate(new List<Cand>());
         double bestV = double.NegativeInfinity;
         List<Cand>? bestSet = null;
@@ -688,7 +722,15 @@ sealed class Policy
             }
             if (enemies.Count > 0 && kills == enemies.Count) return v + 100 + this["w_damage"] * dealt / 10.0; // 本回合結束戰鬥
             double taken = Math.Max(0, incoming - player.Creature.Block - block);
+            if (rapier > 0) v += this["w_damage"] * rapier * Math.Min(incoming, player.Creature.Block + block) / 10.0;
             double wasted = Math.Max(0, block - Math.Max(0, incoming - player.Creature.Block));
+            if (fireball > 0 && taken > 0)
+            {
+                int stacks = Math.Min(fireball, (int)Math.Ceiling(taken / 3.0));
+                double absorbed = Math.Min(taken, stacks * 3.0);
+                taken -= absorbed;
+                v -= this["fireball_cost"] * stacks;
+            }
             double toGuard = Math.Min(taken, guardHp);
             if (toGuard > 0) { taken -= toGuard; v += -this["guard_cost"] * hpW * toGuard + guardMajoka; }
             v += this["w_damage"] * dealt / 10.0 - hpW * taken + this["w_block_excess"] * wasted / 10.0;
@@ -894,6 +936,7 @@ sealed class BotSelector : ICardSelector
             Ctx.Remove => list.OrderBy(c => RelicRules.RemoveScore(c, Player)),
             Ctx.Event => list.OrderBy(c => RelicRules.RemoveScore(c, Player)),        // 事件多為移除／變化：交出最差的
 
+            _ when Policy["ignite_pick"] > 0 && list.Count > 0 && list.All(k => CombustLeft(k) != null) => list.OrderBy(k => CombustLeft(k)).ThenByDescending(CardValues.Quality),
             _ => Policy["combat_select_best"] > 0.5 ? list.OrderByDescending(CardValues.Quality) : list.OrderBy(CardValues.Quality),
         };
         var res0 = ordered.Take(n).ToList();

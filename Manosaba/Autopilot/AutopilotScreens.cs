@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Nodes.Relics;
 using System.Reflection;
 using Godot;
@@ -108,7 +109,13 @@ public sealed partial class AutopilotController
         {
             if (!Usable(b) || b.Reward == null || st.Clicked.Contains(b.GetInstanceId())) continue;
             st.Clicked.Add(b.GetInstanceId());
-            if (b.Reward is PotionReward && !player.HasOpenPotionSlots) continue;
+            if (b.Reward is PotionReward pr && !player.HasOpenPotionSlots)
+            {
+                // 藥水欄滿：新藥水比身上最差的一瓶好 → 先丟掉那瓶再領取（與模擬器相同）
+                if (Decisions.PotionToReplace(player, pr.Potion, policy) is not { } drop) continue;
+                var click = Click(b, $"reward PotionReward (swap {drop.GetType().Name} -> {pr.Potion.GetType().Name})");
+                return async () => { await PotionCmd.Discard(drop); await click(); };
+            }
             return Click(b, $"reward {b.Reward.GetType().Name}");
         }
         var proceed = UiHelper.FindFirst<NProceedButton>(screen);

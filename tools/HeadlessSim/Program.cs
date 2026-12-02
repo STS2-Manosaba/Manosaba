@@ -63,6 +63,7 @@ static class Cli
         if (args.Contains("--deck-strength")) RunSim.DeckStrength = true;
         if (args.Contains("--boss-prep")) EncounterRules.BossPrep = true;
         RunSim.RoomSnapshots = args.Contains("--room-snapshots");
+        RunSim.RestoreRelicState = !args.Contains("--no-relic-state");
         RunSim.BossTrace = args.Contains("--boss-trace");
         RunSim.FinalizeRelics = !args.Contains("--no-finalize-relics");
         if (args.Contains("--no-event-fix")) RunSim.CombatEvents = false; else EventFixes.Install();
@@ -299,7 +300,7 @@ static class Cli
                                 if (room.GetProperty("Type").GetString() == "Boss" && room.GetProperty("Act").GetInt32() == snapAct
                                     && room.TryGetProperty("Deck", out var d) && d.ValueKind == System.Text.Json.JsonValueKind.Array)
                                     all.Add((d.EnumerateArray().Select(x => x.GetString()!.Split('|')[0]).ToList(),
-                                             room.GetProperty("Relics").EnumerateArray().Select(x => x.GetString()!.Split('|')[0]).ToList()));
+                                             room.GetProperty("Relics").EnumerateArray().Select(x => x.GetString()!).ToList()));
                         if (all.Count == 0) throw new InvalidOperationException($"{snapDir}/{c}.json 沒有第一幕 Boss 前的快照");
                         for (int i = 0; i < seeds.Count; i++) snaps[seeds[i]] = all[(int)((long)i * all.Count / seeds.Count)];
                     }

@@ -139,16 +139,121 @@ static class Decisions
             items.Add((pe, PotionValue(pe.Model!, p), BotSelector.Ctx.Reward, pe.Model!.GetType().Name));
         items = items.Where(x => x.v > 0).OrderByDescending(x => x.v).Take(14).ToList();
         int gold = player.Gold, bestMask = 0;
-        double bestV = 0;
+        // 留錢：之後還會遇到商店時，剩下的金幣能湊到下一次移除（每次移除漲價）就有價值；最後一間商店不留
+        bool future = p["shop_reserve"] > 0 && (player.RunState?.CurrentActIndex ?? 0) >= (int)p["shop_reserve_act"] && FutureShop(player);
+        bool junk = player.Deck.Cards.Count(c => RelicRules.RemoveScore(c, player) < 0.7) >= 2;
+        int remCost = inv.CardRemovalEntry?.Cost ?? 100;
+        int remIdx = items.FindIndex(x => x.name == "remove");
+        double Reserve(int left, bool boughtRemove)
+        {
+            if (!future || !junk) return 0;
+            int next = remCost + (boughtRemove ? (Ascension >= 6 ? 50 : 25) : 0);
+            return p["shop_reserve"] * p["shop_remove_value"] * Math.Min(1.0, left / (double)Math.Max(1, next));
+        }
+        double bestV = Reserve(gold, false);
         for (int mask = 1; mask < 1 << items.Count; mask++)
         {
             int cost = 0; double v = 0;
             for (int i = 0; i < items.Count; i++) if ((mask >> i & 1) != 0) { cost += items[i].e.Cost; v += items[i].v; }
-            if (cost <= gold && v - RelicRules.SpendCost(player, cost, p) > bestV + 1e-9) { bestV = v - RelicRules.SpendCost(player, cost, p); bestMask = mask; }
+            if (cost > gold) continue;
+            v += -RelicRules.SpendCost(player, cost, p) + Reserve(gold - cost, remIdx >= 0 && (mask >> remIdx & 1) != 0);
+            if (v > bestV + 1e-9) { bestV = v; bestMask = mask; }
         }
         return Enumerable.Range(0, items.Count).Where(i => (bestMask >> i & 1) != 0)
             .OrderBy(i => items[i].name == "remove" ? 0 : 1).ThenByDescending(i => items[i].v)
             .Select(i => (items[i].e, items[i].ctx, items[i].name)).ToList();
+    }
+
+    /// <summary>合成用的特殊藥水：不丟棄。</summary>
+    static readonly HashSet<string> KeepPotions = new() { "Tredecim" };
+
+    /// <summary>
+    /// 藥水欄滿又有藥水獎勵時：新藥水明顯比身上最差的一瓶好（potion_swap_margin）→ 回傳要丟棄的那瓶，否則 null（跳過獎勵）。
+    /// </summary>
+    public static PotionModel? PotionToReplace(Player player, PotionModel incoming, Policy p)
+    {
+        if (p["potion_swap"] <= 0 || player.HasOpenPotionSlots) return null;
+        var worst = player.Potions.Where(x => !KeepPotions.Contains(x.GetType().Name)).OrderBy(x => PotionValue(x, p)).FirstOrDefault();
+        if (worst == null) return null;
+        return PotionValue(incoming, p) > PotionValue(worst, p) + p["potion_swap_margin"] ? worst : null;
+    }
+
+    /// <summary>這間商店之後是否還會遇到商店：第一、二幕必有；第三幕看目前位置之後的路線上是否還有商店。</summary>
+    public static bool FutureShop(Player player)
+    {
+        var run = player.RunState;
+        if (run == null) return true;
+        if (run.CurrentActIndex < 2) return true;
+        var start = run.CurrentMapPoint;
+        if (start == null) return false;
+        var seen = new HashSet<MapPoint>();
+        var stack = new Stack<MapPoint>(start.Children);
+        while (stack.Count > 0)
+        {
+            var m = stack.Pop();
+            if (!seen.Add(m)) continue;
+            if (m.PointType == MapPointType.Shop) return true;
+            foreach (var ch in m.Children) stack.Push(ch);
+        }
+        return false;
+    }
+
+    static EventOption? Opt(List<EventOption> opts, string suffix) => opts.FirstOrDefault(o => o.TextKey.EndsWith("." + suffix));
+
+    static CardModel? OptCard(EventOption o) => o.HoverTips?.OfType<MegaCrit.Sts2.Core.HoverTips.CardHoverTip>().FirstOrDefault()?.Card;
+
+    /// <summary>
+    /// 依當下狀況的事件規則。回傳 null 表示交給學到的價值／隨機。
+    /// - 給卡事件（AMALGAMATOR、BUGSLAYER）：比較選項提示框上的卡，選選卡價值高的
+    /// - 回血事件：缺血多才回血（UNREST_SITE、TABLET_OF_TRUTH、ABYSSAL_BATHS、SPIRALING_WHIRLPOOL）
+    /// - 扣血換東西：扣完血量太低就不換（ROOM_FULL_OF_CHEESE、TRASH_HEAP）
+    /// - 模組事件 ANOMALOUS_LIBRARY：血量高才挑戰典獄長與看守
+    /// - 跑局中沒出現過、沒有學到價值的事件：依效果寫的簡單規則
+    /// - 第二頁之後：血量低時優先選收手／離開類選項，否則隨機
+    /// </summary>
+    static EventOption? SituationalEvent(string ev, List<EventOption> opts, Player player, Policy p, bool firstChoice)
+    {
+        double hp = player.Creature.CurrentHp, max = Math.Max(1, player.Creature.MaxHp), frac = hp / max, missing = max - hp;
+        bool junk = player.Deck.Cards.Any(c => RelicRules.RemoveScore(c, player) < 0.7);
+        switch (ev)
+        {
+            case "AMALGAMATOR":
+            case "BUGSLAYER":
+            {
+                var withCard = opts.Select(o => (o, c: OptCard(o))).Where(x => x.c != null).ToList();
+                return withCard.Count >= 2 ? withCard.OrderByDescending(x => p.PickValue(x.c!, player, synergy: false)).First().o : null;
+            }
+            case "UNREST_SITE":   // REST 完全回血但加詛咒；KILL 扣最大生命換遺物 → 幾乎滿血才 KILL
+                return frac >= 0.85 ? Opt(opts, "KILL") ?? Opt(opts, "REST") : Opt(opts, "REST");
+            case "TABLET_OF_TRUTH" when firstChoice:   // SMASH 回 20 血；幾乎滿血時回血沒用
+                return missing >= 8 ? Opt(opts, "SMASH") : null;
+            case "ROOM_FULL_OF_CHEESE":   // SEARCH 扣血換遺物；扣完 < 40% 改 GORGE
+                return frac < 0.55 ? Opt(opts, "GORGE") : null;
+            case "MANOSABA-ANOMALOUS_LIBRARY_EVENT":
+                return frac >= 0.7 ? Opt(opts, "FIGHT") ?? Opt(opts, "LEAVE") : Opt(opts, "LEAVE");
+            case "ABYSSAL_BATHS":
+                return missing >= 0.25 * max ? Opt(opts, "ABSTAIN") : Opt(opts, "IMMERSE");
+            case "SPIRALING_WHIRLPOOL":
+                return frac < 0.5 ? Opt(opts, "DRINK") : Opt(opts, "OBSERVE");
+            case "TRASH_HEAP":
+                return frac >= 0.5 ? Opt(opts, "DIVE_IN") : Opt(opts, "GRAB");
+            case "DOORS_OF_LIGHT_AND_DARK":
+                return junk ? Opt(opts, "DARK") : Opt(opts, "LIGHT");
+            case "SUNKEN_TREASURY":   // 第二個寶箱附帶貪婪詛咒
+                return Opt(opts, "FIRST_CHEST");
+            case "DROWNING_BEACON":
+                return Opt(opts, "BOTTLE");
+            case "THE_LANTERN_KEY":
+                return frac >= 0.7 ? null : Opt(opts, "RETURN_THE_KEY");
+            case "WAR_HISTORIAN_REPY":
+                return Opt(opts, "UNLOCK_CHEST");
+            case "WATERLOGGED_SCRIPTORIUM":
+                return Opt(opts, "BLOODY_INK");
+        }
+        // 第二頁之後：血量低時選收手類選項
+        if (!firstChoice && frac < 0.5)
+            return opts.FirstOrDefault(o => o.TextKey.Contains("EXTRACT") || o.TextKey.Contains("GIVE_UP") || o.TextKey.Contains("LEAVE") || o.TextKey.EndsWith(".PROCEED"));
+        return null;
     }
 
     /// <summary>選了之後會開戰的事件選項（直接 FIGHT，或像 DENSE_VEGETATION 的 REST 先回血再強制開戰）。</summary>
@@ -166,6 +271,20 @@ static class Decisions
         var safe = opts.Where(o => o.WillKillPlayer == null || !o.WillKillPlayer(player)).ToList();
         if (safe.Count > 0) opts = safe;
         if (opts.Count == 0) return null;
+        // 依當下狀況的事件規則（event_rules）：比較選項給的卡、依缺血量決定回血、沒學過的事件用簡單規則
+        if (p["event_rules"] > 0 && SituationalEvent(eventId, opts, player, p, firstChoice) is { } sit) return sit;
+        // 斷橋（SLIPPERY_BRIDGE）：「跨越」移除提示框上的那張牌（第一張從非基本牌隨機），「撐住」扣 3+N 生命換一張。
+        // 那張牌值得留（選卡價值高於拿牌門檻）且撐住後血量仍 ≥ 50% → 撐住；否則跨越。每一頁都判斷（不只第一步）
+        if (p["event_card_aware"] > 0 && eventId == "SLIPPERY_BRIDGE"
+            && opts.FirstOrDefault(o => o.TextKey.EndsWith(".OVERCOME")) is { } over
+            && opts.FirstOrDefault(o => o.TextKey.Contains(".HOLD_ON_")) is { } hold)
+        {
+            var card = over.HoverTips?.OfType<MegaCrit.Sts2.Core.HoverTips.CardHoverTip>().FirstOrDefault()?.Card;
+            int loss = hold.WillKillPlayer != null && hold.WillKillPlayer(player) ? int.MaxValue : 4 + (hold.TextKey.Last() - '0');
+            double hpAfter = (player.Creature.CurrentHp - Math.Min(loss, 999)) / (double)player.Creature.MaxHp;
+            bool keep = card != null && p.PickValue(card, player, synergy: false) > p.PickThreshold(player);
+            return keep && hpAfter >= 0.5 ? hold : over;
+        }
         // 事件戰鬥選項（*.FIGHT）視同菁英：血量不足或本角色本幕菁英死亡率高時改選其他選項
         if (combatEvents && opts.Count > 1)
         {

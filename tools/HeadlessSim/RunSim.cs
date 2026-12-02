@@ -88,7 +88,7 @@ static class RunSim
                     if (RoomSnapshots)
                     {
                         log.Deck = player.Deck.Cards.Select(c => c.GetType().Name + (c.IsUpgraded ? "+" : "") + "|" + c.Rarity).ToList();
-                        log.Relics = player.Relics.Select(r => r.GetType().Name + "|" + r.Rarity).ToList();
+                        log.Relics = player.Relics.Select(r => r.GetType().Name + "|" + r.Rarity + "|" + RelicState(r)).ToList();
                     }
                     int bossesBefore = res.BossesKilled;
                     var roomRng = new System.Random(StableHash(seed + "/" + floor));
@@ -171,9 +171,16 @@ static class RunSim
             {
                 foreach (var k in player.Deck.Cards.ToList()) player.Deck.RemoveInternal(k);
                 foreach (var id in SnapDeck) AddCardToDeck(player, id.TrimEnd('+'), id.EndsWith('+'));
-                foreach (var rn in SnapRelics ?? new())
-                    if (!player.Relics.Any(r => r.GetType().Name == rn) && ModelDb.AllRelics.FirstOrDefault(r => r.GetType().Name == rn) is { } rel)
-                        try { player.AddRelicInternal(rel.ToMutable(), silent: true); } catch { }
+                foreach (var entry in SnapRelics ?? new())
+                {
+                    var parts = entry.Split('|');
+                    string rn = parts[0];
+                    var have = player.Relics.FirstOrDefault(r => r.GetType().Name == rn);
+                    if (have == null && ModelDb.AllRelics.FirstOrDefault(r => r.GetType().Name == rn) is { } rel)
+                        try { have = rel.ToMutable(); player.AddRelicInternal(have, silent: true); } catch { have = null; }
+                    // 還原遺物的存檔狀態（等級經驗值、Coco 粉絲數、LegRing 旗標…）；舊快照沒有狀態欄則維持全新
+                    if (have != null && parts.Length > 2 && RestoreRelicState) SetRelicState(have, parts[2]);
+                }
             }
             foreach (var id in extra) AddCardToDeck(player, id);
             var run = RunState.CreateForTest(new[] { player }, ascensionLevel: Ascension, seed: seed + "/" + encId);
@@ -294,6 +301,33 @@ static class RunSim
 
     /// <summary>快照試煉的基準牌組（"卡名[+]"）與遺物；null 表示用起始牌組。</summary>
     public static List<string>? SnapDeck, SnapRelics;
+    /// <summary>快照試煉還原遺物存檔狀態（--no-relic-state 關閉）。</summary>
+    public static bool RestoreRelicState = true;
+
+    static readonly System.Globalization.CultureInfo Inv = System.Globalization.CultureInfo.InvariantCulture;
+
+    static IEnumerable<PropertyInfo> SavedProps(object o) =>
+        o.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+            .Where(p => p.CanRead && p.GetCustomAttribute<MegaCrit.Sts2.Core.Saves.Runs.SavedPropertyAttribute>(true) != null
+                        && (p.PropertyType.IsPrimitive || p.PropertyType == typeof(decimal) || p.PropertyType == typeof(string)));
+
+    /// <summary>遺物的 [SavedProperty] 簡單型別屬性，格式 Prop=val;Prop=val。</summary>
+    public static string RelicState(RelicModel r)
+    {
+        try { return string.Join(";", SavedProps(r).Select(p => p.Name + "=" + Convert.ToString(p.GetValue(r), Inv))); }
+        catch { return ""; }
+    }
+
+    public static void SetRelicState(RelicModel r, string state)
+    {
+        var props = SavedProps(r).ToDictionary(p => p.Name);
+        foreach (var kv in state.Split(';', StringSplitOptions.RemoveEmptyEntries))
+        {
+            int i = kv.IndexOf('=');
+            if (i <= 0 || !props.TryGetValue(kv[..i], out var p)) continue;
+            try { p.SetValue(r, Convert.ChangeType(kv[(i + 1)..], p.PropertyType, Inv)); } catch { }
+        }
+    }
     /// <summary>目前戰鬥是菁英或 Boss。</summary>
     public static bool BigFight;
     /// <summary>遭遇 → 所屬幕（0 起算），試煉時切到該幕。</summary>
@@ -488,6 +522,9 @@ static class RunSim
         await rewards.GenerateWithoutOffering();
         foreach (var r in rewards.Rewards.ToList())
         {
+            // 藥水欄滿：新藥水比最差的一瓶好就先丟掉那瓶
+            if (r is PotionReward pr && Decisions.PotionToReplace(player, pr.Potion, policy) is { } drop)
+                try { await PotionCmd.Discard(drop); } catch (Exception e) { res.ErrorMessages.Add("potion swap: " + Inner(e).Message); }
             try { await r.SelectUnsynchronized(); }
             catch (Exception e) { res.Errors++; res.ErrorMessages.Add($"reward {r.GetType().Name}: {Inner(e).Message}"); }
         }
