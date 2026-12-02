@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.CardRewardAlternatives;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -88,6 +88,13 @@ sealed class Policy
         ["combat_select_best"] = (0.7, 0, 1), // 戰鬥中選牌：>0.5 選高品質，否則選低品質
         ["pick_threshold"] = (0.85, 0.3, 1.6), // 獎勵卡最低品質
         ["deck_size_penalty"] = (0.012, 0, 0.05), // 牌組每多一張，門檻增加
+        ["sus_rule"] = (1.0, 0, 2),             // Ema 等：嫌疑超過門檻後每回合 Bad End 傷害的代價
+        ["choose_play"] = (1.0, 0, 1),          // combat choose-a-card screens (skills): pick by play value in the current situation
+        ["w_skill_card"] = (0.0, 0, 8),         // 給予技能按鈕的能力牌（首回合價值，隨回合遞減）
+        ["use_skills"] = (1.0, 0, 1),           // 角色技能按鈕（Ema／Coco／Sherry／Hanna）冷卻好就發動
+        ["noah_conflict"] = (1.0, 0, 2),        // Noah: SpaceOut (8-color win) conflicts with Zuma (RBY only, triple clears) and blood-art orbs
+        ["zuma_gap"] = (1.0, 0, 1),             // Noah: choose PaletteGap insert gap by expected Zuma chain (else always last)
+        ["w_zuma"] = (1.0, 0, 3),               // Noah: weight of Zuma chain value
         ["dark_sight"] = (1.0, 0, 1),           // Nanoka DarkSight: no attack damage this turn (played last)
         ["guard_rule"] = (1.0, 0, 1),           // Nanoka Ribbon guard absorbs unblocked damage and grants majoka
         ["guard_cost"] = (0.3, 0, 1),           // cost of 1 guard HP relative to 1 player HP
@@ -537,6 +544,24 @@ sealed class Policy
                 if (CardEffects.Learning) other += CardEffects.ExploreBonus;
                 if (dmg <= 0 && block <= 0) other += DelayedBonus;
             }
+            // Noah: PaletteGap value from the best gap's expected Zuma chain; Zuma itself when not yet active
+            if (this["zuma_gap"] > 0 && c.GetType().Name == "PaletteGap")
+                other += this["w_zuma"] * 0.3 * NoahRules.BestGap(player, Math.Max(1, (int)Var(c, "Repeat"))).value;
+            if (this["zuma_gap"] > 0 && c.GetType().Name == "Zuma" && !NoahRules.HasZuma(player)) other += this["w_zuma"] * 1.5;
+            other += this["noah_conflict"] * NoahRules.PlayConflict(c, player);
+            // 嫌疑（SusPower）：超過 10 層（櫻羽艾瑪? 存活時 20 層）後每回合塞一張不能打的 Bad End，回合結束在手上受 5 傷害。
+            // 越過門檻的那張牌承擔之後數回合的傷害；門檻下每層小代價（越接近門檻越貴）
+            if (this["sus_rule"] > 0 && Var(c, "SusPower") + Var(c, "Sus") is var sg && sg > 0)
+            {
+                int sus = player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "SusPower")?.Amount ?? 0;
+                int th = player.PlayerCombatState!.Pets.Any(pt => pt.IsAlive && pt.Monster?.GetType().Name.Contains("Ema") == true) ? 20 : 10;
+                double susCost = 0.05 * sg * (1 + sus / (double)th);
+                if (sus <= th && sus + sg > th) susCost += this["w_hp_taken"] * 5 * Math.Max(1, 4 - 0.5 * (turn - 1));
+                other -= this["sus_rule"] * susCost;
+            }
+            // 給予技能按鈕的能力牌：之後每隔數回合可免費發動技能，前期打出價值高（後期回合少，隨回合遞減）
+            if (this["use_skills"] > 0 && CharacterSkills.GrantsNewSkill(c, player))
+                other += this["w_skill_card"] * Math.Max(0.3, 1 - 0.1 * (turn - 1));
             if (c.Type == CardType.Power) other += this["w_power"] * Math.Max(0, 1 - this["power_decay"] * (turn - 1));
             double mk = Var(c, "MajokaPower");
             if (majoka < 100 && majoka + mk >= 100) other += this["w_majoka_cross"];
@@ -720,6 +745,7 @@ sealed class Policy
         }   // 可可：補齊同系列套裝的部位（也影響拿不拿）   // 只影響「選哪張」，不影響「拿不拿」（門檻判斷傳 synergy: false）
 
         q += this["w_boss_prep"] * EncounterRules.BossPick(c, player);
+        q += this["noah_conflict"] * NoahRules.PickConflict(c, player);
         // late-game value (late_values.py: z-score change from act-1 to act-2 snapshot gauntlet); 0.1 per z
         if (this["late_pick_w"] > 0 && LateValues != null && CardValues.Character is { } ch
             && LateValues.TryGetValue(ch, out var lv) && lv.TryGetValue(c.GetType().Name, out var lb))
@@ -841,7 +867,8 @@ sealed class BotSelector : ICardSelector
             && list.FirstOrDefault(c => c.GetType().Name == "AnAnPuppet") is { } anan && Policy.IncomingDamage(Player, cs0) > 0)
             return Task.FromResult(new[] { anan }.Concat(list.Where(c => c != anan).OrderByDescending(CardValues.Quality)).Take(n).ToList().AsEnumerable());
         bool chooseScreen = SelectIntent.Method == "FromChooseACardScreen";
-        if (Context == Ctx.Combat && Policy["select_play_value"] > 0 && (!chooseScreen || Policy["select_choose_screen"] > 0)
+        // skill / effect "choose 1 of N and auto-play" (FromChooseACardScreen in combat): score each option by its play value now (choose_play)
+        if (Context == Ctx.Combat && (Policy["select_play_value"] > 0 && (!chooseScreen || Policy["select_choose_screen"] > 0) || chooseScreen && Policy["choose_play"] > 0)
             && Player?.Creature.CombatState is { } cs && Player.PlayerCombatState is { } pcs)
         {
             int unmet = Math.Max(0, Policy.IncomingDamage(Player, cs) - Player.Creature.Block);

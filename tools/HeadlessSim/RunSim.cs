@@ -420,6 +420,12 @@ static class RunSim
                                   || player.PlayerCombatState?.Phase == PlayerTurnPhase.Play && player.PlayerCombatState.TurnNumber > turns);
             if (!CombatManager.Instance.IsInProgress || player.Creature.IsDead) break;
             turns++;
+            // 角色技能（技能按鈕，免費、冷卻制）：冷卻好就在出牌前發動
+            if (policy["use_skills"] > 0 && CharacterSkills.TryUse(player))
+            {
+                try { await RunManager.Instance.ActionExecutor.FinishedExecutingActions(); } catch (Exception e) { res.ErrorMessages.Add("skill: " + Inner(e).Message); }
+                SkillUses++;
+            }
             if (player.Potions.Any() && policy["potion_smart"] > 0)
             {
                 await RelicRules.CraftPotions(player);
@@ -455,6 +461,7 @@ static class RunSim
                 }
                 var fxSnap = CardEffects.Before(player, combat, pick.Value.card);
                 EnsureCardId(pick.Value.card);
+                if (policy["zuma_gap"] > 0) NoahRules.BeforePlay(pick.Value.card, player);
                 pick.Value.card.TryManualPlay(pick.Value.target);
                 await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
                 try { CardEffects.After(player, combat, pick.Value.card, fxSnap); } catch { }
@@ -491,6 +498,7 @@ static class RunSim
     /// <summary>補登記卡牌 ID 的次數（搜尋讀檔後偶爾有牌沒被登記，打出時會拋例外中止戰鬥）。</summary>
     public static int CardIdRepairs;
     public static int PotionPreUses;
+    public static int SkillUses;
     /// <summary>事件修正（預設開，--no-event-fix 關）：戰鬥型事件改為實際開戰、Amalgamator 自行實作、UI 例外的選項改選其他。</summary>
     public static bool CombatEvents = true;
     public static int EventFails;

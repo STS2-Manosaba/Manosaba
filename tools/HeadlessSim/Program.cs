@@ -39,7 +39,7 @@ static class Cli
         SelectIntent.Install();
         CardValues.Load(Path.Combine(Root, @"..\card_score\output\cards.csv"));
         if (!args.Contains("--no-sim-values")) CardValues.LoadSim(Path.Combine(OutDir, "card_sim_values.json"));
-        CardValues.SimWeight = double.Parse(Opt("--sim-weight") ?? "0.5", System.Globalization.CultureInfo.InvariantCulture);
+        CardValues.SimWeight = double.Parse(Opt("--sim-weight") ?? "1.0", System.Globalization.CultureInfo.InvariantCulture);
         if (!args.Contains("--no-bias")) CardValues.LoadBias(Opt("--bias") ?? Path.Combine(OutDir, "play_bias.json"));
         var policy = Policy.Load(Opt("--policy") ?? Path.Combine(OutDir, "policy.json"));
         Directory.CreateDirectory(OutDir);

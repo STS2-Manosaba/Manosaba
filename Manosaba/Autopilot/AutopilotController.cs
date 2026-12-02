@@ -308,6 +308,13 @@ public sealed partial class AutopilotController : Node
         var selector = new BotSelector(policy) { Player = player, Context = BotSelector.Ctx.Combat };
         using (CardSelectCmd.PushSelector(selector))
         {
+            // 角色技能（技能按鈕）：冷卻好就在出牌前發動
+            if (policy["use_skills"] > 0 && CharacterSkills.Ready(player) is { } sk && CharacterSkills.TryUse(player))
+            {
+                LogDecision($"  skill {sk.action.Replace("SkillGameAction", "")}");
+                await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+                await Pause(StepDelayMs);
+            }
             if (player.Potions.Any() && policy["potion_smart"] > 0)
             {
                 await RelicRules.CraftPotions(player);
@@ -328,6 +335,7 @@ public sealed partial class AutopilotController : Node
                         await UsePotions(player, combat, policy.SmartPotions(player, combat, turn, big, AutopilotBrain.NeverUsePotions, freeOne: true), turn);
                 }
                 if (!StillMyTurn(player, turn)) break;
+                if (policy["zuma_gap"] > 0) NoahRules.BeforePlay(pick.Value.card, player);
                 if (!pick.Value.card.TryManualPlay(pick.Value.target)) continue;
                 LogDecision($"  play {CardName(pick.Value.card)}{(pick.Value.target != null ? " -> " + pick.Value.target.Monster?.GetType().Name : "")}");
                 await RunManager.Instance.ActionExecutor.FinishedExecutingActions();

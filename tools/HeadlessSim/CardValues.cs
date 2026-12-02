@@ -15,7 +15,7 @@ static class CardValues
     /// <summary>目前模擬的角色（RunSim 設定），用來查角色專屬的模擬品質。</summary>
     public static string? Character;
     /// <summary>模擬品質的混合權重（0 = 只用靜態先驗）。</summary>
-    public static double SimWeight = 0.5;
+    public static double SimWeight = 1.0;   // sim-only card values (A10 +0.29, wins 38->44); static only when no sim data
 
     public static void LoadSim(string path)
     {

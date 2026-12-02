@@ -156,7 +156,6 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       <div class="controls">
         <div class="seg" role="group" aria-label="分數模式" id="mode">
           <button type="button" data-mode="sim" aria-pressed="true">模擬強度</button>
-          <button type="button" data-mode="score" aria-pressed="false">靜態估算（參考）</button>
         </div>
         <div class="seg" role="group" aria-label="統計方式" id="agg">
           <button type="button" data-agg="median" aria-pressed="true">中位數</button>
@@ -181,7 +180,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       <p class="note">bot 完整跑 A10 三幕的結果（每位角色 <span class="num" id="perfRuns">–</span> 局）。<b>起始牌組階段</b>是第一幕前兩場普通戰平均損失的生命比例；超過 <span class="num">8%</span> 的角色標示為<span class="pill warn">起始牌組偏弱</span>，這類角色常在拿到好卡之前就被普通戰磨死，單看卡牌強度看不出來。</p>
       <div class="scroll"><table id="perfTable"></table></div>
     </div>
-    <p class="note">每位角色取卡牌強度的中位數（強度右偏，平均值會被少數強卡拉高，可切換比較）。不含 Ancient 特殊卡與多人限定卡。點角色名可在下方卡牌清單篩選該角色。「靜態估算」是早期以卡面數值與 agent 估值算出的分數，只供對照，方法見頁尾。</p>
+    <p class="note">每位角色取卡牌強度的中位數（強度右偏，平均值會被少數強卡拉高，可切換比較）。不含 Ancient 特殊卡與多人限定卡。點角色名可在下方卡牌清單篩選該角色。</p>
   </section>
 
   <section aria-labelledby="hm-title">
@@ -212,7 +211,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     <div class="scroll"><table id="cards"></table></div>
   </section>
 
-  <details class="ref">
+  <details class="ref" hidden>
   <summary><h2>靜態估算的方法（參考）</h2><span class="note">早期以卡面數值與 agent 估值計算的分數；模擬強度出來前的主要依據，現在只供對照。</span></summary>
   <section aria-labelledby="st-title">
     <h2 id="st-title" style="font-size:16px">計算方式</h2>
@@ -261,7 +260,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     get(k, d) { try { const v = localStorage.getItem("cs-" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem("cs-" + k, JSON.stringify(v)); } catch {} }
   };
-  const state = { mode: ["sim", "score"].includes(store.get("mode2", "sim")) ? store.get("mode2", "sim") : "sim", dim: store.get("dim", "bucket"), sort: store.get("sort", { key: "rel", dir: -1 }), open: new Set(), agg: store.get("agg", "median") };
+  const state = { mode: "sim", dim: store.get("dim", "bucket"), sort: store.get("sort", { key: "rel", dir: -1 }), open: new Set(), agg: store.get("agg", "median") };
   const aggOf = (xs) => state.agg === "mean" ? mean(xs) : median(xs);
   const aggName = () => state.agg === "mean" ? "平均" : "中位數";
   let DATA = null;
@@ -376,7 +375,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
 
   const COLS = [
     ["pool", "角色"], ["title", "卡名"], ["rarity", "稀有度"], ["type", "類型"], ["cost", "費", "r"],
-    ["rel_sim", "模擬強度", "r"], ["rel_lo", "95% 區間", "r"], ["sim_dwin", "Δ 勝率", "r"], ["relative", "靜態估算", "r"], ["flag", "標記"]
+    ["rel_sim", "模擬強度", "r"], ["rel_lo", "95% 區間", "r"], ["sim_dwin", "Δ 勝率", "r"], ["flag", "標記"]
   ];
   // ---- A10 實戰表現（merge_dsim.py 的 sim_meta.perf）----
   const STARTER_WEAK = 0.08;
@@ -420,7 +419,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
   const simSure = (c) => c.rel_lo != null && c.rel_hi != null && (c.rel_lo > 1 || c.rel_hi < 1);
   const TYPE_NAME = { normal: "普通戰", elite: "菁英", boss: "Boss" };
   function simExplain(c) {
-    if (c.rel_sim == null) return `<div class="why"><b>模擬結果</b>：這張卡沒有戰鬥模擬資料（例如多人限定、基本牌或無法單獨加入牌組的卡），只有下方的靜態估算。</div>`;
+    if (c.rel_sim == null) return `<div class="why"><b>模擬結果</b>：這張卡沒有戰鬥模擬資料（例如多人限定、基本牌或無法單獨加入牌組的卡），因此沒有分數。</div>`;
     const pct = (x) => x == null ? "–" : `${x >= 0 ? "+" : ""}${fmt(x * 100, 1)}%`;
     const sgn = (x, d = 3) => x == null ? "–" : `${x >= 0 ? "+" : ""}${fmt(x, d)}`;
     const by = c.sim_by || {};
@@ -494,7 +493,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
       return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "zh-Hant")) * dir;
     });
-    $("cardCount").textContent = `${rows.length} 張（點一列看各遭遇類型的模擬結果與靜態估算）`;
+    $("cardCount").textContent = `${rows.length} 張（點一列看各遭遇類型的模擬結果）`;
     const head = `<tr>${COLS.map(([k, l, cls]) => `<th class="${cls || ""}"><button type="button" data-k="${k}" data-dir="${state.sort.key === k ? (dir > 0 ? "▲" : "▼") : ""}">${l}</button></th>`).join("")}</tr>`;
     const FLAG = { strong: ["偏強", "strong"], weak: ["偏弱", "weak"], special: ["Ancient", "special"], none: ["無法評分", ""], "": ["", ""] };
     const body = rows.length ? rows.map((c) => {
@@ -508,10 +507,8 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
         <td>${RARITY[c.bucket] || c.rarity}</td><td>${esc(TYPE_ZH[c.type] || c.type)}</td><td class="r num">${c.printed_cost != null ? `${esc(c.printed_cost)}<small class="note">→${esc(c.cost)}</small>` : esc(c.cost)}</td>
         <td class="r num"><b>${fmt(c.rel_sim)}</b></td><td class="r num">${ci}</td>
         <td class="r num">${c.sim_dwin == null ? "–" : `${c.sim_dwin >= 0 ? "+" : ""}${fmt(c.sim_dwin * 100, 1)}%`}</td>
-        <td class="r num note">${c.mp === "MultiplayerOnly" ? "多人限定" : fmt(c.relative)}</td>
         <td>${fl ? `<span class="pill ${fc}">${fl}</span>` : ""}</td></tr>`;
-      const det = state.open.has(id) ? `<tr class="detail"><td colspan="${COLS.length}">${simExplain(c)}
-        <details class="static"><summary>靜態估算（參考）：相對強度 ${fmt(c.relative)}・估值信心 ${esc(c.confidence.replace("agent-", "agent "))}</summary>${explain(c)}<div class="why-notes"><b>估值理由</b>：${esc(c.notes || "（無備註）")}${c.keywords.length ? `<br>關鍵字：${esc(c.keywords.join("、"))}` : ""}</div></details></td></tr>` : "";
+      const det = state.open.has(id) ? `<tr class="detail"><td colspan="${COLS.length}">${simExplain(c)}</td></tr>` : "";
       return main + det;
     }).join("") : `<tr><td colspan="${COLS.length}" class="empty">沒有符合篩選條件的卡。</td></tr>`;
     $("cards").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
