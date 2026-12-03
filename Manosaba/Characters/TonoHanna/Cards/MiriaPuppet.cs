@@ -32,7 +32,7 @@ namespace Manosaba.Characters.TonoHanna.Cards
         private const TargetType targetType = TargetType.Self;
         private const bool shouldShowInCardLibrary = true;
 
-        protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
+        protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2), new DynamicVar("Draw", 1m)];
 
         public MiriaPuppet() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
         {
@@ -51,6 +51,7 @@ namespace Manosaba.Characters.TonoHanna.Cards
             int maxSelect = Math.Min(DynamicVars.Cards.IntValue, handCount);
             if (maxSelect <= 0)
             {
+                await CardPileCmd.Draw(choiceContext, DynamicVars["Draw"].BaseValue, Owner);
                 return;
             }
 
@@ -99,6 +100,8 @@ namespace Manosaba.Characters.TonoHanna.Cards
                     CardCmd.Upgrade(transformed);
                 }
             }
+
+            await CardPileCmd.Draw(choiceContext, DynamicVars["Draw"].BaseValue, Owner);
         }
 
         /// <summary>Only main-deck card types may be forced toward puppet outcomes; curses/status/etc. use vanilla transform.</summary>

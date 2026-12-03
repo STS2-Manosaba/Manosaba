@@ -54,7 +54,7 @@ confidence：auto 純數值；partial 有額外邏輯（分數可能低估）；
 | mod | SawatariCoco | LiveStreamingEquipment | 40 | 40 | 0.89 | 0.94 | 0.97 | 0.89 | 0.89 | 41.27 | 4 | 12 | 0 |
 | mod | ShitoAlisa | LegIrons | 23 | 23 | 1.10 | 1.23 | 1.24 | 1.06 | 1.15 | 56.52 | 8 | 5 | 0 |
 | mod | TachibanaSherry | MagnifyingGlass | 39 | 39 | 0.90 | 0.94 | 0.97 | 0.89 | 0.90 | 42.55 | 4 | 8 | 0 |
-| mod | TonoHanna | FeatherFan | 42 | 42 | 0.91 | 0.89 | 0.90 | 0.90 | 0.91 | 39.65 | 1 | 9 | 0 |
+| mod | TonoHanna | FeatherFan | 42 | 42 | 0.91 | 0.89 | 0.90 | 0.90 | 0.91 | 39.91 | 1 | 9 | 0 |
 | original | Colorless |  | 65 | 65 | 1.04 | 1.07 | 1.24 | 1.04 | 1.04 | 52.87 | 9 | 8 | 0 |
 | original | Defect |  | 89 | 89 | 1.02 | 1.06 | 1.13 | 1.00 | 1.02 | 52.01 | 11 | 5 | 0 |
 | original | Ironclad |  | 88 | 88 | 0.99 | 1.02 | 1.06 | 0.99 | 0.99 | 50.06 | 7 | 6 | 0 |
@@ -79,7 +79,7 @@ unmodeled＝含隨機但尚未建模（分數未反映隨機部分），可在 r
 |---|---|
 | model（30） | 藥水的未來？（Common）, 線性攻擊（HasumiLeia）, 星塵幻影（HasumiLeia）, 藥水蒐集（HikamiMeruru）, 藥頭（HikamiMeruru）, 解夢（HoshoMago）, 色彩迸發（JogasakiNoah）, 困惑（JogasakiNoah）, 調色（JogasakiNoah）, 祖瑪（JogasakiNoah）, 緊急防禦（KurobeNanoka）, 360 NO SCOPE（KurobeNanoka）, 交換（SaekiMiria）, 精神碎片（SaekiMiria）, 電影鑑賞（SaekiMiria）, 共同搜查（SakurabaEma）, 提問（SakurabaEma）, 搜查（SakurabaEma）, I want to play a game（SawatariCoco）, 來玩捉迷藏（SawatariCoco）, 十字弩（TachibanaSherry）, 冰塊（TachibanaSherry）, 萬能鑰匙（TachibanaSherry）, 天使的骰子（TonoHanna）, 升天電梯（TonoHanna）, 惡魔的骰子（TonoHanna）, 給漢娜一罐啤酒（TonoHanna）, 米莉亞人偶（TonoHanna）, 諾亞人偶（TonoHanna）, 風險骰子（TonoHanna） |
 | branch（1） | SIX SEVEN（TachibanaSherry） |
-| unmodeled（5） | 模仿魔法（HoshoMago）, 隱者（HoshoMago）, 命運之輪（HoshoMago）, 幻視魔法（KurobeNanoka）, 審判之時已至（SakurabaEma） |
+| unmodeled（6） | 模仿魔法（HoshoMago）, 隱者（HoshoMago）, 命運之輪（HoshoMago）, 幻視魔法（KurobeNanoka）, 審判之時已至（SakurabaEma）, 縫紉（TonoHanna） |
 
 ## 模組卡：可能過強
 
@@ -170,7 +170,7 @@ unmodeled＝含隨機但尚未建模（分數未反映隨機部分），可在 r
 | SawatariCoco | 無限鏡像 | Uncommon | 2 | 1.09 | 0.55 | 1.96 | 5 | agent-medium |  | 打出時平均直播 5.1 層、翻倍增加 5.2 層（直播型）；裝備/起始型約 2.5 層。剩約 4 回合截斷後回合結束傷害增加約 10~20，並延長直播連動；升級僅降費 / 持續效果以期望剩餘 4.37 回合計 |
 | KurobeNanoka | 看守追擊 | Uncommon | 2 | 1.09 | 0.55 | 1.63 | 5 | agent-medium | WardenAttack=10 | 回合結束看守存活才打全體 10，每次打出每場 7(槍擊型)~12.6(控制型) 傷≈2.0；升級 15 / 持續效果以期望剩餘 4.37 回合計 |
 | HoshoMago | 隱者 | Ancient | 2 | 1.05 | 0.54 | 1.30 | 7 | agent-medium | Intangible=1 | 1 層無實體僅擋一回合，模擬減傷每次 1.0～1.2（敵方 65% 攻擊、已有格擋重疊）；略下修；多人：月亮+女祭司同時擁有約 20% 才給隊友 |
-| TonoHanna | 吃完有獎勵 | Uncommon | 0 | 1.05 | 0.53 | 1.71 | 5 | agent-high | Cards=2 | 0費抽2/3，附毒素狀態。 |
+| TonoHanna | 吃完有獎勵 | Uncommon | 0 | 1.05 | 0.53 | 1.71 | 5 | agent-high | Cards=3 | 0費抽2/3，附毒素狀態。 |
 | TonoHanna | 米莉亞人偶 | Uncommon | 0 | 1.05 | 0.53 | 1.71 | 5 | agent-low | custom:Transform=2 | 期望值模型：變化手牌為隨機人偶（收藏能力另計） / 變化手牌最多2張為人偶牌，升級後一併升級。 MultiplayerOnly，單人卡池移除。 |
 | ShitoAlisa | 魔術師之紅 | Uncommon | 3 | 1.05 | 0.53 | 1.57 | 5 | auto | Damage=20 |  |
 | TonoHanna | 梅露露人偶 | Rare | 1 | 1.08 | 0.53 | 1.66 | 8 | agent-medium | MeruruPuppetCollection=1 | 打出時消耗堆有可取回目標的機率 人偶 0.72/狀態 0.48/飛行 0.58（取 0.6），取回的牌平均約 1.5 能量 → 0.9；安安人偶回 3 血的條件率約 0.3 → +0.1；收藏 +0.15。升級不消耗可重複使用，有目標率升到 0.7~0.98 → 1.5 |

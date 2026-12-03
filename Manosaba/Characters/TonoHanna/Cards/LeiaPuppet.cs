@@ -26,6 +26,7 @@ namespace Manosaba.Characters.TonoHanna.Cards
 
         protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [
+            HoverTipFactory.FromPower<MegaCrit.Sts2.Core.Models.Powers.VulnerablePower>(),
             HoverTipFactory.FromCard<MiriaPuppet>(),
             HoverTipFactory.FromCard<CocoPuppet>(),
         ];

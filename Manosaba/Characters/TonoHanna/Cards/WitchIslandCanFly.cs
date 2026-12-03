@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Manosaba.Characters.TonoHanna.Cards;
@@ -27,10 +28,12 @@ public sealed class WitchIslandCanFly : PathCustomCardModel
     [
         new BlockVar(7m, ValueProp.Move),
         new PowerVar<FloatingPower>(1),
+        new EnergyVar(1),
+        new CardsVar(1),
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromKeyword(ManosabaKeywords.Floating)];
+        [HoverTipFactory.FromKeyword(ManosabaKeywords.Floating), base.EnergyHoverTip];
 
     public WitchIslandCanFly() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
     {
@@ -45,6 +48,8 @@ public sealed class WitchIslandCanFly : PathCustomCardModel
 
         await CreatureCmd.GainBlock(ownerCreature, DynamicVars.Block, cardPlay);
         await CommonActions.Apply<FloatingPower>(choiceContext, ownerCreature, this, DynamicVars["FloatingPower"].BaseValue);
+        await CommonActions.Apply<EnergyNextTurnPower>(choiceContext, ownerCreature, this, DynamicVars.Energy.BaseValue);
+        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
     }
 
     protected override void OnUpgrade()

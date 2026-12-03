@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 
@@ -18,16 +19,21 @@ public sealed class DevilsDice : PathCustomCardModel
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DynamicVar("DamageMultiplier", 2m), new PowerVar<WeakPower>(1m)];
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips => IsUpgraded
         ? [
             HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
             HoverTipFactory.FromKeyword(CardKeyword.Ethereal),
             HoverTipFactory.FromPower<StrengthPower>(),
+            HoverTipFactory.FromPower<WeakPower>(),
             HoverTipFactory.FromCard<AngelsDice>(),
         ]
         : [
             HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
             HoverTipFactory.FromPower<StrengthPower>(),
+            HoverTipFactory.FromPower<WeakPower>(),
         ];
 
     public DevilsDice() : base(1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy, true)
@@ -45,6 +51,17 @@ public sealed class DevilsDice : PathCustomCardModel
         await HannaDiceRollVfx.PlayDevilsThrowAtCombatCenterAsync(face);
         int modifiedFaceResult = HannaDiceResultHelper.ApplyNumericFaceBonus(Owner!.Creature!, face);
         await CommonActions.Apply<TemporaryStrengthDownPower>(choiceContext, target, this, modifiedFaceResult);
+        if (target.IsAlive)
+        {
+            await DamageCmd.Attack(modifiedFaceResult * DynamicVars["DamageMultiplier"].BaseValue)
+                .FromCard(this, cardPlay)
+                .Targeting(target)
+                .Execute(choiceContext);
+        }
+        if (target.IsAlive)
+        {
+            await CommonActions.Apply<WeakPower>(choiceContext, target, this, DynamicVars["WeakPower"].BaseValue);
+        }
 
         if (IsUpgraded && CombatState != null && Owner != null)
         {

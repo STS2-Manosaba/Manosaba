@@ -10,7 +10,10 @@ public partial class HannaRiskDiceRollVfx : Node2D
 {
     private const int FaceCount = 20;
     private const int ViewportSize = 360;
-    private const float RollDuration = 1.25f;
+    // 動畫加速 1.75 倍（原本滾動 1.25s＋結果 0.4s ≈ 1.65s → 約 1.0s）；結果展示保留 0.3s 讓玩家看清大吉／大凶
+    private const float AnimationSpeed = 1.75f;
+    private const float RollDuration = 1.25f / AnimationSpeed;
+    private const float ResultHoldDuration = 0.3f;
     private const float FrameDelay = 0.016f;
     private const float DieRadius = 1.35f;
     private const string GreatLuckFacePath = "res://Manosaba/images/characters/tono_hanna/dice/risk_dice_great_luck.png";
@@ -129,7 +132,7 @@ public partial class HannaRiskDiceRollVfx : Node2D
             die.Position = Vector3.Zero;
         }
 
-        await ToSignal(GetTree().CreateTimer(0.4f), SceneTreeTimer.SignalName.Timeout);
+        await ToSignal(GetTree().CreateTimer(ResultHoldDuration), SceneTreeTimer.SignalName.Timeout);
         QueueFree();
     }
 

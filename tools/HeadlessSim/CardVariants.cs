@@ -34,6 +34,7 @@ static class CardVariants
             if (On.Contains(code))
                 h.Patch(AccessTools.Method(AccessTools.TypeByName("Manosaba.Characters.TonoHanna.Cards." + card), "OnPlay"),
                     postfix: new HarmonyMethod(typeof(CardVariants), nameof(PostExtra)));
+        if (On.Contains("leia_vuln") || On.Contains("leia_vuln2")) InstallLeia(h);
         Console.WriteLine("    card variants: " + string.Join(",", On));
     }
 
@@ -55,7 +56,41 @@ static class CardVariants
         ("angel_energy", "AngelsDice"),         // 天使的骰子：點數 ≥4 時（格擋 ≥8）再獲得 1 能量
         ("fly_draw", "WitchIslandCanFly"),      // 魔女島能飛：再抽 1 張
         ("diw_draw1", "DreamsInjuredWings"),    // 夢的翅膀：抽 1 張（與 diw_energy 搭配的較弱版）
+        ("miria_draw", "MiriaPuppet"),          // 米莉亞人偶：轉化後再抽 1 張
+        ("meal_energy", "MealWithReward"),      // 吃完有獎勵：再獲得 1 能量
+        ("meal_draw1", "MealWithReward"),       // 吃完有獎勵：多抽 1 張（共 3）
+        ("meal_draw2", "MealWithReward"),       // 吃完有獎勵：多抽 2 張（共 4）
     };
+
+    /// <summary>
+    /// leia_vuln：蕾雅人偶（能力）在場時，每打出一張人偶牌，給予隨機敵人 1 層易傷。
+    /// 掛在所有 Hanna 人偶牌的 OnPlay 之後，以「擁有 LeiaPuppetPower」判斷是否生效。
+    /// </summary>
+    static void InstallLeia(Harmony h)
+    {
+        var asm = AccessTools.TypeByName("Manosaba.Characters.TonoHanna.Cards.LeiaPuppet")?.Assembly;
+        if (asm == null) return;
+        foreach (var t in asm.GetTypes().Where(t => t.Namespace == "Manosaba.Characters.TonoHanna.Cards" && t.Name.EndsWith("Puppet") && typeof(CardModel).IsAssignableFrom(t)))
+        {
+            var m = AccessTools.DeclaredMethod(t, "OnPlay");
+            if (m != null) h.Patch(m, postfix: new HarmonyMethod(typeof(CardVariants), nameof(PostLeia)));
+        }
+    }
+
+    static void PostLeia(CardModel __instance, PlayerChoiceContext choiceContext, ref Task __result) =>
+        __result = ChainLeia(__result, __instance, choiceContext);
+
+    static async Task ChainLeia(Task original, CardModel card, PlayerChoiceContext ctx)
+    {
+        await original;
+        var owner = card.Owner;
+        if (owner?.Creature == null || card.CombatState == null) return;
+        if (!owner.Creature.Powers.Any(p => p.GetType().Name == "LeiaPuppetPower")) return;
+        var alive = card.CombatState.Enemies.Where(e => e.IsAlive).ToList();
+        if (alive.Count == 0) return;
+        var t = alive[owner.RunState.Rng.CombatTargets.NextInt(alive.Count)];
+        await PowerCmd.Apply<MegaCrit.Sts2.Core.Models.Powers.VulnerablePower>(ctx, t, On.Contains("leia_vuln2") ? 2 : 1, owner.Creature, card);
+    }
 
     static void PostExtra(CardModel __instance, PlayerChoiceContext choiceContext, CardPlay cardPlay, ref Task __result)
     {
@@ -76,6 +111,10 @@ static class CardVariants
                 case "angel_draw": await CardPileCmd.Draw(ctx, 1, owner); break;
                 case "fly_draw": await CardPileCmd.Draw(ctx, 1, owner); break;
                 case "diw_draw1": await CardPileCmd.Draw(ctx, 1, owner); break;
+                case "miria_draw": await CardPileCmd.Draw(ctx, 1, owner); break;
+                case "meal_energy": await PlayerCmd.GainEnergy(1, owner); break;
+                case "meal_draw1": await CardPileCmd.Draw(ctx, 1, owner); break;
+                case "meal_draw2": await CardPileCmd.Draw(ctx, 2, owner); break;
                 case "diw_energy": await PlayerCmd.GainEnergy(1, owner); break;
                 case "angel_energy":
                     if (owner.Creature.Block >= 8) await PlayerCmd.GainEnergy(1, owner);
@@ -130,6 +169,34 @@ static class CardVariants
             list.Add((var, rhs));
         }
         Console.WriteLine("    var overrides: " + spec);
+    }
+
+    /// <summary>--cost-override "Card=費用;..."：模擬中改卡牌的印刷費用（建構子之後直接改 CardEnergyCost 的基礎值）。</summary>
+    static readonly Dictionary<Type, int> Costs = new();
+
+    public static void InstallCosts(string spec)
+    {
+        var h = new Harmony("manosaba.headless.costoverride");
+        foreach (var item in spec.Split(';', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var (card, cost) = (item.Split('=')[0], int.Parse(item.Split('=')[1]));
+            var t = AccessTools.AllTypes().FirstOrDefault(x => x.Name == card && typeof(CardModel).IsAssignableFrom(x))
+                    ?? throw new ArgumentException("找不到卡牌 " + card);
+            Costs[t] = cost;
+            foreach (var ctor in AccessTools.GetDeclaredConstructors(t))
+                h.Patch(ctor, postfix: new HarmonyMethod(typeof(CardVariants), nameof(PostCtorCost)));
+            // 原型（ModelDb 中的 canonical 卡）在這之前就建好了；複製出的卡沿用原型的費用，所以原型也要改
+            foreach (var c in ModelDb.AllCards.Where(c => c.GetType() == t)) PostCtorCost(c);
+        }
+        Console.WriteLine("    cost overrides: " + spec);
+    }
+
+    static void PostCtorCost(CardModel __instance)
+    {
+        if (!Costs.TryGetValue(__instance.GetType(), out var cost)) return;
+        var ec = __instance.EnergyCost;
+        AccessTools.Field(ec.GetType(), "_base")?.SetValue(ec, cost);
+        AccessTools.Field(ec.GetType(), "<Canonical>k__BackingField")?.SetValue(ec, cost);
     }
 
     static void PostVars(object __instance, ref IEnumerable<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar> __result)

@@ -205,6 +205,7 @@ sealed class Policy
         ["w_pick_learn"] = (0.0, 0, 3),         // weight of learned pick values (pick_values.json)
         ["bound_rule"] = (1.0, 0, 1),           // Bound affliction (Queen's Chains of Binding): only one Bound card per turn
         ["hand_hazard"] = (0.0, 0, 2),          // (mid-char A/B -0.48 -> off) play cards that hurt at end of turn while in hand (Beckon, Toxic, Burn) to avoid the damage
+        ["status_payoff"] = (0.0, 0, 2),        // cards that cash in Status cards in hand (Hanna Thrifty, Defect Compact): count the per-status bonus and the end-of-turn damage they clear
         ["ethereal_bonus"] = (0.0, 0, 2),       // (mid-char A/B -0.58 -> off) good Ethereal cards vanish if unplayed: extra value for playing them now
         ["focus_leader_hp"] = (150.0, 0, 500),  // leader max HP needed for focus_leader (boss-sized)
         ["crab_balance"] = (1.0, 0, 1),         // Crab Rage: spread damage so both parts die together
@@ -777,6 +778,19 @@ sealed class Policy
             {
                 double hurt = Var(c, "Damage") + Var(c, "HpLoss");
                 if (hurt > 0) other += this["hand_hazard"] * this["w_hp_taken"] * hurt;
+            }
+            // 兌現手上狀態牌的牌：勤儉（每張 +2/+3 格擋並消耗）、壓縮 Compact（每張轉成燃料 Fuel）。
+            // 卡面變數只寫基礎格擋，這裡補上「手上狀態牌數 × 每張收益」，以及清掉毒素／灼燒等回合結束傷害
+            if (this["status_payoff"] > 0 && c.GetType().Name is "Thrifty" or "Compact")
+            {
+                var st = player.PlayerCombatState?.Hand.Cards.Where(k => k != c && k.Type == CardType.Status).ToList() ?? new();
+                if (st.Count > 0)
+                {
+                    if (c.GetType().Name == "Thrifty") block += this["status_payoff"] * st.Count * (c.IsUpgraded ? 3 : 2);
+                    else other += this["status_payoff"] * this["w_energy"] * 0.8 * st.Count;
+                    double cleared = st.Where(k => k.HasTurnEndInHandEffect).Sum(k => Var(k, "Damage") + Var(k, "HpLoss"));
+                    other += this["status_payoff"] * this["w_hp_taken"] * cleared;
+                }
             }
             // 虛無（Ethereal）的好牌：本回合不打就消失 → 打出時補上它的未來價值
             if (this["ethereal_bonus"] > 0 && c.Type is not (CardType.Status or CardType.Curse) && c.Keywords.Contains(CardKeyword.Ethereal))

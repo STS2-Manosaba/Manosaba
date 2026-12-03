@@ -19,9 +19,10 @@ public sealed class AngelsDice : PathCustomCardModel
 {
     public override bool GainsBlock => true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("BlockMultiplier", 2m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DynamicVar("BlockMultiplier", 2m), new DynamicVar("EnergyThreshold", 4m), new EnergyVar(1)];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block), base.EnergyHoverTip];
 
     public AngelsDice() : base(1, CardType.Skill, CardRarity.Common, TargetType.AnyPlayer, true)
     {
@@ -39,6 +40,10 @@ public sealed class AngelsDice : PathCustomCardModel
         await HannaDiceRollVfx.PlayAngelsThrowAtCombatCenterAsync(face);
         int result = HannaDiceResultHelper.ApplyNumericFaceBonus(ownerCreature, face);
         await CreatureCmd.GainBlock(target, result * DynamicVars["BlockMultiplier"].BaseValue, ValueProp.Move, cardPlay);
+        if (result >= DynamicVars["EnergyThreshold"].BaseValue)
+        {
+            await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
+        }
     }
 
     protected override void OnUpgrade()

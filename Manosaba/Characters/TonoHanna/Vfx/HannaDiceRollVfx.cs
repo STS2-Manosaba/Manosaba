@@ -19,9 +19,12 @@ public partial class HannaDiceRollVfx : Node2D
     private const string DevilsThrowPath = "res://Manosaba/images/characters/tono_hanna/dice/devils_throw.png";
     private const int FaceCount = 6;
     private const int ViewportSize = 256;
-    private const float RollDuration = 1.25f;
+    // 動畫加速 1.75 倍（原本拿起 0.35s＋滾動 1.25s＋結果 0.35s ≈ 1.95s → 約 1.2s）；結果展示保留 0.3s 讓玩家看清點數
+    private const float AnimationSpeed = 1.75f;
+    private const float RollDuration = 1.25f / AnimationSpeed;
     private const float FrameDelay = 0.016f;
-    private const float HoldBeforeThrowDuration = 0.35f;
+    private const float HoldBeforeThrowDuration = 0.35f / AnimationSpeed;
+    private const float ResultHoldDuration = 0.3f;
 
     private Sprite2D? _dieOutput;
 
@@ -180,7 +183,7 @@ public partial class HannaDiceRollVfx : Node2D
             die.Position = Vector3.Zero;
         }
 
-        await ToSignal(GetTree().CreateTimer(0.35f), SceneTreeTimer.SignalName.Timeout);
+        await ToSignal(GetTree().CreateTimer(ResultHoldDuration), SceneTreeTimer.SignalName.Timeout);
         QueueFree();
     }
 

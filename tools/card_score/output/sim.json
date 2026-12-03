@@ -4,44 +4,44 @@
 "logit": false,
 "anchor": true,
 "offset": {
-"SakurabaEma": -0.005,
-"Necrobinder": -0.0476,
-"JogasakiNoah": -0.0353,
-"Silent": -0.0193,
-"KurobeNanoka": -0.0095,
-"TachibanaSherry": 0.0451,
-"NikaidoHiro": -0.003,
-"SaekiMiria": 0.0453,
-"HasumiLeia": -0.0159,
 "Ironclad": 0.0218,
-"ShitoAlisa": -0.0474,
+"HikamiMeruru": 0.0722,
+"KurobeNanoka": -0.0095,
+"HasumiLeia": -0.0159,
+"Silent": -0.0197,
 "NatsumeAnan": -0.0312,
-"SawatariCoco": 0.0428,
+"Necrobinder": -0.0476,
 "Regent": 0.0528,
-"Defect": -0.0679,
-"TonoHanna": 0.0498,
-"HoshoMago": -0.0236,
-"HikamiMeruru": 0.0755
+"SaekiMiria": 0.0444,
+"SawatariCoco": 0.0421,
+"JogasakiNoah": -0.0353,
+"TachibanaSherry": 0.0451,
+"HoshoMago": -0.0267,
+"Defect": -0.0692,
+"ShitoAlisa": -0.0474,
+"SakurabaEma": -0.006,
+"TonoHanna": 0.0721,
+"NikaidoHiro": -0.0062
 },
 "base_win": {
-"SakurabaEma": 0.561,
-"Necrobinder": 0.508,
-"JogasakiNoah": 0.77,
-"Silent": 0.394,
-"KurobeNanoka": 0.651,
-"TachibanaSherry": 0.563,
-"NikaidoHiro": 0.629,
-"SaekiMiria": 0.629,
-"HasumiLeia": 0.659,
 "Ironclad": 0.439,
-"ShitoAlisa": 0.523,
+"HikamiMeruru": 0.47,
+"KurobeNanoka": 0.651,
+"HasumiLeia": 0.659,
+"Silent": 0.394,
 "NatsumeAnan": 0.667,
-"SawatariCoco": 0.356,
+"Necrobinder": 0.508,
 "Regent": 0.462,
-"Defect": 0.644,
-"TonoHanna": 0.583,
+"SaekiMiria": 0.629,
+"SawatariCoco": 0.356,
+"JogasakiNoah": 0.77,
+"TachibanaSherry": 0.563,
 "HoshoMago": 0.705,
-"HikamiMeruru": 0.47
+"Defect": 0.644,
+"ShitoAlisa": 0.523,
+"SakurabaEma": 0.561,
+"TonoHanna": 0.576,
+"NikaidoHiro": 0.629
 },
 "asc": 10,
 "encounters": 37,
@@ -150,16 +150,16 @@
 },
 "TonoHanna": {
 "runs": 60,
-"act1": 0.133,
-"win": 0.0,
-"first2": 0.126
+"act1": 0.367,
+"win": 0.067,
+"first2": 0.068
 }
 },
 "perf_source": "final6_a10",
 "snaps": 6,
 "vanilla_median": {
 "Rare": 0.0047,
-"Common": 0.0027,
+"Common": 0.0029,
 "Uncommon": -0.006
 },
 "vanilla_sd": 0.0776,
@@ -167,10 +167,10 @@
 },
 "cards": {
 "original|Defect|AdaptiveStrike": {
-"rel_sim": 1.327,
-"rel_lo": 0.919,
-"rel_hi": 1.735,
-"sim_du": 0.0681,
+"rel_sim": 1.333,
+"rel_lo": 0.925,
+"rel_hi": 1.741,
+"sim_du": 0.0694,
 "sim_se": 0.0404,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -197,10 +197,10 @@
 "sim_chars": 1
 },
 "original|Defect|BallLightning": {
-"rel_sim": 1.384,
-"rel_lo": 0.998,
-"rel_hi": 1.77,
-"sim_du": 0.0772,
+"rel_sim": 1.389,
+"rel_lo": 1.003,
+"rel_hi": 1.775,
+"sim_du": 0.0785,
 "sim_se": 0.0382,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -227,10 +227,10 @@
 "sim_chars": 1
 },
 "original|Defect|BiasedCognition": {
-"rel_sim": 1.671,
-"rel_lo": 1.156,
-"rel_hi": 2.186,
-"sim_du": 0.1301,
+"rel_sim": 1.676,
+"rel_lo": 1.161,
+"rel_hi": 2.191,
+"sim_du": 0.1314,
 "sim_se": 0.051,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -257,10 +257,10 @@
 "sim_chars": 1
 },
 "original|Defect|ChargeBattery": {
-"rel_sim": 1.264,
-"rel_lo": 0.933,
-"rel_hi": 1.595,
-"sim_du": 0.0539,
+"rel_sim": 1.269,
+"rel_lo": 0.938,
+"rel_hi": 1.6,
+"sim_du": 0.0551,
 "sim_se": 0.0328,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -287,10 +287,10 @@
 "sim_chars": 1
 },
 "original|Defect|ColdSnap": {
-"rel_sim": 1.251,
-"rel_lo": 0.72,
-"rel_hi": 1.781,
-"sim_du": 0.0513,
+"rel_sim": 1.256,
+"rel_lo": 0.726,
+"rel_hi": 1.787,
+"sim_du": 0.0526,
 "sim_se": 0.0525,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -317,10 +317,10 @@
 "sim_chars": 1
 },
 "original|Defect|Coolheaded": {
-"rel_sim": 1.458,
-"rel_lo": 1.057,
-"rel_hi": 1.858,
-"sim_du": 0.0915,
+"rel_sim": 1.463,
+"rel_lo": 1.063,
+"rel_hi": 1.864,
+"sim_du": 0.0928,
 "sim_se": 0.0396,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -347,10 +347,10 @@
 "sim_chars": 1
 },
 "original|Defect|Defragment": {
-"rel_sim": 1.124,
-"rel_lo": 0.68,
-"rel_hi": 1.568,
-"sim_du": 0.0288,
+"rel_sim": 1.131,
+"rel_lo": 0.687,
+"rel_hi": 1.574,
+"sim_du": 0.0301,
 "sim_se": 0.0439,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -377,10 +377,10 @@
 "sim_chars": 1
 },
 "original|Defect|EchoForm": {
-"rel_sim": 1.429,
-"rel_lo": 1.005,
-"rel_hi": 1.853,
-"sim_du": 0.0879,
+"rel_sim": 1.435,
+"rel_lo": 1.011,
+"rel_hi": 1.859,
+"sim_du": 0.0892,
 "sim_se": 0.042,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -407,10 +407,10 @@
 "sim_chars": 1
 },
 "original|Defect|FightThrough": {
-"rel_sim": 1.534,
-"rel_lo": 1.173,
-"rel_hi": 1.894,
-"sim_du": 0.0976,
+"rel_sim": 1.54,
+"rel_lo": 1.18,
+"rel_hi": 1.901,
+"sim_du": 0.0989,
 "sim_se": 0.0357,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -437,10 +437,10 @@
 "sim_chars": 1
 },
 "original|Defect|Fusion": {
-"rel_sim": 0.979,
-"rel_lo": 0.708,
-"rel_hi": 1.251,
-"sim_du": -0.01,
+"rel_sim": 0.986,
+"rel_lo": 0.715,
+"rel_hi": 1.257,
+"sim_du": -0.0087,
 "sim_se": 0.0269,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -467,10 +467,10 @@
 "sim_chars": 1
 },
 "original|Defect|GeneticAlgorithm": {
-"rel_sim": 0.645,
-"rel_lo": 0.171,
-"rel_hi": 1.12,
-"sim_du": -0.0641,
+"rel_sim": 0.652,
+"rel_lo": 0.178,
+"rel_hi": 1.126,
+"sim_du": -0.0629,
 "sim_se": 0.047,
 "sim_dwin": -0.0833,
 "sim_by": {
@@ -497,10 +497,10 @@
 "sim_chars": 1
 },
 "original|Defect|GoForTheEyes": {
-"rel_sim": 1.303,
-"rel_lo": 0.846,
-"rel_hi": 1.76,
-"sim_du": 0.0614,
+"rel_sim": 1.308,
+"rel_lo": 0.852,
+"rel_hi": 1.765,
+"sim_du": 0.0627,
 "sim_se": 0.0452,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -527,10 +527,10 @@
 "sim_chars": 1
 },
 "original|Defect|GunkUp": {
-"rel_sim": 1.337,
-"rel_lo": 1.065,
-"rel_hi": 1.609,
-"sim_du": 0.0681,
+"rel_sim": 1.343,
+"rel_lo": 1.07,
+"rel_hi": 1.615,
+"sim_du": 0.0694,
 "sim_se": 0.027,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -557,10 +557,10 @@
 "sim_chars": 1
 },
 "original|Defect|Hologram": {
-"rel_sim": 0.954,
-"rel_lo": 0.382,
-"rel_hi": 1.526,
-"sim_du": -0.0062,
+"rel_sim": 0.96,
+"rel_lo": 0.388,
+"rel_hi": 1.532,
+"sim_du": -0.005,
 "sim_se": 0.0567,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -587,10 +587,10 @@
 "sim_chars": 1
 },
 "original|Defect|Leap": {
-"rel_sim": 0.944,
-"rel_lo": 0.55,
-"rel_hi": 1.337,
-"sim_du": -0.0083,
+"rel_sim": 0.949,
+"rel_lo": 0.556,
+"rel_hi": 1.342,
+"sim_du": -0.007,
 "sim_se": 0.0389,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -617,10 +617,10 @@
 "sim_chars": 1
 },
 "original|Defect|MachineLearning": {
-"rel_sim": 1.4,
-"rel_lo": 1.066,
-"rel_hi": 1.734,
-"sim_du": 0.0823,
+"rel_sim": 1.406,
+"rel_lo": 1.072,
+"rel_hi": 1.741,
+"sim_du": 0.0836,
 "sim_se": 0.0331,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -647,10 +647,10 @@
 "sim_chars": 1
 },
 "original|Defect|MomentumStrike": {
-"rel_sim": 1.165,
-"rel_lo": 0.674,
-"rel_hi": 1.657,
-"sim_du": 0.0348,
+"rel_sim": 1.171,
+"rel_lo": 0.68,
+"rel_hi": 1.662,
+"sim_du": 0.036,
 "sim_se": 0.0487,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -677,10 +677,10 @@
 "sim_chars": 1
 },
 "original|Defect|Quadcast": {
-"rel_sim": 1.757,
-"rel_lo": 1.494,
-"rel_hi": 2.02,
-"sim_du": 0.1468,
+"rel_sim": 1.762,
+"rel_lo": 1.499,
+"rel_hi": 2.025,
+"sim_du": 0.148,
 "sim_se": 0.026,
 "sim_dwin": 0.0455,
 "sim_by": {
@@ -707,10 +707,10 @@
 "sim_chars": 1
 },
 "original|Defect|Reboot": {
-"rel_sim": 0.727,
-"rel_lo": 0.199,
-"rel_hi": 1.255,
-"sim_du": -0.0483,
+"rel_sim": 0.734,
+"rel_lo": 0.206,
+"rel_hi": 1.261,
+"sim_du": -0.047,
 "sim_se": 0.0523,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -737,10 +737,10 @@
 "sim_chars": 1
 },
 "original|Defect|Scavenge": {
-"rel_sim": 1.005,
-"rel_lo": 0.713,
-"rel_hi": 1.297,
-"sim_du": -0.005,
+"rel_sim": 1.011,
+"rel_lo": 0.719,
+"rel_hi": 1.304,
+"sim_du": -0.0038,
 "sim_se": 0.0289,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -767,10 +767,10 @@
 "sim_chars": 1
 },
 "original|Defect|Shatter": {
-"rel_sim": 1.584,
-"rel_lo": 0.939,
-"rel_hi": 2.228,
-"sim_du": 0.118,
+"rel_sim": 1.59,
+"rel_lo": 0.946,
+"rel_hi": 2.234,
+"sim_du": 0.1193,
 "sim_se": 0.0638,
 "sim_dwin": 0.0379,
 "sim_by": {
@@ -797,10 +797,10 @@
 "sim_chars": 1
 },
 "original|Defect|Skim": {
-"rel_sim": 0.919,
-"rel_lo": 0.36,
-"rel_hi": 1.478,
-"sim_du": -0.0217,
+"rel_sim": 0.926,
+"rel_lo": 0.367,
+"rel_hi": 1.484,
+"sim_du": -0.0204,
 "sim_se": 0.0553,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -827,10 +827,10 @@
 "sim_chars": 1
 },
 "original|Defect|Spinner": {
-"rel_sim": 2.143,
-"rel_lo": 1.741,
-"rel_hi": 2.544,
-"sim_du": 0.2265,
+"rel_sim": 2.149,
+"rel_lo": 1.748,
+"rel_hi": 2.55,
+"sim_du": 0.2277,
 "sim_se": 0.0398,
 "sim_dwin": 0.0985,
 "sim_by": {
@@ -857,10 +857,10 @@
 "sim_chars": 1
 },
 "original|Defect|SweepingBeam": {
-"rel_sim": 1.591,
-"rel_lo": 1.174,
-"rel_hi": 2.008,
-"sim_du": 0.1173,
+"rel_sim": 1.596,
+"rel_lo": 1.179,
+"rel_hi": 2.013,
+"sim_du": 0.1186,
 "sim_se": 0.0413,
 "sim_dwin": 0.053,
 "sim_by": {
@@ -887,10 +887,10 @@
 "sim_chars": 1
 },
 "original|Defect|Tempest": {
-"rel_sim": 1.022,
-"rel_lo": 0.731,
-"rel_hi": 1.314,
-"sim_du": -0.0017,
+"rel_sim": 1.029,
+"rel_lo": 0.737,
+"rel_hi": 1.32,
+"sim_du": -0.0004,
 "sim_se": 0.0289,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -917,10 +917,10 @@
 "sim_chars": 1
 },
 "original|Defect|TrashToTreasure": {
-"rel_sim": 0.875,
-"rel_lo": 0.282,
-"rel_hi": 1.468,
-"sim_du": -0.0196,
+"rel_sim": 0.881,
+"rel_lo": 0.288,
+"rel_hi": 1.475,
+"sim_du": -0.0183,
 "sim_se": 0.0587,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -947,10 +947,10 @@
 "sim_chars": 1
 },
 "original|Defect|Voltaic": {
-"rel_sim": 0.924,
-"rel_lo": 0.588,
-"rel_hi": 1.26,
-"sim_du": -0.01,
+"rel_sim": 0.931,
+"rel_lo": 0.595,
+"rel_hi": 1.267,
+"sim_du": -0.0087,
 "sim_se": 0.0333,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -977,10 +977,10 @@
 "sim_chars": 1
 },
 "original|Defect|WhiteNoise": {
-"rel_sim": 1.031,
-"rel_lo": 0.64,
-"rel_hi": 1.422,
-"sim_du": 0.0,
+"rel_sim": 1.037,
+"rel_lo": 0.646,
+"rel_hi": 1.429,
+"sim_du": 0.0013,
 "sim_se": 0.0388,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -1007,10 +1007,10 @@
 "sim_chars": 1
 },
 "original|Defect|Barrage": {
-"rel_sim": 1.273,
-"rel_lo": 0.772,
-"rel_hi": 1.774,
-"sim_du": 0.0557,
+"rel_sim": 1.279,
+"rel_lo": 0.778,
+"rel_hi": 1.78,
+"sim_du": 0.0569,
 "sim_se": 0.0496,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -1037,10 +1037,10 @@
 "sim_chars": 1
 },
 "original|Defect|BoostAway": {
-"rel_sim": 1.268,
-"rel_lo": 1.024,
-"rel_hi": 1.512,
-"sim_du": 0.0547,
+"rel_sim": 1.273,
+"rel_lo": 1.03,
+"rel_hi": 1.517,
+"sim_du": 0.0559,
 "sim_se": 0.0241,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -1067,10 +1067,10 @@
 "sim_chars": 1
 },
 "original|Defect|Buffer": {
-"rel_sim": 0.774,
-"rel_lo": 0.35,
-"rel_hi": 1.198,
-"sim_du": -0.0392,
+"rel_sim": 0.78,
+"rel_lo": 0.357,
+"rel_hi": 1.204,
+"sim_du": -0.0379,
 "sim_se": 0.0419,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -1097,10 +1097,10 @@
 "sim_chars": 1
 },
 "original|Defect|Capacitor": {
-"rel_sim": 0.762,
-"rel_lo": 0.147,
-"rel_hi": 1.377,
-"sim_du": -0.0522,
+"rel_sim": 0.768,
+"rel_lo": 0.154,
+"rel_hi": 1.383,
+"sim_du": -0.0509,
 "sim_se": 0.0609,
 "sim_dwin": -0.053,
 "sim_by": {
@@ -1127,10 +1127,10 @@
 "sim_chars": 1
 },
 "original|Defect|Chill": {
-"rel_sim": 1.439,
-"rel_lo": 0.908,
-"rel_hi": 1.969,
-"sim_du": 0.0791,
+"rel_sim": 1.445,
+"rel_lo": 0.915,
+"rel_hi": 1.975,
+"sim_du": 0.0804,
 "sim_se": 0.0525,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -1157,10 +1157,10 @@
 "sim_chars": 1
 },
 "original|Defect|Compact": {
-"rel_sim": 1.066,
-"rel_lo": 0.81,
-"rel_hi": 1.323,
-"sim_du": 0.0069,
+"rel_sim": 1.073,
+"rel_lo": 0.817,
+"rel_hi": 1.329,
+"sim_du": 0.0081,
 "sim_se": 0.0254,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -1187,10 +1187,10 @@
 "sim_chars": 1
 },
 "original|Defect|ConsumingShadow": {
-"rel_sim": 1.428,
-"rel_lo": 1.057,
-"rel_hi": 1.799,
-"sim_du": 0.0878,
+"rel_sim": 1.435,
+"rel_lo": 1.064,
+"rel_hi": 1.806,
+"sim_du": 0.0891,
 "sim_se": 0.0368,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -1217,10 +1217,10 @@
 "sim_chars": 1
 },
 "original|Defect|Darkness": {
-"rel_sim": 1.281,
-"rel_lo": 0.927,
-"rel_hi": 1.636,
-"sim_du": 0.0486,
+"rel_sim": 1.288,
+"rel_lo": 0.933,
+"rel_hi": 1.642,
+"sim_du": 0.0499,
 "sim_se": 0.0351,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -1247,10 +1247,10 @@
 "sim_chars": 1
 },
 "original|Defect|FlakCannon": {
-"rel_sim": 0.85,
-"rel_lo": 0.333,
-"rel_hi": 1.367,
-"sim_du": -0.0244,
+"rel_sim": 0.856,
+"rel_lo": 0.339,
+"rel_hi": 1.374,
+"sim_du": -0.0232,
 "sim_se": 0.0512,
 "sim_dwin": -0.053,
 "sim_by": {
@@ -1277,10 +1277,10 @@
 "sim_chars": 1
 },
 "original|Defect|Glacier": {
-"rel_sim": 1.194,
-"rel_lo": 0.777,
-"rel_hi": 1.612,
-"sim_du": 0.0317,
+"rel_sim": 1.201,
+"rel_lo": 0.783,
+"rel_hi": 1.619,
+"sim_du": 0.033,
 "sim_se": 0.0414,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -1307,10 +1307,10 @@
 "sim_chars": 1
 },
 "original|Defect|Hailstorm": {
-"rel_sim": 0.91,
-"rel_lo": 0.215,
-"rel_hi": 1.605,
-"sim_du": -0.0235,
+"rel_sim": 0.916,
+"rel_lo": 0.222,
+"rel_hi": 1.611,
+"sim_du": -0.0223,
 "sim_se": 0.0688,
 "sim_dwin": -0.0606,
 "sim_by": {
@@ -1337,10 +1337,10 @@
 "sim_chars": 1
 },
 "original|Defect|Hotfix": {
-"rel_sim": 1.007,
-"rel_lo": 0.473,
-"rel_hi": 1.541,
-"sim_du": 0.0041,
+"rel_sim": 1.013,
+"rel_lo": 0.479,
+"rel_hi": 1.547,
+"sim_du": 0.0053,
 "sim_se": 0.0529,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -1367,10 +1367,10 @@
 "sim_chars": 1
 },
 "original|Defect|Hyperbeam": {
-"rel_sim": 1.6,
-"rel_lo": 1.224,
-"rel_hi": 1.975,
-"sim_du": 0.121,
+"rel_sim": 1.606,
+"rel_lo": 1.23,
+"rel_hi": 1.981,
+"sim_du": 0.1223,
 "sim_se": 0.0372,
 "sim_dwin": 0.0455,
 "sim_by": {
@@ -1397,10 +1397,10 @@
 "sim_chars": 1
 },
 "original|Defect|LightningRod": {
-"rel_sim": 1.23,
-"rel_lo": 0.835,
-"rel_hi": 1.626,
-"sim_du": 0.0474,
+"rel_sim": 1.236,
+"rel_lo": 0.841,
+"rel_hi": 1.631,
+"sim_du": 0.0487,
 "sim_se": 0.0392,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -1427,10 +1427,10 @@
 "sim_chars": 1
 },
 "original|Defect|MeteorStrike": {
-"rel_sim": 0.717,
-"rel_lo": 0.323,
-"rel_hi": 1.111,
-"sim_du": -0.0502,
+"rel_sim": 0.724,
+"rel_lo": 0.33,
+"rel_hi": 1.118,
+"sim_du": -0.0489,
 "sim_se": 0.039,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -1457,10 +1457,10 @@
 "sim_chars": 1
 },
 "original|Defect|MultiCast": {
-"rel_sim": 0.513,
-"rel_lo": 0.072,
-"rel_hi": 0.954,
-"sim_du": -0.0898,
+"rel_sim": 0.52,
+"rel_lo": 0.079,
+"rel_hi": 0.961,
+"sim_du": -0.0885,
 "sim_se": 0.0437,
 "sim_dwin": -0.0985,
 "sim_by": {
@@ -1487,10 +1487,10 @@
 "sim_chars": 1
 },
 "original|Defect|Overclock": {
-"rel_sim": 1.276,
-"rel_lo": 0.883,
-"rel_hi": 1.669,
-"sim_du": 0.0476,
+"rel_sim": 1.283,
+"rel_lo": 0.89,
+"rel_hi": 1.676,
+"sim_du": 0.0489,
 "sim_se": 0.0389,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -1517,10 +1517,10 @@
 "sim_chars": 1
 },
 "original|Defect|Rainbow": {
-"rel_sim": 1.119,
-"rel_lo": 0.77,
-"rel_hi": 1.469,
-"sim_du": 0.0278,
+"rel_sim": 1.125,
+"rel_lo": 0.776,
+"rel_hi": 1.475,
+"sim_du": 0.0291,
 "sim_se": 0.0346,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -1547,10 +1547,10 @@
 "sim_chars": 1
 },
 "original|Defect|Refract": {
-"rel_sim": 1.11,
-"rel_lo": 0.596,
-"rel_hi": 1.624,
-"sim_du": 0.0154,
+"rel_sim": 1.117,
+"rel_lo": 0.602,
+"rel_hi": 1.631,
+"sim_du": 0.0166,
 "sim_se": 0.0509,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -1577,10 +1577,10 @@
 "sim_chars": 1
 },
 "original|Defect|Scrape": {
-"rel_sim": 1.023,
-"rel_lo": 0.429,
-"rel_hi": 1.618,
-"sim_du": -0.0015,
+"rel_sim": 1.03,
+"rel_lo": 0.435,
+"rel_hi": 1.624,
+"sim_du": -0.0002,
 "sim_se": 0.0588,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -1607,10 +1607,10 @@
 "sim_chars": 1
 },
 "original|Defect|SignalBoost": {
-"rel_sim": 0.844,
-"rel_lo": 0.553,
-"rel_hi": 1.135,
-"sim_du": -0.0255,
+"rel_sim": 0.851,
+"rel_lo": 0.56,
+"rel_hi": 1.141,
+"sim_du": -0.0243,
 "sim_se": 0.0288,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -1637,10 +1637,10 @@
 "sim_chars": 1
 },
 "original|Defect|Storm": {
-"rel_sim": 0.796,
-"rel_lo": 0.301,
-"rel_hi": 1.292,
-"sim_du": -0.0455,
+"rel_sim": 0.803,
+"rel_lo": 0.307,
+"rel_hi": 1.298,
+"sim_du": -0.0443,
 "sim_se": 0.0491,
 "sim_dwin": -0.0606,
 "sim_by": {
@@ -1667,10 +1667,10 @@
 "sim_chars": 1
 },
 "original|Defect|Sunder": {
-"rel_sim": 0.865,
-"rel_lo": 0.353,
-"rel_hi": 1.378,
-"sim_du": -0.0321,
+"rel_sim": 0.872,
+"rel_lo": 0.36,
+"rel_hi": 1.384,
+"sim_du": -0.0308,
 "sim_se": 0.0507,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -1697,10 +1697,10 @@
 "sim_chars": 1
 },
 "original|Defect|Synchronize": {
-"rel_sim": 0.939,
-"rel_lo": 0.631,
-"rel_hi": 1.247,
-"sim_du": -0.0179,
+"rel_sim": 0.945,
+"rel_lo": 0.638,
+"rel_hi": 1.253,
+"sim_du": -0.0166,
 "sim_se": 0.0305,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -1727,10 +1727,10 @@
 "sim_chars": 1
 },
 "original|Defect|TeslaCoil": {
-"rel_sim": 1.292,
-"rel_lo": 0.908,
-"rel_hi": 1.676,
-"sim_du": 0.0506,
+"rel_sim": 1.298,
+"rel_lo": 0.914,
+"rel_hi": 1.682,
+"sim_du": 0.0519,
 "sim_se": 0.038,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -1757,10 +1757,10 @@
 "sim_chars": 1
 },
 "original|Defect|Turbo": {
-"rel_sim": 1.085,
-"rel_lo": 0.737,
-"rel_hi": 1.432,
-"sim_du": 0.0191,
+"rel_sim": 1.09,
+"rel_lo": 0.743,
+"rel_hi": 1.438,
+"sim_du": 0.0204,
 "sim_se": 0.0344,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -1787,10 +1787,10 @@
 "sim_chars": 1
 },
 "original|Defect|AllForOne": {
-"rel_sim": 1.027,
-"rel_lo": 0.545,
-"rel_hi": 1.508,
-"sim_du": 0.0099,
+"rel_sim": 1.033,
+"rel_lo": 0.552,
+"rel_hi": 1.515,
+"sim_du": 0.0112,
 "sim_se": 0.0477,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -1817,10 +1817,10 @@
 "sim_chars": 1
 },
 "original|Defect|BeamCell": {
-"rel_sim": 1.279,
-"rel_lo": 0.721,
-"rel_hi": 1.837,
-"sim_du": 0.0568,
+"rel_sim": 1.284,
+"rel_lo": 0.726,
+"rel_hi": 1.842,
+"sim_du": 0.058,
 "sim_se": 0.0553,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -1847,10 +1847,10 @@
 "sim_chars": 1
 },
 "original|Defect|BootSequence": {
-"rel_sim": 1.409,
-"rel_lo": 0.652,
-"rel_hi": 2.167,
-"sim_du": 0.0735,
+"rel_sim": 1.416,
+"rel_lo": 0.658,
+"rel_hi": 2.173,
+"sim_du": 0.0747,
 "sim_se": 0.075,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -1877,10 +1877,10 @@
 "sim_chars": 1
 },
 "original|Defect|BulkUp": {
-"rel_sim": 1.369,
-"rel_lo": 0.898,
-"rel_hi": 1.841,
-"sim_du": 0.0657,
+"rel_sim": 1.376,
+"rel_lo": 0.904,
+"rel_hi": 1.847,
+"sim_du": 0.0669,
 "sim_se": 0.0467,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -1907,10 +1907,10 @@
 "sim_chars": 1
 },
 "original|Defect|Chaos": {
-"rel_sim": 0.911,
-"rel_lo": 0.613,
-"rel_hi": 1.209,
-"sim_du": -0.0233,
+"rel_sim": 0.917,
+"rel_lo": 0.619,
+"rel_hi": 1.215,
+"sim_du": -0.0221,
 "sim_se": 0.0295,
 "sim_dwin": -0.053,
 "sim_by": {
@@ -1937,10 +1937,10 @@
 "sim_chars": 1
 },
 "original|Defect|Claw": {
-"rel_sim": 1.215,
-"rel_lo": 0.616,
-"rel_hi": 1.814,
-"sim_du": 0.0444,
+"rel_sim": 1.22,
+"rel_lo": 0.622,
+"rel_hi": 1.819,
+"sim_du": 0.0456,
 "sim_se": 0.0593,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -1967,10 +1967,10 @@
 "sim_chars": 1
 },
 "original|Defect|CompileDriver": {
-"rel_sim": 1.152,
-"rel_lo": 0.877,
-"rel_hi": 1.427,
-"sim_du": 0.0321,
+"rel_sim": 1.157,
+"rel_lo": 0.883,
+"rel_hi": 1.432,
+"sim_du": 0.0334,
 "sim_se": 0.0272,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -1997,10 +1997,10 @@
 "sim_chars": 1
 },
 "original|Defect|Coolant": {
-"rel_sim": 1.404,
-"rel_lo": 0.946,
-"rel_hi": 1.861,
-"sim_du": 0.0831,
+"rel_sim": 1.41,
+"rel_lo": 0.953,
+"rel_hi": 1.867,
+"sim_du": 0.0843,
 "sim_se": 0.0453,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -2027,10 +2027,10 @@
 "sim_chars": 1
 },
 "original|Defect|CreativeAi": {
-"rel_sim": 0.757,
-"rel_lo": 0.439,
-"rel_hi": 1.075,
-"sim_du": -0.0425,
+"rel_sim": 0.763,
+"rel_lo": 0.446,
+"rel_hi": 1.081,
+"sim_du": -0.0412,
 "sim_se": 0.0315,
 "sim_dwin": -0.0606,
 "sim_by": {
@@ -2057,10 +2057,10 @@
 "sim_chars": 1
 },
 "original|Defect|DoubleEnergy": {
-"rel_sim": 0.893,
-"rel_lo": 0.501,
-"rel_hi": 1.285,
-"sim_du": -0.0267,
+"rel_sim": 0.9,
+"rel_lo": 0.508,
+"rel_hi": 1.291,
+"sim_du": -0.0255,
 "sim_se": 0.0388,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -2087,10 +2087,10 @@
 "sim_chars": 1
 },
 "original|Defect|Feral": {
-"rel_sim": 0.509,
-"rel_lo": 0.123,
-"rel_hi": 0.896,
-"sim_du": -0.1012,
+"rel_sim": 0.516,
+"rel_lo": 0.13,
+"rel_hi": 0.902,
+"sim_du": -0.0999,
 "sim_se": 0.0382,
 "sim_dwin": -0.1061,
 "sim_by": {
@@ -2117,10 +2117,10 @@
 "sim_chars": 1
 },
 "original|Defect|FocusedStrike": {
-"rel_sim": 0.951,
-"rel_lo": 0.352,
-"rel_hi": 1.55,
-"sim_du": -0.0068,
+"rel_sim": 0.956,
+"rel_lo": 0.357,
+"rel_hi": 1.556,
+"sim_du": -0.0056,
 "sim_se": 0.0593,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -2147,10 +2147,10 @@
 "sim_chars": 1
 },
 "original|Defect|Ftl": {
-"rel_sim": 1.625,
-"rel_lo": 1.17,
-"rel_hi": 2.08,
-"sim_du": 0.1153,
+"rel_sim": 1.631,
+"rel_lo": 1.176,
+"rel_hi": 2.086,
+"sim_du": 0.1165,
 "sim_se": 0.0451,
 "sim_dwin": 0.0379,
 "sim_by": {
@@ -2177,10 +2177,10 @@
 "sim_chars": 1
 },
 "original|Defect|Glasswork": {
-"rel_sim": 1.357,
-"rel_lo": 0.923,
-"rel_hi": 1.791,
-"sim_du": 0.0633,
+"rel_sim": 1.363,
+"rel_lo": 0.929,
+"rel_hi": 1.797,
+"sim_du": 0.0645,
 "sim_se": 0.043,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -2207,10 +2207,10 @@
 "sim_chars": 1
 },
 "original|Defect|HelixDrill": {
-"rel_sim": 1.349,
-"rel_lo": 1.042,
-"rel_hi": 1.655,
-"sim_du": 0.0723,
+"rel_sim": 1.355,
+"rel_lo": 1.048,
+"rel_hi": 1.662,
+"sim_du": 0.0736,
 "sim_se": 0.0304,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -2237,10 +2237,10 @@
 "sim_chars": 1
 },
 "original|Defect|IceLance": {
-"rel_sim": 1.753,
-"rel_lo": 1.314,
-"rel_hi": 2.192,
-"sim_du": 0.1508,
+"rel_sim": 1.759,
+"rel_lo": 1.32,
+"rel_hi": 2.198,
+"sim_du": 0.1521,
 "sim_se": 0.0435,
 "sim_dwin": 0.0455,
 "sim_by": {
@@ -2267,10 +2267,10 @@
 "sim_chars": 1
 },
 "original|Defect|Iteration": {
-"rel_sim": 1.021,
-"rel_lo": 0.457,
-"rel_hi": 1.586,
-"sim_du": -0.0019,
+"rel_sim": 1.028,
+"rel_lo": 0.463,
+"rel_hi": 1.592,
+"sim_du": -0.0006,
 "sim_se": 0.0559,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -2297,10 +2297,10 @@
 "sim_chars": 1
 },
 "original|Defect|Loop": {
-"rel_sim": 1.054,
-"rel_lo": 0.768,
-"rel_hi": 1.341,
-"sim_du": 0.0046,
+"rel_sim": 1.061,
+"rel_lo": 0.775,
+"rel_hi": 1.347,
+"sim_du": 0.0058,
 "sim_se": 0.0283,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -2327,10 +2327,10 @@
 "sim_chars": 1
 },
 "original|Defect|Modded": {
-"rel_sim": 0.859,
-"rel_lo": 0.463,
-"rel_hi": 1.255,
-"sim_du": -0.0227,
+"rel_sim": 0.865,
+"rel_lo": 0.469,
+"rel_hi": 1.261,
+"sim_du": -0.0214,
 "sim_se": 0.0392,
 "sim_dwin": -0.053,
 "sim_by": {
@@ -2357,10 +2357,10 @@
 "sim_chars": 1
 },
 "original|Defect|Null": {
-"rel_sim": 1.292,
-"rel_lo": 0.918,
-"rel_hi": 1.665,
-"sim_du": 0.0506,
+"rel_sim": 1.298,
+"rel_lo": 0.925,
+"rel_hi": 1.671,
+"sim_du": 0.0519,
 "sim_se": 0.037,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -2387,10 +2387,10 @@
 "sim_chars": 1
 },
 "original|Defect|RocketPunch": {
-"rel_sim": 1.186,
-"rel_lo": 0.908,
-"rel_hi": 1.463,
-"sim_du": 0.03,
+"rel_sim": 1.192,
+"rel_lo": 0.915,
+"rel_hi": 1.469,
+"sim_du": 0.0313,
 "sim_se": 0.0275,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -2417,10 +2417,10 @@
 "sim_chars": 1
 },
 "original|Defect|ShadowShield": {
-"rel_sim": 1.449,
-"rel_lo": 1.066,
-"rel_hi": 1.833,
-"sim_du": 0.0812,
+"rel_sim": 1.456,
+"rel_lo": 1.072,
+"rel_hi": 1.84,
+"sim_du": 0.0825,
 "sim_se": 0.038,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -2447,10 +2447,10 @@
 "sim_chars": 1
 },
 "original|Defect|Smokestack": {
-"rel_sim": 0.958,
-"rel_lo": 0.369,
-"rel_hi": 1.546,
-"sim_du": -0.0142,
+"rel_sim": 0.964,
+"rel_lo": 0.376,
+"rel_hi": 1.552,
+"sim_du": -0.013,
 "sim_se": 0.0583,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -2477,10 +2477,10 @@
 "sim_chars": 1
 },
 "original|Defect|Subroutine": {
-"rel_sim": 0.75,
-"rel_lo": 0.103,
-"rel_hi": 1.397,
-"sim_du": -0.0545,
+"rel_sim": 0.756,
+"rel_lo": 0.11,
+"rel_hi": 1.403,
+"sim_du": -0.0533,
 "sim_se": 0.064,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -2507,10 +2507,10 @@
 "sim_chars": 1
 },
 "original|Defect|Supercritical": {
-"rel_sim": 1.066,
-"rel_lo": 0.599,
-"rel_hi": 1.534,
-"sim_du": 0.0176,
+"rel_sim": 1.073,
+"rel_lo": 0.605,
+"rel_hi": 1.541,
+"sim_du": 0.0189,
 "sim_se": 0.0463,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -2537,10 +2537,10 @@
 "sim_chars": 1
 },
 "original|Defect|Synthesis": {
-"rel_sim": 0.915,
-"rel_lo": 0.677,
-"rel_hi": 1.153,
-"sim_du": -0.0225,
+"rel_sim": 0.921,
+"rel_lo": 0.683,
+"rel_hi": 1.159,
+"sim_du": -0.0212,
 "sim_se": 0.0236,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -2567,10 +2567,10 @@
 "sim_chars": 1
 },
 "original|Defect|Thunder": {
-"rel_sim": 1.225,
-"rel_lo": 0.705,
-"rel_hi": 1.744,
-"sim_du": 0.0376,
+"rel_sim": 1.231,
+"rel_lo": 0.711,
+"rel_hi": 1.751,
+"sim_du": 0.0389,
 "sim_se": 0.0515,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -2597,10 +2597,10 @@
 "sim_chars": 1
 },
 "original|Defect|Uproar": {
-"rel_sim": 1.032,
-"rel_lo": 0.756,
-"rel_hi": 1.307,
-"sim_du": 0.0088,
+"rel_sim": 1.037,
+"rel_lo": 0.761,
+"rel_hi": 1.313,
+"sim_du": 0.0101,
 "sim_se": 0.0273,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -2687,9 +2687,9 @@
 "sim_chars": 1
 },
 "mod|HasumiLeia|Dancing": {
-"rel_sim": 1.363,
+"rel_sim": 1.362,
 "rel_lo": 0.997,
-"rel_hi": 1.73,
+"rel_hi": 1.728,
 "sim_du": 0.0732,
 "sim_se": 0.0362,
 "sim_dwin": 0.0317,
@@ -2747,9 +2747,9 @@
 "sim_chars": 1
 },
 "mod|HasumiLeia|Linear": {
-"rel_sim": 1.031,
+"rel_sim": 1.03,
 "rel_lo": 0.764,
-"rel_hi": 1.298,
+"rel_hi": 1.297,
 "sim_du": 0.0087,
 "sim_se": 0.0264,
 "sim_dwin": 0.0,
@@ -2777,9 +2777,9 @@
 "sim_chars": 1
 },
 "mod|HasumiLeia|ParallelSting": {
-"rel_sim": 0.905,
-"rel_lo": 0.671,
-"rel_hi": 1.139,
+"rel_sim": 0.904,
+"rel_lo": 0.67,
+"rel_hi": 1.138,
 "sim_du": -0.0158,
 "sim_se": 0.0232,
 "sim_dwin": -0.0159,
@@ -2897,8 +2897,8 @@
 "sim_chars": 1
 },
 "mod|HasumiLeia|Shrug": {
-"rel_sim": 1.082,
-"rel_lo": 0.902,
+"rel_sim": 1.081,
+"rel_lo": 0.901,
 "rel_hi": 1.261,
 "sim_du": 0.0186,
 "sim_se": 0.0178,
@@ -2929,7 +2929,7 @@
 "mod|HasumiLeia|SlidingStep": {
 "rel_sim": 1.084,
 "rel_lo": 0.803,
-"rel_hi": 1.365,
+"rel_hi": 1.364,
 "sim_du": 0.0102,
 "sim_se": 0.0278,
 "sim_dwin": 0.0,
@@ -2958,7 +2958,7 @@
 },
 "mod|HasumiLeia|SpearMastery": {
 "rel_sim": 0.907,
-"rel_lo": 0.562,
+"rel_lo": 0.563,
 "rel_hi": 1.251,
 "sim_du": -0.0241,
 "sim_se": 0.0341,
@@ -3017,9 +3017,9 @@
 "sim_chars": 1
 },
 "mod|HasumiLeia|SweepingEdge": {
-"rel_sim": 1.222,
+"rel_sim": 1.221,
 "rel_lo": 0.93,
-"rel_hi": 1.514,
+"rel_hi": 1.513,
 "sim_du": 0.0458,
 "sim_se": 0.0289,
 "sim_dwin": 0.0159,
@@ -3047,9 +3047,9 @@
 "sim_chars": 1
 },
 "mod|HasumiLeia|TreeBranch": {
-"rel_sim": 1.005,
-"rel_lo": 0.796,
-"rel_hi": 1.215,
+"rel_sim": 1.004,
+"rel_lo": 0.795,
+"rel_hi": 1.214,
 "sim_du": 0.0037,
 "sim_se": 0.0207,
 "sim_dwin": 0.0079,
@@ -3197,9 +3197,9 @@
 "sim_chars": 1
 },
 "mod|HasumiLeia|RapierTrick": {
-"rel_sim": 0.741,
-"rel_lo": 0.384,
-"rel_hi": 1.098,
+"rel_sim": 0.74,
+"rel_lo": 0.383,
+"rel_hi": 1.097,
 "sim_du": -0.0476,
 "sim_se": 0.0353,
 "sim_dwin": -0.0476,
@@ -3467,9 +3467,9 @@
 "sim_chars": 1
 },
 "mod|HasumiLeia|FinalAttack": {
-"rel_sim": 1.017,
+"rel_sim": 1.016,
 "rel_lo": 0.773,
-"rel_hi": 1.261,
+"rel_hi": 1.26,
 "sim_du": 0.0061,
 "sim_se": 0.0242,
 "sim_dwin": 0.0,
@@ -3497,9 +3497,9 @@
 "sim_chars": 1
 },
 "mod|HasumiLeia|GazeGuiding": {
-"rel_sim": 1.053,
-"rel_lo": 0.797,
-"rel_hi": 1.309,
+"rel_sim": 1.052,
+"rel_lo": 0.796,
+"rel_hi": 1.308,
 "sim_du": 0.0102,
 "sim_se": 0.0253,
 "sim_dwin": -0.0079,
@@ -3529,7 +3529,7 @@
 "mod|HasumiLeia|IAmReborn": {
 "rel_sim": 0.906,
 "rel_lo": 0.613,
-"rel_hi": 1.2,
+"rel_hi": 1.199,
 "sim_du": -0.0135,
 "sim_se": 0.029,
 "sim_dwin": -0.0238,
@@ -3617,7 +3617,7 @@
 "sim_chars": 1
 },
 "mod|HasumiLeia|QuadruplePain": {
-"rel_sim": 0.988,
+"rel_sim": 0.989,
 "rel_lo": 0.694,
 "rel_hi": 1.283,
 "sim_du": -0.0082,
@@ -3709,7 +3709,7 @@
 "mod|HasumiLeia|StardustMirage": {
 "rel_sim": 0.945,
 "rel_lo": 0.636,
-"rel_hi": 1.255,
+"rel_hi": 1.254,
 "sim_du": -0.0167,
 "sim_se": 0.0306,
 "sim_dwin": -0.0159,
@@ -3738,8 +3738,8 @@
 },
 "mod|HasumiLeia|TourLive": {
 "rel_sim": 0.905,
-"rel_lo": 0.55,
-"rel_hi": 1.261,
+"rel_lo": 0.549,
+"rel_hi": 1.26,
 "sim_du": -0.0157,
 "sim_se": 0.0352,
 "sim_dwin": -0.0079,
@@ -3767,10 +3767,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|PotionFactory": {
-"rel_sim": 2.379,
-"rel_lo": 0.946,
-"rel_hi": 3.812,
-"sim_du": 0.2723,
+"rel_sim": 2.395,
+"rel_lo": 0.963,
+"rel_hi": 3.827,
+"sim_du": 0.2755,
 "sim_se": 0.1419,
 "sim_dwin": 0.2273,
 "sim_by": {
@@ -3797,10 +3797,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|PrimalPotionPower": {
-"rel_sim": 0.455,
-"rel_lo": -0.234,
-"rel_hi": 1.143,
-"sim_du": -0.1011,
+"rel_sim": 0.472,
+"rel_lo": -0.217,
+"rel_hi": 1.16,
+"sim_du": -0.0979,
 "sim_se": 0.0682,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -3827,10 +3827,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|AutomatedPotionMix": {
-"rel_sim": 1.608,
-"rel_lo": 0.784,
-"rel_hi": 2.433,
-"sim_du": 0.112,
+"rel_sim": 1.625,
+"rel_lo": 0.8,
+"rel_hi": 2.449,
+"sim_du": 0.1153,
 "sim_se": 0.0816,
 "sim_dwin": 0.1212,
 "sim_by": {
@@ -3857,10 +3857,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|CollectData": {
-"rel_sim": 0.639,
-"rel_lo": 0.075,
-"rel_hi": 1.202,
-"sim_du": -0.0761,
+"rel_sim": 0.655,
+"rel_lo": 0.092,
+"rel_hi": 1.219,
+"sim_du": -0.0729,
 "sim_se": 0.0558,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -3887,10 +3887,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|GrandHeal": {
-"rel_sim": 0.58,
-"rel_lo": 0.196,
-"rel_hi": 0.964,
-"sim_du": -0.0816,
+"rel_sim": 0.596,
+"rel_lo": 0.212,
+"rel_hi": 0.979,
+"sim_du": -0.0784,
 "sim_se": 0.038,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -3917,10 +3917,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|HikamiMeruruExaid": {
-"rel_sim": 1.565,
-"rel_lo": 0.909,
-"rel_hi": 2.221,
-"sim_du": 0.1143,
+"rel_sim": 1.581,
+"rel_lo": 0.926,
+"rel_hi": 2.237,
+"sim_du": 0.1176,
 "sim_se": 0.0649,
 "sim_dwin": 0.1364,
 "sim_by": {
@@ -3947,10 +3947,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|MeruruInfirmary": {
-"rel_sim": 0.915,
-"rel_lo": -0.022,
-"rel_hi": 1.852,
-"sim_du": -0.0224,
+"rel_sim": 0.932,
+"rel_lo": -0.005,
+"rel_hi": 1.869,
+"sim_du": -0.0192,
 "sim_se": 0.0928,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -3977,10 +3977,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|PotionThrow": {
-"rel_sim": 0.57,
-"rel_lo": 0.099,
-"rel_hi": 1.041,
-"sim_du": -0.0895,
+"rel_sim": 0.587,
+"rel_lo": 0.116,
+"rel_hi": 1.057,
+"sim_du": -0.0862,
 "sim_se": 0.0466,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -4007,10 +4007,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|ShotsFired": {
-"rel_sim": 0.947,
-"rel_lo": 0.258,
-"rel_hi": 1.636,
-"sim_du": -0.0076,
+"rel_sim": 0.963,
+"rel_lo": 0.274,
+"rel_hi": 1.651,
+"sim_du": -0.0044,
 "sim_se": 0.0682,
 "sim_dwin": 0.0379,
 "sim_by": {
@@ -4037,10 +4037,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|WitchesCauldron": {
-"rel_sim": 0.455,
-"rel_lo": -0.099,
-"rel_hi": 1.009,
-"sim_du": -0.1011,
+"rel_sim": 0.472,
+"rel_lo": -0.082,
+"rel_hi": 1.025,
+"sim_du": -0.0979,
 "sim_se": 0.0548,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -4067,10 +4067,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|CollectPotions": {
-"rel_sim": 0.655,
-"rel_lo": 0.201,
-"rel_hi": 1.109,
-"sim_du": -0.0642,
+"rel_sim": 0.671,
+"rel_lo": 0.217,
+"rel_hi": 1.125,
+"sim_du": -0.061,
 "sim_se": 0.045,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -4097,10 +4097,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|Incitement": {
-"rel_sim": 0.6,
-"rel_lo": 0.103,
-"rel_hi": 1.097,
-"sim_du": -0.0749,
+"rel_sim": 0.616,
+"rel_lo": 0.119,
+"rel_hi": 1.113,
+"sim_du": -0.0717,
 "sim_se": 0.0492,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -4127,10 +4127,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|NanokaPuzzle": {
-"rel_sim": 0.046,
-"rel_lo": -0.935,
-"rel_hi": 1.027,
-"sim_du": -0.1804,
+"rel_sim": 0.063,
+"rel_lo": -0.917,
+"rel_hi": 1.044,
+"sim_du": -0.1771,
 "sim_se": 0.0971,
 "sim_dwin": -0.0758,
 "sim_by": {
@@ -4157,10 +4157,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|QuickHeal": {
-"rel_sim": 1.185,
-"rel_lo": 0.706,
-"rel_hi": 1.665,
-"sim_du": 0.0299,
+"rel_sim": 1.202,
+"rel_lo": 0.723,
+"rel_hi": 1.681,
+"sim_du": 0.0332,
 "sim_se": 0.0475,
 "sim_dwin": 0.053,
 "sim_by": {
@@ -4187,10 +4187,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|Death": {
-"rel_sim": 1.506,
-"rel_lo": 0.663,
-"rel_hi": 2.349,
-"sim_du": 0.098,
+"rel_sim": 1.521,
+"rel_lo": 0.678,
+"rel_hi": 2.363,
+"sim_du": 0.1012,
 "sim_se": 0.0834,
 "sim_dwin": 0.0379,
 "sim_by": {
@@ -4217,10 +4217,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|Echoes": {
-"rel_sim": 0.869,
-"rel_lo": 0.467,
-"rel_hi": 1.271,
-"sim_du": -0.0255,
+"rel_sim": 0.884,
+"rel_lo": 0.482,
+"rel_hi": 1.286,
+"sim_du": -0.0224,
 "sim_se": 0.0398,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -4247,10 +4247,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|Judgement": {
-"rel_sim": 0.891,
-"rel_lo": 0.518,
-"rel_hi": 1.264,
-"sim_du": -0.0212,
+"rel_sim": 0.907,
+"rel_lo": 0.534,
+"rel_hi": 1.279,
+"sim_du": -0.018,
 "sim_se": 0.0369,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -4277,10 +4277,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|Temperance": {
-"rel_sim": 0.887,
-"rel_lo": 0.575,
-"rel_hi": 1.199,
-"sim_du": -0.022,
+"rel_sim": 0.902,
+"rel_lo": 0.591,
+"rel_hi": 1.214,
+"sim_du": -0.0189,
 "sim_se": 0.0308,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -4307,10 +4307,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheEmperor": {
-"rel_sim": 1.253,
-"rel_lo": 0.694,
-"rel_hi": 1.811,
-"sim_du": 0.049,
+"rel_sim": 1.268,
+"rel_lo": 0.71,
+"rel_hi": 1.826,
+"sim_du": 0.0521,
 "sim_se": 0.0553,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -4337,10 +4337,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheHangedMan": {
-"rel_sim": 1.501,
-"rel_lo": 1.064,
-"rel_hi": 1.938,
-"sim_du": 0.0971,
+"rel_sim": 1.516,
+"rel_lo": 1.079,
+"rel_hi": 1.953,
+"sim_du": 0.1003,
 "sim_se": 0.0433,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -4367,10 +4367,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheHighPriestess": {
-"rel_sim": 1.106,
-"rel_lo": 0.553,
-"rel_hi": 1.658,
-"sim_du": 0.0204,
+"rel_sim": 1.121,
+"rel_lo": 0.568,
+"rel_hi": 1.674,
+"sim_du": 0.0236,
 "sim_se": 0.0547,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -4397,10 +4397,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheMoon": {
-"rel_sim": 1.163,
-"rel_lo": 0.739,
-"rel_hi": 1.587,
-"sim_du": 0.0316,
+"rel_sim": 1.179,
+"rel_lo": 0.755,
+"rel_hi": 1.602,
+"sim_du": 0.0348,
 "sim_se": 0.042,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -4427,10 +4427,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheTower": {
-"rel_sim": 1.212,
-"rel_lo": 0.753,
-"rel_hi": 1.67,
-"sim_du": 0.0411,
+"rel_sim": 1.227,
+"rel_lo": 0.769,
+"rel_hi": 1.686,
+"sim_du": 0.0442,
 "sim_se": 0.0454,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -4457,10 +4457,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|Justice": {
-"rel_sim": 1.14,
-"rel_lo": 0.725,
-"rel_hi": 1.555,
-"sim_du": 0.0271,
+"rel_sim": 1.155,
+"rel_lo": 0.74,
+"rel_hi": 1.57,
+"sim_du": 0.0302,
 "sim_se": 0.0411,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -4487,10 +4487,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|Strength": {
-"rel_sim": 1.169,
-"rel_lo": 0.829,
-"rel_hi": 1.509,
-"sim_du": 0.0327,
+"rel_sim": 1.184,
+"rel_lo": 0.844,
+"rel_hi": 1.524,
+"sim_du": 0.0358,
 "sim_se": 0.0336,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -4517,10 +4517,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheChariot": {
-"rel_sim": 1.397,
-"rel_lo": 0.88,
-"rel_hi": 1.914,
-"sim_du": 0.0769,
+"rel_sim": 1.412,
+"rel_lo": 0.895,
+"rel_hi": 1.929,
+"sim_du": 0.0801,
 "sim_se": 0.0512,
 "sim_dwin": 0.0455,
 "sim_by": {
@@ -4547,10 +4547,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheEmpress": {
-"rel_sim": 1.299,
-"rel_lo": 0.796,
-"rel_hi": 1.802,
-"sim_du": 0.058,
+"rel_sim": 1.314,
+"rel_lo": 0.811,
+"rel_hi": 1.817,
+"sim_du": 0.0611,
 "sim_se": 0.0498,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -4577,10 +4577,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheHermit": {
-"rel_sim": 1.159,
-"rel_lo": 0.543,
-"rel_hi": 1.775,
-"sim_du": 0.0308,
+"rel_sim": 1.174,
+"rel_lo": 0.558,
+"rel_hi": 1.791,
+"sim_du": 0.0339,
 "sim_se": 0.061,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -4607,10 +4607,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheLovers": {
-"rel_sim": 0.624,
-"rel_lo": 0.29,
-"rel_hi": 0.958,
-"sim_du": -0.0731,
+"rel_sim": 0.639,
+"rel_lo": 0.306,
+"rel_hi": 0.973,
+"sim_du": -0.0699,
 "sim_se": 0.033,
 "sim_dwin": -0.053,
 "sim_by": {
@@ -4637,10 +4637,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheStar": {
-"rel_sim": 1.598,
-"rel_lo": 0.91,
-"rel_hi": 2.287,
-"sim_du": 0.116,
+"rel_sim": 1.613,
+"rel_lo": 0.925,
+"rel_hi": 2.302,
+"sim_du": 0.1191,
 "sim_se": 0.0682,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -4667,10 +4667,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|WheelOfFortune": {
-"rel_sim": 0.776,
-"rel_lo": 0.077,
-"rel_hi": 1.475,
-"sim_du": -0.0435,
+"rel_sim": 0.792,
+"rel_lo": 0.093,
+"rel_hi": 1.491,
+"sim_du": -0.0403,
 "sim_se": 0.0692,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -4697,10 +4697,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheDevil": {
-"rel_sim": 0.933,
-"rel_lo": 0.523,
-"rel_hi": 1.342,
-"sim_du": -0.0131,
+"rel_sim": 0.948,
+"rel_lo": 0.539,
+"rel_hi": 1.358,
+"sim_du": -0.01,
 "sim_se": 0.0406,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -4727,10 +4727,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheFool": {
-"rel_sim": 0.655,
-"rel_lo": 0.09,
-"rel_hi": 1.22,
-"sim_du": -0.067,
+"rel_sim": 0.671,
+"rel_lo": 0.106,
+"rel_hi": 1.236,
+"sim_du": -0.0638,
 "sim_se": 0.056,
 "sim_dwin": -0.0606,
 "sim_by": {
@@ -4757,10 +4757,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheHierophant": {
-"rel_sim": 1.469,
-"rel_lo": 0.985,
-"rel_hi": 1.953,
-"sim_du": 0.0909,
+"rel_sim": 1.484,
+"rel_lo": 1.0,
+"rel_hi": 1.968,
+"sim_du": 0.0941,
 "sim_se": 0.0479,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -4787,10 +4787,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheMagician": {
-"rel_sim": 1.162,
-"rel_lo": 0.936,
-"rel_hi": 1.389,
-"sim_du": 0.0314,
+"rel_sim": 1.177,
+"rel_lo": 0.951,
+"rel_hi": 1.404,
+"sim_du": 0.0345,
 "sim_se": 0.0224,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -4817,10 +4817,10 @@
 "sim_chars": 1
 },
 "mod|HoshoMago|TheSun": {
-"rel_sim": 1.414,
-"rel_lo": 0.856,
-"rel_hi": 1.973,
-"sim_du": 0.0803,
+"rel_sim": 1.43,
+"rel_lo": 0.871,
+"rel_hi": 1.988,
+"sim_du": 0.0835,
 "sim_se": 0.0553,
 "sim_dwin": 0.0455,
 "sim_by": {
@@ -4849,7 +4849,7 @@
 "original|Ironclad|Aggression": {
 "rel_sim": 1.498,
 "rel_lo": 0.85,
-"rel_hi": 2.147,
+"rel_hi": 2.146,
 "sim_du": 0.1014,
 "sim_se": 0.0642,
 "sim_dwin": 0.0682,
@@ -4877,9 +4877,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|Armaments": {
-"rel_sim": 0.711,
-"rel_lo": 0.343,
-"rel_hi": 1.078,
+"rel_sim": 0.71,
+"rel_lo": 0.342,
+"rel_hi": 1.077,
 "sim_du": -0.0535,
 "sim_se": 0.0364,
 "sim_dwin": -0.0227,
@@ -4909,7 +4909,7 @@
 "original|Ironclad|BattleTrance": {
 "rel_sim": 1.327,
 "rel_lo": 0.531,
-"rel_hi": 2.123,
+"rel_hi": 2.122,
 "sim_du": 0.0574,
 "sim_se": 0.0788,
 "sim_dwin": 0.0379,
@@ -4999,7 +4999,7 @@
 "original|Ironclad|Cascade": {
 "rel_sim": 0.944,
 "rel_lo": 0.375,
-"rel_hi": 1.513,
+"rel_hi": 1.512,
 "sim_du": -0.0062,
 "sim_se": 0.0563,
 "sim_dwin": 0.0227,
@@ -5027,7 +5027,7 @@
 "sim_chars": 1
 },
 "original|Ironclad|DemonForm": {
-"rel_sim": 1.682,
+"rel_sim": 1.681,
 "rel_lo": 1.164,
 "rel_hi": 2.199,
 "sim_du": 0.137,
@@ -5088,7 +5088,7 @@
 },
 "original|Ironclad|EvilEye": {
 "rel_sim": 0.837,
-"rel_lo": 0.268,
+"rel_lo": 0.269,
 "rel_hi": 1.406,
 "sim_du": -0.0376,
 "sim_se": 0.0563,
@@ -5148,7 +5148,7 @@
 },
 "original|Ironclad|FlameBarrier": {
 "rel_sim": 0.931,
-"rel_lo": 0.47,
+"rel_lo": 0.471,
 "rel_hi": 1.392,
 "sim_du": -0.0194,
 "sim_se": 0.0456,
@@ -5177,9 +5177,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|Headbutt": {
-"rel_sim": 0.891,
-"rel_lo": 0.365,
-"rel_hi": 1.418,
+"rel_sim": 0.89,
+"rel_lo": 0.364,
+"rel_hi": 1.417,
 "sim_du": -0.0184,
 "sim_se": 0.0521,
 "sim_dwin": 0.0076,
@@ -5237,9 +5237,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|IronWave": {
-"rel_sim": 0.978,
-"rel_lo": 0.478,
-"rel_hi": 1.478,
+"rel_sim": 0.977,
+"rel_lo": 0.477,
+"rel_hi": 1.477,
 "sim_du": -0.0016,
 "sim_se": 0.0495,
 "sim_dwin": 0.0152,
@@ -5269,7 +5269,7 @@
 "original|Ironclad|Mangle": {
 "rel_sim": 1.101,
 "rel_lo": 0.565,
-"rel_hi": 1.637,
+"rel_hi": 1.636,
 "sim_du": 0.0243,
 "sim_se": 0.053,
 "sim_dwin": 0.0455,
@@ -5299,7 +5299,7 @@
 "original|Ironclad|Offering": {
 "rel_sim": 1.437,
 "rel_lo": 0.798,
-"rel_hi": 2.077,
+"rel_hi": 2.076,
 "sim_du": 0.0895,
 "sim_se": 0.0633,
 "sim_dwin": 0.053,
@@ -5329,7 +5329,7 @@
 "original|Ironclad|PactsEnd": {
 "rel_sim": 0.982,
 "rel_lo": 0.461,
-"rel_hi": 1.503,
+"rel_hi": 1.502,
 "sim_du": 0.0012,
 "sim_se": 0.0516,
 "sim_dwin": 0.0227,
@@ -5387,9 +5387,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|SetupStrike": {
-"rel_sim": 1.207,
-"rel_lo": 0.611,
-"rel_hi": 1.804,
+"rel_sim": 1.206,
+"rel_lo": 0.61,
+"rel_hi": 1.803,
 "sim_du": 0.0429,
 "sim_se": 0.059,
 "sim_dwin": 0.0455,
@@ -5418,7 +5418,7 @@
 },
 "original|Ironclad|Stoke": {
 "rel_sim": 0.85,
-"rel_lo": 0.323,
+"rel_lo": 0.324,
 "rel_hi": 1.377,
 "sim_du": -0.0244,
 "sim_se": 0.0521,
@@ -5477,9 +5477,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|Tremble": {
-"rel_sim": 0.973,
+"rel_sim": 0.972,
 "rel_lo": 0.483,
-"rel_hi": 1.462,
+"rel_hi": 1.461,
 "sim_du": -0.0026,
 "sim_se": 0.0485,
 "sim_dwin": 0.0152,
@@ -5509,7 +5509,7 @@
 "original|Ironclad|Unmovable": {
 "rel_sim": 1.283,
 "rel_lo": 0.775,
-"rel_hi": 1.792,
+"rel_hi": 1.791,
 "sim_du": 0.0597,
 "sim_se": 0.0503,
 "sim_dwin": 0.053,
@@ -5538,7 +5538,7 @@
 },
 "original|Ironclad|Vicious": {
 "rel_sim": 0.739,
-"rel_lo": 0.28,
+"rel_lo": 0.281,
 "rel_hi": 1.198,
 "sim_du": -0.0566,
 "sim_se": 0.0454,
@@ -5687,9 +5687,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|Break": {
-"rel_sim": 2.833,
-"rel_lo": 2.225,
-"rel_hi": 3.44,
+"rel_sim": 2.831,
+"rel_lo": 2.224,
+"rel_hi": 3.438,
 "sim_du": 0.3555,
 "sim_se": 0.0601,
 "sim_dwin": 0.2273,
@@ -5747,9 +5747,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|Cinder": {
-"rel_sim": 1.018,
-"rel_lo": 0.506,
-"rel_hi": 1.529,
+"rel_sim": 1.017,
+"rel_lo": 0.505,
+"rel_hi": 1.528,
 "sim_du": 0.0061,
 "sim_se": 0.0507,
 "sim_dwin": 0.0227,
@@ -5777,7 +5777,7 @@
 "sim_chars": 1
 },
 "original|Ironclad|Conflagration": {
-"rel_sim": 1.321,
+"rel_sim": 1.32,
 "rel_lo": 0.959,
 "rel_hi": 1.682,
 "sim_du": 0.0669,
@@ -5807,9 +5807,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|CrimsonMantle": {
-"rel_sim": 2.123,
-"rel_lo": 1.559,
-"rel_hi": 2.687,
+"rel_sim": 2.122,
+"rel_lo": 1.558,
+"rel_hi": 2.686,
 "sim_du": 0.2226,
 "sim_se": 0.0559,
 "sim_dwin": 0.1591,
@@ -5837,8 +5837,8 @@
 "sim_chars": 1
 },
 "original|Ironclad|DarkEmbrace": {
-"rel_sim": 0.592,
-"rel_lo": 0.135,
+"rel_sim": 0.593,
+"rel_lo": 0.136,
 "rel_hi": 1.05,
 "sim_du": -0.0744,
 "sim_se": 0.0453,
@@ -5958,7 +5958,7 @@
 },
 "original|Ironclad|FiendFire": {
 "rel_sim": 0.806,
-"rel_lo": 0.326,
+"rel_lo": 0.327,
 "rel_hi": 1.286,
 "sim_du": -0.0329,
 "sim_se": 0.0475,
@@ -6049,7 +6049,7 @@
 "original|Ironclad|Inflame": {
 "rel_sim": 1.865,
 "rel_lo": 1.141,
-"rel_hi": 2.589,
+"rel_hi": 2.588,
 "sim_du": 0.1619,
 "sim_se": 0.0716,
 "sim_dwin": 0.1212,
@@ -6107,9 +6107,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|MoltenFist": {
-"rel_sim": 1.13,
-"rel_lo": 0.594,
-"rel_hi": 1.666,
+"rel_sim": 1.129,
+"rel_lo": 0.593,
+"rel_hi": 1.665,
 "sim_du": 0.0279,
 "sim_se": 0.0531,
 "sim_dwin": 0.0379,
@@ -6167,9 +6167,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|PerfectedStrike": {
-"rel_sim": 0.732,
-"rel_lo": 0.302,
-"rel_hi": 1.162,
+"rel_sim": 0.731,
+"rel_lo": 0.301,
+"rel_hi": 1.161,
 "sim_du": -0.0494,
 "sim_se": 0.0426,
 "sim_dwin": -0.0152,
@@ -6199,7 +6199,7 @@
 "original|Ironclad|Pillage": {
 "rel_sim": 1.153,
 "rel_lo": 0.706,
-"rel_hi": 1.6,
+"rel_hi": 1.599,
 "sim_du": 0.0236,
 "sim_se": 0.0443,
 "sim_dwin": 0.0379,
@@ -6229,7 +6229,7 @@
 "original|Ironclad|PrimalForce": {
 "rel_sim": 2.64,
 "rel_lo": 2.011,
-"rel_hi": 3.269,
+"rel_hi": 3.268,
 "sim_du": 0.323,
 "sim_se": 0.0622,
 "sim_dwin": 0.2045,
@@ -6317,9 +6317,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|ShrugItOff": {
-"rel_sim": 1.033,
+"rel_sim": 1.032,
 "rel_lo": 0.35,
-"rel_hi": 1.715,
+"rel_hi": 1.714,
 "sim_du": 0.009,
 "sim_se": 0.0675,
 "sim_dwin": 0.0227,
@@ -6378,7 +6378,7 @@
 },
 "original|Ironclad|Stomp": {
 "rel_sim": 0.958,
-"rel_lo": 0.335,
+"rel_lo": 0.336,
 "rel_hi": 1.581,
 "sim_du": -0.0141,
 "sim_se": 0.0617,
@@ -6407,9 +6407,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|SwordBoomerang": {
-"rel_sim": 1.023,
+"rel_sim": 1.022,
 "rel_lo": 0.569,
-"rel_hi": 1.477,
+"rel_hi": 1.476,
 "sim_du": 0.0071,
 "sim_se": 0.0449,
 "sim_dwin": 0.0227,
@@ -6468,8 +6468,8 @@
 },
 "original|Ironclad|TrueGrit": {
 "rel_sim": 0.661,
-"rel_lo": 0.049,
-"rel_hi": 1.274,
+"rel_lo": 0.048,
+"rel_hi": 1.273,
 "sim_du": -0.063,
 "sim_se": 0.0607,
 "sim_dwin": -0.0227,
@@ -6527,9 +6527,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|Anger": {
-"rel_sim": 1.577,
+"rel_sim": 1.576,
 "rel_lo": 1.112,
-"rel_hi": 2.041,
+"rel_hi": 2.04,
 "sim_du": 0.1146,
 "sim_se": 0.046,
 "sim_dwin": 0.0909,
@@ -6587,9 +6587,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|BloodWall": {
-"rel_sim": 0.812,
-"rel_lo": 0.388,
-"rel_hi": 1.236,
+"rel_sim": 0.811,
+"rel_lo": 0.387,
+"rel_hi": 1.235,
 "sim_du": -0.0338,
 "sim_se": 0.042,
 "sim_dwin": 0.0,
@@ -6617,9 +6617,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|Breakthrough": {
-"rel_sim": 1.159,
-"rel_lo": 0.89,
-"rel_hi": 1.428,
+"rel_sim": 1.158,
+"rel_lo": 0.889,
+"rel_hi": 1.427,
 "sim_du": 0.0336,
 "sim_se": 0.0266,
 "sim_dwin": 0.0379,
@@ -6648,7 +6648,7 @@
 },
 "original|Ironclad|BurningPact": {
 "rel_sim": 0.776,
-"rel_lo": 0.082,
+"rel_lo": 0.083,
 "rel_hi": 1.47,
 "sim_du": -0.0494,
 "sim_se": 0.0687,
@@ -6678,7 +6678,7 @@
 },
 "original|Ironclad|Colossus": {
 "rel_sim": 1.078,
-"rel_lo": 0.333,
+"rel_lo": 0.334,
 "rel_hi": 1.822,
 "sim_du": 0.0091,
 "sim_se": 0.0737,
@@ -6707,9 +6707,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|Corruption": {
-"rel_sim": 0.812,
-"rel_lo": 0.3,
-"rel_hi": 1.324,
+"rel_sim": 0.811,
+"rel_lo": 0.299,
+"rel_hi": 1.323,
 "sim_du": -0.0366,
 "sim_se": 0.0507,
 "sim_dwin": 0.0,
@@ -6738,7 +6738,7 @@
 },
 "original|Ironclad|Cruelty": {
 "rel_sim": 0.75,
-"rel_lo": 0.445,
+"rel_lo": 0.446,
 "rel_hi": 1.055,
 "sim_du": -0.0545,
 "sim_se": 0.0302,
@@ -6768,7 +6768,7 @@
 },
 "original|Ironclad|Feed": {
 "rel_sim": 1.006,
-"rel_lo": 0.5,
+"rel_lo": 0.501,
 "rel_hi": 1.512,
 "sim_du": 0.0059,
 "sim_se": 0.0501,
@@ -6828,8 +6828,8 @@
 },
 "original|Ironclad|ForgottenRitual": {
 "rel_sim": 0.993,
-"rel_lo": 0.55,
-"rel_hi": 1.436,
+"rel_lo": 0.551,
+"rel_hi": 1.435,
 "sim_du": -0.0073,
 "sim_se": 0.0438,
 "sim_dwin": 0.0,
@@ -6857,9 +6857,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|Havoc": {
-"rel_sim": 0.74,
-"rel_lo": 0.355,
-"rel_hi": 1.125,
+"rel_sim": 0.739,
+"rel_lo": 0.354,
+"rel_hi": 1.124,
 "sim_du": -0.0478,
 "sim_se": 0.0381,
 "sim_dwin": -0.0152,
@@ -6889,7 +6889,7 @@
 "original|Ironclad|Hemokinesis": {
 "rel_sim": 1.402,
 "rel_lo": 1.059,
-"rel_hi": 1.746,
+"rel_hi": 1.745,
 "sim_du": 0.0721,
 "sim_se": 0.034,
 "sim_dwin": 0.0606,
@@ -6978,7 +6978,7 @@
 },
 "original|Ironclad|Juggling": {
 "rel_sim": 1.002,
-"rel_lo": 0.277,
+"rel_lo": 0.278,
 "rel_hi": 1.727,
 "sim_du": -0.0055,
 "sim_se": 0.0718,
@@ -7008,7 +7008,7 @@
 },
 "original|Ironclad|NotYet": {
 "rel_sim": 0.706,
-"rel_lo": 0.211,
+"rel_lo": 0.212,
 "rel_hi": 1.201,
 "sim_du": -0.0523,
 "sim_se": 0.049,
@@ -7037,9 +7037,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|PommelStrike": {
-"rel_sim": 1.227,
+"rel_sim": 1.226,
 "rel_lo": 0.678,
-"rel_hi": 1.777,
+"rel_hi": 1.775,
 "sim_du": 0.0468,
 "sim_se": 0.0544,
 "sim_dwin": 0.0455,
@@ -7098,7 +7098,7 @@
 },
 "original|Ironclad|SecondWind": {
 "rel_sim": 0.563,
-"rel_lo": -0.087,
+"rel_lo": -0.086,
 "rel_hi": 1.212,
 "sim_du": -0.0909,
 "sim_se": 0.0643,
@@ -7187,9 +7187,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|Taunt": {
-"rel_sim": 0.846,
+"rel_sim": 0.845,
 "rel_lo": 0.176,
-"rel_hi": 1.516,
+"rel_hi": 1.515,
 "sim_du": -0.0271,
 "sim_se": 0.0663,
 "sim_dwin": 0.0,
@@ -7218,8 +7218,8 @@
 },
 "original|Ironclad|Thunderclap": {
 "rel_sim": 1.06,
-"rel_lo": 0.556,
-"rel_hi": 1.565,
+"rel_lo": 0.555,
+"rel_hi": 1.564,
 "sim_du": 0.0144,
 "sim_se": 0.05,
 "sim_dwin": 0.0303,
@@ -7247,9 +7247,9 @@
 "sim_chars": 1
 },
 "original|Ironclad|TwinStrike": {
-"rel_sim": 0.928,
-"rel_lo": 0.291,
-"rel_hi": 1.566,
+"rel_sim": 0.927,
+"rel_lo": 0.29,
+"rel_hi": 1.565,
 "sim_du": -0.0112,
 "sim_se": 0.0631,
 "sim_dwin": 0.0227,
@@ -7338,8 +7338,8 @@
 },
 "mod|JogasakiNoah|Ketsujin": {
 "rel_sim": 0.923,
-"rel_lo": 0.312,
-"rel_hi": 1.535,
+"rel_lo": 0.311,
+"rel_hi": 1.534,
 "sim_du": -0.0122,
 "sim_se": 0.0606,
 "sim_dwin": -0.0238,
@@ -7369,7 +7369,7 @@
 "mod|JogasakiNoah|PaintRefill": {
 "rel_sim": 1.286,
 "rel_lo": 0.672,
-"rel_hi": 1.901,
+"rel_hi": 1.9,
 "sim_du": 0.0495,
 "sim_se": 0.0608,
 "sim_dwin": 0.0079,
@@ -7398,7 +7398,7 @@
 },
 "mod|JogasakiNoah|Sekibaku": {
 "rel_sim": 1.017,
-"rel_lo": 0.471,
+"rel_lo": 0.472,
 "rel_hi": 1.562,
 "sim_du": -0.0028,
 "sim_se": 0.054,
@@ -7457,9 +7457,9 @@
 "sim_chars": 1
 },
 "mod|JogasakiNoah|BloodDraw": {
-"rel_sim": 1.057,
-"rel_lo": 0.666,
-"rel_hi": 1.449,
+"rel_sim": 1.056,
+"rel_lo": 0.665,
+"rel_hi": 1.448,
 "sim_du": 0.0138,
 "sim_se": 0.0388,
 "sim_dwin": -0.0079,
@@ -7547,9 +7547,9 @@
 "sim_chars": 1
 },
 "mod|JogasakiNoah|Karibarai": {
-"rel_sim": 1.116,
-"rel_lo": 0.647,
-"rel_hi": 1.584,
+"rel_sim": 1.115,
+"rel_lo": 0.646,
+"rel_hi": 1.583,
 "sim_du": 0.0251,
 "sim_se": 0.0464,
 "sim_dwin": 0.0079,
@@ -7577,9 +7577,9 @@
 "sim_chars": 1
 },
 "mod|JogasakiNoah|LiquidManipulation": {
-"rel_sim": 1.093,
+"rel_sim": 1.092,
 "rel_lo": 0.496,
-"rel_hi": 1.689,
+"rel_hi": 1.688,
 "sim_du": 0.0179,
 "sim_se": 0.059,
 "sim_dwin": -0.0079,
@@ -7697,9 +7697,9 @@
 "sim_chars": 1
 },
 "mod|JogasakiNoah|Kesseiseki": {
-"rel_sim": 1.043,
-"rel_lo": 0.455,
-"rel_hi": 1.63,
+"rel_sim": 1.042,
+"rel_lo": 0.454,
+"rel_hi": 1.629,
 "sim_du": 0.011,
 "sim_se": 0.0582,
 "sim_dwin": -0.0079,
@@ -7788,7 +7788,7 @@
 },
 "mod|KurobeNanoka|ActingCool": {
 "rel_sim": 0.674,
-"rel_lo": 0.123,
+"rel_lo": 0.124,
 "rel_hi": 1.224,
 "sim_du": -0.0586,
 "sim_se": 0.0545,
@@ -7877,9 +7877,9 @@
 "sim_chars": 1
 },
 "mod|KurobeNanoka|EscapeRoute": {
-"rel_sim": 0.865,
-"rel_lo": 0.45,
-"rel_hi": 1.28,
+"rel_sim": 0.864,
+"rel_lo": 0.449,
+"rel_hi": 1.279,
 "sim_du": -0.0235,
 "sim_se": 0.0411,
 "sim_dwin": -0.0079,
@@ -7907,9 +7907,9 @@
 "sim_chars": 1
 },
 "mod|KurobeNanoka|GushaGusha3": {
-"rel_sim": 1.848,
-"rel_lo": 1.135,
-"rel_hi": 2.561,
+"rel_sim": 1.847,
+"rel_lo": 1.134,
+"rel_hi": 2.559,
 "sim_du": 0.1644,
 "sim_se": 0.0706,
 "sim_dwin": 0.0952,
@@ -8028,7 +8028,7 @@
 },
 "mod|KurobeNanoka|Snipe": {
 "rel_sim": 0.972,
-"rel_lo": 0.594,
+"rel_lo": 0.595,
 "rel_hi": 1.35,
 "sim_du": -0.0007,
 "sim_se": 0.0374,
@@ -8089,7 +8089,7 @@
 "mod|KurobeNanoka|WardenAttack": {
 "rel_sim": 0.865,
 "rel_lo": 0.506,
-"rel_hi": 1.224,
+"rel_hi": 1.223,
 "sim_du": -0.0323,
 "sim_se": 0.0355,
 "sim_dwin": -0.0159,
@@ -8117,9 +8117,9 @@
 "sim_chars": 1
 },
 "mod|KurobeNanoka|WeakeningShot": {
-"rel_sim": 1.186,
+"rel_sim": 1.185,
 "rel_lo": 0.67,
-"rel_hi": 1.701,
+"rel_hi": 1.7,
 "sim_du": 0.0388,
 "sim_se": 0.051,
 "sim_dwin": 0.0238,
@@ -8147,7 +8147,7 @@
 "sim_chars": 1
 },
 "mod|KurobeNanoka|WoundShot": {
-"rel_sim": 0.749,
+"rel_sim": 0.748,
 "rel_lo": 0.509,
 "rel_hi": 0.988,
 "sim_du": -0.046,
@@ -8177,9 +8177,9 @@
 "sim_chars": 1
 },
 "mod|KurobeNanoka|Aim": {
-"rel_sim": 0.599,
-"rel_lo": -0.023,
-"rel_hi": 1.221,
+"rel_sim": 0.598,
+"rel_lo": -0.024,
+"rel_hi": 1.22,
 "sim_du": -0.0751,
 "sim_se": 0.0616,
 "sim_dwin": -0.0397,
@@ -8328,8 +8328,8 @@
 },
 "mod|KurobeNanoka|HallucinationMagic": {
 "rel_sim": 0.621,
-"rel_lo": 0.055,
-"rel_hi": 1.188,
+"rel_lo": 0.054,
+"rel_hi": 1.187,
 "sim_du": -0.0735,
 "sim_se": 0.0561,
 "sim_dwin": -0.0317,
@@ -8387,9 +8387,9 @@
 "sim_chars": 1
 },
 "mod|KurobeNanoka|RecoilShot": {
-"rel_sim": 1.067,
-"rel_lo": 0.703,
-"rel_hi": 1.432,
+"rel_sim": 1.066,
+"rel_lo": 0.702,
+"rel_hi": 1.431,
 "sim_du": 0.0157,
 "sim_se": 0.0361,
 "sim_dwin": 0.0159,
@@ -8477,7 +8477,7 @@
 "sim_chars": 1
 },
 "mod|KurobeNanoka|TrapSetting": {
-"rel_sim": 0.952,
+"rel_sim": 0.953,
 "rel_lo": 0.726,
 "rel_hi": 1.179,
 "sim_du": -0.0152,
@@ -8509,7 +8509,7 @@
 "mod|KurobeNanoka|BouncingShot": {
 "rel_sim": 0.739,
 "rel_lo": 0.351,
-"rel_hi": 1.128,
+"rel_hi": 1.127,
 "sim_du": -0.0566,
 "sim_se": 0.0385,
 "sim_dwin": -0.0317,
@@ -8537,9 +8537,9 @@
 "sim_chars": 1
 },
 "mod|KurobeNanoka|Buttstroke": {
-"rel_sim": 1.172,
-"rel_lo": 0.769,
-"rel_hi": 1.574,
+"rel_sim": 1.171,
+"rel_lo": 0.768,
+"rel_hi": 1.573,
 "sim_du": 0.036,
 "sim_se": 0.0399,
 "sim_dwin": 0.0238,
@@ -8657,9 +8657,9 @@
 "sim_chars": 1
 },
 "mod|KurobeNanoka|GushaGusha2": {
-"rel_sim": 1.718,
-"rel_lo": 0.893,
-"rel_hi": 2.543,
+"rel_sim": 1.717,
+"rel_lo": 0.892,
+"rel_hi": 2.542,
 "sim_du": 0.1393,
 "sim_se": 0.0817,
 "sim_dwin": 0.0794,
@@ -8777,9 +8777,9 @@
 "sim_chars": 1
 },
 "mod|KurobeNanoka|TakeCover": {
-"rel_sim": 1.08,
-"rel_lo": 0.814,
-"rel_hi": 1.346,
+"rel_sim": 1.079,
+"rel_lo": 0.813,
+"rel_hi": 1.345,
 "sim_du": 0.0181,
 "sim_se": 0.0263,
 "sim_dwin": 0.0159,
@@ -8959,7 +8959,7 @@
 "mod|NatsumeAnan|Bocchan": {
 "rel_sim": 1.961,
 "rel_lo": 1.031,
-"rel_hi": 2.892,
+"rel_hi": 2.891,
 "sim_du": 0.1805,
 "sim_se": 0.0921,
 "sim_dwin": 0.0606,
@@ -8987,7 +8987,7 @@
 "sim_chars": 1
 },
 "mod|NatsumeAnan|Brainwash": {
-"rel_sim": 0.774,
+"rel_sim": 0.773,
 "rel_lo": 0.282,
 "rel_hi": 1.265,
 "sim_du": -0.044,
@@ -9019,7 +9019,7 @@
 "mod|NatsumeAnan|MovableTypePrinting": {
 "rel_sim": 1.504,
 "rel_lo": 0.626,
-"rel_hi": 2.383,
+"rel_hi": 2.382,
 "sim_du": 0.1026,
 "sim_se": 0.087,
 "sim_dwin": 0.0379,
@@ -9078,7 +9078,7 @@
 },
 "mod|NatsumeAnan|PaperMaking": {
 "rel_sim": 1.203,
-"rel_lo": 0.656,
+"rel_lo": 0.657,
 "rel_hi": 1.75,
 "sim_du": 0.0334,
 "sim_se": 0.0541,
@@ -9108,8 +9108,8 @@
 },
 "mod|NatsumeAnan|Reading": {
 "rel_sim": 1.246,
-"rel_lo": 0.661,
-"rel_hi": 1.832,
+"rel_lo": 0.66,
+"rel_hi": 1.831,
 "sim_du": 0.0505,
 "sim_se": 0.058,
 "sim_dwin": 0.0,
@@ -9167,7 +9167,7 @@
 "sim_chars": 1
 },
 "mod|NatsumeAnan|GeniusIdea": {
-"rel_sim": 0.432,
+"rel_sim": 0.433,
 "rel_lo": -0.191,
 "rel_hi": 1.056,
 "sim_du": -0.1161,
@@ -9228,7 +9228,7 @@
 },
 "mod|NatsumeAnan|Urusai": {
 "rel_sim": 0.041,
-"rel_lo": -0.501,
+"rel_lo": -0.5,
 "rel_hi": 0.582,
 "sim_du": -0.1922,
 "sim_se": 0.0536,
@@ -9257,9 +9257,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Afterlife": {
-"rel_sim": 0.904,
+"rel_sim": 0.903,
 "rel_lo": 0.56,
-"rel_hi": 1.247,
+"rel_hi": 1.246,
 "sim_du": -0.016,
 "sim_se": 0.034,
 "sim_dwin": -0.053,
@@ -9287,9 +9287,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|BlightStrike": {
-"rel_sim": 1.044,
-"rel_lo": 0.634,
-"rel_hi": 1.454,
+"rel_sim": 1.043,
+"rel_lo": 0.633,
+"rel_hi": 1.453,
 "sim_du": 0.0112,
 "sim_se": 0.0406,
 "sim_dwin": -0.0227,
@@ -9378,7 +9378,7 @@
 },
 "original|Necrobinder|Deathbringer": {
 "rel_sim": 1.729,
-"rel_lo": 1.342,
+"rel_lo": 1.341,
 "rel_hi": 2.116,
 "sim_du": 0.1354,
 "sim_se": 0.0383,
@@ -9437,9 +9437,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Defy": {
-"rel_sim": 1.172,
-"rel_lo": 0.801,
-"rel_hi": 1.543,
+"rel_sim": 1.171,
+"rel_lo": 0.8,
+"rel_hi": 1.542,
 "sim_du": 0.036,
 "sim_se": 0.0367,
 "sim_dwin": -0.0227,
@@ -9497,9 +9497,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|DrainPower": {
-"rel_sim": 1.182,
-"rel_lo": 0.962,
-"rel_hi": 1.401,
+"rel_sim": 1.181,
+"rel_lo": 0.961,
+"rel_hi": 1.4,
 "sim_du": 0.038,
 "sim_se": 0.0217,
 "sim_dwin": -0.0076,
@@ -9528,7 +9528,7 @@
 },
 "original|Necrobinder|Eradicate": {
 "rel_sim": 1.413,
-"rel_lo": 1.253,
+"rel_lo": 1.252,
 "rel_hi": 1.573,
 "sim_du": 0.0848,
 "sim_se": 0.0159,
@@ -9557,9 +9557,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Flatten": {
-"rel_sim": 1.113,
+"rel_sim": 1.112,
 "rel_lo": 0.781,
-"rel_hi": 1.444,
+"rel_hi": 1.443,
 "sim_du": 0.0246,
 "sim_se": 0.0328,
 "sim_dwin": -0.0076,
@@ -9617,9 +9617,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Misery": {
-"rel_sim": 1.725,
-"rel_lo": 1.364,
-"rel_hi": 2.086,
+"rel_sim": 1.724,
+"rel_lo": 1.363,
+"rel_hi": 2.085,
 "sim_du": 0.1453,
 "sim_se": 0.0357,
 "sim_dwin": 0.0682,
@@ -9649,7 +9649,7 @@
 "original|Necrobinder|Neurosurge": {
 "rel_sim": 1.374,
 "rel_lo": 1.069,
-"rel_hi": 1.679,
+"rel_hi": 1.678,
 "sim_du": 0.0772,
 "sim_se": 0.0302,
 "sim_dwin": -0.0227,
@@ -9677,9 +9677,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|PullAggro": {
-"rel_sim": 0.799,
-"rel_lo": 0.528,
-"rel_hi": 1.069,
+"rel_sim": 0.798,
+"rel_lo": 0.527,
+"rel_hi": 1.068,
 "sim_du": -0.0364,
 "sim_se": 0.0268,
 "sim_dwin": -0.0606,
@@ -9737,9 +9737,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Reap": {
-"rel_sim": 1.038,
+"rel_sim": 1.037,
 "rel_lo": 0.76,
-"rel_hi": 1.315,
+"rel_hi": 1.314,
 "sim_du": 0.01,
 "sim_se": 0.0274,
 "sim_dwin": -0.0227,
@@ -9798,8 +9798,8 @@
 },
 "original|Necrobinder|SculptingStrike": {
 "rel_sim": 0.926,
-"rel_lo": 0.765,
-"rel_hi": 1.088,
+"rel_lo": 0.764,
+"rel_hi": 1.087,
 "sim_du": -0.0116,
 "sim_se": 0.016,
 "sim_dwin": -0.0455,
@@ -9829,7 +9829,7 @@
 "original|Necrobinder|Severance": {
 "rel_sim": 0.89,
 "rel_lo": 0.533,
-"rel_hi": 1.248,
+"rel_hi": 1.247,
 "sim_du": -0.0273,
 "sim_se": 0.0354,
 "sim_dwin": -0.053,
@@ -9917,9 +9917,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Sow": {
-"rel_sim": 1.135,
-"rel_lo": 0.906,
-"rel_hi": 1.363,
+"rel_sim": 1.134,
+"rel_lo": 0.905,
+"rel_hi": 1.362,
 "sim_du": 0.0288,
 "sim_se": 0.0226,
 "sim_dwin": -0.0152,
@@ -9949,7 +9949,7 @@
 "original|Necrobinder|Squeeze": {
 "rel_sim": 0.749,
 "rel_lo": 0.363,
-"rel_hi": 1.136,
+"rel_hi": 1.135,
 "sim_du": -0.044,
 "sim_se": 0.0382,
 "sim_dwin": -0.0758,
@@ -10037,9 +10037,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Wisp": {
-"rel_sim": 1.076,
-"rel_lo": 0.878,
-"rel_hi": 1.274,
+"rel_sim": 1.075,
+"rel_lo": 0.877,
+"rel_hi": 1.273,
 "sim_du": 0.0174,
 "sim_se": 0.0196,
 "sim_dwin": -0.0152,
@@ -10097,7 +10097,7 @@
 "sim_chars": 1
 },
 "original|Necrobinder|CallOfTheVoid": {
-"rel_sim": 1.049,
+"rel_sim": 1.048,
 "rel_lo": 0.586,
 "rel_hi": 1.511,
 "sim_du": 0.0141,
@@ -10187,9 +10187,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Delay": {
-"rel_sim": 1.333,
-"rel_lo": 0.717,
-"rel_hi": 1.948,
+"rel_sim": 1.332,
+"rel_lo": 0.718,
+"rel_hi": 1.947,
 "sim_du": 0.0585,
 "sim_se": 0.0609,
 "sim_dwin": 0.0,
@@ -10219,7 +10219,7 @@
 "original|Necrobinder|Dirge": {
 "rel_sim": 0.865,
 "rel_lo": 0.589,
-"rel_hi": 1.142,
+"rel_hi": 1.141,
 "sim_du": -0.0321,
 "sim_se": 0.0274,
 "sim_dwin": -0.0606,
@@ -10248,7 +10248,7 @@
 },
 "original|Necrobinder|Dredge": {
 "rel_sim": 0.766,
-"rel_lo": 0.465,
+"rel_lo": 0.466,
 "rel_hi": 1.067,
 "sim_du": -0.0513,
 "sim_se": 0.0298,
@@ -10307,9 +10307,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Fear": {
-"rel_sim": 0.952,
-"rel_lo": 0.727,
-"rel_hi": 1.177,
+"rel_sim": 0.951,
+"rel_lo": 0.726,
+"rel_hi": 1.176,
 "sim_du": -0.0067,
 "sim_se": 0.0223,
 "sim_dwin": -0.0379,
@@ -10337,9 +10337,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|ForbiddenGrimoire": {
-"rel_sim": 0.569,
-"rel_lo": 0.162,
-"rel_hi": 0.977,
+"rel_sim": 0.568,
+"rel_lo": 0.161,
+"rel_hi": 0.976,
 "sim_du": -0.0837,
 "sim_se": 0.0403,
 "sim_dwin": -0.0833,
@@ -10397,9 +10397,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Graveblast": {
-"rel_sim": 0.786,
+"rel_sim": 0.785,
 "rel_lo": 0.48,
-"rel_hi": 1.092,
+"rel_hi": 1.091,
 "sim_du": -0.0388,
 "sim_se": 0.0303,
 "sim_dwin": -0.0606,
@@ -10608,7 +10608,7 @@
 },
 "original|Necrobinder|ReaperForm": {
 "rel_sim": 0.971,
-"rel_lo": 0.71,
+"rel_lo": 0.711,
 "rel_hi": 1.232,
 "sim_du": -0.0009,
 "sim_se": 0.0258,
@@ -10729,7 +10729,7 @@
 "original|Necrobinder|Snap": {
 "rel_sim": 0.555,
 "rel_lo": 0.376,
-"rel_hi": 0.735,
+"rel_hi": 0.734,
 "sim_du": -0.0836,
 "sim_se": 0.0177,
 "sim_dwin": -0.0985,
@@ -10818,7 +10818,7 @@
 },
 "original|Necrobinder|BansheesCry": {
 "rel_sim": 0.814,
-"rel_lo": 0.553,
+"rel_lo": 0.554,
 "rel_hi": 1.074,
 "sim_du": -0.0315,
 "sim_se": 0.0258,
@@ -10939,7 +10939,7 @@
 "original|Necrobinder|Countdown": {
 "rel_sim": 1.062,
 "rel_lo": 0.704,
-"rel_hi": 1.421,
+"rel_hi": 1.42,
 "sim_du": 0.0061,
 "sim_se": 0.0355,
 "sim_dwin": -0.0227,
@@ -10997,9 +10997,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Defile": {
-"rel_sim": 1.039,
+"rel_sim": 1.038,
 "rel_lo": 0.782,
-"rel_hi": 1.296,
+"rel_hi": 1.295,
 "sim_du": 0.0103,
 "sim_se": 0.0254,
 "sim_dwin": -0.0303,
@@ -11119,7 +11119,7 @@
 "original|Necrobinder|Fetch": {
 "rel_sim": 1.405,
 "rel_lo": 0.96,
-"rel_hi": 1.85,
+"rel_hi": 1.849,
 "sim_du": 0.0725,
 "sim_se": 0.0441,
 "sim_dwin": 0.0227,
@@ -11147,9 +11147,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|GraveWarden": {
-"rel_sim": 1.252,
-"rel_lo": 1.098,
-"rel_hi": 1.406,
+"rel_sim": 1.251,
+"rel_lo": 1.097,
+"rel_hi": 1.405,
 "sim_du": 0.0515,
 "sim_se": 0.0152,
 "sim_dwin": 0.0,
@@ -11207,9 +11207,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Invoke": {
-"rel_sim": 1.471,
-"rel_lo": 0.934,
-"rel_hi": 2.007,
+"rel_sim": 1.47,
+"rel_lo": 0.933,
+"rel_hi": 2.006,
 "sim_du": 0.094,
 "sim_se": 0.0532,
 "sim_dwin": 0.0303,
@@ -11267,9 +11267,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|NegativePulse": {
-"rel_sim": 1.191,
-"rel_lo": 0.87,
-"rel_hi": 1.512,
+"rel_sim": 1.19,
+"rel_lo": 0.869,
+"rel_hi": 1.511,
 "sim_du": 0.0397,
 "sim_se": 0.0318,
 "sim_dwin": -0.0152,
@@ -11357,9 +11357,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Poke": {
-"rel_sim": 1.253,
-"rel_lo": 1.07,
-"rel_hi": 1.436,
+"rel_sim": 1.252,
+"rel_lo": 1.069,
+"rel_hi": 1.435,
 "sim_du": 0.0518,
 "sim_se": 0.0181,
 "sim_dwin": 0.0076,
@@ -11388,8 +11388,8 @@
 },
 "original|Necrobinder|Protector": {
 "rel_sim": 1.159,
-"rel_lo": 0.859,
-"rel_hi": 1.46,
+"rel_lo": 0.858,
+"rel_hi": 1.459,
 "sim_du": 0.0309,
 "sim_se": 0.0297,
 "sim_dwin": -0.0152,
@@ -11419,7 +11419,7 @@
 "original|Necrobinder|Putrefy": {
 "rel_sim": 1.115,
 "rel_lo": 0.79,
-"rel_hi": 1.441,
+"rel_hi": 1.44,
 "sim_du": 0.0164,
 "sim_se": 0.0322,
 "sim_dwin": -0.0227,
@@ -11477,9 +11477,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Reave": {
-"rel_sim": 1.089,
+"rel_sim": 1.088,
 "rel_lo": 0.782,
-"rel_hi": 1.395,
+"rel_hi": 1.394,
 "sim_du": 0.02,
 "sim_se": 0.0303,
 "sim_dwin": -0.0152,
@@ -11507,9 +11507,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Scourge": {
-"rel_sim": 0.762,
-"rel_lo": 0.191,
-"rel_hi": 1.333,
+"rel_sim": 0.761,
+"rel_lo": 0.19,
+"rel_hi": 1.332,
 "sim_du": -0.0435,
 "sim_se": 0.0565,
 "sim_dwin": -0.0682,
@@ -11537,7 +11537,7 @@
 "sim_chars": 1
 },
 "original|Necrobinder|SentryMode": {
-"rel_sim": 1.217,
+"rel_sim": 1.216,
 "rel_lo": 0.746,
 "rel_hi": 1.687,
 "sim_du": 0.0467,
@@ -11628,7 +11628,7 @@
 },
 "original|Necrobinder|Spur": {
 "rel_sim": 0.872,
-"rel_lo": 0.518,
+"rel_lo": 0.519,
 "rel_hi": 1.226,
 "sim_du": -0.0308,
 "sim_se": 0.035,
@@ -11657,7 +11657,7 @@
 "sim_chars": 1
 },
 "original|Necrobinder|TheScythe": {
-"rel_sim": 0.799,
+"rel_sim": 0.8,
 "rel_lo": 0.48,
 "rel_hi": 1.119,
 "sim_du": -0.0342,
@@ -11687,9 +11687,9 @@
 "sim_chars": 1
 },
 "original|Necrobinder|Undeath": {
-"rel_sim": 1.887,
+"rel_sim": 1.886,
 "rel_lo": 1.315,
-"rel_hi": 2.459,
+"rel_hi": 2.458,
 "sim_du": 0.1768,
 "sim_se": 0.0566,
 "sim_dwin": 0.0758,
@@ -11717,10 +11717,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|Accomplice": {
-"rel_sim": 0.552,
-"rel_lo": 0.079,
-"rel_hi": 1.026,
-"sim_du": -0.0822,
+"rel_sim": 0.569,
+"rel_lo": 0.096,
+"rel_hi": 1.042,
+"sim_du": -0.079,
 "sim_se": 0.0469,
 "sim_dwin": -0.0758,
 "sim_by": {
@@ -11747,10 +11747,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|EmaDogAttack": {
-"rel_sim": 0.958,
-"rel_lo": 0.47,
-"rel_hi": 1.445,
-"sim_du": -0.0142,
+"rel_sim": 0.975,
+"rel_lo": 0.487,
+"rel_hi": 1.462,
+"sim_du": -0.0109,
 "sim_se": 0.0483,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -11777,10 +11777,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|Flux": {
-"rel_sim": 0.983,
-"rel_lo": 0.331,
-"rel_hi": 1.634,
-"sim_du": -0.0094,
+"rel_sim": 0.999,
+"rel_lo": 0.348,
+"rel_hi": 1.65,
+"sim_du": -0.0061,
 "sim_se": 0.0645,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -11807,10 +11807,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|LaboursOfHiro": {
-"rel_sim": 1.563,
-"rel_lo": 1.101,
-"rel_hi": 2.024,
-"sim_du": 0.1139,
+"rel_sim": 1.579,
+"rel_lo": 1.118,
+"rel_hi": 2.04,
+"sim_du": 0.1171,
 "sim_se": 0.0457,
 "sim_dwin": 0.0379,
 "sim_by": {
@@ -11837,10 +11837,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|StrikeJin": {
-"rel_sim": 1.097,
-"rel_lo": 0.741,
-"rel_hi": 1.452,
-"sim_du": 0.0214,
+"rel_sim": 1.112,
+"rel_lo": 0.757,
+"rel_hi": 1.467,
+"sim_du": 0.0247,
 "sim_se": 0.0352,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -11867,10 +11867,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|WitchesSabbath": {
-"rel_sim": 0.836,
-"rel_lo": 0.242,
-"rel_hi": 1.43,
-"sim_du": -0.0272,
+"rel_sim": 0.852,
+"rel_lo": 0.259,
+"rel_hi": 1.446,
+"sim_du": -0.0239,
 "sim_se": 0.0588,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -11897,10 +11897,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|EmaDogBite": {
-"rel_sim": 0.626,
-"rel_lo": 0.149,
-"rel_hi": 1.103,
-"sim_du": -0.0786,
+"rel_sim": 0.643,
+"rel_lo": 0.166,
+"rel_hi": 1.119,
+"sim_du": -0.0753,
 "sim_se": 0.0472,
 "sim_dwin": -0.0985,
 "sim_by": {
@@ -11927,10 +11927,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|LifeSentence": {
-"rel_sim": 1.564,
-"rel_lo": 1.164,
-"rel_hi": 1.965,
-"sim_du": 0.1142,
+"rel_sim": 1.581,
+"rel_lo": 1.18,
+"rel_hi": 1.981,
+"sim_du": 0.1175,
 "sim_se": 0.0397,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -11957,10 +11957,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|Perjury": {
-"rel_sim": 1.102,
-"rel_lo": 0.894,
-"rel_hi": 1.31,
-"sim_du": 0.0139,
+"rel_sim": 1.119,
+"rel_lo": 0.911,
+"rel_hi": 1.327,
+"sim_du": 0.0171,
 "sim_se": 0.0206,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -11987,10 +11987,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|RonpaNikaidoHiro": {
-"rel_sim": 1.452,
-"rel_lo": 1.097,
-"rel_hi": 1.808,
-"sim_du": 0.0818,
+"rel_sim": 1.469,
+"rel_lo": 1.113,
+"rel_hi": 1.825,
+"sim_du": 0.085,
 "sim_se": 0.0352,
 "sim_dwin": 0.0379,
 "sim_by": {
@@ -12017,10 +12017,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|StrikeTen": {
-"rel_sim": 1.055,
-"rel_lo": 0.514,
-"rel_hi": 1.596,
-"sim_du": 0.0134,
+"rel_sim": 1.071,
+"rel_lo": 0.53,
+"rel_hi": 1.612,
+"sim_du": 0.0166,
 "sim_se": 0.0536,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -12047,10 +12047,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|BathroomTalk": {
-"rel_sim": 1.205,
-"rel_lo": 0.73,
-"rel_hi": 1.68,
-"sim_du": 0.0338,
+"rel_sim": 1.222,
+"rel_lo": 0.747,
+"rel_hi": 1.697,
+"sim_du": 0.037,
 "sim_se": 0.0471,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -12077,10 +12077,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|DeathLoop": {
-"rel_sim": 2.015,
-"rel_lo": 1.329,
-"rel_hi": 2.701,
-"sim_du": 0.1969,
+"rel_sim": 2.031,
+"rel_lo": 1.345,
+"rel_hi": 2.717,
+"sim_du": 0.2002,
 "sim_se": 0.0679,
 "sim_dwin": 0.0985,
 "sim_by": {
@@ -12107,10 +12107,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|EmaDogRush": {
-"rel_sim": 0.926,
-"rel_lo": 0.346,
-"rel_hi": 1.506,
-"sim_du": -0.0116,
+"rel_sim": 0.942,
+"rel_lo": 0.362,
+"rel_hi": 1.522,
+"sim_du": -0.0084,
 "sim_se": 0.0574,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -12137,10 +12137,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|GoodSleep": {
-"rel_sim": 1.164,
-"rel_lo": 0.857,
-"rel_hi": 1.47,
-"sim_du": 0.0344,
+"rel_sim": 1.179,
+"rel_lo": 0.873,
+"rel_hi": 1.485,
+"sim_du": 0.0377,
 "sim_se": 0.0303,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -12167,10 +12167,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|MusouKen": {
-"rel_sim": 0.775,
-"rel_lo": 0.372,
-"rel_hi": 1.178,
-"sim_du": -0.0389,
+"rel_sim": 0.792,
+"rel_lo": 0.389,
+"rel_hi": 1.195,
+"sim_du": -0.0357,
 "sim_se": 0.0399,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -12197,10 +12197,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|SeveringSpin": {
-"rel_sim": 1.074,
-"rel_lo": 0.428,
-"rel_hi": 1.721,
-"sim_du": 0.0084,
+"rel_sim": 1.091,
+"rel_lo": 0.445,
+"rel_hi": 1.737,
+"sim_du": 0.0117,
 "sim_se": 0.064,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -12227,10 +12227,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|StrikeChi": {
-"rel_sim": 0.828,
-"rel_lo": 0.324,
-"rel_hi": 1.333,
-"sim_du": -0.0306,
+"rel_sim": 0.844,
+"rel_lo": 0.34,
+"rel_hi": 1.349,
+"sim_du": -0.0274,
 "sim_se": 0.05,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -12257,10 +12257,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|WellSleep": {
-"rel_sim": 0.945,
-"rel_lo": 0.578,
-"rel_hi": 1.311,
-"sim_du": -0.008,
+"rel_sim": 0.961,
+"rel_lo": 0.594,
+"rel_hi": 1.327,
+"sim_du": -0.0048,
 "sim_se": 0.0363,
 "sim_dwin": -0.053,
 "sim_by": {
@@ -12287,9 +12287,9 @@
 "sim_chars": 1
 },
 "original|Regent|AstralPulse": {
-"rel_sim": 0.773,
-"rel_lo": 0.073,
-"rel_hi": 1.473,
+"rel_sim": 0.772,
+"rel_lo": 0.072,
+"rel_hi": 1.472,
 "sim_du": -0.0414,
 "sim_se": 0.0693,
 "sim_dwin": 0.0076,
@@ -12319,7 +12319,7 @@
 "original|Regent|BigBang": {
 "rel_sim": 1.225,
 "rel_lo": 0.87,
-"rel_hi": 1.58,
+"rel_hi": 1.579,
 "sim_du": 0.0483,
 "sim_se": 0.0351,
 "sim_dwin": 0.053,
@@ -12378,7 +12378,7 @@
 },
 "original|Regent|ChildOfTheStars": {
 "rel_sim": 0.748,
-"rel_lo": 0.357,
+"rel_lo": 0.358,
 "rel_hi": 1.139,
 "sim_du": -0.0549,
 "sim_se": 0.0387,
@@ -12468,7 +12468,7 @@
 },
 "original|Regent|CrashLanding": {
 "rel_sim": 1.554,
-"rel_lo": 1.202,
+"rel_lo": 1.201,
 "rel_hi": 1.907,
 "sim_du": 0.1123,
 "sim_se": 0.0349,
@@ -12498,7 +12498,7 @@
 },
 "original|Regent|Devastate": {
 "rel_sim": 0.764,
-"rel_lo": 0.241,
+"rel_lo": 0.242,
 "rel_hi": 1.286,
 "sim_du": -0.0519,
 "sim_se": 0.0517,
@@ -12528,8 +12528,8 @@
 },
 "original|Regent|Genesis": {
 "rel_sim": 0.937,
-"rel_lo": 0.115,
-"rel_hi": 1.759,
+"rel_lo": 0.116,
+"rel_hi": 1.758,
 "sim_du": -0.0075,
 "sim_se": 0.0813,
 "sim_dwin": 0.0379,
@@ -12557,9 +12557,9 @@
 "sim_chars": 1
 },
 "original|Regent|Glow": {
-"rel_sim": 0.816,
-"rel_lo": 0.399,
-"rel_hi": 1.232,
+"rel_sim": 0.815,
+"rel_lo": 0.398,
+"rel_hi": 1.231,
 "sim_du": -0.0331,
 "sim_se": 0.0413,
 "sim_dwin": 0.0152,
@@ -12677,9 +12677,9 @@
 "sim_chars": 1
 },
 "original|Regent|MeteorShower": {
-"rel_sim": 2.159,
-"rel_lo": 1.335,
-"rel_hi": 2.982,
+"rel_sim": 2.158,
+"rel_lo": 1.334,
+"rel_hi": 2.981,
 "sim_du": 0.2248,
 "sim_se": 0.0815,
 "sim_dwin": 0.1591,
@@ -12767,9 +12767,9 @@
 "sim_chars": 1
 },
 "original|Regent|Patter": {
-"rel_sim": 1.018,
+"rel_sim": 1.017,
 "rel_lo": 0.562,
-"rel_hi": 1.473,
+"rel_hi": 1.472,
 "sim_du": 0.0061,
 "sim_se": 0.0451,
 "sim_dwin": 0.0379,
@@ -12829,7 +12829,7 @@
 "original|Regent|Reflect": {
 "rel_sim": 1.049,
 "rel_lo": 0.353,
-"rel_hi": 1.745,
+"rel_hi": 1.744,
 "sim_du": 0.0035,
 "sim_se": 0.0689,
 "sim_dwin": 0.0379,
@@ -12857,8 +12857,8 @@
 "sim_chars": 1
 },
 "original|Regent|Royalties": {
-"rel_sim": 0.539,
-"rel_lo": 0.095,
+"rel_sim": 0.54,
+"rel_lo": 0.096,
 "rel_hi": 0.983,
 "sim_du": -0.0847,
 "sim_se": 0.044,
@@ -12889,7 +12889,7 @@
 "original|Regent|ShiningStrike": {
 "rel_sim": 1.481,
 "rel_lo": 0.808,
-"rel_hi": 2.154,
+"rel_hi": 2.153,
 "sim_du": 0.0873,
 "sim_se": 0.0666,
 "sim_dwin": 0.0985,
@@ -12917,9 +12917,9 @@
 "sim_chars": 1
 },
 "original|Regent|SolarStrike": {
-"rel_sim": 0.997,
-"rel_lo": 0.754,
-"rel_hi": 1.241,
+"rel_sim": 0.996,
+"rel_lo": 0.753,
+"rel_hi": 1.24,
 "sim_du": 0.0022,
 "sim_se": 0.0241,
 "sim_dwin": 0.0455,
@@ -12949,7 +12949,7 @@
 "original|Regent|Stardust": {
 "rel_sim": 0.749,
 "rel_lo": 0.341,
-"rel_hi": 1.158,
+"rel_hi": 1.157,
 "sim_du": -0.0547,
 "sim_se": 0.0404,
 "sim_dwin": 0.0,
@@ -13007,9 +13007,9 @@
 "sim_chars": 1
 },
 "original|Regent|TheSealedThrone": {
-"rel_sim": 0.938,
-"rel_lo": 0.114,
-"rel_hi": 1.762,
+"rel_sim": 0.937,
+"rel_lo": 0.113,
+"rel_hi": 1.761,
 "sim_du": -0.0121,
 "sim_se": 0.0816,
 "sim_dwin": 0.0303,
@@ -13039,7 +13039,7 @@
 "original|Regent|VoidForm": {
 "rel_sim": 1.01,
 "rel_lo": 0.626,
-"rel_hi": 1.395,
+"rel_hi": 1.394,
 "sim_du": 0.0067,
 "sim_se": 0.038,
 "sim_dwin": 0.0455,
@@ -13068,7 +13068,7 @@
 },
 "original|Regent|Alignment": {
 "rel_sim": 0.283,
-"rel_lo": -0.206,
+"rel_lo": -0.205,
 "rel_hi": 0.772,
 "sim_du": -0.1451,
 "sim_se": 0.0484,
@@ -13157,9 +13157,9 @@
 "sim_chars": 1
 },
 "original|Regent|CelestialMight": {
-"rel_sim": 1.104,
+"rel_sim": 1.103,
 "rel_lo": 0.754,
-"rel_hi": 1.453,
+"rel_hi": 1.452,
 "sim_du": 0.0228,
 "sim_se": 0.0346,
 "sim_dwin": 0.0455,
@@ -13187,9 +13187,9 @@
 "sim_chars": 1
 },
 "original|Regent|CloakOfStars": {
-"rel_sim": 0.831,
-"rel_lo": 0.428,
-"rel_hi": 1.233,
+"rel_sim": 0.83,
+"rel_lo": 0.427,
+"rel_hi": 1.232,
 "sim_du": -0.0301,
 "sim_se": 0.0399,
 "sim_dwin": 0.0076,
@@ -13218,8 +13218,8 @@
 },
 "original|Regent|CosmicIndifference": {
 "rel_sim": 0.809,
-"rel_lo": 0.515,
-"rel_hi": 1.104,
+"rel_lo": 0.514,
+"rel_hi": 1.103,
 "sim_du": -0.0343,
 "sim_se": 0.0291,
 "sim_dwin": 0.0076,
@@ -13247,9 +13247,9 @@
 "sim_chars": 1
 },
 "original|Regent|CrescentSpear": {
-"rel_sim": 0.821,
-"rel_lo": 0.393,
-"rel_hi": 1.249,
+"rel_sim": 0.82,
+"rel_lo": 0.392,
+"rel_hi": 1.248,
 "sim_du": -0.0321,
 "sim_se": 0.0424,
 "sim_dwin": 0.0076,
@@ -13277,7 +13277,7 @@
 "sim_chars": 1
 },
 "original|Regent|ForegoneConclusion": {
-"rel_sim": 0.631,
+"rel_sim": 0.632,
 "rel_lo": 0.277,
 "rel_hi": 0.986,
 "sim_du": -0.0668,
@@ -13398,7 +13398,7 @@
 },
 "original|Regent|Guards": {
 "rel_sim": 0.722,
-"rel_lo": 0.393,
+"rel_lo": 0.394,
 "rel_hi": 1.051,
 "sim_du": -0.0492,
 "sim_se": 0.0325,
@@ -13459,7 +13459,7 @@
 "original|Regent|KnockoutBlow": {
 "rel_sim": 1.408,
 "rel_lo": 0.877,
-"rel_hi": 1.939,
+"rel_hi": 1.938,
 "sim_du": 0.0732,
 "sim_se": 0.0525,
 "sim_dwin": 0.0833,
@@ -13517,8 +13517,8 @@
 "sim_chars": 1
 },
 "original|Regent|MonarchsGaze": {
-"rel_sim": 0.707,
-"rel_lo": 0.175,
+"rel_sim": 0.708,
+"rel_lo": 0.176,
 "rel_hi": 1.24,
 "sim_du": -0.0521,
 "sim_se": 0.0527,
@@ -13577,9 +13577,9 @@
 "sim_chars": 1
 },
 "original|Regent|PhotonCut": {
-"rel_sim": 0.777,
-"rel_lo": 0.621,
-"rel_hi": 0.933,
+"rel_sim": 0.776,
+"rel_lo": 0.62,
+"rel_hi": 0.932,
 "sim_du": -0.0406,
 "sim_se": 0.0154,
 "sim_dwin": 0.0076,
@@ -13667,7 +13667,7 @@
 "sim_chars": 1
 },
 "original|Regent|Resonance": {
-"rel_sim": 0.862,
+"rel_sim": 0.863,
 "rel_lo": 0.421,
 "rel_hi": 1.304,
 "sim_du": -0.0327,
@@ -13847,9 +13847,9 @@
 "sim_chars": 1
 },
 "original|Regent|Begone": {
-"rel_sim": 0.724,
+"rel_sim": 0.723,
 "rel_lo": 0.281,
-"rel_hi": 1.166,
+"rel_hi": 1.165,
 "sim_du": -0.051,
 "sim_se": 0.0438,
 "sim_dwin": -0.0076,
@@ -13967,9 +13967,9 @@
 "sim_chars": 1
 },
 "original|Regent|CollisionCourse": {
-"rel_sim": 1.349,
-"rel_lo": 0.992,
-"rel_hi": 1.707,
+"rel_sim": 1.348,
+"rel_lo": 0.991,
+"rel_hi": 1.706,
 "sim_du": 0.0705,
 "sim_se": 0.0354,
 "sim_dwin": 0.0682,
@@ -14027,9 +14027,9 @@
 "sim_chars": 1
 },
 "original|Regent|CrushUnder": {
-"rel_sim": 1.175,
-"rel_lo": 0.852,
-"rel_hi": 1.498,
+"rel_sim": 1.174,
+"rel_lo": 0.851,
+"rel_hi": 1.497,
 "sim_du": 0.0366,
 "sim_se": 0.032,
 "sim_dwin": 0.0606,
@@ -14117,9 +14117,9 @@
 "sim_chars": 1
 },
 "original|Regent|GatherLight": {
-"rel_sim": 1.052,
-"rel_lo": 0.657,
-"rel_hi": 1.447,
+"rel_sim": 1.051,
+"rel_lo": 0.656,
+"rel_hi": 1.446,
 "sim_du": 0.0128,
 "sim_se": 0.0391,
 "sim_dwin": 0.0455,
@@ -14147,9 +14147,9 @@
 "sim_chars": 1
 },
 "original|Regent|Glitterstream": {
-"rel_sim": 1.12,
+"rel_sim": 1.119,
 "rel_lo": 0.804,
-"rel_hi": 1.435,
+"rel_hi": 1.434,
 "sim_du": 0.0259,
 "sim_se": 0.0312,
 "sim_dwin": 0.0455,
@@ -14178,8 +14178,8 @@
 },
 "original|Regent|GuidingStar": {
 "rel_sim": 1.103,
-"rel_lo": 0.41,
-"rel_hi": 1.797,
+"rel_lo": 0.409,
+"rel_hi": 1.796,
 "sim_du": 0.0228,
 "sim_se": 0.0687,
 "sim_dwin": 0.0455,
@@ -14237,9 +14237,9 @@
 "sim_chars": 1
 },
 "original|Regent|HiddenCache": {
-"rel_sim": 0.87,
+"rel_sim": 0.869,
 "rel_lo": 0.449,
-"rel_hi": 1.29,
+"rel_hi": 1.289,
 "sim_du": -0.0226,
 "sim_se": 0.0416,
 "sim_dwin": 0.0303,
@@ -14299,7 +14299,7 @@
 "original|Regent|KinglyKick": {
 "rel_sim": 1.426,
 "rel_lo": 0.862,
-"rel_hi": 1.99,
+"rel_hi": 1.989,
 "sim_du": 0.0766,
 "sim_se": 0.0558,
 "sim_dwin": 0.0985,
@@ -14327,9 +14327,9 @@
 "sim_chars": 1
 },
 "original|Regent|KnowThyPlace": {
-"rel_sim": 1.249,
-"rel_lo": 0.762,
-"rel_hi": 1.735,
+"rel_sim": 1.248,
+"rel_lo": 0.761,
+"rel_hi": 1.734,
 "sim_du": 0.051,
 "sim_se": 0.0482,
 "sim_dwin": 0.0606,
@@ -14358,7 +14358,7 @@
 },
 "original|Regent|ManifestAuthority": {
 "rel_sim": 0.957,
-"rel_lo": 0.563,
+"rel_lo": 0.564,
 "rel_hi": 1.351,
 "sim_du": -0.0143,
 "sim_se": 0.039,
@@ -14478,7 +14478,7 @@
 },
 "original|Regent|Quasar": {
 "rel_sim": 0.565,
-"rel_lo": -0.079,
+"rel_lo": -0.078,
 "rel_hi": 1.209,
 "sim_du": -0.0904,
 "sim_se": 0.0638,
@@ -14507,9 +14507,9 @@
 "sim_chars": 1
 },
 "original|Regent|RefineBlade": {
-"rel_sim": 1.052,
-"rel_lo": 0.7,
-"rel_hi": 1.404,
+"rel_sim": 1.051,
+"rel_lo": 0.699,
+"rel_hi": 1.403,
 "sim_du": 0.0128,
 "sim_se": 0.0349,
 "sim_dwin": 0.0379,
@@ -14597,9 +14597,9 @@
 "sim_chars": 1
 },
 "original|Regent|SpoilsOfBattle": {
-"rel_sim": 0.873,
-"rel_lo": 0.38,
-"rel_hi": 1.366,
+"rel_sim": 0.872,
+"rel_lo": 0.379,
+"rel_hi": 1.365,
 "sim_du": -0.022,
 "sim_se": 0.0488,
 "sim_dwin": 0.0152,
@@ -14658,7 +14658,7 @@
 },
 "original|Regent|Terraforming": {
 "rel_sim": 0.868,
-"rel_lo": 0.631,
+"rel_lo": 0.632,
 "rel_hi": 1.105,
 "sim_du": -0.0316,
 "sim_se": 0.0234,
@@ -14689,7 +14689,7 @@
 "original|Regent|Tyranny": {
 "rel_sim": 1.381,
 "rel_lo": 1.027,
-"rel_hi": 1.735,
+"rel_hi": 1.734,
 "sim_du": 0.0786,
 "sim_se": 0.035,
 "sim_dwin": 0.0985,
@@ -14717,9 +14717,9 @@
 "sim_chars": 1
 },
 "original|Regent|WroughtInWar": {
-"rel_sim": 1.063,
-"rel_lo": 0.751,
-"rel_hi": 1.375,
+"rel_sim": 1.062,
+"rel_lo": 0.75,
+"rel_hi": 1.374,
 "sim_du": 0.0149,
 "sim_se": 0.0309,
 "sim_dwin": 0.0379,
@@ -14747,10 +14747,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|TraumaSharing": {
-"rel_sim": 0.563,
-"rel_lo": 0.013,
-"rel_hi": 1.114,
-"sim_du": -0.08,
+"rel_sim": 0.568,
+"rel_lo": 0.018,
+"rel_hi": 1.119,
+"sim_du": -0.0791,
 "sim_se": 0.0545,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -14777,10 +14777,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|AbsoluteCinema": {
-"rel_sim": 0.962,
-"rel_lo": 0.457,
-"rel_hi": 1.467,
-"sim_du": -0.0027,
+"rel_sim": 0.967,
+"rel_lo": 0.462,
+"rel_hi": 1.471,
+"sim_du": -0.0018,
 "sim_se": 0.05,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -14807,10 +14807,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|BodySlam": {
-"rel_sim": 0.887,
-"rel_lo": 0.315,
-"rel_hi": 1.46,
-"sim_du": -0.0191,
+"rel_sim": 0.891,
+"rel_lo": 0.319,
+"rel_hi": 1.464,
+"sim_du": -0.0182,
 "sim_se": 0.0567,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -14837,10 +14837,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|Clumsy": {
-"rel_sim": 1.11,
-"rel_lo": 0.861,
-"rel_hi": 1.358,
-"sim_du": 0.0239,
+"rel_sim": 1.113,
+"rel_lo": 0.865,
+"rel_hi": 1.362,
+"sim_du": 0.0249,
 "sim_se": 0.0246,
 "sim_dwin": 0.053,
 "sim_by": {
@@ -14867,10 +14867,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|MemorySharing": {
-"rel_sim": 0.956,
-"rel_lo": 0.076,
-"rel_hi": 1.836,
-"sim_du": -0.0086,
+"rel_sim": 0.96,
+"rel_lo": 0.08,
+"rel_hi": 1.84,
+"sim_du": -0.0077,
 "sim_se": 0.0872,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -14897,10 +14897,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|MovieNoise": {
-"rel_sim": 1.41,
-"rel_lo": 1.032,
-"rel_hi": 1.787,
-"sim_du": 0.0735,
+"rel_sim": 1.414,
+"rel_lo": 1.037,
+"rel_hi": 1.791,
+"sim_du": 0.0744,
 "sim_se": 0.0373,
 "sim_dwin": 0.0758,
 "sim_by": {
@@ -14927,10 +14927,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|Objection": {
-"rel_sim": 1.653,
-"rel_lo": 1.285,
-"rel_hi": 2.02,
-"sim_du": 0.1206,
+"rel_sim": 1.657,
+"rel_lo": 1.29,
+"rel_hi": 2.024,
+"sim_du": 0.1215,
 "sim_se": 0.0364,
 "sim_dwin": 0.0985,
 "sim_by": {
@@ -14957,10 +14957,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|PepperRamen": {
-"rel_sim": 1.104,
-"rel_lo": 0.593,
-"rel_hi": 1.615,
-"sim_du": 0.0141,
+"rel_sim": 1.108,
+"rel_lo": 0.597,
+"rel_hi": 1.619,
+"sim_du": 0.015,
 "sim_se": 0.0506,
 "sim_dwin": 0.0379,
 "sim_by": {
@@ -14987,10 +14987,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|UncleWriting": {
-"rel_sim": 1.272,
-"rel_lo": 0.786,
-"rel_hi": 1.758,
-"sim_du": 0.0576,
+"rel_sim": 1.277,
+"rel_lo": 0.791,
+"rel_hi": 1.763,
+"sim_du": 0.0585,
 "sim_se": 0.0481,
 "sim_dwin": 0.0606,
 "sim_by": {
@@ -15017,10 +15017,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|BombDefusalMaster": {
-"rel_sim": 1.3,
-"rel_lo": 0.772,
-"rel_hi": 1.828,
-"sim_du": 0.0523,
+"rel_sim": 1.305,
+"rel_lo": 0.777,
+"rel_hi": 1.832,
+"sim_du": 0.0532,
 "sim_se": 0.0523,
 "sim_dwin": 0.0606,
 "sim_by": {
@@ -15047,10 +15047,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|CabinetExpansion": {
-"rel_sim": 1.213,
-"rel_lo": 0.806,
-"rel_hi": 1.62,
-"sim_du": 0.046,
+"rel_sim": 1.218,
+"rel_lo": 0.811,
+"rel_hi": 1.624,
+"sim_du": 0.0469,
 "sim_se": 0.0403,
 "sim_dwin": 0.0682,
 "sim_by": {
@@ -15077,10 +15077,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|CutterKnife": {
-"rel_sim": 0.886,
-"rel_lo": 0.354,
-"rel_hi": 1.419,
-"sim_du": -0.0193,
+"rel_sim": 0.89,
+"rel_lo": 0.358,
+"rel_hi": 1.423,
+"sim_du": -0.0184,
 "sim_se": 0.0527,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -15107,10 +15107,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|HeartStopper": {
-"rel_sim": 0.868,
-"rel_lo": 0.326,
-"rel_hi": 1.41,
-"sim_du": -0.0316,
+"rel_sim": 0.873,
+"rel_lo": 0.331,
+"rel_hi": 1.414,
+"sim_du": -0.0307,
 "sim_se": 0.0537,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -15137,10 +15137,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|LuckTransfer": {
-"rel_sim": 0.983,
-"rel_lo": 0.505,
-"rel_hi": 1.46,
-"sim_du": 0.0013,
+"rel_sim": 0.987,
+"rel_lo": 0.51,
+"rel_hi": 1.464,
+"sim_du": 0.0022,
 "sim_se": 0.0473,
 "sim_dwin": 0.0455,
 "sim_by": {
@@ -15167,10 +15167,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|MindExpansion": {
-"rel_sim": 0.703,
-"rel_lo": 0.092,
-"rel_hi": 1.315,
-"sim_du": -0.0529,
+"rel_sim": 0.708,
+"rel_lo": 0.097,
+"rel_hi": 1.32,
+"sim_du": -0.0519,
 "sim_se": 0.0606,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -15197,10 +15197,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|MovieViewing": {
-"rel_sim": 1.341,
-"rel_lo": 0.909,
-"rel_hi": 1.774,
-"sim_du": 0.0602,
+"rel_sim": 1.346,
+"rel_lo": 0.913,
+"rel_hi": 1.778,
+"sim_du": 0.0611,
 "sim_se": 0.0428,
 "sim_dwin": 0.0682,
 "sim_by": {
@@ -15227,10 +15227,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|Sabotage": {
-"rel_sim": 1.606,
-"rel_lo": 1.289,
-"rel_hi": 1.923,
-"sim_du": 0.1203,
+"rel_sim": 1.61,
+"rel_lo": 1.293,
+"rel_hi": 1.927,
+"sim_du": 0.1213,
 "sim_se": 0.0314,
 "sim_dwin": 0.0909,
 "sim_by": {
@@ -15257,10 +15257,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|Slimification": {
-"rel_sim": 1.409,
-"rel_lo": 0.934,
-"rel_hi": 1.883,
-"sim_du": 0.084,
+"rel_sim": 1.413,
+"rel_lo": 0.939,
+"rel_hi": 1.887,
+"sim_du": 0.0849,
 "sim_se": 0.047,
 "sim_dwin": 0.0682,
 "sim_by": {
@@ -15287,10 +15287,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|WalkingMisfortune": {
-"rel_sim": 1.199,
-"rel_lo": 0.653,
-"rel_hi": 1.746,
-"sim_du": 0.0327,
+"rel_sim": 1.204,
+"rel_lo": 0.658,
+"rel_hi": 1.75,
+"sim_du": 0.0336,
 "sim_se": 0.0541,
 "sim_dwin": 0.0682,
 "sim_by": {
@@ -15317,10 +15317,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|BalancedNutrition": {
-"rel_sim": 0.823,
-"rel_lo": 0.168,
-"rel_hi": 1.478,
-"sim_du": -0.0297,
+"rel_sim": 0.828,
+"rel_lo": 0.173,
+"rel_hi": 1.483,
+"sim_du": -0.0287,
 "sim_se": 0.0649,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -15347,10 +15347,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|CleanUp": {
-"rel_sim": 0.678,
-"rel_lo": 0.229,
-"rel_hi": 1.126,
-"sim_du": -0.0686,
+"rel_sim": 0.682,
+"rel_lo": 0.234,
+"rel_hi": 1.131,
+"sim_du": -0.0677,
 "sim_se": 0.0444,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -15377,10 +15377,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|EvidenceLooting": {
-"rel_sim": 0.983,
-"rel_lo": 0.712,
-"rel_hi": 1.255,
-"sim_du": -0.0092,
+"rel_sim": 0.988,
+"rel_lo": 0.717,
+"rel_hi": 1.26,
+"sim_du": -0.0083,
 "sim_se": 0.0269,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -15407,10 +15407,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|Friendly": {
-"rel_sim": 1.996,
-"rel_lo": 1.457,
-"rel_hi": 2.535,
-"sim_du": 0.1979,
+"rel_sim": 2.0,
+"rel_lo": 1.461,
+"rel_hi": 2.539,
+"sim_du": 0.1988,
 "sim_se": 0.0534,
 "sim_dwin": 0.1136,
 "sim_by": {
@@ -15437,10 +15437,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|HitTweet": {
-"rel_sim": 1.667,
-"rel_lo": 1.136,
-"rel_hi": 2.198,
-"sim_du": 0.1342,
+"rel_sim": 1.672,
+"rel_lo": 1.141,
+"rel_hi": 2.203,
+"sim_du": 0.1351,
 "sim_se": 0.0526,
 "sim_dwin": 0.1061,
 "sim_by": {
@@ -15467,10 +15467,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|Makeup": {
-"rel_sim": 1.505,
-"rel_lo": 1.061,
-"rel_hi": 1.948,
-"sim_du": 0.0919,
+"rel_sim": 1.509,
+"rel_lo": 1.066,
+"rel_hi": 1.953,
+"sim_du": 0.0928,
 "sim_se": 0.0439,
 "sim_dwin": 0.0758,
 "sim_by": {
@@ -15497,10 +15497,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|MindOverload": {
-"rel_sim": 0.848,
-"rel_lo": 0.352,
-"rel_hi": 1.344,
-"sim_du": -0.0248,
+"rel_sim": 0.853,
+"rel_lo": 0.357,
+"rel_hi": 1.348,
+"sim_du": -0.0239,
 "sim_se": 0.0491,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -15527,10 +15527,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|NarehateFeeding": {
-"rel_sim": 1.452,
-"rel_lo": 0.777,
-"rel_hi": 2.127,
-"sim_du": 0.0904,
+"rel_sim": 1.456,
+"rel_lo": 0.781,
+"rel_hi": 2.131,
+"sim_du": 0.0913,
 "sim_se": 0.0668,
 "sim_dwin": 0.0682,
 "sim_by": {
@@ -15557,10 +15557,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|Peacemaker": {
-"rel_sim": 0.911,
-"rel_lo": 0.523,
-"rel_hi": 1.3,
-"sim_du": -0.0232,
+"rel_sim": 0.916,
+"rel_lo": 0.527,
+"rel_hi": 1.305,
+"sim_du": -0.0223,
 "sim_se": 0.0385,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -15587,10 +15587,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|PrisonMeal": {
-"rel_sim": 0.891,
-"rel_lo": 0.352,
-"rel_hi": 1.429,
-"sim_du": -0.0185,
+"rel_sim": 0.895,
+"rel_lo": 0.356,
+"rel_hi": 1.433,
+"sim_du": -0.0176,
 "sim_se": 0.0533,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -15617,10 +15617,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|SnsExchange": {
-"rel_sim": 0.771,
-"rel_lo": 0.463,
-"rel_hi": 1.078,
-"sim_du": -0.0505,
+"rel_sim": 0.775,
+"rel_lo": 0.468,
+"rel_hi": 1.083,
+"sim_du": -0.0496,
 "sim_se": 0.0305,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -15647,10 +15647,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|AccUhEartsIndictment": {
-"rel_sim": 0.796,
-"rel_lo": 0.559,
-"rel_hi": 1.032,
-"sim_du": -0.035,
+"rel_sim": 0.801,
+"rel_lo": 0.564,
+"rel_hi": 1.037,
+"sim_du": -0.034,
 "sim_se": 0.0234,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -15677,10 +15677,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|BookBite": {
-"rel_sim": 1.253,
-"rel_lo": 0.804,
-"rel_hi": 1.702,
-"sim_du": 0.0517,
+"rel_sim": 1.257,
+"rel_lo": 0.808,
+"rel_hi": 1.706,
+"sim_du": 0.0527,
 "sim_se": 0.0445,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -15707,10 +15707,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|DArime": {
-"rel_sim": 0.713,
-"rel_lo": 0.195,
-"rel_hi": 1.231,
-"sim_du": -0.051,
+"rel_sim": 0.718,
+"rel_lo": 0.2,
+"rel_hi": 1.236,
+"sim_du": -0.05,
 "sim_se": 0.0513,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -15737,10 +15737,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|Deliberation": {
-"rel_sim": 0.702,
-"rel_lo": 0.25,
-"rel_hi": 1.155,
-"sim_du": -0.0637,
+"rel_sim": 0.708,
+"rel_lo": 0.255,
+"rel_hi": 1.16,
+"sim_du": -0.0627,
 "sim_se": 0.0448,
 "sim_dwin": -0.0606,
 "sim_by": {
@@ -15767,10 +15767,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|EndlessEvidence": {
-"rel_sim": 0.555,
-"rel_lo": 0.207,
-"rel_hi": 0.904,
-"sim_du": -0.0923,
+"rel_sim": 0.56,
+"rel_lo": 0.212,
+"rel_hi": 0.909,
+"sim_du": -0.0913,
 "sim_se": 0.0345,
 "sim_dwin": -0.0606,
 "sim_by": {
@@ -15797,10 +15797,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|ExhaustiveMethod": {
-"rel_sim": 1.031,
-"rel_lo": 0.539,
-"rel_hi": 1.523,
-"sim_du": -0.0,
+"rel_sim": 1.036,
+"rel_lo": 0.544,
+"rel_hi": 1.528,
+"sim_du": 0.001,
 "sim_se": 0.0487,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -15827,10 +15827,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|JointInvestigation": {
-"rel_sim": 0.667,
-"rel_lo": 0.165,
-"rel_hi": 1.169,
-"sim_du": -0.06,
+"rel_sim": 0.672,
+"rel_lo": 0.17,
+"rel_hi": 1.174,
+"sim_du": -0.059,
 "sim_se": 0.0497,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -15857,10 +15857,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|MagicToKillTheWitch": {
-"rel_sim": 0.712,
-"rel_lo": 0.273,
-"rel_hi": 1.151,
-"sim_du": -0.056,
+"rel_sim": 0.716,
+"rel_lo": 0.277,
+"rel_hi": 1.156,
+"sim_du": -0.055,
 "sim_se": 0.0435,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -15887,10 +15887,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|Question": {
-"rel_sim": 1.118,
-"rel_lo": 0.674,
-"rel_hi": 1.562,
-"sim_du": 0.0255,
+"rel_sim": 1.122,
+"rel_lo": 0.678,
+"rel_hi": 1.566,
+"sim_du": 0.0265,
 "sim_se": 0.044,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -15917,10 +15917,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|RequestRetrial": {
-"rel_sim": 0.743,
-"rel_lo": 0.118,
-"rel_hi": 1.368,
-"sim_du": -0.0451,
+"rel_sim": 0.748,
+"rel_lo": 0.124,
+"rel_hi": 1.373,
+"sim_du": -0.0441,
 "sim_se": 0.0619,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -15947,10 +15947,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|Sophistry": {
-"rel_sim": 1.079,
-"rel_lo": 0.472,
-"rel_hi": 1.685,
-"sim_du": 0.018,
+"rel_sim": 1.083,
+"rel_lo": 0.477,
+"rel_hi": 1.689,
+"sim_du": 0.019,
 "sim_se": 0.06,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -15977,10 +15977,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|SuspiciousIWasntInvited": {
-"rel_sim": 1.469,
-"rel_lo": 0.904,
-"rel_hi": 2.033,
-"sim_du": 0.085,
+"rel_sim": 1.474,
+"rel_lo": 0.909,
+"rel_hi": 2.038,
+"sim_du": 0.086,
 "sim_se": 0.0559,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -16007,10 +16007,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|WitchHammer": {
-"rel_sim": 0.788,
-"rel_lo": 0.252,
-"rel_hi": 1.325,
-"sim_du": -0.0364,
+"rel_sim": 0.794,
+"rel_lo": 0.257,
+"rel_hi": 1.33,
+"sim_du": -0.0354,
 "sim_se": 0.0531,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -16037,10 +16037,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|EnoughRedTape": {
-"rel_sim": 1.142,
-"rel_lo": 0.749,
-"rel_hi": 1.535,
-"sim_du": 0.0215,
+"rel_sim": 1.147,
+"rel_lo": 0.754,
+"rel_hi": 1.54,
+"sim_du": 0.0225,
 "sim_se": 0.0389,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -16067,10 +16067,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|Fever": {
-"rel_sim": 0.924,
-"rel_lo": 0.365,
-"rel_hi": 1.483,
-"sim_du": -0.012,
+"rel_sim": 0.929,
+"rel_lo": 0.37,
+"rel_hi": 1.487,
+"sim_du": -0.011,
 "sim_se": 0.0553,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -16097,10 +16097,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|Gluttony": {
-"rel_sim": 0.758,
-"rel_lo": 0.228,
-"rel_hi": 1.287,
-"sim_du": -0.0423,
+"rel_sim": 0.763,
+"rel_lo": 0.234,
+"rel_hi": 1.292,
+"sim_du": -0.0413,
 "sim_se": 0.0524,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -16127,10 +16127,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|InformationNetwork": {
-"rel_sim": 1.284,
-"rel_lo": 0.776,
-"rel_hi": 1.793,
-"sim_du": 0.0598,
+"rel_sim": 1.289,
+"rel_lo": 0.781,
+"rel_hi": 1.797,
+"sim_du": 0.0608,
 "sim_se": 0.0503,
 "sim_dwin": 0.0455,
 "sim_by": {
@@ -16157,10 +16157,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|JudgmentHour": {
-"rel_sim": 0.609,
-"rel_lo": 0.284,
-"rel_hi": 0.933,
-"sim_du": -0.0712,
+"rel_sim": 0.614,
+"rel_lo": 0.29,
+"rel_hi": 0.938,
+"sim_du": -0.0702,
 "sim_se": 0.0321,
 "sim_dwin": -0.053,
 "sim_by": {
@@ -16187,10 +16187,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|NanokaIsARobot": {
-"rel_sim": 1.175,
-"rel_lo": 0.654,
-"rel_hi": 1.695,
-"sim_du": 0.0279,
+"rel_sim": 1.18,
+"rel_lo": 0.66,
+"rel_hi": 1.7,
+"sim_du": 0.0289,
 "sim_se": 0.0515,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -16217,10 +16217,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|ScorchingMedicineBottle": {
-"rel_sim": 1.59,
-"rel_lo": 1.115,
-"rel_hi": 2.065,
-"sim_du": 0.1084,
+"rel_sim": 1.595,
+"rel_lo": 1.12,
+"rel_hi": 2.07,
+"sim_du": 0.1094,
 "sim_se": 0.047,
 "sim_dwin": 0.0606,
 "sim_by": {
@@ -16247,10 +16247,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|Strangle": {
-"rel_sim": 1.015,
-"rel_lo": 0.397,
-"rel_hi": 1.634,
-"sim_du": 0.0056,
+"rel_sim": 1.019,
+"rel_lo": 0.401,
+"rel_hi": 1.638,
+"sim_du": 0.0066,
 "sim_se": 0.0612,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -16277,10 +16277,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|TurnADeafEar": {
-"rel_sim": 1.358,
-"rel_lo": 0.695,
-"rel_hi": 2.021,
-"sim_du": 0.0722,
+"rel_sim": 1.362,
+"rel_lo": 0.7,
+"rel_hi": 2.025,
+"sim_du": 0.0732,
 "sim_se": 0.0656,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -16307,10 +16307,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|WitchIslandTreasureMap": {
-"rel_sim": 1.032,
-"rel_lo": 0.582,
-"rel_hi": 1.481,
-"sim_du": 0.0108,
+"rel_sim": 1.037,
+"rel_lo": 0.588,
+"rel_hi": 1.486,
+"sim_du": 0.0118,
 "sim_se": 0.0445,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -16337,10 +16337,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|BestFriendsGroup": {
-"rel_sim": 1.464,
-"rel_lo": 1.158,
-"rel_hi": 1.769,
-"sim_du": 0.084,
+"rel_sim": 1.469,
+"rel_lo": 1.163,
+"rel_hi": 1.774,
+"sim_du": 0.085,
 "sim_se": 0.0302,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -16367,10 +16367,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|DeductionAfterDinner": {
-"rel_sim": 0.695,
-"rel_lo": 0.442,
-"rel_hi": 0.947,
-"sim_du": -0.0653,
+"rel_sim": 0.7,
+"rel_lo": 0.447,
+"rel_hi": 0.952,
+"sim_du": -0.0643,
 "sim_se": 0.025,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -16397,10 +16397,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|EvidenceStrike": {
-"rel_sim": 1.578,
-"rel_lo": 0.905,
-"rel_hi": 2.251,
-"sim_du": 0.1148,
+"rel_sim": 1.582,
+"rel_lo": 0.909,
+"rel_hi": 2.255,
+"sim_du": 0.1158,
 "sim_se": 0.0667,
 "sim_dwin": 0.0379,
 "sim_by": {
@@ -16427,10 +16427,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|Flop": {
-"rel_sim": 1.525,
-"rel_lo": 1.319,
-"rel_hi": 1.732,
-"sim_du": 0.1046,
+"rel_sim": 1.53,
+"rel_lo": 1.323,
+"rel_hi": 1.736,
+"sim_du": 0.1056,
 "sim_se": 0.0204,
 "sim_dwin": 0.0379,
 "sim_by": {
@@ -16457,10 +16457,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|LaVIBavellabion": {
-"rel_sim": 0.574,
-"rel_lo": 0.274,
-"rel_hi": 0.873,
-"sim_du": -0.078,
+"rel_sim": 0.579,
+"rel_lo": 0.279,
+"rel_hi": 0.879,
+"sim_du": -0.077,
 "sim_se": 0.0297,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -16487,10 +16487,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|Omurice": {
-"rel_sim": 1.404,
-"rel_lo": 1.07,
-"rel_hi": 1.738,
-"sim_du": 0.083,
+"rel_sim": 1.409,
+"rel_lo": 1.075,
+"rel_hi": 1.742,
+"sim_du": 0.084,
 "sim_se": 0.0331,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -16517,10 +16517,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|PsychicPhotograph": {
-"rel_sim": 1.192,
-"rel_lo": 0.632,
-"rel_hi": 1.752,
-"sim_du": 0.042,
+"rel_sim": 1.197,
+"rel_lo": 0.637,
+"rel_hi": 1.757,
+"sim_du": 0.043,
 "sim_se": 0.0554,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -16547,10 +16547,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|Rebuttal": {
-"rel_sim": 1.052,
-"rel_lo": 0.806,
-"rel_hi": 1.298,
-"sim_du": 0.0128,
+"rel_sim": 1.056,
+"rel_lo": 0.81,
+"rel_hi": 1.302,
+"sim_du": 0.0138,
 "sim_se": 0.0244,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -16577,10 +16577,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|SillyLittleDog": {
-"rel_sim": 0.933,
-"rel_lo": 0.671,
-"rel_hi": 1.194,
-"sim_du": -0.0191,
+"rel_sim": 0.938,
+"rel_lo": 0.677,
+"rel_hi": 1.199,
+"sim_du": -0.0181,
 "sim_se": 0.0259,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -16607,10 +16607,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|SmokeOutEvidence": {
-"rel_sim": 0.542,
-"rel_lo": 0.183,
-"rel_hi": 0.902,
-"sim_du": -0.0948,
+"rel_sim": 0.548,
+"rel_lo": 0.188,
+"rel_hi": 0.907,
+"sim_du": -0.0938,
 "sim_se": 0.0356,
 "sim_dwin": -0.0758,
 "sim_by": {
@@ -16637,10 +16637,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|ValentineGift": {
-"rel_sim": 0.779,
-"rel_lo": 0.342,
-"rel_hi": 1.215,
-"sim_du": -0.0382,
+"rel_sim": 0.784,
+"rel_lo": 0.348,
+"rel_hi": 1.22,
+"sim_du": -0.0372,
 "sim_se": 0.0432,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -16667,10 +16667,10 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|WhatIsEmasMagic": {
-"rel_sim": 1.385,
-"rel_lo": 0.987,
-"rel_hi": 1.783,
-"sim_du": 0.0687,
+"rel_sim": 1.39,
+"rel_lo": 0.993,
+"rel_hi": 1.788,
+"sim_du": 0.0697,
 "sim_se": 0.0394,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -16697,10 +16697,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|Clairvoyance": {
-"rel_sim": 0.935,
-"rel_lo": 0.619,
-"rel_hi": 1.251,
-"sim_du": -0.0127,
+"rel_sim": 0.937,
+"rel_lo": 0.621,
+"rel_hi": 1.254,
+"sim_du": -0.0121,
 "sim_se": 0.0313,
 "sim_dwin": 0.0379,
 "sim_by": {
@@ -16727,10 +16727,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CutieCatsShoes": {
-"rel_sim": 0.761,
-"rel_lo": 0.136,
-"rel_hi": 1.385,
-"sim_du": -0.0418,
+"rel_sim": 0.764,
+"rel_lo": 0.139,
+"rel_hi": 1.389,
+"sim_du": -0.0411,
 "sim_se": 0.0619,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -16757,10 +16757,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CybercatShoes": {
-"rel_sim": 1.004,
-"rel_lo": 0.367,
-"rel_hi": 1.64,
-"sim_du": -0.0053,
+"rel_sim": 1.007,
+"rel_lo": 0.371,
+"rel_hi": 1.644,
+"sim_du": -0.0046,
 "sim_se": 0.063,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -16787,10 +16787,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|EscapeWitchIsland": {
-"rel_sim": 0.64,
-"rel_lo": 0.339,
-"rel_hi": 0.94,
-"sim_du": -0.0653,
+"rel_sim": 0.643,
+"rel_lo": 0.343,
+"rel_hi": 0.943,
+"sim_du": -0.0646,
 "sim_se": 0.0297,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -16817,10 +16817,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|LucidDream": {
-"rel_sim": 1.293,
-"rel_lo": 0.88,
-"rel_hi": 1.706,
-"sim_du": 0.0509,
+"rel_sim": 1.297,
+"rel_lo": 0.883,
+"rel_hi": 1.71,
+"sim_du": 0.0516,
 "sim_se": 0.0409,
 "sim_dwin": 0.0833,
 "sim_by": {
@@ -16847,10 +16847,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|MysteriousCatShoes": {
-"rel_sim": 1.008,
-"rel_lo": 0.586,
-"rel_hi": 1.429,
-"sim_du": -0.0045,
+"rel_sim": 1.011,
+"rel_lo": 0.59,
+"rel_hi": 1.432,
+"sim_du": -0.0039,
 "sim_se": 0.0417,
 "sim_dwin": 0.0455,
 "sim_by": {
@@ -16877,10 +16877,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|OnlineShopping": {
-"rel_sim": 1.293,
-"rel_lo": 0.945,
-"rel_hi": 1.641,
-"sim_du": 0.0509,
+"rel_sim": 1.297,
+"rel_lo": 0.949,
+"rel_hi": 1.644,
+"sim_du": 0.0516,
 "sim_se": 0.0345,
 "sim_dwin": 0.0833,
 "sim_by": {
@@ -16907,10 +16907,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|PunkCatHeadwear": {
-"rel_sim": -0.54,
-"rel_lo": -1.145,
-"rel_hi": 0.065,
-"sim_du": -0.3048,
+"rel_sim": -0.536,
+"rel_lo": -1.14,
+"rel_hi": 0.069,
+"sim_du": -0.3041,
 "sim_se": 0.0599,
 "sim_dwin": -0.1742,
 "sim_by": {
@@ -16937,10 +16937,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|PunkCatTop": {
-"rel_sim": 1.957,
-"rel_lo": 1.537,
-"rel_hi": 2.378,
-"sim_du": 0.1904,
+"rel_sim": 1.96,
+"rel_lo": 1.54,
+"rel_hi": 2.381,
+"sim_du": 0.1911,
 "sim_se": 0.0416,
 "sim_dwin": 0.1591,
 "sim_by": {
@@ -16967,10 +16967,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|ShowerStream": {
-"rel_sim": 1.587,
-"rel_lo": 1.047,
-"rel_hi": 2.126,
-"sim_du": 0.1078,
+"rel_sim": 1.59,
+"rel_lo": 1.05,
+"rel_hi": 2.13,
+"sim_du": 0.1085,
 "sim_se": 0.0534,
 "sim_dwin": 0.1061,
 "sim_by": {
@@ -16997,10 +16997,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|SlayTheSpireIi": {
-"rel_sim": 0.661,
-"rel_lo": 0.263,
-"rel_hi": 1.059,
-"sim_du": -0.0611,
+"rel_sim": 0.665,
+"rel_lo": 0.267,
+"rel_hi": 1.062,
+"sim_du": -0.0604,
 "sim_se": 0.0394,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -17027,10 +17027,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|TalkTrash": {
-"rel_sim": 1.349,
-"rel_lo": 0.93,
-"rel_hi": 1.767,
-"sim_du": 0.0616,
+"rel_sim": 1.352,
+"rel_lo": 0.934,
+"rel_hi": 1.77,
+"sim_du": 0.0623,
 "sim_se": 0.0414,
 "sim_dwin": 0.0833,
 "sim_by": {
@@ -17057,10 +17057,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|TurnDefenseToOffense": {
-"rel_sim": 0.717,
-"rel_lo": 0.404,
-"rel_hi": 1.029,
-"sim_du": -0.061,
+"rel_sim": 0.72,
+"rel_lo": 0.408,
+"rel_hi": 1.033,
+"sim_du": -0.0603,
 "sim_se": 0.0309,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -17087,10 +17087,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CutieCatsHeadwear": {
-"rel_sim": 0.736,
-"rel_lo": 0.559,
-"rel_hi": 0.912,
-"sim_du": -0.0573,
+"rel_sim": 0.739,
+"rel_lo": 0.563,
+"rel_hi": 0.915,
+"sim_du": -0.0566,
 "sim_se": 0.0174,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -17117,10 +17117,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CutieCatsTop": {
-"rel_sim": 1.157,
-"rel_lo": 0.824,
-"rel_hi": 1.489,
-"sim_du": 0.0331,
+"rel_sim": 1.159,
+"rel_lo": 0.827,
+"rel_hi": 1.492,
+"sim_du": 0.0338,
 "sim_se": 0.0329,
 "sim_dwin": 0.0682,
 "sim_by": {
@@ -17147,10 +17147,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CybercatSkirt": {
-"rel_sim": 0.813,
-"rel_lo": 0.285,
-"rel_hi": 1.341,
-"sim_du": -0.0336,
+"rel_sim": 0.816,
+"rel_lo": 0.288,
+"rel_hi": 1.343,
+"sim_du": -0.0329,
 "sim_se": 0.0523,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -17177,10 +17177,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|FanService": {
-"rel_sim": 0.791,
-"rel_lo": 0.421,
-"rel_hi": 1.161,
-"sim_du": -0.0358,
+"rel_sim": 0.795,
+"rel_lo": 0.424,
+"rel_hi": 1.165,
+"sim_du": -0.0352,
 "sim_se": 0.0367,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -17207,10 +17207,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|InfiniteMirror": {
-"rel_sim": 0.945,
-"rel_lo": 0.489,
-"rel_hi": 1.401,
-"sim_du": -0.0166,
+"rel_sim": 0.949,
+"rel_lo": 0.493,
+"rel_hi": 1.405,
+"sim_du": -0.016,
 "sim_se": 0.0452,
 "sim_dwin": 0.0455,
 "sim_by": {
@@ -17237,10 +17237,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|IWantToPlayAGame": {
-"rel_sim": 1.404,
-"rel_lo": 0.816,
-"rel_hi": 1.992,
-"sim_du": 0.0831,
+"rel_sim": 1.407,
+"rel_lo": 0.819,
+"rel_hi": 1.996,
+"sim_du": 0.0838,
 "sim_se": 0.0583,
 "sim_dwin": 0.0909,
 "sim_by": {
@@ -17267,10 +17267,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|MysteriousCatHeadwear": {
-"rel_sim": 0.716,
-"rel_lo": 0.299,
-"rel_hi": 1.132,
-"sim_du": -0.0525,
+"rel_sim": 0.718,
+"rel_lo": 0.302,
+"rel_hi": 1.135,
+"sim_du": -0.0518,
 "sim_se": 0.0413,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -17297,10 +17297,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|MysteriousCatTop": {
-"rel_sim": 1.08,
-"rel_lo": 0.528,
-"rel_hi": 1.631,
-"sim_du": 0.0095,
+"rel_sim": 1.083,
+"rel_lo": 0.532,
+"rel_hi": 1.635,
+"sim_du": 0.0102,
 "sim_se": 0.0546,
 "sim_dwin": 0.0455,
 "sim_by": {
@@ -17327,10 +17327,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|PunkCatShoes": {
-"rel_sim": 1.251,
-"rel_lo": 0.848,
-"rel_hi": 1.654,
-"sim_du": 0.0514,
+"rel_sim": 1.254,
+"rel_lo": 0.851,
+"rel_hi": 1.656,
+"sim_du": 0.0521,
 "sim_se": 0.0399,
 "sim_dwin": 0.0758,
 "sim_by": {
@@ -17357,10 +17357,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|ThanksForTheTip": {
-"rel_sim": 0.814,
-"rel_lo": 0.378,
-"rel_hi": 1.249,
-"sim_du": -0.0422,
+"rel_sim": 0.817,
+"rel_lo": 0.382,
+"rel_hi": 1.252,
+"sim_du": -0.0415,
 "sim_se": 0.0431,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -17387,10 +17387,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|WithoutThinking": {
-"rel_sim": 0.736,
-"rel_lo": 0.371,
-"rel_hi": 1.1,
-"sim_du": -0.0486,
+"rel_sim": 0.738,
+"rel_lo": 0.374,
+"rel_hi": 1.103,
+"sim_du": -0.0479,
 "sim_se": 0.0361,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -17417,10 +17417,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CutieCatsPants": {
-"rel_sim": 1.124,
-"rel_lo": 0.952,
-"rel_hi": 1.297,
-"sim_du": 0.0181,
+"rel_sim": 1.127,
+"rel_lo": 0.955,
+"rel_hi": 1.3,
+"sim_du": 0.0187,
 "sim_se": 0.0171,
 "sim_dwin": 0.0606,
 "sim_by": {
@@ -17447,10 +17447,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CybercatHeadwear": {
-"rel_sim": -0.091,
-"rel_lo": -0.637,
-"rel_hi": 0.454,
-"sim_du": -0.2071,
+"rel_sim": -0.087,
+"rel_lo": -0.633,
+"rel_hi": 0.458,
+"sim_du": -0.2064,
 "sim_se": 0.054,
 "sim_dwin": -0.0985,
 "sim_by": {
@@ -17477,10 +17477,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CybercatTop": {
-"rel_sim": 2.664,
-"rel_lo": 2.088,
-"rel_hi": 3.241,
-"sim_du": 0.3169,
+"rel_sim": 2.667,
+"rel_lo": 2.091,
+"rel_hi": 3.243,
+"sim_du": 0.3176,
 "sim_se": 0.0571,
 "sim_dwin": 0.2348,
 "sim_by": {
@@ -17507,10 +17507,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|FlameBait": {
-"rel_sim": 1.071,
-"rel_lo": 0.535,
-"rel_hi": 1.608,
-"sim_du": 0.0166,
+"rel_sim": 1.074,
+"rel_lo": 0.538,
+"rel_hi": 1.61,
+"sim_du": 0.0172,
 "sim_se": 0.0531,
 "sim_dwin": 0.053,
 "sim_by": {
@@ -17537,10 +17537,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|IGuessIHaveNoChoice": {
-"rel_sim": 0.842,
-"rel_lo": 0.471,
-"rel_hi": 1.213,
-"sim_du": -0.0367,
+"rel_sim": 0.845,
+"rel_lo": 0.474,
+"rel_hi": 1.216,
+"sim_du": -0.0361,
 "sim_se": 0.0367,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -17567,10 +17567,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|InmuKing": {
-"rel_sim": 1.452,
-"rel_lo": 1.025,
-"rel_hi": 1.878,
-"sim_du": 0.0923,
+"rel_sim": 1.455,
+"rel_lo": 1.029,
+"rel_hi": 1.881,
+"sim_du": 0.093,
 "sim_se": 0.0422,
 "sim_dwin": 0.1061,
 "sim_by": {
@@ -17597,10 +17597,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|LetsPlayHideAndSeek": {
-"rel_sim": 0.838,
-"rel_lo": 0.523,
-"rel_hi": 1.153,
-"sim_du": -0.0267,
+"rel_sim": 0.841,
+"rel_lo": 0.527,
+"rel_hi": 1.156,
+"sim_du": -0.0261,
 "sim_se": 0.0311,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -17627,10 +17627,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|MysteriousCatPants": {
-"rel_sim": 1.509,
-"rel_lo": 1.117,
-"rel_hi": 1.901,
-"sim_du": 0.1034,
+"rel_sim": 1.512,
+"rel_lo": 1.12,
+"rel_hi": 1.904,
+"sim_du": 0.1041,
 "sim_se": 0.0388,
 "sim_dwin": 0.1061,
 "sim_by": {
@@ -17657,10 +17657,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|OnAir": {
-"rel_sim": 1.185,
-"rel_lo": 0.856,
-"rel_hi": 1.514,
-"sim_du": 0.0387,
+"rel_sim": 1.188,
+"rel_lo": 0.859,
+"rel_hi": 1.517,
+"sim_du": 0.0393,
 "sim_se": 0.0326,
 "sim_dwin": 0.0682,
 "sim_by": {
@@ -17687,10 +17687,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|PunkCatSkirt": {
-"rel_sim": 1.442,
-"rel_lo": 1.169,
-"rel_hi": 1.715,
-"sim_du": 0.0798,
+"rel_sim": 1.445,
+"rel_lo": 1.173,
+"rel_hi": 1.718,
+"sim_du": 0.0805,
 "sim_se": 0.027,
 "sim_dwin": 0.0833,
 "sim_by": {
@@ -17717,10 +17717,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|SharpTongue": {
-"rel_sim": 1.409,
-"rel_lo": 0.71,
-"rel_hi": 2.108,
-"sim_du": 0.0734,
+"rel_sim": 1.412,
+"rel_lo": 0.713,
+"rel_hi": 2.111,
+"sim_du": 0.074,
 "sim_se": 0.0692,
 "sim_dwin": 0.0833,
 "sim_by": {
@@ -17747,10 +17747,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|SimultaneousViewing": {
-"rel_sim": 0.866,
-"rel_lo": 0.362,
-"rel_hi": 1.37,
-"sim_du": -0.0213,
+"rel_sim": 0.869,
+"rel_lo": 0.366,
+"rel_hi": 1.373,
+"sim_du": -0.0207,
 "sim_se": 0.0499,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -17777,10 +17777,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|TreeHollow": {
-"rel_sim": 1.679,
-"rel_lo": 1.009,
-"rel_hi": 2.35,
-"sim_du": 0.1365,
+"rel_sim": 1.683,
+"rel_lo": 1.012,
+"rel_hi": 2.353,
+"sim_du": 0.1372,
 "sim_se": 0.0664,
 "sim_dwin": 0.1364,
 "sim_by": {
@@ -17807,9 +17807,9 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|BurnCap": {
-"rel_sim": 1.36,
-"rel_lo": 0.937,
-"rel_hi": 1.784,
+"rel_sim": 1.359,
+"rel_lo": 0.936,
+"rel_hi": 1.783,
 "sim_du": 0.0726,
 "sim_se": 0.0419,
 "sim_dwin": -0.0076,
@@ -17837,9 +17837,9 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|CounterViolence": {
-"rel_sim": 1.414,
-"rel_lo": 0.974,
-"rel_hi": 1.855,
+"rel_sim": 1.413,
+"rel_lo": 0.973,
+"rel_hi": 1.854,
 "sim_du": 0.0831,
 "sim_se": 0.0436,
 "sim_dwin": -0.0076,
@@ -17928,8 +17928,8 @@
 },
 "mod|ShitoAlisa|FireSword": {
 "rel_sim": 1.339,
-"rel_lo": 1.037,
-"rel_hi": 1.642,
+"rel_lo": 1.036,
+"rel_hi": 1.641,
 "sim_du": 0.0686,
 "sim_se": 0.03,
 "sim_dwin": 0.0076,
@@ -18018,7 +18018,7 @@
 },
 "mod|ShitoAlisa|ThisIsFine": {
 "rel_sim": 1.695,
-"rel_lo": 1.147,
+"rel_lo": 1.146,
 "rel_hi": 2.243,
 "sim_du": 0.1395,
 "sim_se": 0.0543,
@@ -18047,9 +18047,9 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|FireJudgementCourt": {
-"rel_sim": 1.578,
-"rel_lo": 1.161,
-"rel_hi": 1.995,
+"rel_sim": 1.577,
+"rel_lo": 1.16,
+"rel_hi": 1.993,
 "sim_du": 0.112,
 "sim_se": 0.0413,
 "sim_dwin": 0.0455,
@@ -18078,7 +18078,7 @@
 },
 "mod|ShitoAlisa|FireTornado": {
 "rel_sim": 0.879,
-"rel_lo": 0.604,
+"rel_lo": 0.605,
 "rel_hi": 1.154,
 "sim_du": -0.0294,
 "sim_se": 0.0272,
@@ -18108,7 +18108,7 @@
 },
 "mod|ShitoAlisa|LoveFlame": {
 "rel_sim": 0.46,
-"rel_lo": 0.182,
+"rel_lo": 0.183,
 "rel_hi": 0.738,
 "sim_du": -0.1107,
 "sim_se": 0.0275,
@@ -18137,8 +18137,8 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|ScaldingTouch": {
-"rel_sim": 0.734,
-"rel_lo": 0.304,
+"rel_sim": 0.735,
+"rel_lo": 0.305,
 "rel_hi": 1.165,
 "sim_du": -0.0468,
 "sim_se": 0.0426,
@@ -18197,9 +18197,9 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|Flaming": {
-"rel_sim": 1.563,
+"rel_sim": 1.562,
 "rel_lo": 1.145,
-"rel_hi": 1.98,
+"rel_hi": 1.979,
 "sim_du": 0.1032,
 "sim_se": 0.0413,
 "sim_dwin": 0.0152,
@@ -18227,7 +18227,7 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|MagicianRed": {
-"rel_sim": 0.726,
+"rel_sim": 0.727,
 "rel_lo": 0.373,
 "rel_hi": 1.08,
 "sim_du": -0.0591,
@@ -18259,7 +18259,7 @@
 "mod|ShitoAlisa|Scorching": {
 "rel_sim": 1.998,
 "rel_lo": 1.555,
-"rel_hi": 2.441,
+"rel_hi": 2.44,
 "sim_du": 0.1876,
 "sim_se": 0.0439,
 "sim_dwin": 0.0682,
@@ -18289,7 +18289,7 @@
 "mod|ShitoAlisa|SnakeFire": {
 "rel_sim": 1.123,
 "rel_lo": 0.554,
-"rel_hi": 1.693,
+"rel_hi": 1.692,
 "sim_du": 0.0267,
 "sim_se": 0.0564,
 "sim_dwin": -0.0152,
@@ -18377,10 +18377,10 @@
 "sim_chars": 1
 },
 "original|Silent|Abrasive": {
-"rel_sim": 1.003,
-"rel_lo": 0.785,
-"rel_hi": 1.22,
-"sim_du": 0.0052,
+"rel_sim": 1.005,
+"rel_lo": 0.788,
+"rel_hi": 1.222,
+"sim_du": 0.0056,
 "sim_se": 0.0215,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -18407,10 +18407,10 @@
 "sim_chars": 1
 },
 "original|Silent|Acrobatics": {
-"rel_sim": 0.839,
-"rel_lo": 0.682,
-"rel_hi": 0.996,
-"sim_du": -0.0372,
+"rel_sim": 0.841,
+"rel_lo": 0.684,
+"rel_hi": 0.998,
+"sim_du": -0.0368,
 "sim_se": 0.0155,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -18437,10 +18437,10 @@
 "sim_chars": 1
 },
 "original|Silent|Backflip": {
-"rel_sim": 0.821,
-"rel_lo": 0.648,
-"rel_hi": 0.994,
-"sim_du": -0.032,
+"rel_sim": 0.822,
+"rel_lo": 0.649,
+"rel_hi": 0.995,
+"sim_du": -0.0316,
 "sim_se": 0.0171,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -18467,10 +18467,10 @@
 "sim_chars": 1
 },
 "original|Silent|BladeOfInk": {
-"rel_sim": 1.229,
-"rel_lo": 0.983,
-"rel_hi": 1.475,
-"sim_du": 0.0491,
+"rel_sim": 1.231,
+"rel_lo": 0.985,
+"rel_hi": 1.477,
+"sim_du": 0.0495,
 "sim_se": 0.0243,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -18497,10 +18497,10 @@
 "sim_chars": 1
 },
 "original|Silent|BouncingFlask": {
-"rel_sim": 0.848,
-"rel_lo": 0.637,
-"rel_hi": 1.059,
-"sim_du": -0.0355,
+"rel_sim": 0.85,
+"rel_lo": 0.639,
+"rel_hi": 1.061,
+"sim_du": -0.0351,
 "sim_se": 0.0209,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -18527,10 +18527,10 @@
 "sim_chars": 1
 },
 "original|Silent|CloakAndDagger": {
-"rel_sim": 0.906,
-"rel_lo": 0.625,
-"rel_hi": 1.186,
-"sim_du": -0.0156,
+"rel_sim": 0.907,
+"rel_lo": 0.627,
+"rel_hi": 1.187,
+"sim_du": -0.0152,
 "sim_se": 0.0278,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -18557,10 +18557,10 @@
 "sim_chars": 1
 },
 "original|Silent|DaggerThrow": {
-"rel_sim": 1.163,
-"rel_lo": 0.941,
-"rel_hi": 1.385,
-"sim_du": 0.0344,
+"rel_sim": 1.165,
+"rel_lo": 0.943,
+"rel_hi": 1.387,
+"sim_du": 0.0348,
 "sim_se": 0.022,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -18587,10 +18587,10 @@
 "sim_chars": 1
 },
 "original|Silent|DodgeAndRoll": {
-"rel_sim": 0.752,
-"rel_lo": 0.464,
-"rel_hi": 1.041,
-"sim_du": -0.0454,
+"rel_sim": 0.754,
+"rel_lo": 0.466,
+"rel_hi": 1.042,
+"sim_du": -0.0449,
 "sim_se": 0.0285,
 "sim_dwin": -0.053,
 "sim_by": {
@@ -18617,10 +18617,10 @@
 "sim_chars": 1
 },
 "original|Silent|Envenom": {
-"rel_sim": 1.423,
-"rel_lo": 1.066,
-"rel_hi": 1.78,
-"sim_du": 0.0868,
+"rel_sim": 1.425,
+"rel_lo": 1.068,
+"rel_hi": 1.782,
+"sim_du": 0.0872,
 "sim_se": 0.0354,
 "sim_dwin": 0.0682,
 "sim_by": {
@@ -18647,10 +18647,10 @@
 "sim_chars": 1
 },
 "original|Silent|Expose": {
-"rel_sim": 1.115,
-"rel_lo": 0.875,
-"rel_hi": 1.355,
-"sim_du": 0.0163,
+"rel_sim": 1.117,
+"rel_lo": 0.877,
+"rel_hi": 1.357,
+"sim_du": 0.0168,
 "sim_se": 0.0237,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -18677,10 +18677,10 @@
 "sim_chars": 1
 },
 "original|Silent|Flechettes": {
-"rel_sim": 0.963,
-"rel_lo": 0.563,
-"rel_hi": 1.363,
-"sim_du": -0.0132,
+"rel_sim": 0.965,
+"rel_lo": 0.565,
+"rel_hi": 1.365,
+"sim_du": -0.0128,
 "sim_se": 0.0396,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -18707,10 +18707,10 @@
 "sim_chars": 1
 },
 "original|Silent|HiddenDaggers": {
-"rel_sim": 0.814,
-"rel_lo": 0.55,
-"rel_hi": 1.079,
-"sim_du": -0.042,
+"rel_sim": 0.817,
+"rel_lo": 0.552,
+"rel_hi": 1.081,
+"sim_du": -0.0416,
 "sim_se": 0.0262,
 "sim_dwin": -0.053,
 "sim_by": {
@@ -18737,10 +18737,10 @@
 "sim_chars": 1
 },
 "original|Silent|KnifeTrap": {
-"rel_sim": 0.593,
-"rel_lo": 0.308,
-"rel_hi": 0.878,
-"sim_du": -0.0742,
+"rel_sim": 0.595,
+"rel_lo": 0.311,
+"rel_hi": 0.88,
+"sim_du": -0.0738,
 "sim_se": 0.0282,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -18767,10 +18767,10 @@
 "sim_chars": 1
 },
 "original|Silent|Malaise": {
-"rel_sim": 0.876,
-"rel_lo": 0.621,
-"rel_hi": 1.132,
-"sim_du": -0.0193,
+"rel_sim": 0.879,
+"rel_lo": 0.623,
+"rel_hi": 1.134,
+"sim_du": -0.0189,
 "sim_se": 0.0253,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -18797,10 +18797,10 @@
 "sim_chars": 1
 },
 "original|Silent|Mirage": {
-"rel_sim": 0.643,
-"rel_lo": 0.367,
-"rel_hi": 0.919,
-"sim_du": -0.0752,
+"rel_sim": 0.646,
+"rel_lo": 0.37,
+"rel_hi": 0.921,
+"sim_du": -0.0748,
 "sim_se": 0.0273,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -18827,10 +18827,10 @@
 "sim_chars": 1
 },
 "original|Silent|NoxiousFumes": {
-"rel_sim": 1.77,
-"rel_lo": 1.29,
-"rel_hi": 2.25,
-"sim_du": 0.1435,
+"rel_sim": 1.772,
+"rel_lo": 1.293,
+"rel_hi": 2.252,
+"sim_du": 0.1439,
 "sim_se": 0.0475,
 "sim_dwin": 0.0985,
 "sim_by": {
@@ -18857,10 +18857,10 @@
 "sim_chars": 1
 },
 "original|Silent|PhantomBlades": {
-"rel_sim": 1.218,
-"rel_lo": 0.349,
-"rel_hi": 2.088,
-"sim_du": 0.0364,
+"rel_sim": 1.22,
+"rel_lo": 0.351,
+"rel_hi": 2.09,
+"sim_du": 0.0368,
 "sim_se": 0.0861,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -18887,10 +18887,10 @@
 "sim_chars": 1
 },
 "original|Silent|PiercingWail": {
-"rel_sim": 0.701,
-"rel_lo": 0.325,
-"rel_hi": 1.077,
-"sim_du": -0.0553,
+"rel_sim": 0.702,
+"rel_lo": 0.326,
+"rel_hi": 1.079,
+"sim_du": -0.0549,
 "sim_se": 0.0373,
 "sim_dwin": -0.053,
 "sim_by": {
@@ -18917,10 +18917,10 @@
 "sim_chars": 1
 },
 "original|Silent|Pounce": {
-"rel_sim": 0.972,
-"rel_lo": 0.731,
-"rel_hi": 1.213,
-"sim_du": -0.0115,
+"rel_sim": 0.974,
+"rel_lo": 0.733,
+"rel_hi": 1.215,
+"sim_du": -0.0111,
 "sim_se": 0.0239,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -18947,10 +18947,10 @@
 "sim_chars": 1
 },
 "original|Silent|SerpentForm": {
-"rel_sim": 1.371,
-"rel_lo": 0.931,
-"rel_hi": 1.81,
-"sim_du": 0.0766,
+"rel_sim": 1.373,
+"rel_lo": 0.934,
+"rel_hi": 1.812,
+"sim_du": 0.077,
 "sim_se": 0.0435,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -18977,10 +18977,10 @@
 "sim_chars": 1
 },
 "original|Silent|Sidestep": {
-"rel_sim": 1.075,
-"rel_lo": 0.905,
-"rel_hi": 1.246,
-"sim_du": 0.0087,
+"rel_sim": 1.078,
+"rel_lo": 0.908,
+"rel_hi": 1.248,
+"sim_du": 0.0091,
 "sim_se": 0.0168,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -19007,10 +19007,10 @@
 "sim_chars": 1
 },
 "original|Silent|Speedster": {
-"rel_sim": 0.446,
-"rel_lo": 0.09,
-"rel_hi": 0.803,
-"sim_du": -0.1134,
+"rel_sim": 0.449,
+"rel_lo": 0.092,
+"rel_hi": 0.805,
+"sim_du": -0.113,
 "sim_se": 0.0353,
 "sim_dwin": -0.0833,
 "sim_by": {
@@ -19037,10 +19037,10 @@
 "sim_chars": 1
 },
 "original|Silent|SuckerPunch": {
-"rel_sim": 1.172,
-"rel_lo": 1.051,
-"rel_hi": 1.293,
-"sim_du": 0.036,
+"rel_sim": 1.173,
+"rel_lo": 1.052,
+"rel_hi": 1.294,
+"sim_du": 0.0364,
 "sim_se": 0.012,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -19067,10 +19067,10 @@
 "sim_chars": 1
 },
 "original|Silent|Tactician": {
-"rel_sim": 0.784,
-"rel_lo": 0.478,
-"rel_hi": 1.09,
-"sim_du": -0.0478,
+"rel_sim": 0.787,
+"rel_lo": 0.481,
+"rel_hi": 1.092,
+"sim_du": -0.0474,
 "sim_se": 0.0303,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -19097,10 +19097,10 @@
 "sim_chars": 1
 },
 "original|Silent|Tracking": {
-"rel_sim": 0.652,
-"rel_lo": 0.325,
-"rel_hi": 0.978,
-"sim_du": -0.0629,
+"rel_sim": 0.654,
+"rel_lo": 0.327,
+"rel_hi": 0.981,
+"sim_du": -0.0625,
 "sim_se": 0.0323,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -19127,10 +19127,10 @@
 "sim_chars": 1
 },
 "original|Silent|Accelerant": {
-"rel_sim": 0.613,
-"rel_lo": 0.214,
-"rel_hi": 1.013,
-"sim_du": -0.0811,
+"rel_sim": 0.615,
+"rel_lo": 0.216,
+"rel_hi": 1.015,
+"sim_du": -0.0807,
 "sim_se": 0.0396,
 "sim_dwin": -0.0606,
 "sim_by": {
@@ -19157,10 +19157,10 @@
 "sim_chars": 1
 },
 "original|Silent|Adrenaline": {
-"rel_sim": 1.105,
-"rel_lo": 0.881,
-"rel_hi": 1.33,
-"sim_du": 0.0251,
+"rel_sim": 1.107,
+"rel_lo": 0.883,
+"rel_hi": 1.332,
+"sim_du": 0.0255,
 "sim_se": 0.0222,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -19187,10 +19187,10 @@
 "sim_chars": 1
 },
 "original|Silent|Anticipate": {
-"rel_sim": 0.815,
-"rel_lo": 0.576,
-"rel_hi": 1.055,
-"sim_du": -0.0331,
+"rel_sim": 0.817,
+"rel_lo": 0.578,
+"rel_hi": 1.056,
+"sim_du": -0.0327,
 "sim_se": 0.0237,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -19217,10 +19217,10 @@
 "sim_chars": 1
 },
 "original|Silent|Backstab": {
-"rel_sim": 1.331,
-"rel_lo": 1.089,
-"rel_hi": 1.574,
-"sim_du": 0.0583,
+"rel_sim": 1.334,
+"rel_lo": 1.092,
+"rel_hi": 1.575,
+"sim_du": 0.0587,
 "sim_se": 0.024,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -19247,10 +19247,10 @@
 "sim_chars": 1
 },
 "original|Silent|Blur": {
-"rel_sim": 0.792,
-"rel_lo": 0.523,
-"rel_hi": 1.06,
-"sim_du": -0.0464,
+"rel_sim": 0.794,
+"rel_lo": 0.525,
+"rel_hi": 1.062,
+"sim_du": -0.046,
 "sim_se": 0.0266,
 "sim_dwin": -0.053,
 "sim_by": {
@@ -19277,10 +19277,10 @@
 "sim_chars": 1
 },
 "original|Silent|BubbleBubble": {
-"rel_sim": 1.217,
-"rel_lo": 0.674,
-"rel_hi": 1.761,
-"sim_du": 0.0361,
+"rel_sim": 1.219,
+"rel_lo": 0.676,
+"rel_hi": 1.762,
+"sim_du": 0.0366,
 "sim_se": 0.0538,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -19307,10 +19307,10 @@
 "sim_chars": 1
 },
 "original|Silent|Burst": {
-"rel_sim": 0.764,
-"rel_lo": 0.487,
-"rel_hi": 1.041,
-"sim_du": -0.0411,
+"rel_sim": 0.766,
+"rel_lo": 0.489,
+"rel_hi": 1.043,
+"sim_du": -0.0407,
 "sim_se": 0.0274,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -19337,10 +19337,10 @@
 "sim_chars": 1
 },
 "original|Silent|Dash": {
-"rel_sim": 1.259,
-"rel_lo": 1.029,
-"rel_hi": 1.49,
-"sim_du": 0.0444,
+"rel_sim": 1.262,
+"rel_lo": 1.031,
+"rel_hi": 1.492,
+"sim_du": 0.0448,
 "sim_se": 0.0228,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -19367,10 +19367,10 @@
 "sim_chars": 1
 },
 "original|Silent|Deflect": {
-"rel_sim": 0.898,
-"rel_lo": 0.679,
-"rel_hi": 1.117,
-"sim_du": -0.0171,
+"rel_sim": 0.899,
+"rel_lo": 0.681,
+"rel_hi": 1.118,
+"sim_du": -0.0167,
 "sim_se": 0.0217,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -19397,10 +19397,10 @@
 "sim_chars": 1
 },
 "original|Silent|EchoingSlash": {
-"rel_sim": 1.336,
-"rel_lo": 1.055,
-"rel_hi": 1.618,
-"sim_du": 0.0593,
+"rel_sim": 1.339,
+"rel_lo": 1.057,
+"rel_hi": 1.62,
+"sim_du": 0.0597,
 "sim_se": 0.0278,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -19427,10 +19427,10 @@
 "sim_chars": 1
 },
 "original|Silent|EscapePlan": {
-"rel_sim": 0.857,
-"rel_lo": 0.533,
-"rel_hi": 1.181,
-"sim_du": -0.0338,
+"rel_sim": 0.859,
+"rel_lo": 0.535,
+"rel_hi": 1.183,
+"sim_du": -0.0334,
 "sim_se": 0.0321,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -19457,10 +19457,10 @@
 "sim_chars": 1
 },
 "original|Silent|FanOfKnives": {
-"rel_sim": 0.925,
-"rel_lo": 0.666,
-"rel_hi": 1.184,
-"sim_du": -0.0099,
+"rel_sim": 0.927,
+"rel_lo": 0.668,
+"rel_hi": 1.187,
+"sim_du": -0.0094,
 "sim_se": 0.0257,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -19487,10 +19487,10 @@
 "sim_chars": 1
 },
 "original|Silent|FlickFlack": {
-"rel_sim": 0.909,
-"rel_lo": 0.597,
-"rel_hi": 1.22,
-"sim_du": -0.0151,
+"rel_sim": 0.91,
+"rel_lo": 0.599,
+"rel_hi": 1.221,
+"sim_du": -0.0146,
 "sim_se": 0.0308,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -19517,10 +19517,10 @@
 "sim_chars": 1
 },
 "original|Silent|GrandFinale": {
-"rel_sim": 0.898,
-"rel_lo": 0.472,
-"rel_hi": 1.323,
-"sim_du": -0.0152,
+"rel_sim": 0.9,
+"rel_lo": 0.475,
+"rel_hi": 1.325,
+"sim_du": -0.0147,
 "sim_se": 0.0421,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -19547,10 +19547,10 @@
 "sim_chars": 1
 },
 "original|Silent|HandTrick": {
-"rel_sim": 0.683,
-"rel_lo": 0.309,
-"rel_hi": 1.058,
-"sim_du": -0.0674,
+"rel_sim": 0.686,
+"rel_lo": 0.311,
+"rel_hi": 1.06,
+"sim_du": -0.067,
 "sim_se": 0.0371,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -19577,10 +19577,10 @@
 "sim_chars": 1
 },
 "original|Silent|InfiniteBlades": {
-"rel_sim": 1.13,
-"rel_lo": 0.842,
-"rel_hi": 1.417,
-"sim_du": 0.0191,
+"rel_sim": 1.132,
+"rel_lo": 0.845,
+"rel_hi": 1.419,
+"sim_du": 0.0196,
 "sim_se": 0.0284,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -19607,10 +19607,10 @@
 "sim_chars": 1
 },
 "original|Silent|LeadingStrike": {
-"rel_sim": 0.82,
-"rel_lo": 0.475,
-"rel_hi": 1.164,
-"sim_du": -0.0323,
+"rel_sim": 0.821,
+"rel_lo": 0.477,
+"rel_hi": 1.166,
+"sim_du": -0.0318,
 "sim_se": 0.0341,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -19637,10 +19637,10 @@
 "sim_chars": 1
 },
 "original|Silent|MasterPlanner": {
-"rel_sim": 0.342,
-"rel_lo": 0.004,
-"rel_hi": 0.68,
-"sim_du": -0.123,
+"rel_sim": 0.345,
+"rel_lo": 0.007,
+"rel_hi": 0.682,
+"sim_du": -0.1225,
 "sim_se": 0.0335,
 "sim_dwin": -0.0909,
 "sim_by": {
@@ -19667,10 +19667,10 @@
 "sim_chars": 1
 },
 "original|Silent|Murder": {
-"rel_sim": 0.576,
-"rel_lo": 0.278,
-"rel_hi": 0.875,
-"sim_du": -0.0775,
+"rel_sim": 0.579,
+"rel_lo": 0.28,
+"rel_hi": 0.877,
+"sim_du": -0.0771,
 "sim_se": 0.0296,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -19697,10 +19697,10 @@
 "sim_chars": 1
 },
 "original|Silent|Pinpoint": {
-"rel_sim": 1.161,
-"rel_lo": 0.818,
-"rel_hi": 1.504,
-"sim_du": 0.0252,
+"rel_sim": 1.163,
+"rel_lo": 0.82,
+"rel_hi": 1.506,
+"sim_du": 0.0256,
 "sim_se": 0.0339,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -19727,10 +19727,10 @@
 "sim_chars": 1
 },
 "original|Silent|PreciseCut": {
-"rel_sim": 1.055,
-"rel_lo": 0.685,
-"rel_hi": 1.426,
-"sim_du": 0.0048,
+"rel_sim": 1.058,
+"rel_lo": 0.687,
+"rel_hi": 1.428,
+"sim_du": 0.0052,
 "sim_se": 0.0367,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -19757,10 +19757,10 @@
 "sim_chars": 1
 },
 "original|Silent|Prepared": {
-"rel_sim": 0.939,
-"rel_lo": 0.627,
-"rel_hi": 1.251,
-"sim_du": -0.0092,
+"rel_sim": 0.94,
+"rel_lo": 0.628,
+"rel_hi": 1.252,
+"sim_du": -0.0088,
 "sim_se": 0.0309,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -19787,10 +19787,10 @@
 "sim_chars": 1
 },
 "original|Silent|Reflex": {
-"rel_sim": 0.683,
-"rel_lo": 0.48,
-"rel_hi": 0.885,
-"sim_du": -0.0675,
+"rel_sim": 0.685,
+"rel_lo": 0.483,
+"rel_hi": 0.888,
+"sim_du": -0.0671,
 "sim_se": 0.02,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -19817,10 +19817,10 @@
 "sim_chars": 1
 },
 "original|Silent|Shadowmeld": {
-"rel_sim": 0.778,
-"rel_lo": 0.536,
-"rel_hi": 1.02,
-"sim_du": -0.0383,
+"rel_sim": 0.781,
+"rel_lo": 0.539,
+"rel_hi": 1.022,
+"sim_du": -0.0379,
 "sim_se": 0.024,
 "sim_dwin": -0.053,
 "sim_by": {
@@ -19847,10 +19847,10 @@
 "sim_chars": 1
 },
 "original|Silent|Slice": {
-"rel_sim": 1.159,
-"rel_lo": 0.895,
-"rel_hi": 1.423,
-"sim_du": 0.0335,
+"rel_sim": 1.16,
+"rel_lo": 0.897,
+"rel_hi": 1.424,
+"sim_du": 0.034,
 "sim_se": 0.0261,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -19877,10 +19877,10 @@
 "sim_chars": 1
 },
 "original|Silent|StormOfSteel": {
-"rel_sim": 0.548,
-"rel_lo": 0.176,
-"rel_hi": 0.92,
-"sim_du": -0.083,
+"rel_sim": 0.55,
+"rel_lo": 0.178,
+"rel_hi": 0.922,
+"sim_du": -0.0826,
 "sim_se": 0.0368,
 "sim_dwin": -0.0758,
 "sim_by": {
@@ -19907,10 +19907,10 @@
 "sim_chars": 1
 },
 "original|Silent|TheHunt": {
-"rel_sim": 0.996,
-"rel_lo": 0.702,
-"rel_hi": 1.29,
-"sim_du": 0.004,
+"rel_sim": 0.999,
+"rel_lo": 0.705,
+"rel_hi": 1.293,
+"sim_du": 0.0044,
 "sim_se": 0.0291,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -19937,10 +19937,10 @@
 "sim_chars": 1
 },
 "original|Silent|Untouchable": {
-"rel_sim": 0.762,
-"rel_lo": 0.501,
-"rel_hi": 1.023,
-"sim_du": -0.0435,
+"rel_sim": 0.763,
+"rel_lo": 0.502,
+"rel_hi": 1.024,
+"sim_du": -0.0431,
 "sim_se": 0.0258,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -19967,10 +19967,10 @@
 "sim_chars": 1
 },
 "original|Silent|Accuracy": {
-"rel_sim": 0.835,
-"rel_lo": 0.437,
-"rel_hi": 1.233,
-"sim_du": -0.038,
+"rel_sim": 0.837,
+"rel_lo": 0.439,
+"rel_hi": 1.235,
+"sim_du": -0.0376,
 "sim_se": 0.0394,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -19997,10 +19997,10 @@
 "sim_chars": 1
 },
 "original|Silent|Afterimage": {
-"rel_sim": 1.613,
-"rel_lo": 1.397,
-"rel_hi": 1.828,
-"sim_du": 0.1236,
+"rel_sim": 1.615,
+"rel_lo": 1.399,
+"rel_hi": 1.83,
+"sim_du": 0.124,
 "sim_se": 0.0213,
 "sim_dwin": 0.0682,
 "sim_by": {
@@ -20027,10 +20027,10 @@
 "sim_chars": 1
 },
 "original|Silent|Assassinate": {
-"rel_sim": 1.422,
-"rel_lo": 1.109,
-"rel_hi": 1.735,
-"sim_du": 0.0866,
+"rel_sim": 1.424,
+"rel_lo": 1.111,
+"rel_hi": 1.737,
+"sim_du": 0.087,
 "sim_se": 0.031,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -20057,10 +20057,10 @@
 "sim_chars": 1
 },
 "original|Silent|BladeDance": {
-"rel_sim": 0.941,
-"rel_lo": 0.577,
-"rel_hi": 1.305,
-"sim_du": -0.0088,
+"rel_sim": 0.942,
+"rel_lo": 0.578,
+"rel_hi": 1.306,
+"sim_du": -0.0084,
 "sim_se": 0.036,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -20087,10 +20087,10 @@
 "sim_chars": 1
 },
 "original|Silent|BulletTime": {
-"rel_sim": 0.677,
-"rel_lo": 0.426,
-"rel_hi": 0.927,
-"sim_du": -0.058,
+"rel_sim": 0.679,
+"rel_lo": 0.429,
+"rel_hi": 0.93,
+"sim_du": -0.0576,
 "sim_se": 0.0248,
 "sim_dwin": -0.053,
 "sim_by": {
@@ -20117,10 +20117,10 @@
 "sim_chars": 1
 },
 "original|Silent|CalculatedGamble": {
-"rel_sim": 0.952,
-"rel_lo": 0.776,
-"rel_hi": 1.127,
-"sim_du": -0.0154,
+"rel_sim": 0.954,
+"rel_lo": 0.778,
+"rel_hi": 1.129,
+"sim_du": -0.015,
 "sim_se": 0.0174,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -20147,10 +20147,10 @@
 "sim_chars": 1
 },
 "original|Silent|CorrosiveWave": {
-"rel_sim": 0.663,
-"rel_lo": 0.365,
-"rel_hi": 0.962,
-"sim_du": -0.0606,
+"rel_sim": 0.666,
+"rel_lo": 0.368,
+"rel_hi": 0.964,
+"sim_du": -0.0602,
 "sim_se": 0.0295,
 "sim_dwin": -0.053,
 "sim_by": {
@@ -20177,10 +20177,10 @@
 "sim_chars": 1
 },
 "original|Silent|DaggerSpray": {
-"rel_sim": 1.0,
-"rel_lo": 0.674,
-"rel_hi": 1.326,
-"sim_du": 0.0027,
+"rel_sim": 1.001,
+"rel_lo": 0.676,
+"rel_hi": 1.327,
+"sim_du": 0.0031,
 "sim_se": 0.0323,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -20207,10 +20207,10 @@
 "sim_chars": 1
 },
 "original|Silent|DeadlyPoison": {
-"rel_sim": 1.216,
-"rel_lo": 1.038,
-"rel_hi": 1.394,
-"sim_du": 0.0446,
+"rel_sim": 1.217,
+"rel_lo": 1.039,
+"rel_hi": 1.395,
+"sim_du": 0.045,
 "sim_se": 0.0177,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -20237,10 +20237,10 @@
 "sim_chars": 1
 },
 "original|Silent|Expertise": {
-"rel_sim": 0.89,
-"rel_lo": 0.676,
-"rel_hi": 1.105,
-"sim_du": -0.0273,
+"rel_sim": 0.892,
+"rel_lo": 0.678,
+"rel_hi": 1.107,
+"sim_du": -0.0269,
 "sim_se": 0.0212,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -20267,10 +20267,10 @@
 "sim_chars": 1
 },
 "original|Silent|Finisher": {
-"rel_sim": 0.67,
-"rel_lo": 0.421,
-"rel_hi": 0.919,
-"sim_du": -0.07,
+"rel_sim": 0.672,
+"rel_lo": 0.423,
+"rel_hi": 0.921,
+"sim_du": -0.0696,
 "sim_se": 0.0247,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -20297,10 +20297,10 @@
 "sim_chars": 1
 },
 "original|Silent|Footwork": {
-"rel_sim": 1.614,
-"rel_lo": 1.438,
-"rel_hi": 1.79,
-"sim_du": 0.1132,
+"rel_sim": 1.616,
+"rel_lo": 1.44,
+"rel_hi": 1.792,
+"sim_du": 0.1136,
 "sim_se": 0.0174,
 "sim_dwin": 0.0758,
 "sim_by": {
@@ -20327,10 +20327,10 @@
 "sim_chars": 1
 },
 "original|Silent|Haze": {
-"rel_sim": 0.928,
-"rel_lo": 0.444,
-"rel_hi": 1.413,
-"sim_du": -0.0199,
+"rel_sim": 0.93,
+"rel_lo": 0.446,
+"rel_hi": 1.415,
+"sim_du": -0.0195,
 "sim_se": 0.048,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -20357,10 +20357,10 @@
 "sim_chars": 1
 },
 "original|Silent|LegSweep": {
-"rel_sim": 1.092,
-"rel_lo": 0.638,
-"rel_hi": 1.545,
-"sim_du": 0.0118,
+"rel_sim": 1.094,
+"rel_lo": 0.641,
+"rel_hi": 1.547,
+"sim_du": 0.0122,
 "sim_se": 0.0449,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -20387,10 +20387,10 @@
 "sim_chars": 1
 },
 "original|Silent|MementoMori": {
-"rel_sim": 0.946,
-"rel_lo": 0.511,
-"rel_hi": 1.38,
-"sim_du": -0.0166,
+"rel_sim": 0.948,
+"rel_lo": 0.513,
+"rel_hi": 1.382,
+"sim_du": -0.0161,
 "sim_se": 0.0431,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -20417,10 +20417,10 @@
 "sim_chars": 1
 },
 "original|Silent|Nightmare": {
-"rel_sim": 0.586,
-"rel_lo": 0.29,
-"rel_hi": 0.882,
-"sim_du": -0.0757,
+"rel_sim": 0.588,
+"rel_lo": 0.293,
+"rel_hi": 0.884,
+"sim_du": -0.0752,
 "sim_se": 0.0293,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -20447,10 +20447,10 @@
 "sim_chars": 1
 },
 "original|Silent|Outbreak": {
-"rel_sim": 1.011,
-"rel_lo": 0.616,
-"rel_hi": 1.406,
-"sim_du": 0.0068,
+"rel_sim": 1.013,
+"rel_lo": 0.618,
+"rel_hi": 1.408,
+"sim_du": 0.0072,
 "sim_se": 0.0391,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -20477,10 +20477,10 @@
 "sim_chars": 1
 },
 "original|Silent|PoisonedStab": {
-"rel_sim": 1.088,
-"rel_lo": 0.938,
-"rel_hi": 1.237,
-"sim_du": 0.0197,
+"rel_sim": 1.089,
+"rel_lo": 0.939,
+"rel_hi": 1.239,
+"sim_du": 0.0201,
 "sim_se": 0.0148,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -20507,10 +20507,10 @@
 "sim_chars": 1
 },
 "original|Silent|Predator": {
-"rel_sim": 0.823,
-"rel_lo": 0.541,
-"rel_hi": 1.106,
-"sim_du": -0.0316,
+"rel_sim": 0.825,
+"rel_lo": 0.542,
+"rel_hi": 1.107,
+"sim_du": -0.0312,
 "sim_se": 0.028,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -20537,10 +20537,10 @@
 "sim_chars": 1
 },
 "original|Silent|Ricochet": {
-"rel_sim": 0.827,
-"rel_lo": 0.559,
-"rel_hi": 1.094,
-"sim_du": -0.031,
+"rel_sim": 0.828,
+"rel_lo": 0.56,
+"rel_hi": 1.096,
+"sim_du": -0.0305,
 "sim_se": 0.0265,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -20567,10 +20567,10 @@
 "sim_chars": 1
 },
 "original|Silent|ShadowStep": {
-"rel_sim": 0.134,
-"rel_lo": -0.216,
-"rel_hi": 0.483,
-"sim_du": -0.1634,
+"rel_sim": 0.136,
+"rel_lo": -0.213,
+"rel_hi": 0.485,
+"sim_du": -0.163,
 "sim_se": 0.0346,
 "sim_dwin": -0.1212,
 "sim_by": {
@@ -20597,10 +20597,10 @@
 "sim_chars": 1
 },
 "original|Silent|Skewer": {
-"rel_sim": 1.127,
-"rel_lo": 0.807,
-"rel_hi": 1.447,
-"sim_du": 0.0186,
+"rel_sim": 1.129,
+"rel_lo": 0.809,
+"rel_hi": 1.449,
+"sim_du": 0.019,
 "sim_se": 0.0317,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -20627,10 +20627,10 @@
 "sim_chars": 1
 },
 "original|Silent|Snakebite": {
-"rel_sim": 1.246,
-"rel_lo": 1.016,
-"rel_hi": 1.476,
-"sim_du": 0.0504,
+"rel_sim": 1.247,
+"rel_lo": 1.017,
+"rel_hi": 1.477,
+"sim_du": 0.0508,
 "sim_se": 0.0228,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -20657,10 +20657,10 @@
 "sim_chars": 1
 },
 "original|Silent|Strangle": {
-"rel_sim": 1.13,
-"rel_lo": 0.933,
-"rel_hi": 1.327,
-"sim_du": 0.0191,
+"rel_sim": 1.132,
+"rel_lo": 0.935,
+"rel_hi": 1.329,
+"sim_du": 0.0196,
 "sim_se": 0.0195,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -20687,10 +20687,10 @@
 "sim_chars": 1
 },
 "original|Silent|Suppress": {
-"rel_sim": 2.429,
-"rel_lo": 2.156,
-"rel_hi": 2.701,
-"sim_du": 0.2772,
+"rel_sim": 2.43,
+"rel_lo": 2.157,
+"rel_hi": 2.702,
+"sim_du": 0.2776,
 "sim_se": 0.027,
 "sim_dwin": 0.1591,
 "sim_by": {
@@ -20717,10 +20717,10 @@
 "sim_chars": 1
 },
 "original|Silent|ToolsOfTheTrade": {
-"rel_sim": 0.924,
-"rel_lo": 0.712,
-"rel_hi": 1.136,
-"sim_du": -0.0101,
+"rel_sim": 0.926,
+"rel_lo": 0.714,
+"rel_hi": 1.138,
+"sim_du": -0.0097,
 "sim_se": 0.021,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -20747,10 +20747,10 @@
 "sim_chars": 1
 },
 "original|Silent|UpMySleeve": {
-"rel_sim": 0.846,
-"rel_lo": 0.545,
-"rel_hi": 1.147,
-"sim_du": -0.0358,
+"rel_sim": 0.848,
+"rel_lo": 0.548,
+"rel_hi": 1.149,
+"sim_du": -0.0354,
 "sim_se": 0.0298,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -20777,10 +20777,10 @@
 "sim_chars": 1
 },
 "original|Silent|WellLaidPlans": {
-"rel_sim": 0.886,
-"rel_lo": 0.72,
-"rel_hi": 1.052,
-"sim_du": -0.0174,
+"rel_sim": 0.888,
+"rel_lo": 0.722,
+"rel_hi": 1.054,
+"sim_du": -0.017,
 "sim_se": 0.0164,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -20807,10 +20807,10 @@
 "sim_chars": 1
 },
 "original|Silent|WraithForm": {
-"rel_sim": 0.569,
-"rel_lo": 0.227,
-"rel_hi": 0.912,
-"sim_du": -0.0837,
+"rel_sim": 0.571,
+"rel_lo": 0.228,
+"rel_hi": 0.913,
+"sim_du": -0.0832,
 "sim_se": 0.0339,
 "sim_dwin": -0.0682,
 "sim_by": {
@@ -20867,9 +20867,9 @@
 "sim_chars": 1
 },
 "mod|TachibanaSherry|BigInvestigation": {
-"rel_sim": 0.932,
-"rel_lo": 0.551,
-"rel_hi": 1.313,
+"rel_sim": 0.931,
+"rel_lo": 0.55,
+"rel_hi": 1.312,
 "sim_du": -0.0105,
 "sim_se": 0.0377,
 "sim_dwin": 0.0238,
@@ -20929,7 +20929,7 @@
 "mod|TachibanaSherry|DateTime": {
 "rel_sim": 0.859,
 "rel_lo": 0.421,
-"rel_hi": 1.297,
+"rel_hi": 1.296,
 "sim_du": -0.0228,
 "sim_se": 0.0434,
 "sim_dwin": 0.0159,
@@ -21079,7 +21079,7 @@
 "mod|TachibanaSherry|QuickWit": {
 "rel_sim": 1.473,
 "rel_lo": 1.174,
-"rel_hi": 1.772,
+"rel_hi": 1.771,
 "sim_du": 0.0964,
 "sim_se": 0.0296,
 "sim_dwin": 0.1032,
@@ -21108,7 +21108,7 @@
 },
 "mod|TachibanaSherry|SanFindsClue": {
 "rel_sim": 0.961,
-"rel_lo": 0.531,
+"rel_lo": 0.532,
 "rel_hi": 1.391,
 "sim_du": -0.0135,
 "sim_se": 0.0426,
@@ -21167,9 +21167,9 @@
 "sim_chars": 1
 },
 "mod|TachibanaSherry|SuperPunch": {
-"rel_sim": 1.866,
+"rel_sim": 1.865,
 "rel_lo": 1.054,
-"rel_hi": 2.677,
+"rel_hi": 2.676,
 "sim_du": 0.168,
 "sim_se": 0.0803,
 "sim_dwin": 0.127,
@@ -21258,8 +21258,8 @@
 },
 "mod|TachibanaSherry|DontRush": {
 "rel_sim": 1.196,
-"rel_lo": 0.694,
-"rel_hi": 1.697,
+"rel_lo": 0.695,
+"rel_hi": 1.696,
 "sim_du": 0.032,
 "sim_se": 0.0496,
 "sim_dwin": 0.0714,
@@ -21348,7 +21348,7 @@
 },
 "mod|TachibanaSherry|LittleFairy": {
 "rel_sim": 0.986,
-"rel_lo": 0.532,
+"rel_lo": 0.533,
 "rel_hi": 1.44,
 "sim_du": -0.0087,
 "sim_se": 0.0449,
@@ -21378,7 +21378,7 @@
 },
 "mod|TachibanaSherry|SearchAnalyzeSolve": {
 "rel_sim": 0.684,
-"rel_lo": 0.251,
+"rel_lo": 0.252,
 "rel_hi": 1.116,
 "sim_du": -0.0567,
 "sim_se": 0.0428,
@@ -21499,7 +21499,7 @@
 "mod|TachibanaSherry|YouAreThis": {
 "rel_sim": 1.526,
 "rel_lo": 1.259,
-"rel_hi": 1.793,
+"rel_hi": 1.792,
 "sim_du": 0.0961,
 "sim_se": 0.0264,
 "sim_dwin": 0.1032,
@@ -21557,9 +21557,9 @@
 "sim_chars": 1
 },
 "mod|TachibanaSherry|Cotton": {
-"rel_sim": 1.117,
-"rel_lo": 0.804,
-"rel_hi": 1.429,
+"rel_sim": 1.116,
+"rel_lo": 0.803,
+"rel_hi": 1.428,
 "sim_du": 0.0253,
 "sim_se": 0.031,
 "sim_dwin": 0.0635,
@@ -21649,7 +21649,7 @@
 "mod|TachibanaSherry|HorsebackRiding": {
 "rel_sim": 0.839,
 "rel_lo": 0.3,
-"rel_hi": 1.378,
+"rel_hi": 1.377,
 "sim_du": -0.0373,
 "sim_se": 0.0534,
 "sim_dwin": 0.0159,
@@ -21707,9 +21707,9 @@
 "sim_chars": 1
 },
 "mod|TachibanaSherry|MasterKey": {
-"rel_sim": 1.344,
+"rel_sim": 1.343,
 "rel_lo": 0.987,
-"rel_hi": 1.701,
+"rel_hi": 1.7,
 "sim_du": 0.0695,
 "sim_se": 0.0353,
 "sim_dwin": 0.0873,
@@ -21737,9 +21737,9 @@
 "sim_chars": 1
 },
 "mod|TachibanaSherry|PrisonBreak": {
-"rel_sim": 1.101,
-"rel_lo": 0.619,
-"rel_hi": 1.583,
+"rel_sim": 1.1,
+"rel_lo": 0.618,
+"rel_hi": 1.582,
 "sim_du": 0.0222,
 "sim_se": 0.0477,
 "sim_dwin": 0.0556,
@@ -21797,9 +21797,9 @@
 "sim_chars": 1
 },
 "mod|TachibanaSherry|TrustingLeap": {
-"rel_sim": 1.062,
-"rel_lo": 0.575,
-"rel_hi": 1.548,
+"rel_sim": 1.061,
+"rel_lo": 0.574,
+"rel_hi": 1.547,
 "sim_du": 0.0146,
 "sim_se": 0.0482,
 "sim_dwin": 0.0397,
@@ -21827,119 +21827,119 @@
 "sim_chars": 1
 },
 "mod|TonoHanna|AngelsDice": {
-"rel_sim": 1.031,
-"rel_lo": 0.533,
-"rel_hi": 1.528,
-"sim_du": 0.0087,
-"sim_se": 0.0492,
-"sim_dwin": 0.0379,
+"rel_sim": 0.813,
+"rel_lo": 0.363,
+"rel_hi": 1.264,
+"sim_du": -0.0333,
+"sim_se": 0.0446,
+"sim_dwin": 0.0076,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.083,
-"du": 0.1379
+"base_win": 0.733,
+"dwin": 0.017,
+"du": 0.0515
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": -0.028,
-"du": -0.0215
+"base_win": 0.611,
+"dwin": 0.056,
+"du": 0.093
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.028,
-"du": 0.0059
+"dwin": -0.056,
+"du": -0.0366
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|DevilsDice": {
-"rel_sim": 0.895,
-"rel_lo": 0.501,
-"rel_hi": 1.288,
-"sim_du": -0.0177,
-"sim_se": 0.0389,
-"sim_dwin": 0.0152,
+"rel_sim": 1.075,
+"rel_lo": 0.701,
+"rel_hi": 1.448,
+"sim_du": 0.0174,
+"sim_se": 0.037,
+"sim_dwin": 0.0455,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.05,
-"du": 0.0997
+"base_win": 0.733,
+"dwin": 0.083,
+"du": 0.1515
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": -0.028,
-"du": -0.0034
+"base_win": 0.611,
+"dwin": 0.028,
+"du": 0.0716
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
 "dwin": 0.0,
-"du": -0.0455
+"du": 0.0042
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|EnergyInFridge": {
-"rel_sim": 0.68,
-"rel_lo": 0.134,
-"rel_hi": 1.226,
-"sim_du": -0.0575,
-"sim_se": 0.0541,
+"rel_sim": 0.647,
+"rel_lo": 0.061,
+"rel_hi": 1.232,
+"sim_du": -0.0639,
+"sim_se": 0.058,
 "sim_dwin": 0.0,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
+"base_win": 0.733,
 "dwin": 0.083,
-"du": 0.103
+"du": 0.1013
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
+"base_win": 0.611,
 "dwin": -0.056,
-"du": -0.056
+"du": -0.0459
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
 "dwin": -0.083,
-"du": -0.1439
+"du": -0.0926
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|GiveHannaABeer": {
-"rel_sim": 0.945,
-"rel_lo": 0.47,
-"rel_hi": 1.42,
-"sim_du": -0.0167,
-"sim_se": 0.0471,
-"sim_dwin": 0.0227,
+"rel_sim": 1.235,
+"rel_lo": 0.828,
+"rel_hi": 1.641,
+"sim_du": 0.0395,
+"sim_se": 0.0403,
+"sim_dwin": 0.0606,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.05,
-"du": 0.0975
+"base_win": 0.733,
+"dwin": 0.117,
+"du": 0.1763
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.0,
-"du": 0.0114
+"base_win": 0.611,
+"dwin": 0.083,
+"du": 0.1684
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.0,
+"dwin": -0.056,
 "du": -0.0526
 }
 },
@@ -21947,942 +21947,942 @@
 "sim_chars": 1
 },
 "mod|TonoHanna|HiroPuppet": {
-"rel_sim": 1.784,
-"rel_lo": 0.965,
-"rel_hi": 2.602,
-"sim_du": 0.1548,
-"sim_se": 0.0811,
-"sim_dwin": 0.1288,
+"rel_sim": 1.917,
+"rel_lo": 1.205,
+"rel_hi": 2.628,
+"sim_du": 0.1808,
+"sim_se": 0.0705,
+"sim_dwin": 0.1364,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.117,
-"du": 0.2235
+"base_win": 0.733,
+"dwin": 0.167,
+"du": 0.3086
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.139,
-"du": 0.2155
+"base_win": 0.611,
+"dwin": 0.194,
+"du": 0.3131
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.139,
-"du": 0.162
+"dwin": 0.028,
+"du": 0.1002
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|IceStrike": {
-"rel_sim": 0.873,
-"rel_lo": 0.165,
-"rel_hi": 1.58,
-"sim_du": -0.02,
-"sim_se": 0.0701,
-"sim_dwin": 0.0076,
+"rel_sim": 0.941,
+"rel_lo": 0.498,
+"rel_hi": 1.383,
+"sim_du": -0.0068,
+"sim_se": 0.0439,
+"sim_dwin": 0.0455,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.067,
-"du": 0.1316
+"base_win": 0.733,
+"dwin": 0.083,
+"du": 0.0965
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.0,
-"du": 0.0151
+"base_win": 0.611,
+"dwin": 0.083,
+"du": 0.1351
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": -0.083,
-"du": -0.1254
+"dwin": -0.056,
+"du": -0.0564
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|LeiaPuppet": {
-"rel_sim": 0.695,
-"rel_lo": 0.15,
-"rel_hi": 1.239,
-"sim_du": -0.0653,
-"sim_se": 0.0539,
-"sim_dwin": -0.0227,
+"rel_sim": 1.198,
+"rel_lo": 0.595,
+"rel_hi": 1.801,
+"sim_du": 0.0324,
+"sim_se": 0.0597,
+"sim_dwin": 0.0606,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.0,
-"du": 0.0326
+"base_win": 0.733,
+"dwin": 0.083,
+"du": 0.1293
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.0,
-"du": 0.0324
+"base_win": 0.611,
+"dwin": 0.111,
+"du": 0.1793
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": -0.083,
-"du": -0.1435
+"dwin": -0.028,
+"du": -0.0114
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|MealWithReward": {
-"rel_sim": 0.889,
-"rel_lo": 0.416,
-"rel_hi": 1.362,
-"sim_du": -0.0275,
-"sim_se": 0.0468,
-"sim_dwin": -0.0076,
+"rel_sim": 1.072,
+"rel_lo": 0.636,
+"rel_hi": 1.508,
+"sim_du": 0.008,
+"sim_se": 0.0432,
+"sim_dwin": 0.0152,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.0,
-"du": 0.0515
+"base_win": 0.733,
+"dwin": 0.033,
+"du": 0.1018
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": -0.056,
-"du": -0.024
+"base_win": 0.611,
+"dwin": 0.056,
+"du": 0.1313
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.028,
-"du": 0.0198
+"dwin": -0.056,
+"du": -0.0072
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|NanokaPuppet": {
-"rel_sim": 1.281,
-"rel_lo": 0.592,
-"rel_hi": 1.97,
-"sim_du": 0.0572,
-"sim_se": 0.0683,
+"rel_sim": 1.21,
+"rel_lo": 0.736,
+"rel_hi": 1.683,
+"sim_du": 0.0436,
+"sim_se": 0.0469,
 "sim_dwin": 0.0758,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.1,
-"du": 0.1593
+"base_win": 0.733,
+"dwin": 0.117,
+"du": 0.1732
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.083,
-"du": 0.1279
+"base_win": 0.611,
+"dwin": 0.111,
+"du": 0.1553
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.028,
-"du": -0.0013
+"dwin": -0.028,
+"du": -0.0198
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|RiskDice": {
-"rel_sim": 0.747,
-"rel_lo": 0.172,
-"rel_hi": 1.322,
-"sim_du": -0.0551,
-"sim_se": 0.057,
-"sim_dwin": 0.0,
+"rel_sim": 0.944,
+"rel_lo": 0.561,
+"rel_hi": 1.327,
+"sim_du": -0.0169,
+"sim_se": 0.0379,
+"sim_dwin": 0.0227,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.0,
-"du": 0.0071
+"base_win": 0.733,
+"dwin": 0.067,
+"du": 0.102
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.0,
-"du": 0.0189
+"base_win": 0.611,
+"dwin": 0.056,
+"du": 0.1216
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.0,
-"du": -0.0501
+"dwin": -0.083,
+"du": -0.0892
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|SlipFall": {
-"rel_sim": 1.151,
-"rel_lo": 0.442,
-"rel_hi": 1.861,
-"sim_du": 0.0321,
-"sim_se": 0.0703,
+"rel_sim": 1.129,
+"rel_lo": 0.637,
+"rel_hi": 1.621,
+"sim_du": 0.0278,
+"sim_se": 0.0487,
 "sim_dwin": 0.0455,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
+"base_win": 0.733,
 "dwin": 0.083,
-"du": 0.1679
+"du": 0.1432
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.028,
-"du": 0.0547
+"base_win": 0.611,
+"dwin": 0.111,
+"du": 0.2088
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.0,
-"du": -0.0345
+"dwin": -0.083,
+"du": -0.0808
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|ToughItOut": {
-"rel_sim": 1.232,
-"rel_lo": 0.402,
-"rel_hi": 2.063,
-"sim_du": 0.0391,
-"sim_se": 0.0822,
-"sim_dwin": 0.0455,
+"rel_sim": 0.627,
+"rel_lo": 0.182,
+"rel_hi": 1.071,
+"sim_du": -0.0785,
+"sim_se": 0.044,
+"sim_dwin": -0.0303,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.067,
-"du": 0.1402
+"base_win": 0.733,
+"dwin": -0.033,
+"du": -0.0068
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
+"base_win": 0.611,
 "dwin": 0.028,
-"du": 0.0753
+"du": 0.0741
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.028,
-"du": 0.0168
+"dwin": -0.083,
+"du": -0.0859
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|WaterWalk": {
-"rel_sim": 1.046,
-"rel_lo": 0.49,
-"rel_hi": 1.602,
-"sim_du": 0.0029,
-"sim_se": 0.055,
-"sim_dwin": 0.0227,
+"rel_sim": 1.041,
+"rel_lo": 0.445,
+"rel_hi": 1.636,
+"sim_du": 0.0019,
+"sim_se": 0.059,
+"sim_dwin": 0.0303,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.017,
-"du": 0.0785
+"base_win": 0.733,
+"dwin": 0.067,
+"du": 0.0962
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
+"base_win": 0.611,
 "dwin": 0.056,
-"du": 0.0741
+"du": 0.1494
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.0,
-"du": -0.0118
+"dwin": -0.056,
+"du": -0.0383
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|AlisaPuppet": {
-"rel_sim": 2.152,
-"rel_lo": 1.188,
-"rel_hi": 3.116,
-"sim_du": 0.2176,
-"sim_se": 0.0954,
-"sim_dwin": 0.1667,
+"rel_sim": 1.788,
+"rel_lo": 0.925,
+"rel_hi": 2.651,
+"sim_du": 0.147,
+"sim_se": 0.0855,
+"sim_dwin": 0.1212,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.117,
-"du": 0.2381
+"base_win": 0.733,
+"dwin": 0.1,
+"du": 0.2149
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.194,
-"du": 0.3237
+"base_win": 0.611,
+"dwin": 0.167,
+"du": 0.2584
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.222,
-"du": 0.2597
+"dwin": 0.111,
+"du": 0.1869
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|AscensionElevator": {
-"rel_sim": 0.762,
-"rel_lo": 0.208,
-"rel_hi": 1.315,
-"sim_du": -0.0436,
-"sim_se": 0.0548,
-"sim_dwin": 0.0,
+"rel_sim": 0.855,
+"rel_lo": 0.531,
+"rel_hi": 1.179,
+"sim_du": -0.0252,
+"sim_se": 0.0321,
+"sim_dwin": 0.0152,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
+"base_win": 0.733,
 "dwin": 0.017,
-"du": 0.0586
+"du": 0.0598
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.0,
-"du": -0.0034
+"base_win": 0.611,
+"dwin": 0.111,
+"du": 0.17
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": -0.028,
-"du": -0.0715
+"dwin": -0.083,
+"du": -0.0976
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|CocoPuppet": {
-"rel_sim": 1.196,
-"rel_lo": 0.332,
-"rel_hi": 2.06,
-"sim_du": 0.0321,
-"sim_se": 0.0855,
-"sim_dwin": 0.0227,
+"rel_sim": 1.456,
+"rel_lo": 0.875,
+"rel_hi": 2.037,
+"sim_du": 0.0826,
+"sim_se": 0.0575,
+"sim_dwin": 0.0833,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.067,
-"du": 0.1679
+"base_win": 0.733,
+"dwin": 0.133,
+"du": 0.2038
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.0,
-"du": 0.0762
+"base_win": 0.611,
+"dwin": 0.139,
+"du": 0.2403
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": -0.028,
-"du": -0.056
+"dwin": -0.056,
+"du": -0.0126
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|EmaPuppet": {
-"rel_sim": 2.84,
-"rel_lo": 1.47,
-"rel_hi": 4.211,
-"sim_du": 0.3618,
-"sim_se": 0.1357,
-"sim_dwin": 0.2121,
+"rel_sim": 3.001,
+"rel_lo": 2.256,
+"rel_hi": 3.747,
+"sim_du": 0.3932,
+"sim_se": 0.0739,
+"sim_dwin": 0.2197,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.217,
-"du": 0.4752
+"base_win": 0.733,
+"dwin": 0.25,
+"du": 0.5487
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.194,
-"du": 0.4162
+"base_win": 0.611,
+"dwin": 0.222,
+"du": 0.5076
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.222,
-"du": 0.3009
+"dwin": 0.167,
+"du": 0.2841
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|FingerSupportLine": {
-"rel_sim": 1.253,
-"rel_lo": 0.708,
-"rel_hi": 1.798,
-"sim_du": 0.0431,
-"sim_se": 0.054,
-"sim_dwin": 0.053,
+"rel_sim": 1.101,
+"rel_lo": 0.605,
+"rel_hi": 1.596,
+"sim_du": 0.0136,
+"sim_se": 0.0491,
+"sim_dwin": 0.0455,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.117,
-"du": 0.204
+"base_win": 0.733,
+"dwin": 0.083,
+"du": 0.125
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.028,
-"du": 0.0514
+"base_win": 0.611,
+"dwin": 0.056,
+"du": 0.1179
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
 "dwin": -0.028,
-"du": -0.0509
+"du": -0.0118
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|GoodnightYoungLady": {
-"rel_sim": 0.524,
-"rel_lo": -0.002,
-"rel_hi": 1.05,
-"sim_du": -0.0876,
-"sim_se": 0.0521,
-"sim_dwin": -0.0227,
+"rel_sim": 0.695,
+"rel_lo": 0.184,
+"rel_hi": 1.205,
+"sim_du": -0.0546,
+"sim_se": 0.0506,
+"sim_dwin": 0.0152,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
+"base_win": 0.733,
 "dwin": 0.05,
-"du": 0.0609
+"du": 0.052
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": -0.083,
-"du": -0.1002
+"base_win": 0.611,
+"dwin": 0.056,
+"du": 0.0795
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
 "dwin": -0.083,
-"du": -0.1402
+"du": -0.1018
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|HannaPuppet": {
-"rel_sim": 1.299,
-"rel_lo": 0.201,
-"rel_hi": 2.397,
-"sim_du": 0.0627,
-"sim_se": 0.1087,
-"sim_dwin": 0.0455,
+"rel_sim": 1.144,
+"rel_lo": 0.669,
+"rel_hi": 1.619,
+"sim_du": 0.0326,
+"sim_se": 0.0471,
+"sim_dwin": 0.0379,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.067,
-"du": 0.1732
+"base_win": 0.733,
+"dwin": 0.083,
+"du": 0.1651
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.083,
-"du": 0.1629
+"base_win": 0.611,
+"dwin": 0.056,
+"du": 0.1469
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": -0.028,
-"du": -0.0391
+"dwin": -0.056,
+"du": -0.0379
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|LittleMatchGirl": {
-"rel_sim": 1.099,
-"rel_lo": 0.425,
-"rel_hi": 1.774,
-"sim_du": 0.0132,
-"sim_se": 0.0668,
-"sim_dwin": 0.0303,
+"rel_sim": 1.23,
+"rel_lo": 0.79,
+"rel_hi": 1.671,
+"sim_du": 0.0387,
+"sim_se": 0.0436,
+"sim_dwin": 0.0455,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.083,
-"du": 0.1353
+"base_win": 0.733,
+"dwin": 0.067,
+"du": 0.122
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.028,
-"du": 0.0972
+"base_win": 0.611,
+"dwin": 0.056,
+"du": 0.1646
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": -0.056,
-"du": -0.0918
+"dwin": 0.0,
+"du": 0.0387
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|MeruruPuppet": {
-"rel_sim": 1.187,
-"rel_lo": 0.448,
-"rel_hi": 1.926,
-"sim_du": 0.0409,
-"sim_se": 0.0732,
-"sim_dwin": 0.0606,
+"rel_sim": 0.863,
+"rel_lo": 0.374,
+"rel_hi": 1.352,
+"sim_du": -0.0219,
+"sim_se": 0.0484,
+"sim_dwin": 0.0152,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.083,
-"du": 0.1439
+"base_win": 0.733,
+"dwin": 0.05,
+"du": 0.0947
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
+"base_win": 0.611,
 "dwin": 0.028,
-"du": 0.0741
+"du": 0.0808
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.056,
-"du": 0.0185
+"dwin": -0.056,
+"du": -0.0543
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|NoahPuppet": {
-"rel_sim": 1.402,
-"rel_lo": 0.547,
-"rel_hi": 2.256,
-"sim_du": 0.0806,
-"sim_se": 0.0846,
-"sim_dwin": 0.0682,
+"rel_sim": 1.359,
+"rel_lo": 0.694,
+"rel_hi": 2.023,
+"sim_du": 0.0725,
+"sim_se": 0.0658,
+"sim_dwin": 0.0833,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
+"base_win": 0.733,
 "dwin": 0.083,
-"du": 0.1785
+"du": 0.1497
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.056,
-"du": 0.1317
+"base_win": 0.611,
+"dwin": 0.139,
+"du": 0.2281
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.056,
-"du": 0.0488
+"dwin": 0.028,
+"du": 0.0526
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|Sewing": {
-"rel_sim": 0.859,
-"rel_lo": 0.229,
-"rel_hi": 1.49,
-"sim_du": -0.0246,
-"sim_se": 0.0624,
-"sim_dwin": 0.0076,
+"rel_sim": 1.229,
+"rel_lo": 0.889,
+"rel_hi": 1.568,
+"sim_du": 0.0472,
+"sim_se": 0.0336,
+"sim_dwin": 0.0606,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.05,
-"du": 0.1002
+"base_win": 0.733,
+"dwin": 0.083,
+"du": 0.1677
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": -0.028,
-"du": -0.0042
+"base_win": 0.611,
+"dwin": 0.083,
+"du": 0.1427
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": -0.028,
-"du": -0.0707
+"dwin": 0.0,
+"du": 0.0156
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|SkyIsland": {
-"rel_sim": 0.441,
-"rel_lo": -0.059,
-"rel_hi": 0.941,
-"sim_du": -0.1085,
-"sim_se": 0.0495,
-"sim_dwin": -0.0379,
+"rel_sim": 0.458,
+"rel_lo": 0.05,
+"rel_hi": 0.867,
+"sim_du": -0.1051,
+"sim_se": 0.0405,
+"sim_dwin": -0.0076,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": -0.033,
-"du": -0.0381
+"base_win": 0.733,
+"dwin": 0.033,
+"du": -0.0202
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": -0.028,
-"du": -0.0354
+"base_win": 0.611,
+"dwin": 0.028,
+"du": 0.0341
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": -0.056,
-"du": -0.1166
+"dwin": -0.111,
+"du": -0.1212
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|SteelBallRun": {
-"rel_sim": 1.042,
-"rel_lo": 0.274,
-"rel_hi": 1.809,
-"sim_du": 0.0128,
-"sim_se": 0.076,
-"sim_dwin": 0.0379,
+"rel_sim": 1.647,
+"rel_lo": 1.274,
+"rel_hi": 2.02,
+"sim_du": 0.1303,
+"sim_se": 0.0369,
+"sim_dwin": 0.1136,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.05,
-"du": 0.1063
+"base_win": 0.733,
+"dwin": 0.117,
+"du": 0.2086
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.028,
-"du": 0.037
+"base_win": 0.611,
+"dwin": 0.194,
+"du": 0.3329
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
 "dwin": 0.028,
-"du": 0.0152
+"du": 0.0619
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|WitchIslandCanFly": {
-"rel_sim": 0.832,
-"rel_lo": 0.376,
-"rel_hi": 1.288,
-"sim_du": -0.0299,
-"sim_se": 0.0451,
-"sim_dwin": 0.0,
+"rel_sim": 1.508,
+"rel_lo": 0.833,
+"rel_hi": 2.184,
+"sim_du": 0.1015,
+"sim_se": 0.0669,
+"sim_dwin": 0.0833,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.033,
-"du": 0.098
+"base_win": 0.733,
+"dwin": 0.117,
+"du": 0.2336
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.0,
-"du": 0.013
+"base_win": 0.611,
+"dwin": 0.139,
+"du": 0.242
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": -0.056,
-"du": -0.1035
+"dwin": -0.028,
+"du": 0.0055
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|AnAnPuppet": {
-"rel_sim": 1.323,
-"rel_lo": 0.497,
-"rel_hi": 2.149,
-"sim_du": 0.0654,
-"sim_se": 0.0817,
-"sim_dwin": 0.0455,
+"rel_sim": 1.372,
+"rel_lo": 0.773,
+"rel_hi": 1.972,
+"sim_du": 0.0751,
+"sim_se": 0.0594,
+"sim_dwin": 0.0682,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
+"base_win": 0.733,
 "dwin": 0.083,
-"du": 0.1871
+"du": 0.1715
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.028,
-"du": 0.1006
+"base_win": 0.611,
+"dwin": 0.139,
+"du": 0.258
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.0,
-"du": 0.0097
+"dwin": -0.028,
+"du": -0.0038
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|DreamsInjuredWings": {
-"rel_sim": 0.925,
-"rel_lo": 0.384,
-"rel_hi": 1.467,
-"sim_du": -0.0118,
-"sim_se": 0.0536,
-"sim_dwin": 0.0227,
+"rel_sim": 1.803,
+"rel_lo": 1.163,
+"rel_hi": 2.442,
+"sim_du": 0.1587,
+"sim_se": 0.0634,
+"sim_dwin": 0.1212,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.067,
-"du": 0.1146
+"base_win": 0.733,
+"dwin": 0.167,
+"du": 0.3341
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": -0.028,
-"du": -0.0248
+"base_win": 0.611,
+"dwin": 0.111,
+"du": 0.1764
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.0,
-"du": -0.0269
+"dwin": 0.056,
+"du": 0.1132
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|EmergencySuture": {
-"rel_sim": 1.14,
-"rel_lo": 0.317,
-"rel_hi": 1.963,
-"sim_du": 0.0318,
-"sim_se": 0.0815,
+"rel_sim": 1.159,
+"rel_lo": 0.63,
+"rel_hi": 1.688,
+"sim_du": 0.0355,
+"sim_se": 0.0524,
 "sim_dwin": 0.053,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.1,
-"du": 0.151
+"base_win": 0.733,
+"dwin": 0.133,
+"du": 0.1856
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
+"base_win": 0.611,
 "dwin": 0.056,
-"du": 0.1035
+"du": 0.1578
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": -0.028,
-"du": -0.056
+"dwin": -0.083,
+"du": -0.0724
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|HighSense": {
-"rel_sim": 0.674,
-"rel_lo": 0.128,
-"rel_hi": 1.22,
-"sim_du": -0.0586,
-"sim_se": 0.054,
-"sim_dwin": 0.0,
+"rel_sim": 0.71,
+"rel_lo": 0.174,
+"rel_hi": 1.246,
+"sim_du": -0.0516,
+"sim_se": 0.0531,
+"sim_dwin": 0.0227,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.1,
-"du": 0.1192
+"base_win": 0.733,
+"dwin": 0.067,
+"du": 0.0601
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": -0.056,
-"du": -0.0615
+"base_win": 0.611,
+"dwin": 0.056,
+"du": 0.0795
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": -0.111,
-"du": -0.1696
+"dwin": -0.083,
+"du": -0.1044
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|MargoPuppet": {
-"rel_sim": 1.813,
-"rel_lo": 0.806,
-"rel_hi": 2.819,
-"sim_du": 0.1517,
-"sim_se": 0.0997,
-"sim_dwin": 0.1212,
+"rel_sim": 1.335,
+"rel_lo": 1.012,
+"rel_hi": 1.657,
+"sim_du": 0.0589,
+"sim_se": 0.0319,
+"sim_dwin": 0.0682,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.1,
-"du": 0.2121
+"base_win": 0.733,
+"dwin": 0.083,
+"du": 0.155
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
+"base_win": 0.611,
 "dwin": 0.111,
-"du": 0.1919
+"du": 0.1797
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.167,
-"du": 0.1932
+"dwin": 0.0,
+"du": 0.0425
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|MiriaPuppet": {
-"rel_sim": 0.687,
-"rel_lo": 0.014,
-"rel_hi": 1.361,
-"sim_du": -0.0666,
-"sim_se": 0.0667,
-"sim_dwin": -0.0227,
+"rel_sim": 1.49,
+"rel_lo": 1.346,
+"rel_hi": 1.634,
+"sim_du": 0.0891,
+"sim_se": 0.0143,
+"sim_dwin": 0.0758,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.0,
-"du": 0.022
+"base_win": 0.733,
+"dwin": 0.05,
+"du": 0.1278
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": -0.028,
-"du": 0.0143
+"base_win": 0.611,
+"dwin": 0.139,
+"du": 0.2466
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": -0.056,
-"du": -0.1128
+"dwin": 0.056,
+"du": 0.1317
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|RefuseMajo": {
-"rel_sim": 0.687,
-"rel_lo": 0.249,
-"rel_hi": 1.126,
-"sim_du": -0.056,
-"sim_se": 0.0434,
-"sim_dwin": 0.0076,
+"rel_sim": 0.906,
+"rel_lo": 0.492,
+"rel_hi": 1.32,
+"sim_du": -0.0136,
+"sim_se": 0.041,
+"sim_dwin": 0.0303,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.033,
-"du": 0.0457
+"base_win": 0.733,
+"dwin": 0.05,
+"du": 0.0808
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.0,
-"du": -0.0126
+"base_win": 0.611,
+"dwin": 0.056,
+"du": 0.104
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
 "dwin": -0.028,
-"du": -0.0863
+"du": -0.024
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|TonoHanna|SherryPuppet": {
-"rel_sim": 0.816,
-"rel_lo": 0.282,
-"rel_hi": 1.349,
-"sim_du": -0.0311,
-"sim_se": 0.0528,
-"sim_dwin": 0.0152,
+"rel_sim": 1.262,
+"rel_lo": 0.391,
+"rel_hi": 2.132,
+"sim_du": 0.0555,
+"sim_se": 0.0862,
+"sim_dwin": 0.0606,
 "sim_by": {
 "normal": {
 "n": 60,
-"base_win": 0.767,
-"dwin": 0.033,
-"du": 0.0596
+"base_win": 0.733,
+"dwin": 0.1,
+"du": 0.1944
 },
 "elite": {
 "n": 36,
-"base_win": 0.583,
-"dwin": 0.0,
-"du": 0.0194
+"base_win": 0.611,
+"dwin": 0.083,
+"du": 0.1646
 },
 "boss": {
 "n": 36,
 "base_win": 0.278,
-"dwin": 0.0,
-"du": -0.0501
+"dwin": -0.028,
+"du": -0.0206
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|Common|Boulders": {
-"rel_sim": 1.08,
-"rel_lo": 0.948,
-"rel_hi": 1.212,
-"sim_du": 0.0182,
-"sim_se": 0.0131,
-"sim_dwin": 0.0158,
+"rel_sim": 1.082,
+"rel_lo": 0.951,
+"rel_hi": 1.213,
+"sim_du": 0.0188,
+"sim_se": 0.013,
+"sim_dwin": 0.0164,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -22907,11 +22907,11 @@
 "sim_chars": 13
 },
 "mod|Common|Bullseye": {
-"rel_sim": 1.127,
-"rel_lo": 0.989,
-"rel_hi": 1.265,
-"sim_du": 0.0274,
-"sim_se": 0.0137,
+"rel_sim": 1.128,
+"rel_lo": 0.994,
+"rel_hi": 1.262,
+"sim_du": 0.0277,
+"sim_se": 0.0133,
 "sim_dwin": 0.0206,
 "sim_by": {
 "normal": {
@@ -22937,12 +22937,12 @@
 "sim_chars": 13
 },
 "mod|Common|ConcentratedFire": {
-"rel_sim": 1.054,
-"rel_lo": 0.924,
-"rel_hi": 1.184,
-"sim_du": 0.0152,
-"sim_se": 0.0128,
-"sim_dwin": 0.0118,
+"rel_sim": 1.043,
+"rel_lo": 0.912,
+"rel_hi": 1.174,
+"sim_du": 0.013,
+"sim_se": 0.013,
+"sim_dwin": 0.0101,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -22967,12 +22967,12 @@
 "sim_chars": 13
 },
 "mod|Common|CulpritVerdict": {
-"rel_sim": 0.925,
-"rel_lo": 0.786,
-"rel_hi": 1.064,
-"sim_du": -0.0206,
-"sim_se": 0.0137,
-"sim_dwin": -0.0082,
+"rel_sim": 0.933,
+"rel_lo": 0.802,
+"rel_hi": 1.065,
+"sim_du": -0.0189,
+"sim_se": 0.013,
+"sim_dwin": -0.007,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -22997,12 +22997,12 @@
 "sim_chars": 13
 },
 "mod|Common|ForgeSpear": {
-"rel_sim": 0.957,
-"rel_lo": 0.816,
-"rel_hi": 1.099,
-"sim_du": -0.0036,
-"sim_se": 0.014,
-"sim_dwin": 0.0047,
+"rel_sim": 1.008,
+"rel_lo": 0.873,
+"rel_hi": 1.143,
+"sim_du": 0.0062,
+"sim_se": 0.0134,
+"sim_dwin": 0.0111,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23027,12 +23027,12 @@
 "sim_chars": 13
 },
 "mod|Common|HouseKeeping": {
-"rel_sim": 0.715,
-"rel_lo": 0.583,
-"rel_hi": 0.847,
-"sim_du": -0.0526,
-"sim_se": 0.0131,
-"sim_dwin": -0.0216,
+"rel_sim": 0.712,
+"rel_lo": 0.581,
+"rel_hi": 0.842,
+"sim_du": -0.0531,
+"sim_se": 0.0129,
+"sim_dwin": -0.0222,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23057,12 +23057,12 @@
 "sim_chars": 13
 },
 "mod|Common|Immolation": {
-"rel_sim": 2.104,
-"rel_lo": 1.948,
-"rel_hi": 2.26,
-"sim_du": 0.219,
-"sim_se": 0.0155,
-"sim_dwin": 0.1419,
+"rel_sim": 2.152,
+"rel_lo": 2.014,
+"rel_hi": 2.29,
+"sim_du": 0.2283,
+"sim_se": 0.0137,
+"sim_dwin": 0.1478,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23087,12 +23087,12 @@
 "sim_chars": 13
 },
 "mod|Common|OpeningStatement": {
-"rel_sim": 1.183,
-"rel_lo": 1.062,
-"rel_hi": 1.304,
-"sim_du": 0.0295,
-"sim_se": 0.012,
-"sim_dwin": 0.0168,
+"rel_sim": 1.179,
+"rel_lo": 1.071,
+"rel_hi": 1.287,
+"sim_du": 0.0287,
+"sim_se": 0.0107,
+"sim_dwin": 0.0174,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23117,12 +23117,12 @@
 "sim_chars": 13
 },
 "mod|Common|PiercingDeathSpear": {
-"rel_sim": 1.155,
-"rel_lo": 1.03,
-"rel_hi": 1.281,
-"sim_du": 0.0241,
-"sim_se": 0.0124,
-"sim_dwin": 0.0188,
+"rel_sim": 1.16,
+"rel_lo": 1.045,
+"rel_hi": 1.276,
+"sim_du": 0.0252,
+"sim_se": 0.0114,
+"sim_dwin": 0.0193,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23147,12 +23147,12 @@
 "sim_chars": 13
 },
 "mod|Common|Suicide": {
-"rel_sim": 0.719,
-"rel_lo": 0.593,
-"rel_hi": 0.846,
-"sim_du": -0.0517,
+"rel_sim": 0.752,
+"rel_lo": 0.625,
+"rel_hi": 0.879,
+"sim_du": -0.0453,
 "sim_se": 0.0126,
-"sim_dwin": -0.0257,
+"sim_dwin": -0.021,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23177,12 +23177,12 @@
 "sim_chars": 13
 },
 "mod|Common|YukiBackflip": {
-"rel_sim": 0.975,
-"rel_lo": 0.853,
-"rel_hi": 1.097,
-"sim_du": -0.0022,
-"sim_se": 0.012,
-"sim_dwin": 0.0001,
+"rel_sim": 0.966,
+"rel_lo": 0.849,
+"rel_hi": 1.084,
+"sim_du": -0.0037,
+"sim_se": 0.0116,
+"sim_dwin": -0.0005,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23207,12 +23207,12 @@
 "sim_chars": 13
 },
 "mod|Common|Alibi": {
-"rel_sim": 0.778,
-"rel_lo": 0.655,
-"rel_hi": 0.902,
-"sim_du": -0.049,
-"sim_se": 0.0122,
-"sim_dwin": -0.0228,
+"rel_sim": 0.781,
+"rel_lo": 0.664,
+"rel_hi": 0.897,
+"sim_du": -0.0486,
+"sim_se": 0.0115,
+"sim_dwin": -0.0223,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23237,12 +23237,12 @@
 "sim_chars": 13
 },
 "mod|Common|Counterargument": {
-"rel_sim": 1.098,
-"rel_lo": 0.967,
-"rel_hi": 1.228,
-"sim_du": 0.0129,
-"sim_se": 0.0129,
-"sim_dwin": 0.0135,
+"rel_sim": 1.11,
+"rel_lo": 0.986,
+"rel_hi": 1.234,
+"sim_du": 0.0154,
+"sim_se": 0.0123,
+"sim_dwin": 0.0159,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23267,12 +23267,12 @@
 "sim_chars": 13
 },
 "mod|Common|Dissolve": {
-"rel_sim": 1.218,
-"rel_lo": 1.089,
-"rel_hi": 1.348,
-"sim_du": 0.047,
-"sim_se": 0.0128,
-"sim_dwin": 0.0288,
+"rel_sim": 1.211,
+"rel_lo": 1.091,
+"rel_hi": 1.332,
+"sim_du": 0.0457,
+"sim_se": 0.0119,
+"sim_dwin": 0.0271,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23297,11 +23297,11 @@
 "sim_chars": 13
 },
 "mod|Common|Electrocution": {
-"rel_sim": 0.976,
-"rel_lo": 0.846,
-"rel_hi": 1.106,
-"sim_du": -0.0107,
-"sim_se": 0.0128,
+"rel_sim": 0.977,
+"rel_lo": 0.85,
+"rel_hi": 1.104,
+"sim_du": -0.0105,
+"sim_se": 0.0125,
 "sim_dwin": -0.0007,
 "sim_by": {
 "normal": {
@@ -23327,12 +23327,12 @@
 "sim_chars": 13
 },
 "mod|Common|FortuneTelling": {
-"rel_sim": 0.777,
-"rel_lo": 0.646,
-"rel_hi": 0.908,
-"sim_du": -0.0493,
-"sim_se": 0.013,
-"sim_dwin": -0.0251,
+"rel_sim": 0.731,
+"rel_lo": 0.604,
+"rel_hi": 0.857,
+"sim_du": -0.0583,
+"sim_se": 0.0125,
+"sim_dwin": -0.0327,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23357,12 +23357,12 @@
 "sim_chars": 13
 },
 "mod|Common|FutureOfPotions": {
-"rel_sim": 1.097,
-"rel_lo": 0.975,
-"rel_hi": 1.219,
-"sim_du": 0.0128,
-"sim_se": 0.0121,
-"sim_dwin": -0.0007,
+"rel_sim": 1.109,
+"rel_lo": 0.988,
+"rel_hi": 1.23,
+"sim_du": 0.0152,
+"sim_se": 0.012,
+"sim_dwin": 0.0022,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23387,12 +23387,12 @@
 "sim_chars": 13
 },
 "mod|Common|Guillotine": {
-"rel_sim": 0.868,
-"rel_lo": 0.75,
-"rel_hi": 0.986,
-"sim_du": -0.0229,
-"sim_se": 0.0117,
-"sim_dwin": -0.0105,
+"rel_sim": 0.892,
+"rel_lo": 0.778,
+"rel_hi": 1.007,
+"sim_du": -0.018,
+"sim_se": 0.0113,
+"sim_dwin": -0.0058,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23417,12 +23417,12 @@
 "sim_chars": 13
 },
 "mod|Common|IronMaiden": {
-"rel_sim": 1.239,
-"rel_lo": 1.101,
-"rel_hi": 1.377,
-"sim_du": 0.0404,
-"sim_se": 0.0137,
-"sim_dwin": 0.0282,
+"rel_sim": 1.227,
+"rel_lo": 1.091,
+"rel_hi": 1.362,
+"sim_du": 0.0381,
+"sim_se": 0.0134,
+"sim_dwin": 0.0271,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23447,11 +23447,11 @@
 "sim_chars": 13
 },
 "mod|Common|Prepare": {
-"rel_sim": 0.694,
-"rel_lo": 0.553,
-"rel_hi": 0.835,
-"sim_du": -0.0567,
-"sim_se": 0.0139,
+"rel_sim": 0.703,
+"rel_lo": 0.561,
+"rel_hi": 0.844,
+"sim_du": -0.0549,
+"sim_se": 0.014,
 "sim_dwin": -0.0255,
 "sim_by": {
 "normal": {
@@ -23477,12 +23477,12 @@
 "sim_chars": 13
 },
 "mod|Common|SleepingPill": {
-"rel_sim": 0.957,
-"rel_lo": 0.829,
-"rel_hi": 1.086,
-"sim_du": -0.0056,
-"sim_se": 0.0127,
-"sim_dwin": -0.0024,
+"rel_sim": 0.936,
+"rel_lo": 0.811,
+"rel_hi": 1.061,
+"sim_du": -0.0096,
+"sim_se": 0.0124,
+"sim_dwin": -0.0059,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23507,12 +23507,12 @@
 "sim_chars": 13
 },
 "mod|Common|Wall": {
-"rel_sim": 1.239,
-"rel_lo": 1.082,
-"rel_hi": 1.396,
-"sim_du": 0.0404,
-"sim_se": 0.0156,
-"sim_dwin": 0.0393,
+"rel_sim": 1.263,
+"rel_lo": 1.117,
+"rel_hi": 1.409,
+"sim_du": 0.045,
+"sim_se": 0.0145,
+"sim_dwin": 0.0423,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23537,12 +23537,12 @@
 "sim_chars": 13
 },
 "mod|Common|WitchLanguageMastery": {
-"rel_sim": 1.891,
-"rel_lo": 1.709,
-"rel_hi": 2.074,
-"sim_du": 0.1776,
-"sim_se": 0.0181,
-"sim_dwin": 0.115,
+"rel_sim": 1.918,
+"rel_lo": 1.755,
+"rel_hi": 2.081,
+"sim_du": 0.1829,
+"sim_se": 0.0162,
+"sim_dwin": 0.1185,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23567,12 +23567,12 @@
 "sim_chars": 13
 },
 "mod|Common|DeathPendulum": {
-"rel_sim": 0.9,
-"rel_lo": 0.764,
-"rel_hi": 1.036,
-"sim_du": -0.0253,
-"sim_se": 0.0135,
-"sim_dwin": -0.0118,
+"rel_sim": 0.887,
+"rel_lo": 0.753,
+"rel_hi": 1.021,
+"sim_du": -0.0279,
+"sim_se": 0.0133,
+"sim_dwin": -0.013,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23597,12 +23597,12 @@
 "sim_chars": 13
 },
 "mod|Common|Gallows": {
-"rel_sim": 0.946,
-"rel_lo": 0.821,
-"rel_hi": 1.072,
-"sim_du": -0.0057,
-"sim_se": 0.0124,
-"sim_dwin": 0.0012,
+"rel_sim": 0.94,
+"rel_lo": 0.817,
+"rel_hi": 1.063,
+"sim_du": -0.0069,
+"sim_se": 0.0122,
+"sim_dwin": 0.0018,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23627,12 +23627,12 @@
 "sim_chars": 13
 },
 "mod|Common|GuiltConclusive": {
-"rel_sim": 0.821,
-"rel_lo": 0.698,
-"rel_hi": 0.944,
-"sim_du": -0.0407,
-"sim_se": 0.0122,
-"sim_dwin": -0.018,
+"rel_sim": 0.834,
+"rel_lo": 0.709,
+"rel_hi": 0.958,
+"sim_du": -0.0383,
+"sim_se": 0.0123,
+"sim_dwin": -0.0162,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23657,12 +23657,12 @@
 "sim_chars": 13
 },
 "mod|Common|Hotpot": {
-"rel_sim": 1.113,
-"rel_lo": 0.981,
-"rel_hi": 1.244,
-"sim_du": 0.0246,
-"sim_se": 0.013,
-"sim_dwin": 0.0218,
+"rel_sim": 1.111,
+"rel_lo": 0.984,
+"rel_hi": 1.237,
+"sim_du": 0.0243,
+"sim_se": 0.0125,
+"sim_dwin": 0.0224,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23687,11 +23687,11 @@
 "sim_chars": 13
 },
 "mod|Common|PicnicTime": {
-"rel_sim": 0.793,
-"rel_lo": 0.672,
-"rel_hi": 0.913,
-"sim_du": -0.0463,
-"sim_se": 0.0119,
+"rel_sim": 0.786,
+"rel_lo": 0.663,
+"rel_hi": 0.908,
+"sim_du": -0.0476,
+"sim_se": 0.0121,
 "sim_dwin": -0.0217,
 "sim_by": {
 "normal": {
@@ -23717,12 +23717,12 @@
 "sim_chars": 13
 },
 "mod|Common|Prison": {
-"rel_sim": 1.184,
-"rel_lo": 1.031,
-"rel_hi": 1.337,
-"sim_du": 0.0297,
-"sim_se": 0.0152,
-"sim_dwin": 0.0254,
+"rel_sim": 1.21,
+"rel_lo": 1.069,
+"rel_hi": 1.351,
+"sim_du": 0.0348,
+"sim_se": 0.014,
+"sim_dwin": 0.0295,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23747,12 +23747,12 @@
 "sim_chars": 13
 },
 "mod|Common|WardenCommand": {
-"rel_sim": 1.115,
-"rel_lo": 0.97,
-"rel_hi": 1.259,
-"sim_du": 0.027,
-"sim_se": 0.0143,
-"sim_dwin": 0.0229,
+"rel_sim": 1.139,
+"rel_lo": 0.994,
+"rel_hi": 1.285,
+"sim_du": 0.0317,
+"sim_se": 0.0144,
+"sim_dwin": 0.0258,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23777,12 +23777,12 @@
 "sim_chars": 13
 },
 "mod|Common|WorldVanquisher": {
-"rel_sim": 0.921,
-"rel_lo": 0.801,
-"rel_hi": 1.041,
-"sim_du": -0.0106,
-"sim_se": 0.0119,
-"sim_dwin": -0.0019,
+"rel_sim": 0.93,
+"rel_lo": 0.825,
+"rel_hi": 1.035,
+"sim_du": -0.0089,
+"sim_se": 0.0104,
+"sim_dwin": -0.0008,
 "sim_by": {
 "normal": {
 "n": 54,

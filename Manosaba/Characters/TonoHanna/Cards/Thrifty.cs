@@ -43,7 +43,7 @@ public class Thrifty : PathCustomCardModel
 
 
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6m, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6m, ValueProp.Move), new CardsVar(1)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(CardKeyword.Exhaust)];
 
 
@@ -83,6 +83,8 @@ public class Thrifty : PathCustomCardModel
         if (statuses.Count > 0)
 
             await CreatureCmd.GainBlock(Owner.Creature, statuses.Count * perCard, ValueProp.Move, cardPlay);
+
+        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
 
     }
 

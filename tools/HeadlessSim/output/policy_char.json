@@ -22,5 +22,13 @@
  },
  "HasumiLeia": {
   "target_illusion": 0
+ },
+ "TonoHanna": {
+  "hand_hazard": 1.0,
+  "status_payoff": 1.0
+ },
+ "Defect": {
+  "hand_hazard": 1.0,
+  "status_payoff": 1.0
  }
 }
