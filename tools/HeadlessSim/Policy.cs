@@ -190,7 +190,14 @@ sealed class Policy
         ["shop_relic_value"] = (1.0, 0, 3),
         ["event_card_aware"] = (1.0, 0, 1),
         ["event_rules"] = (1.0, 0, 1),
-        ["unlock_status"] = (5.0, 0, 10),       // play a status card that blocks every other card (Enthralled) first
+        ["unlock_status"] = (5.0, 0, 10),
+        ["facing_rule"] = (1.0, 0, 1),
+        ["w_next_threat"] = (0.3, 0, 1),
+        ["w_growth"] = (0.5, 0, 2),             // enemies gaining strength every turn (Ritual, Demon Form, High Voltage, Territorial): kill them sooner        // weight of surviving enemies' predicted next-turn damage (move state machine)          // Surrounded: end the turn facing the side with the larger attack (last targeted card)
+        ["focus_leader"] = (1.0, 0, 1),         // minions flee when their leader dies: hit the leader unless a minion dies this turn
+        ["focus_leader_hp"] = (150.0, 0, 500),  // leader max HP needed for focus_leader (boss-sized)
+        ["crab_balance"] = (1.0, 0, 1),         // Crab Rage: spread damage so both parts die together
+        ["crab_kill_pen"] = (6.0, 0, 20),       // penalty for killing one Crab Rage part while another lives       // play a status card that blocks every other card (Enthralled) first
         ["potion_swap"] = (1.0, 0, 1),          // potion slots full + potion reward: discard the worst potion if the new one is better
         ["potion_swap_margin"] = (0.05, 0, 1),  // minimum value gain to swap          // situational event rules (card offers, heal by missing HP, unseen events)    // events that remove a shown card (Slippery Bridge): keep good cards by paying HP
         ["shop_reserve"] = (1.0, 0, 2),
@@ -327,9 +334,14 @@ sealed class Policy
 
                 // Illusion（會復活的召喚物）：打倒只讓它少行動一回合，有其他敵人時不當成擊殺目標
                 bool skipIll = this["target_illusion"] > 0 && enemies.Any(e => !IsIllusion(e));
-                var killable = enemies.Where(e => e.CurrentHp + e.Block <= dmg && !(skipIll && IsIllusion(e) && ThreatOf(e, player) == 0))
+                bool crab = CrabBalance(enemies);
+                var killable = enemies.Where(e => e.CurrentHp + e.Block <= dmg && !(skipIll && IsIllusion(e) && ThreatOf(e, player) == 0)
+                                                  && !(crab && HasPw(e, "CrabRagePower")))
                     .OrderByDescending(e => ThreatOf(e, player)).FirstOrDefault();
-                target = killable ?? enemies.OrderBy(e => e.CurrentHp + e.Block - this["target_threat"] * ThreatOf(e, player) + (skipIll && IsIllusion(e) ? 1000 : 0)).First();
+                target = killable ?? (crab
+                    ? enemies.OrderByDescending(e => e.CurrentHp + e.Block).First()
+                    : enemies.OrderBy(e => e.CurrentHp + e.Block - this["target_threat"] * ThreatOf(e, player)
+                                           + (skipIll && IsIllusion(e) ? 1000 : 0) + (MinionLow(e, enemies) ? 500 : 0)).First());
                 if (killable != null) v += this["w_kill"] * ((skipIll && IsIllusion(killable) ? 0 : 1) + ThreatOf(killable, player) / 10.0);
             }
         }
@@ -356,6 +368,32 @@ sealed class Policy
     }
 
     static bool IsIllusion(Creature e) => e.Powers.Any(pw => pw.GetType().Name == "IllusionPower");
+
+    /// <summary>
+    /// 被包圍（SurroundedPower，Kaiser Crab）：玩家面向一側，背後的敵人攻擊 ×1.5；打出指定目標的牌會轉向面對該目標那一側。
+    /// side：+1 = 帶 BackAttackLeft（玩家面向 Left 時在前方）、−1 = 帶 BackAttackRight、0 = 沒有方位。
+    /// </summary>
+    static int Side(Creature e) => HasPw(e, "BackAttackLeftPower") ? 1 : HasPw(e, "BackAttackRightPower") ? -1 : 0;
+
+    /// <summary>目前面向的那一側（+1 / −1）；沒有被包圍則 0。</summary>
+    static int FacingSide(Player player)
+    {
+        var pw = player.Creature.Powers.FirstOrDefault(p => p.GetType().Name == "SurroundedPower");
+        if (pw == null) return 0;
+        string f = pw.GetType().GetProperty("Facing")?.GetValue(pw)?.ToString() ?? "";
+        return f == "Left" ? 1 : f == "Right" ? -1 : 0;
+    }
+
+    static bool HasPw(Creature e, string n) => e.Powers.Any(pw => pw.GetType().Name == n);
+
+    /// <summary>爪牙（MinionPower）：領袖（非爪牙）死亡後爪牙放棄戰鬥 → 領袖活著時，打不死的爪牙排在後面。</summary>
+    bool MinionLow(Creature e, IList<Creature> enemies) =>
+        this["focus_leader"] > 0 && HasPw(e, "MinionPower")
+        && enemies.Any(o => o != e && o.IsAlive && !HasPw(o, "MinionPower") && o.MaxHp >= this["focus_leader_hp"]);   // 只對 Boss 級領袖（例如 KinPriest）；第一幕小怪群集中打領袖反而吃虧
+
+    /// <summary>螃蟹之怒（CrabRagePower）：一個死掉另一個 +5 力量 +99 格擋 → 平均削血，先打血多的。</summary>
+    bool CrabBalance(IList<Creature> enemies) =>
+        this["crab_balance"] > 0 && enemies.Count(o => o.IsAlive && HasPw(o, "CrabRagePower")) >= 2;
 
     static readonly HashSet<string> HandledVars = new()
     {
@@ -471,6 +509,74 @@ sealed class Policy
         foreach (var intent in e.Monster.NextMove.Intents.OfType<AttackIntent>())
             try { t += intent.GetTotalDamage(new[] { player.Creature }, e); } catch { }
         return t;
+    }
+
+    /// <summary>
+    /// 下回合預期傷害：依招式狀態機的下一招（MoveState.FollowUpState／FollowUpStateId）。
+    /// 固定招式直接算；隨機分支依權重取平均；條件分支與無法判斷者回傳 0。傷害用目前力量等狀態估算。
+    /// </summary>
+    /// <summary>
+    /// 每回合自動增加的力量（儀式、惡魔型態、高壓 2、地盤 1）與攻擊段數；拖越久每下越痛。
+    /// </summary>
+    internal static (double growth, int hits) Growth(Creature e)
+    {
+        double g = 0;
+        foreach (var pw in e.Powers)
+        {
+            switch (pw.GetType().Name)
+            {
+                case "RitualPower": g += Math.Max(1, pw.Amount); break;
+                case "DemonFormPower": g += Math.Max(3, pw.Amount); break;
+                case "HighVoltagePower": g += 2; break;
+                case "TerritorialPower": g += 1; break;
+            }
+        }
+        int hits = 1;
+        try
+        {
+            var atk = e.Monster?.NextMove.Intents.OfType<AttackIntent>().ToList();
+            if (atk is { Count: > 0 }) hits = Math.Max(1, atk.Sum(a => (int)(a.GetType().GetProperty("Repeats")?.GetValue(a) ?? 1)));
+        }
+        catch { }
+        return (g, hits);
+    }
+
+    internal static double NextThreat(Creature e, Player player)
+    {
+        try
+        {
+            var m = e.Monster;
+            var sm = m?.MoveStateMachine;
+            if (m == null || sm == null) return 0;
+            var cur = m.NextMove;
+            var next = cur.FollowUpState ?? (cur.FollowUpStateId != null && sm.States.TryGetValue(cur.FollowUpStateId, out var s) ? s : null);
+            double Dmg(MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine.MoveState mv)
+            {
+                double t = 0;
+                foreach (var intent in mv.Intents.OfType<AttackIntent>())
+                    try { t += intent.GetTotalDamage(new[] { player.Creature }, e); } catch { }
+                return t;
+            }
+            switch (next)
+            {
+                case MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine.MoveState mv:
+                    return Dmg(mv);
+                case MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine.RandomBranchState rb:
+                {
+                    double sum = 0, wsum = 0;
+                    foreach (var b in rb.States)
+                    {
+                        double w;
+                        try { w = b.GetWeight(); } catch { continue; }
+                        if (w <= 0 || !sm.States.TryGetValue(b.stateId, out var st) || st is not MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine.MoveState bm) continue;
+                        sum += w * Dmg(bm); wsum += w;
+                    }
+                    return wsum > 0 ? sum / wsum : 0;
+                }
+            }
+        }
+        catch { }
+        return 0;
     }
 
     /// <summary>Draw piles are visible in game: draw value depends on what is left to draw (draw pile, else discard which reshuffles).</summary>
@@ -651,6 +757,12 @@ sealed class Policy
             double gain = 0;
             if (this["energy_need"] > 0 && !x && Var(c, "Energy") is var eg && eg > 0) { gain = eg; other -= this["w_energy"] * eg; }
             cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, aoe ? dmg : 0, block, other, tgt, prio, vuln, gain));
+            // 被包圍：指定目標的牌另提供「打向另一側」的版本，讓組合評估能安排回合結束的朝向（同一張牌只會選一個版本）
+            if (this["facing_rule"] > 0 && c.TargetType == TargetType.AnyEnemy && tgt != null && FacingSide(player) != 0 && Side(tgt) != 0)
+            {
+                var alt = enemies.Where(e => Side(e) == -Side(tgt)).OrderByDescending(e => ThreatOf(e, player)).FirstOrDefault();
+                if (alt != null) cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, aoe ? dmg : 0, block, other, alt, prio, vuln, gain));
+            }
         }
         if (cands.Count == 0) return null;
         if (cands.Count > 12) cands = cands.OrderByDescending(k => k.Other + k.Single / 10 + k.Aoe / 10 + k.Block / 10).Take(12).ToList();
@@ -678,6 +790,16 @@ sealed class Policy
         if (this["rapier_rule"] > 0 && player.Relics.FirstOrDefault(r => r.GetType().Name == "Rapier") is { } rap)
             rapier = 0.6 + 0.1 * Math.Max(0, RelicRules.Level(rap) - 1);
         int fireball = this["fireball_rule"] > 0 ? player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "FireballSwarmPower")?.Amount ?? 0 : 0;
+        var minionLow = enemies.Select(e => MinionLow(e, enemies)).ToArray();
+        var growth = enemies.Select(Growth).ToArray();
+        var nextThreat = this["w_next_threat"] > 0 ? enemies.Select(e => NextThreat(e, player)).ToArray() : new double[enemies.Count];
+        // 被包圍：各敵人「在前方時」的威脅（目前在背後者 ÷1.5）；應面對攻擊總量較大的那側
+        int facing = this["facing_rule"] > 0 ? FacingSide(player) : 0;
+        var side = enemies.Select(Side).ToArray();
+        var rawThreat = enemies.Select((e, i) => facing != 0 && side[i] != 0 && side[i] != facing ? threat[i] / 1.5 : (double)threat[i]).ToArray();
+        int faceSide = facing == 0 ? 0
+            : Enumerable.Range(0, enemies.Count).Where(i => side[i] == 1).Sum(i => rawThreat[i]) >= Enumerable.Range(0, enemies.Count).Where(i => side[i] == -1).Sum(i => rawThreat[i]) ? 1 : -1;
+        bool crabBal = CrabBalance(enemies);
         double baseline = Evaluate(new List<Cand>());
         double bestV = double.NegativeInfinity;
         List<Cand>? bestSet = null;
@@ -689,8 +811,14 @@ sealed class Policy
             if (oneCard && (mask & (mask - 1)) != 0) continue;
             int cost = 0; bool hasX = false;
             var set = new List<Cand>();
+            bool dup = false;
             for (int i = 0; i < n; i++)
-                if ((mask & 1 << i) != 0) { set.Add(cands[i]); if (cands[i].X) hasX = true; else cost += cands[i].Cost; }
+                if ((mask & 1 << i) != 0)
+                {
+                    if (set.Any(k => ReferenceEquals(k.Card, cands[i].Card))) { dup = true; break; }
+                    set.Add(cands[i]); if (cands[i].X) hasX = true; else cost += cands[i].Cost;
+                }
+            if (dup) continue;
             int gains = (int)set.Sum(k => k.Gain);
             if (cost > energy + gains || hasX && set.Count(k => k.X) > 1) continue;
             if (hasX && this["x_per_energy"] > 0)
@@ -704,7 +832,8 @@ sealed class Policy
             if (v > bestV) { bestV = v; bestSet = set; }
         }
         if (bestSet == null || bestV <= baseline + 1e-6) return null;
-        var first = bestSet.OrderBy(k => k.X || EndsTurn(k.Card) ? 9 : k.Priority).ThenByDescending(k => k.Other).First();
+        var first = bestSet.OrderBy(k => k.X || EndsTurn(k.Card) ? 2 : facing != 0 && k.Target != null && Side(k.Target) == faceSide ? 1 : 0)
+            .ThenBy(k => k.Priority).ThenByDescending(k => k.Other).First();
         return (first.Card, first.Target);
 
         double Evaluate(List<Cand> set)
@@ -723,7 +852,8 @@ sealed class Policy
             var hp = enemies.Select(e => (double)(e.CurrentHp + e.Block) - aoe).ToArray();
             double dealt = aoe * enemies.Count;
             var order = Enumerable.Range(0, enemies.Count).Where(i => hp[i] > 0)
-                .OrderBy(i => ill[i] ? 1 : 0).ThenByDescending(i => (threat[i] + 1) / Math.Max(1, hp[i])).ToList();
+                .OrderBy(i => ill[i] ? 1 : 0).ThenBy(i => minionLow[i] && hp[i] > single ? 1 : 0)
+                .ThenByDescending(i => crabBal ? hp[i] : (threat[i] + 1) / Math.Max(1, hp[i])).ToList();
             double pool = single;
             foreach (var i in order)
             {
@@ -732,13 +862,41 @@ sealed class Policy
                 hp[i] -= use; pool -= use; dealt += use;
             }
             int kills = 0; double incoming = 0;
+            // 回合結束時的朝向：組合中有打向某側的牌 → 依排序，最後打向「應面對的那側」（faceSide）；否則維持目前朝向
+            int endFacing = facing;
+            if (facing != 0)
+            {
+                if (set.Any(k => k.Target != null && Side(k.Target) == faceSide)) endFacing = faceSide;
+                else if (set.Any(k => k.Target != null && Side(k.Target) == -faceSide)) endFacing = -faceSide;
+            }
             bool noAttack = this["dark_sight"] > 0 && set.Any(k => k.Card.GetType().Name == "DarkSight");
             for (int i = 0; i < enemies.Count; i++)
             {
-                if (hp[i] <= 0) { kills++; v += this["w_kill"] * ((ill[i] ? 0 : 1) + threat[i] / 10.0); }
-                else if (!noAttack) incoming += threat[i];
+                if (hp[i] <= 0)
+                {
+                    kills++; v += this["w_kill"] * ((ill[i] ? 0 : 1) + threat[i] / 10.0);
+                    // 螃蟹之怒：另一個部位還活著 → 它獲得 +5 力量與 99 格擋
+                    if (crabBal && HasPw(enemies[i], "CrabRagePower") && Enumerable.Range(0, enemies.Count).Any(j => j != i && hp[j] > 0 && HasPw(enemies[j], "CrabRagePower")))
+                        v -= this["crab_kill_pen"];
+                }
+                else if (!noAttack) incoming += facing != 0 && side[i] != 0 ? rawThreat[i] * (side[i] == endFacing ? 1.0 : 1.5) : threat[i];
             }
             if (enemies.Count > 0 && kills == enemies.Count) return v + 100 + this["w_damage"] * dealt / 10.0; // 本回合結束戰鬥
+            // 會成長的敵人：預估還要 T 回合才殺得掉，期間每回合多 growth 力量 × 段數 → 額外傷害 g·h·T(T+1)/2（早點打它，代價就小）
+            if (this["w_growth"] > 0)
+            {
+                double rate = Math.Max(6, dealt);
+                for (int i = 0; i < enemies.Count; i++)
+                    if (hp[i] > 0 && !ill[i] && growth[i].growth > 0)
+                    {
+                        double T = Math.Min(5, Math.Ceiling(hp[i] / rate));
+                        v -= this["w_growth"] * hpW * growth[i].growth * growth[i].hits * T * (T + 1) / 2;
+                    }
+            }
+            // 下回合威脅：存活敵人的下一招預期傷害（蓄力後重擊的敵人會被優先處理）
+            if (this["w_next_threat"] > 0)
+                for (int i = 0; i < enemies.Count; i++)
+                    if (hp[i] > 0 && !ill[i]) v -= this["w_next_threat"] * hpW * nextThreat[i];
             double taken = Math.Max(0, incoming - player.Creature.Block - block);
             if (rapier > 0) v += this["w_damage"] * rapier * Math.Min(incoming, player.Creature.Block + block) / 10.0;
             double wasted = Math.Max(0, block - Math.Max(0, incoming - player.Creature.Block));

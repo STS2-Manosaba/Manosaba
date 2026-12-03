@@ -33,5 +33,7 @@
  "shop_relic_value": 1,
  "thin_cantrip": 1,
  "late_pick_w": 1,
- "target_illusion": 1
+ "target_illusion": 1,
+ "vuln_rule": 1,
+ "focus_leader": 0
 }
