@@ -8,8 +8,10 @@ using MegaCrit.Sts2.Core.Modding;
 /// </summary>
 static class ModLoader
 {
-    public static readonly string ModBin = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,
-        @"..\..\..\..\..\Manosaba\.godot\mono\temp\bin\Debug"));
+    /// <summary>MANOSABA_BIN 可指定另一份 Manosaba.dll 所在目錄（例如 tools/card_balance/baselines/X：修改前的快照，用來做前後比較）。</summary>
+    public static readonly string ModBin = Environment.GetEnvironmentVariable("MANOSABA_BIN") is { Length: > 0 } mb
+        ? Path.GetFullPath(mb)
+        : Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, @"..\..\..\..\..\Manosaba\.godot\mono\temp\bin\Debug"));
 
     /// <summary>實際遊戲從 Steam 工作坊載入 BaseLib（附 BaseLibCompatibilityHelper），這裡沿用同一份。</summary>
     public static readonly string BaseLibDir = Environment.GetEnvironmentVariable("BASELIB_DIR")
