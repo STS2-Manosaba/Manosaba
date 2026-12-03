@@ -148,6 +148,41 @@ for card, lst in shared.items():
         dwin = st.fmean(x[1][2] for x in xs)
         out[f"{src}|{pool}|{card}"] = item(du, se, dwin, xs[0][1][3], xs[0][1][4], xs[0][2], chars=len(xs))
 
+# 基本卡（起始牌組卡）：來自 bgauntlet_*.csv（gauntlet --basic）。在 A10 起始牌組中分別「多放一張」與「抽掉一張」，
+# 打第一幕全部遭遇；邊際價值 = (Δu(多一張) − Δu(少一張)) ÷ 2，以每個種子為單位求平均與標準誤。
+# 換算：原版五角色起始卡邊際價值的中位數 = 1.00，rel = 1 + 0.4 ×（值 − 中位數）÷ 標準差（與其他稀有度同形式，但尺度各自獨立）。
+B_NOTE = ("基本卡用另一套試煉：在 A10 起始牌組中分別「多放一張」和「抽掉一張」，打第一幕全部遭遇，"
+          "取兩者差的一半作為這張卡的邊際價值。1.00 = 原版角色起始卡的中位數；和其他稀有度（第一幕結束時的實戰牌組試煉）不能直接比較。")
+bre = defaultdict(lambda: defaultdict(lambda: {"+1": [], "-1": []}))   # (角色, 卡) → 種子 → {±1: [Δu]}
+bw = defaultdict(lambda: {"+1": [], "-1": []})
+for f in glob.glob(str(OUT / "bgauntlet_*.csv")):
+    for r in csv.DictReader(open(f, encoding="utf-8")):
+        card, tag = r["card"][:-2], r["card"][-2:]
+        d = int(r["win"]) - float(r["hp_loss"]) - int(r["base_win"]) + float(r["base_hp_loss"])
+        bre[(r["character"], card)][r["seed"]][tag].append(d)
+        bw[(r["character"], card)][tag].append(int(r["win"]) - int(r["base_win"]))
+bval = {}
+for k, seeds in bre.items():
+    per = [(st.fmean(s["+1"]) - st.fmean(s["-1"])) / 2 for s in seeds.values() if s["+1"] and s["-1"]]
+    if len(per) < 2:
+        continue
+    dwin = (st.fmean(bw[k]["+1"]) - st.fmean(bw[k]["-1"])) / 2
+    bval[k] = (st.fmean(per), st.stdev(per) / math.sqrt(len(per)), dwin, len(per),
+               st.fmean(x for s in seeds.values() for x in s["+1"]), st.fmean(x for s in seeds.values() for x in s["-1"]))
+bvan = [v[0] for (ch, _), v in bval.items() if ch in VANILLA]
+if len(bvan) >= 3:
+    bmed, bsd = st.median(bvan), st.pstdev(bvan) or 1e-9
+    brel = lambda x: 1 + 0.4 * (x - bmed) / bsd
+    for (ch, card), (v, se, dwin, n, dp, dm) in bval.items():
+        if (ch, card) not in pools:
+            continue
+        out[f"{'original' if ch in VANILLA else 'mod'}|{ch}|{card}"] = {
+            "rel_sim": round(brel(v), 3), "rel_lo": round(brel(v - 1.96 * se), 3), "rel_hi": round(brel(v + 1.96 * se), 3),
+            "sim_du": round(v, 4), "sim_se": round(se, 4), "sim_dwin": round(dwin, 4), "sim_by": {},
+            "sim_snaps": n, "sim_chars": 1, "sim_kind": "basic", "sim_plus": round(dp, 4), "sim_minus": round(dm, 4),
+            "sim_note": B_NOTE}
+    print(f"基本卡 {sum(1 for k in out.values() if k.get('sim_kind') == 'basic')} 張；原版起始卡邊際價值中位數 {bmed:+.4f}、標準差 {bsd:.4f}")
+
 # 各角色 A10 實戰表現（快照來源的完整跑局）：第一幕通過率、通關率、起始牌組階段（前兩場普通戰）平均損失生命比例
 perf = {}
 RUNS = OUT / os.environ.get("PERF_RUNS", "final4_a10")
@@ -157,7 +192,9 @@ for f in RUNS.glob("*.json"):
     for r in rs:
         ms = [x for x in r["Rooms"] if x["Act"] == 1 and x["Type"] == "Monster"][:2]
         first2 += [max(0, x["HpBefore"] - x["HpAfter"]) / max(1, r["MaxHp"]) for x in ms]
-    perf[f.stem] = {"runs": len(rs), "act1": round(sum(r["BossesKilled"] >= 1 for r in rs) / len(rs), 3),
+    import datetime
+    perf[f.stem] = {"runs": len(rs), "updated": datetime.datetime.fromtimestamp(f.stat().st_mtime).strftime("%m/%d %H:%M"),
+                    "act1": round(sum(r["BossesKilled"] >= 1 for r in rs) / len(rs), 3),
                     "win": round(sum(r["Won"] for r in rs) / len(rs), 3),
                     "first2": round(st.fmean(first2), 3) if first2 else None}
 

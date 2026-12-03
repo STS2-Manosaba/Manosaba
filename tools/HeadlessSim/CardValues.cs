@@ -24,6 +24,41 @@ static class CardValues
         Console.WriteLine($"    sim card values: {Sim.Sum(kv => kv.Value.Count)} entries from {path}");
     }
 
+    /// <summary>
+    /// 依幕數變化的模擬品質（角色 → 卡 → [第一幕, 第二幕, 第三幕]），card_sim_values_act.json。
+    /// 用於數值隨冒險累積的卡（Coco 粉絲數）：各幕以該幕典型的累積值做起始牌組試煉。
+    /// 選牌時取「目前這一幕到第三幕」的平均（剩下的冒險中這張卡的期望價值）；出牌時仍讀卡片當下顯示的數值。
+    /// </summary>
+    static Dictionary<string, Dictionary<string, double[]>> ActSim = new();
+
+    public static void LoadActSim(string path)
+    {
+        if (!File.Exists(path)) return;
+        ActSim = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double[]>>>(File.ReadAllText(path)) ?? new();
+        Console.WriteLine($"    act card values: {ActSim.Sum(kv => kv.Value.Count)} entries from {path}");
+    }
+
+    static bool TryActSim(CardModel c, string name, out double s)
+    {
+        s = 0;
+        if (Character == null || !ActSim.TryGetValue(Character, out var av) || !av.TryGetValue(name, out var arr) || arr.Length == 0) return false;
+        int act = 0;
+        try { act = c.Owner?.RunState?.CurrentActIndex ?? 0; } catch { }
+        act = Math.Clamp(act, 0, arr.Length - 1);
+        // 依「活到該幕的機率」加權（第一幕死了，後面再強也用不到）；只取目前這一幕之後，權重自動換成相對比例
+        double sw = 0, sv = 0;
+        for (int a = act; a < arr.Length; a++)
+        {
+            double w = a < ActWeights.Length ? ActWeights[a] : ActWeights[^1];
+            sw += w; sv += w * arr[a];
+        }
+        s = sw > 0 ? sv / sw : arr[act];
+        return true;
+    }
+
+    /// <summary>各幕權重（--act-weights "1,0.6,0.25"）：大約是活到該幕的機率。全部相同 = 單純平均（A/B −2.23，已證實變差）。</summary>
+    public static double[] ActWeights = { 1.0, 0.6, 0.25 };
+
     public static void LoadSimJson(string json) =>
         Sim = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(json) ?? new();
 
@@ -70,7 +105,9 @@ static class CardValues
         var name = c.GetType().Name;
         double q = ByName.TryGetValue(name, out var e) ? e.Relative : DefaultFor(c);
         if (c.IsUpgraded && e != null && e.Score > 0 && !double.IsNaN(e.ScoreUpg)) q *= Math.Clamp(e.ScoreUpg / e.Score, 1.0, 2.0);
-        if (Character != null && Sim.TryGetValue(Character, out var sv) && sv.TryGetValue(name, out var s))
+        if (TryActSim(c, name, out var sa))
+            q = (1 - SimWeight) * q + SimWeight * sa * (q / Math.Max(0.01, e?.Relative ?? q));
+        else if (Character != null && Sim.TryGetValue(Character, out var sv) && sv.TryGetValue(name, out var s))
             q = (1 - SimWeight) * q + SimWeight * s * (q / Math.Max(0.01, e?.Relative ?? q)); // 保留升級加成
         return q;
     }

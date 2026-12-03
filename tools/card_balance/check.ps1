@@ -43,6 +43,10 @@ Log "build HeadlessSim -> $bin"
 dotnet build . -o $bin 2>&1 | Select-String " error |Build succeeded" | ForEach-Object { Log $_.Line }
 $dll = "$bin/HeadlessSim.dll"
 
+# starter-deck gauntlets start every relic fresh; characters whose cards scale with run-long state get a typical
+# early-run value instead (Coco: ~7 fans; A/B 2026-12-04 +0.87+-0.75, kept because it is closer to real play)
+$startState = @{ "SawatariCoco" = "--relic-state `"LiveStreamingEquipment|TotalFanCount=7`"" }
+$gArgs = if ($startState.ContainsKey($Character)) { $startState[$Character] } else { "" }
 $candArgs = ""
 if ($Variant) { $candArgs += " --card-var $Variant" }
 if ($Override) { $candArgs += " --var-override `"$Override`"" }
@@ -68,10 +72,10 @@ for ($it = 1; $it -le $Iters; $it++) {
     foreach ($side in $sides.Keys) {
         $sv = if ($it -eq 1) { "" } else { "--sim-values `"$run\values_${side}_$($it - 1).json`"" }
         for ($s = 0; $s -lt 3; $s++) {
-            $p += Start-Sim $side "gauntlet $Character --runs $GSeeds --shard $s/3 --base-filter zzz --base-count 0 --ctx-tag cb_$Tag-$side-$it --asc 10 --search 0 --policy output/policy.json $($sides[$side]) $sv" "$run\g_${side}_${it}_$s.log"
+            $p += Start-Sim $side "gauntlet $Character --runs $GSeeds --shard $s/3 --base-filter zzz --base-count 0 --ctx-tag cb_$Tag-$side-$it --asc 10 --search 0 --policy output/policy.json $gArgs $($sides[$side]) $sv" "$run\g_${side}_${it}_$s.log"
         }
         if ($it -eq 1) {
-            $p += Start-Sim $side "gauntlet $Character --runs $BSeeds --basic --ctx-tag cb_$Tag-$side --asc 10 --search 0 --policy output/policy.json $($sides[$side])" "$run\b_$side.log"
+            $p += Start-Sim $side "gauntlet $Character --runs $BSeeds --basic --ctx-tag cb_$Tag-$side --asc 10 --search 0 --policy output/policy.json $gArgs $($sides[$side])" "$run\b_$side.log"
         }
     }
     $p | ForEach-Object { $_.WaitForExit() }

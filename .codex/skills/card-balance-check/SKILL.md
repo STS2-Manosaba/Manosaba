@@ -76,7 +76,13 @@ powershell -File tools/card_balance/check.ps1 -Character TonoHanna -Cards Angels
 ```
 powershell -File tools/card_balance/apply.ps1 -Tag <check 的 Tag>
 ```
-會依序：重跑靜態卡牌資料 → 把該角色重新評分後的選牌價值寫入 `card_sim_values.json` → 刪掉改動卡過時的出牌實測效果並重新學習 → 重跑該角色的網頁分數並重建 `tools/card_score/output/Manosaba_card_strength.html`。覆蓋前的檔案都備份在 `runs/<Tag>/backup/`。模擬變體（方案 B）的結果不能 apply。
+會依序：
+1. 重跑靜態卡牌資料（全部卡牌，約 10 秒）。
+2. 把該角色重新評分後的選牌價值寫入 `card_sim_values.json`。
+3. 刪掉改動卡過時的出牌實測效果，並用 60 局重新學習。
+4. 重建該角色的網頁資料：A10 完整跑局 240 局（網頁的第一幕通過率、勝率與牌組快照）、卡池快照試煉、起始卡試煉（多一張／少一張），再合併所有角色產生 `tools/card_score/output/Manosaba_card_strength.html`。
+
+只重建**改動的那個角色**，其他角色沿用既有資料。若改的是共用卡、一次改了多個角色，或改了 bot 規則，對每個受影響的角色各跑一次 apply，或請開發者決定是否全部重建。覆蓋前的檔案都備份在 `runs/<Tag>/backup/`。模擬變體（方案 B）的結果不能 apply。
 
 ## 注意事項
 

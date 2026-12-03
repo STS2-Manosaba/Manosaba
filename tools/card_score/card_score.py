@@ -906,9 +906,8 @@ def evaluate(w: dict, inp: dict) -> dict:
     keep, overrides, titles = inp["keep"], inp["overrides"], inp["titles"]
     orig = copy.deepcopy(inp["orig"])
     all_mod = copy.deepcopy(inp["all_mod"])
-    # 精神創傷（Trauma*）為各角色共通的起始魔女化卡，刻意設計為負面，不列入比較
-    # 只排除一般的「Trauma＋角色名」（例如 TraumaHikamiMeruru）；TraumaReveal、TraumaSharing、TraumaTrueSakurabaEma 是不同的卡
-    mod = [c for c in all_mod if c.rarity in keep and not (c.name.startswith("Trauma") and c.name[6:] == c.pool)]
+    # 精神創傷（Trauma＋角色名）是各角色的起始卡（0 費，給魔女化增傷）；基本卡有起始卡試煉的模擬分數，一併列入
+    mod = [c for c in all_mod if c.rarity in keep]
     for c in orig + all_mod:
         score_noisy(c, w, overrides)
         apply_turn_model(c)

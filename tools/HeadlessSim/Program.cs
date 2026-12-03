@@ -39,6 +39,8 @@ static class Cli
         SelectIntent.Install();
         CardValues.Load(Path.Combine(Root, @"..\card_score\output\cards.csv"));
         if (!args.Contains("--no-sim-values")) CardValues.LoadSim(Opt("--sim-values") ?? Path.Combine(OutDir, "card_sim_values.json"));
+        if (!args.Contains("--no-act-values")) CardValues.LoadActSim(Opt("--act-values") ?? Path.Combine(OutDir, "card_sim_values_act.json"));
+        if (Opt("--act-weights") is { } aw) CardValues.ActWeights = aw.Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
         CardValues.SimWeight = double.Parse(Opt("--sim-weight") ?? "1.0", System.Globalization.CultureInfo.InvariantCulture);
         if (!args.Contains("--no-bias")) CardValues.LoadBias(Opt("--bias") ?? Path.Combine(OutDir, "play_bias.json"));
         var policy = Policy.Load(Opt("--policy") ?? Path.Combine(OutDir, "policy.json"));
@@ -69,6 +71,7 @@ static class Cli
         if (args.Contains("--no-event-fix")) RunSim.CombatEvents = false; else EventFixes.Install();
         { int cv = Array.IndexOf(args, "--card-var"); if (cv >= 0 && cv + 1 < args.Length) CardVariants.Install(args[cv + 1]); }
         { int vo = Array.IndexOf(args, "--var-override"); if (vo >= 0 && vo + 1 < args.Length) CardVariants.InstallOverrides(args[vo + 1]); }
+        { int rs = Array.IndexOf(args, "--relic-state"); if (rs >= 0 && rs + 1 < args.Length && args[rs + 1].Split('|') is { Length: 2 } p) RunSim.StartRelicState = (p[0], p[1]); }
         { int co = Array.IndexOf(args, "--cost-override"); if (co >= 0 && co + 1 < args.Length) CardVariants.InstallCosts(args[co + 1]); }
         var erFile = Path.Combine(OutDir, Opt("--elite-risk") ?? "elite_risk.json");
         if (!args.Contains("--no-elite-risk") && File.Exists(erFile)) RunSim.EliteRisk = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double[]>>(File.ReadAllText(erFile));

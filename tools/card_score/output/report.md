@@ -42,19 +42,19 @@ confidence：auto 純數值；partial 有額外邏輯（分數可能低估）；
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | mod | Common |  | 36 | 36 | 0.88 | 0.90 | 0.91 | 0.90 | 0.88 | 41.13 | 2 | 9 | 0 |
 | mod | Deprecated |  | 3 | 3 | 0.64 | 0.89 | 0.89 | 0.39 | 1.03 | 33.77 | 1 | 2 | 0 |
-| mod | HasumiLeia | Rapier | 47 | 47 | 0.90 | 1.03 | 1.08 | 0.87 | 0.90 | 47.29 | 9 | 10 | 0 |
-| mod | HikamiMeruru | PhotoOfTheGreatWitch, WitchesCauldron | 19 | 19 | 0.86 | 0.77 | 0.81 | 0.86 | 0.86 | 31.18 | 1 | 8 | 0 |
-| mod | HoshoMago | TarotDeck | 25 | 25 | 1.00 | 1.03 | 1.06 | 1.00 | 1.00 | 48.05 | 3 | 4 | 0 |
-| mod | JogasakiNoah | SprayCanOfNoah | 21 | 21 | 1.09 | 1.13 | 1.25 | 1.11 | 1.19 | 53.30 | 3 | 5 | 0 |
-| mod | KurobeNanoka | Ribbon, MagicalGun | 37 | 37 | 1.11 | 0.94 | 0.94 | 1.04 | 1.11 | 46.89 | 1 | 12 | 0 |
-| mod | NatsumeAnan | Clipboard | 18 | 18 | 0.99 | 1.04 | 1.06 | 0.99 | 0.99 | 49.74 | 0 | 2 | 0 |
-| mod | NikaidoHiro | PenOfHiro | 22 | 22 | 1.15 | 1.08 | 1.12 | 1.15 | 1.15 | 53.26 | 5 | 3 | 0 |
-| mod | SaekiMiria | CabinetKey | 43 | 43 | 1.01 | 1.07 | 1.09 | 0.99 | 1.01 | 51.69 | 5 | 7 | 0 |
-| mod | SakurabaEma | LegRing | 45 | 45 | 1.25 | 1.25 | 1.25 | 1.20 | 1.25 | 62.10 | 14 | 8 | 0 |
-| mod | SawatariCoco | LiveStreamingEquipment | 40 | 40 | 0.89 | 0.94 | 0.97 | 0.89 | 0.89 | 41.27 | 4 | 12 | 0 |
-| mod | ShitoAlisa | LegIrons | 23 | 23 | 1.10 | 1.23 | 1.24 | 1.06 | 1.15 | 56.52 | 8 | 5 | 0 |
+| mod | HasumiLeia | Rapier | 48 | 48 | 0.87 | 1.03 | 1.08 | 0.84 | 0.90 | 46.42 | 9 | 10 | 0 |
+| mod | HikamiMeruru | PhotoOfTheGreatWitch, WitchesCauldron | 20 | 20 | 0.85 | 0.76 | 0.81 | 0.85 | 0.85 | 29.89 | 1 | 8 | 0 |
+| mod | HoshoMago | TarotDeck | 26 | 26 | 0.98 | 1.02 | 1.05 | 0.98 | 1.00 | 46.41 | 3 | 4 | 0 |
+| mod | JogasakiNoah | SprayCanOfNoah | 22 | 22 | 1.05 | 1.11 | 1.23 | 1.03 | 1.10 | 51.12 | 3 | 5 | 0 |
+| mod | KurobeNanoka | Ribbon, MagicalGun | 38 | 38 | 1.09 | 0.95 | 0.95 | 1.06 | 1.09 | 47.59 | 1 | 12 | 0 |
+| mod | NatsumeAnan | Clipboard | 19 | 19 | 0.98 | 1.03 | 1.05 | 0.98 | 0.98 | 47.40 | 0 | 2 | 0 |
+| mod | NikaidoHiro | PenOfHiro | 23 | 23 | 1.13 | 1.07 | 1.11 | 1.13 | 1.13 | 51.17 | 5 | 3 | 0 |
+| mod | SaekiMiria | CabinetKey | 44 | 44 | 1.01 | 1.06 | 1.08 | 0.98 | 1.01 | 50.64 | 5 | 7 | 0 |
+| mod | SakurabaEma | LegRing | 46 | 46 | 1.24 | 1.24 | 1.24 | 1.17 | 1.24 | 60.75 | 14 | 9 | 0 |
+| mod | SawatariCoco | LiveStreamingEquipment | 41 | 41 | 0.88 | 0.93 | 0.97 | 0.88 | 0.88 | 40.39 | 4 | 12 | 0 |
+| mod | ShitoAlisa | LegIrons | 24 | 24 | 1.09 | 1.22 | 1.24 | 1.07 | 1.12 | 57.23 | 8 | 5 | 0 |
 | mod | TachibanaSherry | MagnifyingGlass | 39 | 39 | 0.90 | 0.94 | 0.97 | 0.89 | 0.90 | 42.55 | 4 | 8 | 0 |
-| mod | TonoHanna | FeatherFan | 42 | 42 | 0.91 | 0.89 | 0.90 | 0.90 | 0.91 | 39.91 | 1 | 9 | 0 |
+| mod | TonoHanna | FeatherFan | 43 | 43 | 0.91 | 0.89 | 0.90 | 0.88 | 0.91 | 39.11 | 1 | 9 | 0 |
 | original | Colorless |  | 65 | 65 | 1.04 | 1.07 | 1.24 | 1.04 | 1.04 | 52.87 | 9 | 8 | 0 |
 | original | Defect |  | 89 | 89 | 1.02 | 1.06 | 1.13 | 1.00 | 1.02 | 52.01 | 11 | 5 | 0 |
 | original | Ironclad |  | 88 | 88 | 0.99 | 1.02 | 1.06 | 0.99 | 0.99 | 50.06 | 7 | 6 | 0 |
@@ -154,6 +154,7 @@ unmodeled＝含隨機但尚未建模（分數未反映隨機部分），可在 r
 | Deprecated | 不當判決 | Uncommon | 2 | 1.28 | 0.64 | 3.22 | 10 | agent-low | Cards=1 | Deprecated；目標受強化攻擊傷害×2至其回合結束，不疊乘。單人只翻倍剩餘能量的攻擊（2費剩1能量≈+6傷；升級1費剩2能量≈+12傷）；多人隊友攻擊也翻倍，約+2.0 |
 | HikamiMeruru | 梅露露醫護室 | Uncommon | 2 | 1.25 | 0.63 | 2.59 | 9 | agent-low | MeruruInfirmary=1 | 止痛藥依層數分級生成（(層-1)/2 <5 輕止痛 2 血、5~11 止痛 5、≥12 強止痛 12），約每場 8 血，回血每點按逐次小額計；2 費貪婪少打（每場 0.04）樣本不足；升級改給全隊，多人 4 人×八折 |
 | HasumiLeia | 拋接 | Uncommon | 1 | 1.24 | 0.62 | 1.24 | 9 | agent-medium |  | 換牌約2張，品質提升有限 |
+| SakurabaEma | 精神創傷 | Basic | 0 | 0.71 | 0.61 | 1.06 | 0 | agent-medium | TraumaMajoka=10 | 你做得很好層數<5時才是此版本（前4場），魔女化倍率均≈70%→7/10.5層×0.07 |
 | HasumiLeia | 感覺好像喝了烈酒一樣 | Uncommon | 3 | 1.22 | 0.61 | 1.83 | 8 | agent-low | StrongSake=1 | 每劍技下回合 +1 能量；3 費貪婪極少打出(0.05~0.09 次/場)，打出後每次換得 4.2~6.9 能量，受抽牌限制約七成可用≈4.0；升級 2 費（費用另計） |
 | SawatariCoco | 搗蛋貓咪褲子 | Uncommon | 2 | 1.21 | 0.61 | 1.90 | 8 | agent-medium | Poison=3, Burn=3 | 全體 3/5 中毒+3/5 灼燒 |
 | SakurabaEma | 小笨狗？ | Uncommon | 1 | 1.18 | 0.59 | 2.20 | 7 | agent-medium | Kiang=1 | 艾瑪每次受擊−1傷：敵人每回合約1.5段×剩4.5回合≈6.8傷≈1.35格擋能量；升級固有+0.3；回合末5傷需希羅隊友的艾瑪狗，指定隊友機率0.088→多人+0.15 / 持續效果以期望剩餘 4.37 回合計 |

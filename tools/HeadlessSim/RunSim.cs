@@ -205,6 +205,8 @@ static class RunSim
                 RunManager.Instance.GenerateRooms();
                 // 快照牌組已包含起始遺物的效果（例如 Mago 的開局塔羅牌），不再重複觸發
                 if (FinalizeRelics && SnapDeck == null) await RunManager.Instance.FinalizeStartingRelics();
+                if (SnapDeck == null && StartRelicState is { } srs && player.Relics.FirstOrDefault(r => r.GetType().Name == srs.relic) is { } sr)
+                    SetRelicState(sr, srs.state);
                 await RunManager.Instance.SetActInternal(EncAct.TryGetValue(encId, out var ea) ? ea : 0);
                 var enc = ModelDb.AllEncounters.First(e => e.Id.Entry == encId).ToMutable();
                 var room = new CombatRoom(enc, run);
@@ -315,6 +317,11 @@ static class RunSim
     public static List<string>? SnapDeck, SnapRelics;
     /// <summary>快照試煉還原遺物存檔狀態（--no-relic-state 關閉）。</summary>
     public static bool RestoreRelicState = true;
+    /// <summary>
+    /// --relic-state "Relic|Prop=值;Prop=值"：非快照試煉（起始牌組）開戰前，把指定遺物的存檔狀態設成這個值。
+    /// 例如 Coco 的直播設備粉絲數：起始牌組試煉預設是 0，但玩家拿到卡時通常已累積數個粉絲。
+    /// </summary>
+    public static (string relic, string state)? StartRelicState;
 
     static readonly System.Globalization.CultureInfo Inv = System.Globalization.CultureInfo.InvariantCulture;
 

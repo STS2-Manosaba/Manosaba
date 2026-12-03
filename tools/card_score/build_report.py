@@ -27,12 +27,83 @@ for c in data["cards"]:
     r = cv.get((c["source"], c["pool"], c["name"]))
     if r:
         c["vars_s"] = r.get("vars", ""); c["upg_s"] = r.get("upgrade", "")
-payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 tpl = (HERE / "report_template.html").read_text(encoding="utf-8")
 fp = HERE / "findings.html"   # 人工撰寫的重點結論（HTML 片段）
 tpl = tpl.replace("__FINDINGS__", fp.read_text(encoding="utf-8") if fp.exists() else "<p class=\"note\">（尚未撰寫）</p>")
-sp = HERE / "starter_notes.html"   # 起始牌組偏弱的原因與建議（HTML 片段，卡名用 a.cardlink 連到卡牌清單）
-tpl = tpl.replace("__STARTERS__", sp.read_text(encoding="utf-8") if sp.exists() else "")
+def starters_html() -> str:
+    """起始牌組偏弱的原因與建議：每次重建時由最新數據產生（不再手寫）。
+    來源：起始卡試煉（HeadlessSim/output/bgauntlet_*.csv：起手勝率、各起始卡多一張／少一張的邊際價值，已由 merge_dsim 併入 sim.json）
+    與 A10 完整跑局（sim.json meta.perf：第一幕通過率）。"""
+    import glob
+    from html import escape
+    NAME = {"HasumiLeia": "Leia", "HikamiMeruru": "Meruru", "HoshoMago": "Mago", "JogasakiNoah": "Noah", "KurobeNanoka": "Nanoka",
+            "NatsumeAnan": "Anan", "NikaidoHiro": "Hiro", "SaekiMiria": "Miria", "SakurabaEma": "Ema", "SawatariCoco": "Coco",
+            "ShitoAlisa": "Alisa", "TachibanaSherry": "Sherry", "TonoHanna": "Hanna"}
+    perf = data.get("sim_meta", {}).get("perf", {})
+    start_win = {}
+    for f in glob.glob(str(HERE.parent / "HeadlessSim" / "output" / "bgauntlet_*.csv")):
+        rows = list(csv.DictReader(open(f, encoding="utf-8")))
+        if rows:
+            seen = {(r["seed"], r["encounter"]): int(r["base_win"]) for r in rows}
+            start_win[rows[0]["character"]] = sum(seen.values()) / len(seen)
+    basics = {}
+    for c in data["cards"]:
+        if c.get("sim_kind") == "basic" and c["pool"] in NAME:
+            basics.setdefault(c["pool"], []).append(c)
+    if not basics:
+        return "<p class=\"note\">（尚未執行起始卡試煉：HeadlessSim gauntlet --basic）</p>"
+    generic = lambda n: n.startswith(("Strike", "Defend", "Trauma"))
+    link = lambda c: f"<a class=\"cardlink\" data-card=\"{escape(c['name'])}\">{escape(c.get('title') or c['name'])}</a>"
+    # 多一張、少一張都完全沒差的卡（例如多人導向的交換、社交在單人試煉中不會打出）不算拖累
+    inert = lambda c: abs(c.get("sim_plus") or 0) < 1e-9 and abs(c.get("sim_minus") or 0) < 1e-9
+    sure_lo = lambda c: c.get("rel_hi") is not None and c["rel_hi"] < 1 and not inert(c)
+    sure_hi = lambda c: c.get("rel_lo") is not None and c["rel_lo"] > 1
+    chars = sorted(basics, key=lambda ch: start_win.get(ch, 1))
+    ref = sorted(v for v in start_win.values())
+    med = ref[len(ref) // 2] if ref else 0.6
+    out = [f"<p class=\"note\"><b>怎麼判斷</b>：<b>起手勝率</b>＝只用 A10 起始牌組（不加任何獎勵卡）打第一幕全部遭遇的勝率；"
+           f"每張起始卡的分數來自「多放一張／抽掉一張」的起始卡試煉（1.00＝原版角色起始卡中位數，低於 1.00 且 95% 區間整段在 1.00 以下＝確定拖累起始牌組）。"
+           f"起手勝率低於 mod 角色中位數（<span class=\"num\">{med:.0%}</span>）且第一幕通過率偏低的角色列為起始牌組偏弱。此段每次重建網頁時依最新試煉自動產生。</p>",
+           "<div class=\"scroll\"><table class=\"mini\"><thead><tr><th>角色</th><th class=\"r\">起手勝率</th><th class=\"r\">A10 第一幕通過</th>"
+           "<th>拖累起始牌組的卡</th><th>起始牌組的核心</th></tr></thead><tbody>"]
+    weak_chars = []
+    for ch in chars:
+        cs = sorted(basics[ch], key=lambda c: c["rel_sim"])
+        drag = [c for c in cs if sure_lo(c)]
+        core = [c for c in reversed(cs) if sure_hi(c)][:2]
+        sw, a1 = start_win.get(ch), perf.get(ch, {}).get("act1")
+        weak = sw is not None and sw < med and (a1 is None or a1 < 0.45)
+        if weak:
+            weak_chars.append(ch)
+        data.setdefault("starter", {})[ch] = {"win": sw, "weak": weak}   # A10 實戰表現表格用同一個判定
+        fmt = lambda c: f"{link(c)} <span class=\"num\">{c['rel_sim']:.2f}</span>"
+        out.append(f"<tr{' class=\"starter-weak\"' if weak else ''}><td>{NAME[ch]}</td><td class=\"r num\">{'' if sw is None else f'{sw:.0%}'}</td>"
+                   f"<td class=\"r num\">{'' if a1 is None else f'{a1:.0%}'}</td><td>{'、'.join(map(fmt, drag)) or '—'}</td><td>{'、'.join(map(fmt, core)) or '—'}</td></tr>")
+    out.append("</tbody></table></div>")
+    for ch in weak_chars:
+        cs = sorted(basics[ch], key=lambda c: c["rel_sim"])
+        own_drag = [c for c in cs if sure_lo(c) and not generic(c["name"])]
+        gen_drag = [c for c in cs if sure_lo(c) and generic(c["name"])]
+        own_core = [c for c in reversed(cs) if sure_hi(c) and not generic(c["name"])]
+        lines = []
+        for c in own_drag:
+            lines.append(f"{link(c)}（{c['rel_sim']:.2f}；多一張 Δ {c.get('sim_plus', 0):+.3f}、少一張 Δ {c.get('sim_minus', 0):+.3f}）拖累起始牌組："
+                         "建議保留主題，追加打出當下就有用的效果（傷害、格擋、抽牌或能量），或改成配合角色機制的效果。")
+        if gen_drag:
+            lines.append("通用卡 " + "、".join(link(c) for c in gen_drag) + " 也偏低，但這類卡各角色共用，不建議單獨調整；"
+                         "多數角色的防禦為負值，部分原因是 bot 在第一幕偏好速攻。")
+        if own_core:
+            lines.append("核心卡 " + "、".join(f"{link(c)}（{c['rel_sim']:.2f}）" for c in own_core) + " 已經很有用，加強它不是優先選項。")
+        if not own_drag:
+            lines.append("專屬起始卡沒有明顯拖累的；起手偏弱主要來自整體輸出不足，可考慮加強卡池中的普通卡。")
+        sw, a1 = start_win.get(ch), perf.get(ch, {}).get("act1")
+        out.append(f"<div class=\"starter-card\"><h3>{NAME[ch]}（起手勝率 {sw:.0%}"
+                   + (f"、A10 第一幕通過 {a1:.0%}" if a1 is not None else "") + f"）</h3><ul>{''.join(f'<li>{x}</li>' for x in lines)}</ul></div>")
+    return "\n".join(out)
+
+
+tpl = tpl.replace("__STARTERS__", starters_html())
+payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 # 範本省略了 <html>/<head>，單檔分享時補上完整文件骨架
 head, sep, rest = tpl.partition("<style>")
 html = ("<!doctype html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n"
