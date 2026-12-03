@@ -119,6 +119,10 @@ details.static > summary { cursor: pointer; color: var(--muted); font-size: 13px
 .sub-h { font-family: var(--font-display); font-size: 15px; margin: 6px 0 0 }
 .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; font-weight: 700 }
 tr.starter-weak td { background: var(--warn-soft) }
+.starter-card { margin: 12px 0; padding: 10px 14px; border-left: 4px solid var(--warn); background: var(--warn-soft); border-radius: 0 8px 8px 0 }
+.starter-card h3 { margin: 0 0 6px; font-size: 15px }
+.starter-card p { margin: 4px 0 }
+a.cardlink { cursor: pointer; text-decoration: underline dotted; color: inherit; font-weight: 600 }
 .suggest { margin-top: 10px; padding: 10px 14px; border-left: 4px solid var(--warn); background: var(--warn-soft); border-radius: 0 8px 8px 0 }
 .suggest b.t { color: var(--warn) }
 .suggest ul { margin: 4px 0 0; padding-left: 1.2em }
@@ -132,22 +136,22 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     <p class="sub">每張卡的強度來自實際戰鬥模擬：用遊戲本體在無頭模式跑 A10 戰鬥，比較「牌組加入這張卡」與「不加」的勝負和損血。<b>模擬強度 1.00</b> 代表原版正式版同稀有度卡的中位數。</p>
   </header>
 
-  <section aria-labelledby="fd-title" class="findings">
-    <h2 id="fd-title">重點結論</h2>
-    __FINDINGS__
-  </section>
-
   <section aria-labelledby="me-title">
-    <h2 id="me-title">怎麼算的</h2>
+    <h2 id="me-title">分數怎麼算的</h2>
     <div class="method">
       <ol>
-        <li><b>基準牌組</b>：從 bot 完整跑 A10 的對局中，取各角色在第一幕 Boss 前的真實牌組（含升級）與遺物，每個角色 <span class="num" id="mSnaps">–</span> 份，代表玩家已經組了一陣子牌的狀態。</li>
-        <li><b>戰鬥</b>：每份牌組打第一幕的菁英與 Boss，以及第二幕的全部遭遇（共 <span class="num" id="mEncs">–</span> 場），每場試 5 種打法取最好的一種。</li>
-        <li><b>配對比較</b>：同一份牌組、同一個隨機種子，分別「加入這張卡」與「不加」各打一次。效用 = 勝 1／敗 0，再減去損失的生命比例。兩者的差就是這張卡的 <b>Δ 效用</b>。</li>
+        <li><b>基準牌組</b>：讓 bot 完整跑 A10 冒險，取各角色在第一幕 Boss 前的真實牌組（含升級）與遺物，每個角色 <span class="num" id="mSnaps">–</span> 份。牌組已經很強的角色（Noah、Nanoka、Leia、Sherry）改用第二幕 Boss 前的牌組，讓勝負落在看得出差別的範圍。遺物的狀態一併還原（等級、Coco 的粉絲數等）。</li>
+        <li><b>戰鬥</b>：每份牌組打第一幕的菁英與 Boss，以及下一幕的全部遭遇（共 <span class="num" id="mEncs">–</span> 種）。bot 使用與遊戲內自動戰鬥相同的打法，每場只打一次，不重打挑最好的結果。</li>
+        <li><b>配對比較</b>：同一份牌組、同一個隨機種子，分別「加入這張卡」與「不加」各打一次。效用 = 勝 1／敗 0，再減去損失的生命比例；兩者的差就是這張卡的 <b>Δ 效用</b>。</li>
         <li><b>換算</b>：以原版 5 位正式角色同稀有度卡的 Δ 中位數為 1.00，依原版的分散程度縮放成模擬強度。</li>
       </ol>
-      <p class="note">bot 會整回合規劃出牌、試多種打法，並內建各角色的機制規則（例如漢娜人偶的連動、對敵減傷換算格擋），但仍比熟練玩家保守。需要特定組合才發揮的卡、第三幕才有用的卡，以及 bot 不擅長的機制，模擬值可能偏低。每張卡旁的誤差範圍是 95% 信賴區間，區間跨過 1.00 的卡不宜判定強弱。</p>
+      <p class="note">每張卡旁的範圍是 95% 信賴區間，區間跨過 1.00 的卡不宜判定強弱。需要特定組合才發揮的卡、第三幕以後才有用的卡，以及 bot 還不擅長的機制，模擬值可能偏低。</p>
     </div>
+  </section>
+
+  <section aria-labelledby="fd-title" class="findings">
+    <h2 id="fd-title">怎麼確認結果可信</h2>
+    __FINDINGS__
   </section>
 
   <section aria-labelledby="ov-title">
@@ -179,6 +183,8 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       <h3 class="sub-h">A10 實戰表現</h3>
       <p class="note">bot 完整跑 A10 三幕的結果（每位角色 <span class="num" id="perfRuns">–</span> 局）。<b>起始牌組階段</b>是第一幕前兩場普通戰平均損失的生命比例；超過 <span class="num">8%</span> 的角色標示為<span class="pill warn">起始牌組偏弱</span>，這類角色常在拿到好卡之前就被普通戰磨死，單看卡牌強度看不出來。</p>
       <div class="scroll"><table id="perfTable"></table></div>
+      <h3 class="sub-h">起始牌組偏弱的原因</h3>
+      __STARTERS__
     </div>
     <p class="note">每位角色取卡牌強度的中位數（強度右偏，平均值會被少數強卡拉高，可切換比較）。不含 Ancient 特殊卡與多人限定卡。點角色名可在下方卡牌清單篩選該角色。</p>
   </section>
@@ -398,21 +404,40 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
   const VAR_ZH = { Damage: "傷害", Block: "格擋", Cards: "抽牌", Energy: "能量", StrengthLoss: "減力量", KotodamaGain: "言靈", Vulnerable: "易傷", Weak: "虛弱",
     Heal: "回血", MajokaPower: "魔女化", Majoka: "魔女化", Repeat: "次數", Strength: "力量", Dexterity: "敏捷", Poison: "中毒", Summon: "召喚", Gold: "金幣" };
   const parseVars = (s) => (s || "").split(";").map((x) => x.replace(/^custom:/, "").split("=")).filter((x) => x.length === 2 && !isNaN(parseFloat(x[1]))).map(([k, v]) => [k, parseFloat(v)]);
+  // ---- 判讀：差距、強弱來自哪類戰鬥、天花板效應、調整方向（以 95% 區間給範圍） ----
+  const MAIN_VAR = { Attack: ["Damage", "CalculatedDamage"], Skill: ["Block", "CalculatedBlock", "Cards"], Power: [] };
   function suggest(c) {
-    if (c.rel_sim == null || c.rel_lo == null || !simSure(c) || c.bucket === "Ancient") return "";
-    const weak = c.rel_hi < 1;
-    const f = weak ? Math.min(2, Math.max(1.15, 1 / Math.max(c.rel_sim, 0.3))) : Math.max(0.5, Math.min(0.87, 1 / c.rel_sim));
-    const vars = parseVars(c.vars_s).filter(([k, v]) => v >= 2 && k !== "Repeat").slice(0, 2);
-    const items = vars.map(([k, v]) => { const nv = Math.max(1, Math.round(v * f)); return nv !== v ? `${esc(VAR_ZH[k] || k)} ${v} → <b class="num">${nv}</b>` : null; }).filter(Boolean);
-    const cost = Number(c.cost);
+    if (c.rel_sim == null || c.rel_lo == null || c.bucket === "Ancient") return "";
+    const sure = simSure(c);
+    const weak = c.rel_sim < 1;
+    const by = c.sim_by || {};
+    const kinds = ["normal", "elite", "boss"].filter((k) => by[k] && by[k].n >= 10);
     const lines = [];
-    if (items.length) lines.push(`數值調整：${items.join("、")}（約 ×${fmt(f)}）`);
-    if (weak && c.upg_s) lines.push(`或把升級效果（${esc(c.upg_s)}）直接給未升級版本`);
-    if (weak && cost >= 1) lines.push(`或降 1 費（${cost} → ${cost - 1}）`);
-    if (!weak && !isNaN(cost) && cost <= 2) lines.push(`或費用 +1（${cost} → ${cost + 1}）`);
-    if (!lines.length) lines.push(weak ? "主要效果需提升約 " + Math.round((f - 1) * 100) + "%" : "主要效果需降低約 " + Math.round((1 - f) * 100) + "%");
-    return `<div class="suggest"><b class="t">${weak ? "偏弱，修改建議" : "偏強，修改建議"}</b>（擇一即可）<ul>${lines.map((x) => `<li>${x}</li>`).join("")}</ul>
-      <div class="note">幅度以模擬強度粗估（假設強度大致與效果成正比），改完請重跑這張卡的試煉確認。${weak && c.confidence === "agent-low" ? "這張卡依賴特定組合，偏弱也可能是 bot 沒用好，建議先確認打法。" : ""}</div></div>`;
+    // 差距（以原版中位數為準的 Δ 效用差，換成「每場約多／少幾 % 勝率」的直觀說法）
+    if (c.sim_dwin != null) lines.push(`加入這張卡後，平均每場勝率 ${c.sim_dwin >= 0 ? "提高" : "降低"} <b class="num">${fmt(Math.abs(c.sim_dwin) * 100, 1)}%</b>，模擬強度 <b class="num">${fmt(c.rel_sim)}</b>（原版同稀有度中位數 = 1.00）。`);
+    // 強弱來自哪類戰鬥
+    if (kinds.length >= 2) {
+      const best = kinds.reduce((a, b) => by[a].du >= by[b].du ? a : b), worst = kinds.reduce((a, b) => by[a].du <= by[b].du ? a : b);
+      if (best !== worst) lines.push(`表現最好的是<b>${TYPE_NAME[best]}</b>（Δ 效用 ${by[best].du >= 0 ? "+" : ""}${fmt(by[best].du, 3)}），最差的是<b>${TYPE_NAME[worst]}</b>（${by[worst].du >= 0 ? "+" : ""}${fmt(by[worst].du, 3)}）。`);
+    }
+    // 天花板效應：不加卡時勝率已經很高
+    const hiBase = kinds.filter((k) => by[k].base_win >= 0.85);
+    if (hiBase.length) lines.push(`${hiBase.map((k) => TYPE_NAME[k]).join("、")}不加卡時勝率已達 85% 以上，加卡能改善的空間有限，分數可能偏保守。`);
+    if (!sure) {
+      lines.push(`95% 區間 ${fmt(c.rel_lo)}～${fmt(c.rel_hi)} 跨過 1.00：與原版典型卡的差距在誤差內，目前<b>不建議調整</b>。`);
+    } else {
+      // 調整方向：要回到 1.00 的效果倍率範圍（區間兩端各算一次）
+      const f1 = 1 / Math.max(0.3, weak ? c.rel_hi : c.rel_lo), f2 = 1 / Math.max(0.3, weak ? c.rel_lo : c.rel_hi);
+      const lo = Math.min(f1, f2), hi = Math.min(2.5, Math.max(f1, f2));
+      const pct = (f) => `${Math.round(Math.abs(f - 1) * 100)}%`;
+      const key = (MAIN_VAR[c.type] || []).map((k) => parseVars(c.vars_s).find(([n]) => n === k)).find(Boolean);
+      const rng = key ? `，例如${esc(VAR_ZH[key[0]] || key[0])} ${key[1]} → <b class="num">${Math.max(1, Math.round(key[1] * lo))}～${Math.max(1, Math.round(key[1] * hi))}</b>` : "";
+      lines.push(weak
+        ? `95% 區間整段低於 1.00，可確定偏弱。主要效果約需提高 <b>${pct(lo)}～${pct(hi)}</b>${rng}。`
+        : `95% 區間整段高於 1.00，可確定偏強。主要效果約需降低 <b>${pct(lo)}～${pct(hi)}</b>${rng}。`);
+    }
+    return `<div class="suggest"><b class="t">判讀${sure ? (weak ? "（偏弱）" : "（偏強）") : ""}</b><ul>${lines.map((x) => `<li>${x}</li>`).join("")}</ul>
+      <div class="note">調整幅度假設強度大致與主要效果成正比，只是起點；改完需重跑這張卡的試煉確認。分數代表照 bot 打法的強度，需要特定組合才發揮的卡可能被低估。</div></div>`;
   }
 
   // 模擬可信度：95% 區間是否跨過 1.00
@@ -560,6 +585,19 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     state.noLow = store.get("noLow", false) === true; $("noLow").checked = state.noLow;
     $("noLow").addEventListener("change", () => { state.noLow = $("noLow").checked; store.set("noLow", state.noLow); renderOverview(); renderHeat(); });
     ["fSearch", "fSource", "fPool", "fRarity", "fFlag", "fConf"].forEach((id) => $(id).addEventListener("input", renderCards));
+    // 說明文字中的卡名連結：清空篩選、搜尋該卡、展開詳情並捲到卡牌清單
+    document.addEventListener("click", (ev) => {
+      const a = ev.target.closest && ev.target.closest("a.cardlink");
+      if (!a) return;
+      ev.preventDefault();
+      const name = a.dataset.card;
+      ["fSource", "fPool", "fRarity", "fFlag", "fConf"].forEach((id) => { $(id).value = ""; });
+      $("fSearch").value = name;
+      const c = DATA.cards.find((k) => k.name === name && k.source === "mod") || DATA.cards.find((k) => k.name === name);
+      if (c) state.open.add(c.source + ":" + c.pool + ":" + c.name);
+      renderCards();
+      $("cards-title").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     const sm = data.sim_meta || {};
     $("mSnaps").textContent = sm.snaps ?? "–"; $("mEncs").textContent = sm.encounters ?? "–";
     renderCal(); renderUncertainty(); renderPerf(); renderAll();

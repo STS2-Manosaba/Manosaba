@@ -35,7 +35,7 @@ sealed class RunResult
     public bool Won;
     public int Act, Floor, Hp, MaxHp, Gold, Combats, Elites, Errors, BossesKilled, ActsTotal;
     public string DeathCause = "";
-    public List<string> Deck = new(), Relics = new(), Picks = new(), Skips = new(), MultiplayerOnlyInDeck = new();
+    public List<string> Deck = new(), Relics = new(), Picks = new(), Skips = new(), MultiplayerOnlyInDeck = new(), Offers = new();
     public List<RoomLog> Rooms = new();
     public List<string> ErrorMessages = new();
     /// <summary>適合排序／調參的單一分數：每推進一層 +1，每幕 Boss +10，勝利 +30，加上剩餘 HP 比例。</summary>
@@ -66,7 +66,7 @@ static class RunSim
         var run = RunState.CreateForTest(new[] { player }, ascensionLevel: Ascension, seed: seed);
         LocalContext.NetId = player.NetId;
         RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
-        var selector = new BotSelector(policy) { Player = player };
+        var selector = new BotSelector(policy) { Player = player, ExploreRng = new System.Random(StableHash(seed + "/explore")) };
         using var _ = CardSelectCmd.UseSelector(selector);
         var rng = new System.Random(StableHash(seed) ^ 0x5eed);
         try
@@ -184,7 +184,16 @@ static class RunSim
                     if (have != null && parts.Length > 2 && RestoreRelicState) SetRelicState(have, parts[2]);
                 }
             }
-            foreach (var id in extra) AddCardToDeck(player, id);
+            foreach (var id in extra)
+            {
+                // "-Name"：從牌組移除一張該卡（基礎卡試煉的「少一張」）
+                if (id.StartsWith('-'))
+                {
+                    var k = player.Deck.Cards.FirstOrDefault(x => x.GetType().Name == id[1..]);
+                    if (k != null) player.Deck.RemoveInternal(k);
+                }
+                else AddCardToDeck(player, id);
+            }
             var run = RunState.CreateForTest(new[] { player }, ascensionLevel: Ascension, seed: seed + "/" + encId);
             LocalContext.NetId = player.NetId;
             RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
@@ -297,6 +306,7 @@ static class RunSim
         // 有等級的 Manosaba 遺物（LevelingPathCustomRelicModel.RelicLevel）記為 名稱@等級
         res.Relics = player.Relics.Select(r => r.GetType().Name + (r.GetType().GetProperty("RelicLevel")?.GetValue(r) is int lv ? "@" + lv : "")).ToList();
         res.Picks = sel.Picks.ToList();
+        res.Offers = sel.Offers.ToList();
         res.Skips = sel.Skips.ToList();
         return res;
     }

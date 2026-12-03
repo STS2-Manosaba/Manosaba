@@ -200,6 +200,9 @@ sealed class Policy
         ["w_stun"] = (0.7, 0, 2),               // stun value: break Burrowed block (Tunneler) / fully block Imbalanced (BowlbugRock)
         ["tainted_rule"] = (1.0, 0, 1),         // Infested Prism: Tainted skills raise this turn's incoming attack damage per hit
         ["artifact_rule"] = (1.0, 0, 1),        // debuffs on an Artifact target are negated (only strip one stack)
+        ["w_hive"] = (0.3, 0, 2),               // Entomancer (PersonalHive): cost per attack hit (each hit shuffles Dazed into the draw pile)
+        ["pick_explore"] = (0.0, 0, 1),         // exploration: probability of a uniformly random card-reward choice (data collection only)
+        ["w_pick_learn"] = (0.0, 0, 3),         // weight of learned pick values (pick_values.json)
         ["bound_rule"] = (1.0, 0, 1),           // Bound affliction (Queen's Chains of Binding): only one Bound card per turn
         ["hand_hazard"] = (0.0, 0, 2),          // (mid-char A/B -0.48 -> off) play cards that hurt at end of turn while in hand (Beckon, Toxic, Burn) to avoid the damage
         ["ethereal_bonus"] = (0.0, 0, 2),       // (mid-char A/B -0.58 -> off) good Ethereal cards vanish if unplayed: extra value for playing them now
@@ -993,6 +996,9 @@ sealed class Policy
     public double PickThreshold(Player player) =>
         this["pick_threshold"] + this["deck_size_penalty"] * Math.Max(0, EffectiveDeckSize(player) - 12);
 
+    /// <summary>Learned pick values from exploration runs (pick_values.json).</summary>
+    public static Dictionary<string, Dictionary<string, double>>? PickLearned;
+
     /// <summary>Late-game pick bonus per character and card (late_values.json).</summary>
     public static Dictionary<string, Dictionary<string, double>>? LateValues;
 
@@ -1031,6 +1037,10 @@ sealed class Policy
         if (this["late_pick_w"] > 0 && LateValues != null && CardValues.Character is { } ch
             && LateValues.TryGetValue(ch, out var lv) && lv.TryGetValue(c.GetType().Name, out var lb))
             q += this["late_pick_w"] * 0.1 * lb;
+        // 探索選卡學到的價值（pick_values.py，分數單位）：每 10 分 ≈ 0.5 品質
+        if (this["w_pick_learn"] > 0 && PickLearned != null && CardValues.Character is { } chp
+            && PickLearned.TryGetValue(chp, out var pl) && pl.TryGetValue(c.GetType().Name, out var pv))
+            q += this["w_pick_learn"] * 0.05 * pv;
         return q;
     }
 
@@ -1183,16 +1193,35 @@ sealed class BotSelector : ICardSelector
         return Task.FromResult(res0.AsEnumerable());
     }
 
+    /// <summary>探索選卡（pick_explore）：每次卡牌獎勵記錄「樓層|提供的卡|選擇|是否探索」，供 pick_values.py 學習。</summary>
+    public readonly List<string> Offers = new();
+    /// <summary>探索選卡的亂數（每局由 RunSim 依種子設定，結果可重現）。</summary>
+    public System.Random ExploreRng = new(1);
+
     public CardRewardSelection GetSelectedCardReward(IReadOnlyList<CardCreationResult> options, IReadOnlyList<CardRewardAlternative> alternatives)
     {
+        var offered = options.Select(o => o.Card).Where(c => !CardValues.IsExcluded(c)).ToList();
+        string floor = Player?.RunState is { } rs ? $"{rs.CurrentActIndex + 1}-{rs.ActFloor}" : "?";
+        // 探索：以 pick_explore 機率在「提供的卡＋略過」中均勻隨機選（產生無偏的對照資料）
+        if (Policy["pick_explore"] > 0 && offered.Count > 0 && ExploreRng.NextDouble() < Policy["pick_explore"])
+        {
+            int k = ExploreRng.Next(offered.Count + 1);
+            var pick = k < offered.Count ? offered[k] : null;
+            Offers.Add($"{floor}|{string.Join("/", offered.Select(c => c.GetType().Name))}|{pick?.GetType().Name ?? "-"}|1");
+            if (pick != null) { Picks.Add(pick.GetType().Name); return new CardRewardSelection { card = pick }; }
+            Skips.Add(string.Join("/", offered.Select(c => c.GetType().Name)));
+            return new CardRewardSelection();
+        }
         double threshold = Player != null ? Policy.PickThreshold(Player) : Policy["pick_threshold"];
         var best = options.Select(o => o.Card).Where(c => !CardValues.IsExcluded(c)).OrderByDescending(c => Policy.PickValue(c, Player)).FirstOrDefault();
         if (best != null && Policy.PickValue(best, Player, synergy: false) >= threshold)
         {
             Picks.Add(best.GetType().Name);
+            Offers.Add($"{floor}|{string.Join("/", offered.Select(c => c.GetType().Name))}|{best.GetType().Name}|0");
             return new CardRewardSelection { card = best };
         }
         if (best != null) Skips.Add(string.Join("/", options.Select(o => o.Card.GetType().Name)));
+        Offers.Add($"{floor}|{string.Join("/", offered.Select(c => c.GetType().Name))}|-|0");
         return new CardRewardSelection();
     }
 }

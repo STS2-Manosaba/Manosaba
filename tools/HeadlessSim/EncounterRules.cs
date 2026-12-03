@@ -67,7 +67,7 @@ static class EncounterRules
             }
         }
         // Entomancer（PersonalHive）：每段攻擊把 N 張暈眩塞進抽牌堆
-        if (attack && Enemy(combat, "PersonalHivePower") is > 0 and var hive) v -= 0.3 * hive * hits;
+        if (attack && Enemy(combat, "PersonalHivePower") is > 0 and var hive) v -= p["w_hive"] * hive * hits;
         // Globe Head（Galvanic）：打出帶電卡受到 N 傷害
         if (aff == "Galvanized" && Enemy(combat, "GalvanicPower") is > 0 and var galv) v -= hpW * galv * 1.5;
         // Infested Prism（VitalSpark）：打出被污染的卡獲得 Tainted

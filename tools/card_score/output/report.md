@@ -45,12 +45,12 @@ confidence：auto 純數值；partial 有額外邏輯（分數可能低估）；
 | mod | HasumiLeia | Rapier | 47 | 47 | 0.90 | 1.03 | 1.08 | 0.87 | 0.90 | 47.29 | 9 | 10 | 0 |
 | mod | HikamiMeruru | PhotoOfTheGreatWitch, WitchesCauldron | 19 | 19 | 0.86 | 0.77 | 0.81 | 0.86 | 0.86 | 31.18 | 1 | 8 | 0 |
 | mod | HoshoMago | TarotDeck | 25 | 25 | 1.00 | 1.03 | 1.06 | 1.00 | 1.00 | 48.05 | 3 | 4 | 0 |
-| mod | JogasakiNoah | SprayCanOfNoah | 19 | 19 | 1.00 | 1.18 | 1.25 | 1.01 | 1.00 | 50.91 | 3 | 5 | 0 |
-| mod | KurobeNanoka | Ribbon, MagicalGun | 36 | 36 | 1.08 | 0.92 | 0.93 | 1.04 | 1.08 | 45.71 | 1 | 12 | 0 |
+| mod | JogasakiNoah | SprayCanOfNoah | 21 | 21 | 1.09 | 1.13 | 1.25 | 1.11 | 1.19 | 53.30 | 3 | 5 | 0 |
+| mod | KurobeNanoka | Ribbon, MagicalGun | 37 | 37 | 1.11 | 0.94 | 0.94 | 1.04 | 1.11 | 46.89 | 1 | 12 | 0 |
 | mod | NatsumeAnan | Clipboard | 18 | 18 | 0.99 | 1.04 | 1.06 | 0.99 | 0.99 | 49.74 | 0 | 2 | 0 |
 | mod | NikaidoHiro | PenOfHiro | 22 | 22 | 1.15 | 1.08 | 1.12 | 1.15 | 1.15 | 53.26 | 5 | 3 | 0 |
-| mod | SaekiMiria | CabinetKey | 42 | 42 | 1.02 | 1.08 | 1.10 | 1.00 | 1.02 | 52.40 | 5 | 7 | 0 |
-| mod | SakurabaEma | LegRing | 43 | 43 | 1.22 | 1.21 | 1.21 | 1.15 | 1.22 | 60.67 | 12 | 8 | 0 |
+| mod | SaekiMiria | CabinetKey | 43 | 43 | 1.01 | 1.07 | 1.09 | 0.99 | 1.01 | 51.69 | 5 | 7 | 0 |
+| mod | SakurabaEma | LegRing | 45 | 45 | 1.25 | 1.25 | 1.25 | 1.20 | 1.25 | 62.10 | 14 | 8 | 0 |
 | mod | SawatariCoco | LiveStreamingEquipment | 40 | 40 | 0.89 | 0.94 | 0.97 | 0.89 | 0.89 | 41.27 | 4 | 12 | 0 |
 | mod | ShitoAlisa | LegIrons | 23 | 23 | 1.10 | 1.23 | 1.24 | 1.06 | 1.15 | 56.52 | 8 | 5 | 0 |
 | mod | TachibanaSherry | MagnifyingGlass | 39 | 39 | 0.90 | 0.94 | 0.97 | 0.89 | 0.90 | 42.55 | 4 | 8 | 0 |
@@ -108,6 +108,7 @@ unmodeled＝含隨機但尚未建模（分數未反映隨機部分），可在 r
 | ShitoAlisa | 災厄少女 | Uncommon | 1 | 4.20 | 2.11 | 5.98 | 96 | agent-medium | custom:DisasterGirlDmg=7, DisasterGirl=1 | 每施加5灼燒觸發7/11傷；打出後每場觸發3.2~5.2次，邊際傷害22(火球型)/24(灼燒型第二張)/36(燃燒型)；升級31~50傷 |
 | TachibanaSherry | 雙拳 | Rare | 1 | 4.33 | 2.11 | 5.77 | 93 | agent-medium | Damage=5 | 模擬打出時力量 4.2~4.8，平均 4.2~4.6 段，基礎 5×4.5 段≈22.5 傷(3.75)+力量乘段數的增益部分 0.5；升級 7 傷/段 |
 | TachibanaSherry | 左拳 | Basic | 1 | 2.42 | 2.10 | 2.94 | 95 | agent-high | Damage=6, Strength=1 |  |
+| SakurabaEma | 精神創傷-真 | Basic | 0 | 2.40 | 2.09 | 3.60 | 95 | agent-medium | TraumaMajoka=20 | 層數≥5後轉真版；擊殺約1.5隻/場，第9場起層數13，倍率均≈170%→34/51層；魔女化≥100於38%場次出現，飽和後每層取0.05 |
 | SakurabaEma | 反駁 | Common | 1 | 3.50 | 2.08 | 4.79 | 99 | agent-medium | custom:DamagePerCard=1 | 9/12傷1.5/2.0＋提出證據1.2（每場約10.3次，圖鑑空1%；最佳證物多為控制面板≈2.3、彈痕/十字弓/檔案≈1.1~1.3，證言僅0.83）；進度≥10時每張圖鑑+1/+2傷，E[就緒×圖鑑張數]=4.3→+0.72/+1.44（打出時進度≥10為53%、≥20為23%；整場達10為78%、達20為40%） |
 | SawatariCoco | 淋浴間直播 | Uncommon | 1 | 4.09 | 2.05 | 5.24 | 95 | auto | Block=15, Hiding=1 |  |
 | HikamiMeruru | 藥水工廠 | Rare | 1 | 4.19 | 2.04 | 7.07 | 92 | agent-medium | PotionFactory=2 | 回合開始 2 瓶隨機基礎藥水；藥水欄幾乎常滿（戰末持有 6.2/7 格），每次打出溢出 6 瓶、兌現 3.25（啟發式囤藥偏保守）；升級固有 / 持續效果以期望剩餘 4.37 回合計 |
@@ -117,6 +118,7 @@ unmodeled＝含隨機但尚未建模（分數未反映隨機部分），可在 r
 | SaekiMiria | 行走的不幸 | Uncommon | 1 | 3.93 | 1.97 | 4.86 | 95 | agent-medium | Unlucky=2, WalkingMisfortune=1 | 第 2.5~2.8 回合打出，剩約 4 回合每回合 +1 能量（多數回合能用完，剩餘能量均值 0.05~0.6）；厄運 2(1) 每回合自傷，每場約 7 血；邊際模擬每場 +45 傷、+7 失血（含厄運餵運氣轉移的連動） / 持續效果以期望剩餘 4.37 回合計 |
 | SakurabaEma | 受夠繁文縟節了！ | Uncommon | 0 | 3.84 | 1.93 | 4.52 | 94 | agent-medium |  | 0費提出證據×3：打出時平均第2回合、圖鑑約3張，每次約1.05（同一證物每回合限3次不受限）＋裁判進度+1≈0.1；升級去消耗不改單次值 |
 | Common | 火刑 | Rare | 1 | 3.94 | 1.92 | 4.98 | 91 | agent-medium | Damage=8, Burn=5 | 全體 8 傷 + 全體 5 灼燒；升級 12 傷 |
+| SakurabaEma | AccUhEarts-告- | Rare | 1 | 3.91 | 1.91 | 5.00 | 91 | agent-medium |  | 5/7傷×段數＋提出證據1.2（每場約10.3次，圖鑑空1%；最佳證物多為控制面板≈2.3、彈痕/十字弓/檔案≈1.1~1.3，證言僅0.83）；段數=進度≥10時min(5,1+圖鑑張數)，三型加權期望3.1段（證物型4.1段） |
 | NikaidoHiro | 打擊-天 | Common | 1 | 3.17 | 1.88 | 4.16 | 98 | agent-medium | Damage=12, Cards=1 | 實測每次 12.7~13.8 傷 2.2＋抽 1 0.5＋上段（後續攻擊 ×1.2、格檔 ×0.8）約 0.2；升級 18 基礎實測 18.3~19.2 傷 |
 | SakurabaEma | 證物打擊 | Common | 1 | 3.09 | 1.83 | 3.61 | 98 | agent-medium | TrialDamage=6, Cards=1 | 6/9傷1.0/1.5＋提出證據1.2（每場約10.3次，圖鑑空1%；最佳證物多為控制面板≈2.3、彈痕/十字弓/檔案≈1.1~1.3，證言僅0.83）＋活體書頁：2傷(+使用次數)＋易傷1≈0.7，目標易傷≥3才回1能約+0.1 |
 | SakurabaEma | 贊同 | Common | 1 | 3.09 | 1.83 | 4.51 | 98 | agent-medium | custom:BlockPerArgument=3 | 多人限定：發言(抽1+議論1+進度≈0.6)＋雙方5/8格擋(各1.0/1.6)；+3/4×目標議論需進度≥10且隊友有議論，非艾瑪隊友議論≈0 |

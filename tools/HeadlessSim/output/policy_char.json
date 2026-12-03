@@ -5,14 +5,17 @@
  },
  "NatsumeAnan": {
   "pp_elite_mult": 1.7,
-  "target_illusion": 0
+  "target_illusion": 0,
+  "pick_threshold": 1.05
  },
  "TachibanaSherry": {
   "pp_v_card": 0.3999999999999999,
-  "target_illusion": 0
+  "target_illusion": 0,
+  "pick_threshold": 1.05
  },
  "KurobeNanoka": {
-  "target_illusion": 0
+  "target_illusion": 0,
+  "pick_threshold": 1.05
  },
  "SawatariCoco": {
   "target_illusion": 0

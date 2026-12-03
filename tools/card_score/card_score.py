@@ -217,6 +217,23 @@ def parse_card(source, pool, name, body, file_text, path) -> Card | None:
         if len(a) >= 4 and a[1].startswith("CardType."):
             args = a
             break
+        # 缺少的參數由同檔案父類別的建構子補齊：
+        #   Noah 赤血操術 : SekketsusoujitsuAttackCard → base(費用, 稀有度, 目標)，類型在父類別
+        #   Ema 審判卡 AccUhEartsIndictment : AccUhEartsBase → base(稀有度)，其餘都在父類別
+        rar = next((x for x in a if x.startswith("CardRarity.")), None)
+        if rar and not any(x.startswith("CardType.") for x in a):
+            pm = re.match(r"class\s+\w+\s*:\s*(\w+)", body)
+            pc = re.search(rf"\b{re.escape(pm.group(1))}\s*\([^)]*\)\s*:\s*base\(([^()]*)\)", file_text) if pm else None
+            if pc:
+                p = [x.strip() for x in pc.group(1).split(",")]
+                p = [rar if (x == "rarity" or x.startswith("CardRarity.")) else x for x in p]
+                if len(a) >= 3 and a[0].lstrip("-").isdigit():   # 子類別自帶費用與目標
+                    p = [a[0] if i == 0 else x for i, x in enumerate(p)]
+                    tgt = next((x for x in a if x.startswith("TargetType.")), None)
+                    p = [tgt if (tgt and x.startswith("TargetType.")) or x == "targetType" else x for x in p]
+                if len(p) >= 4 and p[1].startswith("CardType."):
+                    args = p
+                    break
     if not args and re.match(r"class\s+\w+\s*:\s*HoshoMagoArcanaBase", body):
         # 瑪格大阿爾克那：base(費用 = 1, 類型 = Skill, 目標 = Self)，稀有度固定 Ancient
         am = re.search(r":\s*base\(([^()]*)\)", body)
@@ -890,7 +907,8 @@ def evaluate(w: dict, inp: dict) -> dict:
     orig = copy.deepcopy(inp["orig"])
     all_mod = copy.deepcopy(inp["all_mod"])
     # 精神創傷（Trauma*）為各角色共通的起始魔女化卡，刻意設計為負面，不列入比較
-    mod = [c for c in all_mod if c.rarity in keep and not c.name.startswith("Trauma")]
+    # 只排除一般的「Trauma＋角色名」（例如 TraumaHikamiMeruru）；TraumaReveal、TraumaSharing、TraumaTrueSakurabaEma 是不同的卡
+    mod = [c for c in all_mod if c.rarity in keep and not (c.name.startswith("Trauma") and c.name[6:] == c.pool)]
     for c in orig + all_mod:
         score_noisy(c, w, overrides)
         apply_turn_model(c)

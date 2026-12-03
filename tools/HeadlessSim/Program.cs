@@ -67,8 +67,10 @@ static class Cli
         RunSim.BossTrace = args.Contains("--boss-trace");
         RunSim.FinalizeRelics = !args.Contains("--no-finalize-relics");
         if (args.Contains("--no-event-fix")) RunSim.CombatEvents = false; else EventFixes.Install();
+        { int cv = Array.IndexOf(args, "--card-var"); if (cv >= 0 && cv + 1 < args.Length) CardVariants.Install(args[cv + 1]); }
         var erFile = Path.Combine(OutDir, Opt("--elite-risk") ?? "elite_risk.json");
         if (!args.Contains("--no-elite-risk") && File.Exists(erFile)) RunSim.EliteRisk = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double[]>>(File.ReadAllText(erFile));
+        if (File.Exists(Path.Combine(OutDir, "pick_values.json"))) Policy.PickLearned = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(Path.Combine(OutDir, "pick_values.json")));
         if (File.Exists(Path.Combine(OutDir, "late_values.json"))) Policy.LateValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(Path.Combine(OutDir, "late_values.json")));
         var charPol = Opt("--char-policy") ?? Path.Combine(OutDir, "policy_char.json");
         if (!args.Contains("--no-char-policy") && File.Exists(charPol))
@@ -280,7 +282,15 @@ static class Cli
                         .Where(k => !CardValues.IsExcluded(k))   // realtime cards (WitchIslandExpedition) are unusable by the bot
                         .Where(k => only == null || only.Contains(k.GetType().Name))
                         .OrderBy(k => k.GetType().Name).ToList();
-                    var mine = pool.Where((_, i) => i % shard[1] == shard[0]).ToList();
+                    // --basic：基礎卡試煉。用起始牌組，對每種起始卡各測「多一張」(+) 與「少一張」(-)；輸出 bgauntlet_*.csv
+                    bool basicMode = args.Contains("--basic");
+                    var variants = basicMode
+                        ? MegaCrit.Sts2.Core.Entities.Players.Player.CreateForNewRun(Boot.Character(c), MegaCrit.Sts2.Core.Unlocks.UnlockState.all, 1uL).Deck.Cards
+                            .GroupBy(k => k.GetType().Name).OrderBy(g => g.Key)
+                            .SelectMany(g => new[] { (name: g.Key, id: g.Key, card: g.First(), tag: "+1"), (name: g.Key, id: "-" + g.Key, card: g.First(), tag: "-1") })
+                            .Where((_, i) => i % shard[1] == shard[0]).ToList()
+                        : pool.Where((_, i) => i % shard[1] == shard[0]).Select(k => (name: k.GetType().Name, id: k.GetType().Name, card: k, tag: "")).ToList();
+                    var mine = variants;
                     // 情境試煉：--base-filter X --base-count N → 每個種子的基準牌組先放入 N 張名稱含 X 的隨機卡（例如人偶），
                     // 測「在已有同類卡的牌組中」多加一張的邊際價值；輸出 ctxgauntlet_*.csv，不混入正式評分
                     var baseFilter = Opt("--base-filter");
@@ -308,30 +318,30 @@ static class Cli
                         for (int i = 0; i < seeds.Count; i++) snaps[seeds[i]] = all[(int)((long)i * all.Count / seeds.Count)];
                     }
                     void UseSnap(string s) { (RunSim.SnapDeck, RunSim.SnapRelics) = snaps.TryGetValue(s, out var sn) ? (sn.deck, sn.relics) : (null, null); }
-                    var path = Path.Combine(OutDir, (snapDir != null ? "dgauntlet_" : baseFilter == null ? "gauntlet_" : $"ctxgauntlet_{Opt("--ctx-tag") ?? baseFilter}{baseCount}_") + $"{c}_{shard[0]}of{shard[1]}.csv");
+                    var path = Path.Combine(OutDir, (basicMode ? (Opt("--ctx-tag") is { } bt ? $"vgauntlet_{bt}_" : "bgauntlet_") : snapDir != null ? "dgauntlet_" : baseFilter == null ? "gauntlet_" : $"ctxgauntlet_{Opt("--ctx-tag") ?? baseFilter}{baseCount}_") + $"{c}_{shard[0]}of{shard[1]}.csv");
                     using var w = new StreamWriter(path) { AutoFlush = true };
                     w.WriteLine("character,card,rarity,type,cost,seed,encounter,win,hp_loss,turns,base_win,base_hp_loss,base_turns");
                     var baseline = new Dictionary<string, List<(string enc, bool win, double hpLoss, int turns)>>();
                     foreach (var s in seeds) { UseSnap(s); baseline[s] = await RunSim.Gauntlet(c, s, policy, baseExtra[s], encs); }
                     Console.WriteLine($"[{c} shard {shard[0]}/{shard[1]}] {mine.Count} 張卡 × {seeds.Count} 種子 × {encs.Count} 遭遇；基準勝率 " +
                                       $"{baseline.Values.SelectMany(x => x).Average(x => x.win ? 1.0 : 0):P0}");
-                    foreach (var card in mine)
+                    foreach (var (vname, vid, card, vtag) in mine)
                     {
                         var sw = System.Diagnostics.Stopwatch.StartNew();
                         double du = 0; int n = 0;
                         foreach (var s in seeds)
                         {
                             UseSnap(s);
-                            var r = await RunSim.Gauntlet(c, s, policy, baseExtra[s].Append(card.GetType().Name), encs);
+                            var r = await RunSim.Gauntlet(c, s, policy, baseExtra[s].Append(vid), encs);
                             for (int i = 0; i < r.Count; i++)
                             {
                                 var b = baseline[s][i];
-                                w.WriteLine($"{c},{card.GetType().Name},{card.Rarity},{card.Type},{(card.EnergyCost.CostsX ? "X" : card.EnergyCost.Canonical.ToString())},{s},{r[i].enc}," +
+                                w.WriteLine($"{c},{vname}{vtag},{card.Rarity},{card.Type},{(card.EnergyCost.CostsX ? "X" : card.EnergyCost.Canonical.ToString())},{s},{r[i].enc}," +
                                             $"{(r[i].win ? 1 : 0)},{r[i].hpLoss:F4},{r[i].turns},{(b.win ? 1 : 0)},{b.hpLoss:F4},{b.turns}");
                                 du += Utility(r[i]) - Utility(b); n++;
                             }
                         }
-                        Console.WriteLine($"  {card.GetType().Name,-28} Δ={du / n:+0.000;-0.000} ({sw.ElapsedMilliseconds} ms)");
+                        Console.WriteLine($"  {vname + vtag,-28} Δ={du / n:+0.000;-0.000} ({sw.ElapsedMilliseconds} ms)");
                     }
                     Console.WriteLine($"輸出：{path}");
                 }

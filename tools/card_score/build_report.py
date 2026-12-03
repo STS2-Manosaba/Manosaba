@@ -31,6 +31,8 @@ payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<
 tpl = (HERE / "report_template.html").read_text(encoding="utf-8")
 fp = HERE / "findings.html"   # 人工撰寫的重點結論（HTML 片段）
 tpl = tpl.replace("__FINDINGS__", fp.read_text(encoding="utf-8") if fp.exists() else "<p class=\"note\">（尚未撰寫）</p>")
+sp = HERE / "starter_notes.html"   # 起始牌組偏弱的原因與建議（HTML 片段，卡名用 a.cardlink 連到卡牌清單）
+tpl = tpl.replace("__STARTERS__", sp.read_text(encoding="utf-8") if sp.exists() else "")
 # 範本省略了 <html>/<head>，單檔分享時補上完整文件骨架
 head, sep, rest = tpl.partition("<style>")
 html = ("<!doctype html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n"
