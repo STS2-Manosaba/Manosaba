@@ -15,6 +15,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "output")
 bin_ = sys.argv[1]
 args = sys.argv[2:]
+# optional: --only A,B  --runs N  --seed S  (before the tag/spec pairs)
+only, runs, seed = "", "30", "2000"
+while args and args[0].startswith("--"):
+    if args[0] == "--only": only = args[1]
+    elif args[0] == "--runs": runs = args[1]
+    elif args[0] == "--seed": seed = args[1]
+    args = args[2:]
 base = json.load(open(os.path.join(OUT, "policy.json"), encoding="utf-8"))
 for tag, spec in zip(args[::2], args[1::2]):
     reverse = spec.startswith("!")
@@ -25,6 +32,9 @@ for tag, spec in zip(args[::2], args[1::2]):
     a, b = (pol, os.path.join(OUT, "policy.json")) if reverse else (os.path.join(OUT, "policy.json"), pol)
     print(f"[{tag}] A={os.path.basename(a)} B={os.path.basename(b)} {kv}", flush=True)
     with open(os.path.join(OUT, f"val_{tag}.out"), "w", encoding="utf-8") as f:
-        subprocess.run(["powershell", "-File", os.path.join(HERE, "validate.ps1"), "-Runs", "30", "-Seed", "2000", "-Asc", "10",
-                        "-Bin", bin_, "-Tag", f"val_{tag}", "-PolicyA", a, "-PolicyB", b], stdout=f, stderr=subprocess.STDOUT, cwd=HERE)
+        cmd = ["powershell", "-File", os.path.join(HERE, "validate.ps1"), "-Runs", runs, "-Seed", seed, "-Asc", "10",
+               "-Bin", bin_, "-Tag", f"val_{tag}", "-PolicyA", a, "-PolicyB", b]
+        if only:
+            cmd += ["-Only", only]
+        subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, cwd=HERE)
     print(open(os.path.join(OUT, f"val_{tag}.out"), encoding="utf-8", errors="ignore").read()[:300], flush=True)

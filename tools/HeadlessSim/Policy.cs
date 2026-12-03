@@ -195,6 +195,14 @@ sealed class Policy
         ["w_next_threat"] = (0.3, 0, 1),
         ["w_growth"] = (0.5, 0, 2),             // enemies gaining strength every turn (Ritual, Demon Form, High Voltage, Territorial): kill them sooner        // weight of surviving enemies' predicted next-turn damage (move state machine)          // Surrounded: end the turn facing the side with the larger attack (last targeted card)
         ["focus_leader"] = (1.0, 0, 1),         // minions flee when their leader dies: hit the leader unless a minion dies this turn
+        ["reattach_balance"] = (0.0, 0, 1),     // Reattach (Decimillipede): spread damage so segments die close together (A10 −0.70±0.42 → off)
+        ["damage_caps"] = (1.0, 0, 1),          // HardToKill (max 9 per hit) and HardenedShell (max N HP lost per turn)
+        ["w_stun"] = (0.7, 0, 2),               // stun value: break Burrowed block (Tunneler) / fully block Imbalanced (BowlbugRock)
+        ["tainted_rule"] = (1.0, 0, 1),         // Infested Prism: Tainted skills raise this turn's incoming attack damage per hit
+        ["artifact_rule"] = (1.0, 0, 1),        // debuffs on an Artifact target are negated (only strip one stack)
+        ["bound_rule"] = (1.0, 0, 1),           // Bound affliction (Queen's Chains of Binding): only one Bound card per turn
+        ["hand_hazard"] = (0.0, 0, 2),          // (mid-char A/B -0.48 -> off) play cards that hurt at end of turn while in hand (Beckon, Toxic, Burn) to avoid the damage
+        ["ethereal_bonus"] = (0.0, 0, 2),       // (mid-char A/B -0.58 -> off) good Ethereal cards vanish if unplayed: extra value for playing them now
         ["focus_leader_hp"] = (150.0, 0, 500),  // leader max HP needed for focus_leader (boss-sized)
         ["crab_balance"] = (1.0, 0, 1),         // Crab Rage: spread damage so both parts die together
         ["crab_kill_pen"] = (6.0, 0, 20),       // penalty for killing one Crab Rage part while another lives       // play a status card that blocks every other card (Enthralled) first
@@ -393,7 +401,9 @@ sealed class Policy
 
     /// <summary>螃蟹之怒（CrabRagePower）：一個死掉另一個 +5 力量 +99 格擋 → 平均削血，先打血多的。</summary>
     bool CrabBalance(IList<Creature> enemies) =>
-        this["crab_balance"] > 0 && enemies.Count(o => o.IsAlive && HasPw(o, "CrabRagePower")) >= 2;
+        this["crab_balance"] > 0 && enemies.Count(o => o.IsAlive && HasPw(o, "CrabRagePower")) >= 2
+        // 重新接合（ReattachPower，Decimillipede）：一節死後 2 回合以 25 血復活（其他節活著時）→ 同樣平均削血，讓各節接連死掉
+        || this["reattach_balance"] > 0 && enemies.Count(o => o.IsAlive && HasPw(o, "ReattachPower")) >= 2;
 
     static readonly HashSet<string> HandledVars = new()
     {
@@ -715,9 +725,22 @@ sealed class Policy
                 && pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => k != c && Var(k, "MajokaPower") > 0))
                 other -= this["w_mahou_hold"] * (1 - majoka / 100.0);
             PlayValue(c, player, combat, turn, 0, out var tgt);
+            // 人工製品（ArtifactPower）：抵消下一次負面狀態 → 對有人工製品的目標，易傷／虛弱／減力量／持續傷害只剩「拔掉一層」的小價值
+            double artiShare = 0;
+            if (this["artifact_rule"] > 0 && c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies)
+            {
+                var hitList = c.TargetType == TargetType.AllEnemies ? enemies : (tgt != null ? new List<Creature> { tgt } : enemies.Take(1).ToList());
+                if (hitList.Count > 0) artiShare = hitList.Count(e => HasPw(e, "ArtifactPower")) / (double)hitList.Count;
+                if (artiShare > 0)
+                {
+                    double debuffVal = this["w_vuln"] * Var(c, "VulnerablePower") + this["w_weak"] * Var(c, "WeakPower")
+                                       + this["w_dot"] * (Var(c, "PoisonPower") + Var(c, "BurnPower"));
+                    other -= artiShare * Math.Max(0, debuffVal - 0.3);
+                }
+            }
             // 對敵人的減傷（暫時減力量、虛弱）換算成本回合格擋：敵人這回合不攻擊時價值趨近 0，帶消耗的牌自然留到需要時
             if (this["w_reduce_block"] > 0 && c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies)
-                block += this["w_reduce_block"] * EnemyReduction(c, enemies, player);
+                block += this["w_reduce_block"] * EnemyReduction(c, enemies, player) * (1 - artiShare);
             // 漂浮（FloatingPower）：受到的攻擊傷害 −20%，每層撐一個敵方回合。尚未漂浮 → 本回合威脅 ×20% 換算格擋；其餘層數算未來減傷
             if (this["w_float"] > 0 && Var(c, "FloatingPower") is var fl && fl > 0)
             {
@@ -735,7 +758,7 @@ sealed class Policy
             {
                 bool all = c.TargetType == TargetType.AllEnemies;
                 bool already = all ? enemies.All(Vulnerable) : (tgt ?? enemies.FirstOrDefault()) is { } te && Vulnerable(te);
-                if (!already) { vuln = all ? 2 : 1; if (prio >= 2) prio = 2; }
+                if (!already && artiShare < 1) { vuln = all ? 2 : 1; if (prio >= 2) prio = 2; }
             }
             // Leia 劍技連動：二刀（SecondSword／TreeBranchSecondSword）劍技攻擊再打一次 30%；
             // SmoothMove 打出劍技牌抽層數張；StrongSake 打出劍技牌下回合獲得層數能量
@@ -746,6 +769,21 @@ sealed class Policy
                 other += DrawWeight * Pw("SmoothMovePower") + this["w_energy"] * 0.7 * Pw("StrongSakePower");
             }
             if (othersBlocked && c.Type is CardType.Status or CardType.Curse) other += this["unlock_status"];
+            // 回合結束還在手上會受傷的牌（Beckon、Toxic、Burn、Bad End…）：打掉它＝避免那份傷害（不能打的照常跳過）
+            if (this["hand_hazard"] > 0 && c.HasTurnEndInHandEffect)
+            {
+                double hurt = Var(c, "Damage") + Var(c, "HpLoss");
+                if (hurt > 0) other += this["hand_hazard"] * this["w_hp_taken"] * hurt;
+            }
+            // 虛無（Ethereal）的好牌：本回合不打就消失 → 打出時補上它的未來價值
+            if (this["ethereal_bonus"] > 0 && c.Type is not (CardType.Status or CardType.Curse) && c.Keywords.Contains(CardKeyword.Ethereal))
+                other += this["ethereal_bonus"] * Math.Max(0, CardValues.Quality(c));
+            // 難以殺死（HardToKill，外骨骼蟲）：每次受到的傷害最多 9 → 單發重擊打它不划算，多段攻擊划算
+            if (this["damage_caps"] > 0 && dmg > 0 && hits > 0)
+            {
+                var hit = c.TargetType == TargetType.AllEnemies ? enemies.FirstOrDefault(e => HasPw(e, "HardToKillPower")) : tgt;
+                if (hit != null && HasPw(hit, "HardToKillPower") && dmg / hits > 9) dmg = 9.0 * hits;
+            }
             // X 費：效果依打出時剩餘能量計算。這裡換算成「每 1 點能量」的值，組合評估時再乘上剩餘能量（x_per_energy=0 為舊行為）
             if (x && this["x_per_energy"] > 0)
             {
@@ -792,6 +830,10 @@ sealed class Policy
         int fireball = this["fireball_rule"] > 0 ? player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "FireballSwarmPower")?.Amount ?? 0 : 0;
         var minionLow = enemies.Select(e => MinionLow(e, enemies)).ToArray();
         var growth = enemies.Select(Growth).ToArray();
+        var burrowed = enemies.Select(e => HasPw(e, "BurrowedPower")).ToArray();
+        var imbalanced = enemies.Select(e => HasPw(e, "ImbalancedPower")).ToArray();
+        var shellCap = enemies.Select(e => this["damage_caps"] > 0 && e.Powers.FirstOrDefault(pw => pw.GetType().Name == "HardenedShellPower") is { } sp
+            ? (double)Math.Max(1, sp.Amount > 0 ? sp.Amount : 20) : double.PositiveInfinity).ToArray();
         var nextThreat = this["w_next_threat"] > 0 ? enemies.Select(e => NextThreat(e, player)).ToArray() : new double[enemies.Count];
         // 被包圍：各敵人「在前方時」的威脅（目前在背後者 ÷1.5）；應面對攻擊總量較大的那側
         int facing = this["facing_rule"] > 0 ? FacingSide(player) : 0;
@@ -821,6 +863,8 @@ sealed class Policy
             if (dup) continue;
             int gains = (int)set.Sum(k => k.Gain);
             if (cost > energy + gains || hasX && set.Count(k => k.X) > 1) continue;
+            // 禁縛（Bound，Queen 的束縛之鏈）：每回合只能打出 1 張禁縛牌
+            if (this["bound_rule"] > 0 && set.Count(k => k.Card.Affliction?.GetType().Name == "Bound") > 1) continue;
             if (hasX && this["x_per_energy"] > 0)
             {
                 int rem = energy + gains - cost;
@@ -849,8 +893,12 @@ sealed class Policy
                 if (vc.Vuln == 2) aoe = set.Sum(k => k == vc ? k.Aoe : k.Aoe * 1.5);
             }
             // 擊殺模擬：群傷先套用，單體傷害依「威脅 / 剩餘 HP」高者優先集中
-            var hp = enemies.Select(e => (double)(e.CurrentHp + e.Block) - aoe).ToArray();
+            // 硬化外殼：每回合最多失去 cap 點生命（格擋另計）
+            var room = enemies.Select((e, i) => shellCap[i]).ToArray();
+            var hp = enemies.Select((e, i) => (double)(e.CurrentHp + e.Block) - Math.Min(aoe, room[i] + e.Block)).ToArray();
+            for (int i = 0; i < enemies.Count; i++) room[i] = Math.Max(0, room[i] - Math.Max(0, aoe - enemies[i].Block));
             double dealt = aoe * enemies.Count;
+            var dmgTo = new double[enemies.Count];
             var order = Enumerable.Range(0, enemies.Count).Where(i => hp[i] > 0)
                 .OrderBy(i => ill[i] ? 1 : 0).ThenBy(i => minionLow[i] && hp[i] > single ? 1 : 0)
                 .ThenByDescending(i => crabBal ? hp[i] : (threat[i] + 1) / Math.Max(1, hp[i])).ToList();
@@ -858,8 +906,9 @@ sealed class Policy
             foreach (var i in order)
             {
                 if (pool <= 0) break;
-                double use = Math.Min(pool, hp[i]);
-                hp[i] -= use; pool -= use; dealt += use;
+                double use = Math.Min(pool, Math.Min(hp[i], room[i] + enemies[i].Block));
+                hp[i] -= use; pool -= use; dealt += use; dmgTo[i] += use;
+                if (!double.IsInfinity(room[i])) room[i] -= use;
             }
             int kills = 0; double incoming = 0;
             // 回合結束時的朝向：組合中有打向某側的牌 → 依排序，最後打向「應面對的那側」（faceSide）；否則維持目前朝向
@@ -882,6 +931,20 @@ sealed class Policy
                 else if (!noAttack) incoming += facing != 0 && side[i] != 0 ? rawThreat[i] * (side[i] == endFacing ? 1.0 : 1.5) : threat[i];
             }
             if (enemies.Count > 0 && kills == enemies.Count) return v + 100 + this["w_damage"] * dealt / 10.0; // 本回合結束戰鬥
+            // 擊暈（等於少挨一回合攻擊）：鑽地（Tunneler）格擋被全部打掉；失衡（BowlbugRock）攻擊被完全格擋
+            if (this["w_stun"] > 0)
+            {
+                bool allBlocked = player.Creature.Block + block >= incoming && incoming > 0;
+                for (int i = 0; i < enemies.Count; i++)
+                {
+                    if (hp[i] <= 0) continue;
+                    var e = enemies[i];
+                    if (burrowed[i] && e.Block > 0 && aoe + dmgTo[i] >= e.Block)
+                        v += this["w_stun"] * hpW * Math.Max(threat[i], nextThreat[i]);
+                    if (imbalanced[i] && threat[i] > 0 && allBlocked)
+                        v += this["w_stun"] * hpW * Math.Max(threat[i], nextThreat[i]);
+                }
+            }
             // 會成長的敵人：預估還要 T 回合才殺得掉，期間每回合多 growth 力量 × 段數 → 額外傷害 g·h·T(T+1)/2（早點打它，代價就小）
             if (this["w_growth"] > 0)
             {

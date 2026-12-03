@@ -35,5 +35,6 @@
  "late_pick_w": 1,
  "target_illusion": 1,
  "vuln_rule": 1,
- "focus_leader": 0
+ "focus_leader": 0,
+ "event_rules": 0
 }

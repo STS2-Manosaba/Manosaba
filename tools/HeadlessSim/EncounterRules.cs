@@ -71,7 +71,17 @@ static class EncounterRules
         // Globe Head（Galvanic）：打出帶電卡受到 N 傷害
         if (aff == "Galvanized" && Enemy(combat, "GalvanicPower") is > 0 and var galv) v -= hpW * galv * 1.5;
         // Infested Prism（VitalSpark）：打出被污染的卡獲得 Tainted
-        if (aff == "Tainted" && Enemy(combat, "VitalSparkPower") > 0) v -= 1.0;
+        // 污穢（TaintedPower）：本回合受到的攻擊傷害 +層數 → 代價 = 層數 × 敵人本回合攻擊段數（不攻擊時沒有代價）
+        if (aff == "Tainted" && Enemy(combat, "VitalSparkPower") > 0)
+        {
+            if (p["tainted_rule"] > 0)
+            {
+                int atkHits = combat.Enemies.Where(e => e.IsAlive && e.Monster != null)
+                    .Sum(e => e.Monster!.NextMove.Intents.OfType<AttackIntent>().Sum(i => i is MultiAttackIntent m ? Math.Max(1, m.Repeats) : 1));
+                v -= hpW * Math.Max(1, c.Affliction!.Amount) * atkHits;
+            }
+            else v -= 1.0;
+        }
         // Aeonglass（WitheringPresence）：每打 6 張塞一張 Wither 進手牌
         if (Enemy(combat, "WitheringPresencePower") > 0 || Self(player, "WitheringPresencePower") > 0) v -= 0.15;
         // Hunter Killer（Tender，在玩家身上）：每打一張失去 1 力量與 1 敏捷
