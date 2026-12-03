@@ -38,6 +38,8 @@ internal static class AutopilotBrain
                 Decisions.EliteRisk = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double[]>>(er);
             if (ReadResource("event_values.json") is { } evv)
                 Decisions.EventValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(evv);
+            if (ReadResource("policy_char.json") is { } pc)
+                Policy.CharOverrides = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(pc);
             if (ReadResource("late_values.json") is { } lv)
                 Policy.LateValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(lv);
             if (ReadResource("relic_values.json") is { } rv)

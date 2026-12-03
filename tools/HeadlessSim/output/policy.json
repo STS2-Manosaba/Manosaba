@@ -32,5 +32,6 @@
  "shop_remove_value": 2.0,
  "shop_relic_value": 1,
  "thin_cantrip": 1,
- "late_pick_w": 1
+ "late_pick_w": 1,
+ "target_illusion": 1
 }

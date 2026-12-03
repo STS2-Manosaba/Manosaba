@@ -38,7 +38,7 @@ static class Cli
         DeathTrace.Install();
         SelectIntent.Install();
         CardValues.Load(Path.Combine(Root, @"..\card_score\output\cards.csv"));
-        if (!args.Contains("--no-sim-values")) CardValues.LoadSim(Path.Combine(OutDir, "card_sim_values.json"));
+        if (!args.Contains("--no-sim-values")) CardValues.LoadSim(Opt("--sim-values") ?? Path.Combine(OutDir, "card_sim_values.json"));
         CardValues.SimWeight = double.Parse(Opt("--sim-weight") ?? "1.0", System.Globalization.CultureInfo.InvariantCulture);
         if (!args.Contains("--no-bias")) CardValues.LoadBias(Opt("--bias") ?? Path.Combine(OutDir, "play_bias.json"));
         var policy = Policy.Load(Opt("--policy") ?? Path.Combine(OutDir, "policy.json"));
@@ -70,6 +70,9 @@ static class Cli
         var erFile = Path.Combine(OutDir, Opt("--elite-risk") ?? "elite_risk.json");
         if (!args.Contains("--no-elite-risk") && File.Exists(erFile)) RunSim.EliteRisk = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double[]>>(File.ReadAllText(erFile));
         if (File.Exists(Path.Combine(OutDir, "late_values.json"))) Policy.LateValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(Path.Combine(OutDir, "late_values.json")));
+        var charPol = Opt("--char-policy") ?? Path.Combine(OutDir, "policy_char.json");
+        if (!args.Contains("--no-char-policy") && File.Exists(charPol))
+            Policy.CharOverrides = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(charPol));
         if (!args.Contains("--no-relic-values") && File.Exists(Path.Combine(OutDir, "relic_values.json"))) Decisions.RelicValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(Path.Combine(OutDir, "relic_values.json")));
         if (!args.Contains("--no-event-values") && File.Exists(Path.Combine(OutDir, "event_values.json"))) RunSim.EventValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(Path.Combine(OutDir, "event_values.json")));
         CharacterRules.Enabled = args.Contains("--rules");

@@ -239,8 +239,9 @@ public sealed partial class AutopilotController : Node
     /// <summary>決定下一個步驟；null 表示目前沒有要做的事（等待動畫、等待玩家、或不支援的畫面）。</summary>
     private Func<Task>? NextStep(RunState run, Player player)
     {
-        if (AutopilotBrain.BasePolicy is not { } policy) return null;
+        if (AutopilotBrain.BasePolicy is not { } basePolicy) return null;
         CardValues.Character = player.Character.GetType().Name;
+        var policy = basePolicy.ForCharacter(CardValues.Character);
         if (player.Creature.IsDead) return null;
 
         var top = TopOverlay();

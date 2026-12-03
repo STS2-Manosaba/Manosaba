@@ -13,3 +13,4 @@ output/*
 *.out
 !output/relic_values.json
 !output/late_values.json
+!output/policy_char.json

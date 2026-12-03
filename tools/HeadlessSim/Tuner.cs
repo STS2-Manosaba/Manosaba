@@ -13,7 +13,7 @@ static class Tuner
         var (bestScore, bestDetail, bestRuns) = await Evaluate(chars, runsPerChar, seedBase, best);
         Console.WriteLine($"[tune] start score={bestScore:F2} {bestDetail}");
         var step = Policy.Spec.ToDictionary(kv => kv.Key, kv => (kv.Value.hi - kv.Value.lo) * 0.2);
-        var rng = new Random(seedBase);
+        var rng = new Random(seedBase ^ RunSim.StableHash(string.Join(",", chars)));   // per-character parameter order
         var keys = Policy.Spec.Keys.ToList();
         var log = new List<string>();
         for (int it = 1; it <= iters; it++)
@@ -82,7 +82,7 @@ static class Tuner
         string mode = Objective == "bench" ? "bench" : "run";
         for (int attempt = 0; attempt < 2; attempt++)
         {
-            var psi = new ProcessStartInfo("dotnet", $"\"{dll}\" {mode} {character} --runs {runs} --seed {seedBase} --policy \"{policyPath}\" --json \"{jsonPath}\" --asc {RunSim.Ascension}")
+            var psi = new ProcessStartInfo("dotnet", $"\"{dll}\" {mode} {character} --runs {runs} --seed {seedBase} --policy \"{policyPath}\" --json \"{jsonPath}\" --asc {RunSim.Ascension} --no-char-policy")
             { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
             using var proc = Process.Start(psi)!;
             var so = proc.StandardOutput.ReadToEndAsync();

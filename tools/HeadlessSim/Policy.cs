@@ -190,6 +190,7 @@ sealed class Policy
         ["shop_relic_value"] = (1.0, 0, 3),
         ["event_card_aware"] = (1.0, 0, 1),
         ["event_rules"] = (1.0, 0, 1),
+        ["unlock_status"] = (5.0, 0, 10),       // play a status card that blocks every other card (Enthralled) first
         ["potion_swap"] = (1.0, 0, 1),          // potion slots full + potion reward: discard the worst potion if the new one is better
         ["potion_swap_margin"] = (0.05, 0, 1),  // minimum value gain to swap          // situational event rules (card offers, heal by missing HP, unseen events)    // events that remove a shown card (Slippery Bridge): keep good cards by paying HP
         ["shop_reserve"] = (1.0, 0, 2),
@@ -217,6 +218,18 @@ sealed class Policy
     public double DelayedBonus;
 
     public Policy Clone() { var p = new Policy { PotionLiberal = PotionLiberal, DelayedBonus = DelayedBonus }; foreach (var kv in P) p.P[kv.Key] = kv.Value; return p; }
+
+    /// <summary>各角色的參數覆寫（policy_char.json：角色 → 參數 → 值），由各角色分別調參得到。</summary>
+    public static Dictionary<string, Dictionary<string, double>>? CharOverrides;
+
+    /// <summary>套用該角色的參數覆寫；沒有覆寫則回傳自己。</summary>
+    public Policy ForCharacter(string? character)
+    {
+        if (character == null || CharOverrides == null || !CharOverrides.TryGetValue(character, out var ov) || ov.Count == 0) return this;
+        var q = Clone();
+        foreach (var kv in ov) if (q.P.ContainsKey(kv.Key)) q.P[kv.Key] = kv.Value;
+        return q;
+    }
 
     public static Policy Load(string? path) => FromJson(path != null && File.Exists(path) ? File.ReadAllText(path) : null);
 
@@ -504,6 +517,10 @@ sealed class Policy
         var cands = new List<Cand>();
         double handAtk = RelicRules.Enabled ? pcs.Hand.Cards.Where(k => k.Type == CardType.Attack)
             .Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k)) : 0;
+        // 狀態牌擋住其他牌（例如 Enthralled：手上有它時其他牌都不能打）：其他非狀態牌全都不能打、但手上有非狀態牌時，打掉可打的狀態牌解鎖
+        bool othersBlocked = this["unlock_status"] > 0
+            && pcs.Hand.Cards.Any(k => k.Type is not (CardType.Status or CardType.Curse))
+            && !pcs.Hand.Cards.Any(k => k.Type is not (CardType.Status or CardType.Curse) && k.CanPlay(out _, out _));
         foreach (var c in pcs.Hand.Cards)
         {
             if (tried.Contains(c) || !c.CanPlay(out _, out _)) continue;
@@ -622,6 +639,7 @@ sealed class Policy
                 if (c.Type == CardType.Attack && (Pw("SecondSwordPower") > 0 || Pw("TreeBranchSecondSwordPower") > 0)) dmg *= 1.3;
                 other += DrawWeight * Pw("SmoothMovePower") + this["w_energy"] * 0.7 * Pw("StrongSakePower");
             }
+            if (othersBlocked && c.Type is CardType.Status or CardType.Curse) other += this["unlock_status"];
             // X 費：效果依打出時剩餘能量計算。這裡換算成「每 1 點能量」的值，組合評估時再乘上剩餘能量（x_per_energy=0 為舊行為）
             if (x && this["x_per_energy"] > 0)
             {

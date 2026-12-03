@@ -60,6 +60,7 @@ static class RunSim
     {
         var res = new RunResult { Character = character, Seed = seed };
         CardValues.Character = character;
+        policy = policy.ForCharacter(character);
         var player = Player.CreateForNewRun(Boot.Character(character), UnlockState.all, 1uL);
         foreach (var id in extraDeck ?? Array.Empty<string>()) AddCardToDeck(player, id);
         var run = RunState.CreateForTest(new[] { player }, ascensionLevel: Ascension, seed: seed);
@@ -147,6 +148,7 @@ static class RunSim
     {
         var outList = new List<(string, bool, double, int)>();
         CardValues.Character = character;
+        policy = policy.ForCharacter(character);
         var extra = extraDeck.ToList();
         foreach (var encId in encounters)
         {
@@ -500,7 +502,7 @@ static class RunSim
                 await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
                 try { CardEffects.After(player, combat, pick.Value.card, fxSnap); } catch { }
             }
-            tl?.Add($"  end HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState?.Energy} [{string.Join(",", player.Creature.Powers.Select(pw => pw.GetType().Name.Replace("Power", "") + pw.Amount))}]");
+            tl?.Add($"  end HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState?.Energy} [{string.Join(",", player.Creature.Powers.Select(pw => pw.GetType().Name.Replace("Power", "") + pw.Amount))}] | pot {string.Join(",", player.Potions.Select(pt => pt.GetType().Name))} | left {string.Join(",", (player.PlayerCombatState?.Hand.Cards ?? []).Select(c => c.GetType().Name + (c.CanPlay(out _, out _) ? "" : "!") + ":" + (c.EnergyCost.CostsX ? -1 : c.EnergyCost.GetResolved())))}");
             if (Trace) Console.WriteLine($"    end T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} powers [{string.Join(", ", player.Creature.Powers.Select(pw => pw.GetType().Name + " " + pw.Amount))}] dead={player.Creature.IsDead}");
             if (!CombatManager.Instance.IsInProgress || player.Creature.IsDead) break;
             if (player.PlayerCombatState?.Phase == PlayerTurnPhase.Play) PlayerCmd.EndTurn(player, canBackOut: false);
@@ -606,7 +608,8 @@ static class RunSim
             return;
         }
         sel.Context = BotSelector.Ctx.Event;
-        await ev.BeginEvent(player, null, false);
+        // 可能開戰的事件（CanonicalEncounter）必須帶戰鬥同步器；實際開戰由 EventFixes 攔下交給 RunSim.Event
+        await ev.BeginEvent(player, ev.CanonicalEncounter != null ? new MegaCrit.Sts2.Core.Multiplayer.Game.EventCombatSynchronizer(run, run) : null, false);
         await Hook.AfterRoomEntered(run, room);
         var chosen = new List<string>();
         var failed = new HashSet<string>();
