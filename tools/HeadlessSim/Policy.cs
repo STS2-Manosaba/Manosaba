@@ -232,7 +232,9 @@ sealed class Policy
         ["healing_power"] = (0.0, 0, 1),        // 治療 HealingPower 依總回血量 N(N+1)/2 × w_heal；Miria 2×60 −0.62/−0.85 → 關
         ["self_poison"] = (0.0, 0, 1),          // 自身中毒打出後下回合會致死 → 不打；Miria 2×60 −0.83/0.00 → 關
         ["x_hits"] = (0.0, 0, 1),               // X 費攻擊段數 = 能量；13 角色 390 局 −0.64±0.46 → 關
-        ["accurate_rule"] = (0.0, 0, 1),        // 奈葉香 精準：依手上槍擊傷害換算；Nanoka 2×60 −1.49/+0.68 → 關
+        ["power_turns"] = (1.0, 0, 1),          // 能力牌價值依預計剩餘回合（取代依回合數衰減）
+        ["lookahead"] = (0.5, 0, 1),           // 兩回合前瞻（模型）：下回合先手擊殺、留下的易傷／力量／虛弱；1.0：+0.49/−1.08；0.5：−0.04/+1.16/+0.21（1170 局）→ 0.5
+        ["accurate_rule"] = (0.0, 0, 1),       // 奈葉香 精準：依手上槍擊傷害換算；Nanoka 2×60 −1.49/+0.68 → 關
         ["warden_rule"] = (1.0, 0, 3),         // 典獄長的號令：處刑牌 ×(1+層數)；打出號令依剩餘處刑牌數加分
         ["guillotine_rule"] = (0.0, 0, 1),     // 斷頭台處死門檻換算傷害；390 局 −1.28±0.57 → 關
         ["jigai_rule"] = (0.0, 0, 1),          // 安安 自害城：換算成敵人減力量（減傷）＋ N 點傷害；Anan 2×60 −1.09/−0.58 → 關
@@ -529,6 +531,23 @@ sealed class Policy
     }
     static CardKeyword? ExecKw;
 
+    /// <summary>預計剩餘回合數（含本回合）：敵人總生命＋格擋 ÷ 我方每回合平均輸出（全牌堆平均攻擊傷害 × 預期打出張數，至少 6）。</summary>
+    static double RemainingTurns(Player player, PlayerCombatState pcs, List<Creature> enemies)
+    {
+        var all = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards)
+            .Where(k => k.Type is not (CardType.Status or CardType.Curse)).ToList();
+        double perTurn = 6;
+        if (all.Count > 0)
+        {
+            double avgCost = Math.Max(0.5, all.Average(k => k.EnergyCost.CostsX ? 2 : Math.Max(0, k.EnergyCost.GetResolved())));
+            double played = Math.Min(5, pcs.MaxEnergy / avgCost);
+            perTurn = Math.Max(6, played * all.Where(k => k.Type == CardType.Attack).Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k)) / all.Count);
+        }
+        return enemies.Sum(e => e.CurrentHp + e.Block) / perTurn;
+    }
+
+    static int HasPwAmt(Creature e, string name) => e.Powers.FirstOrDefault(pw => pw.GetType().Name == name)?.Amount ?? 0;
+
     /// <summary>奈葉香槍械牌（繼承 GunBase）。</summary>
     internal static bool IsGun(CardModel c)
     {
@@ -704,6 +723,7 @@ sealed class Policy
         int energy = pcs.Energy;
         PreTurnDotAware = this["pre_turn_dot"] > 0;
         JigaiAware = this["jigai_rule"] > 0;
+        double? remTurns = null;
         var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
         int majoka = MajokaOf(player);
         drawW = PileAware ? this["w_draw"] + this["w_draw_pile"] * (PileQuality(pcs) - 0.8) : double.NaN;
@@ -854,7 +874,16 @@ sealed class Policy
             // 給予技能按鈕的能力牌：之後每隔數回合可免費發動技能，前期打出價值高（後期回合少，隨回合遞減）
             if (this["use_skills"] > 0 && CharacterSkills.GrantsNewSkill(c, player))
                 other += this["w_skill_card"] * Math.Max(0.3, 1 - 0.1 * (turn - 1));
-            if (c.Type == CardType.Power) other += this["w_power"] * Math.Max(0, 1 - this["power_decay"] * (turn - 1));
+            if (c.Type == CardType.Power)
+            {
+                if (this["power_turns"] > 0)
+                {
+                    // 依預計剩餘回合：剩 1 回合 ≈ 0，剩 4 回合以上 = 1，長戰最多 1.5
+                    remTurns ??= RemainingTurns(player, pcs, enemies);
+                    other += this["w_power"] * Math.Clamp((remTurns.Value - 1) / 3.0, 0, 1.5);
+                }
+                else other += this["w_power"] * Math.Max(0, 1 - this["power_decay"] * (turn - 1));
+            }
             double mk = Var(c, "MajokaPower");
             if (majoka < 100 && majoka + mk >= 100) other += this["w_majoka_cross"];
             // 魔法卡（MajokaPower.mahouCardsMap）效果隨 min(魔女化/100, 1) 放大：層數不足且牌組還有魔女化來源時延後
@@ -1004,6 +1033,22 @@ sealed class Policy
         bool crabBal = CrabBalance(enemies);
         // 行動前的毒／灼燒／災厄傷害（無視格檔）：擊殺門檻 = 生命 − 該傷害 + 格檔；已足以致死者門檻為 0
         var preDot = enemies.Select(e => PreTurnDotAware ? PreTurnDamage(e) : 0).ToArray();
+        // 兩回合前瞻：估計我方下回合輸出（全戰鬥牌堆的平均每張攻擊傷害 × 預期打出張數）
+        double look = this["lookahead"];
+        double nextDmg = 0, nextAttacks = 0;
+        if (look > 0)
+        {
+            var all = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards)
+                .Where(k => k.Type is not (CardType.Status or CardType.Curse)).ToList();
+            if (all.Count > 0)
+            {
+                double avgCost = Math.Max(0.5, all.Average(k => k.EnergyCost.CostsX ? 2 : Math.Max(0, k.EnergyCost.GetResolved())));
+                double played = Math.Min(5, pcs.MaxEnergy / avgCost);
+                var atk = all.Where(k => k.Type == CardType.Attack).ToList();
+                nextDmg = look * played * atk.Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k)) / all.Count;
+                nextAttacks = played * atk.Count / (double)all.Count;
+            }
+        }
         double baseline = Evaluate(new List<Cand>());
         double bestV = double.NegativeInfinity;
         List<Cand>? bestSet = null;
@@ -1118,10 +1163,36 @@ sealed class Policy
                         v -= this["w_growth"] * hpW * growth[i].growth * growth[i].hits * T * (T + 1) / 2;
                     }
             }
+            // 兩回合前瞻：我方下回合先出手 → 用剩餘血量模擬下回合擊殺；殺得掉的敵人不計下回合威脅。
+            // 本組留到下回合的易傷（≥2 層）使下回合對其傷害 ×1.5、力量使每張攻擊 +力量；留下的虛弱使威脅 ×0.75
+            bool[] deadNext = new bool[enemies.Count];
+            if (look > 0)
+            {
+                double str = set.Sum(k => k.Card.TargetType == TargetType.Self ? Var(k.Card, "StrengthPower") : 0);
+                double pool2 = nextDmg + str * nextAttacks;
+                bool VulnNext(int i) => HasPwAmt(enemies[i], "VulnerablePower") >= 2
+                    || set.Any(k => Var(k.Card, "VulnerablePower") >= 2 && (k.Card.TargetType == TargetType.AllEnemies || k.Target == enemies[i]));
+                var ord2 = Enumerable.Range(0, enemies.Count).Where(i => hp[i] > 0 && !ill[i])
+                    .OrderByDescending(i => (nextThreat[i] + threat[i] + 1) / Math.Max(1, hp[i] / (VulnNext(i) ? 1.5 : 1))).ToList();
+                foreach (var i in ord2)
+                {
+                    double need = hp[i] / (VulnNext(i) ? 1.5 : 1);
+                    if (need <= pool2) { pool2 -= need; deadNext[i] = true; }
+                }
+            }
             // 下回合威脅：存活敵人的下一招預期傷害（蓄力後重擊的敵人會被優先處理）
             if (this["w_next_threat"] > 0)
                 for (int i = 0; i < enemies.Count; i++)
-                    if (hp[i] > 0 && !ill[i]) v -= this["w_next_threat"] * hpW * nextThreat[i];
+                    if (hp[i] > 0 && !ill[i])
+                    {
+                        double nt = nextThreat[i];
+                        if (look > 0)
+                        {
+                            if (deadNext[i]) nt *= 1 - look;
+                            else if (HasPwAmt(enemies[i], "WeakPower") < 2 && set.Any(k => Var(k.Card, "WeakPower") >= 2 && (k.Card.TargetType == TargetType.AllEnemies || k.Target == enemies[i]))) nt *= 1 - 0.25 * look;
+                        }
+                        v -= this["w_next_threat"] * hpW * nt;
+                    }
             double taken = Math.Max(0, incoming - player.Creature.Block - block);
             if (rapier > 0) v += this["w_damage"] * rapier * Math.Min(incoming, player.Creature.Block + block) / 10.0;
             double wasted = Math.Max(0, block - Math.Max(0, incoming - player.Creature.Block));
