@@ -226,6 +226,15 @@ sealed class Policy
         ["shop_potion_value"] = (0.3, 0, 2),
         ["relic_learn_w"] = (1.0, 0, 3),        // learned relic value weight (relic_values.json)
         ["potion_rarity"] = (1.0, 0, 1),        // scale shop potion value by rarity
+        ["coco_game_hold"] = (1.0, 0, 1),       // 可可：I want to play a game 生效時保留 PLAY蝦咪GAME，魔女化本回合結束將達 150 才打出解除
+        ["rest_relic_opts"] = (1.0, 0, 1),     // 休息處使用遺物選項：孵蛋 > 挖掘 > 舉重 > 烹飪（≥2 張爛牌）> 鍛造；需要回血時無休息則用 MEND
+        ["potion_effect"] = (1.0, 0, 1),       // 藥水只在有實際效果時喝（PotionRules.Effective），減傷藥水打威脅最高者
+        ["status_clear"] = (0.5, 0, 3),         // 可打出且會消耗的狀態／詛咒牌（黏液 Slimed）：用剩餘能量打掉，本場不再抽到
+        ["pre_turn_dot"] = (1.0, 0, 1),         // 敵人行動前的傷害（毒、灼燒：敵方回合開始；災厄：我方回合結束）足以致死 → 視為已擊殺，不再投入攻擊與格檔
+        ["shop_gold_value"] = (0.004, 0, 0.03), // 商店買卡的金幣機會成本（每枚金幣；之後沒有商店時為 0）
+        ["pp_death_model"] = (1.0, 0, 1),       // 路線規劃：戰鬥損失視為常態分布，依死亡機率扣分（取代「平均損失 < HP 就當沒事」）
+        ["pp_loss_sd"] = (0.6, 0, 2),           // 單場損失標準差 = pp_loss_sd × 平均損失 + 0.04
+        ["pp_death_cost"] = (100.0, 0, 300),    // 死亡的代價（與舊模型的 −100 相同尺度）
     };
 
     public Dictionary<string, double> P { get; } = Spec.ToDictionary(kv => kv.Key, kv => kv.Value.def);
@@ -291,10 +300,36 @@ sealed class Policy
 
     // ───────────── 戰鬥 ─────────────
 
+    /// <summary>pre_turn_dot 開關（ChooseCard 時依目前 Policy 設定）；IncomingDamage 等靜態估算也據此略過行動前就會死的敵人。</summary>
+    public static bool PreTurnDotAware = true;
+
+    /// <summary>
+    /// 敵人在攻擊前會受到、且無視格檔的傷害：毒與灼燒（PoisonPower／Manosaba BurnPower 等，敵方回合開始 AfterSideTurnStart 觸發，
+    /// 以各自的 CalculateTotalDamageNextTurn 計算次數與增減傷）；災厄（DoomPower：我方回合結束時生命 ≤ 層數即死亡）。
+    /// </summary>
+    public static double PreTurnDamage(Creature e)
+    {
+        double d = 0;
+        foreach (var pw in e.Powers)
+        {
+            if (pw.Amount <= 0) continue;
+            var name = pw.GetType().Name;
+            if (name == "DoomPower") { d += pw.Amount; continue; }
+            var m = pw.GetType().GetMethod("CalculateTotalDamageNextTurn", Type.EmptyTypes);
+            if (m == null || m.ReturnType != typeof(int)) continue;
+            try { d += (int)m.Invoke(pw, null)!; } catch { if (name is "PoisonPower" or "BurnPower") d += pw.Amount; }
+        }
+        return d;
+    }
+
+    /// <summary>敵人行動前就會被持續傷害／災厄殺死（不必再打它，也不會受到它的攻擊）。</summary>
+    public static bool DiesBeforeActing(Creature e) =>
+        PreTurnDotAware && e.IsAlive && PreTurnDamage(e) >= e.CurrentHp;
+
     public static int IncomingDamage(Player player, ICombatState combat)
     {
         int total = 0;
-        foreach (var e in combat.Enemies.Where(e => e.IsAlive && e.Monster != null))
+        foreach (var e in combat.Enemies.Where(e => e.IsAlive && e.Monster != null && !DiesBeforeActing(e)))
             foreach (var intent in e.Monster!.NextMove.Intents.OfType<AttackIntent>())
             {
                 try { total += intent.GetTotalDamage(new[] { player.Creature }, e); } catch { }
@@ -518,7 +553,7 @@ sealed class Policy
 
     internal static int ThreatOf(Creature e, Player player)
     {
-        if (e.Monster == null) return 0;
+        if (e.Monster == null || DiesBeforeActing(e)) return 0;
         int t = 0;
         foreach (var intent in e.Monster.NextMove.Intents.OfType<AttackIntent>())
             try { t += intent.GetTotalDamage(new[] { player.Creature }, e); } catch { }
@@ -627,6 +662,7 @@ sealed class Policy
     {
         var pcs = player.PlayerCombatState!;
         int energy = pcs.Energy;
+        PreTurnDotAware = this["pre_turn_dot"] > 0;
         var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
         int majoka = MajokaOf(player);
         drawW = PileAware ? this["w_draw"] + this["w_draw_pile"] * (PileQuality(pcs) - 0.8) : double.NaN;
@@ -648,6 +684,11 @@ sealed class Policy
             // 轉移減益：沒有自身減益時打出無效
 
             if (this["w_self_debuff"] > 0 && DebuffTransfer.Contains(c.GetType().Name) && selfDebuff <= 0) continue;
+            // 可可 PLAY蝦咪GAME：會解除 I want to play a game（每回合結束 +30 魔女化，達 150 後每回合開始被接管）。
+            // 選了這張牌就是要疊魔女化 → 保留效果，只在本回合結束後會達到 150（下回合將被接管）時才打出解除
+            if (this["coco_game_hold"] > 0 && c.GetType().Name == "PlayWhatGame"
+                && player.Creature.Powers.Any(pw => pw.GetType().Name == "IWantToPlayAGamePower" && pw.Amount > 0)
+                && majoka + 30 < 150) continue;
             bool x = c.EnergyCost.CostsX;
             int cost = x ? energy : Math.Max(0, c.EnergyCost.GetResolved());
             int hits = Hits(c);
@@ -773,6 +814,9 @@ sealed class Policy
                 other += DrawWeight * Pw("SmoothMovePower") + this["w_energy"] * 0.7 * Pw("StrongSakePower");
             }
             if (othersBlocked && c.Type is CardType.Status or CardType.Curse) other += this["unlock_status"];
+            // 可打出且打出後消耗的狀態／詛咒牌（黏液）：品質 −1 會讓它永遠不被打出。改成正值：有剩餘能量就打掉，本場戰鬥不再抽到它
+            if (this["status_clear"] > 0 && c.Type is CardType.Status or CardType.Curse && c.Keywords.Contains(CardKeyword.Exhaust))
+                other += this["status_clear"] - this["w_quality"] * CardValues.Quality(c) * 0.5;
             // 回合結束還在手上會受傷的牌（Beckon、Toxic、Burn、Bad End…）：打掉它＝避免那份傷害（不能打的照常跳過）
             if (this["hand_hazard"] > 0 && c.HasTurnEndInHandEffect)
             {
@@ -859,6 +903,8 @@ sealed class Policy
         int faceSide = facing == 0 ? 0
             : Enumerable.Range(0, enemies.Count).Where(i => side[i] == 1).Sum(i => rawThreat[i]) >= Enumerable.Range(0, enemies.Count).Where(i => side[i] == -1).Sum(i => rawThreat[i]) ? 1 : -1;
         bool crabBal = CrabBalance(enemies);
+        // 行動前的毒／灼燒／災厄傷害（無視格檔）：擊殺門檻 = 生命 − 該傷害 + 格檔；已足以致死者門檻為 0
+        var preDot = enemies.Select(e => PreTurnDotAware ? PreTurnDamage(e) : 0).ToArray();
         double baseline = Evaluate(new List<Cand>());
         double bestV = double.NegativeInfinity;
         List<Cand>? bestSet = null;
@@ -912,7 +958,7 @@ sealed class Policy
             // 擊殺模擬：群傷先套用，單體傷害依「威脅 / 剩餘 HP」高者優先集中
             // 硬化外殼：每回合最多失去 cap 點生命（格擋另計）
             var room = enemies.Select((e, i) => shellCap[i]).ToArray();
-            var hp = enemies.Select((e, i) => (double)(e.CurrentHp + e.Block) - Math.Min(aoe, room[i] + e.Block)).ToArray();
+            var hp = enemies.Select((e, i) => (e.CurrentHp <= preDot[i] ? 0 : e.CurrentHp - preDot[i] + e.Block) - Math.Min(aoe, room[i] + e.Block)).ToArray();
             for (int i = 0; i < enemies.Count; i++) room[i] = Math.Max(0, room[i] - Math.Max(0, aoe - enemies[i].Block));
             double dealt = aoe * enemies.Count;
             var dmgTo = new double[enemies.Count];
@@ -1076,6 +1122,8 @@ sealed class Policy
     {
         var res = new List<PotionModel>();
         var pots = player.Potions.Where(p => !never.Contains(p.GetType().Name)).ToList();
+        // 只考慮現在喝下去有實際效果的藥水（角色限定、當下無效、自動觸發的都排除）
+        if (this["potion_effect"] > 0) pots = pots.Where(p => PotionRules.Effective(p, player, combat)).ToList();
         if (pots.Count == 0) return res;
         var c = player.Creature;
         int unmet = Math.Max(0, IncomingDamage(player, combat) - c.Block);
@@ -1095,6 +1143,8 @@ sealed class Policy
             double block = PVar(p, "Block"), heal = PVar(p, "Heal"), str = PVar(p, "StrengthPower") + PVar(p, "Strength"),
                 dmg = PVar(p, "Damage"), weak = PVar(p, "WeakPower");
             if (n.Contains("Flex") && str <= 0) str = 2;
+            if (this["potion_effect"] > 0 && heal <= 0)
+                heal = n switch { "BloodPotion" => 0.2 * c.MaxHp, "RegenPotion" => 15, "Ambergris" => 0.1 * c.MaxHp, _ => 0 };
             // 大戰第一回合：進攻／輔助藥水照舊規則直接用（避免帶著藥水死掉）；只有格擋、回血依狀況
 
             if (bigFight && turn == 1 && block <= 0 && heal <= 0) return 1;

@@ -158,6 +158,10 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
           <button type="button" data-agg="median" aria-pressed="true">中位數</button>
           <button type="button" data-agg="mean" aria-pressed="false">平均</button>
         </div>
+        <div class="seg" role="group" aria-label="角色統計是否含共用卡" id="shared" title="含共用卡：模組角色併入共用卡、原版角色併入無色卡，並用該角色自己的試煉分數">
+          <button type="button" data-shared="0" aria-pressed="true">只看專屬卡</button>
+          <button type="button" data-shared="1" aria-pressed="false">含共用卡</button>
+        </div>
         <label class="f" for="thStrong">偏強門檻 ≥ <input id="thStrong" type="number" step="0.1" value="1.8"></label>
         <label class="f" for="thWeak">偏弱門檻 ≤ <input id="thWeak" type="number" step="0.1" value="0.5"></label>
       </div>
@@ -178,7 +182,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       <h3 class="sub-h">起始牌組偏弱的原因</h3>
       __STARTERS__
     </div>
-    <p class="note">每位角色取卡牌強度的中位數（強度右偏，平均值會被少數強卡拉高，可切換比較）。不含 Ancient 特殊卡與多人限定卡。點角色名可在下方卡牌清單篩選該角色。</p>
+    <p class="note">每位角色取卡牌強度的中位數（強度右偏，平均值會被少數強卡拉高，可切換比較）。不含 Ancient 特殊卡與多人限定卡。預設只看角色專屬卡；切到「含共用卡」時，模組角色併入共用卡、原版角色併入無色卡，分數用該角色自己的試煉結果（同一張共用卡對不同角色價值不同）。點角色名可在下方卡牌清單篩選該角色。</p>
   </section>
 
   <section aria-labelledby="hm-title">
@@ -233,7 +237,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     get(k, d) { try { const v = localStorage.getItem("cs-" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem("cs-" + k, JSON.stringify(v)); } catch {} }
   };
-  const state = { mode: "sim", dim: store.get("dim", "bucket"), sort: store.get("sort", { key: "rel", dir: -1 }), open: new Set(), agg: store.get("agg", "median") };
+  const state = { mode: "sim", dim: store.get("dim", "bucket"), sort: store.get("sort", { key: "rel", dir: -1 }), open: new Set(), agg: store.get("agg", "median"), shared: store.get("shared", false) };
   const aggOf = (xs) => state.agg === "mean" ? mean(xs) : median(xs);
   const aggName = () => state.agg === "mean" ? "平均" : "中位數";
   let DATA = null;
@@ -266,6 +270,16 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       const k = c.source + "|" + c.pool;
       if (!g.has(k)) g.set(k, { source: c.source, pool: c.pool, cards: [] });
       g.get(k).cards.push(c);
+    }
+    // 含共用卡：模組角色併入共用卡（Common）、原版角色併入無色卡（Colorless），分數用該角色自己的試煉結果（sim_per_char）
+    if (state.shared) {
+      for (const c of DATA.cards) {
+        if (!c.sim_per_char || !((c.source === "mod" && c.pool === "Common") || (c.source === "original" && c.pool === "Colorless"))) continue;
+        for (const [ch, v] of Object.entries(c.sim_per_char)) {
+          const grp = g.get(c.source + "|" + ch);
+          if (grp && v.rel != null) grp.cards.push({ ...c, rel_sim: v.rel, rel_lo: v.lo, rel_hi: v.hi, _shared: true });
+        }
+      }
     }
     return [...g.values()];
   }
@@ -401,6 +415,23 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       <div class="note">調整幅度假設強度大致與主要效果成正比，只是起點；改完需重跑這張卡的試煉確認。分數代表照 bot 打法的強度，需要特定組合才發揮的卡可能被低估。</div></div>`;
   }
 
+  // 共用卡的角色分項：各角色試煉的分數（高到低），標出最適合與最不適合的角色；區間與全角色平均不重疊才算確定差異
+  function perCharHtml(c) {
+    const per = c.sim_per_char;
+    if (!per || Object.keys(per).length < 2) return "";
+    const rows = Object.entries(per).filter(([, v]) => v.rel != null).sort((a, b) => b[1].rel - a[1].rel);
+    const avg = c.rel_sim, top = rows[0][0], bot = rows.at(-1)[0];
+    const tag = (ch, v) => {
+      if (v.lo != null && v.lo > avg) return `<span style="color:var(--strong)">明顯較適合</span>`;
+      if (v.hi != null && v.hi < avg) return `<span style="color:var(--weak)">明顯較不適合</span>`;
+      return ch === top ? "最高" : ch === bot ? "最低" : "";
+    };
+    const body = rows.map(([ch, v]) => `<tr><td>${esc(NAMES[ch] || ch)}</td><td class="r num" style="background:${heatColor(v.rel)}">${fmt(v.rel)}</td><td class="r num">${v.lo != null ? `${fmt(v.lo)}～${fmt(v.hi)}` : "–"}</td><td>${tag(ch, v)}</td></tr>`).join("");
+    return `<details class="perchar"><summary>各角色分數（${rows.length} 位；全角色平均 <span class="num">${fmt(avg)}</span>）</summary>
+      <div class="scroll"><table class="mini"><thead><tr><th>角色</th><th class="r">模擬強度</th><th class="r">95% 區間</th><th>判讀</th></tr></thead><tbody>${body}</tbody></table></div>
+      <div class="note">同一張共用卡在每位角色的牌組裡各測一次。區間整段高於（低於）全角色平均才標「明顯」，其餘差距可能是雜訊。</div></details>`;
+  }
+
   // 模擬可信度：95% 區間是否跨過 1.00
   const simSure = (c) => c.rel_lo != null && c.rel_hi != null && (c.rel_lo > 1 || c.rel_hi < 1);
   const TYPE_NAME = { normal: "普通戰", elite: "菁英", boss: "Boss" };
@@ -417,6 +448,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     return `<div class="why"><b>模擬結果</b>：模擬強度 <b class="num">${fmt(c.rel_sim)}</b>${c.rel_lo != null ? `（95% 區間 <span class="num">${fmt(c.rel_lo)}～${fmt(c.rel_hi)}</span>）` : ""}，Δ 效用 <b class="num">${sgn(c.sim_du)}</b>${c.sim_se != null ? `（±${fmt(c.sim_se, 3)}）` : ""}，Δ 勝率 <b class="num">${pct(c.sim_dwin)}</b>。${verdict}
       ${rows ? `<div class="scroll"><table class="mini"><thead><tr><th>遭遇類型</th><th class="r">場數</th><th class="r">不加卡勝率</th><th class="r">Δ 勝率</th><th class="r">Δ 效用</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}
       ${c.sim_note ? `<div class="note">${esc(c.sim_note)}</div>` : ""}
+      ${perCharHtml(c)}
       <div class="note">${c.sim_snaps ? `基準牌組 ${c.sim_snaps} 份` : ""}${c.sim_chars > 1 ? `；共用卡取 ${c.sim_chars} 位角色試煉的平均` : ""}。「不加卡勝率」越接近 100%，加卡能改善的空間越小。</div>${suggest(c)}</div>`;
   }
   // ---- 比對依據：分數拆解＋同級原版對照卡 ----
@@ -469,6 +501,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
   function renderAll() {
     document.querySelectorAll("#mode button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
     document.querySelectorAll("#agg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.agg === state.agg)));
+    document.querySelectorAll("#shared button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.shared === "1") === state.shared)));
     renderOverview(); renderHeat(); renderCards();
   }
 
@@ -482,6 +515,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     document.querySelectorAll("#heatDim button").forEach((b) => b.addEventListener("click", () => { state.dim = b.dataset.dim; store.set("dim", state.dim); renderHeat(); }));
     ["thStrong", "thWeak"].forEach((id) => $(id).addEventListener("input", () => { store.set(id === "thStrong" ? "thS" : "thW", parseFloat($(id).value)); renderAll(); }));
     document.querySelectorAll("#agg button").forEach((b) => b.addEventListener("click", () => { state.agg = b.dataset.agg; store.set("agg", state.agg); renderAll(); }));
+    document.querySelectorAll("#shared button").forEach((b) => b.addEventListener("click", () => { state.shared = b.dataset.shared === "1"; store.set("shared", state.shared); renderAll(); }));
     ["fSearch", "fSource", "fPool", "fRarity", "fFlag", "fConf"].forEach((id) => $(id).addEventListener("input", renderCards));
     // 說明文字中的卡名連結：清空篩選、搜尋該卡、展開詳情並捲到卡牌清單
     document.addEventListener("click", (ev) => {

@@ -82,9 +82,29 @@ static class Decisions
         // Boss 死亡風險：base × decay^菁英數 × (1.5 − 入場 HP)，乘上懲罰（pp_boss_death_pen=0 關閉）
         double BossDeathPen(int ne, double hp) =>
             p["pp_boss_death_pen"] * p["pp_boss_death_base"] * Math.Pow(p["pp_boss_elite_decay"], ne) * (1.5 - Math.Clamp(hp, 0, 1));
+        // 死亡機率：單場損失 ~ 常態(平均 loss, sd = pp_loss_sd × loss + 0.04)，損失 ≥ 目前 HP 即死亡。
+        // 舊模型只扣平均損失，HP 15% 對平均 12% 的戰鬥會被當成安全；且死亡回傳 −100 + 沿途獎勵，讓「死前多拿獎勵」的路線較高分。
+        bool deathModel = p["pp_death_model"] > 0;
+        double DeathP(double hp, double loss)
+        {
+            double sd = p["pp_loss_sd"] * loss + 0.04;
+            return Phi((loss - hp) / sd);
+        }
         double Best(MapPoint m, double hp, double gold, int ne)
         {
             if (++n > 200000) return 0;
+            if (deathModel && m.PointType is MapPointType.Monster or MapPointType.Unknown)
+            {
+                bool mon = m.PointType == MapPointType.Monster;
+                double loss = L, pd = DeathP(hp, L) * (mon ? 1 : p["pp_unknown_fight"]);
+                double v0 = 0;
+                double hpAfter = mon ? Math.Max(hp - loss, 0.3 * hp) : Math.Max(hp - loss * p["pp_unknown_fight"], 0.5 * hp);
+                if (hp < p["pp_danger"]) v0 -= p["pp_danger_pen"] * (p["pp_danger"] - hp) / p["pp_danger"] * (mon ? 1 : p["pp_unknown_fight"]);
+                v0 += mon ? p["pp_v_card"] : p["pp_v_unknown"];
+                double rest = m.Children.Count == 0 ? p["pp_w_hp_end"] * hpAfter - BossDeathPen(ne, hpAfter)
+                    : m.Children.Max(c => Best(c, hpAfter, gold + (mon ? 15 : 0), ne));
+                return -pd * p["pp_death_cost"] + (1 - pd) * (v0 + rest);
+            }
             double v = 0;
             switch (m.PointType)
             {
@@ -96,12 +116,20 @@ static class Decisions
                 case MapPointType.Treasure: v += p["pp_v_relic"]; break;
                 case MapPointType.Boss: return hp <= 0 ? -100 : p["pp_w_hp_end"] * hp - BossDeathPen(ne, hp);
             }
-            if (hp <= 0) return -100 + v;
+            if (hp <= 0) return deathModel ? -p["pp_death_cost"] : -100 + v;
             if (m.Children.Count == 0) return v + p["pp_w_hp_end"] * hp - BossDeathPen(ne, hp);
             return v + m.Children.Max(c => Best(c, hp, gold, ne));
         }
         double hp0 = player.Creature.CurrentHp / max;
         return kids.OrderByDescending(k => Best(k, hp0, player.Gold, elites0)).ThenBy(k => k.coord.col).First();
+    }
+
+    /// <summary>標準常態分布累積函數（Abramowitz–Stegun 7.1.26 近似）。</summary>
+    static double Phi(double z)
+    {
+        double t = 1 / (1 + 0.3275911 * Math.Abs(z) / Math.Sqrt(2));
+        double erf = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.Exp(-z * z / 2);
+        return z >= 0 ? 0.5 * (1 + erf) : 0.5 * (1 - erf);
     }
 
     /// <summary>休息處：血量低於門檻（Boss 前至少 80%）或沒有可升級的牌就休息，否則鍛造。</summary>
@@ -111,9 +139,21 @@ static class Decisions
         bool canUpgrade = player.Deck.Cards.Any(c => c.IsUpgradable);
         double healBelow = pathPlan && preBoss ? Math.Max(p["rest_heal_below"], 0.8) : p["rest_heal_below"];
         healBelow = RelicRules.HealBelow(player, healBelow, preBoss);
-        RestSiteOption? pick = hpFrac < healBelow || !canUpgrade
+        bool heal = hpFrac < healBelow || !canUpgrade;
+        RestSiteOption? pick = heal
             ? opts.OfType<HealRestSiteOption>().FirstOrDefault()
             : opts.OfType<SmithRestSiteOption>().FirstOrDefault();
+        // 遺物給的休息處選項（Shovel 挖掘、Girya 舉重、孵蛋、烹飪）：原本只會休息或鍛造，這些遺物買了等於沒作用
+        if (p["rest_relic_opts"] > 0)
+        {
+            RestSiteOption? Opt(string id) => opts.FirstOrDefault(o => o.OptionId == id && o.IsEnabled);
+            if (heal) pick ??= Opt("MEND");
+            else
+            {
+                int junk = player.Deck.Cards.Count(c => c.IsRemovable && RelicRules.RemoveScore(c, player) < 0.7);
+                pick = Opt("HATCH") ?? Opt("DIG") ?? Opt("LIFT") ?? (junk >= 2 ? Opt("COOK") : null) ?? pick;
+            }
+        }
         return pick ?? opts.FirstOrDefault();
     }
 
@@ -127,15 +167,17 @@ static class Decisions
         var items = new List<(MerchantEntry e, double v, BotSelector.Ctx ctx, string name)>();
         if (inv.CardRemovalEntry is { } rem && player.Deck.Cards.Any(c => RelicRules.RemoveScore(c, player) < 0.7))
             items.Add((rem, p["shop_remove_value"] * (RelicRules.Enabled && !RelicRules.OldRemove && player.Deck.Cards.Any(k => k.Type == CardType.Curse && k.IsRemovable) ? 2 : 1), BotSelector.Ctx.Remove, "remove"));
+        // 金幣的機會成本：之後還有商店時，花在普通卡上的錢本可留給移除／遺物（打折的普通卡不再「只要過門檻就買」）
+        double goldW = FutureShop(player) ? p["shop_gold_value"] : 0;
         foreach (var ce in inv.CardEntries.Where(e => e.CreationResult != null && !CardValues.IsExcluded(e.CreationResult.Card)))
         {
-            double q = p.PickValue(ce.CreationResult!.Card, player, synergy: false) - threshold;
+            double q = p.PickValue(ce.CreationResult!.Card, player, synergy: false) - threshold - goldW * ce.Cost;
             if (q > 0) items.Add((ce, q, BotSelector.Ctx.Reward, ce.CreationResult.Card.GetType().Name));
         }
         foreach (var re in inv.RelicEntries.Where(e => e.Model != null))
             items.Add((re, RelicValue(re.Model!, p), BotSelector.Ctx.Reward, re.Model!.GetType().Name));
         int freeSlots = player.MaxPotionCount - player.Potions.Count();
-        foreach (var pe in inv.PotionEntries.Where(e => e.Model != null).OrderByDescending(e => PotionValue(e.Model!, p)).Take(Math.Max(0, freeSlots)))
+        foreach (var pe in inv.PotionEntries.Where(e => e.Model != null && !(p["potion_effect"] > 0 && PotionRules.UselessFor(e.Model, player))).OrderByDescending(e => PotionValue(e.Model!, p)).Take(Math.Max(0, freeSlots)))
             items.Add((pe, PotionValue(pe.Model!, p), BotSelector.Ctx.Reward, pe.Model!.GetType().Name));
         items = items.Where(x => x.v > 0).OrderByDescending(x => x.v).Take(14).ToList();
         int gold = player.Gold, bestMask = 0;
@@ -173,6 +215,7 @@ static class Decisions
     public static PotionModel? PotionToReplace(Player player, PotionModel incoming, Policy p)
     {
         if (p["potion_swap"] <= 0 || player.HasOpenPotionSlots) return null;
+        if (p["potion_effect"] > 0 && PotionRules.UselessFor(incoming, player)) return null;
         var worst = player.Potions.Where(x => !KeepPotions.Contains(x.GetType().Name)).OrderBy(x => PotionValue(x, p)).FirstOrDefault();
         if (worst == null) return null;
         return PotionValue(incoming, p) > PotionValue(worst, p) + p["potion_swap_margin"] ? worst : null;

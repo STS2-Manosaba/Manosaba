@@ -54,6 +54,18 @@ static class CardEffects
         Console.WriteLine($"    card effects: {Known.Count} cards, {Known.Values.Sum(s => s.N)} plays from {dir}");
     }
 
+    /// <summary>載入合併後的單一 JSON（遊戲內自動戰鬥以內嵌資源 card_effects.json 使用，與模擬器同一份實測值）。</summary>
+    public static void LoadJson(string json)
+    {
+        var d = JsonSerializer.Deserialize<Dictionary<string, Stat>>(json);
+        if (d == null) return;
+        foreach (var kv in d)
+        {
+            if (!Known.TryGetValue(kv.Key, out var s)) Known[kv.Key] = s = new Stat();
+            s.Add(kv.Value);
+        }
+    }
+
     public static void Save(string dir)
     {
         if (Session.Count == 0) return;

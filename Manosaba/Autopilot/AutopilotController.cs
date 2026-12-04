@@ -343,7 +343,7 @@ public sealed partial class AutopilotController : Node
             if (!StillMyTurn(player, turn)) return;
             Creature? target = null;
             if (potion.TargetType == TargetType.AnyEnemy)
-                target = combat.Enemies.Where(e => e.IsAlive).OrderBy(e => e.CurrentHp).FirstOrDefault();
+                target = PotionRules.EnemyTarget(potion, player, combat);
             else if (potion.TargetType is TargetType.AnyAlly or TargetType.Self or TargetType.AnyPlayer)
                 target = player.Creature;
             if (potion.TargetType == TargetType.AnyEnemy && target == null) continue;

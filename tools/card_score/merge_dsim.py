@@ -146,7 +146,16 @@ for card, lst in shared.items():
         ses = [x[1][1] for x in xs if x[1][1] == x[1][1]]
         se = math.sqrt(sum(e * e for e in ses)) / len(ses) if ses else float("nan")
         dwin = st.fmean(x[1][2] for x in xs)
-        out[f"{src}|{pool}|{card}"] = item(du, se, dwin, xs[0][1][3], xs[0][1][4], xs[0][2], chars=len(xs))
+        it = item(du, se, dwin, xs[0][1][3], xs[0][1][4], xs[0][2], chars=len(xs))
+        # 各角色自己的分數（共用卡對不同角色價值不同）：網頁的角色分項與「含共用卡」角色統計使用
+        per = {}
+        for ch, s, rar in xs:
+            e = s[1] if s[1] == s[1] else None
+            per[ch] = {"rel": round(rel(s[0], rar), 3),
+                       "lo": None if e is None else round(rel(s[0] - 1.96 * e, rar), 3),
+                       "hi": None if e is None else round(rel(s[0] + 1.96 * e, rar), 3)}
+        it["sim_per_char"] = per
+        out[f"{src}|{pool}|{card}"] = it
 
 # 基本卡（起始牌組卡）：來自 bgauntlet_*.csv（gauntlet --basic）。在 A10 起始牌組中分別「多放一張」與「抽掉一張」，
 # 打第一幕全部遭遇；邊際價值 = (Δu(多一張) − Δu(少一張)) ÷ 2，以每個種子為單位求平均與標準誤。

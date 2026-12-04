@@ -51,7 +51,10 @@ internal static class AutopilotBrain
             RelicRules.PuppetRules = true;
             CardValues.InnateUpgrade = true;
             EncounterRules.Enabled = true;
-            CardEffects.Enabled = false;   // 只在模擬器學習實測效果
+            // 出牌實測效果（人偶等變數讀不到傷害／格擋的牌）：與模擬器同一份資料，否則遊戲內這些牌只拿到延遲加分、出牌與模擬不同
+            var fx = ReadResource("card_effects.json");
+            CardEffects.Enabled = fx != null;
+            if (fx != null) CardEffects.LoadJson(fx);
             SelectIntent.Install();
         }
         catch (Exception e)

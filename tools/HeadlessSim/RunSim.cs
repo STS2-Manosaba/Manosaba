@@ -207,6 +207,9 @@ static class RunSim
                 if (FinalizeRelics && SnapDeck == null) await RunManager.Instance.FinalizeStartingRelics();
                 if (SnapDeck == null && StartRelicState is { } srs && player.Relics.FirstOrDefault(r => r.GetType().Name == srs.relic) is { } sr)
                     SetRelicState(sr, srs.state);
+                // --add-relic Name：測試用，開戰前加入指定遺物（例如 WhisperingEarring 的第一回合接管）
+                if (AddRelic != null && player.Relics.All(r => r.GetType().Name != AddRelic) && ModelDb.AllRelics.FirstOrDefault(r => r.GetType().Name == AddRelic) is { } ar)
+                    player.AddRelicInternal(ar.ToMutable(), silent: true);
                 await RunManager.Instance.SetActInternal(EncAct.TryGetValue(encId, out var ea) ? ea : 0);
                 var enc = ModelDb.AllEncounters.First(e => e.Id.Entry == encId).ToMutable();
                 var room = new CombatRoom(enc, run);
@@ -322,6 +325,8 @@ static class RunSim
     /// 例如 Coco 的直播設備粉絲數：起始牌組試煉預設是 0，但玩家拿到卡時通常已累積數個粉絲。
     /// </summary>
     public static (string relic, string state)? StartRelicState;
+    /// <summary>--add-relic Name：試煉開戰前加入的遺物（測試用）。</summary>
+    public static string? AddRelic;
 
     static readonly System.Globalization.CultureInfo Inv = System.Globalization.CultureInfo.InvariantCulture;
 
@@ -584,7 +589,7 @@ static class RunSim
             if (!CombatManager.Instance.IsInProgress) return;
             Creature? target = null;
             if (potion.TargetType == TargetType.AnyEnemy)
-                target = combat.Enemies.Where(e => e.IsAlive).OrderBy(e => e.CurrentHp).FirstOrDefault();
+                target = PotionRules.EnemyTarget(potion, player, combat);
             else if (potion.TargetType is TargetType.AnyAlly or TargetType.Self or TargetType.AnyPlayer)
                 target = player.Creature;
             if (potion.TargetType == TargetType.AnyEnemy && target == null) continue;
@@ -673,7 +678,7 @@ static class RunSim
         var opts = RestSiteOption.Generate(player);
         var pick = Decisions.RestPick(opts, player, p, PreBoss, PathPlan);
         if (pick == null) return;
-        sel.Context = pick is SmithRestSiteOption ? BotSelector.Ctx.Upgrade : BotSelector.Ctx.Event;
+        sel.Context = pick is SmithRestSiteOption ? BotSelector.Ctx.Upgrade : pick is CookRestSiteOption ? BotSelector.Ctx.Remove : BotSelector.Ctx.Event;
         log.Detail = pick.GetType().Name.Replace("RestSiteOption", "");
         await pick.OnSelect();
         await RunManager.Instance.ActionExecutor.FinishedExecutingActions();

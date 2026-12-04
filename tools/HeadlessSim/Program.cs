@@ -71,6 +71,7 @@ static class Cli
         if (args.Contains("--no-event-fix")) RunSim.CombatEvents = false; else EventFixes.Install();
         { int cv = Array.IndexOf(args, "--card-var"); if (cv >= 0 && cv + 1 < args.Length) CardVariants.Install(args[cv + 1]); }
         { int vo = Array.IndexOf(args, "--var-override"); if (vo >= 0 && vo + 1 < args.Length) CardVariants.InstallOverrides(args[vo + 1]); }
+        RunSim.AddRelic = Opt("--add-relic");
         { int rs = Array.IndexOf(args, "--relic-state"); if (rs >= 0 && rs + 1 < args.Length && args[rs + 1].Split('|') is { Length: 2 } p) RunSim.StartRelicState = (p[0], p[1]); }
         { int co = Array.IndexOf(args, "--cost-override"); if (co >= 0 && co + 1 < args.Length) CardVariants.InstallCosts(args[co + 1]); }
         var erFile = Path.Combine(OutDir, Opt("--elite-risk") ?? "elite_risk.json");
