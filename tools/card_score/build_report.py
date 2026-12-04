@@ -27,6 +27,35 @@ for c in data["cards"]:
     r = cv.get((c["source"], c["pool"], c["name"]))
     if r:
         c["vars_s"] = r.get("vars", ""); c["upg_s"] = r.get("upgrade", "")
+# 升級資料（HeadlessSim/output：upgrade_gaps.py 的升級差距、upgrade_p.py 的升級機率；可選）
+# rel_upg = 未升級分數 + 差距；rel_exp = 未升級 × (1 − p) + 升級後 × p（含升級潛力的整體分數）
+_hs = HERE.parent / "HeadlessSim" / "output"
+_gd = json.loads((_hs / "upgrade_gaps_detail.json").read_text(encoding="utf-8")) if (_hs / "upgrade_gaps_detail.json").exists() else {}
+_up = json.loads((_hs / "upgrade_p.json").read_text(encoding="utf-8")) if (_hs / "upgrade_p.json").exists() else {}
+if _gd:
+    data["has_upg"] = True
+    for c in data["cards"]:
+        if c.get("rel_sim") is None:
+            continue
+        if c.get("sim_per_char"):   # 共用卡：各角色差距的平均
+            gs = [_gd[f"{ch}|{c['name']}"] for ch in c["sim_per_char"] if f"{ch}|{c['name']}" in _gd]
+            if not gs:
+                continue
+            gap = sum(g["gap"] for g in gs) / len(gs)
+            se = (sum(g["se"] ** 2 for g in gs) ** 0.5) / len(gs)
+            pp = _up.get("Common", {}).get(c["name"])
+        else:
+            g = _gd.get(f"{c['pool']}|{c['name']}")
+            if not g:
+                continue
+            gap, se = g["gap"], g["se"]
+            pp = _up.get(c["pool"], {}).get(c["name"])
+        p = pp["p"] if pp and pp["n"] >= 20 else None
+        c["upg_gap"] = round(gap, 3)
+        c["upg_se"] = round(se, 3)
+        c["rel_upg"] = round(c["rel_sim"] + gap, 3)
+        c["upg_p"] = p
+        c["rel_exp"] = round(c["rel_sim"] + (p or 0) * gap, 3)
 tpl = (HERE / "report_template.html").read_text(encoding="utf-8")
 fp = HERE / "findings.html"   # 人工撰寫的重點結論（HTML 片段）
 tpl = tpl.replace("__FINDINGS__", fp.read_text(encoding="utf-8") if fp.exists() else "<p class=\"note\">（尚未撰寫）</p>")

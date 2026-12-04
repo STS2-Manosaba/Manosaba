@@ -104,11 +104,13 @@ static class CardValues
         if (c.Type is CardType.Status or CardType.Curse) return -1.0;
         var name = c.GetType().Name;
         double q = ByName.TryGetValue(name, out var e) ? e.Relative : DefaultFor(c);
-        if (c.IsUpgraded && e != null && e.Score > 0 && !double.IsNaN(e.ScoreUpg)) q *= Math.Clamp(e.ScoreUpg / e.Score, 1.0, 2.0);
+        double? upgGap = c.IsUpgraded ? SimUpgradeGap(c) : null;
+        if (c.IsUpgraded && upgGap == null && e != null && e.Score > 0 && !double.IsNaN(e.ScoreUpg)) q *= Math.Clamp(e.ScoreUpg / e.Score, 1.0, 2.0);
         if (TryActSim(c, name, out var sa))
             q = (1 - SimWeight) * q + SimWeight * sa * (q / Math.Max(0.01, e?.Relative ?? q));
         else if (Character != null && Sim.TryGetValue(Character, out var sv) && sv.TryGetValue(name, out var s))
             q = (1 - SimWeight) * q + SimWeight * s * (q / Math.Max(0.01, e?.Relative ?? q)); // 保留升級加成
+        if (upgGap is double ug) q += ug;   // 已升級：模擬品質 + 模擬升級差距
         return q;
     }
 
@@ -143,9 +145,38 @@ static class CardValues
     public static double UpgradePriority(CardModel c) =>
         UpgradeGain(c) + (InnateUpgrade && c.IsUpgradable && c.Type == CardType.Power && UpgradeGivesInnate(c) ? InnateBonus : 0);
 
+    /// <summary>
+    /// 模擬量出的升級差距（角色 → 卡 → 升級後減未升級的品質，與模擬品質同尺度），upgrade_gaps.json（upgrade_gaps.py 產生）。
+    /// 有資料時 UpgradeGain 用它取代靜態「升級後／升級前分數比」；升級後的品質 = 模擬品質 + 差距。
+    /// </summary>
+    static Dictionary<string, Dictionary<string, double>> UpgSim = new();
+    /// <summary>bot 升級選擇是否使用模擬升級差距（--upg-gaps-on）。整局 A/B（與 upg_fit 合測）3×390 局 −0.21/−1.74/+0.60 → 預設關；資料仍供網頁使用。</summary>
+    public static bool UseUpgSim = false;
+
+    public static void LoadUpgSim(string path)
+    {
+        if (!File.Exists(path)) return;
+        LoadUpgSimJson(File.ReadAllText(path));
+        Console.WriteLine($"    upgrade gaps: {UpgSim.Sum(kv => kv.Value.Count)} entries from {path}");
+    }
+
+    public static void LoadUpgSimJson(string json) =>
+        UpgSim = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(json) ?? new();
+
+    /// <summary>此角色這張卡的模擬升級差距（共用卡退回 "Common" 鍵）；沒有資料回傳 null。</summary>
+    public static double? SimUpgradeGap(CardModel c)
+    {
+        if (!UseUpgSim) return null;
+        var name = c.GetType().Name;
+        if (Character != null && UpgSim.TryGetValue(Character, out var d) && d.TryGetValue(name, out var g)) return g;
+        if (UpgSim.TryGetValue("Common", out var cm) && cm.TryGetValue(name, out var g2)) return g2;
+        return null;
+    }
+
     public static double UpgradeGain(CardModel c)
     {
         if (!c.IsUpgradable) return -1;
+        if (SimUpgradeGap(c) is double sg) return sg;
         if (ByName.TryGetValue(c.GetType().Name, out var e) && e.Score > 0 && !double.IsNaN(e.ScoreUpg))
             return e.Relative * (Math.Clamp(e.ScoreUpg / e.Score, 1.0, 2.0) - 1.0);
         return 0.3;

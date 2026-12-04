@@ -232,7 +232,9 @@ sealed class Policy
         ["healing_power"] = (0.0, 0, 1),        // 治療 HealingPower 依總回血量 N(N+1)/2 × w_heal；Miria 2×60 −0.62/−0.85 → 關
         ["self_poison"] = (0.0, 0, 1),          // 自身中毒打出後下回合會致死 → 不打；Miria 2×60 −0.83/0.00 → 關
         ["x_hits"] = (0.0, 0, 1),               // X 費攻擊段數 = 能量；13 角色 390 局 −0.64±0.46 → 關
-        ["next_lethal"] = (0.0, 0, 50),         // 下回合致死風險扣分（下回合威脅 − 預期格擋 ≥ 剩餘生命）；8：固定牌組 52452 對 −0.0007±0.0009 → 關
+        ["w_soft_threat"] = (1.0, 0, 3),        // 敵人非攻擊招式（塞狀態牌／減益／強化／召喚）換算威脅的權重，只影響擊殺與集火；固定牌組 52452 對 +0.0003±0.0006 中性保留
+        ["upg_fit"] = (0.0, 0, 3),             // 升級選擇的牌組搭配：牌組缺傷害／格擋時，升級增加的傷害／格擋加分；與升級差距合測 3×390 局平均 −0.45 → 關
+        ["next_lethal"] = (0.0, 0, 50),        // 下回合致死風險扣分（下回合威脅 − 預期格擋 ≥ 剩餘生命）；8：固定牌組 52452 對 −0.0007±0.0009 → 關
         ["energy_carry"] = (0.5, 0, 2),        // 能量會保留時（冰淇淋／冰箱裡的能量），每點剩餘能量 × w_energy × 此值；1.0：冰淇淋 +0.0037、冰箱 −0.046；0.5：冰箱 −0.0008 → 0.5
         ["retain_hold"] = (0.7, 0, 2),         // 保留牌現在打出的機會成本（下回合價值 × 此權重）
         ["power_turns"] = (1.0, 0, 1),         // 能力牌價值依預計剩餘回合（取代依回合數衰減）
@@ -547,6 +549,31 @@ sealed class Policy
             perTurn = Math.Max(6, played * all.Where(k => k.Type == CardType.Attack).Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k)) / all.Count);
         }
         return enemies.Sum(e => e.CurrentHp + e.Block) / perTurn;
+    }
+
+    /// <summary>
+    /// 非攻擊招式的長期代價（換算成生命）：塞狀態牌每張 2.5、對玩家減益 3（強力 6）、卡牌減益 3、自身強化 3、召喚 5。
+    /// 只用於擊殺／集火的優先順序（本回合殺掉就不會發動），不計入本回合來襲傷害。
+    /// </summary>
+    static double SoftThreat(Creature e)
+    {
+        if (e.Monster == null) return 0;
+        double s = 0;
+        try
+        {
+            foreach (var it in e.Monster.NextMove.Intents)
+                s += it switch
+                {
+                    MegaCrit.Sts2.Core.MonsterMoves.Intents.StatusIntent st => 2.5 * Math.Max(1, st.CardCount),
+                    MegaCrit.Sts2.Core.MonsterMoves.Intents.DebuffIntent d => d.IntentType.ToString().Contains("Strong") ? 6 : 3,
+                    MegaCrit.Sts2.Core.MonsterMoves.Intents.CardDebuffIntent => 3,
+                    MegaCrit.Sts2.Core.MonsterMoves.Intents.BuffIntent => 3,
+                    MegaCrit.Sts2.Core.MonsterMoves.Intents.SummonIntent => 5,
+                    _ => 0,
+                };
+        }
+        catch { }
+        return s;
     }
 
     static int HasPwAmt(Creature e, string name) => e.Powers.FirstOrDefault(pw => pw.GetType().Name == name)?.Amount ?? 0;
@@ -1036,6 +1063,8 @@ sealed class Policy
         bool crabBal = CrabBalance(enemies);
         // 行動前的毒／灼燒／災厄傷害（無視格檔）：擊殺門檻 = 生命 − 該傷害 + 格檔；已足以致死者門檻為 0
         var preDot = enemies.Select(e => PreTurnDotAware ? PreTurnDamage(e) : 0).ToArray();
+        // 非攻擊招式的長期代價（塞狀態牌、減益、強化、召喚）：影響擊殺價值與集火順序
+        var soft = enemies.Select(e => this["w_soft_threat"] > 0 ? this["w_soft_threat"] * SoftThreat(e) : 0).ToArray();
         // 兩回合前瞻：估計我方下回合輸出（全戰鬥牌堆的平均每張攻擊傷害 × 預期打出張數）
         double look = this["lookahead"];
         double nextDmg = 0, nextAttacks = 0, nextBlock = 0;
@@ -1123,7 +1152,7 @@ sealed class Policy
             var dmgTo = new double[enemies.Count];
             var order = Enumerable.Range(0, enemies.Count).Where(i => hp[i] > 0)
                 .OrderBy(i => ill[i] ? 1 : 0).ThenBy(i => minionLow[i] && hp[i] > single ? 1 : 0)
-                .ThenByDescending(i => crabBal ? hp[i] : (threat[i] + 1) / Math.Max(1, hp[i])).ToList();
+                .ThenByDescending(i => crabBal ? hp[i] : (threat[i] + soft[i] + 1) / Math.Max(1, hp[i])).ToList();
             double pool = single;
             foreach (var i in order)
             {
@@ -1145,7 +1174,7 @@ sealed class Policy
             {
                 if (hp[i] <= 0)
                 {
-                    kills++; v += this["w_kill"] * ((ill[i] ? 0 : 1) + threat[i] / 10.0);
+                    kills++; v += this["w_kill"] * ((ill[i] ? 0 : 1) + (threat[i] + soft[i]) / 10.0);
                     // 螃蟹之怒：另一個部位還活著 → 它獲得 +5 力量與 99 格擋
                     if (crabBal && HasPw(enemies[i], "CrabRagePower") && Enumerable.Range(0, enemies.Count).Any(j => j != i && hp[j] > 0 && HasPw(enemies[j], "CrabRagePower")))
                         v -= this["crab_kill_pen"];
@@ -1260,6 +1289,47 @@ sealed class Policy
 
     /// <summary>Late-game pick bonus per character and card (late_values.json).</summary>
     public static Dictionary<string, Dictionary<string, double>>? LateValues;
+
+    static readonly Dictionary<Type, (double dmg, double blk)> UpgDeltaCache = new();
+
+    /// <summary>升級增加的傷害（含段數）與格擋：複製標準卡升級後比對變數（依類型快取）。</summary>
+    static (double dmg, double blk) UpgradeDelta(CardModel c)
+    {
+        var t = c.GetType();
+        if (UpgDeltaCache.TryGetValue(t, out var d)) return d;
+        d = (0, 0);
+        try
+        {
+            var canon = ModelDb.AllCards.First(k => k.GetType() == t);
+            var m = canon.ToMutable();
+            double D(CardModel k) => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Math.Max(1, Var(k, "Repeat"));
+            double B(CardModel k) => Var(k, "Block") + Var(k, "CalculatedBlock");
+            double d0 = D(m), b0 = B(m);
+            m.UpgradeInternal(); m.FinalizeUpgradeInternal();
+            d = (Math.Max(0, D(m) - d0), Math.Max(0, B(m) - b0));
+        }
+        catch { }
+        return UpgDeltaCache[t] = d;
+    }
+
+    /// <summary>
+    /// 營火／事件升級的優先度：升級收益（有模擬升級差距時用它）＋ 牌組搭配（upg_fit）：
+    /// 牌組傷害（格擋）密度不足時，升級增加的傷害（格擋）加分，同選卡的「牌組缺什麼」。
+    /// </summary>
+    public double UpgradeValue(CardModel c, Player? player)
+    {
+        double v = CardValues.UpgradePriority(c);
+        if (player == null || this["upg_fit"] <= 0 || !c.IsUpgradable) return v;
+        var deck = player.Deck.Cards.ToList();
+        int n = Math.Max(1, deck.Count);
+        double blockDen = deck.Sum(k => Var(k, "Block") + Var(k, "CalculatedBlock")) / n;
+        double dmgDen = deck.Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Math.Max(1, Var(k, "Repeat"))) / n;
+        const double target = 3.0;
+        var (dd, db) = UpgradeDelta(c);
+        double fit = this["w_need_damage"] * Math.Min(1, dd / 12) * Math.Max(0, target - dmgDen) / target
+                   + this["w_need_block"] * Math.Min(1, db / 10) * Math.Max(0, target - blockDen) / target;
+        return v + this["upg_fit"] * fit;
+    }
 
     public double PickValue(CardModel c, Player? player, bool synergy = true)
     {
@@ -1403,7 +1473,7 @@ sealed class BotSelector : ICardSelector
         if (Context == Ctx.Combat && Policy["select_intent"] > 0 && intent != SelectIntent.Kind.Other)
         {
             if (intent == SelectIntent.Kind.Upgrade)
-                return Task.FromResult(list.OrderByDescending(CardValues.UpgradePriority).Take(n).ToList().AsEnumerable());
+                return Task.FromResult(list.OrderByDescending(c => Policy.UpgradeValue(c, Player)).Take(n).ToList().AsEnumerable());
             // 消耗／捨棄／移除／變化：交出最差的（狀態、詛咒、基本牌優先）；可多選時，額外交出所有負價值牌（狀態／詛咒）
 
             // 戰鬥中消耗不受「不可移除」限制（例如 Ascender's Bane），狀態／詛咒一律最先交出
@@ -1448,7 +1518,7 @@ sealed class BotSelector : ICardSelector
         bool enchanting = SelectIntent.Enchantment != null && SelectIntent.Method == "FromDeckForEnchantment" && Policy["enchant_fit"] > 0;
         IEnumerable<CardModel> ordered = enchanting ? list.OrderByDescending(c => SelectIntent.EnchantFit(SelectIntent.Enchantment, c)) : Context switch
         {
-            Ctx.Upgrade => list.OrderByDescending(CardValues.UpgradePriority),
+            Ctx.Upgrade => list.OrderByDescending(c => Policy.UpgradeValue(c, Player)),
             Ctx.Remove => list.OrderBy(c => RelicRules.RemoveScore(c, Player)),
             Ctx.Event => list.OrderBy(c => RelicRules.RemoveScore(c, Player)),        // 事件多為移除／變化：交出最差的
 

@@ -75,6 +75,7 @@ tr.card-row:hover td { background: var(--bg) }
 tr.detail td { white-space: normal; color: var(--muted); font-size: 13px; background: var(--bg); max-width: 0 }
 .why { color: var(--text, inherit); line-height: 1.7 }
 .desc { white-space: pre-line; font-size: 12px; line-height: 1.5; color: var(--muted); margin-top: 2px; max-width: 34em }
+.desc.upg { color: color-mix(in srgb, var(--strong) 70%, var(--muted)) }
 td.namecell { white-space: normal; min-width: 14em }
 .why b { color: var(--text, inherit) }
 .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 20px; margin-top: 6px }
@@ -366,7 +367,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
 
   const COLS = [
     ["pool", "角色"], ["title", "卡名"], ["rarity", "稀有度"], ["type", "類型"], ["cost", "費", "r"],
-    ["rel_sim", "模擬強度", "r"], ["rel_lo", "95% 區間", "r"], ["sim_dwin", "Δ 勝率", "r"], ["flag", "標記"]
+    ["rel_sim", "模擬強度", "r"], ["rel_lo", "95% 區間", "r"], ["sim_dwin", "Δ 勝率", "r"], ["upg_gap", "升級差距", "r"], ["flag", "標記"]
   ];
   // ---- A10 實戰表現（merge_dsim.py 的 sim_meta.perf）----
   // 起始牌組偏弱的判定與下方「起始牌組偏弱的原因」相同（build_report.py 產生 DATA.starter：起手勝率、是否偏弱）
@@ -459,6 +460,14 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
   // 模擬可信度：95% 區間是否跨過 1.00
   const simSure = (c) => c.rel_lo != null && c.rel_hi != null && (c.rel_lo > 1 || c.rel_hi < 1);
   const TYPE_NAME = { normal: "普通戰", elite: "菁英", boss: "Boss" };
+  // 升級：同一副快照牌組分別加入未升級版／升級版的試煉差距；p = 跑局中這張卡在戰鬥時已升級的比例
+  function upgHtml(c) {
+    if (c.upg_gap == null) return "";
+    const sure = Math.abs(c.upg_gap) > 2 * c.upg_se;
+    return `<div class="why"><b>升級</b>：升級後模擬強度 <b class="num">${fmt(c.rel_upg)}</b>（差距 <span class="num">${c.upg_gap >= 0 ? "+" : ""}${fmt(c.upg_gap)} ±${fmt(1.96 * c.upg_se)}</span>${sure ? "" : "，在誤差內"}）。
+      ${c.upg_p != null ? `跑局中戰鬥時已升級的比例 <span class="num">${fmt(c.upg_p * 100, 0)}%</span>，含升級潛力的整體分數 <b class="num">${fmt(c.rel_exp)}</b>（未升級 ×(1−p) ＋ 升級後 × p）。` : "跑局樣本不足，未估升級比例。"}
+      ${c.desc_upg ? `<div class="desc upg">升級後：${esc(c.desc_upg)}</div>` : ""}</div>`;
+  }
   function simExplain(c) {
     if (c.rel_sim == null) return `<div class="why"><b>模擬結果</b>：這張卡沒有戰鬥模擬資料（例如多人限定、基本牌或無法單獨加入牌組的卡），因此沒有分數。</div>`;
     const pct = (x) => x == null ? "–" : `${x >= 0 ? "+" : ""}${fmt(x * 100, 1)}%`;
@@ -472,6 +481,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     return `<div class="why"><b>模擬結果</b>：模擬強度 <b class="num">${fmt(c.rel_sim)}</b>${c.rel_lo != null ? `（95% 區間 <span class="num">${fmt(c.rel_lo)}～${fmt(c.rel_hi)}</span>）` : ""}，Δ 效用 <b class="num">${sgn(c.sim_du)}</b>${c.sim_se != null ? `（±${fmt(c.sim_se, 3)}）` : ""}，Δ 勝率 <b class="num">${pct(c.sim_dwin)}</b>。${verdict}
       ${rows ? `<div class="scroll"><table class="mini"><thead><tr><th>遭遇類型</th><th class="r">場數</th><th class="r">不加卡勝率</th><th class="r">Δ 勝率</th><th class="r">Δ 效用</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}
       ${c.sim_note ? `<div class="note">${esc(c.sim_note)}</div>` : ""}
+      ${upgHtml(c)}
       ${perCharHtml(c)}
       <div class="note">${c.sim_snaps ? `基準牌組 ${c.sim_snaps} 份` : ""}${c.sim_chars > 1 ? `；共用卡取 ${c.sim_chars} 位角色試煉的平均` : ""}。「不加卡勝率」越接近 100%，加卡能改善的空間越小。</div>${suggest(c)}</div>`;
   }
@@ -504,10 +514,11 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       const ci = c.rel_lo != null ? `<span class="${simSure(c) ? "" : "note"}">${fmt(c.rel_lo)}～${fmt(c.rel_hi)}</span>` : "–";
       const main = `<tr class="card-row" data-id="${esc(id)}">
         <td><i class="src" style="background:${SRC_COLOR[c.source]}"></i>${esc(NAMES[c.pool] || c.pool)}</td>
-        <td class="namecell">${esc(c.title || c.name)}${c.title ? ` <span class="note">${esc(c.name)}</span>` : ""}${c.desc ? `<div class="desc">${esc(c.desc)}</div>` : ""}</td>
+        <td class="namecell">${esc(c.title || c.name)}${c.title ? ` <span class="note">${esc(c.name)}</span>` : ""}${c.desc ? `<div class="desc">${esc(c.desc)}</div>` : ""}${c.desc_upg ? `<div class="desc upg">＋ ${esc(c.desc_upg)}</div>` : ""}</td>
         <td>${RARITY[c.bucket] || c.rarity}</td><td>${esc(TYPE_ZH[c.type] || c.type)}</td><td class="r num">${c.printed_cost != null ? `${esc(c.printed_cost)}<small class="note">→${esc(c.cost)}</small>` : esc(c.cost)}</td>
         <td class="r num"><b>${fmt(c.rel_sim)}</b></td><td class="r num">${ci}</td>
         <td class="r num">${c.sim_dwin == null ? "–" : `${c.sim_dwin >= 0 ? "+" : ""}${fmt(c.sim_dwin * 100, 1)}%`}</td>
+        <td class="r num">${c.upg_gap == null ? "–" : `<span class="${Math.abs(c.upg_gap) > 2 * c.upg_se ? "" : "note"}">${c.upg_gap >= 0 ? "+" : ""}${fmt(c.upg_gap)}</span>`}</td>
         <td>${fl ? `<span class="pill ${fc}">${fl}</span>` : ""}</td></tr>`;
       const det = state.open.has(id) ? `<tr class="detail"><td colspan="${COLS.length}">${simExplain(c)}</td></tr>` : "";
       return main + det;

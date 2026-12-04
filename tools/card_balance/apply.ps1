@@ -91,6 +91,22 @@ $startState = @{ "SawatariCoco" = "--relic-state `"LiveStreamingEquipment|TotalF
 $gArgs = if ($startState.ContainsKey($ch)) { $startState[$ch] } else { "" }
 $p += Start-Process dotnet -ArgumentList "$bin/HeadlessSim.dll gauntlet $ch --runs 40 --basic --policy output/policy.json --asc 10 --search 0 $gArgs" -NoNewWindow -PassThru -RedirectStandardOutput "$run\web_basic.log"
 $p | ForEach-Object { $_.WaitForExit() }
+# upgrade gap for this character: same snapshot gauntlet with every tested card added UPGRADED (--upgraded);
+# keep the normal (A) files for merge_dsim, compare against the upgraded (B) run, merge into upgrade_gaps*.json
+Log "upgrade gap gauntlet for $ch"
+$ua = Join-Path $run "upgA"; $ub = Join-Path $run "upgB"
+New-Item -ItemType Directory -Force $ua, $ub | Out-Null
+Get-ChildItem output -Filter "dgauntlet_${ch}_*of3.csv" | Copy-Item -Destination $ua -Force
+$p = @()
+for ($s = 0; $s -lt 3; $s++) {
+    $p += Start-Process dotnet -ArgumentList "$bin/HeadlessSim.dll gauntlet $ch --runs 6 --shard $s/3 --policy output/policy.json --snap-dir $snap --asc 10 --search 0 --anchor --upgraded $map" -NoNewWindow -PassThru -RedirectStandardOutput "$run\web_u$s.log"
+}
+$p | ForEach-Object { $_.WaitForExit() }
+Get-ChildItem output -Filter "dgauntlet_${ch}_*of3.csv" | Move-Item -Destination $ub -Force
+Get-ChildItem $ua -Filter "*.csv" | Copy-Item -Destination output -Force
+Copy-Item "output\upgrade_gaps*.json" $bak -Force -ErrorAction SilentlyContinue
+python upgrade_gaps.py $ua $ub --merge | Select-Object -First 1 | ForEach-Object { Log $_ }
+python upgrade_p.py "output\$snap" | ForEach-Object { Log $_ }
 $env:PERF_RUNS = $snap
 Push-Location $score; python merge_dsim.py | Select-Object -Last 1 | ForEach-Object { Log $_ }; python build_report.py | Select-Object -Last 1 | ForEach-Object { Log $_ }; Pop-Location
 Log "done"

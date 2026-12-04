@@ -97,6 +97,7 @@ class Card:
     x_tables: dict = field(default_factory=dict)   # X 費卡：{"solo"/"upg"/"multi"/"multi_upg": {X: 價值}}
     x_ec: float | None = None                      # X 費卡的期望有效費用
     desc: str = ""                                 # 本地化效果文字（已代入數值）
+    desc_upg: str = ""                             # 升級版效果文字（沒有升級效果為空）
     score_solo: float | None = None
     score_multi: float | None = None
     kw_upg: set[str] = field(default_factory=set)
@@ -143,8 +144,28 @@ def clean_note(text) -> str:
 DESC_VAR_RE = re.compile(r"new\s+(?:PowerVar<(\w+)>|(\w*)Var)\s*\(([^()]*)\)")
 
 
-def render_desc(card: "Card", text: str) -> str:
-    """把本地化描述代入程式碼中的數值：{Damage:diff()} → 9，{IfUpgraded:show:A|B} → B（未升級），移除 [gold] 等標籤。"""
+KW_ZH = {"Innate": "固有", "Retain": "保留", "Exhaust": "消耗", "Ethereal": "虛無", "Unplayable": "無法打出"}
+
+
+def render_desc_upg(card: "Card", text: str) -> str:
+    """升級版描述：數值加上 OnUpgrade 的增量、{IfUpgraded} 取升級分支；費用與關鍵字變化附在最後。沒有升級效果回傳空字串。"""
+    if not text or not (card.upg_vars or card.upg_cost or card.upg_add_kw or card.upg_rem_kw):
+        return ""
+    s = render_desc(card, text, upgraded=True)
+    notes = []
+    if card.upg_cost:
+        try:
+            notes.append(f"費用 {card.cost}→{int(card.cost) + card.upg_cost}")
+        except (TypeError, ValueError):
+            notes.append(f"費用 {card.upg_cost:+d}")
+    notes += [f"獲得{KW_ZH.get(k, k)}" for k in sorted(card.upg_add_kw)]
+    notes += [f"失去{KW_ZH.get(k, k)}" for k in sorted(card.upg_rem_kw)]
+    return s + (f"\n（{'、'.join(notes)}）" if notes else "")
+
+
+def render_desc(card: "Card", text: str, upgraded: bool = False) -> str:
+    """把本地化描述代入程式碼中的數值：{Damage:diff()} → 9，{IfUpgraded:show:A|B} → B（未升級），移除 [gold] 等標籤。
+    upgraded=True：數值加上 OnUpgrade 增量、{IfUpgraded} 取升級分支。"""
     if not text:
         return ""
     vals: dict[str, str] = {}
@@ -164,12 +185,24 @@ def render_desc(card: "Card", text: str) -> str:
             vals[name] = num
             if name.endswith("Power"):
                 vals.setdefault(name[:-5], num)
+    if upgraded:
+        for k, d in card.upg_vars.items():
+            for key in (k, k + "Power"):
+                if key in vals:
+                    try:
+                        v = float(vals[key]) + d
+                        vals[key] = str(int(v)) if v == int(v) else f"{v:g}"
+                    except ValueError:
+                        pass
 
     def inner(s: str) -> str:
         prev = None
         while prev != s:
             prev = s
-            # 條件格式器取「未升級／非戰鬥」分支
+            # 條件格式器：升級版取 IfUpgraded 的第一個分支；其餘取「未升級／非戰鬥」分支
+            if upgraded:
+                s = re.sub(r"\{IfUpgraded:(?:show:)?([^{}|]*)\|([^{}]*)\}", lambda m: m.group(1), s)
+                s = re.sub(r"\{IfUpgraded:(?:show:)?([^{}|]*)\}", lambda m: m.group(1), s)
             s = re.sub(r"\{(IfUpgraded|InCombat|\w+):(?:show:)?([^{}|]*)\|([^{}]*)\}", lambda m: m.group(3), s)
             s = re.sub(r"\{(IfUpgraded|InCombat):[^{}|]*\}", "", s)
             s = re.sub(r"\{(\w+):energyIcons\(\)\}", lambda m: f"{vals.get(m.group(1), m.group(1))} 能量", s)
@@ -927,6 +960,7 @@ def evaluate(w: dict, inp: dict) -> dict:
             key = "MANOSABA-" + re.sub(r"(?<!^)(?=[A-Z])", "_", c.name).upper()
             c.title = titles.get(key + ".title", "")
             c.desc = render_desc(c, titles.get(key + ".description", ""))
+            c.desc_upg = render_desc_upg(c, titles.get(key + ".description", ""))
     # 原版卡名：取官方繁中本地化（beta 卡取 beta 版）
     for src, otitles in inp["otitles"].items():
         for c in orig:
@@ -934,6 +968,7 @@ def evaluate(w: dict, inp: dict) -> dict:
                 key = re.sub(r"(?<!^)(?=[A-Z])", "_", c.name).upper()
                 c.title = otitles.get(key + ".title", "")
                 c.desc = render_desc(c, otitles.get(key + ".description", ""))
+                c.desc_upg = render_desc_upg(c, otitles.get(key + ".description", ""))
 
     # 原版基準（只用可評分且非 manual 的卡）
     baseline = build_baseline(orig)
@@ -1026,6 +1061,7 @@ def main():
             "x_ec": r2(c.x_ec) if c.x_ec else None,
             "printed_cost": getattr(c, "printed_cost", None),
             "desc": c.desc,
+            "desc_upg": c.desc_upg,
             "x_table": c.x_tables.get("solo") or None,
             "score": r2(c.score), "solo": r2(c.score_solo), "multi": r2(c.score_multi), "upg": r2(c.score_upg),
             "relative": r2(c.relative),
