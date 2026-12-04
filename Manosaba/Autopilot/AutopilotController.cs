@@ -54,8 +54,7 @@ public sealed partial class AutopilotController : Node
     private int _lastTurn;
 
     private CanvasLayer? _layer;
-    private Button? _toggleButton;
-    private Button? _captureButton;
+    private AutopilotToggleButton? _toggleButton;
     private Label? _statusLabel;
     private ulong _statusUntil;
 
@@ -83,13 +82,9 @@ public sealed partial class AutopilotController : Node
         box.AddThemeConstantOverride("separation", 8);
         _layer.AddChild(box);
 
-        _toggleButton = MakeButton();
+        _toggleButton = new AutopilotToggleButton();
         _toggleButton.Pressed += OnTogglePressed;
         box.AddChild(_toggleButton);
-
-        _captureButton = MakeButton();
-        _captureButton.Pressed += OnCapturePressed;
-        box.AddChild(_captureButton);
 
         _statusLabel = new Label { Visible = false, VerticalAlignment = VerticalAlignment.Center };
         _statusLabel.AddThemeFontSizeOverride("font_size", 18);
@@ -97,13 +92,6 @@ public sealed partial class AutopilotController : Node
         _statusLabel.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0));
         _statusLabel.AddThemeConstantOverride("outline_size", 5);
         box.AddChild(_statusLabel);
-    }
-
-    private static Button MakeButton()
-    {
-        var b = new Button { FocusMode = Control.FocusModeEnum.None, MouseFilter = Control.MouseFilterEnum.Stop };
-        b.AddThemeFontSizeOverride("font_size", 18);
-        return b;
     }
 
     private static string Text(string key, string fallback) =>
@@ -116,12 +104,6 @@ public sealed partial class AutopilotController : Node
         _lastCombat = null;
         _lastTurn = 0;
         LogDecision(Active ? "== autopilot on" : "== autopilot off");
-    }
-
-    private void OnCapturePressed()
-    {
-        string? path = CaptureCase();
-        ShowStatus(path != null ? Text("AUTOPILOT_CAPTURE.done", "Saved") : Text("AUTOPILOT_CAPTURE.failed", "Save failed"));
     }
 
     private void ShowStatus(string text)
@@ -199,8 +181,8 @@ public sealed partial class AutopilotController : Node
         if (_layer == null) return;
         _layer.Visible = usable;
         if (!usable) return;
-        _toggleButton!.Text = Active ? Text("AUTOPILOT_ENABLED.buttonOn", "Auto: ON") : Text("AUTOPILOT_ENABLED.buttonOff", "Auto: OFF");
-        _captureButton!.Text = Text("AUTOPILOT_CAPTURE.button", "Record this step");
+        _toggleButton!.Active = Active;
+        _toggleButton.Text = Active ? Text("AUTOPILOT_ENABLED.buttonOn", "Auto: ON") : Text("AUTOPILOT_ENABLED.buttonOff", "Auto: OFF");
         if (_statusLabel!.Visible && Time.GetTicksMsec() > _statusUntil) _statusLabel.Visible = false;
     }
 
@@ -304,6 +286,9 @@ public sealed partial class AutopilotController : Node
         await Pause(StepDelayMs);
         if (!StillMyTurn(player, turn)) return;
         LogDecision($"T{turn} HP {player.Creature.CurrentHp}/{player.Creature.MaxHp} block {player.Creature.Block} energy {player.PlayerCombatState!.Energy} incoming {Policy.IncomingDamage(player, combat)}");
+        // 手牌與敵人狀態：事後比對出牌邏輯（為何留能量、為何不格擋）
+        LogDecision($"  hand [{string.Join(", ", player.PlayerCombatState!.Hand.Cards.Select(c => c.GetType().Name + (c.IsUpgraded ? "+" : "") + "(" + (c.EnergyCost.CostsX ? "X" : c.EnergyCost.GetResolved().ToString()) + ")"))}]"
+            + $" enemies [{string.Join(", ", combat.Enemies.Where(e => e.IsAlive).Select(e => $"{e.Monster?.GetType().Name ?? e.GetType().Name} {e.CurrentHp}hp{(e.Block > 0 ? $" {e.Block}blk" : "")} {string.Join("/", e.Powers.Where(p => p.Amount != 0).Select(p => p.GetType().Name.Replace("Power", "") + p.Amount))}"))}]");
 
         // 自己回合內出牌引發的選牌（例如「消耗一張手牌」）由 bot 直接決定；回合外與戰鬥後的選擇畫面另由畫面處理照常顯示
         var selector = new BotSelector(policy) { Player = player, Context = BotSelector.Ctx.Combat };
@@ -398,6 +383,12 @@ public sealed partial class AutopilotController : Node
         {
             _fightCombat = combat;
             _fightStart = (run.CurrentActIndex + 1, run.CurrentRoom?.RoomType.ToString() ?? "Monster", player.Creature.CurrentHp, player.Creature.MaxHp);
+            // 戰鬥開始摘要：每場都有完整起點（牌組、遺物、藥水），分析時不必另外擷取
+            LogDecision($"fight start ({_fightStart.Value.type}) {player.Character.GetType().Name} A{run.AscensionLevel} act {run.CurrentActIndex + 1} floor {run.TotalFloor}"
+                + $" HP {player.Creature.CurrentHp}/{player.Creature.MaxHp} gold {player.Gold}"
+                + $" | enemies [{string.Join(", ", combat.Enemies.Select(e => e.Monster?.GetType().Name ?? e.GetType().Name))}]");
+            LogDecision($"  deck [{string.Join(", ", player.Deck.Cards.Select(CardName))}]");
+            LogDecision($"  relics [{string.Join(", ", player.Relics.Select(r => r.GetType().Name))}] potions [{string.Join(", ", player.Potions.Select(p => p.GetType().Name))}]");
         }
         else if (!CombatManager.Instance.IsInProgress && _fightStart is { } s)
         {
@@ -407,17 +398,13 @@ public sealed partial class AutopilotController : Node
         }
     }
 
-    // ───────────── 決策紀錄與案例記錄 ─────────────
-
-    private static readonly LinkedList<string> RecentDecisions = new();
+    // ───────────── 決策紀錄 ─────────────
 
     internal static string CardName(CardModel c) => c.GetType().Name + (c.IsUpgraded ? "+" : "");
 
     internal static void LogDecision(string line)
     {
         string stamped = $"{DateTime.Now:HH:mm:ss} {line}";
-        RecentDecisions.AddLast(stamped);
-        while (RecentDecisions.Count > 60) RecentDecisions.RemoveFirst();
         try
         {
             Directory.CreateDirectory(LogDir);
@@ -430,40 +417,4 @@ public sealed partial class AutopilotController : Node
     }
 
     private static string LogDir => Path.Combine(OS.GetUserDataDir(), "manosaba_autopilot");
-
-    /// <summary>「記錄這一步」：把目前局面與最近的 bot 決策寫進 cases.log，方便回報 bot 打得不好的地方。</summary>
-    private static string? CaptureCase()
-    {
-        try
-        {
-            if (!TryGetRun(out var run, out var player)) return null;
-            var sb = new System.Text.StringBuilder();
-            sb.AppendLine($"===== {DateTime.Now:yyyy-MM-dd HH:mm:ss} {player!.Character.GetType().Name} A{run!.AscensionLevel} act {run.CurrentActIndex + 1} floor {run.TotalFloor} room {run.CurrentRoom?.RoomType}");
-            sb.AppendLine($"HP {player.Creature.CurrentHp}/{player.Creature.MaxHp} gold {player.Gold}");
-            sb.AppendLine("deck: " + string.Join(", ", player.Deck.Cards.Select(CardName)));
-            sb.AppendLine("relics: " + string.Join(", ", player.Relics.Select(r => r.GetType().Name)));
-            sb.AppendLine("potions: " + string.Join(", ", player.Potions.Select(p => p.GetType().Name)));
-            if (CombatManager.Instance.IsInProgress && player.Creature.CombatState is { } combat && player.PlayerCombatState is { } pcs)
-            {
-                sb.AppendLine($"turn {pcs.TurnNumber} energy {pcs.Energy} block {player.Creature.Block} incoming {Policy.IncomingDamage(player, combat)}");
-                sb.AppendLine("hand: " + string.Join(", ", pcs.Hand.Cards.Select(CardName)));
-                sb.AppendLine("player powers: " + string.Join(", ", player.Creature.Powers.Select(pw => pw.GetType().Name + " " + pw.Amount)));
-                foreach (var e in combat.Enemies.Where(e => e.IsAlive))
-                    sb.AppendLine($"enemy {e.Monster?.GetType().Name} HP {e.CurrentHp}/{e.MaxHp} block {e.Block} intents [{string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))}] powers [{string.Join(", ", e.Powers.Select(pw => pw.GetType().Name + " " + pw.Amount))}]");
-            }
-            if (TopOverlay() is { } top) sb.AppendLine("screen: " + top.GetType().Name);
-            sb.AppendLine("recent decisions:");
-            foreach (var l in RecentDecisions) sb.AppendLine("  " + l);
-            Directory.CreateDirectory(LogDir);
-            string path = Path.Combine(LogDir, "cases.log");
-            File.AppendAllText(path, sb.ToString());
-            Log.Info($"[Manosaba Autopilot] case recorded to {path}");
-            return path;
-        }
-        catch (Exception e)
-        {
-            Log.Error($"[Manosaba Autopilot] capture failed: {e}");
-            return null;
-        }
-    }
 }

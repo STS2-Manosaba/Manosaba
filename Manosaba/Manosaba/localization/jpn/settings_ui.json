@@ -67,8 +67,5 @@
   "MANOSABA-AUTOPILOT_ENABLED.paused": "オート操作を一時停止しました（エラー）",
   "MANOSABA-AUTOPILOT_STEP_DELAY_MS.title": "オート操作の間隔",
   "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.title": "操作間隔",
-  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.desc": "オート操作の各アクションの間の待ち時間です。長くすると、カードや選択を一つずつ確認しやすくなります。",
-  "MANOSABA-AUTOPILOT_CAPTURE.button": "この場面を記録",
-  "MANOSABA-AUTOPILOT_CAPTURE.done": "記録しました",
-  "MANOSABA-AUTOPILOT_CAPTURE.failed": "記録に失敗しました"
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.desc": "オート操作の各アクションの間の待ち時間です。長くすると、カードや選択を一つずつ確認しやすくなります。"
 }

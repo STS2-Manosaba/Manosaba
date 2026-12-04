@@ -67,8 +67,5 @@
   "MANOSABA-AUTOPILOT_ENABLED.paused": "自动操作已暂停（发生错误）",
   "MANOSABA-AUTOPILOT_STEP_DELAY_MS.title": "自动操作间隔",
   "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.title": "操作间隔",
-  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.desc": "自动操作每个动作之间的等待时间。调高可以更容易看清每张牌与每个选择。",
-  "MANOSABA-AUTOPILOT_CAPTURE.button": "记录这一步",
-  "MANOSABA-AUTOPILOT_CAPTURE.done": "已记录",
-  "MANOSABA-AUTOPILOT_CAPTURE.failed": "记录失败"
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.desc": "自动操作每个动作之间的等待时间。调高可以更容易看清每张牌与每个选择。"
 }

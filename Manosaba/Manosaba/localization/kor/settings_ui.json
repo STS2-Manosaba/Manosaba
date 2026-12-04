@@ -67,8 +67,5 @@
   "MANOSABA-AUTOPILOT_ENABLED.paused": "자동 조작 일시 정지 (오류 발생)",
   "MANOSABA-AUTOPILOT_STEP_DELAY_MS.title": "자동 조작 간격",
   "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.title": "조작 간격",
-  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.desc": "자동 조작의 각 동작 사이 대기 시간입니다. 늘리면 카드와 선택을 하나씩 확인하기 쉬워집니다.",
-  "MANOSABA-AUTOPILOT_CAPTURE.button": "이 장면 기록",
-  "MANOSABA-AUTOPILOT_CAPTURE.done": "기록했습니다",
-  "MANOSABA-AUTOPILOT_CAPTURE.failed": "기록 실패"
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.desc": "자동 조작의 각 동작 사이 대기 시간입니다. 늘리면 카드와 선택을 하나씩 확인하기 쉬워집니다."
 }

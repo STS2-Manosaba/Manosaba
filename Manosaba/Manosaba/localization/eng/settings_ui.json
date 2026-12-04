@@ -67,8 +67,5 @@
   "MANOSABA-AUTOPILOT_ENABLED.paused": "Autopilot paused (error)",
   "MANOSABA-AUTOPILOT_STEP_DELAY_MS.title": "Autopilot Step Delay",
   "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.title": "Step Delay",
-  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.desc": "Wait time between autopilot actions. Raise it to follow each card and choice more easily.",
-  "MANOSABA-AUTOPILOT_CAPTURE.button": "Record this step",
-  "MANOSABA-AUTOPILOT_CAPTURE.done": "Recorded",
-  "MANOSABA-AUTOPILOT_CAPTURE.failed": "Record failed"
+  "MANOSABA-AUTOPILOT_STEP_DELAY_MS.hover.desc": "Wait time between autopilot actions. Raise it to follow each card and choice more easily."
 }
