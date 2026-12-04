@@ -232,7 +232,10 @@ sealed class Policy
         ["healing_power"] = (0.0, 0, 1),        // 治療 HealingPower 依總回血量 N(N+1)/2 × w_heal；Miria 2×60 −0.62/−0.85 → 關
         ["self_poison"] = (0.0, 0, 1),          // 自身中毒打出後下回合會致死 → 不打；Miria 2×60 −0.83/0.00 → 關
         ["x_hits"] = (0.0, 0, 1),               // X 費攻擊段數 = 能量；13 角色 390 局 −0.64±0.46 → 關
-        ["power_turns"] = (1.0, 0, 1),          // 能力牌價值依預計剩餘回合（取代依回合數衰減）
+        ["next_lethal"] = (0.0, 0, 50),         // 下回合致死風險扣分（下回合威脅 − 預期格擋 ≥ 剩餘生命）；8：固定牌組 52452 對 −0.0007±0.0009 → 關
+        ["energy_carry"] = (0.5, 0, 2),        // 能量會保留時（冰淇淋／冰箱裡的能量），每點剩餘能量 × w_energy × 此值；1.0：冰淇淋 +0.0037、冰箱 −0.046；0.5：冰箱 −0.0008 → 0.5
+        ["retain_hold"] = (0.7, 0, 2),         // 保留牌現在打出的機會成本（下回合價值 × 此權重）
+        ["power_turns"] = (1.0, 0, 1),         // 能力牌價值依預計剩餘回合（取代依回合數衰減）
         ["lookahead"] = (0.5, 0, 1),           // 兩回合前瞻（模型）：下回合先手擊殺、留下的易傷／力量／虛弱；1.0：+0.49/−1.08；0.5：−0.04/+1.16/+0.21（1170 局）→ 0.5
         ["accurate_rule"] = (0.0, 0, 1),       // 奈葉香 精準：依手上槍擊傷害換算；Nanoka 2×60 −1.49/+0.68 → 關
         ["warden_rule"] = (1.0, 0, 3),         // 典獄長的號令：處刑牌 ×(1+層數)；打出號令依剩餘處刑牌數加分
@@ -1035,7 +1038,7 @@ sealed class Policy
         var preDot = enemies.Select(e => PreTurnDotAware ? PreTurnDamage(e) : 0).ToArray();
         // 兩回合前瞻：估計我方下回合輸出（全戰鬥牌堆的平均每張攻擊傷害 × 預期打出張數）
         double look = this["lookahead"];
-        double nextDmg = 0, nextAttacks = 0;
+        double nextDmg = 0, nextAttacks = 0, nextBlock = 0;
         if (look > 0)
         {
             var all = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards)
@@ -1047,8 +1050,12 @@ sealed class Policy
                 var atk = all.Where(k => k.Type == CardType.Attack).ToList();
                 nextDmg = look * played * atk.Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k)) / all.Count;
                 nextAttacks = played * atk.Count / (double)all.Count;
+                nextBlock = played * all.Sum(k => Var(k, "Block") + Var(k, "CalculatedBlock")) / all.Count;
             }
         }
+        bool energyCarry = this["energy_carry"] > 0 && (player.Relics.Any(r => r.GetType().Name == "IceCream")
+            || player.Creature.Powers.Any(pw => pw.GetType().Name == "EnergyInFridgePower"));
+        double nextThreatSum =enemies.Select(e => (double)NextThreat(e, player)).Sum();
         double baseline = Evaluate(new List<Cand>());
         double bestV = double.NegativeInfinity;
         List<Cand>? bestSet = null;
@@ -1091,6 +1098,14 @@ sealed class Policy
         {
             double v = set.Sum(k => k.Other);
             double aoe = set.Sum(k => k.Aoe), single = set.Sum(k => k.Single), block = set.Sum(k => k.Block);
+            // 留能量（冰淇淋、漢娜「冰箱裡的能量」）：沒用完的能量帶到下回合 → 剩餘能量有價值
+            if (energyCarry)
+                v += this["energy_carry"] * this["w_energy"] * Math.Max(0, energy + set.Sum(k => k.Gain) - set.Where(k => !k.X).Sum(k => k.Cost) - (set.Any(k => k.X) ? energy : 0));
+            // 保留牌：不打會留到下回合（一般牌會被棄掉）→ 現在打出要扣掉它下回合的預期價值
+            if (this["retain_hold"] > 0)
+                foreach (var k in set)
+                    if (k.Card.Keywords.Contains(CardKeyword.Retain) && k.Card.Type is not (CardType.Status or CardType.Curse))
+                        v -= this["retain_hold"] * (this["w_damage"] * (k.Single + k.Aoe * Math.Max(1, enemies.Count)) / 10.0 + hpW * Math.Min(k.Block, nextThreatSum));
             // 同組出牌先上易傷：其他攻擊的單體傷害 ×1.5（全體易傷時群傷也 ×1.5）
 
             if (set.Any(k => k.Vuln > 0))
@@ -1194,6 +1209,20 @@ sealed class Policy
                         v -= this["w_next_threat"] * hpW * nt;
                     }
             double taken = Math.Max(0, incoming - player.Creature.Block - block);
+            // 下回合致死風險：下回合仍存活敵人的威脅 − 我方下回合預期格擋 ≥ 本回合後剩餘生命 → 扣分（傾向先殺／削弱會出大招的敵人）
+            if (this["next_lethal"] > 0 && look > 0)
+            {
+                double nt2 = 0;
+                for (int i = 0; i < enemies.Count; i++)
+                    if (hp[i] > 0 && !ill[i] && !deadNext[i])
+                    {
+                        double t = nextThreat[i];
+                        if (HasPwAmt(enemies[i], "WeakPower") < 2 && set.Any(k => Var(k.Card, "WeakPower") >= 2 && (k.Card.TargetType == TargetType.AllEnemies || k.Target == enemies[i]))) t *= 0.75;
+                        nt2 += t;
+                    }
+                double hpAfter = player.Creature.CurrentHp - taken;
+                if (hpAfter > 0 && nt2 - nextBlock >= hpAfter) v -= this["next_lethal"];
+            }
             if (rapier > 0) v += this["w_damage"] * rapier * Math.Min(incoming, player.Creature.Block + block) / 10.0;
             double wasted = Math.Max(0, block - Math.Max(0, incoming - player.Creature.Block));
             if (fireball > 0 && taken > 0)

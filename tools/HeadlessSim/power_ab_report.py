@@ -6,7 +6,7 @@ def load(d):
     rows = {}
     for f in glob.glob(os.path.join(d, "dgauntlet_*.csv")):
         for r in csv.DictReader(open(f, encoding="utf-8")):
-            if r["type"] != "Power":
+            if len(sys.argv) <= 3 and r["type"] != "Power":   # 第 3 參數（任意）= 不限能力牌
                 continue
             k = (r["character"], r["card"], r["seed"], r["encounter"])
             rows[k] = r
