@@ -226,7 +226,21 @@ sealed class Policy
         ["shop_potion_value"] = (0.3, 0, 2),
         ["relic_learn_w"] = (1.0, 0, 3),        // learned relic value weight (relic_values.json)
         ["potion_rarity"] = (1.0, 0, 1),        // scale shop potion value by rarity
-        ["coco_game_hold"] = (1.0, 0, 1),       // 可可：I want to play a game 生效時保留 PLAY蝦咪GAME，魔女化本回合結束將達 150 才打出解除
+        ["coco_game_hold"] = (1.0, 0, 1),
+        ["ema_present_play"] = (1.0, 0, 1),
+        ["reflect_rule"] = (0.0, 0, 1),         // 米莉亞 異議：反射被格擋的攻擊傷害（同 Rapier 換算）；Miria 2×60 −1.43/−1.96 → 關
+        ["healing_power"] = (0.0, 0, 1),        // 治療 HealingPower 依總回血量 N(N+1)/2 × w_heal；Miria 2×60 −0.62/−0.85 → 關
+        ["self_poison"] = (0.0, 0, 1),          // 自身中毒打出後下回合會致死 → 不打；Miria 2×60 −0.83/0.00 → 關
+        ["x_hits"] = (0.0, 0, 1),               // X 費攻擊段數 = 能量；13 角色 390 局 −0.64±0.46 → 關
+        ["accurate_rule"] = (0.0, 0, 1),        // 奈葉香 精準：依手上槍擊傷害換算；Nanoka 2×60 −1.49/+0.68 → 關
+        ["warden_rule"] = (1.0, 0, 3),         // 典獄長的號令：處刑牌 ×(1+層數)；打出號令依剩餘處刑牌數加分
+        ["guillotine_rule"] = (0.0, 0, 1),     // 斷頭台處死門檻換算傷害；390 局 −1.28±0.57 → 關
+        ["jigai_rule"] = (0.0, 0, 1),          // 安安 自害城：換算成敵人減力量（減傷）＋ N 點傷害；Anan 2×60 −1.09/−0.58 → 關
+        ["kotodama_block"] = (1.0, 0, 1),      // 安安 寫字板：言靈花費換算格擋
+        ["self_doom"] = (1.0, 0, 1),        // 自身災厄打出後會 ≥ 生命 → 不打
+        ["intangible_block"] = (1.0, 0, 1),     // 自身無實體牌換算成擋下本回合來襲傷害
+        ["w_guilt"] = (0.05, 0, 2),             // Ema 罪惡每層價值；0.3 在 4×60 局平均 −0.4（−0.97/+2.86/−3.30/−0.13）→ 維持 0.05（同 w_var_other）
+        ["ema_search_play"] = (0.0, 0, 3),      // A/B 2×60 −0.73/−0.57 → 關閉；Ema 搜查時間中每打一張牌的加分（推進 Raw Tell Owk）     // Ema 出示證據：從百科選證據依打出價值（0 = 只看品質）       // 可可：I want to play a game 生效時保留 PLAY蝦咪GAME，魔女化本回合結束將達 150 才打出解除
         ["rest_relic_opts"] = (1.0, 0, 1),     // 休息處使用遺物選項：孵蛋 > 挖掘 > 舉重 > 烹飪（≥2 張爛牌）> 鍛造；需要回血時無休息則用 MEND
         ["potion_effect"] = (1.0, 0, 1),       // 藥水只在有實際效果時喝（PotionRules.Effective），減傷藥水打威脅最高者
         ["status_clear"] = (0.5, 0, 3),         // 可打出且會消耗的狀態／詛咒牌（黏液 Slimed）：用剩餘能量打掉，本場不再抽到
@@ -461,6 +475,9 @@ sealed class Policy
             if (key is "StrengthLoss" or "EnemyStrengthLoss" && this["w_reduce_block"] > 0) continue;   // 已換算成本回合格擋
 
             if (key == "FloatingPower" && this["w_float"] > 0) continue;   // 漂浮另外換算
+            if (key == "AccuratePower" && this["accurate_rule"] > 0) continue;   // 精準另外依槍擊傷害換算
+            if (key == "JigaiPower" && JigaiAware) continue;  // 已換算成減傷＋傷害
+            if (key == "KotodamaCost" && this["kotodama_block"] > 0) continue;  // 花費不是收益（寫字板格擋另外換算）
 
             double x = (double)(dv.PreviewValue > 0 ? dv.PreviewValue : dv.BaseValue);
             if (x == 0) continue;
@@ -476,13 +493,16 @@ sealed class Policy
                 "Heal" => "w_heal",
                 "HpLoss" => "w_hploss",
                 "MajokaPower" => "w_majoka",
-                "CluePower" => "w_clue",                // Sherry：每 5 層 +1 力量與 1 次調查時刻（放大鏡：力量另減受到的攻擊傷害）
+                "GuiltPower" => "w_guilt",              // Ema：罪惡＝審判攻擊加傷（每次審判攻擊後減半）
+                "CluePower" => "w_clue",               // Sherry：每 5 層 +1 力量與 1 次調查時刻（放大鏡：力量另減受到的攻擊傷害）
                 "HidingPower" => "w_hiding",            // Coco: each turn +1 block +1 majoka per stack (lasts the combat)
                 "LiveStreamModePower" => "w_livestream", // Coco: end of turn damage = stacks, then -1 stack; hit enemies become fans
                 _ => "w_var_other",
             };
             double mult = c.TargetType == TargetType.AllEnemies && w is "w_vuln" or "w_weak" or "w_dot" ? Math.Max(1, enemyCount) : 1;
             // 給自己的減益（米莉亞等）：不是對敵效果。牌組有轉移減益的牌（LuckTransfer）時算正收益，否則算代價
+            // 治療（HealingPower，類似再生）：N 層總共回 N(N+1)/2
+            if (key == "HealingPower" && this["healing_power"] > 0) { v += this["w_heal"] * x * (x + 1) / 2; continue; }
             if (this["w_self_debuff"] > 0 && c.TargetType == TargetType.Self && w is "w_vuln" or "w_weak" or "w_dot")
             {
                 v += (debuffPayoff ? this["w_self_debuff_payoff"] : -this["w_self_debuff"]) * x;
@@ -496,9 +516,29 @@ sealed class Policy
     /// <summary>本回合敵方攻擊因此卡減少的傷害：暫時減力量（StrengthLoss／EnemyStrengthLoss）每段少 N（以每段傷害為上限）；虛弱少 25%（已虛弱不重複）。
 
     /// 單體卡取威脅最高的敵人、E/summary>
+    /// <summary>jigai_rule 開關（ChooseCard 時設定）：安安 自害城 JigaiPower＝敵人本回合暫時減力量 N，敵方回合開始受 N 點無法格擋傷害。</summary>
+    public static bool JigaiAware;
+
+    /// <summary>處刑關鍵字（ManosabaKeywords.Execution，自訂 CardKeyword）。</summary>
+    internal static bool IsExecution(CardModel c)
+    {
+        ExecKw ??= AppDomain.CurrentDomain.GetAssemblies()
+            .Select(a => { try { return a.GetTypes().FirstOrDefault(t => t.Name == "ManosabaKeywords"); } catch { return null; } })
+            .FirstOrDefault(t => t != null)?.GetField("Execution")?.GetValue(null) is CardKeyword k0 ? k0 : (CardKeyword)(-1);
+        return (int)ExecKw.Value != -1 && c.Keywords.Contains(ExecKw.Value);
+    }
+    static CardKeyword? ExecKw;
+
+    /// <summary>奈葉香槍械牌（繼承 GunBase）。</summary>
+    internal static bool IsGun(CardModel c)
+    {
+        for (var t = c.GetType(); t != null; t = t.BaseType) if (t.Name == "GunBase") return true;
+        return false;
+    }
+
     static double EnemyReduction(CardModel c, List<Creature> enemies, Player player)
     {
-        double strLoss = Var(c, "StrengthLoss") + Var(c, "EnemyStrengthLoss");
+        double strLoss = Var(c, "StrengthLoss") + Var(c, "EnemyStrengthLoss") + (JigaiAware ? Var(c, "JigaiPower") : 0);
         double weak = Var(c, "WeakPower");
         if (strLoss <= 0 && weak <= 0) return 0;
         double Red(Creature e)
@@ -663,6 +703,7 @@ sealed class Policy
         var pcs = player.PlayerCombatState!;
         int energy = pcs.Energy;
         PreTurnDotAware = this["pre_turn_dot"] > 0;
+        JigaiAware = this["jigai_rule"] > 0;
         var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
         int majoka = MajokaOf(player);
         drawW = PileAware ? this["w_draw"] + this["w_draw_pile"] * (PileQuality(pcs) - 0.8) : double.NaN;
@@ -681,6 +722,21 @@ sealed class Policy
         {
             if (tried.Contains(c) || !c.CanPlay(out _, out _)) continue;
             if (Var(c, "HpLoss") >= player.Creature.CurrentHp) continue;
+            // 給自己災厄（米莉亞 餵食殘骸）：我方回合結束時災厄 ≥ 生命即死亡，災厄不會消退 → 會致死就不打；接近時扣分
+            if (this["self_doom"] > 0 && c.TargetType == TargetType.Self && Var(c, "DoomPower") is var sd && sd > 0)
+            {
+                int curDoom = player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "DoomPower")?.Amount ?? 0;
+                if (curDoom + sd >= player.Creature.CurrentHp - Var(c, "HpLoss")) continue;
+            }
+            // 給自己中毒（米莉亞 監獄餐等）：中毒在回合開始扣血（每次 −1），下回合的毒傷 + 本回合未擋傷害 ≥ 生命就不打
+            if (this["self_poison"] > 0 && c.TargetType == TargetType.Self && Var(c, "PoisonPower") is var sp0 && sp0 > 0)
+            {
+                int curPoison = player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "PoisonPower")?.Amount ?? 0;
+                int unmetNow = Math.Max(0, IncomingDamage(player, combat) - player.Creature.Block);
+                if (curPoison + sp0 + unmetNow >= player.Creature.CurrentHp) continue;
+            }
+            bool grantsReflect = this["reflect_rule"] > 0 && c.GetType().Name == "Objection"
+                && !player.Creature.Powers.Any(pw => pw.GetType().Name == "PoweredReflectPower");
             // 轉移減益：沒有自身減益時打出無效
 
             if (this["w_self_debuff"] > 0 && DebuffTransfer.Contains(c.GetType().Name) && selfDebuff <= 0) continue;
@@ -692,9 +748,24 @@ sealed class Policy
             bool x = c.EnergyCost.CostsX;
             int cost = x ? energy : Math.Max(0, c.EnergyCost.GetResolved());
             int hits = Hits(c);
+            // X 費攻擊（電刑：X 次傷害）：段數 = 可用能量（沒有 Repeat／CalculatedHits 時）
+            if (x && this["x_hits"] > 0 && c.Type == CardType.Attack && Var(c, "Repeat") <= 0 && !c.DynamicVars.ContainsKey("CalculatedHits"))
+                hits = Math.Max(0, energy);
             double dmg = (Var(c, "Damage") + Var(c, "CalculatedDamage") + Var(c, "ExtraDamage")) * hits;
+            // 斷頭台：打完目標生命 < 門檻% 即處死 → 對低血敵人等同多 門檻%×最大生命 的傷害
+            if (this["guillotine_rule"] > 0 && Var(c, "BeheadedThreshold") is var bt && bt > 0 && enemies.Count > 0)
+                dmg += bt / 100.0 * enemies.Min(e => e.MaxHp);
             double block = Var(c, "Block") + Var(c, "CalculatedBlock"); block += RelicRules.ExtraBlock(c, player);
             double other = this["w_quality"] * CardValues.Quality(c) * 0.5 + Features(c, enemies.Count) + CardValues.PlayBias(c);
+            // 典獄長的號令（WardenCommandPower）：處刑牌每層多打出 1 次 → 傷害／格擋／效果 ×(1+層數)
+            if (this["warden_rule"] > 0 && IsExecution(c) && player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "WardenCommandPower") is { } wp && wp.Amount > 0)
+            {
+                double m = 1 + wp.Amount;
+                dmg *= m; block *= m; other += (m - 1) * Features(c, enemies.Count);
+            }
+            // 打出號令本身：本場剩餘（手牌＋抽牌堆＋棄牌堆）處刑牌越多越值得
+            if (this["warden_rule"] > 0 && c.GetType().Name == "WardenCommand")
+                other += this["warden_rule"] * pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Count(IsExecution);
             bool aoeFx = false;
             var rule = CharacterRules.PlayBonus(c, player);
             other += rule.other;
@@ -727,6 +798,28 @@ sealed class Policy
                 other += this["w_puppet_future"];
             if (block <= 0) block = rule.block;
             if (dmg <= 0) dmg = rule.dmg;
+            // 無實體（瑪格「隱者」等）：本回合每次受傷變 1 → 換算成擋下本回合來襲傷害的格擋（已無實體則不重複）
+            if (this["intangible_block"] > 0 && c.TargetType == TargetType.Self && Var(c, "IntangiblePower") > 0
+                && !player.Creature.Powers.Any(pw => pw.GetType().Name == "IntangiblePower"))
+                block += this["intangible_block"] * Math.Max(0, IncomingDamage(player, combat) - player.Creature.Block);
+            // 奈葉香 精準（AccuratePower）：下一次槍擊（GunBase 攻擊）傷害 ×(1+層數/100)，用後消耗（已有精準則不疊加估值）
+            if (this["accurate_rule"] > 0 && Var(c, "AccuratePower") is var acc && acc > 0
+                && !player.Creature.Powers.Any(pw => pw.GetType().Name == "AccuratePower"))
+            {
+                static bool Gun(CardModel k) => k.Type == CardType.Attack && IsGun(k);
+                var gunsHand = pcs.Hand.Cards.Where(k => k != c && Gun(k)).ToList();
+                double gd = gunsHand.Count > 0 ? gunsHand.Max(k => Var(k, "Damage") * Hits(k))
+                    : 0.3 * pcs.DrawPile.Cards.Concat(pcs.DiscardPile.Cards).Where(Gun).Select(k => Var(k, "Damage") * Hits(k)).DefaultIfEmpty(0).Average();
+                dmg += acc / 100.0 * gd;
+            }
+            if (JigaiAware && Var(c, "JigaiPower") is var jg && jg > 0 && dmg <= 0) dmg = jg;   // 敵方回合開始的無法格擋傷害
+            // 安安 寫字板：每花 1 言靈得 N 格擋（遺物 Block 變數）→ 言靈花費的牌附帶隱藏格擋
+            if (this["kotodama_block"] > 0 && Var(c, "KotodamaCost") is var kc && kc > 0
+                && player.Relics.FirstOrDefault(r => r.GetType().Name == "Clipboard") is { } clip
+                && clip.DynamicVars.TryGetValue("Block", out var cb))
+                block += this["kotodama_block"] * kc * (double)cb.BaseValue;
+            if (grantsReflect)
+                other += this["w_damage"] * Math.Min(IncomingDamage(player, combat), player.Creature.Block + block) / 10.0;
             if (CardEffects.Get(c) is { } fx)
             {
                 // 變數讀不到的效果改用實測平均
@@ -814,6 +907,10 @@ sealed class Policy
                 other += DrawWeight * Pw("SmoothMovePower") + this["w_energy"] * 0.7 * Pw("StrongSakePower");
             }
             if (othersBlocked && c.Type is CardType.Status or CardType.Curse) other += this["unlock_status"];
+            // Ema 搜查時間：每打一張牌推進 1，滿了得到 Raw Tell Owk（開始審問）→ 搜查中每張牌額外加分（越接近完成越高）
+            if (this["ema_search_play"] > 0 && player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "SearchTimePower") is { } sp
+                && sp.DynamicVars.TryGetValue("RequiredCards", out var rq) && rq.IntValue > 0)
+                other += this["ema_search_play"] * (0.5 + 0.5 * Math.Min(1.0, (sp.Amount + 1.0) / rq.IntValue));
             // 可打出且打出後消耗的狀態／詛咒牌（黏液）：品質 −1 會讓它永遠不被打出。改成正值：有剩餘能量就打掉，本場戰鬥不再抽到它
             if (this["status_clear"] > 0 && c.Type is CardType.Status or CardType.Curse && c.Keywords.Contains(CardKeyword.Exhaust))
                 other += this["status_clear"] - this["w_quality"] * CardValues.Quality(c) * 0.5;
@@ -888,6 +985,8 @@ sealed class Policy
         double rapier = 0;
         if (this["rapier_rule"] > 0 && player.Relics.FirstOrDefault(r => r.GetType().Name == "Rapier") is { } rap)
             rapier = 0.6 + 0.1 * Math.Max(0, RelicRules.Level(rap) - 1);
+        // 反射（米莉亞 異議 PoweredReflectPower）：被格擋的攻擊傷害 100% 反彈攻擊者
+        if (this["reflect_rule"] > 0 && player.Creature.Powers.Any(pw => pw.GetType().Name == "PoweredReflectPower")) rapier += 1.0;
         int fireball = this["fireball_rule"] > 0 ? player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "FireballSwarmPower")?.Amount ?? 0 : 0;
         var minionLow = enemies.Select(e => MinionLow(e, enemies)).ToArray();
         var growth = enemies.Select(Growth).ToArray();
@@ -1222,6 +1321,10 @@ sealed class BotSelector : ICardSelector
             && list.FirstOrDefault(c => c.GetType().Name == "AnAnPuppet") is { } anan && Policy.IncomingDamage(Player, cs0) > 0)
             return Task.FromResult(new[] { anan }.Concat(list.Where(c => c != anan).OrderByDescending(CardValues.Quality)).Take(n).ToList().AsEnumerable());
         bool chooseScreen = SelectIntent.Method == "FromChooseACardScreen";
+        // Ema 出示證據／反駁：從魔女百科（非一般牌堆）選一張證據自動打出 → 也依打出價值選
+        if (!chooseScreen && Policy["ema_present_play"] > 0 && SelectIntent.Method == "FromSimpleGrid" && list.Count > 1
+            && list.All(c => c.Pile == null || c.Pile.Type is not (PileType.Hand or PileType.Draw or PileType.Discard or PileType.Exhaust or PileType.Deck or PileType.Play)))
+            chooseScreen = true;
         // skill / effect "choose 1 of N and auto-play" (FromChooseACardScreen in combat): score each option by its play value now (choose_play)
         if (Context == Ctx.Combat && (Policy["select_play_value"] > 0 && (!chooseScreen || Policy["select_choose_screen"] > 0) || chooseScreen && Policy["choose_play"] > 0)
             && Player?.Creature.CombatState is { } cs && Player.PlayerCombatState is { } pcs)
