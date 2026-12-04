@@ -192,7 +192,7 @@ static class RunSim
                     var k = player.Deck.Cards.FirstOrDefault(x => x.GetType().Name == id[1..]);
                     if (k != null) player.Deck.RemoveInternal(k);
                 }
-                else AddCardToDeck(player, id);
+                else AddCardToDeck(player, id.TrimEnd('+'), id.EndsWith('+') || UpgradeExtra);
             }
             var run = RunState.CreateForTest(new[] { player }, ascensionLevel: Ascension, seed: seed + "/" + encId);
             LocalContext.NetId = player.NetId;
@@ -327,6 +327,9 @@ static class RunSim
     public static (string relic, string state)? StartRelicState;
     /// <summary>--add-relic Name：試煉開戰前加入的遺物（測試用）。</summary>
     public static string? AddRelic;
+
+    /// <summary>--upgraded：試煉加入的受測卡以升級版加入（量升級差距）。</summary>
+    public static bool UpgradeExtra;
 
     static readonly System.Globalization.CultureInfo Inv = System.Globalization.CultureInfo.InvariantCulture;
 

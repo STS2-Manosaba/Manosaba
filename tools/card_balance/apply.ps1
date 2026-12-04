@@ -59,7 +59,11 @@ print('removed',n,'stale effect entries')" | ForEach-Object { Log $_ }
 
 if ($SkipWeb) { Log "skip web"; exit 0 }
 Log "4/4 web scores for $ch"
-$snap = "final6_a10"
+# latest full-rescore run folder (output/finalN_a10 with the largest N); the web report reads the same one
+$snap = (Get-ChildItem output -Directory | Where-Object { $_.Name -match '^final(\d+)_a10$' } |
+    Sort-Object { [int]($_.Name -replace '^final(\d+)_a10$', '$1') } | Select-Object -Last 1).Name
+if (-not $snap) { throw "no output/finalN_a10 run folder found" }
+Log "web data folder: $snap"
 Copy-Item "output\$snap\$ch.json" $bak -Force
 # 240 runs (60 runs = +-6% on the act-1 rate shown on the web; 240 runs = +-3%)
 & dotnet "$bin/HeadlessSim.dll" run $ch --runs 240 --seed 11000 --asc 10 --search 0 --room-snapshots --policy output/policy.json --json "output\$snap\$ch.json" | Select-Object -Last 1 | ForEach-Object { Log $_ }

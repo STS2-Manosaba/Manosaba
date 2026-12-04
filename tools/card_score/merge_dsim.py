@@ -34,7 +34,7 @@ def kind(enc):
 recs = defaultdict(list)
 rarity = {}
 encs, snaps = set(), set()
-for f in glob.glob(str(OUT / "dgauntlet_*.csv")):
+for f in glob.glob(str(OUT / os.environ.get("DGAUNTLET_DIR", ".") / "dgauntlet_*.csv")):
     for r in csv.DictReader(open(f, encoding="utf-8")):
         k = (r["character"], r["card"])
         rarity[k] = r["rarity"]
@@ -81,18 +81,23 @@ if LOGIT:
 
 # 共用卡錨定（預設）：同一批共用卡（Common 卡池）在每個 mod 角色牌組裡都測過。
 # 角色偏移 = 該角色共用卡 Δu 與各角色同卡 Δu 中位數之差的中位數。牌組強（加卡＝稀釋）偏移為負，牌組弱（任何補強都有用）偏移為正。
-# 各角色的 Δu 扣掉偏移，讓不同角色的分數在同一把尺上。沒有共用卡資料的角色（原版、瑪格）偏移 0。
+# 各角色的 Δu 扣掉偏移，讓不同角色的分數在同一把尺上。原版角色以無色卡為量尺；沒有量尺資料的角色偏移 0。
 ANCHOR = "--no-anchor" not in sys.argv
 _data0 = json.load(open(HERE / "output" / "data.json", encoding="utf-8"))
 SHARED = {c["name"] for c in _data0["cards"] if c["pool"] in ("Common", "Colorless")}
+# 拿不到共用卡的角色（瑪格：卡池不含共用卡，獎勵全換成塔羅牌）：共用卡只當對齊量尺（算偏移），
+# 不參與各卡的跨角色中位數，算完偏移後丟掉（不計入共用卡分數與角色分項）
+NO_SHARED = {"HoshoMago"}
 offset = {}
 if ANCHOR:
     have = {ch for ch, card in S if card in SHARED}
     common_cards = set.intersection(*[{card for c2, card in S if c2 == ch and card in SHARED} for ch in have]) if have else set()
-    gmed = {card: st.median(S[(ch, card)][0] for ch in have) for card in common_cards}
+    gmed = {card: st.median(S[(ch, card)][0] for ch in have - NO_SHARED) for card in common_cards}
     for ch in have:
         offset[ch] = st.median(S[(ch, card)][0] - gmed[card] for card in common_cards)
     S = {k: (s[0] - offset.get(k[0], 0.0),) + s[1:] for k, s in S.items()}
+    print("角色偏移:", {ch: round(v, 4) for ch, v in sorted(offset.items())})
+S = {k: v for k, v in S.items() if not (k[0] in NO_SHARED and k[1] in SHARED)}
 van = defaultdict(list)
 for (ch, card), s in S.items():
     if ch in VANILLA and rarity[(ch, card)] in BUCKETS:
@@ -194,7 +199,13 @@ if len(bvan) >= 3:
 
 # 各角色 A10 實戰表現（快照來源的完整跑局）：第一幕通過率、通關率、起始牌組階段（前兩場普通戰）平均損失生命比例
 perf = {}
-RUNS = OUT / os.environ.get("PERF_RUNS", "final4_a10")
+def _latest_runs():
+    """最新一輪完整跑局資料夾 finalN_a10（N 最大）。"""
+    ds = [d for d in OUT.glob("final*_a10") if d.is_dir() and re.fullmatch(r"final(\d+)_a10", d.name)]
+    return max(ds, key=lambda d: int(re.fullmatch(r"final(\d+)_a10", d.name).group(1))).name if ds else "final4_a10"
+
+
+RUNS = OUT / (os.environ.get("PERF_RUNS") or _latest_runs())
 for f in RUNS.glob("*.json"):
     rs = json.load(open(f, encoding="utf-8"))
     first2 = []

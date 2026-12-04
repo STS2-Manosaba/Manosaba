@@ -103,6 +103,28 @@ def starters_html() -> str:
 
 
 tpl = tpl.replace("__STARTERS__", starters_html())
+
+
+def starter_counts() -> dict:
+    """mod 角色起始牌組張數（解析 <Character>.cs 的 StartingDeck）；牌組期望分數用。"""
+    import re
+    root = Path(__file__).resolve().parents[2] / "Manosaba" / "Characters"
+    res = {}
+    for d in root.iterdir():
+        f = d / f"{d.name}.cs"
+        if not f.exists():
+            continue
+        txt = f.read_text(encoding="utf-8", errors="ignore")
+        m = re.search(r"StartingDeck(.*?)(StartingRelics|;\s*\n\s*public)", txt, re.S)
+        if not m:
+            continue
+        names = re.findall(r"ModelDb\.Card<(\w+)>\(\)", m.group(1))
+        if names:
+            res[d.name] = {n: names.count(n) for n in dict.fromkeys(names)}
+    return res
+
+
+data["starter_counts"] = starter_counts()
 payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 # 範本省略了 <html>/<head>，單檔分享時補上完整文件骨架
 head, sep, rest = tpl.partition("<style>")

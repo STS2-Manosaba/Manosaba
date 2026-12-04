@@ -72,6 +72,7 @@ static class Cli
         { int cv = Array.IndexOf(args, "--card-var"); if (cv >= 0 && cv + 1 < args.Length) CardVariants.Install(args[cv + 1]); }
         { int vo = Array.IndexOf(args, "--var-override"); if (vo >= 0 && vo + 1 < args.Length) CardVariants.InstallOverrides(args[vo + 1]); }
         RunSim.AddRelic = Opt("--add-relic");
+RunSim.UpgradeExtra = args.Contains("--upgraded");
         { int rs = Array.IndexOf(args, "--relic-state"); if (rs >= 0 && rs + 1 < args.Length && args[rs + 1].Split('|') is { Length: 2 } p) RunSim.StartRelicState = (p[0], p[1]); }
         { int co = Array.IndexOf(args, "--cost-override"); if (co >= 0 && co + 1 < args.Length) CardVariants.InstallCosts(args[co + 1]); }
         var erFile = Path.Combine(OutDir, Opt("--elite-risk") ?? "elite_risk.json");
@@ -276,6 +277,7 @@ static class Cli
                 {
                     int snapAct = snapActMap.TryGetValue(c, out var sa) ? sa : 1;
                     if (snapDir != null) encs = EncsFor(snapAct);
+                    // 共用卡也放進瑪格的試煉：她拿不到共用卡，但共用卡是跨角色對齊的量尺（merge_dsim 只用來算偏移，不計入共用卡分數）
                     var anchorCards = anchorNames.Count == 0 ? new List<MegaCrit.Sts2.Core.Models.CardModel>() : Boot.Character("HasumiLeia").CardPool.AllCards
                         .Where(k => anchorNames.Contains(k.GetType().Name)).ToList();
                     var pool = Boot.Character(c).CardPool.AllCards

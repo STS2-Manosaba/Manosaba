@@ -157,6 +157,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
         <div class="seg" role="group" aria-label="統計方式" id="agg">
           <button type="button" data-agg="median" aria-pressed="true">中位數</button>
           <button type="button" data-agg="mean" aria-pressed="false">平均</button>
+          <button type="button" data-agg="deck" aria-pressed="false" title="起始牌組照實際張數＋之後取得 15 張（依 A10 卡牌獎勵稀有度機率：普通 55%／罕見 33%／稀有 12%）的平均分數；瑪格只取得塔羅牌">牌組期望</button>
         </div>
         <div class="seg" role="group" aria-label="角色統計是否含共用卡" id="shared" title="含共用卡：模組角色併入共用卡、原版角色併入無色卡，並用該角色自己的試煉分數">
           <button type="button" data-shared="0" aria-pressed="true">只看專屬卡</button>
@@ -182,7 +183,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       <h3 class="sub-h">起始牌組偏弱的原因</h3>
       __STARTERS__
     </div>
-    <p class="note">每位角色取卡牌強度的中位數（強度右偏，平均值會被少數強卡拉高，可切換比較）。不含 Ancient 特殊卡與多人限定卡。預設只看角色專屬卡；切到「含共用卡」時，模組角色併入共用卡、原版角色併入無色卡，分數用該角色自己的試煉結果（同一張共用卡對不同角色價值不同）。點角色名可在下方卡牌清單篩選該角色。</p>
+    <p class="note">每位角色取卡牌強度的中位數（強度右偏，平均值會被少數強卡拉高，可切換比較）。「牌組期望」＝起始牌組照實際張數，加上之後取得 15 張（依 A10 卡牌獎勵稀有度機率：普通 55%／罕見 33%／稀有 12%）的平均分數，較接近實際牌組；瑪格的獎勵全換成塔羅牌，只計塔羅牌。起始卡分數用另一套試煉，尺度不完全相同。共用卡也放進瑪格的試煉當跨角色對齊的量尺，但不計入共用卡分數。不含 Ancient 特殊卡與多人限定卡。預設只看角色專屬卡；切到「含共用卡」時，模組角色併入共用卡、原版角色併入無色卡，分數用該角色自己的試煉結果（同一張共用卡對不同角色價值不同）。點角色名可在下方卡牌清單篩選該角色。</p>
   </section>
 
   <section aria-labelledby="hm-title">
@@ -238,8 +239,31 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     set(k, v) { try { localStorage.setItem("cs-" + k, JSON.stringify(v)); } catch {} }
   };
   const state = { mode: "sim", dim: store.get("dim", "bucket"), sort: store.get("sort", { key: "rel", dir: -1 }), open: new Set(), agg: store.get("agg", "median"), shared: store.get("shared", false) };
-  const aggOf = (xs) => state.agg === "mean" ? mean(xs) : median(xs);
-  const aggName = () => state.agg === "mean" ? "平均" : "中位數";
+  // 「牌組期望」只用在角色整體分數；稀有度細格等子集合沿用平均
+  const aggOf = (xs) => state.agg === "median" ? median(xs) : mean(xs);
+  const aggName = () => state.agg === "mean" ? "平均" : state.agg === "deck" ? "牌組期望" : "中位數";
+  // 牌組期望分數：起始牌組照實際張數＋之後取得 ACQ 張（依 A10 卡牌獎勵稀有度機率：普通 55%／罕見 33%／稀有 12%）。
+  // 瑪格：獎勵全換成塔羅牌（均等出現，不含世界），不會取得共用卡。
+  const ACQ = 15, RW = { Common: 0.55, Uncommon: 0.33, Rare: 0.12 };
+  function deckExp(g) {
+    const rel = (c) => relOf(c);
+    const byB = (b) => g.cards.filter((c) => c.bucket === b && rel(c) != null).map(rel);
+    let acq = null;
+    if (g.pool === "HoshoMago") {
+      acq = mean(g.cards.filter((c) => c.rarity === "Ancient" && c.name !== "TheWorld" && rel(c) != null).map(rel));
+    } else {
+      let s = 0, w = 0;
+      for (const [b, wt] of Object.entries(RW)) { const m = mean(byB(b)); if (m != null) { s += wt * m; w += wt; } }
+      acq = w ? s / w : null;
+    }
+    if (acq == null) return null;
+    const sc = DATA.starter_counts?.[g.pool];
+    const basics = g.cards.filter((c) => (c.sim_kind === "basic" || c.bucket === "Basic") && rel(c) != null);
+    let bs = 0, bn = 0;
+    for (const c of basics) { const k = sc ? (sc[c.name] || 0) : 1; bs += k * rel(c); bn += k; }
+    if (!bn) return acq;
+    return (bs + ACQ * acq) / (bn + ACQ);
+  }
   let DATA = null;
 
   const relOf = (c) => c[MODE_FIELD[state.mode]];
@@ -296,7 +320,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     const rows = groups().map((g) => {
       const cs = g.cards.filter(counted);
       const xs = cs.map(relOf);
-      return { ...g, avg: aggOf(xs), med: median(xs), mn: mean(xs), n: cs.length, u: state.agg === "median" ? uPool(g.source, g.pool) : null,
+      return { ...g, avg: state.agg === "deck" ? deckExp(g) : aggOf(xs), med: median(xs), mn: mean(xs), n: cs.length, u: state.agg === "median" ? uPool(g.source, g.pool) : null,
         strong: cs.filter((c) => relOf(c) >= thS()).length, weak: cs.filter((c) => relOf(c) <= thW()).length };
     }).filter((r) => r.avg != null).sort((a, b) => b.avg - a.avg);
     const max = Math.max(2, Math.ceil(Math.max(...rows.map((r) => Math.max(r.avg, r.u ? r.u[2] : 0))) * 2) / 2);
