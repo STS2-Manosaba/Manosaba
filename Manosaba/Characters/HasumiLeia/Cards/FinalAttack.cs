@@ -44,4 +44,9 @@ public sealed class FinalAttack : PathCustomCardModel
                 .Execute(choiceContext);
         }
     }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(2m);
+    }
 }
