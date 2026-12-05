@@ -92,6 +92,14 @@ public sealed partial class AutopilotController : Node
         _statusLabel.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0));
         _statusLabel.AddThemeConstantOverride("outline_size", 5);
         box.AddChild(_statusLabel);
+        // 戰鬥中「從幾張中選一」（例如角色技能的兩個選項）：顯示選項與 bot 的選擇，不然畫面只會直接跳出結果
+        BotSelector.OnChoice = (options, picked) =>
+        {
+            if (!Active) return;
+            string T(CardModel c) { try { return c.Title; } catch { return c.GetType().Name; } }
+            LogDecision($"  choose [{string.Join(", ", options.Select(CardName))}] -> [{string.Join(", ", picked.Select(CardName))}]");
+            ShowStatus($"{string.Join(" ／ ", options.Select(T))}　→　{string.Join("、", picked.Select(T))}", 4500);
+        };
     }
 
     private static string Text(string key, string fallback) =>
@@ -106,12 +114,12 @@ public sealed partial class AutopilotController : Node
         LogDecision(Active ? "== autopilot on" : "== autopilot off");
     }
 
-    private void ShowStatus(string text)
+    private void ShowStatus(string text, int ms = 2500)
     {
         if (_statusLabel == null) return;
         _statusLabel.Text = text;
         _statusLabel.Visible = true;
-        _statusUntil = Time.GetTicksMsec() + 2500;
+        _statusUntil = Time.GetTicksMsec() + (ulong)ms;
     }
 
     public override void _Process(double delta)
@@ -326,6 +334,14 @@ public sealed partial class AutopilotController : Node
                 LogDecision($"  play {CardName(pick.Value.card)}{(pick.Value.target != null ? " -> " + pick.Value.target.Monster?.GetType().Name : "")}");
                 await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
                 await Pause(StepDelayMs);
+                // 出牌後技能才就緒（例如打出能力牌後）：當回合就發動，不等下回合
+                if (policy["use_skills"] > 0 && policy["skill_recheck"] > 0 && StillMyTurn(player, turn)
+                    && CharacterSkills.Ready(player) is { } sk2 && CharacterSkills.TryUse(player))
+                {
+                    LogDecision($"  skill {sk2.action.Replace("SkillGameAction", "")}");
+                    await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+                    await Pause(StepDelayMs);
+                }
             }
         }
 

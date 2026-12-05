@@ -249,6 +249,10 @@ sealed class Policy
         ["drawback_rule"] = (0.0, 0, 1),    // FinalCountdown / Justice / BookOfGreatOldOnes play guards
         ["fc_turns"] = (8.0, 0, 30),        // FinalCountdown: min expected remaining turns
         ["book_turns"] = (3.0, 0, 30),      // BookOfGreatOldOnes: min expected remaining turns
+        ["book_rule"] = (0.0, 0, 1),        // Sanity guard + Yog-Sothoth / Cthulhu page values + Book min Kotodama
+        ["book_min_x"] = (6.0, 0, 30),
+        ["skill_recheck"] = (1.0, 0, 1),    // re-check character skill readiness after each card play (same-turn use)
+        ["w_gen"] = (0.0, 0, 3),            // play value of cards that generate other cards (quality of hover-tip cards)      // BookOfGreatOldOnes: min Kotodama (= starting Sanity)
         ["self_doom"] = (1.0, 0, 1),        // 自身災厄打出後會 ≥ 生命 → 不打
         ["intangible_block"] = (1.0, 0, 1),     // 自身無實體牌換算成擋下本回合來襲傷害
         ["w_guilt"] = (0.05, 0, 2),             // Ema 罪惡每層價值；0.3 在 4×60 局平均 −0.4（−0.97/+2.86/−3.30/−0.13）→ 維持 0.05（同 w_var_other）
@@ -424,6 +428,25 @@ sealed class Policy
             v += this["w_block"] * useful / 10.0 + this["w_block_excess"] * (block - useful) / 10.0;
         }
         if (c.Type == CardType.Power) v += this["w_power"] * Math.Max(0, 1 - this["power_decay"] * (turn - 1));
+        // 安安 書頁（book_rule）：猶格索托斯 全體暈眩 ≈ 擋下本回合全部來襲；克蘇魯 每回合受傷上限 15 ≈ 擋下超過 15 的部分（並每回合 +1 力量）
+        if (this["book_rule"] > 0)
+        {
+            var cn = c.GetType().Name;
+            if (cn == "PageYogSothoth") v += this["w_block"] * unmetIncoming / 10.0;
+            if (cn == "PageCthulhu" && !HasPw(player.Creature, "CallOfCthulhuPower"))
+                v += this["w_block"] * Math.Max(0, unmetIncoming - 15) / 10.0 + this["w_power"] * 0.5;
+        }
+        // 產生衍生卡的牌（gen_value）：以提示中引用的卡（衍生卡）的品質估值；X 費 × 能量張數（例如 蕾雅 投影 → 鍛造長矛、你未曾見過的 → 極限衝刺）
+        if (this["w_gen"] > 0 && c.GetType().Name != "BookOfGreatOldOnes")
+        {
+            var gens = c.HoverTips.OfType<MegaCrit.Sts2.Core.HoverTips.CardHoverTip>().Select(t => t.Card)
+                .Where(k => k.GetType() != c.GetType()).ToList();
+            if (gens.Count > 0)
+            {
+                int n = c.EnergyCost.CostsX ? Math.Max(0, player.PlayerCombatState?.Energy ?? 0) : 1;
+                v += this["w_gen"] * n * gens.Average(k => CardValues.Quality(k));
+            }
+        }
         if (c.TargetType == TargetType.AnyEnemy && target == null && enemies.Count > 0)
         {
             bool skipIll = this["target_illusion"] > 0 && enemies.Any(e => !IsIllusion(e));
@@ -540,6 +563,27 @@ sealed class Policy
         return (int)ExecKw.Value != -1 && c.Keywords.Contains(ExecKw.Value);
     }
     static CardKeyword? ExecKw;
+
+    static System.Reflection.MethodInfo? kotodamaGet;
+    static bool kotodamaLooked;
+    /// <summary>安安的言靈（KotodamaEnergy.Get，反射取得；非安安為 0）。</summary>
+    static int KotodamaOf(Player player)
+    {
+        try
+        {
+            if (!kotodamaLooked)
+            {
+                kotodamaLooked = true;
+                foreach (var a in AppDomain.CurrentDomain.GetAssemblies())
+                {
+                    Type[] ts; try { ts = a.GetTypes(); } catch (System.Reflection.ReflectionTypeLoadException e) { ts = e.Types.Where(t => t != null).ToArray()!; } catch { continue; }
+                    if (ts.FirstOrDefault(t => t.Name == "KotodamaEnergy") is { } kt) { kotodamaGet = kt.GetMethod("Get", new[] { typeof(Player) }); break; }
+                }
+            }
+            return kotodamaGet?.Invoke(null, new object[] { player }) is int k ? k : 0;
+        }
+        catch { return 0; }
+    }
 
     /// <summary>預計剩餘回合數（含本回合）：敵人總生命＋格擋 ÷ 我方每回合平均輸出（全牌堆平均攻擊傷害 × 預期打出張數，至少 6）。</summary>
     static double RemainingTurns(Player player, PlayerCombatState pcs, List<Creature> enemies)
@@ -810,6 +854,14 @@ sealed class Policy
                 }
                 // 安安 舊日支配者之書：移除牌組換成書頁 → 戰鬥快結束時不打
                 if (cn == "BookOfGreatOldOnes" && RemainingTurns(player, pcs, combat.Enemies.Where(e => e.IsAlive).ToList()) < this["book_turns"]) continue;
+            }
+            if (this["book_rule"] > 0)
+            {
+                // 理智（SanityPower）：每花 1 能量 −1，歸零即死亡 → 會讓理智歸零的牌不打
+                int sanity = player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "SanityPower")?.Amount ?? 0;
+                if (sanity > 0 && (c.EnergyCost.CostsX ? pcs.Energy : Math.Max(0, c.EnergyCost.GetResolved())) >= sanity) continue;
+                // 舊日支配者之書：理智 = 言靈 X；言靈太少時書頁很快就會把理智用完
+                if (c.GetType().Name == "BookOfGreatOldOnes" && KotodamaOf(player) < this["book_min_x"]) continue;
             }
             bool grantsReflect = this["reflect_rule"] > 0 && c.GetType().Name == "Objection"
                 && !player.Creature.Powers.Any(pw => pw.GetType().Name == "PoweredReflectPower");
@@ -1545,6 +1597,7 @@ sealed class BotSelector : ICardSelector
             }
             int m = maxSelect > 1 && maxSelect <= 10 ? Math.Min(maxSelect, list.Count) : n;   // 無上限（例如 999999999）不全選
             var pick = list.OrderByDescending(Score).Take(Math.Max(n, m)).ToList();
+            if (chooseScreen && list.Count > 1) OnChoice?.Invoke(list, pick);
             if (Policy.Trace) Console.WriteLine($"      [select] min {minSelect} max {maxSelect} options [{string.Join(", ", list.Select(c => $"{c.GetType().Name} {Score(c):F2}"))}] -> [{string.Join(", ", pick.Select(c => c.GetType().Name))}]");
             return Task.FromResult(pick.AsEnumerable());
         }
@@ -1560,9 +1613,13 @@ sealed class BotSelector : ICardSelector
             _ => Policy["combat_select_best"] > 0.5 ? list.OrderByDescending(CardValues.Quality) : list.OrderBy(CardValues.Quality),
         };
         var res0 = ordered.Take(n).ToList();
+        if (Context == Ctx.Combat && chooseScreen && list.Count > 1) OnChoice?.Invoke(list, res0);
         if (Policy.Trace && Context == Ctx.Combat) Console.WriteLine($"      [select-old] min {minSelect} max {maxSelect} options [{string.Join(", ", list.Select(c => c.GetType().Name))}] -> [{string.Join(", ", res0.Select(c => c.GetType().Name))}]");
         return Task.FromResult(res0.AsEnumerable());
     }
+
+    /// <summary>戰鬥中「從幾張中選一」（例如角色技能的選項）時通知：自動戰鬥用來在畫面顯示選項與選擇。</summary>
+    public static Action<IReadOnlyList<CardModel>, IReadOnlyList<CardModel>>? OnChoice;
 
     /// <summary>探索選卡（pick_explore）：每次卡牌獎勵記錄「樓層|提供的卡|選擇|是否探索」，供 pick_values.py 學習。</summary>
     public readonly List<string> Offers = new();
