@@ -190,6 +190,7 @@ sealed class Policy
         ["shop_relic_value"] = (1.0, 0, 3),
         ["event_card_aware"] = (1.0, 0, 1),
         ["event_rules"] = (1.0, 0, 1),
+        ["event_ctx"] = (0.0, 0, 1),            // 事件學習值依進事件時血量比例（lo <50%／hi）分組，優先使用；3×390 局 −0.87/+1.09/−1.34 → 關
         ["unlock_status"] = (5.0, 0, 10),
         ["facing_rule"] = (1.0, 0, 1),
         ["w_next_threat"] = (0.3, 0, 1),

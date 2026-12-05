@@ -52,6 +52,37 @@ for (ev, o), v in E.items():
     delta = st.mean(v) - st.mean(by_ev[ev])
     out[f"{ev}|{o}"] = round(delta * len(v) / (len(v) + SHRINK), 3)
 
+# 情境分組（--ctx）：依進事件時的血量比例（HpBefore ÷ 該局最大生命）分「lo」(< 50%)／「hi」，鍵為 事件|選項|lo 或 |hi。
+# 與整體值一起輸出；bot 先查同情境的值，沒有再退回整體值（Decisions.EventPick，event_ctx）。
+if "--ctx" in sys.argv:
+    EC = collections.defaultdict(list)
+    for r in runs:
+        mx = max(1, r.get("MaxHp") or 1)
+        for x in r["Rooms"]:
+            d = x.get("Detail", "")
+            if x["Type"] != "Event" or "[" not in d or "skipped" in d or d.split("[", 1)[1].startswith("v"):
+                continue
+            ev = d.split(" ")[0]
+            first = d.split("[", 1)[1].split("]")[0].split(">")[0].split("(")[0]
+            b = "lo" if x.get("HpBefore", mx) / mx < 0.5 else "hi"
+            EC[(ev, first, b)].append(r["_s"] - mean[r["Character"]])
+    by_evb = collections.defaultdict(list)
+    for (ev, o, b), v in EC.items():
+        by_evb[(ev, b)].extend(v)
+    nctx = 0
+    for (ev, o, b), v in EC.items():
+        if len(v) < MIN_N or len(by_evb[(ev, b)]) < 2 * MIN_N:
+            continue
+        delta = st.mean(v) - st.mean(by_evb[(ev, b)])
+        out[f"{ev}|{o}|{b}"] = round(delta * len(v) / (len(v) + SHRINK), 3)
+        nctx += 1
+    print(f"context values: {nctx}")
+
 path = os.path.join(HERE, "output", "event_values.json")
+if "--ctx-only" in sys.argv:   # 只把情境值（事件|選項|lo/hi）併入既有檔案，整體值沿用
+    old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    old = {k: v for k, v in old.items() if k.count("|") < 2}
+    old.update({k: v for k, v in out.items() if k.count("|") == 2})
+    out = old
 json.dump(dict(sorted(out.items())), open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"{len(runs)} runs, {len(out)} options -> {path}")

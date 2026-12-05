@@ -345,7 +345,15 @@ static class Decisions
         if (EventValues != null && firstChoice)
         {
             // 學到的選項價值（event_values.py）：只在本事件有任何選項上榜時使用，未上榜選項視為 0
-            var known = opts.Select(o => (o, v: EventValues.TryGetValue(eventId + "|" + o.TextKey.Split('.').Last(), out var x) ? (double?)x : null)).ToList();
+            // 情境值（event_ctx）：依血量比例 lo(<50%)／hi 學到的值優先，沒有再用整體值
+            string bucket = (double)player.Creature.CurrentHp / Math.Max(1, player.Creature.MaxHp) < 0.5 ? "lo" : "hi";
+            double? Val(EventOption o)
+            {
+                string k = eventId + "|" + o.TextKey.Split('.').Last();
+                if (p["event_ctx"] > 0 && EventValues.TryGetValue(k + "|" + bucket, out var xc)) return xc;
+                return EventValues.TryGetValue(k, out var x) ? x : null;
+            }
+            var known = opts.Select(o => (o, v: Val(o))).ToList();
             // 會接著強制開戰的選項：學到的價值是全角色平均，依本角色本幕典型普通戰損失（elite_risk 第三欄）扣分 → 起始牌組弱的角色避開
             if (p["ev_fight_char_w"] > 0 && Risk(character, act) is { Length: > 2 } er2)
             {
