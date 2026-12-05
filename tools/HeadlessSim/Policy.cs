@@ -88,7 +88,8 @@ sealed class Policy
         ["combat_select_best"] = (0.7, 0, 1), // 戰鬥中選牌：>0.5 選高品質，否則選低品質
         ["pick_threshold"] = (0.85, 0.3, 1.6), // 獎勵卡最低品質
         ["deck_size_penalty"] = (0.012, 0, 0.05), // 牌組每多一張，門檻增加
-        ["lovers_rule"] = (0, 0, 2),             // Mago TheLovers: value the lifesteal (future attack damage x pct, capped by missing HP)
+        ["hallu_rule"] = (0, 0, 3),              // Nanoka HallucinationMagic: value stacking the best cards on top of the draw pile
+        ["lovers_rule"] = (0, 0, 2),            // Mago TheLovers: value the lifesteal (future attack damage x pct, capped by missing HP)
         ["potion_select"] = (0, 0, 2),          // Meruru PotionSelect: value its lesser potions (block / temp strength / heal)
         ["power_ctx"] = (0, 0, 1),             // skip LifeSentence without suspicion sources, Flux without stance cards
         ["next_energy"] = (0, 0, 1),            // next-turn energy cards do not raise this turn's energy budget
@@ -963,6 +964,17 @@ sealed class Policy
                 double turnsL = Math.Min(4, RemainingTurns(player, pcs, enemies));
                 double heal = Math.Min(player.Creature.MaxHp - player.Creature.CurrentHp + 10, pct * perTurn * turnsL);
                 other += this["lovers_rule"] * this["w_heal"] * heal;
+            }
+            // 幻覺魔法（Nanoka）：把抽牌堆＋棄牌堆中最好的牌（最多 N 張，隨魔女化增加）放到抽牌堆頂 → 下回合抽到好牌
+            if (this["hallu_rule"] > 0 && c.GetType().Name == "HallucinationMagic")
+            {
+                var poolH = pcs.DrawPile.Cards.Concat(pcs.DiscardPile.Cards).Where(k => k.Type is not (CardType.Status or CardType.Curse)).ToList();
+                int kH = (int)Math.Min(5, Math.Min(Var(c, "SelectableCardsVar"), poolH.Count));
+                if (kH > 0 && pcs.DrawPile.Cards.Count > 0)
+                {
+                    double topQ = poolH.Select(CardValues.Quality).OrderByDescending(q => q).Take(kH).Average();
+                    other += this["hallu_rule"] * DrawWeight * kH * Math.Max(0, topQ - PileQuality(pcs));
+                }
             }
             // 出風頭：只對隊友有益，自己受到的強化攻擊加倍 → 單人模式不打
             if (this["temp_str_rule"] > 0 && c.GetType().Name == "AttractAttention" && combat.Players.Count <= 1) continue;
