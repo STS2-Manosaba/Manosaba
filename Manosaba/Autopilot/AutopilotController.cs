@@ -1,4 +1,6 @@
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.Cards;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using Godot;
@@ -99,7 +101,55 @@ public sealed partial class AutopilotController : Node
             string T(CardModel c) { try { return c.Title; } catch { return c.GetType().Name; } }
             LogDecision($"  choose [{string.Join(", ", options.Select(CardName))}] -> [{string.Join(", ", picked.Select(CardName))}]");
             ShowStatus($"{string.Join(" ／ ", options.Select(T))}　→　{string.Join("、", picked.Select(T))}", 4500);
+            ShowChoiceCards(options, picked);
         };
+    }
+
+    private Control? _choiceOverlay;
+
+    /// <summary>把選項畫成卡牌顯示在畫面中央（選中的放大、其餘變暗），短暫停留後移除；期間 bot 暫停動作。</summary>
+    private void ShowChoiceCards(IReadOnlyList<CardModel> options, IReadOnlyList<CardModel> picked)
+    {
+        if (_layer == null || options.Count == 0 || options.Count > 6) return;
+        try
+        {
+            ClearChoiceCards();
+            const int holdMs = 2500;
+            var overlay = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
+            overlay.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+            overlay.AddChild(new ColorRect { Color = new Color(0, 0, 0, 0.45f), MouseFilter = Control.MouseFilterEnum.Ignore, AnchorRight = 1, AnchorBottom = 1 });
+            _layer.AddChild(overlay);
+            var vp = overlay.GetViewportRect().Size;
+            const float slotW = 330f;
+            float x0 = vp.X / 2 - slotW * (options.Count - 1) / 2;
+            for (int i = 0; i < options.Count; i++)
+            {
+                var card = NCard.Create(options[i]);
+                if (card == null) continue;
+                overlay.AddChild(card);
+                card.UpdateVisuals(PileType.None, CardPreviewMode.Normal);
+                bool chosen = picked.Contains(options[i]);
+                card.Position = new Vector2(x0 + slotW * i, vp.Y / 2);
+                card.Scale = Vector2.One * (chosen ? 1.1f : 0.9f);
+                card.Modulate = chosen ? Colors.White : new Color(0.45f, 0.45f, 0.45f);
+                card.MouseFilter = Control.MouseFilterEnum.Ignore;
+            }
+            _choiceOverlay = overlay;
+            _cooldownUntil = Math.Max(_cooldownUntil, Time.GetTicksMsec() + holdMs);
+            GetTree().CreateTimer(holdMs / 1000.0).Timeout += () => { if (ReferenceEquals(_choiceOverlay, overlay)) ClearChoiceCards(); };
+        }
+        catch (Exception e)
+        {
+            Log.Warn($"[Autopilot] choice display failed: {e.Message}");
+        }
+    }
+
+    private void ClearChoiceCards()
+    {
+        if (_choiceOverlay == null) return;
+        foreach (var c in _choiceOverlay.GetChildren().OfType<NCard>()) c.QueueFreeSafely();
+        _choiceOverlay.QueueFreeSafely();
+        _choiceOverlay = null;
     }
 
     private static string Text(string key, string fallback) =>
