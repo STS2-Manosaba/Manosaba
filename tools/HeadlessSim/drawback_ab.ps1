@@ -1,10 +1,11 @@
 # Fixed-deck A/B for the drawback_rule cards (FinalCountdown / Justice / BookOfGreatOldOnes), plain and upgraded. Keep this file ASCII.
 # Output: output/db_{A,B}_{n,u}/dgauntlet_*.csv ; then: python power_ab_report.py output/db_A_n output/db_B_n all
-param([string]$Bin = "FC", [int]$Runs = 30, [string]$PolicyB = "output/policy_drawback.json", [string]$Tag = "db", [switch]$SkipA)
+param([string]$Bin = "FC", [int]$Runs = 30, [string]$PolicyB = "output/policy_drawback.json", [string]$Tag = "db", [switch]$SkipA, [string]$Only = "")
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $out = Join-Path $here "output"
 $dll = Join-Path $here "bin/$Bin/net9.0/HeadlessSim.dll"
 $jobs = @(@("ShitoAlisa", "FinalCountdown"), @("HoshoMago", "Justice"), @("NatsumeAnan", "BookOfGreatOldOnes"))
+if ($Only) { $jobs = @($jobs | Where-Object { $_[0] -eq $Only }) }
 Set-Location $here
 New-Item -ItemType Directory -Force (Join-Path $out "dgauntlet_hold") | Out-Null
 Get-ChildItem $out -Filter "dgauntlet_*.csv" | Move-Item -Destination (Join-Path $out "dgauntlet_hold") -Force

@@ -251,6 +251,7 @@ sealed class Policy
         ["book_turns"] = (3.0, 0, 30),      // BookOfGreatOldOnes: min expected remaining turns
         ["book_rule"] = (0.0, 0, 1),        // Sanity guard + Yog-Sothoth / Cthulhu page values + Book min Kotodama
         ["book_min_x"] = (6.0, 0, 30),
+        ["book_dpe"] = (0.0, 0, 30),        // Book: play only if Kotodama × damage-per-energy of pages ≥ enemies' HP + block (0 = off)
         ["self_damage"] = (0.0, 0, 3),      // self-damage cards (Suicide etc.): Damage is HP loss, not enemy damage
         ["skill_recheck"] = (1.0, 0, 1),    // re-check character skill readiness after each card play (same-turn use)
         ["w_gen"] = (0.0, 0, 3),            // play value of cards that generate other cards (quality of hover-tip cards)      // BookOfGreatOldOnes: min Kotodama (= starting Sanity)
@@ -879,6 +880,9 @@ sealed class Policy
                 if (sanity > 0 && (c.EnergyCost.CostsX ? pcs.Energy : Math.Max(0, c.EnergyCost.GetResolved())) >= sanity) continue;
                 // 舊日支配者之書：理智 = 言靈 X；言靈太少時書頁很快就會把理智用完
                 if (c.GetType().Name == "BookOfGreatOldOnes" && KotodamaOf(player) < this["book_min_x"]) continue;
+                // 依敵人剩餘血量：理智（= 言靈）× 書頁每能量傷害 要夠打完這場才打
+                if (c.GetType().Name == "BookOfGreatOldOnes" && this["book_dpe"] > 0
+                    && KotodamaOf(player) * this["book_dpe"] < enemies.Sum(e => e.CurrentHp + e.Block)) continue;
             }
             bool grantsReflect = this["reflect_rule"] > 0 && c.GetType().Name == "Objection"
                 && !player.Creature.Powers.Any(pw => pw.GetType().Name == "PoweredReflectPower");
