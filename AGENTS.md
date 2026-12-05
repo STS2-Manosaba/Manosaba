@@ -118,6 +118,15 @@
 
 若開發者要驗證，**修改卡牌前**先執行 `powershell -File tools/card_balance/snapshot.ps1 -Name <名稱>` 保存基準。開發者未同意時不要執行，也不要自行 apply；apply 只在改動已寫進遊戲、驗證完成且開發者同意後才執行。
 
+## 角色動畫（character-spine-anim skill）
+
+製作或修改角色的戰鬥動畫（攻擊、受擊、施法、死亡、魔女化）時，套用 `character-spine-anim` skill。說明在 `tools/spine_anim/SKILL.md`；Claude 版放在 `.claude/skills/`，Codex 版放在 `.codex/skills/`，三份內容相同，修改時三份要一起同步。
+
+- 資源放在 `Manosaba/Manosaba/animations/<character_id>/`。`ManosabaCharacterVisuals` 依場景名稱自動載入；檔案不存在時沿用靜態立繪。
+- 骨架檔一律使用 `.spine-json` 副檔名。bezier curve 數字要足量：每個通道 4 個，兩通道 timeline 要 8 個。
+- See-through 拆圖、AI 姿勢圖生成與進遊戲實測由開發者執行；agent 要提供提示詞、檔名與放置位置。
+- 素材與建置腳本放在 `tools/spine_anim/<char>/` 和 `build_<char>.sh`，確保動畫可以從 repo 重建；`.mcp.json` 是個人設定，不要 commit。
+
 ## 完成時
 
 完成規格涵蓋的程式碼、必要能力、五語本地化與相關 helper／衍伸卡更新。最後簡要列出修改內容、採用的重要假設，以及尚未處理或需要使用者決定的事項。除非使用者明確要求，不要建立 git commit。
