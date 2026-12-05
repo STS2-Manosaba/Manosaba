@@ -88,7 +88,8 @@ sealed class Policy
         ["combat_select_best"] = (0.7, 0, 1), // 戰鬥中選牌：>0.5 選高品質，否則選低品質
         ["pick_threshold"] = (0.85, 0.3, 1.6), // 獎勵卡最低品質
         ["deck_size_penalty"] = (0.012, 0, 0.05), // 牌組每多一張，門檻增加
-        ["potion_select"] = (0, 0, 2),           // Meruru PotionSelect: value its lesser potions (block / temp strength / heal)
+        ["lovers_rule"] = (0, 0, 2),             // Mago TheLovers: value the lifesteal (future attack damage x pct, capped by missing HP)
+        ["potion_select"] = (0, 0, 2),          // Meruru PotionSelect: value its lesser potions (block / temp strength / heal)
         ["power_ctx"] = (0, 0, 1),             // skip LifeSentence without suspicion sources, Flux without stance cards
         ["next_energy"] = (0, 0, 1),            // next-turn energy cards do not raise this turn's energy budget
         ["temp_str_rule"] = (0, 0, 2),          // HouseKeeping temp strength = this turn's attack hits only; AttractAttention never in single player
@@ -953,6 +954,15 @@ sealed class Policy
                 double asBlock = this["w_block"] * Math.Min(unmetPs, 5 * rep) / 10.0;
                 double asStr = this["w_damage"] * 2 * rep * psHits / 10.0;
                 other += this["potion_select"] * Math.Max(asBlock, Math.Max(asStr, this["w_heal"] * 2 * rep));
+            }
+            // 戀人（Mago）：之後打這名敵人的傷害 × 層數% 回血 → 估本回合手上攻擊傷害 × 剩餘回合（上限 4），不超過已損失生命
+            if (this["lovers_rule"] > 0 && c.GetType().Name == "TheLovers")
+            {
+                double pct = (Var(c, "TheLoversPower") + (player.Deck.Cards.Any(k => k.GetType().Name == "TheDevil") ? Var(c, "DevilBonus") : 0)) / 100.0;
+                double perTurn = pcs.Hand.Cards.Where(k => k != c && k.Type == CardType.Attack).Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k));
+                double turnsL = Math.Min(4, RemainingTurns(player, pcs, enemies));
+                double heal = Math.Min(player.Creature.MaxHp - player.Creature.CurrentHp + 10, pct * perTurn * turnsL);
+                other += this["lovers_rule"] * this["w_heal"] * heal;
             }
             // 出風頭：只對隊友有益，自己受到的強化攻擊加倍 → 單人模式不打
             if (this["temp_str_rule"] > 0 && c.GetType().Name == "AttractAttention" && combat.Players.Count <= 1) continue;
