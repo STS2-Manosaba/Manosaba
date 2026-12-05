@@ -251,6 +251,7 @@ sealed class Policy
         ["book_turns"] = (3.0, 0, 30),      // BookOfGreatOldOnes: min expected remaining turns
         ["book_rule"] = (0.0, 0, 1),        // Sanity guard + Yog-Sothoth / Cthulhu page values + Book min Kotodama
         ["book_min_x"] = (6.0, 0, 30),
+        ["self_damage"] = (0.0, 0, 3),      // self-damage cards (Suicide etc.): Damage is HP loss, not enemy damage
         ["skill_recheck"] = (1.0, 0, 1),    // re-check character skill readiness after each card play (same-turn use)
         ["w_gen"] = (0.0, 0, 3),            // play value of cards that generate other cards (quality of hover-tip cards)      // BookOfGreatOldOnes: min Kotodama (= starting Sanity)
         ["self_doom"] = (1.0, 0, 1),        // 自身災厄打出後會 ≥ 生命 → 不打
@@ -399,6 +400,7 @@ sealed class Policy
         double dmg = (Var(c, "Damage") + Var(c, "CalculatedDamage") + Var(c, "ExtraDamage")) * hits;
         double block = Var(c, "Block") + Var(c, "CalculatedBlock");
         double v = this["w_quality"] * CardValues.Quality(c) + Features(c, enemies.Count);
+        if (this["self_damage"] > 0 && IsSelfDamage(c) && dmg > 0) { v -= this["self_damage"] * this["w_block"] * dmg / 10.0; dmg = 0; }
         if (Var(c, "HpLoss") >= player.Creature.CurrentHp) return -1000;   // 自傷致死
         v += CardValues.PlayBias(c);
         if (c.TargetType == TargetType.AllEnemies) dmg *= Math.Max(1, enemies.Count);
@@ -437,16 +439,7 @@ sealed class Policy
                 v += this["w_block"] * Math.Max(0, unmetIncoming - 15) / 10.0 + this["w_power"] * 0.5;
         }
         // 產生衍生卡的牌（gen_value）：以提示中引用的卡（衍生卡）的品質估值；X 費 × 能量張數（例如 蕾雅 投影 → 鍛造長矛、你未曾見過的 → 極限衝刺）
-        if (this["w_gen"] > 0 && c.GetType().Name != "BookOfGreatOldOnes")
-        {
-            var gens = c.HoverTips.OfType<MegaCrit.Sts2.Core.HoverTips.CardHoverTip>().Select(t => t.Card)
-                .Where(k => k.GetType() != c.GetType()).ToList();
-            if (gens.Count > 0)
-            {
-                int n = c.EnergyCost.CostsX ? Math.Max(0, player.PlayerCombatState?.Energy ?? 0) : 1;
-                v += this["w_gen"] * n * gens.Average(k => CardValues.Quality(k));
-            }
-        }
+        v += GenValue(c, player);
         if (c.TargetType == TargetType.AnyEnemy && target == null && enemies.Count > 0)
         {
             bool skipIll = this["target_illusion"] > 0 && enemies.Any(e => !IsIllusion(e));
@@ -553,6 +546,30 @@ sealed class Policy
     /// 單體卡取威脅最高的敵人、E/summary>
     /// <summary>jigai_rule 開關（ChooseCard 時設定）：安安 自害城 JigaiPower＝敵人本回合暫時減力量 N，敵方回合開始受 N 點無法格擋傷害。</summary>
     public static bool JigaiAware;
+
+    /// <summary>產生衍生卡的牌（w_gen）：提示中引用的卡的品質平均 × 張數（X 費 = 能量）。</summary>
+    double GenValue(CardModel c, Player player)
+    {
+        if (this["w_gen"] <= 0 || c.GetType().Name == "BookOfGreatOldOnes") return 0;
+        try
+        {
+            var gens = c.HoverTips.OfType<MegaCrit.Sts2.Core.HoverTips.CardHoverTip>().Select(t => t.Card)
+                .Where(k => k.GetType() != c.GetType()).ToList();
+            if (gens.Count == 0) return 0;
+            int n = c.EnergyCost.CostsX ? Math.Max(0, player.PlayerCombatState?.Energy ?? 0) : 1;
+            return this["w_gen"] * n * gens.Average(k => CardValues.Quality(k));
+        }
+        catch { return 0; }
+    }
+
+    static readonly HashSet<string> SelfDamageCards = new() { "Suicide", "DirtyEhe", "UnsteadyLegs", "FinalCountdown", "BloodDraw" };
+    /// <summary>Damage 變數是打自己的牌（自刎歸天與其子類別等）。</summary>
+    internal static bool IsSelfDamage(CardModel c)
+    {
+        for (var t = c.GetType(); t != null && t != typeof(CardModel); t = t.BaseType)
+            if (SelfDamageCards.Contains(t.Name)) return true;
+        return false;
+    }
 
     /// <summary>處刑關鍵字（ManosabaKeywords.Execution，自訂 CardKeyword）。</summary>
     internal static bool IsExecution(CardModel c)
@@ -885,6 +902,14 @@ sealed class Policy
                 dmg += bt / 100.0 * enemies.Min(e => e.MaxHp);
             double block = Var(c, "Block") + Var(c, "CalculatedBlock"); block += RelicRules.ExtraBlock(c, player);
             double other = this["w_quality"] * CardValues.Quality(c) * 0.5 + Features(c, enemies.Count) + CardValues.PlayBias(c);
+            // 自傷牌（self_damage）：Damage 是打自己（自刎歸天等），不是對敵傷害 → 不算輸出、扣血換算成負的格擋價值；會致死就不打
+            if (this["self_damage"] > 0 && IsSelfDamage(c) && dmg > 0)
+            {
+                int unmetNow = Math.Max(0, IncomingDamage(player, combat) - player.Creature.Block);
+                if (dmg + unmetNow >= player.Creature.CurrentHp) continue;
+                other -= this["self_damage"] * this["w_block"] * dmg / 10.0;
+                dmg = 0;
+            }
             // 典獄長的號令（WardenCommandPower）：處刑牌每層多打出 1 次 → 傷害／格擋／效果 ×(1+層數)
             if (this["warden_rule"] > 0 && IsExecution(c) && player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "WardenCommandPower") is { } wp && wp.Amount > 0)
             {
@@ -897,6 +922,7 @@ sealed class Policy
             bool aoeFx = false;
             var rule = CharacterRules.PlayBonus(c, player);
             other += rule.other;
+            other += GenValue(c, player);
             other += EncounterRules.PlayBonus(c, player, combat, this, hits);
             other += RelicRules.PlayBonus(c, player, combat, this, cost, handAtk);
             // 連動：卡牌發金光（遊戲標示加成條件成立，例如人偶搭檔已用過、魔女化 100）→ 趁現在打

@@ -39,5 +39,6 @@
  "event_rules": 0,
  "drawback_rule": 1,
  "fc_turns": 999,
- "book_turns": 999
+ "book_turns": 999,
+ "self_damage": 1
 }
