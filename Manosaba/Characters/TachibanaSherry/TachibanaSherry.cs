@@ -5,6 +5,8 @@ using manosaba.Extensions;
 using Manosaba.Characters.Common.Cards;
 using Manosaba.Characters.TachibanaSherry.Cards;
 using Manosaba.Characters.TachibanaSherry.Helpers;
+using MegaCrit.Sts2.Core.Animation;
+using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
 
@@ -69,5 +71,28 @@ namespace manosaba.Characters.TachibanaSherry
 		public override string CustomAttackSfx => SherrySfx.Instance.CharacterAttack ?? null!;
 		public override string CustomCastSfx => SherrySfx.Instance.CharacterCast ?? null!;
 		public override string CustomDeathSfx => SherrySfx.Instance.CharacterDeath ?? null!;
+
+		/// <summary>
+		/// Spine body (animations/tachibana_sherry, plus _majoka): idle / attack / hurt / cast.
+		/// Skills (Cast) and powers (PowerUp) share "cast"; "die" holds its last frame (revive goes back via "Idle").
+		/// </summary>
+		public override CreatureAnimator? SetupCustomAnimationStates(MegaSprite controller)
+		{
+			AnimState idle = new("idle", true);
+			AnimState hurt = new("hurt") { NextState = idle };
+			AnimState attack = new("attack") { NextState = idle };
+			AnimState cast = new("cast") { NextState = idle };
+			AnimState die = new("die");
+
+			CreatureAnimator animator = new(idle, controller);
+			animator.AddAnyState("Idle", idle);
+			animator.AddAnyState("Relaxed", idle);
+			animator.AddAnyState("Dead", die);
+			animator.AddAnyState("Hit", hurt);
+			animator.AddAnyState("Attack", attack);
+			animator.AddAnyState("Cast", cast);
+			animator.AddAnyState("PowerUp", cast);
+			return animator;
+		}
 	}
 }

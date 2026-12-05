@@ -14,8 +14,18 @@ namespace Manosaba.Characters.Common.Overrides
 		private CanvasItem? _majokaVisual;
 		private readonly Dictionary<CanvasItem, bool> _baseVisualVisibility = new();
 
+		/// <summary>True when the static Visuals sprite was replaced by a runtime-built Spine skeleton.</summary>
+		protected bool UsesSpineBody { get; private set; }
+
+		private Node2D? _spineBody;
+		private GodotObject? _normalSpineData;
+		private GodotObject? _majokaSpineData;
+		private bool _spineShowsMajoka;
+
 		public override void _Ready()
 		{
+			// Must run before base._Ready(), which binds %Visuals as the (Spine) body.
+			UsesSpineBody = TryInstallSpineBody();
 			base._Ready();
 
 			_creatureNode = GetParent() as NCreature;
@@ -30,7 +40,7 @@ namespace Manosaba.Characters.Common.Overrides
 			_creature.Revived += OnRevived;
 
 			InitializeMajokaVisuals();
-			if (_majokaVisual != null)
+			if (_majokaVisual != null || _majokaSpineData != null)
 			{
 				_creature.PowerApplied += OnPowerAppliedOrRemoved;
 				_creature.PowerIncreased += OnPowerIncreased;
@@ -75,11 +85,131 @@ namespace Manosaba.Characters.Common.Overrides
 			_creatureNode.Visible = IsCreatureVisible(_creature);
 		}
 
+		/// <summary>
+		/// Multiplayer normally hides dead Manosaba players; a Spine body instead stays on its last "die" frame.
+		/// </summary>
 		protected virtual bool IsCreatureVisible(Creature creature) =>
-			RunManager.Instance.IsSingleplayerOrFakeMultiplayer || creature.IsAlive;
+			RunManager.Instance.IsSingleplayerOrFakeMultiplayer || creature.IsAlive || UsesSpineBody;
 
 		protected virtual bool UsesMajokaPortrait(Creature creature) =>
 			creature.GetPowerAmount<MajokaPower>() >= 100;
+
+		/// <summary>
+		/// Spine resources are built at runtime because the mod's Godot editor has no Spine importer.
+		/// Convention: res://Manosaba/animations/&lt;scene name&gt;/&lt;scene name&gt;.{json,atlas,png}.
+		/// Falls back to the static sprite when the files are missing or fail to load.
+		/// </summary>
+		private bool TryInstallSpineBody()
+		{
+			string id = SceneFilePath.GetFile().GetBaseName();
+			if (string.IsNullOrEmpty(id))
+			{
+				return false;
+			}
+
+			string dir = $"res://Manosaba/animations/{id}/";
+			Node2D? staticVisuals = GetNodeOrNull<Node2D>("%Visuals");
+			if (staticVisuals == null || !ClassDB.ClassExists("SpineSprite"))
+			{
+				return false;
+			}
+
+			GodotObject? data = LoadSpineData(dir, id);
+			if (data == null || ClassDB.Instantiate("SpineSprite").AsGodotObject() is not Node2D spine)
+			{
+				return false;
+			}
+
+			_normalSpineData = data;
+			_majokaSpineData = LoadSpineData(dir, id + "_majoka");
+			_spineBody = spine;
+			spine.Set("skeleton_data_res", data);
+			spine.Position = SpineBodyOffset;
+			spine.Scale = new Vector2(SpineBodyScale, SpineBodyScale);
+
+			staticVisuals.UniqueNameInOwner = false;
+			staticVisuals.Name = "StaticVisuals";
+			staticVisuals.Visible = false;
+			spine.Name = "Visuals";
+			AddChild(spine);
+			MoveChild(spine, staticVisuals.GetIndex());
+			spine.Owner = this;
+			spine.UniqueNameInOwner = true;
+			EnsureFormVfxHolder(spine);
+			GD.Print($"[Manosaba] Spine body installed for {id}.");
+			return true;
+		}
+
+		/// <summary>Loads &lt;dir&gt;/&lt;name&gt;.atlas + .spine-json; null when missing or invalid.</summary>
+		private static GodotObject? LoadSpineData(string dir, string name)
+		{
+			string atlasPath = dir + name + ".atlas";
+			// spine-godot only parses ".spine-json" as JSON; anything else is read as binary .skel.
+			string skeletonPath = dir + name + ".spine-json";
+			if (!Godot.FileAccess.FileExists(atlasPath) || !Godot.FileAccess.FileExists(skeletonPath))
+			{
+				return null;
+			}
+
+			GodotObject atlas = ClassDB.Instantiate("SpineAtlasResource").AsGodotObject();
+			GodotObject skeletonFile = ClassDB.Instantiate("SpineSkeletonFileResource").AsGodotObject();
+			Error atlasError = (Error)atlas.Call("load_from_atlas_file", atlasPath).AsInt32();
+			Error skeletonError = (Error)skeletonFile.Call("load_from_file", skeletonPath).AsInt32();
+			if (atlasError != Error.Ok || skeletonError != Error.Ok)
+			{
+				GD.PushWarning($"[Manosaba] Spine files for {name} failed to load (atlas={atlasError}, skeleton={skeletonError}).");
+				return null;
+			}
+
+			GodotObject data = ClassDB.Instantiate("SpineSkeletonDataResource").AsGodotObject();
+			data.Set("atlas_res", atlas);
+			data.Set("skeleton_file_res", skeletonFile);
+			if (!data.Call("is_skeleton_data_loaded").AsBool())
+			{
+				GD.PushWarning($"[Manosaba] Spine skeleton data for {name} is invalid.");
+				return null;
+			}
+
+			return data;
+		}
+
+		/// <summary>Swaps the Spine body between the normal and majoka skeletons and restarts the idle loop.</summary>
+		private void ApplySpineMajokaState(bool isMajoka)
+		{
+			if (_spineBody == null || _majokaSpineData == null || isMajoka == _spineShowsMajoka
+				|| !GodotObject.IsInstanceValid(_spineBody))
+			{
+				return;
+			}
+
+			_spineShowsMajoka = isMajoka;
+			_spineBody.Set("skeleton_data_res", isMajoka ? _majokaSpineData : _normalSpineData);
+			// A new skeleton starts with an empty animation state; send the animator back to idle.
+			_creatureNode?.SetAnimationTrigger("Idle");
+		}
+
+		/// <summary>
+		/// With a Spine body the game calls RemoveFormVfx() on death (and AddFormVfx() for form powers), which throw
+		/// without a %FormVfx holder and stall combat. Vanilla scenes place it just behind Visuals.
+		/// </summary>
+		private void EnsureFormVfxHolder(Node2D spineBody)
+		{
+			if (GetNodeOrNull("%FormVfx") != null)
+			{
+				return;
+			}
+
+			Control holder = new() { Name = "FormVfx", MouseFilter = Control.MouseFilterEnum.Ignore };
+			AddChild(holder);
+			MoveChild(holder, spineBody.GetIndex());
+			holder.Owner = this;
+			holder.UniqueNameInOwner = true;
+		}
+
+		/// <summary>Spine skeleton units are PSD pixels (~710 tall); scale to the static sprite's on-screen size.</summary>
+		protected virtual float SpineBodyScale => 0.46f;
+
+		protected virtual Vector2 SpineBodyOffset => new(6f, 10f);
 
 		private void InitializeMajokaVisuals()
 		{
@@ -106,6 +236,12 @@ namespace Manosaba.Characters.Common.Overrides
 
 		private void ApplyMajokaVisualState()
 		{
+			if (_creature != null && UsesSpineBody)
+			{
+				ApplySpineMajokaState(UsesMajokaPortrait(_creature));
+				return;
+			}
+
 			if (_creature == null || _majokaVisual == null)
 			{
 				return;
