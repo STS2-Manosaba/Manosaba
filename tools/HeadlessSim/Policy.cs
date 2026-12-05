@@ -88,7 +88,8 @@ sealed class Policy
         ["combat_select_best"] = (0.7, 0, 1), // 戰鬥中選牌：>0.5 選高品質，否則選低品質
         ["pick_threshold"] = (0.85, 0.3, 1.6), // 獎勵卡最低品質
         ["deck_size_penalty"] = (0.012, 0, 0.05), // 牌組每多一張，門檻增加
-        ["hallu_rule"] = (0, 0, 3),              // Nanoka HallucinationMagic: value stacking the best cards on top of the draw pile
+        ["gold_ctx"] = (0, 0, 1),                // Mago Temperance (gold at combat end) is not played while damage is unblocked
+        ["hallu_rule"] = (0, 0, 3),             // Nanoka HallucinationMagic: value stacking the best cards on top of the draw pile
         ["lovers_rule"] = (0, 0, 2),            // Mago TheLovers: value the lifesteal (future attack damage x pct, capped by missing HP)
         ["potion_select"] = (0, 0, 2),          // Meruru PotionSelect: value its lesser potions (block / temp strength / heal)
         ["power_ctx"] = (0, 0, 1),             // skip LifeSentence without suspicion sources, Flux without stance cards
@@ -987,6 +988,9 @@ sealed class Policy
                     && !pile.Any(k => k.DynamicVars.ContainsKey("SusPower") || k.DynamicVars.ContainsKey("Sus"))) continue;
                 if (cn2 == "Flux" && !pile.Any(k => StanceCards.Contains(k.GetType().Name))) continue;
             }
+            // 節制（Mago）：戰鬥結束才給金幣，對戰鬥沒幫助 → 有未擋傷害時不打（能量留給格擋／攻擊）
+            if (this["gold_ctx"] > 0 && c.GetType().Name == "Temperance"
+                && IncomingDamage(player, combat) - player.Creature.Block > 0) continue;
             bool aoeFx = false;
             var rule = CharacterRules.PlayBonus(c, player);
             other += rule.other;
