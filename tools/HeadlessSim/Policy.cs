@@ -246,6 +246,9 @@ sealed class Policy
         ["guillotine_rule"] = (0.0, 0, 1),     // 斷頭台處死門檻換算傷害；390 局 −1.28±0.57 → 關
         ["jigai_rule"] = (0.0, 0, 1),          // 安安 自害城：換算成敵人減力量（減傷）＋ N 點傷害；Anan 2×60 −1.09/−0.58 → 關
         ["kotodama_block"] = (1.0, 0, 1),      // 安安 寫字板：言靈花費換算格擋
+        ["drawback_rule"] = (0.0, 0, 1),    // FinalCountdown / Justice / BookOfGreatOldOnes play guards
+        ["fc_turns"] = (8.0, 0, 30),        // FinalCountdown: min expected remaining turns
+        ["book_turns"] = (3.0, 0, 30),      // BookOfGreatOldOnes: min expected remaining turns
         ["self_doom"] = (1.0, 0, 1),        // 自身災厄打出後會 ≥ 生命 → 不打
         ["intangible_block"] = (1.0, 0, 1),     // 自身無實體牌換算成擋下本回合來襲傷害
         ["w_guilt"] = (0.05, 0, 2),             // Ema 罪惡每層價值；0.3 在 4×60 局平均 −0.4（−0.97/+2.86/−3.30/−0.13）→ 維持 0.05（同 w_var_other）
@@ -786,6 +789,27 @@ sealed class Policy
                 int curPoison = player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "PoisonPower")?.Amount ?? 0;
                 int unmetNow = Math.Max(0, IncomingDamage(player, combat) - player.Creature.Block);
                 if (curPoison + sp0 + unmetNow >= player.Creature.CurrentHp) continue;
+            }
+            // 有重大代價的卡（drawback_rule）：升級減費後 bot 更常打出反而變差（升級差距為負）
+            if (this["drawback_rule"] > 0)
+            {
+                var cn = c.GetType().Name;
+                // 亞里莎 最終倒數：自傷 20，20 回合後勝利 → 只在預計還要打很久、且自傷後仍安全時打
+                if (cn == "FinalCountdown")
+                {
+                    int unmetNow = Math.Max(0, IncomingDamage(player, combat) - player.Creature.Block);
+                    if (RemainingTurns(player, pcs, combat.Enemies.Where(e => e.IsAlive).ToList()) < this["fc_turns"]
+                        || player.Creature.CurrentHp - Var(c, "Damage") - unmetNow <= 25) continue;
+                }
+                // 瑪格 正義：消耗整張手牌 → 最後打（手上還有付得起的其他牌就先打那些）
+                if (cn == "Justice")
+                {
+                    int left = pcs.Energy - Math.Max(0, c.EnergyCost.GetResolved());
+                    if (pcs.Hand.Cards.Any(k => k != c && k.Type is not (CardType.Status or CardType.Curse) && k.CanPlay(out _, out _)
+                                                && !k.EnergyCost.CostsX && k.EnergyCost.GetResolved() <= Math.Max(left, pcs.Energy))) continue;
+                }
+                // 安安 舊日支配者之書：移除牌組換成書頁 → 戰鬥快結束時不打
+                if (cn == "BookOfGreatOldOnes" && RemainingTurns(player, pcs, combat.Enemies.Where(e => e.IsAlive).ToList()) < this["book_turns"]) continue;
             }
             bool grantsReflect = this["reflect_rule"] > 0 && c.GetType().Name == "Objection"
                 && !player.Creature.Powers.Any(pw => pw.GetType().Name == "PoweredReflectPower");
