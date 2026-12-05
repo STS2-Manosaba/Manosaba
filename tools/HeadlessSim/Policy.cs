@@ -88,7 +88,9 @@ sealed class Policy
         ["combat_select_best"] = (0.7, 0, 1), // 戰鬥中選牌：>0.5 選高品質，否則選低品質
         ["pick_threshold"] = (0.85, 0.3, 1.6), // 獎勵卡最低品質
         ["deck_size_penalty"] = (0.012, 0, 0.05), // 牌組每多一張，門檻增加
-        ["w_thin"] = (0, 0, 3),                  // 從手牌消耗 1 張的牌：本場戰鬥壓縮牌組的價值（0 關閉）
+        ["next_energy"] = (0, 0, 1),             // next-turn energy cards do not raise this turn's energy budget
+        ["temp_str_rule"] = (0, 0, 2),          // HouseKeeping temp strength = this turn's attack hits only; AttractAttention never in single player
+        ["w_thin"] = (0, 0, 3),                 // 從手牌消耗 1 張的牌：本場戰鬥壓縮牌組的價值（0 關閉）
         ["w_clue"] = (0.2, 0, 1),               // Sherry 疑點每層
         ["rapier_rule"] = (1.0, 0, 1),          // Leia Rapier：被格擋的攻擊傷害有 60%（每級 +10%）反擊攻擊者（+2.08±2.07）
         ["sword_rule"] = (0.0, 0, 1),           // Leia 劍技連動（二刀、SmoothMove、StrongSake）：A10 −3.19±1.77 → 關
@@ -791,7 +793,8 @@ sealed class Policy
     double drawW = double.NaN;
     double DrawWeight => double.IsNaN(drawW) ? this["w_draw"] : drawW;
 
-    static readonly HashSet<string> ThinCards = new() { "RapierTrick", "PaperMaking", "CleanUp", "Cotton", "WhatDoYouMean" };
+    static readonly HashSet<string> NextTurnEnergyCards = new() { "PicnicTime", "Prepare", "Dancing", "EnvironmentExplore", "NanokaSearch", "Persuasion", "WitchIslandCanFly" };
+    static readonly HashSet<string> ThinCards =new() { "RapierTrick", "PaperMaking", "CleanUp", "Cotton", "WhatDoYouMean" };
 
     static double PileQuality(PlayerCombatState pcs)
     {
@@ -927,6 +930,17 @@ sealed class Policy
             // 打出號令本身：本場剩餘（手牌＋抽牌堆＋棄牌堆）處刑牌越多越值得
             if (this["warden_rule"] > 0 && c.GetType().Name == "WardenCommand")
                 other += this["warden_rule"] * pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Count(IsExecution);
+            // 持家：本回合力量（HouseKeepingPower），不是永久力量 → 只算本回合手上付得起的其他攻擊段數
+            if (this["temp_str_rule"] > 0 && c.GetType().Name == "HouseKeeping")
+            {
+                int leftE = energy - cost;
+                int tempHits = pcs.Hand.Cards.Where(k => k != c && k.Type == CardType.Attack && !k.EnergyCost.CostsX
+                    && k.EnergyCost.GetResolved() <= leftE && k.CanPlay(out _, out _)).Sum(k => Hits(k));
+                other -= this["w_str"] * Var(c, "StrengthPower");
+                other += this["temp_str_rule"] * this["w_damage"] * Var(c, "StrengthPower") * tempHits / 10.0;
+            }
+            // 出風頭：只對隊友有益，自己受到的強化攻擊加倍 → 單人模式不打
+            if (this["temp_str_rule"] > 0 && c.GetType().Name == "AttractAttention" && combat.Players.Count <= 1) continue;
             bool aoeFx = false;
             var rule = CharacterRules.PlayBonus(c, player);
             other += rule.other;
@@ -1134,7 +1148,9 @@ sealed class Policy
             }
             // energy gain counts only when the rest of the chosen set needs it (energy_need=1): no flat bonus, budget grows instead
             double gain = 0;
-            if (this["energy_need"] > 0 && !x && Var(c, "Energy") is var eg && eg > 0) { gain = eg; other -= this["w_energy"] * eg; }
+            // 下回合才給能量的牌（EnergyNextTurnPower）不能拿來付本回合的其他牌 → 保留原本的固定價值，不增加本回合預算
+            bool nextTurnEnergy = this["next_energy"] > 0 && NextTurnEnergyCards.Contains(c.GetType().Name);
+            if (this["energy_need"] > 0 && !x && !nextTurnEnergy && Var(c, "Energy") is var eg && eg > 0) { gain = eg; other -= this["w_energy"] * eg; }
             cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, aoe ? dmg : 0, block, other, tgt, prio, vuln, gain));
             // 被包圍：指定目標的牌另提供「打向另一側」的版本，讓組合評估能安排回合結束的朝向（同一張牌只會選一個版本）
             if (this["facing_rule"] > 0 && c.TargetType == TargetType.AnyEnemy && tgt != null && FacingSide(player) != 0 && Side(tgt) != 0)

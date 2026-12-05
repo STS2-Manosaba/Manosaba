@@ -40,5 +40,7 @@
  "drawback_rule": 1,
  "fc_turns": 999,
  "book_turns": 999,
- "self_damage": 1
+ "self_damage": 1,
+ "temp_str_rule": 1.0,
+ "next_energy": 1.0
 }
