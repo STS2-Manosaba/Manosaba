@@ -221,7 +221,8 @@ for f in RUNS.glob("*.json"):
 meta = {"method": "snapshot", "logit": LOGIT, "anchor": ANCHOR, "offset": {k: round(v, 4) for k, v in offset.items()},"base_win": {k: round(v, 3) for k, v in base_p.items()},"asc": 10, "encounters": len(encs), "perf": perf, "perf_source": RUNS.name,
         "snaps": round(len(snaps) / max(1, len({c for c, _ in snaps}))), "vanilla_median": {b: round(v, 4) for b, v in med.items()},
         "vanilla_sd": round(sd, 4), "n": len(out)}
-json.dump({"meta": meta, "cards": out}, open(HERE / "output" / "sim.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+# SIM_OUT：輸出檔名（分階段試煉另存 sim_a1.json 等，預設 sim.json）
+json.dump({"meta": meta, "cards": out}, open(HERE / "output" / os.environ.get("SIM_OUT", "sim.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 sys.stdout.reconfigure(encoding="utf-8")
 print("排除生成卡:", excluded)
 print(f"{len(out)} 張卡 → output/sim.json；遭遇 {meta['encounters']}、每角色快照 {meta['snaps']}；原版中位數 {meta['vanilla_median']}，標準差 {sd:.4f}")

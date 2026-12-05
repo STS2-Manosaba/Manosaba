@@ -367,8 +367,22 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
 
   const COLS = [
     ["pool", "角色"], ["title", "卡名"], ["rarity", "稀有度"], ["type", "類型"], ["cost", "費", "r"],
-    ["rel_sim", "模擬強度", "r"], ["rel_lo", "95% 區間", "r"], ["sim_dwin", "Δ 勝率", "r"], ["upg_gap", "升級差距", "r"], ["flag", "標記"]
+    ["rel_sim", "模擬強度", "r"], ["rel_lo", "95% 區間", "r"], ["sim_dwin", "Δ 勝率", "r"], ["upg_gap", "升級差距", "r"],
+    ["rel_a1", "第一幕", "r"], ["rel_a3", "第三幕", "r"], ["rel_loo", "實際貢獻", "r"], ["flag", "標記"]
   ];
+  const stageCell = (c, k) => c[k] == null ? "–" : `<span style="color:${c[k] - (c.rel_stage ?? c.rel_sim) > 0.15 ? "var(--strong)" : c[k] - (c.rel_stage ?? c.rel_sim) < -0.15 ? "var(--weak)" : "inherit"}">${fmt(c[k])}</span>`;
+  // 分階段與實際貢獻（stage_merge.py）
+  function stageHtml(c) {
+    if (c.rel_a1 == null) return "";
+    const w = c.stage_w || [];
+    const trend = c.rel_a3 - c.rel_a1 > 0.2 ? "越後期越強（擴展型／需要牌組成形）" : c.rel_a1 - c.rel_a3 > 0.2 ? "前期強、後期弱（前期過渡卡）" : "各階段強度相近";
+    const loo = c.rel_loo == null ? "選到這張卡的牌組太少，未測實際貢獻。"
+      : `實際貢獻 <b class="num">${fmt(c.rel_loo)}</b>${c.loo_se != null ? `（±${fmt(1.96 * c.loo_se)}）` : ""}，來自 <span class="num">${c.loo_n}</span> 份含這張卡的第二幕牌組。` +
+        (c.rel_loo - c.rel_a2 > 0.25 ? "實際貢獻明顯高於「加入」分數：在選了它的牌組裡搭配效果好。" : c.rel_a2 - c.rel_loo > 0.25 ? "實際貢獻明顯低於「加入」分數：拿到後常被其他卡取代或搭配不佳。" : "");
+    return `<div class="why"><b>分階段</b>：第一幕 <b class="num">${fmt(c.rel_a1)}</b>、第二幕 <b class="num">${fmt(c.rel_a2)}</b>、第三幕 <b class="num">${fmt(c.rel_a3)}</b>，${trend}。
+      依跑局中這張卡在牌組裡打過的戰鬥比例（${w.map((x) => `${Math.round(x * 100)}%`).join("／")}）加權為 <b class="num">${fmt(c.rel_stage)}</b>。<br>${loo}
+      <div class="note">分階段：在該幕 Boss 前的實戰牌組加入這張卡，打該幕菁英、Boss 與下一幕遭遇。實際貢獻：在含這張卡的實戰牌組中抽掉一張換成打擊，量少了它損失多少；1.00 = mod 卡貢獻中位數。</div></div>`;
+  }
   // ---- A10 實戰表現（merge_dsim.py 的 sim_meta.perf）----
   // 起始牌組偏弱的判定與下方「起始牌組偏弱的原因」相同（build_report.py 產生 DATA.starter：起手勝率、是否偏弱）
   function renderPerf() {
@@ -482,6 +496,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       ${rows ? `<div class="scroll"><table class="mini"><thead><tr><th>遭遇類型</th><th class="r">場數</th><th class="r">不加卡勝率</th><th class="r">Δ 勝率</th><th class="r">Δ 效用</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}
       ${c.sim_note ? `<div class="note">${esc(c.sim_note)}</div>` : ""}
       ${upgHtml(c)}
+      ${stageHtml(c)}
       ${perCharHtml(c)}
       <div class="note">${c.sim_snaps ? `基準牌組 ${c.sim_snaps} 份` : ""}${c.sim_chars > 1 ? `；共用卡取 ${c.sim_chars} 位角色試煉的平均` : ""}。「不加卡勝率」越接近 100%，加卡能改善的空間越小。</div>${suggest(c)}</div>`;
   }
@@ -519,6 +534,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
         <td class="r num"><b>${fmt(c.rel_sim)}</b></td><td class="r num">${ci}</td>
         <td class="r num">${c.sim_dwin == null ? "–" : `${c.sim_dwin >= 0 ? "+" : ""}${fmt(c.sim_dwin * 100, 1)}%`}</td>
         <td class="r num">${c.upg_gap == null ? "–" : `<span class="${Math.abs(c.upg_gap) > 2 * c.upg_se ? "" : "note"}">${c.upg_gap >= 0 ? "+" : ""}${fmt(c.upg_gap)}</span>`}</td>
+        <td class="r num">${stageCell(c, "rel_a1")}</td><td class="r num">${stageCell(c, "rel_a3")}</td><td class="r num">${stageCell(c, "rel_loo")}</td>
         <td>${fl ? `<span class="pill ${fc}">${fl}</span>` : ""}</td></tr>`;
       const det = state.open.has(id) ? `<tr class="detail"><td colspan="${COLS.length}">${simExplain(c)}</td></tr>` : "";
       return main + det;

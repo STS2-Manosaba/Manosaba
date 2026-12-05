@@ -56,6 +56,14 @@ if _gd:
         c["rel_upg"] = round(c["rel_sim"] + gap, 3)
         c["upg_p"] = p
         c["rel_exp"] = round(c["rel_sim"] + (p or 0) * gap, 3)
+# 分階段強度與實際貢獻（stage_merge.py；可選）
+_ss = json.loads((_hs / "stage_scores.json").read_text(encoding="utf-8")) if (_hs / "stage_scores.json").exists() else {}
+if _ss:
+    data["has_stage"] = True
+    for c in data["cards"]:
+        e = _ss["cards"].get(f"{c['source']}|{c['pool']}|{c['name']}")
+        if e and c.get("rel_sim") is not None:
+            c.update(e)
 tpl = (HERE / "report_template.html").read_text(encoding="utf-8")
 fp = HERE / "findings.html"   # 人工撰寫的重點結論（HTML 片段）
 tpl = tpl.replace("__FINDINGS__", fp.read_text(encoding="utf-8") if fp.exists() else "<p class=\"note\">（尚未撰寫）</p>")

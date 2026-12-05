@@ -273,11 +273,25 @@ RunSim.UpgradeExtra = args.Contains("--upgraded");
                     }
                     anchorNames = inter ?? anchorNames;
                 }
+                static int CountSnaps(string dir, string ch, int a)
+                {
+                    int n = 0;
+                    foreach (var r in System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(OutDir, dir, ch + ".json"))).RootElement.EnumerateArray())
+                        foreach (var room in r.GetProperty("Rooms").EnumerateArray())
+                            if (room.GetProperty("Type").GetString() == "Boss" && room.GetProperty("Act").GetInt32() == a && room.TryGetProperty("Deck", out var d) && d.ValueKind == System.Text.Json.JsonValueKind.Array) n++;
+                    return n;
+                }
                 var seeds = Enumerable.Range(seedBase, runs).Select(i => snapDir == null ? $"G{i}" : $"S{i}").ToList();
                 var only = Opt("--cards")?.Split(',').ToHashSet(StringComparer.OrdinalIgnoreCase);
                 foreach (var c in chars)
                 {
                     int snapAct = snapActMap.TryGetValue(c, out var sa) ? sa : 1;
+                    // --snap-act-all N：所有角色都用第 N 幕快照（分階段試煉）；該幕快照少於 5 份時退回前一幕
+                    if (Opt("--snap-act-all") is { } saa && snapDir != null)
+                    {
+                        snapAct = int.Parse(saa);
+                        while (snapAct > 1 && CountSnaps(snapDir, c, snapAct) < 5) snapAct--;
+                    }
                     if (snapDir != null) encs = EncsFor(snapAct);
                     // 共用卡也放進瑪格的試煉：她拿不到共用卡，但共用卡是跨角色對齊的量尺（merge_dsim 只用來算偏移，不計入共用卡分數）
                     var anchorCards = anchorNames.Count == 0 ? new List<MegaCrit.Sts2.Core.Models.CardModel>() : Boot.Character("HasumiLeia").CardPool.AllCards
@@ -328,6 +342,34 @@ RunSim.UpgradeExtra = args.Contains("--upgraded");
                         for (int i = 0; i < seeds.Count; i++) snaps[seeds[i]] = all[(int)((long)i * all.Count / seeds.Count)];
                     }
                     void UseSnap(string s) { (RunSim.SnapDeck, RunSim.SnapRelics) = snaps.TryGetValue(s, out var sn) ? (sn.deck, sn.relics) : (null, null); }
+                    // --loo：抽掉試煉。對每份快照牌組中的每種非基礎卡，抽掉一張換成起始打擊，與完整牌組配對比較；
+                    // 輸出 loogauntlet_*.csv（win/hp_loss 為抽掉後，base_* 為完整牌組；貢獻 = base − 抽掉）。依種子分片。
+                    if (args.Contains("--loo") && snapDir != null)
+                    {
+                        var starter = MegaCrit.Sts2.Core.Entities.Players.Player.CreateForNewRun(Boot.Character(c), MegaCrit.Sts2.Core.Unlocks.UnlockState.all, 1uL).Deck.Cards;
+                        var filler = (starter.FirstOrDefault(k => k.GetType().Name.Contains("Strike")) ?? starter.First(k => k.Type == MegaCrit.Sts2.Core.Entities.Cards.CardType.Attack)).GetType().Name;
+                        var info = pool.ToDictionary(k => k.GetType().Name, k => k);
+                        var lpath = Path.Combine(OutDir, $"loogauntlet_{c}_{shard[0]}of{shard[1]}.csv");
+                        using var lw = new StreamWriter(lpath) { AutoFlush = true };
+                        lw.WriteLine("character,card,rarity,type,cost,seed,encounter,win,hp_loss,turns,base_win,base_hp_loss,base_turns");
+                        foreach (var s in seeds.Where((_, i) => i % shard[1] == shard[0]))
+                        {
+                            UseSnap(s);
+                            var full = await RunSim.Gauntlet(c, s, policy, new List<string>(), encs);
+                            var names = RunSim.SnapDeck!.Select(x => x.TrimEnd('+')).Distinct().Where(info.ContainsKey).OrderBy(x => x).ToList();
+                            foreach (var nm in names)
+                            {
+                                var card = info[nm];
+                                var r = await RunSim.Gauntlet(c, s, policy, new List<string> { "-" + nm, filler }, encs);
+                                for (int i = 0; i < r.Count; i++)
+                                    lw.WriteLine($"{c},{nm},{card.Rarity},{card.Type},{(card.EnergyCost.CostsX ? "X" : card.EnergyCost.Canonical.ToString())},{s},{r[i].enc}," +
+                                                 $"{(r[i].win ? 1 : 0)},{r[i].hpLoss:F4},{r[i].turns},{(full[i].win ? 1 : 0)},{full[i].hpLoss:F4},{full[i].turns}");
+                            }
+                            Console.WriteLine($"  [{c}] {s} act {snapAct}: {names.Count} 張");
+                        }
+                        Console.WriteLine($"輸出：{lpath}");
+                        continue;
+                    }
                     var path = Path.Combine(OutDir, (basicMode ? (Opt("--ctx-tag") is { } bt ? $"vgauntlet_{bt}_" : "bgauntlet_") : snapDir != null ? "dgauntlet_" : baseFilter == null ? "gauntlet_" : $"ctxgauntlet_{Opt("--ctx-tag") ?? baseFilter}{baseCount}_") + $"{c}_{shard[0]}of{shard[1]}.csv");
                     using var w = new StreamWriter(path) { AutoFlush = true };
                     w.WriteLine("character,card,rarity,type,cost,seed,encounter,win,hp_loss,turns,base_win,base_hp_loss,base_turns");
