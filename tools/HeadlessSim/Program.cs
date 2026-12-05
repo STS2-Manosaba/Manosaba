@@ -79,6 +79,7 @@ RunSim.UpgradeExtra = args.Contains("--upgraded");
         { int co = Array.IndexOf(args, "--cost-override"); if (co >= 0 && co + 1 < args.Length) CardVariants.InstallCosts(args[co + 1]); }
         var erFile = Path.Combine(OutDir, Opt("--elite-risk") ?? "elite_risk.json");
         if (!args.Contains("--no-elite-risk") && File.Exists(erFile)) RunSim.EliteRisk = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double[]>>(File.ReadAllText(erFile));
+        if ((Opt("--synergy") ?? Path.Combine(OutDir, "synergy.json")) is var syp && File.Exists(syp)) Policy.Synergy = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(syp));
         if (File.Exists(Path.Combine(OutDir, "pick_values.json"))) Policy.PickLearned = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(Path.Combine(OutDir, "pick_values.json")));
         if (File.Exists(Path.Combine(OutDir, "late_values.json"))) Policy.LateValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(Path.Combine(OutDir, "late_values.json")));
         var charPol = Opt("--char-policy") ?? Path.Combine(OutDir, "policy_char.json");
@@ -273,6 +274,8 @@ RunSim.UpgradeExtra = args.Contains("--upgraded");
                     }
                     anchorNames = inter ?? anchorNames;
                 }
+                // --snap-rooms Elite,Boss：快照改取第 N 幕這些房間前的牌組（抽掉試煉擴大樣本用）
+                var snapRooms = Opt("--snap-rooms")?.Split(',').ToHashSet();
                 static int CountSnaps(string dir, string ch, int a)
                 {
                     int n = 0;
@@ -334,7 +337,8 @@ RunSim.UpgradeExtra = args.Contains("--upgraded");
                         var all = new List<(List<string>, List<string>)>();
                         foreach (var r in System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(OutDir, snapDir, c + ".json"))).RootElement.EnumerateArray())
                             foreach (var room in r.GetProperty("Rooms").EnumerateArray())
-                                if (room.GetProperty("Type").GetString() == "Boss" && room.GetProperty("Act").GetInt32() == snapAct
+                                if ((snapRooms == null ? room.GetProperty("Type").GetString() == "Boss" && room.GetProperty("Act").GetInt32() == snapAct
+                                        : snapRooms.Contains(room.GetProperty("Type").GetString()!) && room.GetProperty("Act").GetInt32() == snapAct)
                                     && room.TryGetProperty("Deck", out var d) && d.ValueKind == System.Text.Json.JsonValueKind.Array)
                                     all.Add((d.EnumerateArray().Select(x => x.GetString()!.Split('|')[0]).ToList(),
                                              room.GetProperty("Relics").EnumerateArray().Select(x => x.GetString()!).ToList()));

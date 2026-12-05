@@ -109,6 +109,7 @@ sealed class Policy
         ["energy_need"] = (1.0, 0, 1),          // energy-gain cards valued only when the turn plan needs the energy
         ["enchant_fit"] = (1.0, 0, 1),          // enchant target chosen by enchantment type (SelectIntent.EnchantFit)
         ["late_pick_w"] = (0.0, 0, 3),          // late-game pick bonus weight (late_values.json)
+        ["w_syn_pick"] = (0.0, 0, 3),           // learned pair synergy (synergy.json from leave-one-out decks); only affects which card, not whether to take one
         ["x_per_energy"] = (1.0, 0, 1),         // X-cost cards: effect scales with energy left when played; never play at 0 energy
         ["thorns_block"] = (1.0, 0, 2),         // thorns: block cards gain value for absorbing thorns from attacks still in hand
         ["thin_cantrip"] = (1.0, 0, 1),         // pick threshold ignores 0-cost draw cards (cantrips)
@@ -1287,6 +1288,8 @@ sealed class Policy
 
     /// <summary>Learned pick values from exploration runs (pick_values.json).</summary>
     public static Dictionary<string, Dictionary<string, double>>? PickLearned;
+    /// <summary>學到的兩卡搭配（synergy.py）：角色 → "X|Y" → 品質單位；值 = X 與 Y 同在牌組時兩者的額外貢獻（已對稱、收縮）。</summary>
+    public static Dictionary<string, Dictionary<string, double>>? Synergy;
 
     /// <summary>Late-game pick bonus per character and card (late_values.json).</summary>
     public static Dictionary<string, Dictionary<string, double>>? LateValues;
@@ -1352,6 +1355,12 @@ sealed class Policy
         if (c.Type == CardType.Power && powers + 1 > this["power_cap_frac"] * n) q -= 0.3;
         q += RelicRules.PickBonus(c, player);
         if (synergy) q += this["w_archetype"] * Archetype.Bonus(c, player);
+        if (synergy && this["w_syn_pick"] > 0 && Synergy != null && CardValues.Character is { } chs && Synergy.TryGetValue(chs, out var sy))
+        {
+            var nm = c.GetType().Name;
+            foreach (var y in deck.Select(k => k.GetType().Name).Distinct())
+                if (y != nm && sy.TryGetValue(string.CompareOrdinal(nm, y) < 0 ? nm + "|" + y : y + "|" + nm, out var sv)) q += this["w_syn_pick"] * sv;
+        }
         q += this["w_equip_pick"] * CocoRules.PickBonus(c, player);
         // 瑪格：集滿其餘 21 種塔羅牌 → 塔羅牌組加入「世界」（抽牌堆空時打出即勝利）。未擁有的塔羅種類加分，越接近集滿越高
         if (this["w_tarot_collect"] > 0 && IsTarot(c) && c.GetType().Name != "TheWorld")
