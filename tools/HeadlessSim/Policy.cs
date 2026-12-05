@@ -88,6 +88,7 @@ sealed class Policy
         ["combat_select_best"] = (0.7, 0, 1), // 戰鬥中選牌：>0.5 選高品質，否則選低品質
         ["pick_threshold"] = (0.85, 0.3, 1.6), // 獎勵卡最低品質
         ["deck_size_penalty"] = (0.012, 0, 0.05), // 牌組每多一張，門檻增加
+        ["w_thin"] = (0, 0, 3),                  // 從手牌消耗 1 張的牌：本場戰鬥壓縮牌組的價值（0 關閉）
         ["w_clue"] = (0.2, 0, 1),               // Sherry 疑點每層
         ["rapier_rule"] = (1.0, 0, 1),          // Leia Rapier：被格擋的攻擊傷害有 60%（每級 +10%）反擊攻擊者（+2.08±2.07）
         ["sword_rule"] = (0.0, 0, 1),           // Leia 劍技連動（二刀、SmoothMove、StrongSake）：A10 −3.19±1.77 → 關
@@ -789,6 +790,8 @@ sealed class Policy
     double drawW = double.NaN;
     double DrawWeight => double.IsNaN(drawW) ? this["w_draw"] : drawW;
 
+    static readonly HashSet<string> ThinCards = new() { "RapierTrick", "PaperMaking", "CleanUp", "Cotton", "WhatDoYouMean" };
+
     static double PileQuality(PlayerCombatState pcs)
     {
         var pile = pcs.DrawPile.Cards.Count > 0 ? pcs.DrawPile.Cards : pcs.DiscardPile.Cards;
@@ -1081,6 +1084,17 @@ sealed class Policy
             // 可打出且打出後消耗的狀態／詛咒牌（黏液）：品質 −1 會讓它永遠不被打出。改成正值：有剩餘能量就打掉，本場戰鬥不再抽到它
             if (this["status_clear"] > 0 && c.Type is CardType.Status or CardType.Curse && c.Keywords.Contains(CardKeyword.Exhaust))
                 other += this["status_clear"] - this["w_quality"] * CardValues.Quality(c) * 0.5;
+            // 小牌組：從手牌消耗 1 張的牌 → 本場戰鬥不再抽到最差的牌。價值 = w_thin ×（抽牌堆平均品質 − 手上最差牌品質）× 剩餘回合比例
+            if (this["w_thin"] > 0 && ThinCards.Contains(c.GetType().Name))
+            {
+                var others = pcs.Hand.Cards.Where(k => k != c).ToList();
+                if (others.Count > 0)
+                {
+                    double worst = others.Min(k => k.Type is CardType.Status or CardType.Curse ? -0.5 : CardValues.Quality(k));
+                    double turnsLeft = Math.Min(4, RemainingTurns(player, pcs, enemies)) / 4.0;
+                    other += this["w_thin"] * Math.Max(0, PileQuality(pcs) - worst) * turnsLeft;
+                }
+            }
             // 回合結束還在手上會受傷的牌（Beckon、Toxic、Burn、Bad End…）：打掉它＝避免那份傷害（不能打的照常跳過）
             if (this["hand_hazard"] > 0 && c.HasTurnEndInHandEffect)
             {
