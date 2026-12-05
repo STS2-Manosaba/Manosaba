@@ -534,7 +534,8 @@ static class RunSim
                 }
             }
             tl?.Add($"  end HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState?.Energy} [{string.Join(",", player.Creature.Powers.Select(pw => pw.GetType().Name.Replace("Power", "") + pw.Amount))}] | pot {string.Join(",", player.Potions.Select(pt => pt.GetType().Name))} | left {string.Join(",", (player.PlayerCombatState?.Hand.Cards ?? []).Select(c => c.GetType().Name + (c.CanPlay(out _, out _) ? "" : "!") + ":" + (c.EnergyCost.CostsX ? -1 : c.EnergyCost.GetResolved())))}");
-            if (Trace) Console.WriteLine($"    end T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} powers [{string.Join(", ", player.Creature.Powers.Select(pw => pw.GetType().Name + " " + pw.Amount))}] dead={player.Creature.IsDead}");
+            if (Trace) Console.WriteLine($"    end T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} powers [{string.Join(", ", player.Creature.Powers.Select(pw => pw.GetType().Name + " " + pw.Amount))}] dead={player.Creature.IsDead}"
+                + (player.PlayerCombatState?.OrbQueue is { } oq && oq.Orbs.Count > 0 ? $" orbs {oq.Orbs.Count}/{oq.Capacity} [{string.Join(",", oq.Orbs.Select(o => o.GetType().Name.Replace("PaintOrb", "")))}]" : ""));
             if (!CombatManager.Instance.IsInProgress || player.Creature.IsDead) break;
             if (player.PlayerCombatState?.Phase == PlayerTurnPhase.Play) PlayerCmd.EndTurn(player, canBackOut: false);
         }

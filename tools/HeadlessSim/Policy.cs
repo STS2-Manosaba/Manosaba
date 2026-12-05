@@ -101,7 +101,8 @@ sealed class Policy
         ["choose_play"] = (1.0, 0, 1),          // combat choose-a-card screens (skills): pick by play value in the current situation
         ["w_skill_card"] = (0.0, 0, 8),         // 給予技能按鈕的能力牌（首回合價值，隨回合遞減）
         ["use_skills"] = (1.0, 0, 1),           // 角色技能按鈕（Ema／Coco／Sherry／Hanna）冷卻好就發動
-        ["noah_conflict"] = (1.0, 0, 2),        // Noah: SpaceOut (8-color win) conflicts with Zuma (RBY only, triple clears) and blood-art orbs
+        ["spaceout_evoke"] = (0, 0, 2),         // Noah: while SpaceOut is on, penalize evoking paint orbs (losing colors; never break a full 8-color set)
+        ["noah_conflict"] = (1.0, 0, 2),       // Noah: SpaceOut (8-color win) conflicts with Zuma (RBY only, triple clears) and blood-art orbs
         ["zuma_gap"] = (1.0, 0, 1),             // Noah: choose PaletteGap insert gap by expected Zuma chain (else always last)
         ["w_zuma"] = (1.0, 0, 3),               // Noah: weight of Zuma chain value
         ["dark_sight"] = (1.0, 0, 1),           // Nanoka DarkSight: no attack damage this turn (played last)
@@ -1002,6 +1003,7 @@ sealed class Policy
                 other += this["w_zuma"] * 0.3 * NoahRules.BestGap(player, Math.Max(1, (int)Var(c, "Repeat"))).value;
             if (this["zuma_gap"] > 0 && c.GetType().Name == "Zuma" && !NoahRules.HasZuma(player)) other += this["w_zuma"] * 1.5;
             other += this["noah_conflict"] * NoahRules.PlayConflict(c, player);
+            if (this["spaceout_evoke"] > 0) other -= this["spaceout_evoke"] * NoahRules.SpaceOutEvokeLoss(c, player);
             // 嫌疑（SusPower）：超過 10 層（櫻羽艾瑪? 存活時 20 層）後每回合塞一張不能打的 Bad End，回合結束在手上受 5 傷害。
             // 越過門檻的那張牌承擔之後數回合的傷害；門檻下每層小代價（越接近門檻越貴）
             if (this["sus_rule"] > 0 && Var(c, "SusPower") + Var(c, "Sus") is var sg && sg > 0)

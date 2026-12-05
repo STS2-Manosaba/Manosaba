@@ -88,6 +88,19 @@ static class NoahRules
         return 0;
     }
 
+    /// <summary>放空生效時，激發顏料球的牌（OrbEvokeType Front/All）會減少顏色種類；已湊滿 8 色（回合結束即勝利）時幾乎不打。回傳損失（≥0）。</summary>
+    public static double SpaceOutEvokeLoss(CardModel c, Player player)
+    {
+        if (c.OrbEvokeType == MegaCrit.Sts2.Core.Entities.Cards.OrbEvokeType.None) return 0;
+        if (!player.Creature.Powers.Any(pw => pw.GetType().Name == "SpaceOutPower")) return 0;
+        var orbs = player.PlayerCombatState?.OrbQueue?.Orbs.Select(o => o.GetType().Name).ToList();
+        if (orbs == null || orbs.Count == 0) return 0;
+        static int Distinct(IEnumerable<string> q) => q.Where(o => o.EndsWith("PaintOrb")).Distinct().Count();
+        int before = Distinct(orbs);
+        int after = c.OrbEvokeType == MegaCrit.Sts2.Core.Entities.Cards.OrbEvokeType.All ? 0 : Distinct(orbs.Skip(1));
+        return (before >= 8 && after < 8 ? 20 : 0) + 1.5 * (before - after);
+    }
+
     public static bool HasZuma(Player player) => player.Creature.Powers.Any(pw => pw.GetType().Name == "ZumaPower" && pw.Amount > 0);
 
     /// <summary>插入後的期望激發價值（激發顆數 × 連鎖倍率），以及相鄰同色對數（為下次湊三顆鋪路）。</summary>
