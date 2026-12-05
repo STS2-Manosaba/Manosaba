@@ -42,5 +42,6 @@
  "book_turns": 999,
  "self_damage": 1,
  "temp_str_rule": 1.0,
- "next_energy": 1.0
+ "next_energy": 1.0,
+ "power_ctx": 1.0
 }

@@ -88,7 +88,8 @@ sealed class Policy
         ["combat_select_best"] = (0.7, 0, 1), // 戰鬥中選牌：>0.5 選高品質，否則選低品質
         ["pick_threshold"] = (0.85, 0.3, 1.6), // 獎勵卡最低品質
         ["deck_size_penalty"] = (0.012, 0, 0.05), // 牌組每多一張，門檻增加
-        ["next_energy"] = (0, 0, 1),             // next-turn energy cards do not raise this turn's energy budget
+        ["power_ctx"] = (0, 0, 1),               // skip LifeSentence without suspicion sources, Flux without stance cards
+        ["next_energy"] = (0, 0, 1),            // next-turn energy cards do not raise this turn's energy budget
         ["temp_str_rule"] = (0, 0, 2),          // HouseKeeping temp strength = this turn's attack hits only; AttractAttention never in single player
         ["w_thin"] = (0, 0, 3),                 // 從手牌消耗 1 張的牌：本場戰鬥壓縮牌組的價值（0 關閉）
         ["w_clue"] = (0.2, 0, 1),               // Sherry 疑點每層
@@ -793,7 +794,8 @@ sealed class Policy
     double drawW = double.NaN;
     double DrawWeight => double.IsNaN(drawW) ? this["w_draw"] : drawW;
 
-    static readonly HashSet<string> NextTurnEnergyCards = new() { "PicnicTime", "Prepare", "Dancing", "EnvironmentExplore", "NanokaSearch", "Persuasion", "WitchIslandCanFly" };
+    static readonly HashSet<string> StanceCards = new() { "StrikeChi", "StrikeJin", "StrikeTen", "MusouKen", "SeveringSpin" };
+    static readonly HashSet<string> NextTurnEnergyCards =new() { "PicnicTime", "Prepare", "Dancing", "EnvironmentExplore", "NanokaSearch", "Persuasion", "WitchIslandCanFly" };
     static readonly HashSet<string> ThinCards =new() { "RapierTrick", "PaperMaking", "CleanUp", "Cotton", "WhatDoYouMean" };
 
     static double PileQuality(PlayerCombatState pcs)
@@ -941,6 +943,15 @@ sealed class Policy
             }
             // 出風頭：只對隊友有益，自己受到的強化攻擊加倍 → 單人模式不打
             if (this["temp_str_rule"] > 0 && c.GetType().Name == "AttractAttention" && combat.Players.Count <= 1) continue;
+            // 情境能力：沒有觸發來源時不打（牢底坐穿要嫌疑、流轉要切換架式的牌）
+            if (this["power_ctx"] > 0)
+            {
+                var pile = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Where(k => k != c).ToList();
+                string cn2 = c.GetType().Name;
+                if (cn2 == "LifeSentence" && !player.Creature.Powers.Any(pw => pw.GetType().Name == "SusPower" && pw.Amount > 0)
+                    && !pile.Any(k => k.DynamicVars.ContainsKey("SusPower") || k.DynamicVars.ContainsKey("Sus"))) continue;
+                if (cn2 == "Flux" && !pile.Any(k => StanceCards.Contains(k.GetType().Name))) continue;
+            }
             bool aoeFx = false;
             var rule = CharacterRules.PlayBonus(c, player);
             other += rule.other;
