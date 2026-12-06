@@ -20,7 +20,7 @@ public class ThisIsFine : ShitoAlisaCardModel
     private const TargetType targetType = TargetType.Self;
     private const bool shouldShowInCardLibrary = true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(0, new PowerVar<ThisIsFinePower>(1m));
+    protected override IEnumerable<DynamicVar> CanonicalVars => Vars(new PowerVar<ThisIsFinePower>(1m));
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BurnPower>()];
 
     public ThisIsFine() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)

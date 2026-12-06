@@ -47,7 +47,6 @@
   "MANOSABA-LEG_IRONS.title": "腳鐐",
   "MANOSABA-LEG_IRONS.description": "戰鬥開始時，獲得與此遺物等級相同層數的[gold]火球環繞[/gold]。\nLv2：每獲得 1 層[gold]火球環繞[/gold]，獲得 [blue]5[/blue] 層[gold]魔女化[/gold]。\nLv4：回合結束時，回復等同於[gold]火球環繞[/gold]層數的生命。",
   "MANOSABA-LEG_IRONS.flavor": "為甚麼？為甚麼他們都不罵我？",
-  "MANOSABA-LEG_IRONS.selectionScreenPrompt": "選擇一張帶有燃燒的手牌。",
   "MANOSABA-RITUAL_SWORD.title": "儀式劍",
   "MANOSABA-RITUAL_SWORD.description": "擊殺[blue]{Enemies}[/blue]名敵人之後將轉化為[gold]染血儀式劍[/gold]。",
   "MANOSABA-RITUAL_SWORD.flavor": "一把裝飾精美的劍。此前放在了保險箱中。",

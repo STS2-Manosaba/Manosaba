@@ -20,7 +20,7 @@ public class BurnCap : ShitoAlisaCardModel
     private const TargetType targetType = TargetType.AnyEnemy;
     private const bool shouldShowInCardLibrary = true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(0, new PowerVar<BurnPower>(5m));
+    protected override IEnumerable<DynamicVar> CanonicalVars => Vars(new PowerVar<BurnPower>(5m));
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BurnPower>(), HoverTipFactory.FromPower<FireballSwarmPower>()];
 
     public BurnCap() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)

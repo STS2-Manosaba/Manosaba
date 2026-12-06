@@ -20,7 +20,7 @@ public class Scorching : ShitoAlisaCardModel
     private const TargetType targetType = TargetType.Self;
     private const bool shouldShowInCardLibrary = true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(0, new PowerVar<ScorchingPower>(1m));
+    protected override IEnumerable<DynamicVar> CanonicalVars => Vars(new PowerVar<ScorchingPower>(1m));
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BurnPower>(), HoverTipFactory.FromPower<FireballSwarmPower>()];
 
     public Scorching() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)

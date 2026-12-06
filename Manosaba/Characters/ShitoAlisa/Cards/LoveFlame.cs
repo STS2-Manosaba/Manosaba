@@ -21,7 +21,7 @@ public sealed class LoveFlame : ShitoAlisaCardModel
 
     protected override bool IsPlayable => base.IsPlayable && Owner.Creature.GetPowerAmount<FireballSwarmPower>() >= 2m;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(0, new EnergyVar(1));
+    protected override IEnumerable<DynamicVar> CanonicalVars => Vars(new EnergyVar(1));
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<FireballSwarmPower>(), EnergyHoverTip];
 
     public LoveFlame() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)

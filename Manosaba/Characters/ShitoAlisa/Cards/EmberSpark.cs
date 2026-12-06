@@ -1,16 +1,12 @@
-using System.Linq;
 using BaseLib.Utils;
 using manosaba.Characters.ShitoAlisa;
-using Manosaba.Characters.Common.Overrides;
+using Manosaba.Characters.ShitoAlisa.Powers;
 using Manosaba.Extensions;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Manosaba.Characters.ShitoAlisa.Cards;
@@ -24,14 +20,12 @@ public class EmberSpark : ShitoAlisaCardModel
     private const TargetType targetType = TargetType.Self;
     private const bool shouldShowInCardLibrary = true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-        WithCombust(0, new BlockVar(5m, ValueProp.Move), new DynamicVar("CombustStacks", 3m));
+    public override bool GainsBlock => true;
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-    [
-        HoverTipFactory.FromKeyword(ManosabaKeywords.Combust),
-        HoverTipFactory.FromKeyword(ManosabaKeywords.CombustIgnite),
-    ];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        Vars(new BlockVar(5m, ValueProp.Move), new PowerVar<FireballSwarmPower>(1m));
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<FireballSwarmPower>()];
 
     public EmberSpark() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
     {
@@ -40,20 +34,11 @@ public class EmberSpark : ShitoAlisaCardModel
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
-
-        int picks = IsUpgraded ? 2 : 1;
-        var prefs = new CardSelectorPrefs(new LocString("cards", "MANOSABA-EMBER_SPARK.selectionScreenPrompt"), picks);
-        IEnumerable<CardModel> selected = await CardSelectCmd.FromHand(
-            choiceContext,
-            Owner,
-            prefs,
-            c => ShitoCombustOperations.CanAttachCombust(c),
-            this);
-        foreach (CardModel card in selected.Distinct())
-            ShitoCombustOperations.AttachCombust(card, (int)DynamicVars["CombustStacks"].BaseValue);
+        await CommonActions.Apply<FireballSwarmPower>(choiceContext, Owner.Creature, this, DynamicVars["FireballSwarmPower"].BaseValue);
     }
 
     protected override void OnUpgrade()
     {
+        DynamicVars.Block.UpgradeValueBy(3m);
     }
 }

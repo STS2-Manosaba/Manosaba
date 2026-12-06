@@ -1,16 +1,11 @@
-using System.Linq;
 using BaseLib.Utils;
 using manosaba.Characters.ShitoAlisa;
-using Manosaba.Characters.Common.Overrides;
 using Manosaba.Characters.Common.Powers;
+using Manosaba.Characters.ShitoAlisa.Powers;
 using Manosaba.Extensions;
-using MegaCrit.Sts2.Core.CardSelection;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace Manosaba.Characters.ShitoAlisa.Cards;
@@ -24,14 +19,12 @@ public class FireOnFire : ShitoAlisaCardModel
     private const TargetType targetType = TargetType.AnyEnemy;
     private const bool shouldShowInCardLibrary = true;
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [ManosabaKeywords.CombustIgnite];
-
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(0, new PowerVar<BurnPower>(9m));
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        Vars(new PowerVar<BurnPower>(9m), new PowerVar<BlazingPower>(1m));
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromPower<BurnPower>(),
-        HoverTipFactory.FromKeyword(ManosabaKeywords.Combust),
-        HoverTipFactory.FromKeyword(ManosabaKeywords.CombustIgnite),
+        HoverTipFactory.FromPower<BlazingPower>(),
     ];
 
     public FireOnFire() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
@@ -41,22 +34,9 @@ public class FireOnFire : ShitoAlisaCardModel
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
-        if (!cardPlay.Target.HasPower<BurnPower>())
-            return;
-
-        await CommonActions.Apply<BurnPower>(choiceContext, cardPlay.Target, this, DynamicVars["BurnPower"].BaseValue);
-
-        var prefs = new CardSelectorPrefs(new LocString("cards", "MANOSABA-LIGHTER.selectionScreenPrompt"), 1);
-        CardModel? handCard = (await CardSelectCmd.FromHand(
-            choiceContext,
-            Owner,
-            prefs,
-            c => ShitoCombustOperations.HasActiveCombust(c),
-            this)).FirstOrDefault();
-        if (handCard == null)
-            return;
-
-        await ShitoCombustOperations.ApplyIgniteToCard(choiceContext, handCard, 1m);
+        if (cardPlay.Target.HasPower<BurnPower>())
+            await CommonActions.Apply<BurnPower>(choiceContext, cardPlay.Target, this, DynamicVars["BurnPower"].BaseValue);
+        await CommonActions.Apply<BlazingPower>(choiceContext, Owner.Creature, this, DynamicVars["BlazingPower"].BaseValue);
     }
 
     protected override void OnUpgrade()

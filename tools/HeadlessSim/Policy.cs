@@ -104,6 +104,9 @@ sealed class Policy
         ["w_livestream"] = (0.05, 0, 2),        // Coco Live Stream Mode per stack
         ["fireball_rule"] = (1.0, 0, 1),        // Alisa 火球環繞吸收格擋後的傷害（每層 3 點）
         ["fireball_cost"] = (1.0, 0, 2),        // 每消耗 1 層火球的代價
+        ["w_blazing"] = (0.4, 0, 2),            // Alisa Blazing: value per stack per expected Fireball Swarm absorption
+        ["gen_burst"] = (1.0, 0, 1),            // Alisa RestrictionRelease: count its 8 zero-cost Fireballs as this turn's damage (lethal checks see it)
+        ["gen_burst_hand"] = (0.5, 0, 2),       // cost per quality of the other hand cards it exhausts
         ["ignite_pick"] = (1.0, 0, 1),          // 點火：選倒數最小的燃燒牌
         ["sus_rule"] = (1.0, 0, 2),             // Ema 等：嫌疑超過門檻後每回合 Bad End 傷害的代價
         ["choose_play"] = (1.0, 0, 1),          // combat choose-a-card screens (skills): pick by play value in the current situation
@@ -1094,6 +1097,15 @@ sealed class Policy
                 }
                 else other += this["w_power"] * Math.Max(0, 1 - this["power_decay"] * (turn - 1));
             }
+            // Alisa Blazing: each stack retaliates (Burn, Final Countdown, Blast) on every Fireball Swarm absorption;
+            // expected absorptions = current swarm stacks + swarm likely gained over the remaining turns
+            if (this["w_blazing"] > 0 && Var(c, "BlazingPower") is var blz && blz > 0)
+            {
+                remTurns ??= RemainingTurns(player, pcs, enemies);
+                double swarmNow = player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "FireballSwarmPower")?.Amount ?? 0;
+                double absorbs = Math.Min(swarmNow + 0.5 * Math.Max(0, remTurns.Value - 1), 6);
+                other += this["w_blazing"] * blz * absorbs;
+            }
             double mk = Var(c, "MajokaPower");
             if (majoka < 100 && majoka + mk >= 100) other += this["w_majoka_cross"];
             // 魔法卡（MajokaPower.mahouCardsMap）效果隨 min(魔女化/100, 1) 放大：層數不足且牌組還有魔女化來源時延後
@@ -1102,6 +1114,20 @@ sealed class Policy
                 && pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => k != c && Var(k, "MajokaPower") > 0))
                 other -= this["w_mahou_hold"] * (1 - majoka / 100.0);
             PlayValue(c, player, combat, turn, 0, out var tgt);
+            // Alisa RestrictionRelease: exhausts the hand and adds 8 zero-cost Fireballs -> treat their total damage as a
+            // single-target damage pool (the set planner spreads it and counts kills), minus the value of the exhausted hand
+            if (this["gen_burst"] > 0 && c.GetType().Name == "RestrictionRelease" && dmg <= 0)
+            {
+                var fb = c.HoverTips.OfType<MegaCrit.Sts2.Core.HoverTips.CardHoverTip>().Select(t => t.Card).FirstOrDefault(k => k.GetType().Name == "Fireball");
+                if (fb != null)
+                {
+                    double fbStr = player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "StrengthPower")?.Amount ?? 0;
+                    dmg = 8 * Math.Max(0, Var(fb, "Damage") + fbStr);
+                    other -= GenValue(c, player);
+                    other -= this["gen_burst_hand"] * pcs.Hand.Cards.Where(k => k != c && k.Type is not (CardType.Status or CardType.Curse))
+                        .Sum(k => Math.Max(0, CardValues.Quality(k)));
+                }
+            }
             // 人工製品（ArtifactPower）：抵消下一次負面狀態 → 對有人工製品的目標，易傷／虛弱／減力量／持續傷害只剩「拔掉一層」的小價值
             double artiShare = 0;
             if (this["artifact_rule"] > 0 && c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies)

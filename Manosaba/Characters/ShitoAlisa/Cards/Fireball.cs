@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using BaseLib.Utils;
 using manosaba.Characters.ShitoAlisa;
 using Manosaba.Extensions;
+using Manosaba.Characters.ShitoAlisa.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -32,7 +33,9 @@ public sealed class Fireball : ShitoAlisaCardModel
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        WithCombust(0, new DamageVar(5m, ValueProp.Move));
+        Vars(new DamageVar(5m, ValueProp.Move), new PowerVar<BlazingPower>(1m));
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BlazingPower>()];
 
     public override TargetType TargetType => IsUpgraded ? TargetType.AllEnemies : TargetType.AnyEnemy;
 
@@ -62,5 +65,6 @@ public sealed class Fireball : ShitoAlisaCardModel
                 .Execute(choiceContext);
         }
 
+        await CommonActions.Apply<BlazingPower>(choiceContext, Owner.Creature, this, DynamicVars["BlazingPower"].BaseValue);
     }
 }

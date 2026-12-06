@@ -20,7 +20,7 @@ public class StrikeShitoAlisa : ShitoAlisaCardModel
     private const TargetType targetType = TargetType.AnyEnemy;
     private const bool shouldShowInCardLibrary = true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(0, new DamageVar(6, ValueProp.Move));
+    protected override IEnumerable<DynamicVar> CanonicalVars => Vars(new DamageVar(6, ValueProp.Move));
 
     public StrikeShitoAlisa() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
     {

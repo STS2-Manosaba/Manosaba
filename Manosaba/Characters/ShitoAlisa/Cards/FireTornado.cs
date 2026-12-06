@@ -28,7 +28,7 @@ public sealed class FireTornado : ShitoAlisaCardModel
     private const bool shouldShowInCardLibrary = true;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        WithCombust(0, new DamageVar(3m, ValueProp.Move));
+        Vars(new DamageVar(3m, ValueProp.Move));
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BurnPower>()];
 

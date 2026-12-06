@@ -39,7 +39,7 @@ public class YouAreWeakEma : ShitoAlisaCardModel
     private const bool shouldShowInCardLibrary = true;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        WithCombust(0, new CalculationBaseVar(5m), new ExtraDamageVar(3m), new WeakEmaCalculatedDamageVar());
+        Vars(new CalculationBaseVar(5m), new ExtraDamageVar(3m), new WeakEmaCalculatedDamageVar());
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<FireballSwarmPower>()];
 
     public YouAreWeakEma() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)

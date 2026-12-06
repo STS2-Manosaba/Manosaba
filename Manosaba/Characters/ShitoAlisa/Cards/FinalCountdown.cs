@@ -23,7 +23,7 @@ public sealed class FinalCountdown : ShitoAlisaCardModel
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [ManosabaKeywords.Unique];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(0, new DamageVar(20m, ValueProp.Unpowered), new PowerVar<FinalCountdownPower>(20m));
+    protected override IEnumerable<DynamicVar> CanonicalVars => Vars(new DamageVar(20m, ValueProp.Unpowered), new PowerVar<FinalCountdownPower>(20m));
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<FinalCountdownPower>()];
 
     public FinalCountdown() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)

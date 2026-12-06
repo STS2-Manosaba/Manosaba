@@ -31,7 +31,7 @@ public sealed class LetHeartBurn : ShitoAlisaCardModel
         HoverTipFactory.FromCard<DyingMessage>(true),
     ];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(0);
+    protected override IEnumerable<DynamicVar> CanonicalVars => Vars();
 
     public LetHeartBurn() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
     {

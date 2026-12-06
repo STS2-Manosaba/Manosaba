@@ -28,7 +28,7 @@ public sealed class FireJudgementCourt : ShitoAlisaCardModel
     public override IEnumerable<CardKeyword> CanonicalKeywords => [ManosabaKeywords.Mahou, CardKeyword.Eternal, CardKeyword.Exhaust];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        WithCombust(0,
+        Vars(
             new PowerVar<BurnPower>(10m),
             new CalculationBaseVar(0m),
             new CalculationExtraVar(3m),

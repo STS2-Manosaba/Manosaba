@@ -21,7 +21,7 @@ public class ScaldingTouch : ShitoAlisaCardModel
     private const bool shouldShowInCardLibrary = true;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        WithCombust(0, new PowerVar<ScaldingTouchPower>(1m), new PowerVar<MajokaPower>(5m));
+        Vars(new PowerVar<ScaldingTouchPower>(1m), new PowerVar<MajokaPower>(5m));
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BurnPower>(), HoverTipFactory.FromPower<MajokaPower>()];
 
     public ScaldingTouch() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)

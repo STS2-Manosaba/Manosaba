@@ -3011,318 +3011,6 @@
   "n": 132,
   "used": 0.184
  },
- "ShitoAlisa|Alibi": {
-  "gap": -0.004,
-  "se": 0.118,
-  "n": 132,
-  "used": -0.0
- },
- "ShitoAlisa|Boulders": {
-  "gap": 0.52,
-  "se": 0.125,
-  "n": 132,
-  "used": 0.492
- },
- "ShitoAlisa|Bullseye": {
-  "gap": 0.334,
-  "se": 0.104,
-  "n": 132,
-  "used": 0.305
- },
- "ShitoAlisa|BurnCap": {
-  "gap": 0.307,
-  "se": 0.109,
-  "n": 132,
-  "used": 0.272
- },
- "ShitoAlisa|ConcentratedFire": {
-  "gap": 0.398,
-  "se": 0.124,
-  "n": 132,
-  "used": 0.363
- },
- "ShitoAlisa|CounterViolence": {
-  "gap": 0.392,
-  "se": 0.115,
-  "n": 132,
-  "used": 0.361
- },
- "ShitoAlisa|Counterargument": {
-  "gap": 0.333,
-  "se": 0.152,
-  "n": 132,
-  "used": 0.276
- },
- "ShitoAlisa|CulpritVerdict": {
-  "gap": -0.003,
-  "se": 0.145,
-  "n": 132,
-  "used": -0.0
- },
- "ShitoAlisa|DeathPendulum": {
-  "gap": 0.589,
-  "se": 0.152,
-  "n": 132,
-  "used": 0.552
- },
- "ShitoAlisa|DisasterGirl": {
-  "gap": 0.243,
-  "se": 0.077,
-  "n": 132,
-  "used": 0.221
- },
- "ShitoAlisa|Dissolve": {
-  "gap": 0.196,
-  "se": 0.087,
-  "n": 132,
-  "used": 0.164
- },
- "ShitoAlisa|Electrocution": {
-  "gap": 0.429,
-  "se": 0.127,
-  "n": 132,
-  "used": 0.395
- },
- "ShitoAlisa|FinalCountdown": {
-  "gap": 0.0,
-  "se": 0.0,
-  "n": 132,
-  "used": 0.0
- },
- "ShitoAlisa|FireJudgementCourt": {
-  "gap": 0.409,
-  "se": 0.143,
-  "n": 132,
-  "used": 0.364
- },
- "ShitoAlisa|FireOnFire": {
-  "gap": 0.237,
-  "se": 0.132,
-  "n": 132,
-  "used": 0.182
- },
- "ShitoAlisa|FireSword": {
-  "gap": 0.234,
-  "se": 0.08,
-  "n": 132,
-  "used": 0.209
- },
- "ShitoAlisa|FireTornado": {
-  "gap": 0.612,
-  "se": 0.144,
-  "n": 132,
-  "used": 0.58
- },
- "ShitoAlisa|Flaming": {
-  "gap": 0.261,
-  "se": 0.093,
-  "n": 132,
-  "used": 0.231
- },
- "ShitoAlisa|ForgeSpear": {
-  "gap": 0.051,
-  "se": 0.138,
-  "n": 132,
-  "used": 0.006
- },
- "ShitoAlisa|FortuneTelling": {
-  "gap": -0.067,
-  "se": 0.152,
-  "n": 132,
-  "used": -0.011
- },
- "ShitoAlisa|FutureOfPotions": {
-  "gap": 0.597,
-  "se": 0.157,
-  "n": 132,
-  "used": 0.559
- },
- "ShitoAlisa|Gallows": {
-  "gap": 0.524,
-  "se": 0.175,
-  "n": 132,
-  "used": 0.471
- },
- "ShitoAlisa|Guillotine": {
-  "gap": 0.173,
-  "se": 0.103,
-  "n": 132,
-  "used": 0.128
- },
- "ShitoAlisa|GuiltConclusive": {
-  "gap": -0.146,
-  "se": 0.084,
-  "n": 132,
-  "used": -0.11
- },
- "ShitoAlisa|Hotpot": {
-  "gap": 0.409,
-  "se": 0.151,
-  "n": 132,
-  "used": 0.36
- },
- "ShitoAlisa|HouseKeeping": {
-  "gap": -0.086,
-  "se": 0.068,
-  "n": 132,
-  "used": -0.053
- },
- "ShitoAlisa|Immolation": {
-  "gap": 0.305,
-  "se": 0.078,
-  "n": 132,
-  "used": 0.286
- },
- "ShitoAlisa|IronMaiden": {
-  "gap": 0.357,
-  "se": 0.106,
-  "n": 132,
-  "used": 0.329
- },
- "ShitoAlisa|LoveFlame": {
-  "gap": 0.097,
-  "se": 0.09,
-  "n": 132,
-  "used": 0.052
- },
- "ShitoAlisa|MagicianRed": {
-  "gap": 0.088,
-  "se": 0.063,
-  "n": 132,
-  "used": 0.058
- },
- "ShitoAlisa|OpeningStatement": {
-  "gap": 0.065,
-  "se": 0.042,
-  "n": 132,
-  "used": 0.046
- },
- "ShitoAlisa|PicnicTime": {
-  "gap": 0.295,
-  "se": 0.144,
-  "n": 132,
-  "used": 0.238
- },
- "ShitoAlisa|PiercingDeathSpear": {
-  "gap": 0.504,
-  "se": 0.141,
-  "n": 132,
-  "used": 0.468
- },
- "ShitoAlisa|Prepare": {
-  "gap": 0.11,
-  "se": 0.057,
-  "n": 132,
-  "used": 0.087
- },
- "ShitoAlisa|Prison": {
-  "gap": 0.268,
-  "se": 0.113,
-  "n": 132,
-  "used": 0.228
- },
- "ShitoAlisa|RawTellOwk": {
-  "gap": -0.051,
-  "se": 0.143,
-  "n": 132,
-  "used": -0.006
- },
- "ShitoAlisa|RestrictionRelease": {
-  "gap": 0.012,
-  "se": 0.017,
-  "n": 132,
-  "used": 0.004
- },
- "ShitoAlisa|ScaldingTouch": {
-  "gap": 0.197,
-  "se": 0.077,
-  "n": 132,
-  "used": 0.171
- },
- "ShitoAlisa|Scorching": {
-  "gap": 1.622,
-  "se": 0.221,
-  "n": 132,
-  "used": 1.593
- },
- "ShitoAlisa|SimpleSpear": {
-  "gap": 0.486,
-  "se": 0.101,
-  "n": 132,
-  "used": 0.466
- },
- "ShitoAlisa|SleepingPill": {
-  "gap": 0.079,
-  "se": 0.125,
-  "n": 132,
-  "used": 0.022
- },
- "ShitoAlisa|SnakeFire": {
-  "gap": 0.079,
-  "se": 0.067,
-  "n": 132,
-  "used": 0.046
- },
- "ShitoAlisa|SpreadBurn": {
-  "gap": 0.097,
-  "se": 0.069,
-  "n": 132,
-  "used": 0.064
- },
- "ShitoAlisa|Suicide": {
-  "gap": -0.004,
-  "se": 0.004,
-  "n": 132,
-  "used": -0.003
- },
- "ShitoAlisa|SweepUp": {
-  "gap": -0.135,
-  "se": 0.181,
-  "n": 132,
-  "used": -0.049
- },
- "ShitoAlisa|ThisIsFine": {
-  "gap": 0.555,
-  "se": 0.115,
-  "n": 132,
-  "used": 0.532
- },
- "ShitoAlisa|Wall": {
-  "gap": 0.257,
-  "se": 0.104,
-  "n": 132,
-  "used": 0.221
- },
- "ShitoAlisa|WardenCommand": {
-  "gap": 0.459,
-  "se": 0.179,
-  "n": 132,
-  "used": 0.398
- },
- "ShitoAlisa|WitchLanguageMastery": {
-  "gap": 0.322,
-  "se": 0.123,
-  "n": 132,
-  "used": 0.28
- },
- "ShitoAlisa|WorldVanquisher": {
-  "gap": 0.358,
-  "se": 0.176,
-  "n": 132,
-  "used": 0.289
- },
- "ShitoAlisa|YouAreWeakEma": {
-  "gap": 0.078,
-  "se": 0.057,
-  "n": 132,
-  "used": 0.051
- },
- "ShitoAlisa|YukiBackflip": {
-  "gap": 0.536,
-  "se": 0.12,
-  "n": 132,
-  "used": 0.511
- },
  "TachibanaSherry|Achuba": {
   "gap": 0.013,
   "se": 0.026,
@@ -4534,5 +4222,317 @@
   "se": 0.109,
   "n": 132,
   "used": 0.393
+ },
+ "ShitoAlisa|Alibi": {
+  "gap": -0.037,
+  "se": 0.079,
+  "n": 132,
+  "used": -0.007
+ },
+ "ShitoAlisa|Boulders": {
+  "gap": 0.273,
+  "se": 0.118,
+  "n": 132,
+  "used": 0.23
+ },
+ "ShitoAlisa|Bullseye": {
+  "gap": -0.029,
+  "se": 0.1,
+  "n": 132,
+  "used": -0.002
+ },
+ "ShitoAlisa|BurnCap": {
+  "gap": 0.179,
+  "se": 0.069,
+  "n": 132,
+  "used": 0.156
+ },
+ "ShitoAlisa|ConcentratedFire": {
+  "gap": 0.196,
+  "se": 0.116,
+  "n": 132,
+  "used": 0.146
+ },
+ "ShitoAlisa|CounterViolence": {
+  "gap": 0.352,
+  "se": 0.131,
+  "n": 132,
+  "used": 0.309
+ },
+ "ShitoAlisa|Counterargument": {
+  "gap": 0.21,
+  "se": 0.144,
+  "n": 132,
+  "used": 0.143
+ },
+ "ShitoAlisa|CulpritVerdict": {
+  "gap": -0.262,
+  "se": 0.16,
+  "n": 132,
+  "used": -0.192
+ },
+ "ShitoAlisa|DeathPendulum": {
+  "gap": 0.282,
+  "se": 0.089,
+  "n": 132,
+  "used": 0.256
+ },
+ "ShitoAlisa|DisasterGirl": {
+  "gap": 0.194,
+  "se": 0.087,
+  "n": 132,
+  "used": 0.162
+ },
+ "ShitoAlisa|Dissolve": {
+  "gap": 0.083,
+  "se": 0.099,
+  "n": 132,
+  "used": 0.034
+ },
+ "ShitoAlisa|Electrocution": {
+  "gap": 0.38,
+  "se": 0.158,
+  "n": 132,
+  "used": 0.324
+ },
+ "ShitoAlisa|FinalCountdown": {
+  "gap": 0.0,
+  "se": 0.0,
+  "n": 132,
+  "used": 0.0
+ },
+ "ShitoAlisa|FireJudgementCourt": {
+  "gap": 0.397,
+  "se": 0.114,
+  "n": 132,
+  "used": 0.367
+ },
+ "ShitoAlisa|FireOnFire": {
+  "gap": 0.041,
+  "se": 0.025,
+  "n": 132,
+  "used": 0.03
+ },
+ "ShitoAlisa|FireSword": {
+  "gap": 0.024,
+  "se": 0.051,
+  "n": 132,
+  "used": 0.004
+ },
+ "ShitoAlisa|FireTornado": {
+  "gap": 0.404,
+  "se": 0.112,
+  "n": 132,
+  "used": 0.376
+ },
+ "ShitoAlisa|Flaming": {
+  "gap": 0.162,
+  "se": 0.086,
+  "n": 132,
+  "used": 0.126
+ },
+ "ShitoAlisa|ForgeSpear": {
+  "gap": 0.075,
+  "se": 0.086,
+  "n": 132,
+  "used": 0.032
+ },
+ "ShitoAlisa|FortuneTelling": {
+  "gap": -0.158,
+  "se": 0.132,
+  "n": 132,
+  "used": -0.093
+ },
+ "ShitoAlisa|FutureOfPotions": {
+  "gap": 0.199,
+  "se": 0.138,
+  "n": 132,
+  "used": 0.134
+ },
+ "ShitoAlisa|Gallows": {
+  "gap": 0.447,
+  "se": 0.155,
+  "n": 132,
+  "used": 0.399
+ },
+ "ShitoAlisa|Guillotine": {
+  "gap": 0.068,
+  "se": 0.117,
+  "n": 132,
+  "used": 0.017
+ },
+ "ShitoAlisa|GuiltConclusive": {
+  "gap": -0.015,
+  "se": 0.01,
+  "n": 132,
+  "used": -0.01
+ },
+ "ShitoAlisa|Hotpot": {
+  "gap": 0.329,
+  "se": 0.126,
+  "n": 132,
+  "used": 0.286
+ },
+ "ShitoAlisa|HouseKeeping": {
+  "gap": -0.009,
+  "se": 0.047,
+  "n": 132,
+  "used": -0.0
+ },
+ "ShitoAlisa|Immolation": {
+  "gap": 0.187,
+  "se": 0.088,
+  "n": 132,
+  "used": 0.154
+ },
+ "ShitoAlisa|IronMaiden": {
+  "gap": 0.075,
+  "se": 0.087,
+  "n": 132,
+  "used": 0.032
+ },
+ "ShitoAlisa|LoveFlame": {
+  "gap": 0.022,
+  "se": 0.07,
+  "n": 132,
+  "used": 0.002
+ },
+ "ShitoAlisa|MagicianRed": {
+  "gap": 0.089,
+  "se": 0.064,
+  "n": 132,
+  "used": 0.058
+ },
+ "ShitoAlisa|OpeningStatement": {
+  "gap": 0.058,
+  "se": 0.048,
+  "n": 132,
+  "used": 0.034
+ },
+ "ShitoAlisa|PicnicTime": {
+  "gap": 0.017,
+  "se": 0.147,
+  "n": 132,
+  "used": 0.0
+ },
+ "ShitoAlisa|PiercingDeathSpear": {
+  "gap": 0.241,
+  "se": 0.129,
+  "n": 132,
+  "used": 0.187
+ },
+ "ShitoAlisa|Prepare": {
+  "gap": 0.114,
+  "se": 0.073,
+  "n": 132,
+  "used": 0.08
+ },
+ "ShitoAlisa|Prison": {
+  "gap": 0.196,
+  "se": 0.111,
+  "n": 132,
+  "used": 0.149
+ },
+ "ShitoAlisa|RawTellOwk": {
+  "gap": -0.212,
+  "se": 0.114,
+  "n": 132,
+  "used": -0.164
+ },
+ "ShitoAlisa|RestrictionRelease": {
+  "gap": -0.026,
+  "se": 0.055,
+  "n": 132,
+  "used": -0.005
+ },
+ "ShitoAlisa|ScaldingTouch": {
+  "gap": 0.027,
+  "se": 0.022,
+  "n": 132,
+  "used": 0.016
+ },
+ "ShitoAlisa|Scorching": {
+  "gap": 0.854,
+  "se": 0.127,
+  "n": 132,
+  "used": 0.836
+ },
+ "ShitoAlisa|SimpleSpear": {
+  "gap": 0.381,
+  "se": 0.096,
+  "n": 132,
+  "used": 0.358
+ },
+ "ShitoAlisa|SleepingPill": {
+  "gap": 0.079,
+  "se": 0.103,
+  "n": 132,
+  "used": 0.029
+ },
+ "ShitoAlisa|SnakeFire": {
+  "gap": 0.301,
+  "se": 0.106,
+  "n": 132,
+  "used": 0.268
+ },
+ "ShitoAlisa|SpreadBurn": {
+  "gap": 0.044,
+  "se": 0.044,
+  "n": 132,
+  "used": 0.022
+ },
+ "ShitoAlisa|Suicide": {
+  "gap": -0.007,
+  "se": 0.007,
+  "n": 132,
+  "used": -0.004
+ },
+ "ShitoAlisa|SweepUp": {
+  "gap": 0.124,
+  "se": 0.138,
+  "n": 132,
+  "used": 0.055
+ },
+ "ShitoAlisa|ThisIsFine": {
+  "gap": 0.502,
+  "se": 0.114,
+  "n": 132,
+  "used": 0.477
+ },
+ "ShitoAlisa|Wall": {
+  "gap": 0.259,
+  "se": 0.122,
+  "n": 132,
+  "used": 0.211
+ },
+ "ShitoAlisa|WardenCommand": {
+  "gap": 0.089,
+  "se": 0.148,
+  "n": 132,
+  "used": 0.023
+ },
+ "ShitoAlisa|WitchLanguageMastery": {
+  "gap": 0.381,
+  "se": 0.102,
+  "n": 132,
+  "used": 0.355
+ },
+ "ShitoAlisa|WorldVanquisher": {
+  "gap": 0.278,
+  "se": 0.163,
+  "n": 132,
+  "used": 0.207
+ },
+ "ShitoAlisa|YouAreWeakEma": {
+  "gap": 0.113,
+  "se": 0.091,
+  "n": 132,
+  "used": 0.068
+ },
+ "ShitoAlisa|YukiBackflip": {
+  "gap": 0.274,
+  "se": 0.102,
+  "n": 132,
+  "used": 0.241
  }
 }

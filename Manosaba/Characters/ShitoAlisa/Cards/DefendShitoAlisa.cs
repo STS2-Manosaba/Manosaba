@@ -21,7 +21,7 @@ public class DefendShitoAlisa : ShitoAlisaCardModel
     private const TargetType targetType = TargetType.Self;
     private const bool shouldShowInCardLibrary = true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(0, new BlockVar(5, ValueProp.Move));
+    protected override IEnumerable<DynamicVar> CanonicalVars => Vars(new BlockVar(5, ValueProp.Move));
 
     public DefendShitoAlisa() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
     {

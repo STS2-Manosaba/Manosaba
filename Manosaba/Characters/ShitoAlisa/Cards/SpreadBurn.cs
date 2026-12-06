@@ -21,7 +21,7 @@ public class SpreadBurn : ShitoAlisaCardModel
     private const TargetType targetType = TargetType.AnyEnemy;
     private const bool shouldShowInCardLibrary = true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(0, new DynamicVar("FireballGainPerSpread", 1m));
+    protected override IEnumerable<DynamicVar> CanonicalVars => Vars(new DynamicVar("FireballGainPerSpread", 1m));
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BurnPower>(), HoverTipFactory.FromPower<FireballSwarmPower>()];
 
     public SpreadBurn() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)

@@ -25,7 +25,7 @@ public sealed class MagicianRed : ShitoAlisaCardModel
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(0, new DamageVar(20m, ValueProp.Move));
+    protected override IEnumerable<DynamicVar> CanonicalVars => Vars(new DamageVar(20m, ValueProp.Move));
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromKeyword(CardKeyword.Exhaust),

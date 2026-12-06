@@ -19,7 +19,7 @@ namespace Manosaba.Characters.ShitoAlisa.Cards;
 [Pool(typeof(ShitoAlisaCardPool))]
 public sealed class RestrictionRelease : ShitoAlisaCardModel
 {
-    private const int energyCost = 5;
+    private const int energyCost = 3;
     private const CardType type = CardType.Skill;
     private const CardRarity rarity = CardRarity.Rare;
     private const TargetType targetType = TargetType.Self;
@@ -27,15 +27,15 @@ public sealed class RestrictionRelease : ShitoAlisaCardModel
 
     private const int FireballsGranted = 8;
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [ManosabaKeywords.Combust, CardKeyword.Exhaust];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(3);
+    protected override IEnumerable<DynamicVar> CanonicalVars => Vars();
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromCard<Fireball>(),
         HoverTipFactory.FromPower<FireballSwarmPower>(),
-        HoverTipFactory.FromKeyword(ManosabaKeywords.Combust),
+        HoverTipFactory.FromPower<BlazingPower>(),
     ];
 
     public RestrictionRelease() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)

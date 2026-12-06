@@ -21,7 +21,7 @@ public class FireSword : ShitoAlisaCardModel
     private const TargetType targetType = TargetType.AnyEnemy;
     private const bool shouldShowInCardLibrary = true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(0, new DamageVar(6, ValueProp.Move), new PowerVar<BurnPower>(5m));
+    protected override IEnumerable<DynamicVar> CanonicalVars => Vars(new DamageVar(6, ValueProp.Move), new PowerVar<BurnPower>(5m));
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BurnPower>()];
 
     public FireSword() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)

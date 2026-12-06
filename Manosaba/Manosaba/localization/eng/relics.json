@@ -50,7 +50,6 @@
   "MANOSABA-LEG_IRONS.title": "Leg Irons",
   "MANOSABA-LEG_IRONS.description": "At the start of each combat, gain [gold]Fireball Swarm[/gold] equal to this relic's level.\nLv2: whenever you gain 1 [gold]Fireball Swarm[/gold], gain [blue]5[/blue] [gold]Majoka[/gold].\nLv4: at end of turn, heal HP equal to your [gold]Fireball Swarm[/gold] stacks.",
   "MANOSABA-LEG_IRONS.flavor": "A spark never truly dies; it waits for the next breath.",
-  "MANOSABA-LEG_IRONS.selectionScreenPrompt": "Choose a hand card with [gold]Combust[/gold].",
   "MANOSABA-RITUAL_SWORD.title": "Ritual Sword",
   "MANOSABA-RITUAL_SWORD.description": "Transforms into [gold]Bloodied Ritual Sword[/gold] after you slay [blue]{Enemies}[/blue] enemy units.",
   "MANOSABA-RITUAL_SWORD.flavor": "An ornately decorated blade. It had been kept in a safe.",

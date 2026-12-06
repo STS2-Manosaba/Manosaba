@@ -47,7 +47,6 @@
   "MANOSABA-LEG_IRONS.title": "脚镣",
   "MANOSABA-LEG_IRONS.description": "战斗开始时，获得与此遗物等级相同层数的[gold]火球环绕[/gold]。\nLv2：每获得 1 层[gold]火球环绕[/gold]，获得 [blue]5[/blue] 层[gold]魔女化[/gold]。\nLv4：回合结束时，回复等同於[gold]火球环绕[/gold]层数的生命。",
   "MANOSABA-LEG_IRONS.flavor": "为甚麽？为甚麽他们都不骂我？",
-  "MANOSABA-LEG_IRONS.selectionScreenPrompt": "选择一张带有燃烧的手牌。",
   "MANOSABA-RITUAL_SWORD.title": "仪式剑",
   "MANOSABA-RITUAL_SWORD.description": "击杀[blue]{Enemies}[/blue]名敌人之後将变化为[gold]染血仪式剑[/gold]。",
   "MANOSABA-RITUAL_SWORD.flavor": "一把装饰精美的剑。此前放在了保险箱中。",

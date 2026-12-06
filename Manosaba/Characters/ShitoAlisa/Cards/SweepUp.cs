@@ -19,7 +19,7 @@ public sealed class SweepUp : ShitoAlisaCardModel
     private const TargetType targetType = TargetType.Self;
     private const bool shouldShowInCardLibrary = true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(0, new CardsVar(2));
+    protected override IEnumerable<DynamicVar> CanonicalVars => Vars(new CardsVar(2));
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<FireballSwarmPower>()];
 
     public SweepUp() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)

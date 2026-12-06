@@ -108,6 +108,8 @@ public sealed class FireballSwarmPower : PathCustomPowerModel
         {
             Flash();
             Creature ownerRef = Owner;
+            // Blazing reacts after the hit resolves (this hook cannot await).
+            BlazingPower.NoteAbsorbed(ownerRef, dealer, orbsNeeded);
             SetAmount(Amount - orbsNeeded, silent: true);
             if (ShouldRemoveDueToAmount())
             {

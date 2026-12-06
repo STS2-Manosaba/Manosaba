@@ -56,12 +56,13 @@ public sealed class FinalCountdownPower : PathCustomPowerModel
         }
     }
 
-    public static async Task ReduceFromCombust(Creature owner, CardModel? cardSource)
+    /// <summary>Each Blazing retaliation lowers the countdown by 1.</summary>
+    public static async Task ReduceFromBlazing(Creature owner)
     {
         FinalCountdownPower? power = owner.GetPower<FinalCountdownPower>();
         if (power == null || power.Amount <= 0m || IsCombatOverOrEnding(ManosabaCombatCompat.From(owner)))
             return;
-        await CommonActions.Apply<FinalCountdownPower>(new ThrowingPlayerChoiceContext(), owner, cardSource, -1m, silent: true);
+        await CommonActions.Apply<FinalCountdownPower>(new ThrowingPlayerChoiceContext(), owner, null, -1m, silent: true);
     }
 
     private static bool IsCombatOverOrEnding(ICombatState? combatState)

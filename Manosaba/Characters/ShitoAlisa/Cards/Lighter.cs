@@ -1,17 +1,12 @@
-using System.Linq;
 using BaseLib.Utils;
 using manosaba.Characters.ShitoAlisa;
-using Manosaba.Characters.Common.Overrides;
 using Manosaba.Characters.Common.Powers;
+using Manosaba.Characters.ShitoAlisa.Powers;
 using Manosaba.Extensions;
-using MegaCrit.Sts2.Core.CardSelection;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 
 namespace Manosaba.Characters.ShitoAlisa.Cards;
 
@@ -24,15 +19,13 @@ public class Lighter : ShitoAlisaCardModel
     private const TargetType targetType = TargetType.AnyEnemy;
     private const bool shouldShowInCardLibrary = true;
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [ManosabaKeywords.CombustIgnite];
-
-    protected override IEnumerable<DynamicVar> CanonicalVars => WithCombust(0, new PowerVar<BurnPower>(3m));
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        Vars(new PowerVar<BurnPower>(3m), new PowerVar<BlazingPower>(1m));
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromPower<BurnPower>(),
-        HoverTipFactory.FromKeyword(ManosabaKeywords.Combust),
-        HoverTipFactory.FromKeyword(ManosabaKeywords.CombustIgnite),
+        HoverTipFactory.FromPower<BlazingPower>(),
     ];
 
     public Lighter() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
@@ -43,18 +36,7 @@ public class Lighter : ShitoAlisaCardModel
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
         await CommonActions.Apply<BurnPower>(choiceContext, cardPlay.Target, this, DynamicVars["BurnPower"].BaseValue);
-
-        var prefs = new CardSelectorPrefs(new LocString("cards", "MANOSABA-LIGHTER.selectionScreenPrompt"), 1);
-        CardModel? handCard = (await CardSelectCmd.FromHand(
-            choiceContext,
-            Owner,
-            prefs,
-            c => ShitoCombustOperations.HasActiveCombust(c),
-            this)).FirstOrDefault();
-        if (handCard == null)
-            return;
-
-        await ShitoCombustOperations.ApplyIgniteToCard(choiceContext, handCard, 1m);
+        await CommonActions.Apply<BlazingPower>(choiceContext, Owner.Creature, this, DynamicVars["BlazingPower"].BaseValue);
     }
 
     protected override void OnUpgrade()
