@@ -83,7 +83,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
         if ((Opt("--boss-fit") ?? Path.Combine(OutDir, "boss_fit.json")) is var bfp && File.Exists(bfp)) Policy.BossFit = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(bfp));
         if ((Opt("--synergy")?? Path.Combine(OutDir, "synergy.json")) is var syp && File.Exists(syp)) Policy.Synergy = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(syp));
         if (File.Exists(Path.Combine(OutDir, "pick_values.json"))) Policy.PickLearned = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(Path.Combine(OutDir, "pick_values.json")));
-        if (File.Exists(Path.Combine(OutDir, "late_values.json"))) Policy.LateValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(Path.Combine(OutDir, "late_values.json")));
+        if ((Opt("--late-values") ?? Path.Combine(OutDir, "late_values.json")) is var lvp && File.Exists(lvp)) Policy.LateValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(lvp));
         var charPol = Opt("--char-policy") ?? Path.Combine(OutDir, "policy_char.json");
         if (!args.Contains("--no-char-policy") && File.Exists(charPol))
             Policy.CharOverrides = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(charPol));
@@ -378,7 +378,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                         Console.WriteLine($"輸出：{lpath}");
                         continue;
                     }
-                    var path = Path.Combine(OutDir, (basicMode ? (Opt("--ctx-tag") is { } bt ? $"vgauntlet_{bt}_" : "bgauntlet_") : snapDir != null ? "dgauntlet_" : baseFilter == null ? "gauntlet_" : $"ctxgauntlet_{Opt("--ctx-tag") ?? baseFilter}{baseCount}_") + $"{c}_{shard[0]}of{shard[1]}.csv");
+                    var path = Path.Combine(OutDir, (Opt("--csv-prefix") ?? (basicMode ? (Opt("--ctx-tag") is { } bt ? $"vgauntlet_{bt}_" : "bgauntlet_") : snapDir != null ? "dgauntlet_" : baseFilter == null ? "gauntlet_" : $"ctxgauntlet_{Opt("--ctx-tag") ?? baseFilter}{baseCount}_")) + $"{c}_{shard[0]}of{shard[1]}.csv");   // --csv-prefix: own file name (parallel jobs)
                     using var w = new StreamWriter(path) { AutoFlush = true };
                     w.WriteLine("character,card,rarity,type,cost,seed,encounter,win,hp_loss,turns,base_win,base_hp_loss,base_turns");
                     var baseline = new Dictionary<string, List<(string enc, bool win, double hpLoss, int turns)>>();
