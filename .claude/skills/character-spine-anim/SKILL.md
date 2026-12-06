@@ -17,7 +17,7 @@ description: 把 Manosaba 角色的靜態立繪做成 Spine 骨架動畫（idle�
 
 有幾步 agent 無法自動完成，必須請開發者處理，並給出清楚的檔名和放置位置：
 1. **See-through 拆圖層**：在本機 GUI 執行，勾選左右分層，輸出 PSD 到 `tools/spine_anim/<char>/`。一般版命名為 `seethrough_output.psd`，魔女化版為 `seethrough_output_2M.psd`。
-2. **AI 生成姿勢圖**：出拳或攻擊姿勢、倒地姿勢。由 agent 提供提示詞（README 有範例），開發者生成後再用 See-through 拆成 `seethrough_punch*.psd`。倒地圖只需單張，由 agent 用 `flatten_pose.py` 去背。
+2. **AI 生成姿勢圖**：攻擊姿勢、倒地姿勢。攻擊動作要依角色設計（武器、手持道具、能力、個性），不要一律出拳。agent 先看該角色的一般版與魔女化立繪、卡牌與機制，再依 README「AI 生圖提示要點」寫出角色專屬提示詞，並附上要當參考圖的立繪路徑；新角色的提示詞補進 README「各角色提示詞」。開發者生成後再用 See-through 拆成 `seethrough_punch*.psd`（檔名沿用，不論實際動作）。倒地圖只需單張，由 agent 用 `flatten_pose.py` 去背。
 3. **進遊戲確認**：動畫手感、帽子與配件、魔女化切換、多人死亡時的畫面。每完成一輪就請開發者實測，並讀 `E:\slay_the_spire\log.txt`，確認有 `Spine body installed for <id>` 這行。
 
 ## 拆圖教學（交給開發者照做）

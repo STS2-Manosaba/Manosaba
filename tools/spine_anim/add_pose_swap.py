@@ -15,9 +15,10 @@ def world(px, py): return px - W / 2, (H - py) + dy
 
 HEAD = {'back hair','face','front hair','headwear','ears-l','ears-r','nose','mouth','eyebrow-l','eyebrow-r',
         'eyewhite-l','eyewhite-r','irides-l','irides-r','eyelash-l','eyelash-r'}
-ARM = {'handwear-l', 'objects'}   # See-through sometimes splits the fist off as 'objects'
+ARM_LAYER = os.environ.get('POSE_ARM', 'handwear-l')   # the extended arm's layer (side varies per pose art)
+ARM = {ARM_LAYER, 'objects'}   # See-through splits fists / held props (e.g. a fan) off as 'objects'
 neck = next(l for l in layers if l.name == 'neck').bbox
-arm = next(l for l in layers if l.name == 'handwear-l').bbox
+arm = next(l for l in layers if l.name == ARM_LAYER).bbox
 pivots = {'pose': (0.0, 0.0),
           'pose_head': world((neck[0] + neck[2]) / 2, neck[1] + 8),
           'pose_arm': world(arm[0] + 30, (arm[1] + arm[3]) / 2)}

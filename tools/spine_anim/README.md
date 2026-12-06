@@ -29,10 +29,32 @@
 `preview_psd.py` 可把 PSD 各層排成一張預覽圖。
 
 ## AI 生圖提示要點
-- 出拳：同一角色、同一服裝與帽子、同一視角，右拳向畫面右側直拳伸出，身體前傾，純白背景，全身入鏡。
-- 魔女化出拳：同上，改用魔女化服裝。
-- 倒地：同一角色側躺在地面，全身入鏡，純白背景。
+
+攻擊姿勢要依角色設計，不要每個角色都套「出拳」。寫提示詞前，agent 先看這些資料：
+- 立繪：`images/characters/<id>/` 的一般版與魔女化版，確認視角、服裝、配件和手上拿的東西。
+- 角色設定：卡牌名稱與效果（`localization/zht/cards.json`）和角色專屬機制，挑出最能代表角色的攻擊動作。
+
+每次交給開發者的提示詞都要包含：
+1. **參考圖**：附上對應的立繪原圖，以圖生圖或角色參考模式生成。
+2. **固定不變的部分**：同一角色、同一服裝、髮型、帽子與配件，同一視角與面向，全身入鏡，純白背景，畫面比例與原立繪相近。
+3. **角色化動作**：依角色武器、能力或個性描述攻擊姿勢，動作方向朝畫面右側（敵人方向），輪廓要和站姿明顯不同。
+4. **魔女化版**：同一動作，改用魔女化服裝與特徵。
+5. **倒地圖**：同一角色側躺或倒在地上，全身入鏡，純白背景；兩版共用一般版即可。
+
+注意事項：
 - 提示詞不要寫「no hat」之類會讓模型移除配件的字樣。
+- 拿著道具的手要寫明道具名稱與握法，避免模型把道具畫掉或換成別的東西。
+- 角色提示詞範例集中放在下方「各角色提示詞」，新角色做完後補上。
+
+### 各角色提示詞
+
+**Sherry（tachibana_sherry）**：直拳。
+- 攻擊：same character, same outfit and hat, same camera angle, right fist punching straight toward the right side of the frame, body leaning forward, full body, plain white background
+
+**Hanna（tono_hanna）**：側身、雙手在胸前持白色摺扇；以扇子指揮人偶、優雅揮扇攻擊，不出拳。
+- 攻擊：same character as the reference, same green gothic lolita dress with white roses, same bonnet with roses, same long twin tails, same side view facing right, she sweeps her white folding fan open and forward toward the right side of the frame with her right arm fully extended, elegant commanding pose, body leaning slightly forward, other hand near her chest, full body, plain white background
+- 魔女化攻擊：same pose as above, witch-form outfit from the reference (dark green dress with thorny vines and black and yellow roses, dark rose headdress), full body, plain white background
+- 倒地：same character, same outfit, collapsed lying on her side on the ground, fan dropped beside her, twin tails spread on the floor, full body, plain white background
 
 ## 已知陷阱
 - 骨架檔必須使用 `.spine-json` 副檔名。spine-godot 會把 `.json` 當成二進位 `.skel` 讀取。
