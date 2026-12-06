@@ -1157,7 +1157,7 @@
   "MANOSABA-PRESENT_EVIDENCE.description": "[gold]裁判[/gold]。從[gold]魔女圖鑑[/gold]中選擇一張卡牌並自動打出，之後返回圖鑑。{IfUpgraded:show:\n獲得 {ArgumentPower:diff()} 層[gold]議論[/gold]。}",
   "MANOSABA-PRESENT_EVIDENCE.selectionScreenPrompt": "選擇一張圖鑑中的卡牌自動打出。",
   "MANOSABA-SEARCH_SAKURABA_EMA.title": "搜查",
-  "MANOSABA-SEARCH_SAKURABA_EMA.description": "抽 {Cards:diff()} 張牌。獲得 1 張{IfUpgraded:show:升級過的隨機|隨機}[gold]證物卡[/gold]。",
+  "MANOSABA-SEARCH_SAKURABA_EMA.description": "獲得 {Block:diff()} 點[gold]格擋[/gold]。抽 {Cards:diff()} 張牌。獲得 1 張{IfUpgraded:show:升級過的隨機|隨機}[gold]證物卡[/gold]。",
   "MANOSABA-HIROS_PEN.title": "希羅的鋼筆",
   "MANOSABA-HIROS_PEN.description": "抽 {Cards:diff()} 張牌。獲得 {VigorPower:diff()} 層[gold]活力[/gold]。每回合最多打出 {PlaysPerTurn} 次。",
   "MANOSABA-FLOP.title": "假摔",

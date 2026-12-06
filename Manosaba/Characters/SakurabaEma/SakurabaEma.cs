@@ -23,11 +23,11 @@ public class SakurabaEma : PlaceholderCharacterModel
         ModelDb.Card<StrikeSakurabaEma>(),
         ModelDb.Card<StrikeSakurabaEma>(),
         ModelDb.Card<StrikeSakurabaEma>(),
+        ModelDb.Card<StrikeSakurabaEma>(),
         ModelDb.Card<DefendSakurabaEma>(),
         ModelDb.Card<DefendSakurabaEma>(),
         ModelDb.Card<DefendSakurabaEma>(),
         ModelDb.Card<TraumaSakurabaEma>(),
-        ModelDb.Card<SearchSakurabaEma>(),
         ModelDb.Card<SearchSakurabaEma>(),
         ModelDb.Card<PresentEvidence>(),
     ];

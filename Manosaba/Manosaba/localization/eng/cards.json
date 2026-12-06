@@ -1103,7 +1103,7 @@
   "MANOSABA-PRESENT_EVIDENCE.description": "[gold]Trial[/gold]. Choose a card from the [gold]Witch Encyclopedia[/gold] and automatically play it, then return it to the encyclopedia.{IfUpgraded:show:\nGain {ArgumentPower:diff()} [gold]Argument[/gold].}",
   "MANOSABA-PRESENT_EVIDENCE.selectionScreenPrompt": "Choose a card from the encyclopedia to automatically play.",
   "MANOSABA-SEARCH_SAKURABA_EMA.title": "Search",
-  "MANOSABA-SEARCH_SAKURABA_EMA.description": "Draw {Cards:diff()} card(s). Gain 1 {IfUpgraded:show:upgraded random|random} [gold]Evidence Card[/gold].",
+  "MANOSABA-SEARCH_SAKURABA_EMA.description": "Gain {Block:diff()} [gold]Block[/gold]. Draw {Cards:diff()} card. Gain 1 {IfUpgraded:show:upgraded random|random} [gold]Evidence Card[/gold].",
   "MANOSABA-FEVER.title": "Fever",
   "MANOSABA-FEVER.description": "Gain {WeakPower:diff()} [gold]Weak[/gold].\nGain {MajokaPower:diff()} [gold]Majoka[/gold].",
   "MANOSABA-EVIDENCE_STRIKE.title": "Evidence Strike",

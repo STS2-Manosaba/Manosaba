@@ -1103,7 +1103,7 @@
   "MANOSABA-PRESENT_EVIDENCE.description": "[gold]재판[/gold]. [gold]마녀 도감[/gold]에서 카드 1장을 선택해 자동으로 사용한 뒤 도감으로 돌려보냅니다.{IfUpgraded:show:\n[gold]논거[/gold] {ArgumentPower:diff()}중첩을 얻습니다.}",
   "MANOSABA-PRESENT_EVIDENCE.selectionScreenPrompt": "도감에서 자동으로 사용할 카드를 선택하세요.",
   "MANOSABA-SEARCH_SAKURABA_EMA.title": "수색",
-  "MANOSABA-SEARCH_SAKURABA_EMA.description": "카드를 {Cards:diff()}장 뽑습니다. {IfUpgraded:show:강화된 무작위|무작위} [gold]증거품 카드[/gold] 1장을 얻습니다.",
+  "MANOSABA-SEARCH_SAKURABA_EMA.description": "[gold]방어도[/gold]를 {Block:diff()} 얻습니다. 카드를 {Cards:diff()}장 뽑습니다. {IfUpgraded:show:강화된 무작위|무작위} [gold]증거품 카드[/gold] 1장을 얻습니다.",
   "MANOSABA-FEVER.title": "발열",
   "MANOSABA-FEVER.description": "[gold]약화[/gold]를 {WeakPower:diff()} 얻습니다.\n[gold]마녀화[/gold]를 {MajokaPower:diff()} 얻습니다.",
   "MANOSABA-EVIDENCE_STRIKE.title": "증거물 타격",

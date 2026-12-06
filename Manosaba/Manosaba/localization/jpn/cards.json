@@ -1103,7 +1103,7 @@
   "MANOSABA-PRESENT_EVIDENCE.description": "[gold]裁判[/gold]。[gold]魔女図鑑[/gold]からカードを1枚選び、自動で使用した後、図鑑に戻す。{IfUpgraded:show:\n{ArgumentPower:diff()}層の[gold]論拠[/gold]を得る。}",
   "MANOSABA-PRESENT_EVIDENCE.selectionScreenPrompt": "図鑑から自動で使用するカードを1枚選ぶ。",
   "MANOSABA-SEARCH_SAKURABA_EMA.title": "捜査",
-  "MANOSABA-SEARCH_SAKURABA_EMA.description": "カードを{Cards:diff()}枚引く。{IfUpgraded:show:アップグレード済みのランダムな|ランダムな}[gold]証拠品カード[/gold]を1枚得る。",
+  "MANOSABA-SEARCH_SAKURABA_EMA.description": "{Block:diff()} [gold]ブロック[/gold]を得る。カードを{Cards:diff()}枚引く。{IfUpgraded:show:アップグレード済みのランダムな|ランダムな}[gold]証拠品カード[/gold]を1枚得る。",
   "MANOSABA-FEVER.title": "発熱",
   "MANOSABA-FEVER.description": "[gold]脱力[/gold]を {WeakPower:diff()} 層得る。\n[gold]魔女化[/gold]を {MajokaPower:diff()} 層得る。",
   "MANOSABA-EVIDENCE_STRIKE.title": "証物打撃",
