@@ -88,7 +88,8 @@ sealed class Policy
         ["combat_select_best"] = (0.7, 0, 1), // 戰鬥中選牌：>0.5 選高品質，否則選低品質
         ["pick_threshold"] = (0.85, 0.3, 1.6), // 獎勵卡最低品質
         ["deck_size_penalty"] = (0.012, 0, 0.05), // 牌組每多一張，門檻增加
-        ["gold_ctx"] = (0, 0, 1),                // Mago Temperance (gold at combat end) is not played while damage is unblocked
+        ["kd_curse"] = (0, 0, 1),                // Knowledge Demon curse choice: pick the lowest per-turn cost in HP
+        ["gold_ctx"] = (0, 0, 1),               // Mago Temperance (gold at combat end) is not played while damage is unblocked
         ["hallu_rule"] = (0, 0, 3),             // Nanoka HallucinationMagic: value stacking the best cards on top of the draw pile
         ["lovers_rule"] = (0, 0, 2),            // Mago TheLovers: value the lifesteal (future attack damage x pct, capped by missing HP)
         ["potion_select"] = (0, 0, 2),          // Meruru PotionSelect: value its lesser potions (block / temp strength / heal)
@@ -1689,6 +1690,34 @@ sealed class BotSelector : ICardSelector
             && list.FirstOrDefault(c => c.GetType().Name == "AnAnPuppet") is { } anan && Policy.IncomingDamage(Player, cs0) > 0)
             return Task.FromResult(new[] { anan }.Concat(list.Where(c => c != anan).OrderByDescending(CardValues.Quality)).Take(n).ToList().AsEnumerable());
         bool chooseScreen = SelectIntent.Method == "FromChooseACardScreen";
+        // 知識惡魔的知識詛咒（二選一，選了就套用）：依每回合代價（換算 HP）選最輕的
+        if (Context == Ctx.Combat && Policy["kd_curse"] > 0 && n == 1 && list.Count > 1
+            && list.All(c => c.GetType().Name is "Disintegration" or "MindRot" or "Sloth" or "WasteAway"))
+        {
+            double Cost(CardModel c) => c.GetType().Name switch
+            {
+                "Disintegration" => Policy.Var(c, "DisintegrationPower"),
+                "MindRot" => 5,
+                "Sloth" => SlothCost(),
+                "WasteAway" => 9,
+                _ => 0
+            };
+            // 每回合最多打 3 張：依牌組平均費用估每回合可打張數（0 費多的牌組代價大）
+            double SlothCost()
+            {
+                var pcsS = Player?.PlayerCombatState;
+                if (pcsS == null) return 4;
+                var allS = pcsS.Hand.Cards.Concat(pcsS.DrawPile.Cards).Concat(pcsS.DiscardPile.Cards)
+                    .Where(k => k.Type is not (CardType.Status or CardType.Curse)).ToList();
+                if (allS.Count == 0) return 4;
+                double avgCost = Math.Max(0.3, allS.Average(k => k.EnergyCost.CostsX ? 2 : Math.Max(0, k.EnergyCost.GetResolved())));
+                double plays = Math.Min(8, pcsS.MaxEnergy / avgCost);
+                return plays > 3 ? 2 + 4 * (plays - 3) : 2;
+            }
+            var best = list.OrderBy(Cost).First();
+            if (Policy.Trace) Console.WriteLine($"      [select] kd_curse [{string.Join(", ", list.Select(c => $"{c.GetType().Name} {Cost(c):F0}"))}] -> [{best.GetType().Name}]");
+            return Task.FromResult(new[] { best }.AsEnumerable());
+        }
         // Ema 出示證據／反駁：從魔女百科（非一般牌堆）選一張證據自動打出 → 也依打出價值選
         if (!chooseScreen && Policy["ema_present_play"] > 0 && SelectIntent.Method == "FromSimpleGrid" && list.Count > 1
             && list.All(c => c.Pile == null || c.Pile.Type is not (PileType.Hand or PileType.Draw or PileType.Discard or PileType.Exhaust or PileType.Deck or PileType.Play)))
