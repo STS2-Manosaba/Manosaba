@@ -9,7 +9,7 @@
 #        powershell -File tools/card_balance/apply.ps1 -Character <Char> [-Values <pick values json>]   (no check run: rebuild web data;
 #        pick values are merged only when -Values is given; play effects are relearned only for -Cards)
 # Keep this file ASCII.
-param([string]$Tag = "", [string]$Character = "", [string]$Values = "", [string]$Cards = "", [switch]$SkipWeb, [int]$LearnRuns = 60)
+param([string]$Tag = "", [string]$Character = "", [string]$Values = "", [string]$Cards = "", [switch]$SkipWeb, [int]$LearnRuns = 60, [string]$Bin = "CB")
 $ErrorActionPreference = "Stop"
 if ($Tag) {
     $run = Join-Path $PSScriptRoot "runs\$Tag"
@@ -42,7 +42,7 @@ if ($Values) {
     python -c "import json,sys; a=json.load(open(r'$sim\output\card_sim_values.json',encoding='utf-8')); b=json.load(open(r'$Values',encoding='utf-8')); a['$ch']=b['$ch']; json.dump(a,open(r'$sim\output\card_sim_values.json','w',encoding='utf-8'),ensure_ascii=False,indent=1); print('merged',len(b['$ch']),'values')" | ForEach-Object { Log $_ }
 } else { Log "2/4 pick values: skipped (no -Values)" }
 
-$bin = "bin/CB/net9.0"
+$bin = "bin/$Bin/net9.0"   # -Bin: HeadlessSim build to use (pass a fresh one so the current bot rules apply)
 Set-Location $sim
 if (-not $Cards) { Log "3/4 play effects: skipped (no -Cards)" } else {
 Log "3/4 play effects for: $Cards"
