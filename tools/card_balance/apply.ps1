@@ -55,6 +55,8 @@ for f in glob.glob(r'output\effects\*.json'):
     if k: json.dump(d,open(f,'w',encoding='utf-8'))
 print('removed',n,'stale effect entries')" | ForEach-Object { Log $_ }
 & dotnet "$bin/HeadlessSim.dll" run $ch --runs $LearnRuns --seed 31000 --asc 10 --search 0 --policy output/policy.json --learn-effects | Select-Object -Last 1 | ForEach-Object { Log $_ }
+# merge output/effects into output/card_effects.json (embedded in the mod; rebuild the mod afterwards)
+python merge_effects.py | Select-Object -Last 1 | ForEach-Object { Log $_ }
 }
 
 if ($SkipWeb) { Log "skip web"; exit 0 }
