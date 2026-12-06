@@ -90,10 +90,10 @@ public sealed class ManosabaConfig : SimpleModConfig
     public static ManosabaFxPlayMode MagicToKillWitchEffectFrequency { get; set; } = ManosabaFxPlayMode.EveryTime;
 
     [ConfigHoverTip]
-    public static ManosabaFxPlayMode KillEmaVictoryBgmFrequency { get; set; } = ManosabaFxPlayMode.EveryTime;
+    public static ManosabaFxPlayMode AccUhEartsBgmFrequency { get; set; } = ManosabaFxPlayMode.EveryTime;
 
     [ConfigHoverTip]
-    public static ManosabaFxPlayMode DieVictoryBgmFrequency { get; set; } = ManosabaFxPlayMode.EveryTime;
+    public static ManosabaFxPlayMode DarimeBgmFrequency { get; set; } = ManosabaFxPlayMode.EveryTime;
 
     [ConfigSection("AutopilotSettings")]
     [ConfigHoverTip]

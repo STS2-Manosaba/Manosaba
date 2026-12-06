@@ -15,41 +15,26 @@ internal static class EmaSpecialVictoryPresentation
     private const string KillEmaBgm = "event:/Manosaba/audio/bgm/EmA\u00a0(-危-).mp3";
     private const string DieBgm = "event:/Manosaba/audio/bgm/bloom\u00a0(-Piano\u00a0version-).mp3";
     private const float BgmVolume = 0.8f;
-    private static readonly HashSet<string> MusicPlayedThisRun = [];
     private static readonly ConditionalWeakTable<ICombatState, HashSet<string>> MusicPlayedInCombat = new();
-
-    internal static void ResetForNewRun() => MusicPlayedThisRun.Clear();
 
     internal static Task PlayKillEma() => Play("kill_ema.tscn");
 
     internal static Task PlayDie() => Play("die.tscn", duckBgm: true);
 
     internal static void TryPlayKillEmaMusic(ICombatState combat) =>
-        TryPlayMusic(combat, KillEmaBgm, ManosabaConfig.KillEmaVictoryBgmFrequency);
+        TryPlayMusic(combat, KillEmaBgm);
 
     internal static void TryPlayDieMusic(ICombatState combat) =>
-        TryPlayMusic(combat, DieBgm, ManosabaConfig.DieVictoryBgmFrequency);
+        TryPlayMusic(combat, DieBgm);
 
-    private static void TryPlayMusic(ICombatState combat, string bgm, ManosabaFxPlayMode mode)
+    private static void TryPlayMusic(ICombatState combat, string bgm)
     {
         if (!TestMode.IsOff || NCombatRoom.Instance is not { } room || !room.IsInsideTree())
             return;
 
         HashSet<string> played = MusicPlayedInCombat.GetOrCreateValue(combat);
-        if (!played.Contains(bgm) && ClaimMusic(bgm, mode))
-        {
-            played.Add(bgm);
+        if (played.Add(bgm))
             SfxCmd.Play(bgm, BgmVolume);
-        }
-    }
-
-    private static bool ClaimMusic(string bgm, ManosabaFxPlayMode mode)
-    {
-        if (mode == ManosabaFxPlayMode.Never)
-            return false;
-
-        bool firstPlay = MusicPlayedThisRun.Add(bgm);
-        return mode == ManosabaFxPlayMode.EveryTime || firstPlay;
     }
 
     private static async Task Play(string sceneFile, bool duckBgm = false)

@@ -1,5 +1,4 @@
 using Godot;
-using Manosaba.Audio;
 using Manosaba.Config;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
@@ -11,15 +10,16 @@ public static class InterrogationStartPresentation
 {
     public const string ScenePath = "res://Manosaba/scenes/vfx/interrogation_start/interrogation_start.tscn";
     public const string BgmEvent = "event:/Manosaba/audio/bgm/rAwTell\u00a0Owk....mp3";
-    private static bool _musicPlayedThisRun;
+    private static bool _effectPlayedThisRun;
 
-    public static void ResetForNewRun() => _musicPlayedThisRun = false;
+    public static void ResetForNewRun() => _effectPlayedThisRun = false;
 
-    public static bool ClaimMusic(ManosabaFxPlayMode mode)
+    private static bool ClaimPlayback(ManosabaFxPlayMode mode)
     {
-        if (mode == ManosabaFxPlayMode.Never || (mode == ManosabaFxPlayMode.OncePerRun && _musicPlayedThisRun))
+        if (mode == ManosabaFxPlayMode.Never || (mode == ManosabaFxPlayMode.OncePerRun && _effectPlayedThisRun))
             return false;
-        _musicPlayedThisRun = true;
+
+        _effectPlayedThisRun = true;
         return true;
     }
 
@@ -28,9 +28,6 @@ public static class InterrogationStartPresentation
         if (!TestMode.IsOff || NCombatRoom.Instance is not { } room || !room.IsInsideTree())
             return;
 
-        if (ClaimMusic(ManosabaConfig.InterrogationStartMusicFrequency))
-            GodotSfxRouter.TryPlay(BgmEvent);
-
         PackedScene? scene = ResourceLoader.Load<PackedScene>(ScenePath);
         if (scene == null)
         {
@@ -38,7 +35,11 @@ public static class InterrogationStartPresentation
             return;
         }
 
+        if (!ClaimPlayback(ManosabaConfig.InterrogationStartMusicFrequency))
+            return;
+
         var effect = scene.Instantiate<CanvasLayer>();
+        SfxCmd.Play(BgmEvent, 1f);
         room.AddChild(effect);
         ulong started = Time.GetTicksMsec();
         try

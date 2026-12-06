@@ -1,9 +1,9 @@
 using Godot;
-using Manosaba.Audio;
 using Manosaba.Characters.Common.Commands;
 using Manosaba.Config;
 using manosaba.Characters.SakurabaEma.Cards;
 using manosaba.Characters.SakurabaEma.Powers;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.TestSupport;
@@ -19,9 +19,16 @@ public static class EmaTrialPresentation
         public string VoicePath => $"res://Manosaba/audio/SFX/ema/{CardName}.ogg";
     }
 
-    private static readonly HashSet<(ulong PlayerId, string Card)> PlayedThisRun = [];
+    private static bool _cutInPlayedThisRun;
+    private static bool _accUhEartsPlayedThisRun;
+    private static bool _darimePlayedThisRun;
 
-    public static void ResetForNewRun() => PlayedThisRun.Clear();
+    public static void ResetForNewRun()
+    {
+        _cutInPlayedThisRun = false;
+        _accUhEartsPlayedThisRun = false;
+        _darimePlayedThisRun = false;
+    }
 
     public static Cue? GetCue(CardModel card) => card switch
     {
@@ -46,13 +53,13 @@ public static class EmaTrialPresentation
         && (cue.CutIn == null || (EmaTrialCard.Progress(card) >= cue.RequiredProgress
             && !card.Owner.Creature.HasPower<SpecialMagicPower>()));
 
-    // One shared setting, with one allowance per card/player, not one allowance for all ten cards.
-    public static bool ClaimAudio(ulong playerId, string cardName, ManosabaFxPlayMode mode)
+    private static bool ClaimPlayback(ManosabaFxPlayMode mode, ref bool playedThisRun)
     {
-        if (mode == ManosabaFxPlayMode.Never)
+        if (mode == ManosabaFxPlayMode.Never || (mode == ManosabaFxPlayMode.OncePerRun && playedThisRun))
             return false;
-        bool first = PlayedThisRun.Add((playerId, cardName));
-        return mode != ManosabaFxPlayMode.OncePerRun || first;
+
+        playedThisRun = true;
+        return true;
     }
 
     public static async Task Play(CardModel card)
@@ -62,15 +69,21 @@ public static class EmaTrialPresentation
             || NCombatRoom.Instance is not { } room || !room.IsInsideTree())
             return;
 
-        bool audio = ClaimAudio(card.Owner.NetId, cue.CardName, ManosabaConfig.EmaWitchTrialAudioFrequency);
-        if (audio && cue.Bgm != null)
-            GodotSfxRouter.TryPlay(cue.Bgm);
-
-        if (cue.CutIn is { } variant)
+        if (cue.Bgm is { } bgm)
         {
-            await RefuteCutInCmd.Play(variant, cue.VoicePath, audio);
+            bool playBgm = card is AccUhEartsBase
+                ? ClaimPlayback(ManosabaConfig.AccUhEartsBgmFrequency, ref _accUhEartsPlayedThisRun)
+                : ClaimPlayback(ManosabaConfig.DarimeBgmFrequency, ref _darimePlayedThisRun);
+            if (playBgm)
+                SfxCmd.Play(bgm, 1f);
         }
-        else if (audio)
+
+        if (cue.CutIn is { } variant
+            && ClaimPlayback(ManosabaConfig.EmaWitchTrialAudioFrequency, ref _cutInPlayedThisRun))
+        {
+            await RefuteCutInCmd.Play(variant, cue.VoicePath);
+        }
+        else
         {
             var voice = new AudioStreamPlayer
             {

@@ -12,7 +12,7 @@ python Tools/ExtractInterrogationStart.py --bundle "E:/SteamLibrary/steamapps/co
 
 左右 `LibraContainer` 的 RotationConstraint 分別跟隨同側 `LibraRoot`，保留原作約 ±25 度的秤盤搖擺。所有節點的動畫取樣完成後再套用來源的全域轉角，確保來源位於目標之後時也能在同一影格正確跟隨，包含本體與發光圖層。驗證工具檢查兩側擺幅、來源轉角、子圖像繼承與非整格／反向取樣；加上 `-- --record` 可匯出 30 FPS 動態預覽影格。
 
-音樂為 `res://Manosaba/audio/bgm/rAwTell Owk....mp3`（檔名空格為 U+00A0）。模組配置「審 問 開 始」只控制這首 BGM，選項為每次／每場冒險一次／不播放，預設每次；每場冒險一次以共用場地計次，新冒險重置。入場畫面始終播放。音量及戰鬥結束、離場、放棄冒險後的音樂還原沿用現有 `GodotSfxRouter`。
+音樂為 `res://Manosaba/audio/bgm/rAwTell Owk....mp3`（檔名空格為 U+00A0）。模組配置「審 問 開 始」一起控制入場畫面與 BGM，可選每次、每場冒險一次或永不播放，預設每次。新冒險重置次數。音量及戰鬥結束、離場、放棄冒險後的音樂還原沿用現有 `GodotSfxRouter`。
 
 畫面附屬於戰鬥房間，完成或離開房間時自動清理。使用實際影格時間播放，不受出牌快速模式壓縮。無場地或測試模式下跳過音畫。
 

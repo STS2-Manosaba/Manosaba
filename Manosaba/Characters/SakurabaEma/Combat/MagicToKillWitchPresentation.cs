@@ -1,9 +1,9 @@
 using Godot;
-using Manosaba.Audio;
 using Manosaba.Characters.Common.Powers;
 using Manosaba.Compatibility;
 using Manosaba.Config;
 using manosaba.Characters.SakurabaEma.Cards;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.TestSupport;
@@ -14,20 +14,21 @@ public static class MagicToKillWitchPresentation
 {
     public const string ScenePath = "res://Manosaba/scenes/vfx/magic_to_kill_witch/magic_to_kill_witch.tscn";
     public const string BgmEvent = "event:/Manosaba/audio/bgm/EmA (-狂-).mp3";
-    private static readonly HashSet<ulong> PlayedThisRun = [];
+    private static bool _effectPlayedThisRun;
 
-    public static void ResetForNewRun() => PlayedThisRun.Clear();
+    public static void ResetForNewRun() => _effectPlayedThisRun = false;
 
     public static bool IsEligible(CardModel card) => card is MagicToKillTheWitch
         && card.Owner?.Character is SakurabaEma
         && card.Owner.Creature.GetPowerAmount<MajokaPower>() >= card.DynamicVars["MajokaThreshold"].IntValue;
 
-    public static bool ClaimPlayback(ulong playerId, ManosabaFxPlayMode mode)
+    private static bool ClaimPlayback(ManosabaFxPlayMode mode)
     {
-        if (mode == ManosabaFxPlayMode.Never)
+        if (mode == ManosabaFxPlayMode.Never || (mode == ManosabaFxPlayMode.OncePerRun && _effectPlayedThisRun))
             return false;
-        bool first = PlayedThisRun.Add(playerId);
-        return mode != ManosabaFxPlayMode.OncePerRun || first;
+
+        _effectPlayedThisRun = true;
+        return true;
     }
 
     public static async Task Play(CardModel card)
@@ -42,13 +43,13 @@ public static class MagicToKillWitchPresentation
             GD.PushWarning("[Manosaba] Magic to Kill the Witch scene is missing. Re-export Manosaba.pck.");
             return;
         }
-        if (!ClaimPlayback(card.Owner.NetId, ManosabaConfig.MagicToKillWitchEffectFrequency))
+        if (!ClaimPlayback(ManosabaConfig.MagicToKillWitchEffectFrequency))
             return;
 
         var effect = scene.Instantiate<CanvasLayer>();
         // Both start in the same action before any awaited delay. The router owns
         // music until combat ends; the room owns and cleans up the visual overlay.
-        GodotSfxRouter.TryPlay(BgmEvent);
+        SfxCmd.Play(BgmEvent, 1f);
         room.AddChild(effect);
         ulong started = Time.GetTicksMsec();
         try
