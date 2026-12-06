@@ -246,6 +246,7 @@ sealed class Policy
         ["self_poison"] = (0.0, 0, 1),          // 自身中毒打出後下回合會致死 → 不打；Miria 2×60 −0.83/0.00 → 關
         ["x_hits"] = (0.0, 0, 1),               // X 費攻擊段數 = 能量；13 角色 390 局 −0.64±0.46 → 關
         ["w_soft_threat"] = (1.0, 0, 3),        // 敵人非攻擊招式（塞狀態牌／減益／強化／召喚）換算威脅的權重，只影響擊殺與集火；固定牌組 52452 對 +0.0003±0.0006 中性保留
+        ["soft_turns"] = (0.0, 0, 1),           // scale soft threat by expected remaining turns ((T-1)/3, clamped 0.25..2)
         ["upg_fit"] = (0.0, 0, 3),             // 升級選擇的牌組搭配：牌組缺傷害／格擋時，升級增加的傷害／格擋加分；與升級差距合測 3×390 局平均 −0.45 → 關
         ["next_lethal"] = (0.0, 0, 50),        // 下回合致死風險扣分（下回合威脅 − 預期格擋 ≥ 剩餘生命）；8：固定牌組 52452 對 −0.0007±0.0009 → 關
         ["energy_carry"] = (0.5, 0, 2),        // 能量會保留時（冰淇淋／冰箱裡的能量），每點剩餘能量 × w_energy × 此值；1.0：冰淇淋 +0.0037、冰箱 −0.046；0.5：冰箱 −0.0008 → 0.5
@@ -1256,7 +1257,9 @@ sealed class Policy
         // 行動前的毒／灼燒／災厄傷害（無視格檔）：擊殺門檻 = 生命 − 該傷害 + 格檔；已足以致死者門檻為 0
         var preDot = enemies.Select(e => PreTurnDotAware ? PreTurnDamage(e) : 0).ToArray();
         // 非攻擊招式的長期代價（塞狀態牌、減益、強化、召喚）：影響擊殺價值與集火順序
-        var soft = enemies.Select(e => this["w_soft_threat"] > 0 ? this["w_soft_threat"] * SoftThreat(e) : 0).ToArray();
+        // soft_turns: long-term cost grows with how many turns the fight still lasts (status cards and debuffs keep hurting)
+        double softScale = this["soft_turns"] > 0 ? Math.Clamp((RemainingTurns(player, pcs, enemies) - 1) / 3.0, 0.25, 2.0) : 1.0;
+        var soft = enemies.Select(e => this["w_soft_threat"] > 0 ? this["w_soft_threat"] * softScale * SoftThreat(e) : 0).ToArray();
         // 兩回合前瞻：估計我方下回合輸出（全戰鬥牌堆的平均每張攻擊傷害 × 預期打出張數）
         double look = this["lookahead"];
         double nextDmg = 0, nextAttacks = 0, nextBlock = 0;
