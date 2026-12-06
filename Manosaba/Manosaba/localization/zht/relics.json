@@ -75,7 +75,7 @@
   "MANOSABA-LEG_IRONS_SAKURABA_EMA.title": "腿環",
   "MANOSABA-LEG_IRONS_SAKURABA_EMA.description": "回合開始時，獲得的[gold]魔女化[/gold]減為 50%。獲得[gold]搜查時間[/gold]。遺物每升 1 級，[gold]搜查時間[/gold]所需打出的牌減少 2 張。\nLv3：戰鬥中有[gold]審問開始[/gold]時，從[gold]反駁[/gold]、[gold]提問[/gold]、[gold]贊同[/gold]中選擇 1 張加入你的手牌。\nLv5：戰鬥中有[gold]審問開始[/gold]時，你每有 1 層[gold]罪證[/gold]，[gold]裁判[/gold]攻擊牌就額外造成 1 點傷害。",
   "MANOSABA-LEG_IRONS_SAKURABA_EMA.flavor": "櫻羽艾瑪......果然是魔女！",
-  "MANOSABA-YOU_DID_WELL.derivations": "6層：將1張cUrOi、1張shi-des加入手牌。\n8層：可選擇將本場戰鬥中所有牌附加消耗（優先執行）。\n12層：將1張sent-ky加入手牌。\n13層：取代8層效果，將本場戰鬥中所有牌轉化成去死+。",
+  "MANOSABA-YOU_DID_WELL.derivations": "6層：將1張cUrOi、1張shi-des加入手牌。\n8層：可選擇將本場戰鬥中所有牌附加消耗（優先執行）。\n12層：將1張sent-ky加入手牌。\n13層：取代8層效果，將你在本場戰鬥中位於[gold]魔女圖鑑[/gold]以外的所有可轉化卡牌轉化成[gold]去死+[/gold]。",
   "MANOSABA-YOU_DID_WELL.flavor": "你做得很好。",
   "MANOSABA-YOU_DID_WELL.title": "你做得很好",
   "MANOSABA-YOU_DID_WELL.derivationsTitle": "衍生行為",

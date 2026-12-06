@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using Godot;
+using Manosaba.Compatibility;
 using Manosaba.Config;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -129,7 +130,7 @@ public sealed partial class AutopilotController : Node
         // 戰鬥中全程由 bot 決定選牌（例如回合開始時遺物要求消耗一張手牌，發生在出牌階段之前）
         bool wantSelector = Active && CombatManager.Instance.IsInProgress;
         if (wantSelector && _combatSelector == null && AutopilotBrain.BasePolicy is { } bp)
-            _combatSelector = CardSelectCmd.PushSelector(new BotSelector(bp) { Player = player, Context = BotSelector.Ctx.Combat });
+            _combatSelector = GameApiCompat.PushSelector(player!, new BotSelector(bp) { Player = player, Context = BotSelector.Ctx.Combat });
         else if (!wantSelector && _combatSelector != null && !_busy)
         {
             _combatSelector.Dispose();
@@ -298,7 +299,7 @@ public sealed partial class AutopilotController : Node
 
         // 自己回合內出牌引發的選牌（例如「消耗一張手牌」）由 bot 直接決定；回合外與戰鬥後的選擇畫面另由畫面處理照常顯示
         var selector = new BotSelector(policy) { Player = player, Context = BotSelector.Ctx.Combat };
-        using (CardSelectCmd.PushSelector(selector))
+        using (GameApiCompat.PushSelector(player, selector))
         {
             // 角色技能（技能按鈕）：冷卻好就在出牌前發動
             if (policy["use_skills"] > 0 && CharacterSkills.Ready(player) is { } sk && CharacterSkills.TryUse(player))

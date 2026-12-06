@@ -18,6 +18,17 @@ namespace Manosaba.Compatibility;
 /// <summary>Reflection adapters for game APIs that moved or were renamed between main and beta.</summary>
 internal static class GameApiCompat
 {
+    // Cmd.TryWait is beta-only. Cmd.Wait can complete inline when visual waits are disabled.
+    internal static async Task<bool> TryWaitForVisual(float seconds)
+    {
+        Task wait = Cmd.Wait(seconds);
+        if (wait.IsCompletedSuccessfully)
+            return false;
+
+        await wait;
+        return true;
+    }
+
     private static readonly PropertyInfo? CardSelectorStackProperty =
         AccessTools.Property(typeof(RunManager), "CardSelectorStack");
     private static readonly MethodInfo? OldPushSelector =

@@ -28,7 +28,8 @@ public sealed class MagicToKillTheWitch : PathCustomCardModel
     }
     protected override IEnumerable<DynamicVar> CanonicalVars => [new WitchWeakVar(), new DynamicVar("MajokaThreshold", 100)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<WeakPower>(), HoverTipFactory.FromPower<MajokaPower>(), HoverTipFactory.FromPower<SpecialMagicPower>(), YouDidWell.DerivationTip];
+        [HoverTipFactory.FromPower<WeakPower>(), HoverTipFactory.FromPower<MajokaPower>(), HoverTipFactory.FromPower<SpecialMagicPower>(),
+            YouDidWell.DerivationTip, WitchEncyclopediaState.HoverTip];
     public MagicToKillTheWitch() : base(1, CardType.Power, CardRarity.Ancient, TargetType.Self, true) { }
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
@@ -58,7 +59,8 @@ public sealed class MagicToKillTheWitch : PathCustomCardModel
         {
             foreach (CardModel card in cards)
             {
-                if (card.Pile == null || !card.IsTransformable) continue;
+                if (card.Pile is not { } pile || pile.Type == WitchEncyclopediaState.PileType || !card.IsTransformable)
+                    continue;
                 var replacement = combat.CreateCard<DieSakurabaEma>(Owner);
                 CardCmd.Upgrade(replacement);
                 var result = await replacement.TransformFrom(card);

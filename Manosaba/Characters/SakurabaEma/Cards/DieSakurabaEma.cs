@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using HarmonyLib;
 using Manosaba.Characters.Common.Commands;
 using Manosaba.Characters.Common.Powers;
 using Manosaba.Extensions;
@@ -16,8 +17,10 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.TestSupport;
 using MegaCrit.Sts2.Core.ValueProps;
+using System.Reflection;
 
 namespace manosaba.Characters.SakurabaEma.Cards;
 
@@ -56,20 +59,45 @@ public sealed class DieSakurabaEma : PathCustomCardModel, Manosaba.Compatibility
         finally { _transformOriginal = null; }
     }
 
-    public override void AfterTransformedTo()
+    [HarmonyPatch]
+    private static class TransformVisualCompat
     {
-        base.AfterTransformedTo();
+        private static readonly MethodInfo? BetaCallback =
+            AccessTools.DeclaredMethod(typeof(CardModel), "AfterThisWasTransformedFrom", [typeof(CardModel)]);
+
+        private static MethodBase TargetMethod() =>
+            BetaCallback ?? AccessTools.DeclaredMethod(typeof(CardModel), "AfterTransformedTo", System.Type.EmptyTypes);
+
+        private static void Postfix(CardModel __instance)
+        {
+            if (__instance is DieSakurabaEma replacement)
+                replacement.RestoreTransformVisual(includePlayPile: BetaCallback != null);
+        }
+    }
+
+    private void RestoreTransformVisual(bool includePlayPile)
+    {
         if (_transformOriginal is not { } original || TestMode.IsOn || !LocalContext.IsMine(this)
-            || Pile is not { Type: PileType.Hand } handPile || NPlayerHand.Instance is not { } hand
-            || NCard.FindOnTable(original, PileType.Hand) != null)
+            || Pile is not { } pile)
             return;
 
         // Transform has already swapped the models. Its next step animates the original
         // node and binds it to this replacement. Restore a missing visual before that lookup.
-        int index = handPile.Cards.TakeWhile(c => c != this)
-            .Count(c => hand.GetCardHolder(c)?.GetParent() == hand.CardHolderContainer);
-        if (NCard.Create(original) is { } node)
-            hand.Add(node, index);
+        if (pile.Type == PileType.Hand && NPlayerHand.Instance is { } hand
+            && NCard.FindOnTable(original, PileType.Hand) == null && NCard.Create(original) is { } handNode)
+        {
+            int index = pile.Cards.TakeWhile(c => c != this)
+                .Count(c => hand.GetCardHolder(c)?.GetParent() == hand.CardHolderContainer);
+            hand.Add(handNode, index);
+        }
+        else if (includePlayPile && pile.Type == PileType.Play && NCombatRoom.Instance?.Ui is { } ui
+            && NCard.FindOnTable(original, PileType.Play) == null && NCard.Create(original) is { } playNode)
+        {
+            // The power-card fly animation can take the original out of the play container.
+            ui.AddToPlayContainer(playNode);
+            playNode.Position = PileType.Play.GetTargetPosition(playNode);
+            playNode.UpdateVisuals(PileType.Play, CardPreviewMode.Normal);
+        }
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

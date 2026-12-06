@@ -1,9 +1,9 @@
 using Godot;
 using Manosaba.Audio;
 using Manosaba.Characters.Common.Powers;
+using Manosaba.Compatibility;
 using Manosaba.Config;
 using manosaba.Characters.SakurabaEma.Cards;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.TestSupport;
@@ -56,7 +56,10 @@ public static class MagicToKillWitchPresentation
             while (GodotObject.IsInstanceValid(effect) && effect.IsInsideTree()
                 && GodotObject.IsInstanceValid(room) && room.IsInsideTree()
                 && Time.GetTicksMsec() - started < 14000)
-                await Cmd.Wait(0.05f);
+            {
+                if (!await GameApiCompat.TryWaitForVisual(0.05f))
+                    break;
+            }
         }
         finally
         {

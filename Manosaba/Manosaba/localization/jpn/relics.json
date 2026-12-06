@@ -78,7 +78,7 @@
   "MANOSABA-LEG_IRONS_SAKURABA_EMA.title": "太ももベルト",
   "MANOSABA-LEG_IRONS_SAKURABA_EMA.description": "ターン開始時に得る[gold]魔女化[/gold]が50%になる。[gold]捜査時間[/gold]を得る。Lv1からレリックのレベルが1上がるごとに、[gold]捜査時間[/gold]に必要なカードの使用枚数が2枚減る。\nLv3：[gold]尋問開始[/gold]が発動した時、[gold]反論[/gold]、[gold]質問[/gold]、[gold]同意[/gold]から1枚を選び、手札に加える。\nLv5：[gold]尋問開始[/gold]の間、自分の[gold]罪証[/gold]1層につき、自分の[gold]裁判[/gold]アタックが追加で1ダメージを与える。",
   "MANOSABA-LEG_IRONS_SAKURABA_EMA.flavor": "桜羽エマ……やっぱり魔女だった！",
-  "MANOSABA-YOU_DID_WELL.derivations": "6層：cUrOiとshi-desを1枚ずつ手札に加える。\n8層：この戦闘の全カードに廃棄を付与するか選択（最優先）。\n12層：sent-kyを1枚手札に加える。\n13層：8層効果の代わりに全戦闘カードを「死んで+」に変化。",
+  "MANOSABA-YOU_DID_WELL.derivations": "6層：cUrOiとshi-desを1枚ずつ手札に加える。\n8層：この戦闘の全カードに廃棄を付与するか選択（最優先）。\n12層：sent-kyを1枚手札に加える。\n13層：8層の効果の代わりに、この戦闘で[gold]魔女図鑑[/gold]の外にある自分の変化可能なカードをすべて[gold]死んで+[/gold]に変化させる。",
   "MANOSABA-YOU_DID_WELL.flavor": "よくできました。",
   "MANOSABA-YOU_DID_WELL.title": "よくできました",
   "MANOSABA-YOU_DID_WELL.derivationsTitle": "派生効果",

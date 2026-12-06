@@ -1,6 +1,6 @@
 using Godot;
+using Manosaba.Compatibility;
 using Manosaba.Config;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.TestSupport;
 
@@ -40,7 +40,10 @@ public static class RefuteCutInCmd
             while (GodotObject.IsInstanceValid(effect) && effect.IsInsideTree()
                 && GodotObject.IsInstanceValid(room) && room.IsInsideTree()
                 && Time.GetTicksMsec() - started < 6000)
-                await Cmd.Wait(0.05f);
+            {
+                if (!await GameApiCompat.TryWaitForVisual(0.05f))
+                    break;
+            }
         }
         finally
         {

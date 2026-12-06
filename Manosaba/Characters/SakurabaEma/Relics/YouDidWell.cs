@@ -2,6 +2,7 @@ using BaseLib.Utils;
 using Manosaba.Extensions;
 using Manosaba.Characters.Common.Powers;
 using manosaba.Characters.SakurabaEma.Cards;
+using manosaba.Characters.SakurabaEma.Combat;
 using manosaba.Characters.SakurabaEma.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Combat;
@@ -42,7 +43,8 @@ public sealed class YouDidWell : PathCustomRelicModel
         new LocString("relics", "MANOSABA-YOU_DID_WELL.derivationsTitle"),
         new LocString("relics", "MANOSABA-YOU_DID_WELL.derivations"));
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [DerivationTip, HoverTipFactory.FromPower<PureEmaPower>(), HoverTipFactory.FromPower<KindEmaPower>(), HoverTipFactory.FromPower<GoodChildEmaPower>()];
+        [DerivationTip, WitchEncyclopediaState.HoverTip, HoverTipFactory.FromPower<PureEmaPower>(),
+            HoverTipFactory.FromPower<KindEmaPower>(), HoverTipFactory.FromPower<GoodChildEmaPower>()];
 
     // Leg Ring is the sole listener for acquisition and kill/death stack gains.
     public static async Task Gain(Player player, bool onlyIfMissing = false)
