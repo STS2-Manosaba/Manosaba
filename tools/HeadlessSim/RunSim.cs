@@ -22,6 +22,8 @@ sealed class RoomLog
 {
     public int Act, Floor;
     public string Type = "", Detail = "";
+    /// <summary>Enemy HP left at combat end, as a fraction of their max HP (0 when all are dead).</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public double EnemyLeft;
     public int HpBefore, HpAfter, Turns;
     /// <summary>進房間時的牌組（"卡名[+]|稀有度"）與遺物（--room-snapshots 才記錄）；相鄰房間相減即可得知牌從哪個房間取得。</summary>
     public List<string>? Deck, Relics;
@@ -225,7 +227,8 @@ static class RunSim
                     if (run.CurrentRoom == room) run.PopCurrentRoom();
                 }
                 bool win = !player.Creature.IsDead && res.Errors == 0;
-                return (encId, win, win ? 1.0 - (double)player.Creature.CurrentHp / max : 1.0, log.Turns);
+                // --loss-depth: a loss scores 1 + enemy HP left (1..2), so fights the deck never wins still rank cards by damage dealt
+                return (encId, win, win ? 1.0 - (double)player.Creature.CurrentHp / max : LossDepth ? 1.0 + log.EnemyLeft : 1.0, log.Turns);
             }
             finally
             {
@@ -330,6 +333,7 @@ static class RunSim
 
     /// <summary>--upgraded：試煉加入的受測卡以升級版加入（量升級差距）。</summary>
     public static bool UpgradeExtra;
+    public static bool LossDepth;
 
     static readonly System.Globalization.CultureInfo Inv = System.Globalization.CultureInfo.InvariantCulture;
 
@@ -540,6 +544,11 @@ static class RunSim
             if (player.PlayerCombatState?.Phase == PlayerTurnPhase.Play) PlayerCmd.EndTurn(player, canBackOut: false);
         }
         log.Turns = turns;
+        {
+            var en = combat.Enemies.ToList();
+            double maxSum = en.Sum(e => (double)e.MaxHp);
+            log.EnemyLeft = maxSum > 0 ? en.Where(e => e.IsAlive).Sum(e => (double)e.CurrentHp) / maxSum : 0;
+        }
         if (turns >= 60 && CombatManager.Instance.IsInProgress) { player.Creature.SetCurrentHpInternal(0); log.Detail += " (stalemate)"; }
         if (player.Creature.IsDead) return;
         if (tl != null && room.RoomType != RoomType.Boss) log.TurnLog = null;
