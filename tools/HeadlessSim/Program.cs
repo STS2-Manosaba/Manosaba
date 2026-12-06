@@ -79,7 +79,8 @@ RunSim.UpgradeExtra = args.Contains("--upgraded");
         { int co = Array.IndexOf(args, "--cost-override"); if (co >= 0 && co + 1 < args.Length) CardVariants.InstallCosts(args[co + 1]); }
         var erFile = Path.Combine(OutDir, Opt("--elite-risk") ?? "elite_risk.json");
         if (!args.Contains("--no-elite-risk") && File.Exists(erFile)) RunSim.EliteRisk = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double[]>>(File.ReadAllText(erFile));
-        if ((Opt("--synergy") ?? Path.Combine(OutDir, "synergy.json")) is var syp && File.Exists(syp)) Policy.Synergy = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(syp));
+        if ((Opt("--boss-fit") ?? Path.Combine(OutDir, "boss_fit.json")) is var bfp && File.Exists(bfp)) Policy.BossFit = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(bfp));
+        if ((Opt("--synergy")?? Path.Combine(OutDir, "synergy.json")) is var syp && File.Exists(syp)) Policy.Synergy = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(syp));
         if (File.Exists(Path.Combine(OutDir, "pick_values.json"))) Policy.PickLearned = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(Path.Combine(OutDir, "pick_values.json")));
         if (File.Exists(Path.Combine(OutDir, "late_values.json"))) Policy.LateValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(Path.Combine(OutDir, "late_values.json")));
         var charPol = Opt("--char-policy") ?? Path.Combine(OutDir, "policy_char.json");

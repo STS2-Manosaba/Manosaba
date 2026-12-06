@@ -180,7 +180,8 @@ sealed class Policy
         ["pp_boss_death_base"] = (0.35, 0, 1),    // 本幕沒打菁英時的 Boss 死亡率（final2_a10 實測約 0.34）
 
         ["pp_boss_elite_decay"] = (0.5, 0, 1),    // 每打一場菁英，Boss 死亡率乘上此值
-        ["w_boss_prep"] = (0.5, 0, 3),            // Boss 備戰選卡加分上限（EncounterRules.BossPick）
+        ["w_boss_prep"] = (0.5, 0, 3),
+        ["w_boss_fit"] = (0, 0, 5),               // data-driven fit to this act's boss (boss_fit.json: card's win delta on the boss minus its average)           // Boss 備戰選卡加分上限（EncounterRules.BossPick）
 
         ["w_archetype"] = (0.6, 0, 3),           // 體系選卡加分上限（Archetype.Bonus 0..1 × 此值）
 
@@ -1479,6 +1480,8 @@ sealed class Policy
     public static Dictionary<string, Dictionary<string, double>>? PickLearned;
     /// <summary>學到的兩卡搭配（synergy.py）：角色 → "X|Y" → 品質單位；值 = X 與 Y 同在牌組時兩者的額外貢獻（已對稱、收縮）。</summary>
     public static Dictionary<string, Dictionary<string, double>>? Synergy;
+    /// <summary>"角色|BOSS_ID" → 卡名 → 本幕王適性（boss_fit.json，由單卡對戰的各遭遇結果計算）。</summary>
+    public static Dictionary<string, Dictionary<string, double>>? BossFit;
 
     /// <summary>Late-game pick bonus per character and card (late_values.json).</summary>
     public static Dictionary<string, Dictionary<string, double>>? LateValues;
@@ -1560,6 +1563,12 @@ sealed class Policy
         }   // 可可：補齊同系列套裝的部位（也影響拿不拿）   // 只影響「選哪張」，不影響「拿不拿」（門檻判斷傳 synergy: false）
 
         q += this["w_boss_prep"] * EncounterRules.BossPick(c, player);
+        // 本幕王適性（資料驅動，boss_fit.json）：這張卡打本幕王的表現比它平均表現好多少；王已擊敗則不加
+        if (this["w_boss_fit"] > 0 && BossFit != null && player != null
+            && (player.RunState as MegaCrit.Sts2.Core.Runs.RunState)?.Act?.BossEncounter?.Id.Entry is { } bossId
+            && BossFit.TryGetValue(player.Character.GetType().Name + "|" + bossId, out var fitMap)
+            && fitMap.TryGetValue(c.GetType().Name, out var fit))
+            q += this["w_boss_fit"] * fit;
         q += this["noah_conflict"] * NoahRules.PickConflict(c, player);
         // late-game value (late_values.py: z-score change from act-1 to act-2 snapshot gauntlet); 0.1 per z
         if (this["late_pick_w"] > 0 && LateValues != null && CardValues.Character is { } ch
