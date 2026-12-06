@@ -113,7 +113,7 @@
 
 	<!-- 自動戰鬥：與 tools/HeadlessSim 共用同一份 bot 決策程式（單一來源；模擬器只在執行時載入本 dll，編譯時不互相引用） -->
 	<ItemGroup>
-		<Compile Include="..\tools\HeadlessSim\Policy.cs;..\tools\HeadlessSim\CardValues.cs;..\tools\HeadlessSim\CardEffects.cs;..\tools\HeadlessSim\RelicRules.cs;..\tools\HeadlessSim\CocoRules.cs;..\tools\HeadlessSim\CharacterRules.cs;..\tools\HeadlessSim\Archetype.cs;..\tools\HeadlessSim\PotionGen.cs;..\tools\HeadlessSim\SelectIntent.cs;..\tools\HeadlessSim\EncounterRules.cs;..\tools\HeadlessSim\Decisions.cs;..\tools\HeadlessSim\PotionRules.cs" LinkBase="Autopilot\Core" />
+		<Compile Include="..\tools\HeadlessSim\Policy.cs;..\tools\HeadlessSim\CardValues.cs;..\tools\HeadlessSim\CardEffects.cs;..\tools\HeadlessSim\RelicRules.cs;..\tools\HeadlessSim\CocoRules.cs;..\tools\HeadlessSim\CharacterRules.cs;..\tools\HeadlessSim\Archetype.cs;..\tools\HeadlessSim\PotionGen.cs;..\tools\HeadlessSim\SelectIntent.cs;..\tools\HeadlessSim\EncounterRules.cs;..\tools\HeadlessSim\Decisions.cs;..\tools\HeadlessSim\PotionRules.cs;..\tools\HeadlessSim\GenCards.cs" LinkBase="Autopilot\Core" />
 		<!-- bot 資料：卡牌先驗、模擬品質、出牌傾向、權重（與模擬器讀同一份檔案） -->
 		<EmbeddedResource Include="..\tools\card_score\output\cards.csv" LogicalName="Manosaba.Autopilot.cards.csv" />
 		<EmbeddedResource Include="..\tools\HeadlessSim\output\card_sim_values.json" LogicalName="Manosaba.Autopilot.card_sim_values.json" Condition="Exists('..\tools\HeadlessSim\output\card_sim_values.json')" />

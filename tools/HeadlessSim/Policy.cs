@@ -270,6 +270,10 @@ sealed class Policy
         ["self_damage"] = (0.0, 0, 3),      // self-damage cards (Suicide etc.): Damage is HP loss, not enemy damage
         ["skill_recheck"] = (1.0, 0, 1),    // re-check character skill readiness after each card play (same-turn use)
         ["w_gen"] = (0.0, 0, 3),            // play value of cards that generate other cards (quality of hover-tip cards)      // BookOfGreatOldOnes: min Kotodama (= starting Sanity)
+        ["gen_cards_fix"] = (0.0, 0, 1),    // GenCards.Table: a card whose Cards var is a generation count (IceCube, MovieViewing...) is not a draw card
+        ["gen_count"] = (0.0, 0, 1),        // GenValue counts generated copies (GenCards.Table) and discounts by destination pile
+        ["gen_draw_disc"] = (0.6, 0, 1),    // generated into the draw pile: worth this share of a card in hand (discard pile: half of it)
+        ["gen_cap"] = (5.0, 1, 10),         // at most this many generated copies are valued
         ["self_doom"] = (1.0, 0, 1),        // 自身災厄打出後會 ≥ 生命 → 不打
         ["intangible_block"] = (1.0, 0, 1),     // 自身無實體牌換算成擋下本回合來襲傷害
         ["w_guilt"] = (0.05, 0, 2),             // Ema 罪惡每層價值；0.3 在 4×60 局平均 −0.4（−0.97/+2.86/−3.30/−0.13）→ 維持 0.05（同 w_var_other）
@@ -303,6 +307,7 @@ sealed class Policy
         if (character == null || CharOverrides == null || !CharOverrides.TryGetValue(character, out var ov) || ov.Count == 0) return this;
         var q = Clone();
         foreach (var kv in ov) if (q.P.ContainsKey(kv.Key)) q.P[kv.Key] = kv.Value;
+        GenFix = q["gen_cards_fix"] > 0;
         return q;
     }
 
@@ -315,6 +320,7 @@ sealed class Policy
         if (!string.IsNullOrWhiteSpace(json))
             foreach (var kv in JsonSerializer.Deserialize<Dictionary<string, double>>(json)!)
                 if (p.P.ContainsKey(kv.Key)) p.P[kv.Key] = kv.Value;
+        GenFix = p["gen_cards_fix"] > 0;
         return p;
     }
 
@@ -400,8 +406,13 @@ sealed class Policy
         return (int)Math.Max(1, Var(c, "Repeat"));
     }
 
+    /// <summary>gen_cards_fix (set when the policy is loaded): Cards of a generator card is a generation count, not draw.</summary>
+    internal static bool GenFix;
+    internal static bool IsGenCount(CardModel c) => GenCards.Table.TryGetValue(c.GetType().Name, out var g) && g.CardsVar;
+
     internal static double Var(CardModel c, string key)
     {
+        if (GenFix && key == "Cards" && IsGenCount(c)) return 0;
         if (!c.DynamicVars.TryGetValue(key, out var v)) return 0;
         var pv = (double)v.PreviewValue;
         return pv > 0 ? pv : (double)v.BaseValue;
@@ -516,6 +527,7 @@ sealed class Policy
         {
             var key = dv.Name;
             if (HandledVars.Contains(key)) continue;
+            if (GenFix && key == "Cards" && IsGenCount(c)) continue;   // generation count, valued by GenValue
             if (key is "StrengthLoss" or "EnemyStrengthLoss" && this["w_reduce_block"] > 0) continue;   // 已換算成本回合格擋
 
             if (key == "FloatingPower" && this["w_float"] > 0) continue;   // 漂浮另外換算
@@ -572,7 +584,13 @@ sealed class Policy
             var gens = c.HoverTips.OfType<MegaCrit.Sts2.Core.HoverTips.CardHoverTip>().Select(t => t.Card)
                 .Where(k => k.GetType() != c.GetType()).ToList();
             if (gens.Count == 0) return 0;
-            int n = c.EnergyCost.CostsX ? Math.Max(0, player.PlayerCombatState?.Energy ?? 0) : 1;
+            double n = c.EnergyCost.CostsX ? Math.Max(0, player.PlayerCombatState?.Energy ?? 0) : 1;
+            if (this["gen_count"] > 0 && GenCards.Table.TryGetValue(c.GetType().Name, out var g))
+            {
+                double copies = g.Count * (g.CardsVar && c.DynamicVars.TryGetValue("Cards", out var cv) ? Math.Max(1, (double)cv.BaseValue) : 1);
+                n = Math.Min(n * copies, this["gen_cap"]);
+                n *= g.Pile switch { "Draw" => this["gen_draw_disc"], "Discard" => 0.5 * this["gen_draw_disc"], _ => 1.0 };
+            }
             return this["w_gen"] * n * gens.Average(k => CardValues.Quality(k));
         }
         catch { return 0; }
