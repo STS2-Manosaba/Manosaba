@@ -137,7 +137,8 @@ static class Decisions
     {
         double hpFrac = (double)player.Creature.CurrentHp / player.Creature.MaxHp;
         bool canUpgrade = player.Deck.Cards.Any(c => c.IsUpgradable);
-        double healBelow = pathPlan && preBoss ? Math.Max(p["rest_heal_below"], 0.8) : p["rest_heal_below"];
+        double baseHeal = p["rest_heal_below"] + p["rest_heal_act_step"] * (player.RunState?.CurrentActIndex ?? 0);
+        double healBelow = pathPlan && preBoss ? Math.Max(baseHeal, 0.8) : baseHeal;
         healBelow = RelicRules.HealBelow(player, healBelow, preBoss);
         bool heal = hpFrac < healBelow || !canUpgrade;
         RestSiteOption? pick = heal

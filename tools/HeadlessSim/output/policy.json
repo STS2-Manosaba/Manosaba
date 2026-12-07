@@ -21,7 +21,7 @@
  "combat_select_best": 0.7,
  "deck_size_penalty": 0.03,
  "pick_threshold": 1.0,
- "rest_heal_below": 0.5,
+ "rest_heal_below": 0.7,
  "elite_hp_min": 0.65,
  "w_elite": 1.5,
  "w_monster": 1,
