@@ -151,6 +151,9 @@ static class RunSim
         var outList = new List<(string, bool, double, int)>();
         CardValues.Character = character;
         policy = policy.ForCharacter(character);
+        // SIM_VARIANT=n: play every fight with search variant n only (per-encounter style analysis without best-of selection)
+        if (int.TryParse(Environment.GetEnvironmentVariable("SIM_VARIANT"), out var fixedVariant) && fixedVariant > 0)
+            policy = Variant(policy, fixedVariant);
         var extra = extraDeck.ToList();
         foreach (var encId in encounters)
         {
