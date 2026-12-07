@@ -24,6 +24,7 @@
  "rest_heal_below": 0.7,
  "rest_loss_k": 1,
  "rest_margin": 0.4,
+ "pp_v_card": 0.5,
  "elite_hp_min": 0.65,
  "w_elite": 1.5,
  "w_monster": 1,
