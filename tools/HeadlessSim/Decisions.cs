@@ -133,6 +133,20 @@ static class Decisions
     }
 
     /// <summary>休息處：血量低於門檻（Boss 前至少 80%）或沒有可升級的牌就休息，否則鍛造。</summary>
+    /// <summary>休息處預估用：本局戰鬥紀錄與目前地圖點（模擬器在進房前設定；null 時預估規則不作用）。</summary>
+    public static IReadOnlyList<Fight>? RestFights;
+    public static MapPoint? RestPoint;
+
+    /// <summary>從 m 的子節點走到下一個營火／Boss 前的平均戰鬥量（菁英算 2、問號 0.5）。</summary>
+    static double FightsAhead(MapPoint m, Dictionary<MapPoint, double> memo)
+    {
+        if (memo.TryGetValue(m, out var v)) return v;
+        double r = m.Children.Count == 0 ? 0
+            : m.Children.Average(c => c.PointType is MapPointType.RestSite or MapPointType.Boss ? 0
+                : (c.PointType switch { MapPointType.Monster => 1.0, MapPointType.Elite => 2.0, MapPointType.Unknown => 0.5, _ => 0 }) + FightsAhead(c, memo));
+        return memo[m] = r;
+    }
+
     public static RestSiteOption? RestPick(IReadOnlyList<RestSiteOption> opts, Player player, Policy p, bool preBoss, bool pathPlan)
     {
         double hpFrac = (double)player.Creature.CurrentHp / player.Creature.MaxHp;
@@ -141,6 +155,17 @@ static class Decisions
         double healBelow = pathPlan && preBoss ? Math.Max(baseHeal, 0.8) : baseHeal;
         healBelow = RelicRules.HealBelow(player, healBelow, preBoss);
         bool heal = hpFrac < healBelow || !canUpgrade;
+        // 依本局本幕普通戰實測損失（牌組強度 × 幕）× 到下一個營火／Boss 前的戰鬥數，預估到時剩餘 HP；低於 rest_margin 就休息。
+        // rest_loss_replace=1：非 Boss 前改由預估取代固定門檻（強牌組低血量也可鍛造）。
+        if (p["rest_loss_k"] > 0 && RestFights != null && canUpgrade)
+        {
+            int act = player.RunState?.CurrentActIndex ?? 0;
+            var mons = RestFights.Where(f => f.Act == act + 1 && f.Type == "Monster").Select(f => f.Loss).ToList();
+            double L = (mons.Sum() + p["pp_monster_loss"] * 2) / (mons.Count + 2);
+            double ahead = RestPoint != null ? FightsAhead(RestPoint, new Dictionary<MapPoint, double>()) : 3;
+            bool low = hpFrac - p["rest_loss_k"] * L * ahead < p["rest_margin"];
+            heal = p["rest_loss_replace"] > 0 && !(pathPlan && preBoss) ? low || hpFrac < 0.3 : heal || low;
+        }
         RestSiteOption? pick = heal
             ? opts.OfType<HealRestSiteOption>().FirstOrDefault()
             : opts.OfType<SmithRestSiteOption>().FirstOrDefault();

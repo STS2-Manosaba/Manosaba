@@ -150,6 +150,8 @@ public sealed partial class AutopilotController
             var buttons = UiHelper.FindAll<NRestSiteButton>(room).Where(b => b.Option is { IsEnabled: true } && b.IsVisibleInTree()).ToList();
             if (buttons.Count == 0) return Usable(room.ProceedButton) ? Click(room.ProceedButton, "rest proceed") : null;
             bool preBoss = CurrentPoint(run)?.Children.Any(c => c.PointType == MapPointType.Boss) ?? false;
+            Decisions.RestFights = _fights;
+            Decisions.RestPoint = CurrentPoint(run);
             var pick = Decisions.RestPick(buttons.Select(b => b.Option).ToList(), player, policy, preBoss, pathPlan: true);
             var button = buttons.FirstOrDefault(b => b.Option == pick) ?? buttons[0];
             st.Done = true;

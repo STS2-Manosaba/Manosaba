@@ -96,6 +96,8 @@ static class RunSim
                     int bossesBefore = res.BossesKilled;
                     var roomRng = new System.Random(StableHash(seed + "/" + floor));
                     PreBoss = point.Children.Any(c => c.PointType == MapPointType.Boss);
+                    Decisions.RestPoint = point;
+                    Decisions.RestFights = res.Rooms.Select(r => new Decisions.Fight(r.Act, r.Type, Math.Max(0, r.HpBefore - r.HpAfter) / (double)player.Creature.MaxHp)).ToList();
                     if (SearchVariants > 0 && point.PointType is MapPointType.Monster or MapPointType.Elite or MapPointType.Boss or MapPointType.Unknown)
                     {
                         // 戰鬥級搜尋：存檔 → 各種打法各打一次 → 讀檔 → 用最好的打法正式打
