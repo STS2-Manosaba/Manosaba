@@ -356,6 +356,12 @@ static class Decisions
             bool keep = card != null && p.PickValue(card, player, synergy: false) > p.PickThreshold(player);
             return keep && hpAfter >= 0.5 ? hold : over;
         }
+        // 異常圖書館的典獄長戰：12/07 實測選 41 次死 35 次（進場平均 HP 62）→ 一律不打
+        if (p["ev_library_avoid"] > 0 && eventId == "MANOSABA-ANOMALOUS_LIBRARY_EVENT" && opts.Count > 1)
+        {
+            var noFight = opts.Where(o => !o.TextKey.EndsWith(".FIGHT")).ToList();
+            if (noFight.Count > 0) opts = noFight;
+        }
         // 事件戰鬥選項（*.FIGHT）視同菁英：血量不足或本角色本幕菁英死亡率高時改選其他選項
         if (combatEvents && opts.Count > 1)
         {
