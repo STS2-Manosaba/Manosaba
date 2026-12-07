@@ -134,6 +134,7 @@ public sealed partial class AutopilotController
         if (buttons.Count == 0) return null;
         var ev = buttons[0].Event;
         bool first = ev == null || _eventChosen.Add(ev);
+        Decisions.RestFights = _fights;
         var opt = Decisions.EventPick(ev?.Id.Entry ?? "", buttons.Select(b => b.Option).ToList(), player, policy,
             CardValues.Character ?? "", run.CurrentActIndex, first, _rng);
         var button = buttons.FirstOrDefault(b => b.Option == opt) ?? buttons[0];

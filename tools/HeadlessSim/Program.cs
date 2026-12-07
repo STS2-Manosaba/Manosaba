@@ -299,7 +299,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                     }
                     if (snapDir != null) encs = EncsFor(snapAct);
                     // --only-encs A,B：只跑指定遭遇（死因追蹤用）
-                    if (Opt("--only-encs") is { } oe) encs = encs.Where(oe.Split(',').Contains).ToList();
+                    if (Opt("--only-encs") is { } oe) encs = oe.Split(',').ToList();   // used as given, including ids outside the act pool (event fights)
                     // 共用卡也放進瑪格的試煉：她拿不到共用卡，但共用卡是跨角色對齊的量尺（merge_dsim 只用來算偏移，不計入共用卡分數）
                     var anchorCards = anchorNames.Count == 0 ? new List<MegaCrit.Sts2.Core.Models.CardModel>() : Boot.Character("HasumiLeia").CardPool.AllCards
                         .Where(k => anchorNames.Contains(k.GetType().Name)).ToList();

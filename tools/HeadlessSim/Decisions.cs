@@ -373,6 +373,25 @@ static class Decisions
                 if (noFight.Count > 0) opts = noFight;
             }
         }
+        // 事件戰鬥依牌組估損失（ev_fight_model）：事件戰損失 ≈ 比例 × 本幕普通戰實測平均損失（evg 試煉擬合：騎士 1.28、拳擊 0.88），
+        // 打完預估 HP 比例低於 ev_fight_margin 就不選會開戰的選項
+        if (p["ev_fight_model"] > 0 && RestFights != null && opts.Count > 1)
+        {
+            (string key, double ratio)? fx = eventId switch
+            {
+                "THE_LANTERN_KEY" => ("KEEP_THE_KEY", 1.28),
+                "PUNCH_OFF" => ("I_CAN_TAKE_THEM", 0.88),
+                _ => null
+            };
+            if (fx is { } f && opts.Any(o => o.TextKey.EndsWith("." + f.key)))
+            {
+                var mons = RestFights.Where(x => x.Act == act + 1 && x.Type == "Monster").Select(x => x.Loss).ToList();
+                double L = (mons.Sum() + p["pp_monster_loss"] * 2) / (mons.Count + 2);
+                double hpNow = (double)player.Creature.CurrentHp / player.Creature.MaxHp;
+                if (hpNow -p["ev_fight_model"] * f.ratio * L < p["ev_fight_margin"])
+                    opts = opts.Where(o => !o.TextKey.EndsWith("." + f.key)).ToList();
+            }
+        }
         var opt = opts[rng.Next(opts.Count)];
         if (EventValues != null && firstChoice)
         {

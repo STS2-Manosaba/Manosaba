@@ -218,7 +218,10 @@ static class RunSim
                 if (AddRelic != null && player.Relics.All(r => r.GetType().Name != AddRelic) && ModelDb.AllRelics.FirstOrDefault(r => r.GetType().Name == AddRelic) is { } ar)
                     player.AddRelicInternal(ar.ToMutable(), silent: true);
                 await RunManager.Instance.SetActInternal(EncAct.TryGetValue(encId, out var ea) ? ea : 0);
-                var enc = ModelDb.AllEncounters.First(e => e.Id.Entry == encId).ToMutable();
+                var enc = (ModelDb.AllEncounters.FirstOrDefault(e => e.Id.Entry == encId)
+                    ?? AppDomain.CurrentDomain.GetAssemblies().SelectMany(a => { try { return a.GetTypes(); } catch { return Type.EmptyTypes; } })
+                        .Where(t => typeof(EncounterModel).IsAssignableFrom(t) && !t.IsAbstract && ModelDb.Contains(t) && ModelDb.GetEntry(t) == encId)
+                        .Select(t => ModelDb.GetById<EncounterModel>(ModelDb.GetId(t))).First()).ToMutable();   // event-only encounters (mod events) are not in AllEncounters
                 var room = new CombatRoom(enc, run);
                 var log = new RoomLog { Type = room.RoomType.ToString() };
                 run.PushRoom(room);

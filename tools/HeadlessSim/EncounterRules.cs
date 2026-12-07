@@ -82,6 +82,13 @@ static class EncounterRules
             }
             else v -= 1.0;
         }
+        // 異常圖書館典獄長（LibraryInfiniteRevival，第 8 回合前不死）：變身前打它的傷害多半白費（只有擊倒 3 次算線索），
+        // 變身後 +220~250 HP、+10 力量 → 變身前優先佈局能力與格檔（整回合不受傷也是線索），攻擊降值
+        if (p["library_rule"] > 0 && Enemy(combat, "LibraryInfiniteRevivalPower") > 0)
+        {
+            if (c.Type == CardType.Power) v += p["library_rule"] * 1.5;
+            if (attack && c.TargetType != TargetType.AllEnemies) v -= p["library_rule"] * dmgW * 0.6 * (Policy.Var(c, "Damage") + Policy.Var(c, "CalculatedDamage")) * Math.Max(1, hits);
+        }
         // Aeonglass（WitheringPresence）：每打 6 張塞一張 Wither 進手牌
         if (Enemy(combat, "WitheringPresencePower") > 0 || Self(player, "WitheringPresencePower") > 0) v -= 0.15;
         // Hunter Killer（Tender，在玩家身上）：每打一張失去 1 力量與 1 敏捷
