@@ -427,6 +427,7 @@ static partial class RunSim
     static async Task Visit(RunState run, Player player, MapPoint point, Policy policy, BotSelector sel, RunResult res, RoomLog log, System.Random rng)
     {
         run.AddVisitedMapCoord(point.coord);
+        RoomHookDone = false;
         var blacklist = BuildBlacklist.Invoke(RunManager.Instance, new object?[] { run.CurrentMapPointHistoryEntry, point.Children });
         var roomType = (RoomType)RollRoomTypeFor.Invoke(RunManager.Instance, new[] { point.PointType, blacklist })!;
         var room = (AbstractRoom)CreateRoom.Invoke(RunManager.Instance, new object?[] { roomType, point.PointType, null })!;
@@ -442,10 +443,10 @@ static partial class RunSim
             switch (room)
             {
                 case CombatRoom cr: await Combat(run, player, cr, policy, sel, res, log); break;
-                case EventRoom er: await Event(run, player, er, policy, sel, res, log, rng); break;
-                case RestSiteRoom rr: await Rest(run, player, rr, policy, sel, log); break;
-                case MerchantRoom mr: await Shop(run, player, mr, policy, sel, log); break;
-                case TreasureRoom tr: await Treasure(run, player, tr, sel, log); break;
+                case EventRoom er: await EventParty(run, player, er, policy, sel, res, log, rng); break;
+                case RestSiteRoom rr: foreach (var q in Party ?? new() { player }) await Rest(run, q, rr, SwitchTo(q, sel) ?? policy, sel, log); break;
+                case MerchantRoom mr: foreach (var q in Party ?? new() { player }) await Shop(run, q, mr, SwitchTo(q, sel) ?? policy, sel, log); break;
+                case TreasureRoom tr: foreach (var q in Party ?? new() { player }) { SwitchTo(q, sel); await Treasure(run, q, tr, sel, log); } break;
             }
         }
         catch (Exception e)
@@ -465,6 +466,24 @@ static partial class RunSim
 
     // ───────────── 戰鬥 ─────────────
 
+    /// <summary>Multiplayer: all players in the run, each with its own policy and character (null = single player).</summary>
+    public static List<Player>? Party;
+    public static Dictionary<Player, (Policy pol, string ch)> PartyInfo = new();
+    /// <summary>Switch the acting player (net id, selector, card values); returns that player's policy.</summary>
+    static Policy? SwitchTo(Player q, BotSelector sel)
+    {
+        LocalContext.NetId = q.NetId;
+        sel.Player = q;
+        // synchronizers keep their own local player id (set at run start): point them at the acting player
+        if (Party != null)
+            foreach (var s in new object[] { RunManager.Instance.RewardsSetSynchronizer, RunManager.Instance.EventSynchronizer })
+                AccessTools.Field(s.GetType(), "_localPlayerId")?.SetValue(s, q.NetId);
+        if (!PartyInfo.TryGetValue(q, out var info)) return null;
+        CardValues.Character = info.ch;
+        sel.Policy = info.pol;
+        return info.pol;
+    }
+
     static async Task Combat(RunState run, Player player, CombatRoom room, Policy policy, BotSelector sel, RunResult res, RoomLog log, bool giveRewards = true)
     {
         var combat = room.CombatState;
@@ -472,7 +491,7 @@ static partial class RunSim
         log.Detail = enc.Id.Entry;
         res.Combats++;
         if (room.RoomType == RoomType.Elite) res.Elites++;
-        if (!combat.Players.Contains(player)) combat.AddPlayer(player);
+        foreach (var q in Party ?? new() { player }) if (!combat.Players.Contains(q)) combat.AddPlayer(q);
         if (!enc.HaveMonstersBeenGenerated) enc.GenerateMonstersWithSlots(run);
         foreach (var (monster, slot) in enc.MonstersWithSlots)
             combat.AddCreature(combat.CreateCreature(monster, CombatSide.Enemy, slot));
@@ -487,12 +506,29 @@ static partial class RunSim
         int turns = 0;
         var tl = BossTrace ? new List<string>() : null;   // Boss 戰全部保留；其他戰鬥只在死亡時保留
         if (tl != null) log.TurnLog = tl;
+        var party = Party ?? new List<Player> { player };
+        bool Wiped() => party.All(q => q.Creature.IsDead);
         while (turns < 60)
         {
-            await WaitUntil(() => !CombatManager.Instance.IsInProgress && turns > 0 || player.Creature.IsDead
-                                  || player.PlayerCombatState?.Phase == PlayerTurnPhase.Play && player.PlayerCombatState.TurnNumber > turns);
-            if (!CombatManager.Instance.IsInProgress || player.Creature.IsDead) break;
+            await WaitUntil(() => !CombatManager.Instance.IsInProgress && turns > 0 || Wiped()
+                                  || party.Where(q => !q.Creature.IsDead).All(q => q.PlayerCombatState?.Phase == PlayerTurnPhase.Play && q.PlayerCombatState.TurnNumber > turns));
+            if (!CombatManager.Instance.IsInProgress || Wiped()) break;
             turns++;
+            foreach (var q in party.Where(q => !q.Creature.IsDead))
+            {
+                if (!CombatManager.Instance.IsInProgress) break;
+                var qp = SwitchTo(q, sel) ?? policy;
+                if (Party != null && SearchVariants == 0) qp = Policy.Style(qp, CardValues.Character, room.RoomType == RoomType.Boss);
+                await PlayerTurn(q, qp);
+            }
+            if (Party != null) SwitchTo(player, sel);
+            if (!CombatManager.Instance.IsInProgress || Wiped()) break;
+            foreach (var q in party.Where(q => !q.Creature.IsDead && q.PlayerCombatState?.Phase == PlayerTurnPhase.Play))
+            { LocalContext.NetId = q.NetId; PlayerCmd.EndTurn(q, canBackOut: false); }
+            LocalContext.NetId = player.NetId;
+        }
+        async Task PlayerTurn(Player player, Policy policy)
+        {
             // 角色技能（技能按鈕，免費、冷卻制）：冷卻好就在出牌前發動
             if (policy["use_skills"] > 0 && CharacterSkills.TryUse(player))
             {
@@ -548,8 +584,6 @@ static partial class RunSim
             tl?.Add($"  end HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState?.Energy} [{string.Join(",", player.Creature.Powers.Select(pw => pw.GetType().Name.Replace("Power", "") + pw.Amount))}] | pot {string.Join(",", player.Potions.Select(pt => pt.GetType().Name))} | left {string.Join(",", (player.PlayerCombatState?.Hand.Cards ?? []).Select(c => c.GetType().Name + (c.CanPlay(out _, out _) ? "" : "!") + ":" + (c.EnergyCost.CostsX ? -1 : c.EnergyCost.GetResolved())))}");
             if (Trace) Console.WriteLine($"    end T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} powers [{string.Join(", ", player.Creature.Powers.Select(pw => pw.GetType().Name + " " + pw.Amount))}] dead={player.Creature.IsDead}"
                 + (player.PlayerCombatState?.OrbQueue is { } oq && oq.Orbs.Count > 0 ? $" orbs {oq.Orbs.Count}/{oq.Capacity} [{string.Join(",", oq.Orbs.Select(o => o.GetType().Name.Replace("PaintOrb", "")))}]" : ""));
-            if (!CombatManager.Instance.IsInProgress || player.Creature.IsDead) break;
-            if (player.PlayerCombatState?.Phase == PlayerTurnPhase.Play) PlayerCmd.EndTurn(player, canBackOut: false);
         }
         log.Turns = turns;
         {
@@ -557,29 +591,35 @@ static partial class RunSim
             double maxSum = en.Sum(e => (double)e.MaxHp);
             log.EnemyLeft = maxSum > 0 ? en.Where(e => e.IsAlive).Sum(e => (double)e.CurrentHp) / maxSum : 0;
         }
-        if (turns >= 60 && CombatManager.Instance.IsInProgress) { player.Creature.SetCurrentHpInternal(0); log.Detail += " (stalemate)"; }
-        if (player.Creature.IsDead) return;
+        if (turns >= 60 && CombatManager.Instance.IsInProgress) { foreach (var q in party) q.Creature.SetCurrentHpInternal(0); log.Detail += " (stalemate)"; }
+        if (Wiped()) return;
         if (tl != null && room.RoomType != RoomType.Boss) log.TurnLog = null;
         await WaitUntil(() => !CombatManager.Instance.IsInProgress);
         if (room.RoomType == RoomType.Boss && combat.Enemies.All(e => !e.IsAlive)) res.BossesKilled++;
         if (!giveRewards) return;
 
-        // 獎勵：遊戲自己的 RewardsSet（金幣、藥水、卡牌、菁英遺物…）
-        sel.Context = BotSelector.Ctx.Reward;
-        // 先合成騰出欄位，避免藥水獎勵因欄位滿而浪費
-        if (policy["potion_smart"] > 0)
-            try { await RelicRules.CraftPotions(player); } catch (Exception e) { res.ErrorMessages.Add("craft: " + Inner(e).Message); }
-        var rewards = new RewardsSet(player).WithRewardsFromRoom(room);
-        await rewards.GenerateWithoutOffering();
-        foreach (var r in rewards.Rewards.ToList())
+        foreach (var q in party.Where(q => !q.Creature.IsDead))
+            await Reward(q, SwitchTo(q, sel) ?? policy);
+        if (Party != null) SwitchTo(player, sel);
+        async Task Reward(Player player, Policy policy)
         {
-            // 藥水欄滿：新藥水比最差的一瓶好就先丟掉那瓶
-            if (r is PotionReward pr && Decisions.PotionToReplace(player, pr.Potion, policy) is { } drop)
-                try { await PotionCmd.Discard(drop); } catch (Exception e) { res.ErrorMessages.Add("potion swap: " + Inner(e).Message); }
-            try { await r.SelectUnsynchronized(); }
-            catch (Exception e) { res.Errors++; res.ErrorMessages.Add($"reward {r.GetType().Name}: {Inner(e).Message}"); }
+            // 獎勵：遊戲自己的 RewardsSet（金幣、藥水、卡牌、菁英遺物…）
+            sel.Context = BotSelector.Ctx.Reward;
+            // 先合成騰出欄位，避免藥水獎勵因欄位滿而浪費
+            if (policy["potion_smart"] > 0)
+                try { await RelicRules.CraftPotions(player); } catch (Exception e) { res.ErrorMessages.Add("craft: " + Inner(e).Message); }
+            var rewards = new RewardsSet(player).WithRewardsFromRoom(room);
+            await rewards.GenerateWithoutOffering();
+            foreach (var r in rewards.Rewards.ToList())
+            {
+                // 藥水欄滿：新藥水比最差的一瓶好就先丟掉那瓶
+                if (r is PotionReward pr && Decisions.PotionToReplace(player, pr.Potion, policy) is { } drop)
+                    try { await PotionCmd.Discard(drop); } catch (Exception e) { res.ErrorMessages.Add("potion swap: " + Inner(e).Message); }
+                try { await r.SelectUnsynchronized(); }
+                catch (Exception e) { res.Errors++; res.ErrorMessages.Add($"reward {r.GetType().Name}: {Inner(e).Message}"); }
+            }
+            try { await RelicRules.CraftPotions(player); } catch (Exception e) { res.ErrorMessages.Add("craft: " + Inner(e).Message); }
         }
-        try { await RelicRules.CraftPotions(player); } catch (Exception e) { res.ErrorMessages.Add("craft: " + Inner(e).Message); }
     }
 
     static readonly MethodInfo IdCard = AccessTools.Method(typeof(MegaCrit.Sts2.Core.GameActions.Multiplayer.NetCombatCardDb), "IdCardIfNecessary");
@@ -630,7 +670,7 @@ static partial class RunSim
         while (!cond())
         {
             if (sw.ElapsedMilliseconds > timeoutMs)
-                throw new TimeoutException($"combat stuck (inProgress={CombatManager.Instance.IsInProgress})");
+                throw new TimeoutException($"combat stuck (inProgress={CombatManager.Instance.IsInProgress})" + (Party == null ? "" : " party " + string.Join(";", Party.Select(q => $"{q.NetId}:{q.PlayerCombatState?.Phase}/{q.PlayerCombatState?.TurnNumber}/dead={q.Creature.IsDead}"))));
             await Task.Delay(1);
         }
     }
@@ -639,6 +679,27 @@ static partial class RunSim
 
     /// <summary>事件選項學習值（output/event_values.json，--event-values 開啟）。</summary>
     public static Dictionary<string, double>? EventValues { get => Decisions.EventValues; set => Decisions.EventValues = value; }
+
+    static bool RoomHookDone;
+
+    /// <summary>Multiplayer: non-shared events are played by every player on their own copy; shared or combat events by the leader.</summary>
+    static async Task EventParty(RunState run, Player player, EventRoom er, Policy policy, BotSelector sel, RunResult res, RoomLog log, System.Random rng)
+    {
+        var canon = er.CanonicalEvent;
+        if (Party == null || canon.IsShared || canon.CanonicalEncounter != null) { await Event(run, player, er, policy, sel, res, log, rng); return; }
+        string detail = "";
+        foreach (var q in Party.Where(q => !q.Creature.IsDead))
+        {
+            var qp = SwitchTo(q, sel) ?? policy;
+            var tmp = new RunResult { Character = PartyInfo.TryGetValue(q, out var inf) ? inf.ch : res.Character, Seed = res.Seed };
+            var ql = new RoomLog();
+            await Event(run, q, er, qp, sel, tmp, ql, rng);
+            res.Errors += tmp.Errors; res.ErrorMessages.AddRange(tmp.ErrorMessages);
+            detail = detail == "" ? ql.Detail : detail + " | " + ql.Detail[(ql.Detail.IndexOf(' ') is var k && k > 0 ? k + 1 : 0)..];
+        }
+        SwitchTo(player, sel);
+        log.Detail = detail;
+    }
 
     static async Task Event(RunState run, Player player, EventRoom room, Policy policy0, BotSelector sel, RunResult res, RoomLog log, System.Random rng)
     {
@@ -659,7 +720,7 @@ static partial class RunSim
         sel.Context = BotSelector.Ctx.Event;
         // 可能開戰的事件（CanonicalEncounter）必須帶戰鬥同步器；實際開戰由 EventFixes 攔下交給 RunSim.Event
         await ev.BeginEvent(player, ev.CanonicalEncounter != null ? new MegaCrit.Sts2.Core.Multiplayer.Game.EventCombatSynchronizer(run, run) : null, false);
-        await Hook.AfterRoomEntered(run, room);
+        if (!RoomHookDone) { RoomHookDone = true; await Hook.AfterRoomEntered(run, room); }
         var chosen = new List<string>();
         var failed = new HashSet<string>();
         for (int i = 0; i < 20 && !ev.IsFinished && !player.Creature.IsDead; i++)
@@ -701,7 +762,7 @@ static partial class RunSim
 
     static async Task Rest(RunState run, Player player, RestSiteRoom room, Policy p, BotSelector sel, RoomLog log)
     {
-        await Hook.AfterRoomEntered(run, room);
+        if (!RoomHookDone) { RoomHookDone = true; await Hook.AfterRoomEntered(run, room); }
         var opts = RestSiteOption.Generate(player);
         var pick = Decisions.RestPick(opts, player, p, PreBoss, PathPlan);
         if (pick == null) return;
@@ -732,7 +793,7 @@ static partial class RunSim
 
     static async Task Shop(RunState run, Player player, MerchantRoom room, Policy p, BotSelector sel, RoomLog log)
     {
-        await Hook.AfterRoomEntered(run, room);
+        if (!RoomHookDone) { RoomHookDone = true; await Hook.AfterRoomEntered(run, room); }
         var inv = MerchantInventory.CreateForNormalMerchant(player);
         var bought = new List<string>();
         if (ShopKnapsack) { await ShopPlan(player, inv, p, sel, bought); log.Detail = bought.Count > 0 ? "bought " + string.Join(",", bought) : "nothing"; return; }
@@ -764,7 +825,7 @@ static partial class RunSim
     {
         sel.Context = BotSelector.Ctx.Reward;
         int before = player.Relics.Count();
-        await Hook.AfterRoomEntered(run, room);
+        if (!RoomHookDone) { RoomHookDone = true; await Hook.AfterRoomEntered(run, room); }
         var reward = new RelicReward(player);
         reward.Populate();
         await reward.SelectUnsynchronized();

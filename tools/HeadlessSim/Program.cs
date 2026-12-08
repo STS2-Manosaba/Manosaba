@@ -131,6 +131,22 @@ RunSim.LossDepth = args.Contains("--loss-depth");
             case "mpprobe":   // mpprobe A,B --enc ENC_ID
                 Console.WriteLine(await RunSim.MultiProbe(chars.ToArray(), $"M{seedBase}", policy, Opt("--enc") ?? "SHRINKER_BEETLE_WEAK"));
                 return 0;
+            case "mprun":   // mprun A,B[,C] --runs N --seed S [--json out.json]: one party, N seeds
+            {
+                var all = new List<RunResult>();
+                for (int i = 0; i < runs; i++)
+                {
+                    var sw = System.Diagnostics.Stopwatch.StartNew();
+                    var rs = await RunSim.MultiRun(chars.ToArray(), $"P{seedBase + i}", policy);
+                    all.AddRange(rs);
+                    Console.WriteLine($"P{seedBase + i} {(rs[0].Won ? "WIN " : "LOSS")} act {rs[0].Act + 1} floor {rs[0].Floor} " + string.Join("  ", rs.Select(r => $"{r.Character} {r.Hp}/{r.MaxHp} deck {r.Deck.Count}"))
+                        + $" errors {rs[0].Errors} {(rs[0].Won ? "" : rs[0].DeathCause)} ({sw.ElapsedMilliseconds} ms)");
+                    foreach (var e in rs[0].ErrorMessages.Take(3)) Console.WriteLine("    ! " + e);
+                }
+                var path = Opt("--json") ?? Path.Combine(OutDir, $"mprun_{DateTime.Now:yyyyMMdd_HHmmss}.json");
+                File.WriteAllText(path, JsonSerializer.Serialize(all, new JsonSerializerOptions { WriteIndented = true, IncludeFields = true }));
+                return 0;
+            }
             case "upgrades":
             {
                 // 盤點升級內容：實際升級一張複製卡，比對費用／關鍵字／數值；輸出 output/upgrades.csv

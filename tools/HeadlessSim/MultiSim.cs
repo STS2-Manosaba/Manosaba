@@ -10,11 +10,100 @@ using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
+using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Unlocks;
 using MegaCrit.Sts2.Core.Entities.Cards;
 
 static partial class RunSim
 {
+    /// <summary>
+    /// P1: full multiplayer run. Player 1 leads (map path, events); combat, rewards, rest, shop and treasure are per player
+    /// with each player's own character policy. Returns one RunResult per player; Won = party cleared every act.
+    /// </summary>
+    public static async Task<List<RunResult>> MultiRun(string[] characters, string seed, Policy policy)
+    {
+        var players = characters.Select((c, i) => Player.CreateForNewRun(Boot.Character(c), UnlockState.all, (ulong)(i + 1))).ToList();
+        var results = characters.Select(c => new RunResult { Character = c, Seed = seed }).ToList();
+        var res = results[0];
+        var leader = players[0];
+        PartyInfo = players.Select((p, i) => (p, i)).ToDictionary(x => x.p, x => (policy.ForCharacter(characters[x.i]), characters[x.i]));
+        Party = players;
+        var run = RunState.CreateForTest(players.ToArray(), ascensionLevel: Ascension, seed: seed);
+        LocalContext.NetId = leader.NetId;
+        RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
+        var sel = new BotSelector(PartyInfo[leader].pol) { Player = leader, ExploreRng = new System.Random(StableHash(seed + "/explore")) };
+        using var selScope = CardSelectCmd.UseSelector(sel);
+        var rng = new System.Random(StableHash(seed) ^ 0x5eed);
+        bool Wiped() => players.All(p => p.Creature.IsDead);
+        bool won = false;
+        try
+        {
+            RunManager.Instance.GenerateRooms();
+            if (FinalizeRelics) await RunManager.Instance.FinalizeStartingRelics();
+            SwitchTo(leader, sel);
+            int floor = 0;
+            for (int act = 0; act < Math.Min(run.Acts.Count, MaxActs); act++)
+            {
+                foreach (var r in results) r.Act = act;
+                await RunManager.Instance.SetActInternal(act);
+                var map = run.Map;
+                MapPoint? point = map.StartingMapPoint;
+                while (point != null)
+                {
+                    floor++;
+                    foreach (var r in results) r.Floor = floor;
+                    var log = new RoomLog { Act = act + 1, Floor = floor, HpBefore = leader.Creature.CurrentHp };
+                    var hpBefore = players.Select(p => p.Creature.CurrentHp).ToList();
+                    int bossesBefore = res.BossesKilled;
+                    PreBoss = point.Children.Any(c => c.PointType == MapPointType.Boss);
+                    Decisions.RestPoint = point;
+                    Decisions.RestFights = res.Rooms.Select(r => new Decisions.Fight(r.Act, r.Type, Math.Max(0, r.HpBefore - r.HpAfter) / (double)leader.Creature.MaxHp)).ToList();
+                    await Visit(run, leader, point, PartyInfo[leader].pol, sel, res, log, new System.Random(StableHash(seed + "/" + floor)));
+                    SwitchTo(leader, sel);
+                    log.HpAfter = leader.Creature.CurrentHp;
+                    for (int i = 0; i < players.Count; i++)
+                    {
+                        var li = i == 0 ? log : new RoomLog { Act = log.Act, Floor = floor, Type = log.Type, Detail = log.Detail, Turns = log.Turns };
+                        li.HpBefore = hpBefore[i]; li.HpAfter = players[i].Creature.CurrentHp;
+                        results[i].Rooms.Add(li);
+                    }
+                    if (Verbose) Console.WriteLine($"  A{log.Act} F{floor,2} {log.Type,-9} {log.Detail,-34} " + string.Join("  ", players.Select(p => $"{p.Creature.CurrentHp}/{p.Creature.MaxHp}")));
+                    if (Wiped() || log.Type == "Boss" && res.BossesKilled == bossesBefore)
+                    {
+                        foreach (var r in results) r.DeathCause = log.Detail;
+                        goto done;
+                    }
+                    if (point == map.BossMapPoint || point == map.SecondBossMapPoint && map.SecondBossMapPoint != null) break;
+                    point = ChoosePath(point, leader, PartyInfo[leader].pol, rng, res, act);
+                }
+            }
+            foreach (var r in results) r.ActsTotal = Math.Min(run.Acts.Count, MaxActs);
+            won = !Wiped() && res.BossesKilled >= res.ActsTotal;
+        }
+        catch (Exception e)
+        {
+            res.Errors++;
+            res.ErrorMessages.Add("run: " + Inner(e).GetType().Name + ": " + Inner(e).Message + " @ " + Inner(e).StackTrace?.Split('\n').FirstOrDefault()?.Trim());
+        }
+        done:
+        try
+        {
+            for (int i = 0; i < players.Count; i++)
+            {
+                results[i].BossesKilled = res.BossesKilled; results[i].Combats = res.Combats; results[i].Elites = res.Elites;
+                if (i > 0) { results[i].Errors = res.Errors; results[i].ErrorMessages = res.ErrorMessages; }
+                Finish(results[i], players[i], sel, won);
+            }
+        }
+        finally
+        {
+            Party = null; PartyInfo = new();
+            try { RunManager.Instance.CleanUp(graceful: true); } catch { }
+            try { CombatManager.Instance.Reset(graceful: false); } catch { }
+        }
+        return results;
+    }
+
     public static async Task<string> MultiProbe(string[] characters, string seed, Policy policy, string encId)
     {
         var players = characters.Select((c, i) => Player.CreateForNewRun(Boot.Character(c), UnlockState.all, (ulong)(i + 1))).ToList();
