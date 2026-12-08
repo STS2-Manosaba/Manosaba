@@ -47,7 +47,7 @@ sealed class RunResult
 /// <summary>
 /// 沿用遊戲的地圖、房間生成、遭遇、獎勵、事件、商店與休息點模型跑完整一局；只把 UI 互動換成 Policy／BotSelector。
 /// </summary>
-static class RunSim
+static partial class RunSim
 {
     static readonly MethodInfo RollRoomTypeFor = AccessTools.Method(typeof(RunManager), "RollRoomTypeFor");
     static readonly MethodInfo BuildBlacklist = AccessTools.Method(typeof(RunManager), "BuildRoomTypeBlacklist");

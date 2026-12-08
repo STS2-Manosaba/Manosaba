@@ -128,6 +128,9 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                 Console.WriteLine($"結果：{path}");
                 return 0;
             }
+            case "mpprobe":   // mpprobe A,B --enc ENC_ID
+                Console.WriteLine(await RunSim.MultiProbe(chars.ToArray(), $"M{seedBase}", policy, Opt("--enc") ?? "SHRINKER_BEETLE_WEAK"));
+                return 0;
             case "upgrades":
             {
                 // 盤點升級內容：實際升級一張複製卡，比對費用／關鍵字／數值；輸出 output/upgrades.csv
