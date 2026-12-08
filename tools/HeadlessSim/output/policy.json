@@ -50,5 +50,6 @@
  "potion_select": 1.0,
  "lovers_rule": 1.0,
  "gold_ctx": 1.0,
- "kd_curse": 1.0
+ "kd_curse": 1.0,
+ "mp_vote": 1
 }
