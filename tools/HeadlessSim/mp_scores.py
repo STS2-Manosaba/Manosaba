@@ -47,3 +47,13 @@ if mp_cards:
         best = max(by_mate[k].items(), key=lambda kv: st.fmean(kv[1]))
         worst = min(by_mate[k].items(), key=lambda kv: st.fmean(kv[1]))
         print(f"  {k.split('|', 1)[1]:28s} {info[k][0]:16s} {out[k]:+.3f}  best with {best[0]} {st.fmean(best[1]):+.3f}, worst with {worst[0]} {st.fmean(worst[1]):+.3f}")
+
+# detail for the report page (build_report.py): se, rarity, multiplayer-only flag, best/worst teammate
+detail = {}
+for k in rows:
+    m = {mate: st.fmean(v) for mate, v in by_mate[k].items() if len(v) >= 40}
+    b = max(m.items(), key=lambda kv: kv[1]) if m else ("", 0)
+    w = min(m.items(), key=lambda kv: kv[1]) if m else ("", 0)
+    detail[k] = {"mp": out[k], "se": round(se(vals[k]), 4), "n": len(vals[k]), "rarity": info[k][1], "mp_only": info[k][2],
+                 "best": b[0], "best_v": round(b[1], 4), "worst": w[0], "worst_v": round(w[1], 4)}
+json.dump(detail, open(os.path.join(HERE, "output", "mp_card_detail.json"), "w", encoding="utf-8"), indent=1)

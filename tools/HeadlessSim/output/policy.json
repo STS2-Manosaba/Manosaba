@@ -51,5 +51,6 @@
  "lovers_rule": 1.0,
  "gold_ctx": 1.0,
  "kd_curse": 1.0,
- "mp_vote": 1
+ "mp_vote": 1,
+ "mp_sacrifice": 1
 }

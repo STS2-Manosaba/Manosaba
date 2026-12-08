@@ -32,6 +32,7 @@ internal static class AutopilotBrain
             if (ReadResource("cards.csv") is { } csv)
                 CardValues.LoadCsvLines(csv.Split('\n').Select(l => l.TrimEnd('\r')).Where(l => l.Length > 0).ToArray());
             if (ReadResource("card_sim_values.json") is { } sim) CardValues.LoadSimJson(sim);
+            if (ReadResource("mp_card_quality.json") is { } mpq) CardValues.LoadMpSimJson(mpq);
         if (ReadResource("upgrade_gaps.json") is { } upg) CardValues.LoadUpgSimJson(upg);   // 預設不用於升級選擇（CardValues.UseUpgSim）
             if (ReadResource("play_bias.json") is { } bias) CardValues.LoadBiasJson(bias);
             _policy = Policy.FromJson(ReadResource("policy.json"));

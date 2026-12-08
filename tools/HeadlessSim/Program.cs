@@ -41,7 +41,9 @@ static class Cli
         if (!args.Contains("--no-sim-values")) CardValues.LoadSim(Opt("--sim-values") ?? Path.Combine(OutDir, "card_sim_values.json"));
         CardValues.UseUpgSim = args.Contains("--upg-gaps-on");
 CardValues.LoadUpgSim(Opt("--upg-gaps") ?? Path.Combine(OutDir, "upgrade_gaps.json"));
-if (!args.Contains("--no-act-values")) CardValues.LoadActSim(Opt("--act-values") ?? Path.Combine(OutDir, "card_sim_values_act.json"));
+CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality.json"));
+        if (Opt("--mp-weight") is { } mw) CardValues.MpWeight = double.Parse(mw, System.Globalization.CultureInfo.InvariantCulture);
+        if (!args.Contains("--no-act-values")) CardValues.LoadActSim(Opt("--act-values") ?? Path.Combine(OutDir, "card_sim_values_act.json"));
         if (Opt("--act-weights") is { } aw) CardValues.ActWeights = aw.Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
         CardValues.SimWeight = double.Parse(Opt("--sim-weight") ?? "1.0", System.Globalization.CultureInfo.InvariantCulture);
         if (!args.Contains("--no-bias")) CardValues.LoadBias(Opt("--bias") ?? Path.Combine(OutDir, "play_bias.json"));

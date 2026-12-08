@@ -59,6 +59,31 @@ static class CardValues
     /// <summary>各幕權重（--act-weights "1,0.6,0.25"）：大約是活到該幕的機率。全部相同 = 單純平均（A/B −2.23，已證實變差）。</summary>
     public static double[] ActWeights = { 1.0, 0.6, 0.25 };
 
+    /// <summary>Multiplayer team-trial quality (character -> card, single-player scale), mp_card_quality.json; blended in only when Multiplayer.</summary>
+    static Dictionary<string, Dictionary<string, double>> MpSim = new();
+    public static double MpWeight = 0.5;   // multiplayer 2p A/B: +1.85 floors, wins 22->24 (210 runs)
+
+    static double MpBlend(string name, double single) =>
+        Multiplayer && MpWeight > 0 && Character != null && MpSim.TryGetValue(Character, out var mv) && mv.TryGetValue(name, out var mq)
+            ? (1 - MpWeight) * single + MpWeight * mq : single;
+
+    // multiplayer-only cards have no single-player value
+    static bool MpOnly(string name, out double q)
+    {
+        q = 0;
+        return Multiplayer && MpWeight > 0 && Character != null && MpSim.TryGetValue(Character, out var mv) && mv.TryGetValue(name, out q);
+    }
+
+    public static void LoadMpSimJson(string json) =>
+        MpSim = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(json) ?? new();
+
+    public static void LoadMpSim(string path)
+    {
+        if (!File.Exists(path)) return;
+        LoadMpSimJson(File.ReadAllText(path));
+        Console.WriteLine($"    mp card values: {MpSim.Sum(kv => kv.Value.Count)} entries from {path}");
+    }
+
     public static void LoadSimJson(string json) =>
         Sim = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(json) ?? new();
 
@@ -109,7 +134,9 @@ static class CardValues
         if (TryActSim(c, name, out var sa))
             q = (1 - SimWeight) * q + SimWeight * sa * (q / Math.Max(0.01, e?.Relative ?? q));
         else if (Character != null && Sim.TryGetValue(Character, out var sv) && sv.TryGetValue(name, out var s))
-            q = (1 - SimWeight) * q + SimWeight * s * (q / Math.Max(0.01, e?.Relative ?? q)); // 保留升級加成
+            q = (1 - SimWeight) * q + SimWeight * MpBlend(name, s) * (q / Math.Max(0.01, e?.Relative ?? q));
+        else if (MpOnly(name, out var mo))
+            q = (1 - SimWeight) * q + SimWeight * mo * (q / Math.Max(0.01, e?.Relative ?? q)); // 保留升級加成
         if (upgGap is double ug) q += ug;   // 已升級：模擬品質 + 模擬升級差距
         return q;
     }

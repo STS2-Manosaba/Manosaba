@@ -140,6 +140,68 @@ def starters_html() -> str:
 
 
 tpl = tpl.replace("__STARTERS__", starters_html())
+CHAR_ZH = {"NikaidoHiro": "二階堂希羅", "TonoHanna": "遠野漢娜", "TachibanaSherry": "橘雪莉", "SawatariCoco": "澤渡可可",
+           "ShitoAlisa": "紫藤亞里莎", "HasumiLeia": "蓮見蕾亞", "HikamiMeruru": "冰上梅露露", "HoshoMago": "寶生瑪格",
+           "JogasakiNoah": "城崎諾亞", "KurobeNanoka": "黑部奈葉香", "NatsumeAnan": "夏目安安", "SaekiMiria": "佐伯米莉亞",
+           "SakurabaEma": "櫻羽艾瑪"}
+RAR_ZH = {"Common": "普通", "Uncommon": "罕見", "Rare": "稀有", "Ancient": "先古", "Basic": "基本"}
+
+
+def multi_html() -> str:
+    """多人模式分數（HeadlessSim/output/mp_card_detail.json，mp_scores.py 產生）：靜態 HTML 區塊。"""
+    dp = _hs / "mp_card_detail.json"
+    if not dp.exists():
+        return ""
+    import html as _h
+    det = json.loads(dp.read_text(encoding="utf-8"))
+    titles = {}
+    for c in data["cards"]:
+        titles.setdefault(c["name"], c.get("title") or c["name"])
+    sp_ = _hs / "card_sim_values.json"
+    single = json.loads(sp_.read_text(encoding="utf-8")) if sp_.exists() else {}
+    by_char = {}
+    for k, e in det.items():
+        ch, card = k.split("|", 1)
+        by_char.setdefault(ch, []).append((card, e))
+    n_rows = sum(e["n"] for e in det.values())
+
+    def sgn(v):
+        return f"{v:+.3f}"
+
+    def mate(m, v):
+        return f'{_h.escape(CHAR_ZH.get(m, m))} <span class="num">{sgn(v)}</span>' if m else "–"
+
+    order = list(CHAR_ZH)
+    parts = []
+    for ch in sorted(by_char, key=lambda c: order.index(c) if c in order else 99):
+        rows = sorted(by_char[ch], key=lambda r: -r[1]["mp"])
+        trs = []
+        for card, e in rows:
+            sv = single.get(ch, {}).get(card)
+            tag = ' <span class="note">多人限定</span>' if e["mp_only"] else ""
+            svs = "" if sv is None else f"{sv:.2f}"
+            trs.append(f'<tr><td>{_h.escape(titles.get(card, card))}{tag}</td><td>{RAR_ZH.get(e["rarity"], e["rarity"])}</td>'
+                       f'<td class="num">{sgn(e["mp"])} ± {1.96 * e["se"]:.3f}</td><td class="num">{svs}</td>'
+                       f'<td>{mate(e["best"], e["best_v"])}</td><td>{mate(e["worst"], e["worst_v"])}</td></tr>')
+        parts.append(f'<details class="perchar"><summary>{_h.escape(CHAR_ZH.get(ch, ch))}（{len(rows)} 張）</summary>'
+                     f'<div class="scroll"><table><thead><tr><th>卡牌</th><th>稀有度</th><th>多人分數（95% 區間）</th><th>單人強度</th>'
+                     f'<th>最搭隊友</th><th>最不搭隊友</th></tr></thead><tbody>{"".join(trs)}</tbody></table></div></details>')
+    return f"""<section aria-labelledby="mp-title">
+    <h2 id="mp-title">多人模式（雙人）</h2>
+    <div class="method">
+      <ol>
+        <li><b>基準隊伍</b>：讓兩個 bot 組隊完整跑 A10 冒險（隊友隨機），取第一幕 Boss 前兩人的真實牌組與遺物。</li>
+        <li><b>戰鬥</b>：同一支隊伍、同一個隨機種子，「這位角色的牌組加入這張卡」與「不加」各打一次第一幕菁英、Boss 與第二幕全部遭遇。</li>
+        <li><b>多人分數</b>：兩次的差 = 隊伍勝負差 + 全隊少損失的生命比例，取平均。0 代表加了沒差，正值代表對隊伍有幫助。共 {n_rows:,} 場配對戰鬥，每張卡 40 支隊伍。</li>
+        <li><b>最搭／最不搭隊友</b>：依隊友角色分開平均。每位隊友只有數支隊伍，誤差較大，僅供參考。</li>
+      </ol>
+      <p class="note">多人分數與單人強度尺度不同（單人以 1.00 為同稀有度中位數），只適合在同一角色內比較排序。</p>
+    </div>
+    {"".join(parts)}
+  </section>"""
+
+
+tpl = tpl.replace("__MULTI__", multi_html())
 
 
 def starter_counts() -> dict:

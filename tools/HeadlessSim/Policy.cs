@@ -212,6 +212,7 @@ sealed class Policy
         ["ev_fight_model"] = (0.0, 0, 3),       // 事件戰（燈籠鑰匙騎士、拳擊賽）預估損失倍率；0 關
         ["ev_fight_margin"] = (0.3, 0, 0.9),
         ["relic_char"] = (0, 0, 1),            // use per-character learned relic values ("Character|Relic") when present
+        ["mp_sacrifice"] = (0, 0, 1),          // multiplayer: DyingMessage only when lethal is coming anyway; ScapeGoat valued by intercepted damage
         ["mp_team_debuff"] = (0, 0, 2),        // multiplayer: enemy Vulnerable/Weak value x (1 + this x living teammates)
         ["mp_vote"] = (0, 0, 1),               // multiplayer map path: 0 leader decides, 1 majority of each player planner (ties: weakest player)
         ["mp_interleave"] = (1, 0, 4),         // multiplayer: players play one card at a time in turn (simultaneous play, queued resolution)
@@ -482,6 +483,32 @@ sealed class Policy
         }
         // 產生衍生卡的牌（gen_value）：以提示中引用的卡（衍生卡）的品質估值；X 費 × 能量張數（例如 蕾雅 投影 → 鍛造長矛、你未曾見過的 → 極限衝刺）
         v += GenValue(c, player);
+        if (this["mp_sacrifice"] > 0)
+        {
+            var cn = c.GetType().Name;
+            var mates = combat.PlayerCreatures.Where(a => a != player.Creature && a.IsAlive && a.Player != null).ToList();
+            if (cn == "DyingMessage")
+            {
+                // kills its owner: only worth it when the incoming hit is lethal anyway and someone is left to receive the buff
+                if (mates.Count == 0 || unmetIncoming < player.Creature.CurrentHp) return -1000;
+                return this["w_power"] + mates.Count;
+            }
+            if (cn == "ScapeGoat")
+            {
+                // our block; the covered ally's attack damage is redirected to us
+                if (mates.Count == 0) return -1000;
+                double Need(Creature a) => Math.Max(0, IncomingDamage(a.Player!, combat) - a.Block);
+                double Share(Creature a) => (double)a.CurrentHp / Math.Max(1, a.MaxHp);
+                var t = mates.OrderByDescending(Need).ThenBy(Share).First();
+                double take = unmetIncoming + Need(t);
+                if (take - block >= player.Creature.CurrentHp) return -1000;
+                target = t;
+                double sv = this["w_quality"] * CardValues.Quality(c) + this["w_block"] * Math.Min(block, take) / 10.0;
+                if (Need(t) >= t.CurrentHp) sv += this["w_kill"];   // saves the ally from dying
+                sv += this["w_block"] * Need(t) / 10.0 * Math.Max(0, Share(player.Creature) - Share(t)); // move damage to the healthier player
+                return sv;
+            }
+        }
         if (c.TargetType == TargetType.AnyEnemy && target == null && enemies.Count > 0)
         {
             bool skipIll = this["target_illusion"] > 0 && enemies.Any(e => !IsIllusion(e));
@@ -949,6 +976,7 @@ sealed class Policy
         {
             if (tried.Contains(c) || !c.CanPlay(out _, out _)) continue;
             if (Var(c, "HpLoss") >= player.Creature.CurrentHp) continue;
+            if (this["mp_sacrifice"] > 0 && PlayValue(c, player, combat, turn, Math.Max(0, IncomingDamage(player, combat) - player.Creature.Block), out _) <= -1000) continue;
             // 給自己災厄（米莉亞 餵食殘骸）：我方回合結束時災厄 ≥ 生命即死亡，災厄不會消退 → 會致死就不打；接近時扣分
             if (this["self_doom"] > 0 && c.TargetType == TargetType.Self && Var(c, "DoomPower") is var sd && sd > 0)
             {
