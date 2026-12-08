@@ -514,21 +514,42 @@ static partial class RunSim
                                   || party.Where(q => !q.Creature.IsDead).All(q => q.PlayerCombatState?.Phase == PlayerTurnPhase.Play && q.PlayerCombatState.TurnNumber > turns));
             if (!CombatManager.Instance.IsInProgress || Wiped()) break;
             turns++;
-            foreach (var q in party.Where(q => !q.Creature.IsDead))
+            Policy PolOf(Player q)
             {
-                if (!CombatManager.Instance.IsInProgress) break;
                 var qp = SwitchTo(q, sel) ?? policy;
                 if (Party != null && SearchVariants == 0) qp = Policy.Style(qp, CardValues.Character, room.RoomType == RoomType.Boss);
-                await PlayerTurn(q, qp);
+                return qp;
             }
+            if (Party != null && policy["mp_interleave"] > 0)
+            {
+                // multiplayer: everyone plays at the same time; cards resolve in queue order -> round-robin one card per player
+                var alive = party.Where(q => !q.Creature.IsDead).ToList();
+                var triedOf = alive.ToDictionary(q => q, _ => new HashSet<CardModel>());
+                foreach (var q in alive) { if (!CombatManager.Instance.IsInProgress) break; await PlayerTurn(q, PolOf(q), true, 0, triedOf[q]); }
+                var active = alive.ToList();
+                for (int round = 0; round < 40 && active.Count > 0 && CombatManager.Instance.IsInProgress; round++)
+                    foreach (var q in active.ToList())
+                    {
+                        if (!CombatManager.Instance.IsInProgress) break;
+                        if (q.Creature.IsDead || await PlayerTurn(q, PolOf(q), false, 1, triedOf[q]) == 0) active.Remove(q);
+                    }
+            }
+            else
+                foreach (var q in party.Where(q => !q.Creature.IsDead))
+                {
+                    if (!CombatManager.Instance.IsInProgress) break;
+                    await PlayerTurn(q, PolOf(q));
+                }
             if (Party != null) SwitchTo(player, sel);
             if (!CombatManager.Instance.IsInProgress || Wiped()) break;
             foreach (var q in party.Where(q => !q.Creature.IsDead && q.PlayerCombatState?.Phase == PlayerTurnPhase.Play))
             { LocalContext.NetId = q.NetId; PlayerCmd.EndTurn(q, canBackOut: false); }
             LocalContext.NetId = player.NetId;
         }
-        async Task PlayerTurn(Player player, Policy policy)
+        async Task<int> PlayerTurn(Player player, Policy policy, bool pre = true, int maxCards = 40, HashSet<CardModel>? triedIn = null)
         {
+            int playedN = 0;
+            if (pre) {
             // 角色技能（技能按鈕，免費、冷卻制）：冷卻好就在出牌前發動
             if (policy["use_skills"] > 0 && CharacterSkills.TryUse(player))
             {
@@ -541,8 +562,9 @@ static partial class RunSim
                 await UsePotionList(player, combat, policy.SmartPotions(player, combat, turns, big, NeverUsePotions));
             }
             else if (player.Potions.Any() && policy.PotionsToUse(player, combat, turns, big) is > 0 and var np) await UsePotions(player, combat, np);
-            var tried = new HashSet<CardModel>();
-            for (int guard = 0; guard < 40 && CombatManager.Instance.IsInProgress && !player.Creature.IsDead; guard++)
+            }
+            var tried = triedIn ?? new HashSet<CardModel>();
+            for (int guard = 0; guard < maxCards && CombatManager.Instance.IsInProgress && !player.Creature.IsDead; guard++)
             {
                 if (player.PlayerCombatState?.Phase != PlayerTurnPhase.Play) break;
                 var pick = policy.ChooseCard(player, combat, turns, tried);
@@ -572,6 +594,7 @@ static partial class RunSim
                 EnsureCardId(pick.Value.card);
                 if (policy["zuma_gap"] > 0) NoahRules.BeforePlay(pick.Value.card, player);
                 pick.Value.card.TryManualPlay(pick.Value.target);
+                playedN++;
                 await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
                 try { CardEffects.After(player, combat, pick.Value.card, fxSnap); } catch { }
                 // 出牌後技能才就緒（例如雪莉 打出能力牌後可用「搜查・分析・解明」）：當回合就發動，不等下回合
@@ -584,6 +607,7 @@ static partial class RunSim
             tl?.Add($"  end HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState?.Energy} [{string.Join(",", player.Creature.Powers.Select(pw => pw.GetType().Name.Replace("Power", "") + pw.Amount))}] | pot {string.Join(",", player.Potions.Select(pt => pt.GetType().Name))} | left {string.Join(",", (player.PlayerCombatState?.Hand.Cards ?? []).Select(c => c.GetType().Name + (c.CanPlay(out _, out _) ? "" : "!") + ":" + (c.EnergyCost.CostsX ? -1 : c.EnergyCost.GetResolved())))}");
             if (Trace) Console.WriteLine($"    end T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} powers [{string.Join(", ", player.Creature.Powers.Select(pw => pw.GetType().Name + " " + pw.Amount))}] dead={player.Creature.IsDead}"
                 + (player.PlayerCombatState?.OrbQueue is { } oq && oq.Orbs.Count > 0 ? $" orbs {oq.Orbs.Count}/{oq.Capacity} [{string.Join(",", oq.Orbs.Select(o => o.GetType().Name.Replace("PaintOrb", "")))}]" : ""));
+            return playedN;
         }
         log.Turns = turns;
         {
@@ -658,7 +682,9 @@ static partial class RunSim
             if (potion.TargetType == TargetType.AnyEnemy)
                 target = PotionRules.EnemyTarget(potion, player, combat);
             else if (potion.TargetType is TargetType.AnyAlly or TargetType.Self or TargetType.AnyPlayer)
-                target = player.Creature;
+                target = potion.TargetType == TargetType.AnyAlly && combat.PlayerCreatures.Where(a => a != player.Creature && a.IsAlive && a.Player != null).ToList() is { Count: > 0 } allies
+                    ? allies.OrderByDescending(a => Math.Max(0, Policy.IncomingDamage(a.Player!, combat) - a.Block)).ThenBy(a => (double)a.CurrentHp / Math.Max(1, a.MaxHp)).First()
+                    : player.Creature;
             if (potion.TargetType == TargetType.AnyEnemy && target == null) continue;
             try { potion.EnqueueManualUse(target); await RunManager.Instance.ActionExecutor.FinishedExecutingActions(); } catch { }
         }

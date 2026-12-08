@@ -217,7 +217,9 @@ static class CardValues
     static readonly HashSet<string> Realtime = new() { "WitchIslandExpedition" };
 
     /// <summary>單人模擬不選、不買、不測的卡：多人專用＋需即時操作。</summary>
-    public static bool IsExcluded(CardModel c) => IsMultiplayerOnly(c) || Realtime.Contains(c.GetType().Name);
+    /// <summary>Set while simulating a multiplayer run: multiplayer-only cards become usable.</summary>
+    public static bool Multiplayer;
+    public static bool IsExcluded(CardModel c) => IsMultiplayerOnly(c) && !Multiplayer || Realtime.Contains(c.GetType().Name);
 
     public static bool IsBasicStrikeOrDefend(CardModel c) =>
         c.Rarity == CardRarity.Basic && (c.Tags.Contains(CardTag.Strike) || c.Tags.Contains(CardTag.Defend));

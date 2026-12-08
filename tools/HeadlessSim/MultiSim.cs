@@ -27,7 +27,7 @@ static partial class RunSim
         var res = results[0];
         var leader = players[0];
         PartyInfo = players.Select((p, i) => (p, i)).ToDictionary(x => x.p, x => (policy.ForCharacter(characters[x.i]), characters[x.i]));
-        Party = players;
+        Party = players; CardValues.Multiplayer = true;
         var run = RunState.CreateForTest(players.ToArray(), ascensionLevel: Ascension, seed: seed);
         LocalContext.NetId = leader.NetId;
         RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
@@ -74,7 +74,20 @@ static partial class RunSim
                         goto done;
                     }
                     if (point == map.BossMapPoint || point == map.SecondBossMapPoint && map.SecondBossMapPoint != null) break;
-                    point = ChoosePath(point, leader, PartyInfo[leader].pol, rng, res, act);
+                    if (policy["mp_vote"] > 0)
+                    {
+                        // bots talk it over: every living player votes with its own planner; majority wins, ties go to the weakest player's pick
+                        var votes = new List<(MapPoint? pt, double hp)>();
+                        for (int i = 0; i < players.Count; i++)
+                            if (!players[i].Creature.IsDead)
+                            {
+                                SwitchTo(players[i], sel);
+                                votes.Add((ChoosePath(point, players[i], PartyInfo[players[i]].pol, rng, results[i], act), (double)players[i].Creature.CurrentHp / Math.Max(1, players[i].Creature.MaxHp)));
+                            }
+                        SwitchTo(leader, sel);
+                        point = votes.GroupBy(v => v.pt).OrderByDescending(g => g.Count()).ThenBy(g => g.Min(v => v.hp)).First().Key;
+                    }
+                    else point = ChoosePath(point, leader, PartyInfo[leader].pol, rng, res, act);
                 }
             }
             foreach (var r in results) r.ActsTotal = Math.Min(run.Acts.Count, MaxActs);
@@ -97,7 +110,7 @@ static partial class RunSim
         }
         finally
         {
-            Party = null; PartyInfo = new();
+            Party = null; PartyInfo = new(); CardValues.Multiplayer = false;
             try { RunManager.Instance.CleanUp(graceful: true); } catch { }
             try { CombatManager.Instance.Reset(graceful: false); } catch { }
         }
