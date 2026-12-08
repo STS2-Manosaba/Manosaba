@@ -198,6 +198,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                         Console.WriteLine($"  {nm} ({sw.ElapsedMilliseconds / 1000}s)");
                     }
                 }
+                Console.WriteLine("SHARD DONE");
                 return 0;
             }
             case "mprun":   // mprun A,B[,C] --runs N --seed S [--json out.json]: one party, N seeds
