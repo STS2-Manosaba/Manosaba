@@ -147,6 +147,36 @@ CHAR_ZH = {"NikaidoHiro": "二階堂希羅", "TonoHanna": "遠野漢娜", "Tachi
 RAR_ZH = {"Common": "普通", "Uncommon": "罕見", "Rare": "稀有", "Ancient": "先古", "Basic": "基本"}
 
 
+def pairs_html() -> str:
+    """雙人組合通關率（HeadlessSim/output/mp_pairs.json，mp_pairs_report.py 產生）。"""
+    pp = _hs / "mp_pairs.json"
+    if not pp.exists():
+        return ""
+    import html as _h
+    d = json.loads(pp.read_text(encoding="utf-8"))
+    pairs, chars = d["pairs"], d["chars"]
+    order = sorted(chars, key=lambda c: (-chars[c]["win"], -chars[c]["floor"]))
+    n = next(iter(pairs.values()))["n"] if pairs else 0
+
+    def cell(a, b):
+        p = pairs.get(f"{a}+{b}") or pairs.get(f"{b}+{a}")
+        if a == b or not p:
+            return "<td></td>"
+        w = p["win"]
+        alpha = min(1.0, w / 0.6)
+        return (f'<td class="num" style="background: rgba(230,140,40,{alpha * 0.55:.2f})" title="平均層數 {p["floor"]:.1f}">'
+                f'{w * 100:.0f}%</td>')
+
+    head = "".join(f"<th>{_h.escape(CHAR_ZH.get(c, c))}</th>" for c in order)
+    rows = "".join(f"<tr><th>{_h.escape(CHAR_ZH.get(a, a))}</th>" + "".join(cell(a, b) for b in order) + "</tr>" for a in order)
+    summary = "".join(f"<tr><td>{_h.escape(CHAR_ZH.get(c, c))}</td><td class=\"num\">{chars[c]['win'] * 100:.0f}%</td>"
+                      f"<td class=\"num\">{chars[c]['floor']:.1f}</td></tr>" for c in order)
+    return f"""<h3>雙人組合通關率</h3>
+    <p class="note">13 位角色兩兩組隊（{len(pairs)} 組），每組 A10 整局 {n} 次，兩個 bot 用與遊戲內自動戰鬥相同的打法。格子為三幕通關率，滑鼠停留可看平均層數。每組只有 {n} 局，單格誤差約 ±10%，請看整列趨勢。</p>
+    <div class="scroll"><table><thead><tr><th>角色</th><th>與所有隊友平均通關率</th><th>平均層數</th></tr></thead><tbody>{summary}</tbody></table></div>
+    <div class="scroll"><table class="heat"><thead><tr><th></th>{head}</tr></thead><tbody>{rows}</tbody></table></div>"""
+
+
 def multi_html() -> str:
     """多人模式分數（HeadlessSim/output/mp_card_detail.json，mp_scores.py 產生）：靜態 HTML 區塊。"""
     dp = _hs / "mp_card_detail.json"
@@ -197,6 +227,7 @@ def multi_html() -> str:
       </ol>
       <p class="note">多人分數與單人強度尺度不同（單人以 1.00 為同稀有度中位數），只適合在同一角色內比較排序。</p>
     </div>
+    {pairs_html()}
     {"".join(parts)}
   </section>"""
 
