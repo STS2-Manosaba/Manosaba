@@ -212,8 +212,8 @@ sealed class Policy
         ["ev_fight_model"] = (0.0, 0, 3),       // 事件戰（燈籠鑰匙騎士、拳擊賽）預估損失倍率；0 關
         ["ev_fight_margin"] = (0.3, 0, 0.9),
         ["mp_vote"] = (0, 0, 1),               // multiplayer map path: 0 leader decides, 1 majority of each player planner (ties: weakest player)
-        ["mp_interleave"] = (1, 0, 1),         // multiplayer: players play one card at a time in turn (simultaneous play, queued resolution)
-        ["ally_target"] = (1, 0, 1),           // multiplayer: AnyAlly cards go to the ally with the most unblocked incoming damage
+        ["mp_interleave"] = (1, 0, 3),         // multiplayer: players play one card at a time in turn (simultaneous play, queued resolution)
+        ["ally_target"] = (1, 0, 2),           // multiplayer: AnyAlly cards go to the ally with the most unblocked incoming damage
         ["library_puzzle"] = (0, 0, 3),         // library: bonus for attacks that can knock out the warden until clue 1 (3 knockouts) is solved
         ["ev_sit_override"] = (0, 0, 15),       // bitmask: situational event rule overrides learned value (1 card events, 2 unrest, 4 tablet, 8 cheese)    // 打完預估 HP 比例低於此值就不打
         ["library_rule"] = (1.0, 0, 2),         // 典獄長變身前：能力加分、單體攻擊降值（12/08 固定牌組 520 場：勝率 0.20→0.32；2 為 0.32）
@@ -491,7 +491,13 @@ sealed class Policy
             // block value is re-based on that ally's need instead of our own
             var allies = combat.PlayerCreatures.Where(a => a != player.Creature && a.IsAlive && a.Player != null).ToList();
             target = null;
-            if (allies.Count > 0 && this["ally_target"] > 0)
+            if (allies.Count > 0 && this["ally_target"] >= 2)
+            {
+                // effect-based: value the card's block/heal/strength/dexterity/energy/draw on each ally, give it to the best one
+                target = allies.OrderByDescending(a => AllyGain(c.DynamicVars, a, combat)).ThenBy(a => (double)a.CurrentHp / Math.Max(1, a.MaxHp)).First();
+                v += AllyGain(c.DynamicVars, target, combat) - AllyGain(c.DynamicVars, player.Creature, combat);
+            }
+            else if (allies.Count > 0 && this["ally_target"] > 0)
             {
                 double Need(Creature a) => Math.Max(0, IncomingDamage(a.Player!, combat) - a.Block);
                 target = allies.OrderByDescending(Need).ThenBy(a => (double)a.CurrentHp / Math.Max(1, a.MaxHp)).First();
@@ -499,7 +505,41 @@ sealed class Policy
                     v += this["w_block"] * (Math.Min(block, Need(target)) - Math.Min(block, unmetIncoming)) / 10.0;
             }
         }
+        else if (c.TargetType == TargetType.AnyPlayer && this["ally_target"] >= 2
+                 && combat.PlayerCreatures.Where(a => a != player.Creature && a.IsAlive && a.Player != null).ToList() is { Count: > 0 } mates)
+        {
+            // may target self or an ally: switch to an ally only if the effect is worth more there
+            var best = mates.OrderByDescending(a => AllyGain(c.DynamicVars, a, combat)).First();
+            double gSelf = AllyGain(c.DynamicVars, player.Creature, combat), gBest = AllyGain(c.DynamicVars, best, combat);
+            if (gBest > gSelf + 1e-9) { target = best; v += gBest - gSelf; }
+        }
         return v;
+    }
+
+    /// <summary>
+    /// Value of a card's or potion's self-type effects if applied to creature a (multiplayer targeting):
+    /// block vs that creature's unblocked incoming damage, heal vs missing HP, strength/vigor vs attacks in its hand,
+    /// dexterity, and energy/draw only while that player is still in its play phase.
+    /// </summary>
+    public double AllyGain(MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet vars, Creature a, ICombatState combat)
+    {
+        double V(string k) => vars.TryGetValue(k, out var d) ? (double)d.BaseValue : 0;
+        var pl = a.Player;
+        if (pl == null || !a.IsAlive) return 0;
+        bool turn = pl.PlayerCombatState?.Phase == PlayerTurnPhase.Play;
+        int attacks = turn ? pl.PlayerCombatState!.Hand.Cards.Count(k => k.Type == CardType.Attack) : 0;
+        double need = Math.Max(0, IncomingDamage(pl, combat) - a.Block);
+        double g = 0;
+        double blk = V("Block");
+        if (blk > 0) g += this["w_block"] * Math.Min(blk, need) / 10.0 + this["w_block_excess"] * Math.Max(0, blk - need) / 10.0;
+        double heal = V("Heal");
+        if (heal > 0) g += this["w_heal"] * Math.Min(heal, a.MaxHp - a.CurrentHp);
+        double str = V("StrengthPower") + V("VigorPower");
+        if (str > 0) g += this["w_damage"] * str * attacks / 10.0 + this["w_str"] * V("StrengthPower") * 0.5;
+        double dex = V("DexterityPower");
+        if (dex > 0) g += this["w_dex"] * dex;
+        if (turn) g += this["w_energy"] * V("Energy") + this["w_draw"] * V("Cards");
+        return g;
     }
 
     static bool IsTarot(CardModel c)

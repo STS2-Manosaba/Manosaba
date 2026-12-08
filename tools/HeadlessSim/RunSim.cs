@@ -526,6 +526,26 @@ static partial class RunSim
                 var alive = party.Where(q => !q.Creature.IsDead).ToList();
                 var triedOf = alive.ToDictionary(q => q, _ => new HashSet<CardModel>());
                 foreach (var q in alive) { if (!CombatManager.Instance.IsInProgress) break; await PlayerTurn(q, PolOf(q), true, 0, triedOf[q]); }
+                if (policy["mp_interleave"] >= 2)
+                {
+                    // phased (players talk it over): first everyone plays setup cards (powers, debuffs, ally buffs, draw/energy),
+                    // then attacks and block are played round-robin, so nobody attacks before a teammate's Vulnerable or Strength lands
+                    bool Setup(CardModel k) => policy["mp_interleave"] >= 3
+                        ? Policy.Var(k, "VulnerablePower") > 0 || Policy.Var(k, "WeakPower") > 0 || Policy.Var(k, "StrengthPower") > 0 || Policy.Var(k, "VigorPower") > 0
+                        : k.Type != CardType.Attack && Policy.Var(k, "Block") <= 0 && Policy.Var(k, "CalculatedBlock") <= 0;
+                    var setupActive = alive.ToList();
+                    for (int round = 0; round < 40 && setupActive.Count > 0 && CombatManager.Instance.IsInProgress; round++)
+                        foreach (var q in setupActive.ToList())
+                        {
+                            if (!CombatManager.Instance.IsInProgress) break;
+                            var hand = q.PlayerCombatState?.Hand.Cards.ToList() ?? new();
+                            var blocked = new HashSet<CardModel>(triedOf[q].Concat(hand.Where(k => !Setup(k))));
+                            int before = blocked.Count;
+                            int n = q.Creature.IsDead ? 0 : await PlayerTurn(q, PolOf(q), false, 1, blocked);
+                            foreach (var k in blocked.Skip(before)) triedOf[q].Add(k);
+                            if (n == 0) setupActive.Remove(q);
+                        }
+                }
                 var active = alive.ToList();
                 for (int round = 0; round < 40 && active.Count > 0 && CombatManager.Instance.IsInProgress; round++)
                     foreach (var q in active.ToList())
@@ -548,7 +568,7 @@ static partial class RunSim
         }
         async Task<int> PlayerTurn(Player player, Policy policy, bool pre = true, int maxCards = 40, HashSet<CardModel>? triedIn = null)
         {
-            int playedN = 0;
+            int playedN = 0; PotionPolicy = policy;
             if (pre) {
             // 角色技能（技能按鈕，免費、冷卻制）：冷卻好就在出牌前發動
             if (policy["use_skills"] > 0 && CharacterSkills.TryUse(player))
@@ -673,6 +693,9 @@ static partial class RunSim
         await UsePotionList(player, combat, player.Potions.Where(p => !NeverUsePotions.Contains(p.GetType().Name)).Take(max).ToList());
     }
 
+    /// <summary>Policy of the player using potions (multiplayer effect-based potion targets).</summary>
+    public static Policy? PotionPolicy;
+
     static async Task UsePotionList(Player player, ICombatState combat, List<PotionModel> potions)
     {
         foreach (var potion in potions)
@@ -682,8 +705,13 @@ static partial class RunSim
             if (potion.TargetType == TargetType.AnyEnemy)
                 target = PotionRules.EnemyTarget(potion, player, combat);
             else if (potion.TargetType is TargetType.AnyAlly or TargetType.Self or TargetType.AnyPlayer)
-                target = potion.TargetType == TargetType.AnyAlly && combat.PlayerCreatures.Where(a => a != player.Creature && a.IsAlive && a.Player != null).ToList() is { Count: > 0 } allies
-                    ? allies.OrderByDescending(a => Math.Max(0, Policy.IncomingDamage(a.Player!, combat) - a.Block)).ThenBy(a => (double)a.CurrentHp / Math.Max(1, a.MaxHp)).First()
+                target = potion.TargetType is TargetType.AnyAlly or TargetType.AnyPlayer && combat.PlayerCreatures.Where(a => (a != player.Creature || potion.TargetType == TargetType.AnyPlayer) && a.IsAlive && a.Player != null).ToList() is { Count: > 0 } allies
+                    && (allies.Count > 1 || allies[0] != player.Creature)
+                    ? (PotionPolicy is { } pp && pp["ally_target"] >= 2
+                        ? allies.OrderByDescending(a => pp.AllyGain(potion.DynamicVars, a, combat) + (a == player.Creature ? 1e-6 : 0)).First()
+                        : potion.TargetType == TargetType.AnyAlly
+                            ? allies.OrderByDescending(a => Math.Max(0, Policy.IncomingDamage(a.Player!, combat) - a.Block)).ThenBy(a => (double)a.CurrentHp / Math.Max(1, a.MaxHp)).First()
+                            : player.Creature)
                     : player.Creature;
             if (potion.TargetType == TargetType.AnyEnemy && target == null) continue;
             try { potion.EnqueueManualUse(target); await RunManager.Instance.ActionExecutor.FinishedExecutingActions(); } catch { }
