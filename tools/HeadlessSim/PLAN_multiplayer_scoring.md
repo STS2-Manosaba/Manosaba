@@ -155,6 +155,22 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
 - 結論：手調的團隊規則都沒有勝過「輪流出牌＋單人分數」。多人時哪些牌該有不同分數，等 P3 用多人實戰重新評分量出來；有了多人分數後，`mp_team_debuff`、`mp_interleave` 3／4、`ally_target` 2 可以再測一次。
 - 已知問題：Mago + Noah 打 Infested Prisms 時，一人陣亡後偶爾卡在無限回合（560 局中 3 次）。
 
+## 六之二、P4.5：多人遊玩邏輯補強（2026-12-09 使用者要求：AI 隊友實測前先把出牌與遊玩邏輯做完整）
+
+每項用 `mp_ab.ps1`（7 組雙人）或 `mpgauntlet --cards`（單卡多人試煉）驗證，有提升才採用並 commit。
+
+1. **多人分數持續為負的卡逐張稽核**：先查 bot 是否用錯（時機、目標、對生成卡的處理），像 DyingMessage（−0.75 → −0.07）。
+   - 對象：Inhibition（給玩家能力）、GuiltQuestion（給隊友 2 張 GuiltSuspicion）、TrialStart（全隊抽牌堆加 Vote）、LeiaProtect、MiriaProtect、Scabbard、PerformanceDress、InformationSharing、MindSharing、BorrowYourBody、MovieInvitation、IsekaiElevator、TraumaReveal、LetHeartBurn、TheCenter。
+   - 修正後用單卡多人試煉重測，並更新多人分數。
+2. **隊友塞給我的牌**：GuiltSuspicion、Vote 等由隊友產生、放進我的手牌或抽牌堆的卡，確認 bot 會正確打出或保留。
+3. **原版多人卡稽核**：Coordinate、Rally、TagTeam、HuddleUp、Intercept、CoveringFire、Largesse 等原版角色的多人卡，確認目標與時機。
+4. **寶箱協調**：多人寶箱裡 bot 之間先溝通分配，讓總價值最高、不進猜拳（P5「AI 不搶」的模擬基礎）。
+5. **共同事件投票**：共享事件改成各 bot 投票、多數決，平手跟較弱玩家（與地圖 `mp_vote` 同一套）。
+6. **三人隊伍**：用 3 人隊伍跑整局，確認穩定（無卡死、無錯誤）並看打法是否需要調整。
+7. **第二幕多人快照試煉**：補第二幕的多人分數，讓後期選牌也有多人依據。
+8. **Fool／Vakuu 接管**：確認接管期間其他玩家的出牌順序與 bot 行為正確。
+9. 用多人分數重測先前關掉的開關（`ally_target` 2、`mp_interleave` 3、`mp_team_debuff`）：進行中。
+
 ## 七、P5：遊戲內 AI 隊友（2026-12-08 使用者提出，排在最後）
 
 目標：多人遊玩時，房主在戰鬥前（大廳／開局設定）多一個選項，可以加入一名 AI 隊友。
