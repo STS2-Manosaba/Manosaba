@@ -231,6 +231,7 @@ public sealed partial class AutopilotController : Node
         if (AutopilotBrain.BasePolicy is not { } basePolicy) return null;
         CardValues.Character = player.Character.GetType().Name;
         CardValues.Multiplayer = run.Players.Count > 1;
+        CardValues.Mates = run.Players.Where(p => p != player).Select(p => p.Character.GetType().Name).ToArray();
         var policy = basePolicy.ForCharacter(CardValues.Character);
         if (player.Creature.IsDead) return null;
 

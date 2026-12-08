@@ -52,5 +52,7 @@
  "gold_ctx": 1.0,
  "kd_curse": 1.0,
  "mp_vote": 1,
- "mp_sacrifice": 1
+ "mp_sacrifice": 1,
+ "mp_cover_strict": 1,
+ "mp_ally_block": 1
 }

@@ -5961,6 +5961,17 @@
   "worst": "SakurabaEma",
   "worst_v": -0.0481
  },
+ "SaekiMiria|MiriaProtect": {
+  "mp": -0.0194,
+  "se": 0.0157,
+  "n": 880,
+  "rarity": "Uncommon",
+  "mp_only": true,
+  "best": "HikamiMeruru",
+  "best_v": 0.0841,
+  "worst": "HasumiLeia",
+  "worst_v": -0.0804
+ },
  "HikamiMeruru|DrugDealer": {
   "mp": -0.0197,
   "se": 0.016,
@@ -6566,16 +6577,16 @@
   "worst": "HikamiMeruru",
   "worst_v": -0.0834
  },
- "SaekiMiria|MiriaProtect": {
-  "mp": -0.0279,
-  "se": 0.0176,
+ "TonoHanna|PerformanceDress": {
+  "mp": -0.0278,
+  "se": 0.019,
   "n": 880,
   "rarity": "Uncommon",
   "mp_only": true,
-  "best": "HikamiMeruru",
-  "best_v": 0.1037,
-  "worst": "HasumiLeia",
-  "worst_v": -0.1493
+  "best": "SakurabaEma",
+  "best_v": 0.0617,
+  "worst": "SawatariCoco",
+  "worst_v": -0.1481
  },
  "ShitoAlisa|ForgeSpear": {
   "mp": -0.028,
@@ -6928,6 +6939,17 @@
   "best_v": 0.1021,
   "worst": "NikaidoHiro",
   "worst_v": -0.1176
+ },
+ "HasumiLeia|LeiaProtect": {
+  "mp": -0.0306,
+  "se": 0.0152,
+  "n": 880,
+  "rarity": "Uncommon",
+  "mp_only": true,
+  "best": "KurobeNanoka",
+  "best_v": 0.0393,
+  "worst": "HikamiMeruru",
+  "worst_v": -0.1274
  },
  "HikamiMeruru|HouseKeeping": {
   "mp": -0.0308,
@@ -8106,17 +8128,6 @@
   "worst": "HasumiLeia",
   "worst_v": -0.1138
  },
- "TonoHanna|PerformanceDress": {
-  "mp": -0.0483,
-  "se": 0.0186,
-  "n": 880,
-  "rarity": "Uncommon",
-  "mp_only": true,
-  "best": "HoshoMago",
-  "best_v": 0.0156,
-  "worst": "NikaidoHiro",
-  "worst_v": -0.1598
- },
  "ShitoAlisa|Inhibition": {
   "mp": -0.0486,
   "se": 0.0161,
@@ -8766,6 +8777,17 @@
   "worst": "HikamiMeruru",
   "worst_v": -0.1129
  },
+ "SaekiMiria|ScapeGoat": {
+  "mp": -0.0621,
+  "se": 0.0164,
+  "n": 880,
+  "rarity": "Uncommon",
+  "mp_only": true,
+  "best": "SawatariCoco",
+  "best_v": 0.0271,
+  "worst": "TachibanaSherry",
+  "worst_v": -0.1237
+ },
  "NatsumeAnan|MovableTypePrinting": {
   "mp": -0.0625,
   "se": 0.0182,
@@ -8854,17 +8876,6 @@
   "worst": "NatsumeAnan",
   "worst_v": -0.1544
  },
- "HasumiLeia|LeiaProtect": {
-  "mp": -0.0678,
-  "se": 0.0167,
-  "n": 880,
-  "rarity": "Uncommon",
-  "mp_only": true,
-  "best": "ShitoAlisa",
-  "best_v": 0.0141,
-  "worst": "HikamiMeruru",
-  "worst_v": -0.2251
- },
  "TonoHanna|Prepare": {
   "mp": -0.0702,
   "se": 0.0182,
@@ -8908,6 +8919,17 @@
   "best_v": 0.0044,
   "worst": "HoshoMago",
   "worst_v": -0.1492
+ },
+ "KurobeNanoka|DyingMessage": {
+  "mp": -0.0732,
+  "se": 0.0165,
+  "n": 880,
+  "rarity": "Rare",
+  "mp_only": true,
+  "best": "HoshoMago",
+  "best_v": 0.0222,
+  "worst": "NatsumeAnan",
+  "worst_v": -0.1424
  },
  "SakurabaEma|Electrocution": {
   "mp": -0.0733,
@@ -9118,17 +9140,6 @@
   "worst": "HikamiMeruru",
   "worst_v": -0.2235
  },
- "SaekiMiria|ScapeGoat": {
-  "mp": -0.1284,
-  "se": 0.0188,
-  "n": 880,
-  "rarity": "Uncommon",
-  "mp_only": true,
-  "best": "NatsumeAnan",
-  "best_v": -0.0059,
-  "worst": "SawatariCoco",
-  "worst_v": -0.2065
- },
  "HasumiLeia|AttractAttention": {
   "mp": -0.1994,
   "se": 0.02,
@@ -9150,16 +9161,5 @@
   "best_v": -0.0952,
   "worst": "SaekiMiria",
   "worst_v": -0.3334
- },
- "KurobeNanoka|DyingMessage": {
-  "mp": -0.0732,
-  "se": 0.0165,
-  "n": 880,
-  "rarity": "Rare",
-  "mp_only": true,
-  "best": "HoshoMago",
-  "best_v": 0.0222,
-  "worst": "NatsumeAnan",
-  "worst_v": -0.1424
  }
 }

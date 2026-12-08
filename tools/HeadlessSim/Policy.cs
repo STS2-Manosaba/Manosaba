@@ -213,6 +213,11 @@ sealed class Policy
         ["ev_fight_margin"] = (0.3, 0, 0.9),
         ["relic_char"] = (0, 0, 1),            // use per-character learned relic values ("Character|Relic") when present
         ["mp_sacrifice"] = (0, 0, 1),          // multiplayer: DyingMessage only when lethal is coming anyway; ScapeGoat valued by intercepted damage
+        ["mp_ff"] = (0, 0, 1),                 // multiplayer: teammates' expected Murderous Impulse friendly fire counts as incoming damage
+        ["mp_ff_self"] = (0, 0, 2),            // multiplayer: our own attacks' friendly fire on teammates counts as HP lost (x this)
+        ["mp_cover_strict"] = (0, 0, 1),       // multiplayer: ScapeGoat/LeiaProtect only when the covered ally would die or is much lower
+        ["mp_ally_block"] = (0, 0, 1),         // multiplayer: block given to an ally is valued against that ally's unblocked damage, not ours
+        ["mp_hold_suspicion"] = (0, 0, 1),     // multiplayer: never pass GuiltSuspicion on (costs 1 energy; holding it only grants Guilt)
         ["mp_team_debuff"] = (0, 0, 2),        // multiplayer: enemy Vulnerable/Weak value x (1 + this x living teammates)
         ["mp_vote"] = (0, 0, 1),               // multiplayer map path: 0 leader decides, 1 majority of each player planner (ties: weakest player)
         ["mp_interleave"] = (1, 0, 4),         // multiplayer: players play one card at a time in turn (simultaneous play, queued resolution)
@@ -372,6 +377,72 @@ sealed class Policy
     /// <summary>pre_turn_dot 開關（ChooseCard 時依目前 Policy 設定）；IncomingDamage 等靜態估算也據此略過行動前就會死的敵人。</summary>
     public static bool PreTurnDotAware = true;
 
+    /// <summary>Cards with an extra effect on a specific teammate (character or power on the target): prefer that ally (3+ players).</summary>
+    static readonly Dictionary<string, string> AllyCharBonus = new()
+    {
+        ["DuoCombination"] = "NikaidoHiro", ["LifelongFriend"] = "TonoHanna", ["FlyingBroom"] = "TachibanaSherry",
+    };
+
+    public static double AllyBonusMatch(CardModel c, Creature a)
+    {
+        var cn = c.GetType().Name;
+        if (AllyCharBonus.TryGetValue(cn, out var ch))
+            return a.Player?.Character?.GetType().Name.StartsWith(ch) == true ? 1 : 0;
+        if (cn == "Agreement") return a.Powers.FirstOrDefault(pw => pw.GetType().Name == "ArgumentPower")?.Amount ?? 0;
+        return 0;
+    }
+
+    /// <summary>mp_ff (set in ChooseCard): add teammates' expected Murderous Impulse friendly fire to incoming damage.</summary>
+    public static bool FriendlyFireAware;
+    static double? ffMult;
+
+    /// <summary>Lobby friendly-fire multiplier per Murderous Impulse stack (Manosaba lobby setting, default 10%).</summary>
+    public static double FriendlyFireMult()
+    {
+        if (ffMult is double m) return m;
+        m = 0.1;
+        try
+        {
+            var t = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("ManosabaLobbyDifficultyState") ?? a.GetTypes().FirstOrDefault(x => x.Name == "ManosabaLobbyDifficultyState"))
+                .FirstOrDefault(x => x != null);
+            if (t?.GetMethod("GetMurderousImpulseAllyDamageMultiplierForGameplay")?.Invoke(null, null) is decimal d) m = (double)d;
+        }
+        catch { }
+        ffMult = m;
+        return m;
+    }
+
+    static int PowerAmt(Creature c, string name) => c.Powers.FirstOrDefault(pw => pw.GetType().Name == name)?.Amount ?? 0;
+
+    /// <summary>Friendly fire a creature with Murderous Impulse deals per point of attack damage (0 when inhibited).</summary>
+    public static double FfPerDamage(Creature c) =>
+        PowerAmt(c, "InhibitionPower") >= 1 ? 0 : PowerAmt(c, "MurderousImpulsePower") * FriendlyFireMult();
+
+    /// <summary>Expected friendly fire on `me` from teammates still in their play phase: their hand's affordable attack damage x stacks x multiplier, split over valid targets.</summary>
+    public static int ExpectedFriendlyFire(Player me, ICombatState combat)
+    {
+        var allies = combat.PlayerCreatures.Where(a => a.IsAlive && a.Player != null).ToList();
+        double total = 0;
+        foreach (var m in allies)
+        {
+            if (m == me.Creature || m.Player!.PlayerCombatState is not { } ps || ps.Phase != PlayerTurnPhase.Play) continue;
+            double per = FfPerDamage(m);
+            if (per <= 0) continue;
+            int energy = ps.Energy;
+            double dmg = 0;
+            foreach (var k in ps.Hand.Cards.Where(k => k.Type == CardType.Attack).OrderBy(k => Math.Max(0, k.EnergyCost.GetResolved())))
+            {
+                int cost = Math.Max(0, k.EnergyCost.GetResolved());
+                if (cost > energy) break;
+                energy -= cost;
+                dmg += (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k);
+            }
+            int targets = allies.Count(a => a != m);
+            if (targets > 0) total += dmg * per / targets;
+        }
+        return (int)Math.Round(total);
+    }
+
     /// <summary>
     /// 敵人在攻擊前會受到、且無視格檔的傷害：毒與灼燒（PoisonPower／Manosaba BurnPower 等，敵方回合開始 AfterSideTurnStart 觸發，
     /// 以各自的 CalculateTotalDamageNextTurn 計算次數與增減傷）；災厄（DoomPower：我方回合結束時生命 ≤ 層數即死亡）。
@@ -403,6 +474,7 @@ sealed class Policy
             {
                 try { total += intent.GetTotalDamage(new[] { player.Creature }, e); } catch { }
             }
+        if (FriendlyFireAware) total += ExpectedFriendlyFire(player, combat);
         return total;
     }
 
@@ -493,7 +565,7 @@ sealed class Policy
                 if (mates.Count == 0 || unmetIncoming < player.Creature.CurrentHp) return -1000;
                 return this["w_power"] + mates.Count;
             }
-            if (cn == "ScapeGoat")
+            if (cn is "ScapeGoat" or "LeiaProtect")
             {
                 // our block; the covered ally's attack damage is redirected to us
                 if (mates.Count == 0) return -1000;
@@ -502,6 +574,8 @@ sealed class Policy
                 var t = mates.OrderByDescending(Need).ThenBy(Share).First();
                 double take = unmetIncoming + Need(t);
                 if (take - block >= player.Creature.CurrentHp) return -1000;
+                // mp_cover_strict: only redirect when it saves the ally or moves damage to a clearly healthier player
+                if (this["mp_cover_strict"] > 0 && Need(t) > 0 && Need(t) < t.CurrentHp && Share(t) > Share(player.Creature) - 0.2) return -1000;
                 target = t;
                 double sv = this["w_quality"] * CardValues.Quality(c) + this["w_block"] * Math.Min(block, take) / 10.0;
                 if (Need(t) >= t.CurrentHp) sv += this["w_kill"];   // saves the ally from dying
@@ -529,7 +603,7 @@ sealed class Policy
             else if (allies.Count > 0 && this["ally_target"] > 0)
             {
                 double Need(Creature a) => Math.Max(0, IncomingDamage(a.Player!, combat) - a.Block);
-                target = allies.OrderByDescending(Need).ThenBy(a => (double)a.CurrentHp / Math.Max(1, a.MaxHp)).First();
+                target = allies.OrderByDescending(a => AllyBonusMatch(c, a)).ThenByDescending(Need).ThenBy(a => (double)a.CurrentHp / Math.Max(1, a.MaxHp)).First();
                 if (block > 0)
                     v += this["w_block"] * (Math.Min(block, Need(target)) - Math.Min(block, unmetIncoming)) / 10.0;
             }
@@ -956,6 +1030,7 @@ sealed class Policy
         var pcs = player.PlayerCombatState!;
         int energy = pcs.Energy;
         PreTurnDotAware = this["pre_turn_dot"] > 0;
+        FriendlyFireAware = this["mp_ff"] > 0;
         JigaiAware = this["jigai_rule"] > 0;
         double? remTurns = null;
         var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
@@ -977,6 +1052,7 @@ sealed class Policy
             if (tried.Contains(c) || !c.CanPlay(out _, out _)) continue;
             if (Var(c, "HpLoss") >= player.Creature.CurrentHp) continue;
             if (this["mp_sacrifice"] > 0 && PlayValue(c, player, combat, turn, Math.Max(0, IncomingDamage(player, combat) - player.Creature.Block), out _) <= -1000) continue;
+            if (this["mp_hold_suspicion"] > 0 && c.GetType().Name == "GuiltSuspicion") continue;
             // 給自己災厄（米莉亞 餵食殘骸）：我方回合結束時災厄 ≥ 生命即死亡，災厄不會消退 → 會致死就不打；接近時扣分
             if (this["self_doom"] > 0 && c.TargetType == TargetType.Self && Var(c, "DoomPower") is var sd && sd > 0)
             {
@@ -1233,6 +1309,16 @@ sealed class Policy
                 && pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => k != c && Var(k, "MajokaPower") > 0))
                 other -= this["w_mahou_hold"] * (1 - majoka / 100.0);
             PlayValue(c, player, combat, turn, 0, out var tgt);
+            if (this["mp_ally_block"] > 0 && c.TargetType == TargetType.AnyAlly && block > 0 && tgt != null && tgt != player.Creature
+                && c.GetType().Name is not ("ScapeGoat" or "LeiaProtect"))
+            {
+                double need = Math.Max(0, IncomingDamage(tgt.Player!, combat) - tgt.Block);
+                other += this["w_block"] * Math.Min(block, need) / 10.0 + this["w_block_excess"] * Math.Max(0, block - need) / 10.0;
+                block = 0;
+            }
+            if (this["mp_ff_self"] > 0 && c.Type == CardType.Attack && dmg > 0 && FfPerDamage(player.Creature) is var ffp && ffp > 0
+                && combat.PlayerCreatures.Any(a => a != player.Creature && a.IsAlive))
+                other -= this["mp_ff_self"] * this["w_block"] * dmg * ffp / 10.0;   // our attack also hits a teammate
             // Alisa RestrictionRelease: exhausts the hand and adds 8 zero-cost Fireballs -> treat their total damage as a
             // single-target damage pool (the set planner spreads it and counts kills), minus the value of the exhausted hand
             if (this["gen_burst"] > 0 && c.GetType().Name == "RestrictionRelease" && dmg <= 0)

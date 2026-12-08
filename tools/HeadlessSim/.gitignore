@@ -17,3 +17,5 @@ output/*
 !output/mp_card_quality.json
 !output/mp_card_values.json
 !output/mp_card_detail.json
+!output/mp_card_mates.json
+!output/mp_card_quality_mates.json

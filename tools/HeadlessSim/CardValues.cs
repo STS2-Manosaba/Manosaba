@@ -63,15 +63,37 @@ static class CardValues
     static Dictionary<string, Dictionary<string, double>> MpSim = new();
     public static double MpWeight = 0.5;   // multiplayer 2p A/B: +1.85 floors, wins 22->24 (210 runs)
 
+    /// <summary>Per-teammate multiplayer quality (character -> card -> teammate character -> quality), mp_card_quality_mates.json.</summary>
+    static Dictionary<string, Dictionary<string, Dictionary<string, double>>> MpMates = new();
+    /// <summary>Teammates' characters (set with Character); empty outside multiplayer.</summary>
+    public static string[] Mates = [];
+    /// <summary>Use the per-teammate values when the teammates are known (mp_mates; A/B before turning on).</summary>
+    public static bool UseMates;
+
+    public static void LoadMpMatesJson(string json) =>
+        MpMates = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, Dictionary<string, double>>>>(json) ?? new();
+
+    static double MpValue(string name, double fallback)
+    {
+        if (UseMates && Mates.Length > 0 && MpMates.TryGetValue(Character!, out var mm) && mm.TryGetValue(name, out var per))
+        {
+            var vs = Mates.Where(per.ContainsKey).Select(m => per[m]).ToList();
+            if (vs.Count > 0) return vs.Average();
+        }
+        return fallback;
+    }
+
     static double MpBlend(string name, double single) =>
         Multiplayer && MpWeight > 0 && Character != null && MpSim.TryGetValue(Character, out var mv) && mv.TryGetValue(name, out var mq)
-            ? (1 - MpWeight) * single + MpWeight * mq : single;
+            ? (1 - MpWeight) * single + MpWeight * MpValue(name, mq) : single;
 
     // multiplayer-only cards have no single-player value
     static bool MpOnly(string name, out double q)
     {
         q = 0;
-        return Multiplayer && MpWeight > 0 && Character != null && MpSim.TryGetValue(Character, out var mv) && mv.TryGetValue(name, out q);
+        if (!(Multiplayer && MpWeight > 0 && Character != null && MpSim.TryGetValue(Character, out var mv) && mv.TryGetValue(name, out q))) return false;
+        q = MpValue(name, q);
+        return true;
     }
 
     public static void LoadMpSimJson(string json) =>

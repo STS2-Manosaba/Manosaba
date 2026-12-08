@@ -480,6 +480,7 @@ static partial class RunSim
                 AccessTools.Field(s.GetType(), "_localPlayerId")?.SetValue(s, q.NetId);
         if (!PartyInfo.TryGetValue(q, out var info)) return null;
         CardValues.Character = info.ch;
+        CardValues.Mates = PartyInfo.Where(kv => kv.Key != q).Select(kv => kv.Value.ch).ToArray();
         sel.Policy = info.pol;
         return info.pol;
     }

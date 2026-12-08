@@ -2,7 +2,7 @@
 
 Per card: team value = mean over (seed, fight) of [(win - base_win) + (base_hp_loss - hp_loss)], i.e. the same paired
 "win plus HP saved" utility the single-player trials use, but for the whole team. Also split by teammate.
-Usage: python mp_scores.py <csv glob> [--single output/card_sim_values.json]
+Usage: python mp_scores.py <csv glob> [--single output/card_sim_values.json] [--override <csv glob>]...
 Writes output/mp_card_values.json {Character: {Card: score}} and prints the top/bottom cards and the multiplayer-only cards.
 """
 import collections, csv, glob, json, os, statistics as st, sys
@@ -14,8 +14,18 @@ single_path = sys.argv[sys.argv.index("--single") + 1] if "--single" in sys.argv
 vals = collections.defaultdict(list)
 by_mate = collections.defaultdict(lambda: collections.defaultdict(list))
 info = {}
-for f in glob.glob(pat):
+# --override GLOB (repeatable): newer single-card trials; their (character, card) rows replace the main ones
+ovr = [sys.argv[i + 1] for i, x in enumerate(sys.argv) if x == "--override"]
+ovr_files = [f for g in ovr for f in glob.glob(g)]
+ovr_keys = set()
+for f in ovr_files:
     for r in csv.DictReader(open(f, encoding="utf-8")):
+        ovr_keys.add(r["character"] + "|" + r["card"])
+for f in glob.glob(pat) + ovr_files:
+    is_ovr = f in ovr_files
+    for r in csv.DictReader(open(f, encoding="utf-8")):
+        if not is_ovr and r["character"] + "|" + r["card"] in ovr_keys:
+            continue
         u = (int(r["win"]) - int(r["base_win"])) + (float(r["base_hp_loss"]) - float(r["hp_loss"]))
         key = r["character"] + "|" + r["card"]
         vals[key].append(u)
@@ -57,3 +67,10 @@ for k in rows:
     detail[k] = {"mp": out[k], "se": round(se(vals[k]), 4), "n": len(vals[k]), "rarity": info[k][1], "mp_only": info[k][2],
                  "best": b[0], "best_v": round(b[1], 4), "worst": w[0], "worst_v": round(w[1], 4)}
 json.dump(detail, open(os.path.join(HERE, "output", "mp_card_detail.json"), "w", encoding="utf-8"), indent=1)
+
+# per-teammate means (for picks that know the teammate): {Character: {Card: {Mate: [mean, n]}}}
+mates_out = collections.defaultdict(dict)
+for k in rows:
+    ch, card = k.split("|", 1)
+    mates_out[ch][card] = {m: [round(st.fmean(v), 4), len(v)] for m, v in by_mate[k].items()}
+json.dump(mates_out, open(os.path.join(HERE, "output", "mp_card_mates.json"), "w", encoding="utf-8"), indent=1)

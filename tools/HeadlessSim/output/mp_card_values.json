@@ -57,10 +57,10 @@
   "FutureOfPotions": -0.0173,
   "FortuneTelling": -0.0174,
   "Suicide": -0.0174,
+  "MiriaProtect": -0.0194,
   "MovieInvitation": -0.0238,
   "BorrowYourBody": -0.0259,
   "MindOverload": -0.027,
-  "MiriaProtect": -0.0279,
   "HouseKeeping": -0.0282,
   "CulpritVerdict": -0.0282,
   "MindSharing": -0.0292,
@@ -75,8 +75,8 @@
   "SnsExchange": -0.0436,
   "HitTweet": -0.0478,
   "HeartStopper": -0.0575,
-  "MindExpansion": -0.074,
-  "ScapeGoat": -0.1284
+  "ScapeGoat": -0.0621,
+  "MindExpansion": -0.074
  },
  "HikamiMeruru": {
   "WitchLanguageMastery": 0.2965,
@@ -404,6 +404,7 @@
   "IceStrike": -0.0252,
   "NanokaPuppet": -0.026,
   "SherryPuppet": -0.0278,
+  "PerformanceDress": -0.0278,
   "Gallows": -0.0283,
   "ToughItOut": -0.0283,
   "PicnicTime": -0.0283,
@@ -416,7 +417,6 @@
   "Guillotine": -0.0379,
   "RiskDice": -0.0401,
   "DeathPendulum": -0.0415,
-  "PerformanceDress": -0.0483,
   "Suicide": -0.0497,
   "AngelsDice": -0.0534,
   "Inhibition": -0.0546,
@@ -711,6 +711,7 @@
   "ShowYouTheUnseen": -0.0296,
   "PortableFletchingStation": -0.0304,
   "Gallows": -0.0305,
+  "LeiaProtect": -0.0306,
   "GuiltConclusive": -0.0333,
   "Juggling": -0.0349,
   "SmartSpear": -0.0363,
@@ -722,7 +723,6 @@
   "FortuneTelling": -0.044,
   "Prepare": -0.0496,
   "TheCenter": -0.0502,
-  "LeiaProtect": -0.0678,
   "AttractAttention": -0.1994
  },
  "KurobeNanoka": {
@@ -796,10 +796,10 @@
   "SurppressiveShooting": -0.0549,
   "RelicSearch": -0.0577,
   "Prison": -0.0592,
+  "DyingMessage": -0.0732,
   "Suicide": -0.0774,
   "DeckShot": -0.0865,
-  "DarkSight": -0.1096,
-  "DyingMessage": -0.0732
+  "DarkSight": -0.1096
  },
  "JogasakiNoah": {
   "Dissolve": 0.0929,
