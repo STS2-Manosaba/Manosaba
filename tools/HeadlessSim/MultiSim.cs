@@ -54,6 +54,8 @@ static partial class RunSim
                     foreach (var r in results) r.Floor = floor;
                     var log = new RoomLog { Act = act + 1, Floor = floor, HpBefore = leader.Creature.CurrentHp };
                     var hpBefore = players.Select(p => p.Creature.CurrentHp).ToList();
+                    var deckBefore = RoomSnapshots ? players.Select(p => p.Deck.Cards.Select(c => c.GetType().Name + (c.IsUpgraded ? "+" : "") + "|" + c.Rarity).ToList()).ToList() : null;
+                    var relicsBefore = RoomSnapshots ? players.Select(p => p.Relics.Select(r => r.GetType().Name + "|" + r.Rarity + "|" + RelicState(r)).ToList()).ToList() : null;
                     int bossesBefore = res.BossesKilled;
                     PreBoss = point.Children.Any(c => c.PointType == MapPointType.Boss);
                     Decisions.RestPoint = point;
@@ -65,6 +67,7 @@ static partial class RunSim
                     {
                         var li = i == 0 ? log : new RoomLog { Act = log.Act, Floor = floor, Type = log.Type, Detail = log.Detail, Turns = log.Turns };
                         li.HpBefore = hpBefore[i]; li.HpAfter = players[i].Creature.CurrentHp;
+                        if (deckBefore != null) { li.Deck = deckBefore[i]; li.Relics = relicsBefore![i]; }
                         results[i].Rooms.Add(li);
                     }
                     if (Verbose) Console.WriteLine($"  A{log.Act} F{floor,2} {log.Type,-9} {log.Detail,-34} " + string.Join("  ", players.Select(p => $"{p.Creature.CurrentHp}/{p.Creature.MaxHp}")));
@@ -115,6 +118,73 @@ static partial class RunSim
             try { CombatManager.Instance.Reset(graceful: false); } catch { }
         }
         return results;
+    }
+
+    /// <summary>One member of a team snapshot: character, deck ("Card[+]"), relics ("Relic|rarity|state").</summary>
+    public record TeamMember(string Character, List<string> Deck, List<string> Relics);
+
+    /// <summary>
+    /// P3 team trial: build the team from snapshots, add <paramref name="extra"/> cards to member <paramref name="target"/>,
+    /// fight one encounter at full HP. Returns team win (someone alive), team HP loss share (sum lost / sum max; 1 on a loss), turns.
+    /// </summary>
+    public static async Task<(bool win, double loss, int turns)> TeamTrial(IReadOnlyList<TeamMember> team, int target, IEnumerable<string> extra,
+        string seed, string encId, Policy policy)
+    {
+        var players = new List<Player>();
+        for (int i = 0; i < team.Count; i++)
+        {
+            var m = team[i];
+            var p = Player.CreateForNewRun(Boot.Character(m.Character), UnlockState.all, (ulong)(i + 1));
+            foreach (var k in p.Deck.Cards.ToList()) p.Deck.RemoveInternal(k);
+            foreach (var id in m.Deck) AddCardToDeck(p, id.Split('|')[0].TrimEnd('+'), id.Split('|')[0].EndsWith('+'));
+            foreach (var entry in m.Relics)
+            {
+                var parts = entry.Split('|');
+                var have = p.Relics.FirstOrDefault(r => r.GetType().Name == parts[0]);
+                if (have == null && ModelDb.AllRelics.FirstOrDefault(r => r.GetType().Name == parts[0]) is { } rel)
+                    try { have = rel.ToMutable(); p.AddRelicInternal(have, silent: true); } catch { have = null; }
+                if (have != null && parts.Length > 2 && RestoreRelicState) SetRelicState(have, parts[2]);
+            }
+            if (i == target) foreach (var id in extra) AddCardToDeck(p, id.TrimEnd('+'), id.EndsWith('+'));
+            players.Add(p);
+        }
+        PartyInfo = players.Select((p, i) => (p, i)).ToDictionary(x => x.p, x => (policy.ForCharacter(team[x.i].Character), team[x.i].Character));
+        Party = players; CardValues.Multiplayer = true;
+        var leader = players[0];
+        var run = RunState.CreateForTest(players.ToArray(), ascensionLevel: Ascension, seed: seed + "/" + encId);
+        LocalContext.NetId = leader.NetId;
+        RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
+        var sel = new BotSelector(PartyInfo[leader].pol) { Player = leader };
+        using var selScope = CardSelectCmd.UseSelector(sel);
+        var res = new RunResult { Character = team[0].Character, Seed = seed };
+        try
+        {
+            RunManager.Instance.GenerateRooms();
+            SwitchTo(leader, sel);
+            await RunManager.Instance.SetActInternal(EncAct.TryGetValue(encId, out var ea) ? ea : 0);
+            var enc = ModelDb.AllEncounters.First(e => e.Id.Entry == encId).ToMutable();
+            var room = new CombatRoom(enc, run);
+            var log = new RoomLog { Type = room.RoomType.ToString() };
+            run.PushRoom(room);
+            double max = players.Sum(p => (double)p.Creature.MaxHp);
+            try { await Combat(run, leader, room, PartyInfo[leader].pol, sel, res, log, giveRewards: false); }
+            catch (Exception e) { res.Errors++; res.ErrorMessages.Add(encId + ": " + Inner(e).Message); }
+            finally
+            {
+                try { await room.Exit(run); } catch { }
+                try { CombatManager.Instance.Reset(graceful: true); } catch { }
+                if (run.CurrentRoom == room) run.PopCurrentRoom();
+            }
+            bool win = players.Any(p => !p.Creature.IsDead) && res.Errors == 0 && !log.Detail.Contains("stalemate");
+            double lost = players.Sum(p => (double)p.Creature.MaxHp - Math.Max(0, p.Creature.CurrentHp));
+            return (win, win ? lost / max : 1.0, log.Turns);
+        }
+        finally
+        {
+            Party = null; PartyInfo = new(); CardValues.Multiplayer = false;
+            try { RunManager.Instance.CleanUp(graceful: true); } catch { }
+            try { CombatManager.Instance.Reset(graceful: false); } catch { }
+        }
     }
 
     public static async Task<string> MultiProbe(string[] characters, string seed, Policy policy, string encId)

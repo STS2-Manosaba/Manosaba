@@ -131,13 +131,89 @@ RunSim.LossDepth = args.Contains("--loss-depth");
             case "mpprobe":   // mpprobe A,B --enc ENC_ID
                 Console.WriteLine(await RunSim.MultiProbe(chars.ToArray(), $"M{seedBase}", policy, Opt("--enc") ?? "SHRINKER_BEETLE_WEAK"));
                 return 0;
+            case "mpgauntlet":
+            {
+                // P3 multiplayer card trial: mpgauntlet Char --team-dir D --snap-act N --runs S [--cards A,B] [--shard i/n] [--csv-prefix P]
+                // Team snapshots: output/D/<Char>.json from `mprun Char --random-mates K --room-snapshots` (player 1 = Char).
+                // Each card is added to player 1's deck; the team fights act N elites+boss and all act N+1 fights; paired with the no-card baseline.
+                var shard = (Opt("--shard") ?? "0/1").Split('/').Select(int.Parse).ToArray();
+                var acts = MegaCrit.Sts2.Core.Models.ActModel.GetDefaultList().ToList();
+                var dir = Opt("--team-dir") ?? "mpsnap";
+                int snapAct = int.Parse(Opt("--snap-act") ?? "1");
+                var only = Opt("--cards")?.Split(',').ToHashSet(StringComparer.OrdinalIgnoreCase);
+                foreach (var c in chars)
+                {
+                    var A = acts[snapAct - 1]; var B = acts[Math.Min(snapAct, acts.Count - 1)];
+                    foreach (var e in A.AllEliteEncounters.Concat(A.AllBossEncounters)) RunSim.EncAct[e.Id.Entry] = snapAct - 1;
+                    foreach (var e in B.AllRegularEncounters.Concat(B.AllEliteEncounters).Concat(B.AllBossEncounters)) RunSim.EncAct[e.Id.Entry] = Math.Min(snapAct, acts.Count - 1);
+                    var encs = Opt("--only-encs")?.Split(',').ToList() ?? A.AllEliteEncounters.Concat(A.AllBossEncounters).Select(e => e.Id.Entry)
+                        .Concat(B.AllRegularEncounters.Concat(B.AllEliteEncounters).Concat(B.AllBossEncounters).Select(e => e.Id.Entry)).Distinct().OrderBy(x => x).ToList();
+                    // team snapshots: rows of one seed are the team in player order; take each member's deck before the act-N boss
+                    var teams = new List<List<RunSim.TeamMember>>();
+                    var rows = JsonSerializer.Deserialize<List<RunResult>>(File.ReadAllText(Path.Combine(OutDir, dir, c + ".json")), new JsonSerializerOptions { IncludeFields = true })!;
+                    foreach (var g in rows.GroupBy(r => r.Seed))
+                    {
+                        var members = new List<RunSim.TeamMember>();
+                        foreach (var r in g)
+                            if (r.Rooms.FirstOrDefault(x => x.Type == "Boss" && x.Act == snapAct && x.Deck != null) is { } bx)
+                                members.Add(new RunSim.TeamMember(r.Character, bx.Deck!, bx.Relics ?? new()));
+                        if (members.Count == g.Count() && members[0].Character == c) teams.Add(members);
+                    }
+                    if (teams.Count == 0) { Console.WriteLine($"{c}: no act-{snapAct} team snapshots in {dir}"); continue; }
+                    var seeds = Enumerable.Range(seedBase, runs).Select(i => $"T{i}").ToList();
+                    List<RunSim.TeamMember> TeamFor(int i) => teams[(int)((long)i * teams.Count / seeds.Count)];
+                    var pool = Boot.Character(c).CardPool.AllCards
+                        .Where(k => k.Rarity is MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Common or MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Uncommon
+                                    or MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Rare or MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Ancient)
+                        .Where(k => !CardValues.IsMultiplayerOnly(k) ? !CardValues.IsExcluded(k) : true)
+                        .Where(k => only == null || only.Contains(k.GetType().Name))
+                        .OrderBy(k => k.GetType().Name).Where((_, i) => i % shard[1] == shard[0]).ToList();
+                    var path = Path.Combine(OutDir, (Opt("--csv-prefix") ?? "mpgauntlet_") + $"{c}_{shard[0]}of{shard[1]}.csv");
+                    using var w = new StreamWriter(path) { AutoFlush = true };
+                    w.WriteLine("character,card,rarity,type,cost,mp_only,mates,seed,encounter,win,hp_loss,turns,base_win,base_hp_loss,base_turns");
+                    var baseline = new Dictionary<string, List<(bool win, double loss, int turns)>>();
+                    for (int i = 0; i < seeds.Count; i++)
+                    {
+                        var l = new List<(bool, double, int)>();
+                        foreach (var e in encs) l.Add(await RunSim.TeamTrial(TeamFor(i), 0, Array.Empty<string>(), seeds[i], e, policy));
+                        baseline[seeds[i]] = l;
+                    }
+                    Console.WriteLine($"[{c} shard {shard[0]}/{shard[1]}] {pool.Count} cards x {seeds.Count} seeds x {encs.Count} fights, {teams.Count} team snapshots; base win {baseline.Values.SelectMany(x => x).Average(x => x.win ? 1.0 : 0):P0}");
+                    foreach (var card in pool)
+                    {
+                        var sw = System.Diagnostics.Stopwatch.StartNew();
+                        string nm = card.GetType().Name;
+                        for (int i = 0; i < seeds.Count; i++)
+                        {
+                            var team = TeamFor(i);
+                            string mates = string.Join("+", team.Skip(1).Select(m => m.Character));
+                            for (int j = 0; j < encs.Count; j++)
+                            {
+                                var r = await RunSim.TeamTrial(team, 0, new[] { nm }, seeds[i], encs[j], policy);
+                                var b = baseline[seeds[i]][j];
+                                w.WriteLine($"{c},{nm},{card.Rarity},{card.Type},{(card.EnergyCost.CostsX ? "X" : card.EnergyCost.Canonical.ToString())},{(CardValues.IsMultiplayerOnly(card) ? 1 : 0)},{mates},{seeds[i]},{encs[j]}," +
+                                            $"{(r.win ? 1 : 0)},{r.loss:F4},{r.turns},{(b.win ? 1 : 0)},{b.loss:F4},{b.turns}");
+                            }
+                        }
+                        Console.WriteLine($"  {nm} ({sw.ElapsedMilliseconds / 1000}s)");
+                    }
+                }
+                return 0;
+            }
             case "mprun":   // mprun A,B[,C] --runs N --seed S [--json out.json]: one party, N seeds
             {
                 var all = new List<RunResult>();
                 for (int i = 0; i < runs; i++)
                 {
                     var sw = System.Diagnostics.Stopwatch.StartNew();
-                    var rs = await RunSim.MultiRun(chars.ToArray(), $"P{seedBase + i}", policy);
+                    // --random-mates K: chars[0] plus K teammates drawn per seed from the other characters (team snapshots for P3)
+                    var team = chars.ToArray();
+                    if (Opt("--random-mates") is { } rmk)
+                    {
+                        var rnd = new Random(RunSim.StableHash(chars[0] + "/mates/" + (seedBase + i)));
+                        team = new[] { chars[0] }.Concat(Boot.ModCharacters.Where(x => x != chars[0]).OrderBy(_ => rnd.Next()).Take(int.Parse(rmk))).ToArray();
+                    }
+                    var rs = await RunSim.MultiRun(team, $"P{seedBase + i}", policy);
                     all.AddRange(rs);
                     Console.WriteLine($"P{seedBase + i} {(rs[0].Won ? "WIN " : "LOSS")} act {rs[0].Act + 1} floor {rs[0].Floor} " + string.Join("  ", rs.Select(r => $"{r.Character} {r.Hp}/{r.MaxHp} deck {r.Deck.Count}"))
                         + $" errors {rs[0].Errors} {(rs[0].Won ? "" : rs[0].DeathCause)} ({sw.ElapsedMilliseconds} ms)");
