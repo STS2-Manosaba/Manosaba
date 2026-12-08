@@ -211,8 +211,10 @@ sealed class Policy
         ["event_rules"] = (1.0, 0, 1),
         ["ev_fight_model"] = (0.0, 0, 3),       // 事件戰（燈籠鑰匙騎士、拳擊賽）預估損失倍率；0 關
         ["ev_fight_margin"] = (0.3, 0, 0.9),
+        ["relic_char"] = (0, 0, 1),            // use per-character learned relic values ("Character|Relic") when present
+        ["mp_team_debuff"] = (0, 0, 2),        // multiplayer: enemy Vulnerable/Weak value x (1 + this x living teammates)
         ["mp_vote"] = (0, 0, 1),               // multiplayer map path: 0 leader decides, 1 majority of each player planner (ties: weakest player)
-        ["mp_interleave"] = (1, 0, 3),         // multiplayer: players play one card at a time in turn (simultaneous play, queued resolution)
+        ["mp_interleave"] = (1, 0, 4),         // multiplayer: players play one card at a time in turn (simultaneous play, queued resolution)
         ["ally_target"] = (1, 0, 2),           // multiplayer: AnyAlly cards go to the ally with the most unblocked incoming damage
         ["library_puzzle"] = (0, 0, 3),         // library: bonus for attacks that can knock out the warden until clue 1 (3 knockouts) is solved
         ["ev_sit_override"] = (0, 0, 15),       // bitmask: situational event rule overrides learned value (1 card events, 2 unrest, 4 tablet, 8 cheese)    // 打完預估 HP 比例低於此值就不打
@@ -622,6 +624,11 @@ sealed class Policy
                 _ => "w_var_other",
             };
             double mult = c.TargetType == TargetType.AllEnemies && w is "w_vuln" or "w_weak" or "w_dot" ? Math.Max(1, enemyCount) : 1;
+            // multiplayer: Vulnerable on an enemy boosts every teammate's attacks, Weak cuts its attacks on every player
+            // (monster attacks hit all players) -> worth more per living teammate
+            if (this["mp_team_debuff"] > 0 && w is "w_vuln" or "w_weak" && c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies
+                && c.Owner?.Creature.CombatState?.PlayerCreatures.Count(a => a != c.Owner.Creature && a.IsAlive) is > 0 and var mates)
+                mult *= 1 + this["mp_team_debuff"] * mates;
             // 給自己的減益（米莉亞等）：不是對敵效果。牌組有轉移減益的牌（LuckTransfer）時算正收益，否則算代價
             // 治療（HealingPower，類似再生）：N 層總共回 N(N+1)/2
             if (key == "HealingPower" && this["healing_power"] > 0) { v += this["w_heal"] * x * (x + 1) / 2; continue; }

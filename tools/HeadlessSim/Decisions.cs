@@ -29,7 +29,9 @@ static class Decisions
     public static double RelicValue(RelicModel r, Policy p)
     {
         double v = p["shop_relic_value"];
-        if (RelicValues != null && RelicValues.TryGetValue(r.GetType().Name, out var d)) v += p["relic_learn_w"] * d / 5;
+        // relic_char: this character's learned value ("Character|Relic", shrunk toward the shared value) when present
+        if (RelicValues != null && (p["relic_char"] > 0 && RelicValues.TryGetValue(CardValues.Character + "|" + r.GetType().Name, out var d)
+                                    || RelicValues.TryGetValue(r.GetType().Name, out d))) v += p["relic_learn_w"] * d / 5;
         return v;
     }
 

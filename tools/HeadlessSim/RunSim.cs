@@ -540,6 +540,15 @@ static partial class RunSim
                             if (!CombatManager.Instance.IsInProgress) break;
                             var hand = q.PlayerCombatState?.Hand.Cards.ToList() ?? new();
                             var blocked = new HashSet<CardModel>(triedOf[q].Concat(hand.Where(k => !Setup(k))));
+                            if (policy["mp_interleave"] >= 4)
+                            {
+                                // value-aware: a player joins the setup phase only while its own best card is a setup card
+                                var qpol = PolOf(q);
+                                var top = q.Creature.IsDead || q.PlayerCombatState?.Phase != PlayerTurnPhase.Play ? null
+                                    : qpol.ChooseCard(q, combat, turns, new HashSet<CardModel>(triedOf[q]));
+                                if (top == null || !Setup(top.Value.card)) { setupActive.Remove(q); continue; }
+                                blocked = new HashSet<CardModel>(triedOf[q].Concat(hand.Where(k => k != top.Value.card)));
+                            }
                             int before = blocked.Count;
                             int n = q.Creature.IsDead ? 0 : await PlayerTurn(q, PolOf(q), false, 1, blocked);
                             foreach (var k in blocked.Skip(before)) triedOf[q].Add(k);

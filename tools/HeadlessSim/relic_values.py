@@ -46,6 +46,7 @@ for r in runs:
 reach_mean = {k: st.mean(v) for k, v in reach.items()}
 
 acq = collections.defaultdict(list)
+acq_c = collections.defaultdict(list)
 allres = []
 for r in runs:
     s = score(r)
@@ -60,6 +61,7 @@ for r in runs:
                 continue
             res = s - reach_mean[(r["Character"], gfloor(x))]
             acq[name].append(res)
+            acq_c[(r["Character"], name)].append(res)
             allres.append(res)
 
 mu = st.mean(allres)
@@ -69,9 +71,19 @@ for name, v in acq.items():
         continue
     out[name] = round((st.mean(v) - mu) * len(v) / (len(v) + SHRINK), 2)
 
+# per character ("Character|Relic"): shrink toward the shared value (n_c samples vs SHRINK pseudo-samples of the shared value)
+MIN_NC = 5
+for (ch, name), v in acq_c.items():
+    if len(v) < MIN_NC:
+        continue
+    g = out.get(name, 0.0)
+    out[ch + "|" + name] = round((len(v) * (st.mean(v) - mu) + SHRINK * g) / (len(v) + SHRINK), 2)
+
 path = os.path.join(HERE, "output", "relic_values.json")
 json.dump(dict(sorted(out.items(), key=lambda kv: -kv[1])), open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"{len(runs)} runs, {len(allres)} acquisitions, {len(out)} relics -> {path}")
-for k, v in list(sorted(out.items(), key=lambda kv: -kv[1]))[:12]: print(f"  {k:28} {v:+.2f} n={len(acq[k])}")
+glob_only = {k: v for k, v in out.items() if "|" not in k}
+print(f"  per-character entries: {len(out) - len(glob_only)}")
+for k, v in list(sorted(glob_only.items(), key=lambda kv: -kv[1]))[:12]: print(f"  {k:28} {v:+.2f} n={len(acq[k])}")
 print("  ...")
-for k, v in list(sorted(out.items(), key=lambda kv: kv[1]))[:12]: print(f"  {k:28} {v:+.2f} n={len(acq[k])}")
+for k, v in list(sorted(glob_only.items(), key=lambda kv: kv[1]))[:12]: print(f"  {k:28} {v:+.2f} n={len(acq[k])}")
