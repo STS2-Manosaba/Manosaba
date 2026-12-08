@@ -511,7 +511,10 @@ static partial class RunSim
         while (turns < 60)
         {
             await WaitUntil(() => !CombatManager.Instance.IsInProgress && turns > 0 || Wiped()
-                                  || party.Where(q => !q.Creature.IsDead).All(q => q.PlayerCombatState?.Phase == PlayerTurnPhase.Play && q.PlayerCombatState.TurnNumber > turns));
+                                  || party.Where(q => !q.Creature.IsDead).All(q => q.PlayerCombatState?.Phase == PlayerTurnPhase.Play && q.PlayerCombatState.TurnNumber > turns)
+                                  || Party != null && party.Any(q => q.PlayerCombatState?.TurnNumber > turns + 30));
+            // multiplayer runaway: the engine keeps cycling turns without a play phase (seen after a teammate dies) -> stalemate
+            if (Party != null && CombatManager.Instance.IsInProgress && party.Any(q => q.PlayerCombatState?.TurnNumber > turns + 30)) { turns = 60; break; }
             if (!CombatManager.Instance.IsInProgress || Wiped()) break;
             turns++;
             Policy PolOf(Player q)
