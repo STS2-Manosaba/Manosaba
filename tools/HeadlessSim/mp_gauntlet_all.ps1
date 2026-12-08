@@ -18,5 +18,5 @@ foreach ($c in $mods) {
         $procs += $p
     }
 }
-$procs | ForEach-Object { $_.WaitForExit() }
+while (($procs | Where-Object { -not $_.HasExited }).Count -gt 0) { Start-Sleep 5 }
 Write-Host "$(Get-Date -Format HH:mm:ss) done $Tag"
