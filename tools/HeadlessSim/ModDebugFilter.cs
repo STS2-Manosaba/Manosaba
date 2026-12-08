@@ -3,7 +3,7 @@ using System.Text;
 /// <summary>Drops per-turn debug lines that mod code writes straight to Console (e.g. "[Ribbon] ...") unless -vv.</summary>
 sealed class ModDebugFilter(TextWriter inner) : TextWriter
 {
-    static readonly string[] Prefixes = { "[Ribbon]" };
+    static readonly string[] Prefixes = { "[Ribbon]", "Collected power ", "No valid teammates found" };
     readonly StringBuilder line = new();
     public override Encoding Encoding => inner.Encoding;
 

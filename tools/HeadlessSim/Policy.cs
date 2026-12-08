@@ -217,6 +217,7 @@ sealed class Policy
         ["mp_ff_self"] = (0, 0, 2),            // multiplayer: our own attacks' friendly fire on teammates counts as HP lost (x this)
         ["mp_cover_strict"] = (0, 0, 1),       // multiplayer: ScapeGoat/LeiaProtect only when the covered ally would die or is much lower
         ["mp_ally_block"] = (0, 0, 1),         // multiplayer: block given to an ally is valued against that ally's unblocked damage, not ours
+        ["mp_noop_skip"] = (0, 0, 1),          // multiplayer: skip ally cards that would do nothing (BorrowYourBody with no ally Strength)
         ["mp_hold_suspicion"] = (0, 0, 1),     // multiplayer: never pass GuiltSuspicion on (costs 1 energy; holding it only grants Guilt)
         ["mp_team_debuff"] = (0, 0, 2),        // multiplayer: enemy Vulnerable/Weak value x (1 + this x living teammates)
         ["mp_vote"] = (0, 0, 1),               // multiplayer map path: 0 leader decides, 1 majority of each player planner (ties: weakest player)
@@ -1053,6 +1054,9 @@ sealed class Policy
             if (Var(c, "HpLoss") >= player.Creature.CurrentHp) continue;
             if (this["mp_sacrifice"] > 0 && PlayValue(c, player, combat, turn, Math.Max(0, IncomingDamage(player, combat) - player.Creature.Block), out _) <= -1000) continue;
             if (this["mp_hold_suspicion"] > 0 && c.GetType().Name == "GuiltSuspicion") continue;
+            // BorrowYourBody copies the target ally's Strength: nothing happens when no ally has any
+            if (this["mp_noop_skip"] > 0 && c.GetType().Name == "BorrowYourBody"
+                && !combat.PlayerCreatures.Any(a => a != player.Creature && a.IsAlive && (a.Powers.FirstOrDefault(pw => pw.GetType().Name == "StrengthPower")?.Amount ?? 0) > 0)) continue;
             // 給自己災厄（米莉亞 餵食殘骸）：我方回合結束時災厄 ≥ 生命即死亡，災厄不會消退 → 會致死就不打；接近時扣分
             if (this["self_doom"] > 0 && c.TargetType == TargetType.Self && Var(c, "DoomPower") is var sd && sd > 0)
             {
