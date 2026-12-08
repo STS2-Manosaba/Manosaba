@@ -1,6 +1,6 @@
 {
   "MANOSABA-BASEMENT_GUARDIAN_EVENT_ENCOUNTER.title": "地下室探索",
-  "MANOSABA-BASEMENT_GUARDIAN_EVENT_ENCOUNTER.loss": "{character}试图在[gold]{event}[/gold]中夺取仪式剑，却被看守击败。",
+  "MANOSABA-BASEMENT_GUARDIAN_EVENT_ENCOUNTER.loss": "{character}试图在[gold]{encounter}[/gold]中夺取仪式剑，却被看守击败。",
   "MANOSABA-ANOMALOUS_LIBRARY_ENCOUNTER.title": "异变图书馆",
   "MANOSABA-ANOMALOUS_LIBRARY_ENCOUNTER.loss": "{character}试图挑战未知的试炼，却被击败。"
 }
