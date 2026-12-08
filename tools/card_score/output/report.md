@@ -54,7 +54,7 @@ confidence：auto 純數值；partial 有額外邏輯（分數可能低估）；
 | mod | SawatariCoco | LiveStreamingEquipment | 41 | 41 | 0.88 | 0.93 | 0.97 | 0.88 | 0.88 | 40.39 | 4 | 12 | 0 |
 | mod | ShitoAlisa | LegIrons | 24 | 24 | 1.23 | 1.25 | 1.26 | 1.10 | 1.23 | 58.41 | 8 | 5 | 0 |
 | mod | TachibanaSherry | MagnifyingGlass | 39 | 39 | 0.90 | 0.94 | 0.97 | 0.89 | 0.90 | 42.55 | 4 | 8 | 0 |
-| mod | TonoHanna | FeatherFan | 43 | 43 | 0.91 | 0.89 | 0.90 | 0.88 | 0.91 | 39.11 | 1 | 9 | 0 |
+| mod | TonoHanna | FeatherFan | 43 | 43 | 0.91 | 0.89 | 0.90 | 0.87 | 0.91 | 39.11 | 1 | 9 | 0 |
 | original | Colorless |  | 65 | 65 | 1.04 | 1.07 | 1.24 | 1.04 | 1.04 | 52.87 | 9 | 8 | 0 |
 | original | Defect |  | 89 | 89 | 1.02 | 1.06 | 1.13 | 1.00 | 1.02 | 52.01 | 11 | 5 | 0 |
 | original | Ironclad |  | 88 | 88 | 0.99 | 1.02 | 1.06 | 0.99 | 0.99 | 50.06 | 7 | 6 | 0 |

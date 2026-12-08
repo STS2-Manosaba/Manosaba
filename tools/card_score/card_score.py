@@ -677,7 +677,7 @@ def score(card: Card, w: dict, overrides: dict | None = None):
         card.x_tables = {k: {int(x): float(v) for x, v in t.items() if v is not None} for k, t in tabs.items() if isinstance(t, dict)}
         evx = lambda t: sum(p * t.get(x, 0.0) for x, p in dist.items())
         if est.get("value_by_x") is None or all(v is None for v in est["value_by_x"].values()):
-            card.mp_constraint = "MultiplayerOnly"
+            # 估計沒給單人值：以多人表暫代；是否多人限定只看卡牌程式碼（MultiplayerConstraint）
             card.x_tables["solo"] = card.x_tables.get("multi", {})
             card.x_tables["upg"] = card.x_tables.get("multi_upg", card.x_tables["solo"])
         card.raw, card.raw_upg = evx(card.x_tables["solo"]), evx(card.x_tables["upg"])
@@ -701,8 +701,7 @@ def score(card: Card, w: dict, overrides: dict | None = None):
             card.cost = est["effective_cost"]
             card.cost_upg = est.get("effective_cost_upgraded", max(card.cost + card.upg_cost, 0))
         solo = est.get("value")
-        if solo is None:  # 多人限定卡：單人不存在，以多人值暫代（finalize 會排除單人分數）
-            card.mp_constraint = "MultiplayerOnly"
+        if solo is None:  # 估計沒給單人值：以多人值暫代；是否多人限定只看卡牌程式碼（MultiplayerConstraint）
             solo = est["value_multi"]
             card.raw_upg = float(est.get("value_multi_upgraded", solo))
         else:
