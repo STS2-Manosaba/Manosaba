@@ -170,3 +170,28 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
   - 存檔／讀檔、斷線重連時 AI 玩家的狀態。
   - 敵人血量依人數加成會把 AI 算進去，需要決定是否維持。
 - 實作前先讀遊戲的多人大廳與玩家加入流程（`PlayerChoiceSynchronizer`、`MapSelectionSynchronizer`、`TreasureRoomRelicSynchronizer`、`EventSynchronizer`），確認可行後再規劃細節。
+
+### P5 可行性（2026-12-09 讀反編譯原始碼）
+
+結論：可行，房主端可以完整代理一名「虛擬玩家」，不需要真的連線。
+
+- **網路是房主權威**：客戶端的動作都是送 `RequestEnqueueActionMessage` 給房主，房主 `EnqueueAction(action, ownerId)` 後再用 `ActionEnqueuedMessage { playerId }` 廣播。所以房主只要以 AI 的 id 走同一條路，所有客戶端都會照常執行。
+- **訊息可以冒名**：`NetMessageBus.SerializeMessage(senderId, …)` 把發送者 id 寫進封包；房主轉發廣播訊息時本來就用 `overrideSenderId` 保留原始發送者（`NetHostGameService.BroadcastMessage`）。房主代 AI 送訊息 =
+  1. 本地：`_messageBus.SendMessageToAllHandlers(message, aiId)`，讓房主自己的同步器以為是 AI 送來的；
+  2. 客戶端：`BroadcastMessage(message, exclude: 無, overrideSenderId: aiId)`。
+  這樣地圖投票、事件投票、寶箱、休息處、獎勵、`PlayerChoiceMessage` 都能沿用原本的同步器，不必逐一改寫。
+- **大廳**：`StartRunLobby.Players` 是 `StartRunLobbyPlayer` 清單，開局時 `LobbyBeginRunMessage.playersInLobby` 會把整份清單送給所有人，各端依清單建立玩家。房主加入一筆 id 為 AI 專用值、已就緒、指定角色的 `StartRunLobbyPlayer`，再廣播 `PlayerJoinedMessage`，客戶端大廳就會顯示這名玩家。
+
+### P5 實作步驟
+
+1. **AiPeer（房主端）**：保存 AI 的 id 與角色；提供 `Send(message)` 走上面的「本地分派 + 冒名廣播」。用 Harmony／反射取得 `NetHostGameService` 的 `_messageBus` 與 `BroadcastMessage`。
+2. **大廳 UI**：房主在多人大廳多一個「加入 AI 隊友」按鈕與角色選單。加入後顯示在玩家清單，可移除；只有房主看得到操作。設定與文案進五語 `settings_ui.json`（或大廳 UI 文案檔）。
+3. **戰鬥**：AI 在房主端用 Autopilot 的出牌邏輯（`Policy.ChooseCard`，已含給隊友的牌、藥水給隊友、多人分數），把出牌、用藥水、結束回合包成 `RequestEnqueueActionMessage` 經 AiPeer 送出。等真人都動作後才出牌（模擬器 `mp_interleave` 1 的順序）。
+4. **非戰鬥選擇**：獎勵、休息、商店、事件用 Autopilot 既有決策，經 AiPeer 送出對應訊息。
+5. **共同選擇最後才選、不搶**：
+   - 地圖投票：等真人都投完，投真人的多數；平手投較弱玩家的選擇（模擬器 `mp_vote`）。
+   - 共同事件：跟真人多數。
+   - 寶箱：等真人選完，選沒人選的遺物；都被選了才選價值最高的。
+6. **存檔／斷線**：AI 是存檔裡的一般玩家，讀檔時房主重新掛上 AiPeer（依存檔中的 AI id 判斷）。客戶端斷線不影響 AI。房主離開則整局結束（與原本相同）。
+7. **敵人血量加成**：預設把 AI 算進人數（等同多一位真人），之後可加設定。
+8. **驗證**：每一步需要實際開遊戲測，房主一人 + AI 即可測大部分流程；真人 + AI 由開發者測。
