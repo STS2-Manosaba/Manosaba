@@ -68,7 +68,7 @@ static class CardValues
     /// <summary>Teammates' characters (set with Character); empty outside multiplayer.</summary>
     public static string[] Mates = [];
     /// <summary>Use the per-teammate values when the teammates are known (mp_mates; A/B before turning on).</summary>
-    public static bool UseMates;
+    public static bool UseMates = true;   // 2p A/B 2x210 runs: wins 24->30 and 26->33, floors -0.37/+0.37
 
     public static void LoadMpMatesJson(string json) =>
         MpMates = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, Dictionary<string, double>>>>(json) ?? new();
