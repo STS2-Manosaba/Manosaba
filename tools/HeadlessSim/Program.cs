@@ -33,6 +33,7 @@ static class Cli
         RunSim.Verbose = args.Contains("-v");
         RunSim.MaxActs = int.Parse(Opt("--acts") ?? "99");
         GodotShims.Verbose = args.Contains("-vv");
+        if (!GodotShims.Verbose) Console.SetOut(new ModDebugFilter(Console.Out));   // mod relics print per-turn debug lines (Ribbon: ~200k lines per trial)
 
         Boot.Init(loadMods: !args.Contains("--no-mods"));
         DeathTrace.Install();
