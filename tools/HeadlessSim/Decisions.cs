@@ -343,7 +343,10 @@ static class Decisions
         // 依當下狀況的事件規則（event_rules）：比較選項給的卡、依缺血量決定回血、沒學過的事件用簡單規則
         // 只用在沒有學到價值的事件（A10：覆蓋有資料的事件 −0.38±0.31，資料比手寫的血量判斷準）
         bool learned = EventValues != null && EventValues.Keys.Any(k => k.StartsWith(eventId + "|"));
-        if (p["event_rules"] > 0 && (!learned || !firstChoice) && SituationalEvent(eventId, opts, player, p, firstChoice) is { } sit) return sit;
+        // ev_sit_override：逐條讓情境規則蓋過學到的值（bit1 給卡事件、2 UNREST_SITE、4 TABLET_OF_TRUTH、8 ROOM_FULL_OF_CHEESE）
+        int bit = eventId switch { "AMALGAMATOR" or "BUGSLAYER" => 1, "UNREST_SITE" => 2, "TABLET_OF_TRUTH" => 4, "ROOM_FULL_OF_CHEESE" => 8, _ => 0 };
+        if (bit != 0 && ((int)p["ev_sit_override"] & bit) != 0) learned = false;
+        if (p["event_rules"] > 0 && (!learned || !firstChoice) &&SituationalEvent(eventId, opts, player, p, firstChoice) is { } sit) return sit;
         // 斷橋（SLIPPERY_BRIDGE）：「跨越」移除提示框上的那張牌（第一張從非基本牌隨機），「撐住」扣 3+N 生命換一張。
         // 那張牌值得留（選卡價值高於拿牌門檻）且撐住後血量仍 ≥ 50% → 撐住；否則跨越。每一頁都判斷（不只第一步）
         if (p["event_card_aware"] > 0 && eventId == "SLIPPERY_BRIDGE"
