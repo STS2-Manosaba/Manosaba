@@ -87,7 +87,13 @@ static class EncounterRules
         if (p["library_rule"] > 0 && Enemy(combat, "LibraryInfiniteRevivalPower") > 0)
         {
             if (c.Type == CardType.Power) v += p["library_rule"] * 1.5;
-            if (attack && c.TargetType != TargetType.AllEnemies) v -= p["library_rule"] * dmgW * 0.6 * (Policy.Var(c, "Damage") + Policy.Var(c, "CalculatedDamage")) * Math.Max(1, hits);
+            // library_puzzle：第一條線索（變身前擊倒 3 次）未完成時，能一擊擊倒典獄長的攻擊改為加分（每條線索 = 變身後 10% 最大生命）
+            var warden = combat.Enemies.FirstOrDefault(e => e.IsAlive && e.Powers.Any(q => q.GetType().Name == "LibraryInfiniteRevivalPower"));
+            double dmg = (Policy.Var(c, "Damage") + Policy.Var(c, "CalculatedDamage")) * Math.Max(1, hits);
+            bool clue1 = warden != null && warden.Powers.Any(q => q.GetType().Name == "LibraryClueOneSolvedPower");
+            if (p["library_puzzle"] > 0 && attack && warden != null && !clue1 && dmg >= warden.CurrentHp + warden.Block)
+                v += p["library_puzzle"] * 3;
+            else if (attack && c.TargetType != TargetType.AllEnemies) v -= p["library_rule"] * dmgW * 0.6 * (Policy.Var(c, "Damage") + Policy.Var(c, "CalculatedDamage")) * Math.Max(1, hits);
         }
         // Aeonglass（WitheringPresence）：每打 6 張塞一張 Wither 進手牌
         if (Enemy(combat, "WitheringPresencePower") > 0 || Self(player, "WitheringPresencePower") > 0) v -= 0.15;

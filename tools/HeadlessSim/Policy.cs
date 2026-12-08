@@ -211,6 +211,7 @@ sealed class Policy
         ["event_rules"] = (1.0, 0, 1),
         ["ev_fight_model"] = (0.0, 0, 3),       // 事件戰（燈籠鑰匙騎士、拳擊賽）預估損失倍率；0 關
         ["ev_fight_margin"] = (0.3, 0, 0.9),
+        ["library_puzzle"] = (0, 0, 3),         // library: bonus for attacks that can knock out the warden until clue 1 (3 knockouts) is solved
         ["ev_sit_override"] = (0, 0, 15),       // bitmask: situational event rule overrides learned value (1 card events, 2 unrest, 4 tablet, 8 cheese)    // 打完預估 HP 比例低於此值就不打
         ["library_rule"] = (1.0, 0, 2),         // 典獄長變身前：能力加分、單體攻擊降值（12/08 固定牌組 520 場：勝率 0.20→0.32；2 為 0.32）
         ["ev_library_avoid"] = (1.0, 0, 1),     // 異常圖書館不選 FIGHT（12/08 6 種子 +0.73/+0.48、勝 +29）
