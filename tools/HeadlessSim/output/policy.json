@@ -54,5 +54,6 @@
  "mp_vote": 1,
  "mp_sacrifice": 1,
  "mp_cover_strict": 1,
- "mp_ally_block": 1
+ "mp_ally_block": 1,
+ "mp_potion_ally": 1
 }
