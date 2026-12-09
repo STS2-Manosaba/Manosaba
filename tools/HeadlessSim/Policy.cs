@@ -217,7 +217,8 @@ sealed class Policy
         ["mp_ff_self"] = (0, 0, 2),            // multiplayer: our own attacks' friendly fire on teammates counts as HP lost (x this)
         ["mp_cover_strict"] = (0, 0, 1),       // multiplayer: ScapeGoat/LeiaProtect only when the covered ally would die or is much lower
         ["mp_ally_block"] = (0, 0, 1),         // multiplayer: block given to an ally is valued against that ally's unblocked damage, not ours
-        ["mp_potion_ally"] = (0, 0, 1),        // multiplayer: heal / block potions that can target any player go to the teammate who needs them most
+        ["mp_heartburn"] = (0, 0, 1),          // multiplayer: LetHeartBurn only when doomed or its Burn covers most enemy HP
+        ["mp_potion_ally"] = (0, 0, 1),       // multiplayer: heal / block potions that can target any player go to the teammate who needs them most
         ["mp_noop_skip"] = (0, 0, 1),         // multiplayer: skip ally cards that would do nothing (BorrowYourBody with no ally Strength)
         ["mp_hold_suspicion"] = (0, 0, 1),     // multiplayer: never pass GuiltSuspicion on (costs 1 energy; holding it only grants Guilt)
         ["mp_team_debuff"] = (0, 0, 2),        // multiplayer: enemy Vulnerable/Weak value x (1 + this x living teammates)
@@ -567,6 +568,18 @@ sealed class Policy
                 if (mates.Count == 0 || unmetIncoming < player.Creature.CurrentHp) return -1000;
                 return this["w_power"] + mates.Count;
             }
+            if (cn == "LetHeartBurn" && this["mp_heartburn"] > 0)
+            {
+                // drops us to 1 HP for that much Burn on every enemy: only when a teammate can carry the fight
+                // and either we die this turn anyway or the Burn covers most of the enemies' HP
+                int loss = player.Creature.CurrentHp - 1;
+                double enemyHp = enemies.Sum(e => e.CurrentHp + e.Block);
+                if (mates.Count == 0 || loss <= 0) return -1000;
+                bool doomed = unmetIncoming >= player.Creature.CurrentHp;
+                if (!doomed && loss * enemies.Count < 0.6 * enemyHp) return -1000;
+                if (!doomed && unmetIncoming > 0 && loss * enemies.Count < enemyHp) return -1000;
+                return this["w_kill"] + this["w_power"];
+            }
             if (cn is "ScapeGoat" or "LeiaProtect")
             {
                 // our block; the covered ally's attack damage is redirected to us
@@ -609,6 +622,13 @@ sealed class Policy
                 if (block > 0)
                     v += this["w_block"] * (Math.Min(block, Need(target)) - Math.Min(block, unmetIncoming)) / 10.0;
             }
+        }
+        else if (c.TargetType == TargetType.AnyPlayer && c.GetType().Name == "Inhibition"
+                 && combat.PlayerCreatures.Where(a => a.IsAlive && a.Player != null).OrderByDescending(a => PowerAmt(a, "InhibitionPower") >= 1 ? -1 : PowerAmt(a, "MurderousImpulsePower"))
+                        .ThenBy(a => a == player.Creature ? 1 : 0).FirstOrDefault() is { } inh)
+        {
+            // Inhibition only stops Murderous Impulse friendly fire: put it on the player with the most stacks
+            target = inh;
         }
         else if (c.TargetType == TargetType.AnyPlayer && this["ally_target"] >= 2
                  && combat.PlayerCreatures.Where(a => a != player.Creature && a.IsAlive && a.Player != null).ToList() is { Count: > 0 } mates)

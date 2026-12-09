@@ -188,6 +188,9 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
   - 第二幕多人試煉完成（mpg_a2，832 張），與第一幕相關 0.82；分數存 `mp_card_*_a2.json`，尚未接進 bot。
   - 倒地復活：引擎 `ReviveBeforeCombatEnd` 在隊友打贏時以 1 HP 復活，模擬器正常（雙人紀錄 228 次 1 HP 續行）。
   - `mp_potion_ally`（採用）：AnyPlayer／AnyAlly 的回血、格檔藥水給最需要的隊友，普通戰隊友將死也用。Meruru×7 隊友各 40 局：勝 17→21、層數 +0.16（雜訊內，邏輯正確故採用）。力量／能量藥水仍給自己。
+  - Inhibition（採用，無開關）：目標改為殺人衝動層數最多、尚無抑制的玩家。Anan −0.083 → −0.047、Ema −0.041 → −0.016（各 880 場）；新 csv 放 `mpg_fix/inh_*`。
+  - LetHeartBurn `mp_heartburn`：只在必死或燃燒蓋過多數敵血時打。−0.042 → −0.045 無差 → 維持關閉。
+  - 第一幕重跑（mpg_a1b）改用 `MANOSABA_BIN=bin/modsnap_NM` 固定 DLL 快照，避免開發者在主目錄建置時影響模擬。
   - BorrowYourBody `mp_noop_skip`：−0.039 → −0.047（雜訊內）→ 維持關閉。
   - 14 初步結論：原版 2 人敵血 ×2.2～2.6、敵方格檔與能力層數也放大，所以多人本來就不一定比單人好打。Noah 同角色 80% > 單人 65%；Nanoka 65%→25%、Anan 平均層數 33.6→20.1 落差最大，下一步逐場比對這兩位。
   - 14 結論：原版怪物攻擊 `AttackCommand.FromMonster` 預設 `TargetingAllOpponents`，每次攻擊打全部玩家，所以每人受傷與單人相同，敵血卻 ×2.2～2.6；bot 的 `IncomingDamage` 以每人受全額計算是正確的。Anan 雙人多死在第一幕菁英 BYGONE_EFFIGY（敵血倍增後打不完），屬遊戲難度設計，不是 bot 錯誤。多人勝率要高於單人只能靠大廳倍率／加成設計（開發者決定）。
