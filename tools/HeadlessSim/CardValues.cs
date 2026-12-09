@@ -73,6 +73,21 @@ static class CardValues
     public static void LoadMpMatesJson(string json) =>
         MpMates = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, Dictionary<string, double>>>>(json) ?? new();
 
+    /// <summary>Act-2 team-trial quality (mp_card_quality_a2.json); used when UseMpA2 (--mp-a2).</summary>
+    static Dictionary<string, Dictionary<string, double>> MpSimA2 = new();
+    public static bool UseMpA2;
+    public static void LoadMpSimA2Json(string json) =>
+        MpSimA2 = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(json) ?? new();
+
+    /// <summary>Blend act-1 and act-2 team values by the current act, weighted like ActWeights (act 1: 1 : 0.6, later: act 2 only).</summary>
+    static double MpActValue(CardModel c, string name, double v1)
+    {
+        if (!UseMpA2 || !MpSimA2.TryGetValue(Character!, out var a2) || !a2.TryGetValue(name, out var v2)) return v1;
+        int act = 0;
+        try { act = c.Owner?.RunState?.CurrentActIndex ?? 0; } catch { }
+        return act >= 1 ? v2 : (ActWeights[0] * v1 + ActWeights[1] * v2) / (ActWeights[0] + ActWeights[1]);
+    }
+
     static double MpValue(string name, double fallback)
     {
         if (UseMates && Mates.Length > 0 && MpMates.TryGetValue(Character!, out var mm) && mm.TryGetValue(name, out var per))
@@ -83,16 +98,16 @@ static class CardValues
         return fallback;
     }
 
-    static double MpBlend(string name, double single) =>
+    static double MpBlend(CardModel c, string name, double single) =>
         Multiplayer && MpWeight > 0 && Character != null && MpSim.TryGetValue(Character, out var mv) && mv.TryGetValue(name, out var mq)
-            ? (1 - MpWeight) * single + MpWeight * MpValue(name, mq) : single;
+            ? (1 - MpWeight) * single + MpWeight * MpActValue(c, name, MpValue(name, mq)) : single;
 
     // multiplayer-only cards have no single-player value
-    static bool MpOnly(string name, out double q)
+    static bool MpOnly(CardModel c, string name, out double q)
     {
         q = 0;
         if (!(Multiplayer && MpWeight > 0 && Character != null && MpSim.TryGetValue(Character, out var mv) && mv.TryGetValue(name, out q))) return false;
-        q = MpValue(name, q);
+        q = MpActValue(c, name, MpValue(name, q));
         return true;
     }
 
@@ -156,8 +171,8 @@ static class CardValues
         if (TryActSim(c, name, out var sa))
             q = (1 - SimWeight) * q + SimWeight * sa * (q / Math.Max(0.01, e?.Relative ?? q));
         else if (Character != null && Sim.TryGetValue(Character, out var sv) && sv.TryGetValue(name, out var s))
-            q = (1 - SimWeight) * q + SimWeight * MpBlend(name, s) * (q / Math.Max(0.01, e?.Relative ?? q));
-        else if (MpOnly(name, out var mo))
+            q = (1 - SimWeight) * q + SimWeight * MpBlend(c, name, s) * (q / Math.Max(0.01, e?.Relative ?? q));
+        else if (MpOnly(c, name, out var mo))
             q = (1 - SimWeight) * q + SimWeight * mo * (q / Math.Max(0.01, e?.Relative ?? q)); // 保留升級加成
         if (upgGap is double ug) q += ug;   // 已升級：模擬品質 + 模擬升級差距
         return q;

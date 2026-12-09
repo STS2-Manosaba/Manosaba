@@ -44,6 +44,7 @@ static class Cli
 CardValues.LoadUpgSim(Opt("--upg-gaps") ?? Path.Combine(OutDir, "upgrade_gaps.json"));
 CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality.json"));
         { var mpm = Path.Combine(OutDir, "mp_card_quality_mates.json"); if (File.Exists(mpm)) CardValues.LoadMpMatesJson(File.ReadAllText(mpm)); }
+        { var mp2 = Path.Combine(OutDir, "mp_card_quality_a2.json"); if (File.Exists(mp2)) CardValues.LoadMpSimA2Json(File.ReadAllText(mp2)); CardValues.UseMpA2 = args.Contains("--mp-a2"); }
         CardValues.UseMates = !args.Contains("--no-mp-mates");
         if (Opt("--mp-weight") is { } mw) CardValues.MpWeight = double.Parse(mw, System.Globalization.CultureInfo.InvariantCulture);
         if (!args.Contains("--no-act-values")) CardValues.LoadActSim(Opt("--act-values") ?? Path.Combine(OutDir, "card_sim_values_act.json"));
