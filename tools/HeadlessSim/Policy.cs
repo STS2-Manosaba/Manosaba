@@ -217,7 +217,8 @@ sealed class Policy
         ["mp_ff_self"] = (0, 0, 2),            // multiplayer: our own attacks' friendly fire on teammates counts as HP lost (x this)
         ["mp_cover_strict"] = (0, 0, 1),       // multiplayer: ScapeGoat/LeiaProtect only when the covered ally would die or is much lower
         ["mp_ally_block"] = (0, 0, 1),         // multiplayer: block given to an ally is valued against that ally's unblocked damage, not ours
-        ["mp_noop_skip"] = (0, 0, 1),          // multiplayer: skip ally cards that would do nothing (BorrowYourBody with no ally Strength)
+        ["mp_potion_ally"] = (0, 0, 1),        // multiplayer: heal / block potions that can target any player go to the teammate who needs them most
+        ["mp_noop_skip"] = (0, 0, 1),         // multiplayer: skip ally cards that would do nothing (BorrowYourBody with no ally Strength)
         ["mp_hold_suspicion"] = (0, 0, 1),     // multiplayer: never pass GuiltSuspicion on (costs 1 energy; holding it only grants Guilt)
         ["mp_team_debuff"] = (0, 0, 2),        // multiplayer: enemy Vulnerable/Weak value x (1 + this x living teammates)
         ["mp_vote"] = (0, 0, 1),               // multiplayer map path: 0 leader decides, 1 majority of each player planner (ties: weakest player)
@@ -1863,6 +1864,12 @@ sealed class Policy
             // 大戰第一回合：進攻／輔助藥水照舊規則直接用（避免帶著藥水死掉）；只有格擋、回血依狀況
 
             if (bigFight && turn == 1 && block <= 0 && heal <= 0) return 1;
+            if ((block > 0 || heal > 0) && PotionRules.AllyTarget(p, player, combat) is { } t && t != c)
+            {   // multiplayer: judge by the teammate the potion would go to
+                int tUnmet = Math.Max(0, IncomingDamage(t.Player!, combat) - t.Block), tMiss = t.MaxHp - t.CurrentHp;
+                if (block > 0) return tUnmet > 0 && tUnmet >= this["potion_block_leak"] * block ? 1 + Math.Min(tUnmet, block) / 10.0 : 0;
+                return tMiss >= heal * 0.8 && (t.CurrentHp < this["potion_heal_below"] * t.MaxHp || tUnmet >= t.CurrentHp) ? 1 + heal / 10.0 : 0;
+            }
             if (block > 0) return unmet > 0 && unmet >= this["potion_block_leak"] * block ? 1 + Math.Min(unmet, block) / 10.0 : 0;
             if (heal > 0) return missing >= heal * 0.8 && (c.CurrentHp < this["potion_heal_below"] * c.MaxHp || finishing) ? 1 + heal / 10.0 : 0;
             if (str > 0) return atkHits * str >= 8 ? 1 + atkHits * str / 10.0 : 0;
@@ -1874,7 +1881,15 @@ sealed class Policy
         if (freeOne) return new List<PotionModel> { pots.OrderByDescending(Value).First() };
         // 普通戰把藥水留給菁英／Boss：只在欄位滿（下方）或瀕死（上方）時用；大戰才依戰況逐瓶判斷
         if (bigFight || this["potion_hallway"] > 0)
+        {
             foreach (var p in pots) if (Value(p) > 0) res.Add(p);
+        }
+        else if (PotionRules.AllyAware)                                   // 普通戰：隊友這回合會死才用
+        {
+            foreach (var q in pots)
+                if (PotionRules.AllyTarget(q, player, combat) is { } at && at != c
+                    && Math.Max(0, IncomingDamage(at.Player!, combat) - at.Block) >= at.CurrentHp && Value(q) > 0) res.Add(q);
+        }
         if (!player.HasOpenPotionSlots && res.Count == 0)               // 欄位滿：用當下價值最高的一瓶，避免新藥水浪費
             res.Add(pots.OrderByDescending(Value).First());
         return res;

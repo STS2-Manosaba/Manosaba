@@ -581,7 +581,7 @@ static partial class RunSim
         }
         async Task<int> PlayerTurn(Player player, Policy policy, bool pre = true, int maxCards = 40, HashSet<CardModel>? triedIn = null)
         {
-            int playedN = 0; PotionPolicy = policy;
+            int playedN = 0; PotionPolicy = policy; PotionRules.AllyAware = Party != null && policy["mp_potion_ally"] > 0;
             if (pre) {
             // 角色技能（技能按鈕，免費、冷卻制）：冷卻好就在出牌前發動
             if (policy["use_skills"] > 0 && CharacterSkills.TryUse(player))
@@ -717,8 +717,10 @@ static partial class RunSim
             Creature? target = null;
             if (potion.TargetType == TargetType.AnyEnemy)
                 target = PotionRules.EnemyTarget(potion, player, combat);
+            else if (potion.TargetType is TargetType.AnyAlly or TargetType.AnyPlayer && PotionRules.AllyTarget(potion, player, combat) is { } at)
+                target = at;
             else if (potion.TargetType is TargetType.AnyAlly or TargetType.Self or TargetType.AnyPlayer)
-                target = potion.TargetType is TargetType.AnyAlly or TargetType.AnyPlayer && combat.PlayerCreatures.Where(a => (a != player.Creature || potion.TargetType == TargetType.AnyPlayer) && a.IsAlive && a.Player != null).ToList() is { Count: > 0 } allies
+                target =potion.TargetType is TargetType.AnyAlly or TargetType.AnyPlayer && combat.PlayerCreatures.Where(a => (a != player.Creature || potion.TargetType == TargetType.AnyPlayer) && a.IsAlive && a.Player != null).ToList() is { Count: > 0 } allies
                     && (allies.Count > 1 || allies[0] != player.Creature)
                     ? (PotionPolicy is { } pp && pp["ally_target"] >= 2
                         ? allies.OrderByDescending(a => pp.AllyGain(potion.DynamicVars, a, combat) + (a == player.Creature ? 1e-6 : 0)).First()

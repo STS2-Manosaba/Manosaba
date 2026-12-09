@@ -71,13 +71,38 @@ static class PotionRules
                 return hand.Count(realCards) > 0;
             // 回血：要缺血
             case "BloodPotion" or "RegenPotion" or "Ambergris" or "PainKillerPotion" or "LesserPainKillerPotion" or "GreaterPainKillerPotion":
-                return c.CurrentHp < c.MaxHp;
+                return c.CurrentHp < c.MaxHp
+                    || AllyAware && p.TargetType is TargetType.AnyPlayer or TargetType.AnyAlly
+                       && combat.PlayerCreatures.Any(a => a.IsAlive && a.Player != null && a.CurrentHp < a.MaxHp);
             // 對敵減傷：要有攻擊意圖的敵人
             case "WeakPotion" or "GreaterWeakPotion" or "ShacklingPotion" or "BeetleJuice" or "GreaterBeetleJuice" or "PotionOfBinding":
                 return enemies.Any(e => Policy.ThreatOf(e, player) > 0) || p.GetType().Name == "PotionOfBinding";
         }
         // 一般格擋藥水：本回合要有傷害進來（或已在格擋規則中判斷）
         return true;
+    }
+
+    /// <summary>Multiplayer: let heal / block potions that target any player go to a teammate (set from policy mp_potion_ally).</summary>
+    public static bool AllyAware;
+
+    static bool IsHeal(string n) => n is "BloodPotion" or "RegenPotion" or "Ambergris" or "PainKillerPotion" or "LesserPainKillerPotion" or "GreaterPainKillerPotion";
+    static bool IsBlock(string n) => n is "BlockPotion" or "LesserBlockPotion" or "GreaterBlockPotion";
+
+    /// <summary>Player target for an AnyPlayer / AnyAlly heal or block potion; null = no special choice.</summary>
+    public static Creature? AllyTarget(PotionModel p, Player player, ICombatState combat)
+    {
+        if (!AllyAware) return null;
+        string n = p.GetType().Name;
+        if (!IsHeal(n) && !IsBlock(n)) return null;
+        var team = combat.PlayerCreatures.Where(a => a.IsAlive && a.Player != null
+            && (a != player.Creature || p.TargetType == TargetType.AnyPlayer)).ToList();
+        if (team.Count == 0) return null;
+        if (IsHeal(n))
+            return team.Where(a => a.CurrentHp < a.MaxHp)
+                .OrderBy(a => a.CurrentHp - Math.Max(0, Policy.IncomingDamage(a.Player!, combat) - a.Block))
+                .ThenByDescending(a => a.MaxHp - a.CurrentHp).FirstOrDefault();
+        return team.OrderByDescending(a => Math.Max(0, Policy.IncomingDamage(a.Player!, combat) - a.Block))
+            .ThenBy(a => a.CurrentHp).First();
     }
 
     /// <summary>敵方目標：減傷類打威脅最高者；其餘打最容易擊殺（生命＋格擋最低）者。</summary>
