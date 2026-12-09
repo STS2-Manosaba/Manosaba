@@ -160,7 +160,7 @@ def pairs_html() -> str:
 
     def cell(a, b):
         p = pairs.get(f"{a}+{b}") or pairs.get(f"{b}+{a}")
-        if a == b or not p:
+        if not p:
             return "<td></td>"
         w = p["win"]
         alpha = min(1.0, w / 0.6)
@@ -169,11 +169,18 @@ def pairs_html() -> str:
 
     head = "".join(f"<th>{_h.escape(CHAR_ZH.get(c, c))}</th>" for c in order)
     rows = "".join(f"<tr><th>{_h.escape(CHAR_ZH.get(a, a))}</th>" + "".join(cell(a, b) for b in order) + "</tr>" for a in order)
+    def solo(c, k, f):
+        v = chars[c].get("solo_" + k)
+        return "" if v is None else f(v)
+
     summary = "".join(f"<tr><td>{_h.escape(CHAR_ZH.get(c, c))}</td><td class=\"num\">{chars[c]['win'] * 100:.0f}%</td>"
-                      f"<td class=\"num\">{chars[c]['floor']:.1f}</td></tr>" for c in order)
+                      f"<td class=\"num\">{chars[c]['floor']:.1f}</td>"
+                      f"<td class=\"num\">{solo(c, 'win', lambda v: f'{v * 100:.0f}%')}</td>"
+                      f"<td class=\"num\">{solo(c, 'floor', lambda v: f'{v:.1f}')}</td></tr>" for c in order)
     return f"""<h3>雙人組合通關率</h3>
-    <p class="note">13 位角色兩兩組隊（{len(pairs)} 組），每組 A10 整局 {n} 次，兩個 bot 用與遊戲內自動戰鬥相同的打法。格子為三幕通關率，滑鼠停留可看平均層數。每組只有 {n} 局，單格誤差約 ±10%，請看整列趨勢。</p>
-    <div class="scroll"><table><thead><tr><th>角色</th><th>與所有隊友平均通關率</th><th>平均層數</th></tr></thead><tbody>{summary}</tbody></table></div>
+    <p class="note">13 位角色兩兩組隊（含同角色，共 {len(pairs)} 組），每組 A10 整局 {n} 次，兩個 bot 用與遊戲內自動戰鬥相同的打法。格子為三幕通關率（對角線是同角色組隊），滑鼠停留可看平均層數。每組只有 {n} 局，單格誤差約 ±10%，請看整列趨勢。</p>
+    <p class="note">「單人」欄是同一批種子單人跑的結果。原版多人規則下敵人血量為人數 × 1.1～1.3 倍（兩人約 2.2～2.6 倍），敵方格檔與能力層數也放大，怪物攻擊又會同時打到每位玩家，所以多人通常比單人難。大廳的敵人血量／攻擊倍率預設 100%，沒有額外加難度。</p>
+    <div class="scroll"><table><thead><tr><th>角色</th><th>與所有隊友平均通關率</th><th>平均層數</th><th>單人通關率</th><th>單人平均層數</th></tr></thead><tbody>{summary}</tbody></table></div>
     <div class="scroll"><table class="heat"><thead><tr><th></th>{head}</tr></thead><tbody>{rows}</tbody></table></div>"""
 
 
