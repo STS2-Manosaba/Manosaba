@@ -213,6 +213,8 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
     - `mp_damage_mult`（多人輸出權重）：1.15 兩輪勝 38→46、34→28，合計層數約 −0.25；1.3 勝 34→28 → 關閉。
     - Vantom Slippery 多人版 `mp_slip`（扣掉被滑溜吃掉的傷害，/10 尺度；舊單人規則少除 10 才會讓 bot 不攻擊）：隊伍快照 74.7→75.8、75.5→75.5 → 關閉。
     - Ceremonial Beast Plow `plow_rule`（採用，單人多人都生效）：打到 Plow 門檻以下會暈眩並清除力量，原本 w_stun 沒涵蓋。只打該王：單人 69.3→70.7、68.2→69.5（100 份），多人 78.4→79.1。
+    - 敵人 Intangible `enemy_intangible`（採用）：Test Subject 的 Nemesis 每隔一回合無形，原本 bot 當全額傷害估計；改為本組出牌的攻擊段數上限。只打 Test Subject：多人 13.2→13.8、11.8→12.9，單人 3.6→4.0。
+    - 盤點（12/10）：怪物施加但 bot 程式完全沒提到的能力 28 個（Frail、Plating、Tangled、Shrink、Constrict、Hex、PaperCuts、ChainsOfBinding、Ravenous、Infested…），Plow 與 Nemesis 已處理，其餘待逐一評估。
     - 91 組重跑（mpp_c1，同種子 300）：平均通關率 10.5% → 11.8%、層數 +0.57，已更新網頁。
     - 今日合計（MEND＋Sloth，種子 2000，7 隊 × 40 局）：勝 29→37、層數 +0.38、王 +18。
     - 已知紀錄問題：多人時 RoomLog.Detail 為全隊共用（營火只記到最後一位的選項）；不影響模擬，只影響依 Detail 分組的統計。

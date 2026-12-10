@@ -228,6 +228,7 @@ sealed class Policy
         ["enc_enrage_mult"] = (1, 0, 3),      // Enrage skill penalty scale
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
         ["mp_boss_hp_mult"] = (1, 0.5, 3),    // multiplayer boss fights: multiply w_hp_taken
+        ["enemy_intangible"] = (0, 0, 1),     // Intangible enemies take 1 per hit: cap planned damage at the set's hit count
         ["plow_rule"] = (0, 0, 2),            // Ceremonial Beast Plow: value of pushing it to Plow HP (stun + Strength removed)
         ["mp_slip"] = (0, 0, 2),              // multiplayer Vantom Slippery: penalty for damage a hit loses to Slippery (scaled /10 like damage values)
         ["mp_damage_mult"] = (1, 0.5, 2),     // multiplayer: multiply w_damage (enemy HP scales with players, fights last longer)
@@ -1636,6 +1637,13 @@ sealed class Policy
             // 擊殺模擬：群傷先套用，單體傷害依「威脅 / 剩餘 HP」高者優先集中
             // 硬化外殼：每回合最多失去 cap 點生命（格擋另計）
             var room = enemies.Select((e, i) => shellCap[i]).ToArray();
+            // Intangible enemy (Test Subject's Nemesis every other turn): each hit deals 1 -> the set can take at most its number of hits
+            if (this["enemy_intangible"] > 0)
+            {
+                double setHits = set.Where(k => k.Card.Type == CardType.Attack).Sum(k => Math.Max(1, Hits(k.Card)));
+                for (int i = 0; i < enemies.Count; i++)
+                    if (enemies[i].Powers.Any(pw => pw.GetType().Name == "IntangiblePower" && pw.Amount > 0)) room[i] = Math.Min(room[i], setHits);
+            }
             var hp = enemies.Select((e, i) => (e.CurrentHp <= preDot[i] ? 0 : e.CurrentHp - preDot[i] + e.Block) - Math.Min(aoe, room[i] + e.Block)).ToArray();
             for (int i = 0; i < enemies.Count; i++) room[i] = Math.Max(0, room[i] - Math.Max(0, aoe - enemies[i].Block));
             double dealt = aoe * enemies.Count;
