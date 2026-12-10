@@ -84,6 +84,7 @@ public class Entry
         ScriptManagerBridge.LookupScriptsInAssembly(typeof(Entry).Assembly);
         PerfectGuardInputTracker.EnsureInstalled();
         Manosaba.Autopilot.AutopilotController.EnsureInstalled();
+        Manosaba.AiTeammate.AiTeammateDriver.EnsureInstalled();
         CharacterSfxRegistry.Register(TachibanaSherry.CharacterId, SherrySfx.Instance);
         CharacterSfxRegistry.Register(SaekiMiria.CharacterId, SaekiMiriaSfx.Instance);
         CharacterSfxRegistry.Register(HasumiLeia.CharacterId, HasumiLeiaSfx.Instance);
