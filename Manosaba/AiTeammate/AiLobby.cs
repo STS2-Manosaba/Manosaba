@@ -114,14 +114,40 @@ internal static class Patch_LoadRunLobby_RestoreAiTeammates
     }
 }
 
-/// <summary>AI teammates have no platform account: show a fixed name on every machine (recognised by id range).</summary>
+/// <summary>
+/// AI teammates have no platform account: show "character name(AI)" on every machine (recognised by id range).
+/// The character comes from the run when one is in progress, otherwise from the character-select lobby.
+/// </summary>
 [HarmonyPatch(typeof(MegaCrit.Sts2.Core.Platform.PlatformUtil), nameof(MegaCrit.Sts2.Core.Platform.PlatformUtil.GetPlayerNameRaw))]
 internal static class Patch_AiTeammateName
 {
+    internal static WeakReference<NCharacterSelectScreen>? Screen;
+
     private static bool Prefix(ulong playerId, ref string __result)
     {
         if (!AiPeer.IsAiRange(playerId)) return true;
-        __result = AiLobby.Text("AI_TEAMMATE.name", "AI teammate") + $" {playerId - AiPeer.FirstAiId + 1}";
+        CharacterModel? ch = null;
+        try
+        {
+            ch = MegaCrit.Sts2.Core.Runs.RunManager.Instance.DebugOnlyGetState()?.Players.FirstOrDefault(p => p.NetId == playerId)?.Character;
+            if (ch == null && Screen != null && Screen.TryGetTarget(out var s) && GodotObject.IsInstanceValid(s) && s.Lobby is { } lobby)
+                ch = lobby.Players.FirstOrDefault(p => p.id == playerId).character;
+        }
+        catch (Exception e) { Log.Warn($"[Manosaba AI] name lookup failed: {e.Message}"); }
+        string title = ch?.Title.GetFormattedText() ?? AiLobby.Text("AI_TEAMMATE.name", "AI teammate");
+        __result = $"{title}(AI)";
         return false;
     }
+}
+
+[HarmonyPatch(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.InitializeMultiplayerAsHost))]
+internal static class Patch_AiName_HostScreen
+{
+    private static void Postfix(NCharacterSelectScreen __instance) => Patch_AiTeammateName.Screen = new(__instance);
+}
+
+[HarmonyPatch(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.InitializeMultiplayerAsClient))]
+internal static class Patch_AiName_ClientScreen
+{
+    private static void Postfix(NCharacterSelectScreen __instance) => Patch_AiTeammateName.Screen = new(__instance);
 }
