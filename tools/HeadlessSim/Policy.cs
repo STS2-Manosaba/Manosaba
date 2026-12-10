@@ -231,6 +231,7 @@ sealed class Policy
         ["fop_order"] = (0, 0, 1),            // FutureOfPotions without Meruru: only play it after the block cards (no penalty)
         ["confident_skip"] = (0, 0, 3),       // last 4 fights cost < confident_loss HP each: raise the pick threshold by this (free cantrips exempt)
         ["confident_loss"] = (0.05, 0, 1),
+        ["confident_thin"] = (0, 0, 1),       // ... also exempt small-deck cards (draw, exhaust others, cost <= 1 powers / exhaust cards)
         ["meruru_select"] = (0, 0, 2),       // Meruru PotionSelect: choose block / strength / heal by the situation and pairs to craft
         ["meruru_pot_free"] = (0, 0, 1),      // Meruru: use potions by value in normal fights too; drink heals that fit
         ["pick_nudge"] = (0, 0, 3),          // scale of the PickNudge table (per character / card pick corrections)
@@ -2133,6 +2134,19 @@ sealed class Policy
         return last.Count == 4 && last.Average(f => f.Loss) < this["confident_loss"];
     }
 
+    /// <summary>
+    /// Small-deck model (user 12/11): once the deck is strong, still take cards that keep the in-combat deck small —
+    /// draw cards, cards that exhaust other cards (ThinCards), and low-cost (≤ 1) powers or self-exhausting cards.
+    /// </summary>
+    static bool ThinFriendly(CardModel c)
+    {
+        if (c.Type is CardType.Status or CardType.Curse || c.EnergyCost.CostsX) return false;
+        int cost = c.EnergyCost.GetResolved();
+        if (Var(c, "Cards") >= 1 && cost <= 1) return true;
+        if (ThinCards.Contains(c.GetType().Name)) return true;
+        return cost <= 1 && (c.Type == CardType.Power || c.Keywords.Contains(CardKeyword.Exhaust));
+    }
+
     /// <summary>0-cost card that draws (SleepingPill...): adds no weight to the deck.</summary>
     static bool FreeCantrip(CardModel c) =>
         !c.EnergyCost.CostsX && c.EnergyCost.GetResolved() == 0 && Var(c, "Cards") >= 1 && c.Type is not (CardType.Status or CardType.Curse);
@@ -2225,7 +2239,7 @@ sealed class Policy
                 if (y != nm && sy.TryGetValue(string.CompareOrdinal(nm, y) < 0 ? nm + "|" + y : y + "|" + nm, out var sv)) q += this["w_syn_pick"] * sv;
         }
         q += this["w_equip_pick"] * CocoRules.PickBonus(c, player);
-        if (FreeCantrip(c) && Confident()) q += this["confident_skip"];
+        if (Confident() && (FreeCantrip(c) || this["confident_thin"] > 0 && ThinFriendly(c))) q += this["confident_skip"];
         // run-level checks (card_pairs_scan.ps1, 3 seeds all positive) the fight-level values miss
         if (this["pick_nudge"] > 0 && CardValues.Character is { } nch && PickNudge.TryGetValue((nch, c.GetType().Name), out var nudge))
             q += this["pick_nudge"] * nudge;
