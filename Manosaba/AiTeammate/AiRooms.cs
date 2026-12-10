@@ -74,3 +74,20 @@ internal static class Patch_AiActChange
             AiPeer.Enqueue(new VoteToMoveToNextActAction(ai, run.CurrentActIndex), ai.NetId);
     }
 }
+
+/// <summary>
+/// Entering combat waits for every player's SyncPlayerDataMessage (CombatStateSynchronizer). The AI never sends one,
+/// so the host sends the AI's serialized player as the AI right after its own.
+/// </summary>
+[HarmonyPatch(typeof(MegaCrit.Sts2.Core.Multiplayer.CombatStateSynchronizer), nameof(MegaCrit.Sts2.Core.Multiplayer.CombatStateSynchronizer.StartSync))]
+internal static class Patch_AiCombatSync
+{
+    private static void Postfix()
+    {
+        if (AiPeer.Ids.Count == 0 || RunManager.Instance.NetService?.Type != NetGameType.Host) return;
+        var run = RunManager.Instance.DebugOnlyGetState();
+        if (run == null) return;
+        foreach (var ai in run.Players.Where(p => AiPeer.IsAi(p.NetId)))
+            AiPeer.Send(new MegaCrit.Sts2.Core.Multiplayer.Messages.Game.SyncPlayerDataMessage { player = ai.ToSerializable() }, ai.NetId);
+    }
+}

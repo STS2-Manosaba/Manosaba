@@ -252,7 +252,9 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
 | `AiEvents.cs` | 寶箱（等真人選完，挑沒人選的）、共同事件（跟真人多數）、自己的事件副本（bot 事件決策） |
 | `AiRewards.cs` | 戰鬥獎勵：依序領取（藥水欄滿則略過），剩下的略過 |
 
-尚未處理／需實測確認：商店（AI 不購物，直接離開即可）、讀檔（已做：讀檔大廳依存檔中 AI 範圍的 id 把 AI 加回並標為就緒，待實測）、客戶端顯示 AI 名稱（沒有 Steam 名稱）。
+後續補上：`AiShop.cs`（依 bot 商店計畫購買，不移除卡；購買時把 `RewardSynchronizer.SyncLocal*` 改以 AI 身分送出）、AI 名稱（`PlatformUtil.GetPlayerNameRaw` 依 id 範圍顯示「AI 隊友 N」，五語）、進戰鬥同步（`CombatStateSynchronizer.StartSync` 後代 AI 送 `SyncPlayerDataMessage`，否則第一場戰鬥會卡住）。
+
+尚未處理／需實測確認：真人斷線重連時 AI 的狀態、讀檔（已做：讀檔大廳依存檔中 AI 範圍的 id 把 AI 加回並標為就緒，待實測）、客戶端顯示 AI 名稱（沒有 Steam 名稱）。
 
 實測建議順序：房主一人＋1 名 AI 開多人局 → 第一場戰鬥（AI 是否出牌、結束回合）→ 獎勵 → 地圖投票 → 休息處 → 事件 → 寶箱 → 換幕。遊戲 log 搜尋 `[Manosaba AI]`。
 
