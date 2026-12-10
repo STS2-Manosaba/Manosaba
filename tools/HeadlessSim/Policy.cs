@@ -238,7 +238,8 @@ sealed class Policy
         ["mp_pick_threshold"] = (0, 0, 1.6),   // multiplayer: reward/shop pick threshold (0 = use pick_threshold)
         ["wither_pen"] = (0.15, 0, 2),        // Aeonglass WitheringPresence: cost per card played (every 6 cards add a Wither to hand)
         ["fortify_big_only"] = (0, 0, 1),     // fortify_late only in elite / boss fights (keep Fortifier out of hallway fights)
-        ["weak_cycle"] = (0, 0, 2),           // Weak on later turns valued by the enemy's move cycle (replaces flat w_weak per stack)
+        ["vuln_cycle"] = (0, 0, 2),           // Vulnerable on later turns valued by our expected damage in those turns (replaces flat w_vuln)
+        ["weak_cycle"] = (0, 0, 2),          // Weak on later turns valued by the enemy's move cycle (replaces flat w_weak per stack)
         ["energy_potion_plan"] = (0, 0, 1),   // energy potions: drink when the turn plan gains more than keep x energy
         ["energy_potion_keep"] = (1.5, 0, 10), // ... kept value per energy in normal fights
         ["energy_potion_keep_big"] = (0.5, 0, 10), // ... in elite / boss fights
@@ -1622,6 +1623,24 @@ sealed class Policy
                     for (int t = Math.Max(1, w0); t < w0 + wk; t++) fut += fa[t];
                 }
                 other += (1 - artiShare) * (this["weak_cycle"] * this["w_hp_taken"] * 0.25 * fut - this["w_weak"] * wk * wl.Count);
+            }
+            // Vulnerable on later turns, priced by the damage we can still deal (user 12/10): +50% of the expected per-turn attack
+            // damage (team's in multiplayer) during the turns the new stacks cover, capped by the target's HP; replaces flat w_vuln
+            if (this["vuln_cycle"] > 0 && Var(c, "VulnerablePower") is var vkv && vkv > 0 && c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies
+                && enemies.Count > 0)
+            {
+                var vl = c.TargetType == TargetType.AllEnemies ? enemies : (tgt != null ? new List<Creature> { tgt } : enemies.Take(1).ToList());
+                int vk = (int)vkv;
+                int mates = player.Creature.CombatState?.PlayerCreatures.Count(a => a != player.Creature && a.IsAlive) ?? 0;
+                double perEnemy = PerTurnDamage(pcs) * (1 + mates) / enemies.Count;
+                double extra = 0;
+                foreach (var e in vl)
+                {
+                    int v0 = e.Powers.FirstOrDefault(pw => pw.GetType().Name == "VulnerablePower")?.Amount ?? 0;
+                    int turns = v0 + vk - Math.Max(1, v0);
+                    if (turns > 0) extra += 0.5 * Math.Min(perEnemy * turns, e.CurrentHp + e.Block);
+                }
+                other += (1 - artiShare) * (this["vuln_cycle"] * this["w_damage"] * extra / 10.0 - this["w_vuln"] * vk * vl.Count);
             }
             // 漂浮（FloatingPower）：受到的攻擊傷害 −20%，每層撐一個敵方回合。尚未漂浮 → 本回合威脅 ×20% 換算格擋；其餘層數算未來減傷
             if (this["w_float"] > 0 && Var(c, "FloatingPower") is var fl && fl > 0)
