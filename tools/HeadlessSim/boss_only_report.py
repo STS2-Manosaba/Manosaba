@@ -6,7 +6,7 @@ R = collections.defaultdict(dict)
 for f in glob.glob(os.path.join(D, '*.log')):
     pol, ch = os.path.basename(f)[:-4].split('__')
     txt = open(f, encoding='utf-8', errors='replace').read()
-    m = re.search(r'shard 0/1\].*?(\d+)%', txt)
+    m = re.search(r'shard 0/1\].*?(\d+)%', txt) or re.search(r'base win (\d+)%', txt)
     if m: R[pol][ch] = int(m.group(1))
 pols = sorted(R)
 chars = sorted({c for p in R.values() for c in p})

@@ -206,6 +206,11 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
     - Sloth（Knowledge Demon，每回合最多出 N 張）`sloth_rule`（採用）：只打該 Boss 8 角色 × 60 份牌組，勝率 48.9% → 53.5%。
     - Doom（Mago 的 Death 對所有玩家 +5 Doom；玩家回合結束生命 ≤ Doom 即死）`doom_rule`：含 Mago 7 隊 × 40 局，勝 9→8、層數 −0.11 → 關閉。
     - `mp_boss_hp_mult`（多人 Boss 戰再放大少受傷權重）1.3／1.6 都無明顯差 → 關閉。
+    - Enrage（Test Subject，任何玩家打技能都讓 Boss +力量）：`mp_enrage`（扣分 × 存活人數）多人快照 15.6%→12.5%；`enc_enrage_mult` 0.5／0 多人與單人都在雜訊內 → 都關閉。工具 `mp_boss_only_ab.ps1`（隊伍快照只打一個 Boss）。
+    - 改完後 Boss 逐回合（mpt_boss3）：KNOWLEDGE_DEMON 多人死亡率 0.10（單人 0.20）、THE_INSATIABLE 0.22（0.17）；仍落後的是 TEST_SUBJECT 0.65（0.32），主因為敵血隨人數放大。
+    - 整隊陣亡分佈（mpa_today B，280 局）：第一幕 Boss 54、第二幕一般戰 43、第二幕 Boss 34、第三幕 Boss 34；第一幕 Boss 多人與單人每人死亡率相近，屬一般打法／牌組強度。
+    - 已知模擬器問題：隊友 1 HP 進場、第一回合開始前就死亡時戰鬥卡住（mpa_today P2023 Mago+Noah，OWL_MAGISTRATE），約 1/280 局。
+    - 今日合計（MEND＋Sloth，種子 2000，7 隊 × 40 局）：勝 29→37、層數 +0.38、王 +18。
     - 已知紀錄問題：多人時 RoomLog.Detail 為全隊共用（營火只記到最後一位的選項）；不影響模擬，只影響依 Detail 分組的統計。
 - 7：第二幕多人試煉進行中。
 9. 用多人分數重測先前關掉的開關（12/09 完成，各 210 局）：`ally_target` 2 −0.20 層、勝 25→23；`mp_interleave` 3 −0.66 層；`mp_team_debuff` +0.14 層、勝 25→22 → 全部維持關閉。

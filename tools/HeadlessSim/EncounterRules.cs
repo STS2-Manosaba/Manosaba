@@ -50,7 +50,12 @@ static class EncounterRules
             }
         }
         // Test Subject（Enrage）：每打一張技能，敵人 +N 力量（之後每段攻擊都更痛，估 3 回合）
-        if (skill && Enemy(combat, "EnragePower") is > 0 and var enrage) v -= hpW * enrage * EnemyHits(combat) * 3;
+        if (skill && Enemy(combat, "EnragePower") is > 0 and var enrage)
+        {
+            // multiplayer: the boss attacks every player, so the extra Strength hurts each living player
+            int alive = p["mp_enrage"] > 0 ? Math.Max(1, combat.PlayerCreatures.Count(pc => pc.IsAlive)) : 1;
+            v -= p["enc_enrage_mult"] * hpW * enrage * EnemyHits(combat) * 3 * alive;
+        }
         // Living Fog（Smoggy）：打技能會讓所有未受影響的技能變成不能打
         if (skill && Enemy(combat, "SmoggyPower") > 0)
             v -= 0.4 * player.PlayerCombatState!.AllCards.Count(k => k.Type == CardType.Skill && k.Affliction == null && k != c);
