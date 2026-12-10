@@ -90,3 +90,26 @@ internal static class Patch_CharacterSelect_AiTeammateControls
         __instance.AddChild(box);
     }
 }
+
+/// <summary>
+/// Loading a saved multiplayer run: AI teammates are players in the save (ids in AiPeer's reserved range). They never
+/// connect, so the host adds them to the load lobby as ready and registers them again.
+/// </summary>
+[HarmonyPatch(typeof(LoadRunLobby), nameof(LoadRunLobby.AddLocalHostPlayer))]
+internal static class Patch_LoadRunLobby_RestoreAiTeammates
+{
+    private static void Postfix(LoadRunLobby __instance)
+    {
+        AiPeer.Clear();
+        if (__instance.NetService.Type != NetGameType.Host) return;
+        foreach (var sp in __instance.Run.Players)
+        {
+            if (!AiPeer.IsAiRange(sp.NetId) || __instance.Players.Any(p => p.id == sp.NetId)) continue;
+            var lp = new LoadRunLobbyPlayer { id = sp.NetId, isReady = true, isModded = true };
+            __instance.Players.Add(lp);
+            AiPeer.Register(sp.NetId);
+            __instance.LobbyListener.PlayerConnected(lp);
+            Log.Info($"[Manosaba AI] restored AI teammate {sp.NetId} from save");
+        }
+    }
+}

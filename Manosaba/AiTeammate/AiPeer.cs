@@ -28,6 +28,9 @@ internal static class AiPeer
 
     internal static bool IsAi(ulong id) => _ids.Contains(id);
 
+    /// <summary>True for ids handed out by NextFreeId (used to recognise AI players in a save).</summary>
+    internal static bool IsAiRange(ulong id) => id >= FirstAiId && id < FirstAiId + 64;
+
     internal static void Register(ulong id) => _ids.Add(id);
 
     internal static void Unregister(ulong id) => _ids.Remove(id);
