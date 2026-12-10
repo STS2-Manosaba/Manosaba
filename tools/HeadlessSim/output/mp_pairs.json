@@ -2,30 +2,30 @@
  "pairs": {
   "HasumiLeia+HasumiLeia": {
    "n": 20,
-   "win": 0.1,
-   "floor": 39.25,
-   "bosses": 1.75,
+   "win": 0.05,
+   "floor": 38.65,
+   "bosses": 1.7,
    "errors": 0
   },
   "HasumiLeia+HikamiMeruru": {
    "n": 20,
-   "win": 0.05,
-   "floor": 31.1,
-   "bosses": 1.3,
+   "win": 0.1,
+   "floor": 31.9,
+   "bosses": 1.4,
    "errors": 0
   },
   "HasumiLeia+HoshoMago": {
    "n": 20,
    "win": 0.0,
-   "floor": 27.4,
+   "floor": 27.1,
    "bosses": 1.0,
    "errors": 0
   },
   "HasumiLeia+JogasakiNoah": {
    "n": 20,
-   "win": 0.55,
+   "win": 0.5,
    "floor": 43.5,
-   "bosses": 2.45,
+   "bosses": 2.4,
    "errors": 0
   },
   "HasumiLeia+KurobeNanoka": {
@@ -37,43 +37,43 @@
   },
   "HasumiLeia+NatsumeAnan": {
    "n": 20,
-   "win": 0.1,
-   "floor": 32.25,
+   "win": 0.05,
+   "floor": 32.55,
    "bosses": 1.3,
    "errors": 0
   },
   "HasumiLeia+NikaidoHiro": {
    "n": 20,
-   "win": 0.05,
-   "floor": 30.7,
-   "bosses": 1.3,
+   "win": 0.0,
+   "floor": 28.9,
+   "bosses": 1.15,
    "errors": 0
   },
   "HasumiLeia+SaekiMiria": {
    "n": 20,
    "win": 0.15,
-   "floor": 35.2,
-   "bosses": 1.6,
+   "floor": 36.45,
+   "bosses": 1.65,
    "errors": 0
   },
   "HasumiLeia+SakurabaEma": {
    "n": 20,
-   "win": 0.0,
-   "floor": 30.2,
-   "bosses": 1.1,
+   "win": 0.05,
+   "floor": 30.15,
+   "bosses": 1.15,
    "errors": 0
   },
   "HasumiLeia+SawatariCoco": {
    "n": 20,
    "win": 0.1,
-   "floor": 31.45,
-   "bosses": 1.25,
+   "floor": 34.25,
+   "bosses": 1.45,
    "errors": 0
   },
   "HasumiLeia+ShitoAlisa": {
    "n": 20,
    "win": 0.1,
-   "floor": 35.7,
+   "floor": 36.1,
    "bosses": 1.65,
    "errors": 0
   },
@@ -87,15 +87,15 @@
   "HasumiLeia+TonoHanna": {
    "n": 20,
    "win": 0.05,
-   "floor": 34.6,
-   "bosses": 1.5,
+   "floor": 33.9,
+   "bosses": 1.45,
    "errors": 0
   },
   "HikamiMeruru+HikamiMeruru": {
    "n": 20,
-   "win": 0.0,
+   "win": 0.05,
    "floor": 14.95,
-   "bosses": 0.2,
+   "bosses": 0.25,
    "errors": 0
   },
   "HikamiMeruru+HoshoMago": {
@@ -108,14 +108,14 @@
   "HikamiMeruru+JogasakiNoah": {
    "n": 20,
    "win": 0.3,
-   "floor": 39.15,
+   "floor": 39.1,
    "bosses": 2.0,
    "errors": 0
   },
   "HikamiMeruru+KurobeNanoka": {
    "n": 20,
    "win": 0.1,
-   "floor": 27.55,
+   "floor": 27.95,
    "bosses": 1.15,
    "errors": 0
   },
@@ -136,8 +136,8 @@
   "HikamiMeruru+SaekiMiria": {
    "n": 20,
    "win": 0.1,
-   "floor": 28.75,
-   "bosses": 1.15,
+   "floor": 28.0,
+   "bosses": 1.1,
    "errors": 0
   },
   "HikamiMeruru+SakurabaEma": {
@@ -150,7 +150,7 @@
   "HikamiMeruru+SawatariCoco": {
    "n": 20,
    "win": 0.0,
-   "floor": 18.3,
+   "floor": 18.6,
    "bosses": 0.45,
    "errors": 0
   },
@@ -163,16 +163,16 @@
   },
   "HikamiMeruru+TachibanaSherry": {
    "n": 20,
-   "win": 0.1,
-   "floor": 27.0,
-   "bosses": 1.05,
+   "win": 0.05,
+   "floor": 27.45,
+   "bosses": 1.0,
    "errors": 0
   },
   "HikamiMeruru+TonoHanna": {
    "n": 20,
    "win": 0.0,
-   "floor": 20.35,
-   "bosses": 0.55,
+   "floor": 20.2,
+   "bosses": 0.5,
    "errors": 0
   },
   "HoshoMago+HoshoMago": {
@@ -185,14 +185,14 @@
   "HoshoMago+JogasakiNoah": {
    "n": 20,
    "win": 0.1,
-   "floor": 29.55,
+   "floor": 28.7,
    "bosses": 1.3,
    "errors": 0
   },
   "HoshoMago+KurobeNanoka": {
    "n": 20,
    "win": 0.0,
-   "floor": 26.15,
+   "floor": 25.65,
    "bosses": 0.85,
    "errors": 0
   },
@@ -206,8 +206,8 @@
   "HoshoMago+NikaidoHiro": {
    "n": 20,
    "win": 0.0,
-   "floor": 15.35,
-   "bosses": 0.25,
+   "floor": 14.55,
+   "bosses": 0.2,
    "errors": 0
   },
   "HoshoMago+SaekiMiria": {
@@ -220,15 +220,15 @@
   "HoshoMago+SakurabaEma": {
    "n": 20,
    "win": 0.0,
-   "floor": 16.1,
+   "floor": 16.35,
    "bosses": 0.35,
    "errors": 0
   },
   "HoshoMago+SawatariCoco": {
    "n": 20,
    "win": 0.0,
-   "floor": 15.05,
-   "bosses": 0.15,
+   "floor": 14.8,
+   "bosses": 0.1,
    "errors": 0
   },
   "HoshoMago+ShitoAlisa": {
@@ -248,8 +248,8 @@
   "HoshoMago+TonoHanna": {
    "n": 20,
    "win": 0.0,
-   "floor": 18.1,
-   "bosses": 0.4,
+   "floor": 16.3,
+   "bosses": 0.3,
    "errors": 0
   },
   "JogasakiNoah+JogasakiNoah": {
@@ -268,50 +268,50 @@
   },
   "JogasakiNoah+NatsumeAnan": {
    "n": 20,
-   "win": 0.35,
-   "floor": 37.55,
-   "bosses": 2.05,
+   "win": 0.4,
+   "floor": 38.25,
+   "bosses": 2.15,
    "errors": 0
   },
   "JogasakiNoah+NikaidoHiro": {
    "n": 20,
-   "win": 0.3,
-   "floor": 39.9,
-   "bosses": 2.1,
+   "win": 0.25,
+   "floor": 41.05,
+   "bosses": 2.15,
    "errors": 0
   },
   "JogasakiNoah+SaekiMiria": {
    "n": 20,
-   "win": 0.5,
-   "floor": 43.0,
-   "bosses": 2.4,
+   "win": 0.45,
+   "floor": 42.35,
+   "bosses": 2.35,
    "errors": 0
   },
   "JogasakiNoah+SakurabaEma": {
    "n": 20,
    "win": 0.15,
-   "floor": 35.35,
+   "floor": 35.7,
    "bosses": 1.6,
    "errors": 0
   },
   "JogasakiNoah+SawatariCoco": {
    "n": 20,
    "win": 0.55,
-   "floor": 40.75,
-   "bosses": 2.3,
+   "floor": 40.25,
+   "bosses": 2.25,
    "errors": 0
   },
   "JogasakiNoah+ShitoAlisa": {
    "n": 20,
    "win": 0.45,
-   "floor": 39.85,
-   "bosses": 2.15,
+   "floor": 40.55,
+   "bosses": 2.2,
    "errors": 0
   },
   "JogasakiNoah+TachibanaSherry": {
    "n": 20,
    "win": 0.65,
-   "floor": 42.6,
+   "floor": 42.95,
    "bosses": 2.55,
    "errors": 0
   },
@@ -332,35 +332,35 @@
   "KurobeNanoka+NatsumeAnan": {
    "n": 20,
    "win": 0.05,
-   "floor": 26.5,
+   "floor": 26.4,
    "bosses": 1.0,
    "errors": 0
   },
   "KurobeNanoka+NikaidoHiro": {
    "n": 20,
    "win": 0.05,
-   "floor": 27.9,
+   "floor": 28.1,
    "bosses": 1.0,
    "errors": 0
   },
   "KurobeNanoka+SaekiMiria": {
    "n": 20,
    "win": 0.15,
-   "floor": 35.85,
-   "bosses": 1.55,
+   "floor": 34.8,
+   "bosses": 1.5,
    "errors": 0
   },
   "KurobeNanoka+SakurabaEma": {
    "n": 20,
    "win": 0.0,
-   "floor": 28.9,
-   "bosses": 1.0,
+   "floor": 28.65,
+   "bosses": 0.95,
    "errors": 0
   },
   "KurobeNanoka+SawatariCoco": {
    "n": 20,
    "win": 0.2,
-   "floor": 36.2,
+   "floor": 36.4,
    "bosses": 1.65,
    "errors": 0
   },
@@ -374,57 +374,57 @@
   "KurobeNanoka+TachibanaSherry": {
    "n": 20,
    "win": 0.15,
-   "floor": 37.7,
-   "bosses": 1.7,
-   "errors": 0
+   "floor": 37.6,
+   "bosses": 1.75,
+   "errors": 1
   },
   "KurobeNanoka+TonoHanna": {
    "n": 20,
    "win": 0.25,
-   "floor": 33.95,
+   "floor": 34.1,
    "bosses": 1.55,
    "errors": 0
   },
   "NatsumeAnan+NatsumeAnan": {
    "n": 20,
    "win": 0.05,
-   "floor": 22.3,
-   "bosses": 0.8,
+   "floor": 22.55,
+   "bosses": 0.85,
    "errors": 0
   },
   "NatsumeAnan+NikaidoHiro": {
    "n": 20,
    "win": 0.0,
-   "floor": 18.5,
-   "bosses": 0.5,
+   "floor": 18.75,
+   "bosses": 0.55,
    "errors": 0
   },
   "NatsumeAnan+SaekiMiria": {
    "n": 20,
-   "win": 0.15,
-   "floor": 31.6,
-   "bosses": 1.3,
+   "win": 0.2,
+   "floor": 33.95,
+   "bosses": 1.5,
    "errors": 0
   },
   "NatsumeAnan+SakurabaEma": {
    "n": 20,
    "win": 0.0,
-   "floor": 23.9,
-   "bosses": 0.85,
+   "floor": 24.8,
+   "bosses": 0.9,
    "errors": 0
   },
   "NatsumeAnan+SawatariCoco": {
    "n": 20,
    "win": 0.05,
-   "floor": 24.7,
-   "bosses": 0.9,
+   "floor": 23.75,
+   "bosses": 0.8,
    "errors": 0
   },
   "NatsumeAnan+ShitoAlisa": {
    "n": 20,
    "win": 0.05,
-   "floor": 25.45,
-   "bosses": 1.0,
+   "floor": 24.75,
+   "bosses": 0.95,
    "errors": 0
   },
   "NatsumeAnan+TachibanaSherry": {
@@ -436,204 +436,204 @@
   },
   "NatsumeAnan+TonoHanna": {
    "n": 20,
-   "win": 0.05,
-   "floor": 26.7,
-   "bosses": 0.95,
+   "win": 0.1,
+   "floor": 26.85,
+   "bosses": 1.0,
    "errors": 0
   },
   "NikaidoHiro+NikaidoHiro": {
    "n": 20,
    "win": 0.0,
-   "floor": 22.85,
-   "bosses": 0.85,
+   "floor": 23.7,
+   "bosses": 0.9,
    "errors": 0
   },
   "NikaidoHiro+SaekiMiria": {
    "n": 20,
    "win": 0.0,
-   "floor": 24.35,
-   "bosses": 0.8,
+   "floor": 25.3,
+   "bosses": 0.85,
    "errors": 2
   },
   "NikaidoHiro+SakurabaEma": {
    "n": 20,
    "win": 0.0,
-   "floor": 19.35,
-   "bosses": 0.45,
+   "floor": 20.3,
+   "bosses": 0.55,
    "errors": 0
   },
   "NikaidoHiro+SawatariCoco": {
    "n": 20,
    "win": 0.0,
-   "floor": 24.05,
-   "bosses": 0.8,
+   "floor": 24.15,
+   "bosses": 0.75,
    "errors": 0
   },
   "NikaidoHiro+ShitoAlisa": {
    "n": 20,
-   "win": 0.05,
-   "floor": 20.85,
-   "bosses": 0.65,
+   "win": 0.0,
+   "floor": 23.25,
+   "bosses": 0.75,
    "errors": 0
   },
   "NikaidoHiro+TachibanaSherry": {
    "n": 20,
    "win": 0.0,
-   "floor": 20.1,
+   "floor": 20.15,
    "bosses": 0.55,
    "errors": 0
   },
   "NikaidoHiro+TonoHanna": {
    "n": 20,
    "win": 0.0,
-   "floor": 21.8,
-   "bosses": 0.7,
+   "floor": 20.8,
+   "bosses": 0.6,
    "errors": 0
   },
   "SaekiMiria+SaekiMiria": {
    "n": 20,
    "win": 0.25,
-   "floor": 31.3,
-   "bosses": 1.4,
+   "floor": 33.25,
+   "bosses": 1.55,
    "errors": 0
   },
   "SaekiMiria+SakurabaEma": {
    "n": 20,
    "win": 0.05,
-   "floor": 24.1,
-   "bosses": 0.8,
+   "floor": 25.25,
+   "bosses": 0.9,
    "errors": 0
   },
   "SaekiMiria+SawatariCoco": {
    "n": 20,
    "win": 0.0,
-   "floor": 24.3,
-   "bosses": 0.75,
-   "errors": 0
+   "floor": 25.1,
+   "bosses": 0.85,
+   "errors": 1
   },
   "SaekiMiria+ShitoAlisa": {
    "n": 20,
    "win": 0.1,
-   "floor": 26.3,
-   "bosses": 0.95,
+   "floor": 27.65,
+   "bosses": 1.05,
    "errors": 0
   },
   "SaekiMiria+TachibanaSherry": {
    "n": 20,
    "win": 0.15,
-   "floor": 36.35,
-   "bosses": 1.7,
+   "floor": 37.3,
+   "bosses": 1.75,
    "errors": 0
   },
   "SaekiMiria+TonoHanna": {
    "n": 20,
    "win": 0.15,
-   "floor": 33.75,
-   "bosses": 1.5,
+   "floor": 32.25,
+   "bosses": 1.35,
    "errors": 0
   },
   "SakurabaEma+SakurabaEma": {
    "n": 20,
    "win": 0.0,
-   "floor": 24.05,
-   "bosses": 0.8,
+   "floor": 23.95,
+   "bosses": 0.85,
    "errors": 0
   },
   "SakurabaEma+SawatariCoco": {
-   "n": 20,
-   "win": 0.0,
-   "floor": 23.45,
-   "bosses": 0.7,
-   "errors": 0
-  },
-  "SakurabaEma+ShitoAlisa": {
    "n": 20,
    "win": 0.0,
    "floor": 23.15,
    "bosses": 0.7,
    "errors": 0
   },
+  "SakurabaEma+ShitoAlisa": {
+   "n": 20,
+   "win": 0.05,
+   "floor": 23.85,
+   "bosses": 0.8,
+   "errors": 0
+  },
   "SakurabaEma+TachibanaSherry": {
    "n": 20,
-   "win": 0.1,
-   "floor": 33.4,
-   "bosses": 1.45,
+   "win": 0.05,
+   "floor": 31.4,
+   "bosses": 1.3,
    "errors": 0
   },
   "SakurabaEma+TonoHanna": {
    "n": 20,
    "win": 0.05,
-   "floor": 26.0,
-   "bosses": 0.9,
+   "floor": 24.65,
+   "bosses": 0.8,
    "errors": 0
   },
   "SawatariCoco+SawatariCoco": {
    "n": 20,
    "win": 0.0,
-   "floor": 24.4,
-   "bosses": 0.8,
+   "floor": 25.1,
+   "bosses": 0.75,
    "errors": 0
   },
   "SawatariCoco+ShitoAlisa": {
    "n": 20,
    "win": 0.05,
-   "floor": 21.7,
+   "floor": 21.9,
    "bosses": 0.7,
    "errors": 0
   },
   "SawatariCoco+TachibanaSherry": {
    "n": 20,
-   "win": 0.15,
-   "floor": 34.3,
-   "bosses": 1.55,
+   "win": 0.1,
+   "floor": 33.2,
+   "bosses": 1.45,
    "errors": 1
   },
   "SawatariCoco+TonoHanna": {
    "n": 20,
    "win": 0.0,
-   "floor": 25.7,
+   "floor": 25.8,
    "bosses": 0.85,
    "errors": 0
   },
   "ShitoAlisa+ShitoAlisa": {
    "n": 20,
    "win": 0.25,
-   "floor": 31.95,
-   "bosses": 1.55,
+   "floor": 31.2,
+   "bosses": 1.45,
    "errors": 0
   },
   "ShitoAlisa+TachibanaSherry": {
    "n": 20,
-   "win": 0.15,
-   "floor": 33.75,
-   "bosses": 1.5,
+   "win": 0.2,
+   "floor": 35.0,
+   "bosses": 1.65,
    "errors": 0
   },
   "ShitoAlisa+TonoHanna": {
    "n": 20,
    "win": 0.1,
-   "floor": 27.95,
-   "bosses": 1.1,
+   "floor": 27.5,
+   "bosses": 1.05,
    "errors": 0
   },
   "TachibanaSherry+TachibanaSherry": {
    "n": 20,
-   "win": 0.1,
+   "win": 0.15,
    "floor": 33.4,
-   "bosses": 1.35,
+   "bosses": 1.4,
    "errors": 0
   },
   "TachibanaSherry+TonoHanna": {
    "n": 20,
    "win": 0.15,
-   "floor": 35.65,
-   "bosses": 1.7,
+   "floor": 34.85,
+   "bosses": 1.65,
    "errors": 0
   },
   "TonoHanna+TonoHanna": {
    "n": 20,
    "win": 0.0,
-   "floor": 27.55,
+   "floor": 27.75,
    "bosses": 0.85,
    "errors": 0
   }
@@ -641,94 +641,94 @@
  "chars": {
   "HasumiLeia": {
    "partners": 13,
-   "win": 0.127,
-   "floor": 34.27,
+   "win": 0.119,
+   "floor": 34.43,
    "solo_win": 0.05,
-   "solo_floor": 37.75
+   "solo_floor": 39.35
   },
   "HikamiMeruru": {
    "partners": 13,
-   "win": 0.069,
-   "floor": 23.05,
+   "win": 0.073,
+   "floor": 23.12,
    "solo_win": 0.05,
-   "solo_floor": 15.05
+   "solo_floor": 15.15
   },
   "HoshoMago": {
    "partners": 13,
    "win": 0.008,
-   "floor": 18.87,
+   "floor": 18.54,
    "solo_win": 0.0,
    "solo_floor": 16.85
   },
   "JogasakiNoah": {
    "partners": 13,
-   "win": 0.458,
-   "floor": 39.94,
+   "win": 0.45,
+   "floor": 40.03,
    "solo_win": 0.85,
-   "solo_floor": 46.6
+   "solo_floor": 47.5
   },
   "KurobeNanoka": {
    "partners": 13,
    "win": 0.177,
-   "floor": 33.46,
-   "solo_win": 0.45,
-   "solo_floor": 41.9
+   "floor": 33.38,
+   "solo_win": 0.5,
+   "solo_floor": 40.7
   },
   "NatsumeAnan": {
    "partners": 13,
-   "win": 0.077,
-   "floor": 25.85,
+   "win": 0.085,
+   "floor": 26.09,
    "solo_win": 0.05,
-   "solo_floor": 32.75
+   "solo_floor": 32.9
   },
   "NikaidoHiro": {
    "partners": 13,
-   "win": 0.038,
-   "floor": 23.19,
+   "win": 0.027,
+   "floor": 23.45,
    "solo_win": 0.05,
-   "solo_floor": 20.55
+   "solo_floor": 21.25
   },
   "SaekiMiria": {
    "partners": 13,
    "win": 0.135,
-   "floor": 30.45,
+   "floor": 30.97,
    "solo_win": 0.05,
-   "solo_floor": 30.4
+   "solo_floor": 31.35
   },
   "SakurabaEma": {
    "partners": 13,
-   "win": 0.031,
-   "floor": 25.22,
+   "win": 0.035,
+   "floor": 25.24,
    "solo_win": 0.0,
-   "solo_floor": 28.05
+   "solo_floor": 25.8
   },
   "SawatariCoco": {
    "partners": 13,
-   "win": 0.085,
-   "floor": 26.49,
+   "win": 0.081,
+   "floor": 26.65,
    "solo_win": 0.1,
    "solo_floor": 29.85
   },
   "ShitoAlisa": {
    "partners": 13,
-   "win": 0.119,
-   "floor": 27.7,
-   "solo_win": 0.05,
-   "solo_floor": 31.45
+   "win": 0.123,
+   "floor": 28.1,
+   "solo_win": 0.1,
+   "solo_floor": 29.6
   },
   "TachibanaSherry": {
    "partners": 13,
-   "win": 0.154,
-   "floor": 32.12,
+   "win": 0.15,
+   "floor": 32.04,
    "solo_win": 0.2,
-   "solo_floor": 40.95
+   "solo_floor": 41.0
   },
   "TonoHanna": {
    "partners": 13,
-   "win": 0.1,
-   "floor": 28.72,
+   "win": 0.104,
+   "floor": 28.17,
    "solo_win": 0.05,
-   "solo_floor": 28.15
+   "solo_floor": 26.85
   }
  }
 }
