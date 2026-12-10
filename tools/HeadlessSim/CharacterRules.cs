@@ -238,12 +238,18 @@ static class CharacterSkills
     /// <summary>排入技能動作；回傳是否成功排入。呼叫端之後等待 ActionExecutor 執行完畢。</summary>
     public static bool TryUse(Player player)
     {
-        if (Ready(player) is not { } r) return false;
-        var type = FindType(r.action);
-        if (type == null) return false;
-        if (Activator.CreateInstance(type, player) is not MegaCrit.Sts2.Core.GameActions.GameAction act) return false;
+        if (MakeAction(player) is not { } act) return false;
         MegaCrit.Sts2.Core.Runs.RunManager.Instance.ActionQueueSynchronizer.RequestEnqueue(act);
-        if (Policy.Trace) Console.WriteLine($"      [skill] {r.action}");
+        if (Policy.Trace) Console.WriteLine($"      [skill] {act.GetType().Name}");
         return true;
+    }
+
+    /// <summary>The ready skill's game action without enqueuing it (AI teammates enqueue it under their own id).</summary>
+    public static MegaCrit.Sts2.Core.GameActions.GameAction? MakeAction(Player player)
+    {
+        if (Ready(player) is not { } r) return null;
+        var type = FindType(r.action);
+        if (type == null) return null;
+        return Activator.CreateInstance(type, player) as MegaCrit.Sts2.Core.GameActions.GameAction;
     }
 }

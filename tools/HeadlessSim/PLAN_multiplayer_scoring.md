@@ -307,7 +307,7 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
    （以下為更正前的舊紀錄，比較基準錯誤，僅供參考）藥水整體規劃：`block_potion_plan` 已採用；`energy_potion_plan`（喝與不喝各規劃整回合，價值差 > 每點能量保留值 × 能量才喝；大戰不再第一回合直接喝）採用保留值 3.0／1.0：單人 3 種子 +0.24／+0.96／+0.39、勝 183→191（1.5／0.5 版 +0.26）；多人種子 16000 勝 42→49、層 +0.89、王 +27，另兩種子確認中；之後攻擊／力量藥水改用同樣的整回合比較。另：RunSim 才有的藥水規則（fortify_late、potion_last_stand、block_potion_plan）尚未接到遊戲內自動戰鬥 AutopilotController，P5 前要補。
 7. 玩家紀錄比對：遊戲內新增手動對照紀錄（Autopilot/ShadowLog.cs）——自動戰鬥關閉時，每打一張牌、每用一瓶藥水，在 decisions.log 記下局面與「bot 同局面會打什麼」（you X | bot Y）。請使用者遊玩單人勝率低的角色：Mago（勝 1%、過第一幕 28%）、Meruru（4%、21%）、Ema（2%、50%）、Hiro（5%、62%）、Hanna／Miria（7%、57～61%）。收到紀錄後統計分歧最多的局面類型，再轉成規則。
 
-## 七、P5：遊戲內 AI 隊友（2026-12-08 使用者提出，排在最後）
+## 七、P5：遊戲內 AI 隊友（2026-12-08 使用者提出；12/11 使用者決定提前，bot 打法調整已接近雜訊下限）
 
 目標：多人遊玩時，房主在戰鬥前（大廳／開局設定）多一個選項，可以加入一名 AI 隊友。
 
@@ -357,7 +357,8 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
 | `AiEvents.cs` | 寶箱（等真人選完，挑沒人選的）、共同事件（跟真人多數）、自己的事件副本（bot 事件決策） |
 | `AiRewards.cs` | 戰鬥獎勵：依序領取（藥水欄滿則略過），剩下的略過 |
 
-後續補上：`AiShop.cs`（依 bot 商店計畫購買，不移除卡；購買時把 `RewardSynchronizer.SyncLocal*` 改以 AI 身分送出）、AI 名稱（`PlatformUtil.GetPlayerNameRaw` 依 id 範圍顯示「AI 隊友 N」，五語）、進戰鬥同步（`CombatStateSynchronizer.StartSync` 後代 AI 送 `SyncPlayerDataMessage`，否則第一場戰鬥會卡住）。
+已補上（12/10）：`AiShop.cs`（依 bot 商店計畫購買，不移除卡）、AI 名稱、進戰鬥同步（代 AI 送 `SyncPlayerDataMessage`）、休息處 MEND 給低血隊友。
+12/11 戰鬥補齊與自動戰鬥相同的步驟：角色技能（`CharacterSkills.MakeAction` 以 AI id 入列）、藥水欄滿時先用藥水再打會產生藥水的牌、出牌後的 Fortifier／瀕死全用、Noah 縫隙調色改送 `PaletteGapPlayCardAction`（插入位置隨動作同步）。Meruru 藥水合成不在 AI 端執行（不是同步動作）。
 
 尚未處理／需實測確認：真人斷線重連時 AI 的狀態、讀檔（已做：讀檔大廳依存檔中 AI 範圍的 id 把 AI 加回並標為就緒，待實測）、客戶端顯示 AI 名稱（沒有 Steam 名稱）。
 

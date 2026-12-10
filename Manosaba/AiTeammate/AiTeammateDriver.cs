@@ -112,17 +112,12 @@ public sealed partial class AiTeammateDriver : Node
             PotionRules.AllyAware = policy["mp_potion_ally"] > 0;
             await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
 
+            // same order as the autopilot (AutopilotController.PlayTurn); Meruru potion crafting is left out (not a synced action)
+            if (policy["use_skills"] > 0) await UseSkill(ai, turn);
             if (ai.Potions.Any() && policy["potion_smart"] > 0)
-                foreach (var potion in policy.SmartPotions(ai, combat, turn, big, AutopilotBrain.NeverUsePotions))
-                {
-                    if (!StillTurn(ai, turn)) return;
-                    var target = potion.TargetType == MegaCrit.Sts2.Core.Entities.Cards.TargetType.AnyEnemy
-                        ? PotionRules.EnemyTarget(potion, ai, combat)
-                        : PotionRules.AllyTarget(potion, ai, combat) ?? ai.Creature;
-                    if (target == null) continue;
-                    AiPeer.Enqueue(new UsePotionAction(potion, target, true), ai.NetId);
-                    await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
-                }
+                await UsePotions(ai, combat, policy.SmartPotions(ai, combat, turn, big, AutopilotBrain.NeverUsePotions), turn);
+            for (int pg = 0; pg < 5 && StillTurn(ai, turn) && policy.NextPlanPotion(ai, combat, turn, big, AutopilotBrain.NeverUsePotions) is { } planPot; pg++)
+                await UsePotions(ai, combat, [planPot], turn);
 
             var tried = new HashSet<MegaCrit.Sts2.Core.Models.CardModel>();
             for (int guard = 0; guard < 40 && StillTurn(ai, turn); guard++)
@@ -130,10 +125,24 @@ public sealed partial class AiTeammateDriver : Node
                 var pick = policy.ChooseCard(ai, combat, turn, tried);
                 if (pick == null) break;
                 tried.Add(pick.Value.card);
+                // potion slots full and this card may make a potion: drink the most useful one first
+                if (policy["potion_pre_use"] > 0 && !ai.HasOpenPotionSlots && ai.Potions.Any() && PotionGen.CardMayProcure(pick.Value.card))
+                    await UsePotions(ai, combat, policy.SmartPotions(ai, combat, turn, big, AutopilotBrain.NeverUsePotions, freeOne: true), turn);
+                if (!StillTurn(ai, turn)) break;
                 if (!pick.Value.card.CanPlayTargeting(pick.Value.target)) continue;
-                AiPeer.Enqueue(new PlayCardAction(pick.Value.card, pick.Value.target), ai.NetId);
+                if (policy["zuma_gap"] > 0) NoahRules.BeforePlay(pick.Value.card, ai);
+                // PaletteGap carries its insert slot in its own action (Patch_CardModel_EnqueueManualPlay_PaletteGap)
+                GameAction play = pick.Value.card is Characters.JogasakiNoah.Cards.PaletteGap gap
+                    ? new Characters.JogasakiNoah.Cards.PaletteGapPlayCardAction(gap, pick.Value.target, gap.PendingInsertIndex)
+                    : new PlayCardAction(pick.Value.card, pick.Value.target);
+                AiPeer.Enqueue(play, ai.NetId);
                 await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+                if (policy["use_skills"] > 0 && policy["skill_recheck"] > 0) await UseSkill(ai, turn);
             }
+            if (StillTurn(ai, turn) && policy.FortifyLatePotion(ai, combat, big) is { } fort)
+                await UsePotions(ai, combat, [fort], turn);
+            if (StillTurn(ai, turn) && policy.LastStandPotions(ai, combat, AutopilotBrain.NeverUsePotions) is { Count: > 0 } last)
+                await UsePotions(ai, combat, last, turn);
             if (StillTurn(ai, turn)) AiPeer.Enqueue(new EndPlayerTurnAction(ai, turn), ai.NetId);
         }
         finally
@@ -141,6 +150,29 @@ public sealed partial class AiTeammateDriver : Node
             CardValues.Character = prevChar;
             CardValues.Mates = prevMates;
             CardValues.Multiplayer = prevMp;
+        }
+    }
+
+    private static async Task UseSkill(Player ai, int turn)
+    {
+        if (!StillTurn(ai, turn) || CharacterSkills.MakeAction(ai) is not { } act) return;
+        Log.Info($"[Manosaba AI] {ai.NetId} skill {act.GetType().Name}");
+        AiPeer.Enqueue(act, ai.NetId);
+        await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+    }
+
+    private static async Task UsePotions(Player ai, ICombatState combat, List<MegaCrit.Sts2.Core.Models.PotionModel> potions, int turn)
+    {
+        foreach (var potion in potions)
+        {
+            if (!StillTurn(ai, turn)) return;
+            var target = potion.TargetType == MegaCrit.Sts2.Core.Entities.Cards.TargetType.AnyEnemy
+                ? PotionRules.EnemyTarget(potion, ai, combat)
+                : PotionRules.AllyTarget(potion, ai, combat) ?? ai.Creature;
+            if (target == null) continue;
+            Log.Info($"[Manosaba AI] {ai.NetId} potion {potion.GetType().Name}");
+            AiPeer.Enqueue(new UsePotionAction(potion, target, true), ai.NetId);
+            await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
         }
     }
 
