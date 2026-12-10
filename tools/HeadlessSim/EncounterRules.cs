@@ -37,8 +37,17 @@ static class EncounterRules
         // The Insatiable：流沙每敵方回合 −1，歸零即被吞（即死）；FranticEscape 讓流沙 +1
         if (c.GetType().Name == "FranticEscape")
         {
-            int sand = combat.Enemies.SelectMany(e => e.Powers).Where(x => x.GetType().Name == "SandpitPower").Select(x => x.Amount).DefaultIfEmpty(99).Min();
-            v += sand <= 2 ? 100 : sand <= 3 ? 4 : 0.5;
+            int sand = combat.Enemies.SelectMany(e => e.Powers).Where(x => x.GetType().Name == "SandpitPower" && (x.Target == null || x.Target == player.Creature)).Select(x => x.Amount).DefaultIfEmpty(99).Min();
+            v += sand <= 2 ? 100 : sand <= 3 ? p["enc_sand3"] : sand <= 4 ? p["enc_sand4"] : 0.5;
+            // 競速：依目前輸出估計打死 Boss 還要幾回合；比剩下的流沙多就先墊流沙（逃脫牌是隨機抽到且越打越貴）
+            if (p["enc_sand_race"] > 0 && sand is > 2 and < 99
+                && combat.Enemies.FirstOrDefault(e => e.IsAlive && e.Powers.Any(x => x.GetType().Name == "SandpitPower")) is { } boss)
+            {
+                int done = Math.Max(0, combat.RoundNumber - 1);
+                double dps = done > 0 ? Math.Max(1.0, (boss.MaxHp - boss.CurrentHp) / (double)done) : boss.MaxHp / 10.0;
+                double toKill = boss.CurrentHp / dps;
+                if (toKill > sand - 1) v += p["enc_sand_race"] * (sand <= 3 ? 3 : 1);
+            }
         }
         // Test Subject（Enrage）：每打一張技能，敵人 +N 力量（之後每段攻擊都更痛，估 3 回合）
         if (skill && Enemy(combat, "EnragePower") is > 0 and var enrage) v -= hpW * enrage * EnemyHits(combat) * 3;

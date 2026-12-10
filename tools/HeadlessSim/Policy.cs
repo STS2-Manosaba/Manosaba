@@ -220,6 +220,10 @@ sealed class Policy
         ["mp_heartburn"] = (0, 0, 1),          // multiplayer: LetHeartBurn only when doomed or its Burn covers most enemy HP
         ["mp_mend"] = (0, 0, 1),             // multiplayer rest site: MEND a teammate still low after their own rest
         ["mp_mend_below"] = (0.5, 0.2, 0.9),
+        ["enc_sand3"] = (4, 0, 100),          // The Insatiable: value of FranticEscape when own Sandpit is 3
+        ["enc_sand4"] = (0.5, 0, 100),        // ... when own Sandpit is 4
+        ["enc_sand_race"] = (0, 0, 50),       // The Insatiable: extra FranticEscape value when the boss will outlast own Sandpit at the current damage rate
+        ["mp_boss_hp_mult"] = (1, 0.5, 3),    // multiplayer boss fights: multiply w_hp_taken
         ["mp_block_mult"] = (1, 0.5, 2),      // multiplayer: multiply w_block
         ["mp_potion_ally"] = (0, 0, 1),       // multiplayer: heal / block potions that can target any player go to the teammate who needs them most
         ["mp_noop_skip"] = (0, 0, 1),         // multiplayer: skip ally cards that would do nothing (BorrowYourBody with no ally Strength)
@@ -374,6 +378,7 @@ sealed class Policy
         }
         if (boss) q.P["w_hp_taken"] = q.P["w_hp_taken"] * (1 + 0.3 * s);
         if (CardValues.Multiplayer && q.P.TryGetValue("mp_block_mult", out var bm)) q.P["w_block"] = q.P["w_block"] * bm;
+        if (CardValues.Multiplayer && boss && q.P.TryGetValue("mp_boss_hp_mult", out var bh)) q.P["w_hp_taken"] = q.P["w_hp_taken"] * bh;
         return q;
     }
 
