@@ -38,6 +38,22 @@ internal static class AiRooms
                 if (opts == null || opts.Count == 0) continue;
                 double hp = (double)ai.Creature.CurrentHp / Math.Max(1, ai.Creature.MaxHp);
                 int idx = opts.FindIndex(o => o.OptionId == (hp < 0.6 ? "HEAL" : "SMITH"));
+                // the autopilot's rest decision (same as the simulator) when the policy is loaded
+                if (Manosaba.Autopilot.AutopilotBrain.BasePolicy is { } bp)
+                {
+                    string ch = ai.Character.GetType().Name;
+                    string? prevCh = CardValues.Character;
+                    CardValues.Character = ch;
+                    try
+                    {
+                        var map = run.Map;
+                        var here = map == null ? null : run.VisitedMapCoords.Count == 0 ? map.StartingMapPoint : map.GetPoint(run.VisitedMapCoords[^1]);
+                        bool preBoss = here?.Children.Any(c => c.PointType == MegaCrit.Sts2.Core.Map.MapPointType.Boss) ?? false;
+                        var enabled = opts.Where(o => o.IsEnabled).ToList();
+                        if (Decisions.RestPick(enabled, ai, bp.ForCharacter(ch), preBoss, pathPlan: false) is { } rp) idx = opts.IndexOf(rp);
+                    }
+                    finally { CardValues.Character = prevCh; }
+                }
                 // MEND: when not resting, heal a teammate who stays low even after resting once (sim mp_mend, threshold 0.65 minus one rest of 0.3)
                 var mate = run.Players.Where(o => o != ai && !o.Creature.IsDead).OrderBy(o => (double)o.Creature.CurrentHp / Math.Max(1, o.Creature.MaxHp)).FirstOrDefault();
                 int mend = opts.FindIndex(o => o.OptionId == "MEND" && o.IsEnabled);
