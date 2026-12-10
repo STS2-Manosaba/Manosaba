@@ -222,7 +222,8 @@ sealed class Policy
         ["mp_noop_skip"] = (0, 0, 1),         // multiplayer: skip ally cards that would do nothing (BorrowYourBody with no ally Strength)
         ["mp_hold_suspicion"] = (0, 0, 1),     // multiplayer: never pass GuiltSuspicion on (costs 1 energy; holding it only grants Guilt)
         ["mp_team_debuff"] = (0, 0, 2),        // multiplayer: enemy Vulnerable/Weak value x (1 + this x living teammates)
-        ["mp_vote"] = (0, 0, 1),               // multiplayer map path: 0 leader decides, 1 majority of each player planner (ties: weakest player)
+        ["mp_event_vote"] = (0, 0, 1),         // multiplayer shared events: majority of each player's event pick (ties: weakest player)
+        ["mp_vote"] = (0, 0, 1),              // multiplayer map path: 0 leader decides, 1 majority of each player planner (ties: weakest player)
         ["mp_interleave"] = (1, 0, 4),         // multiplayer: players play one card at a time in turn (simultaneous play, queued resolution)
         ["ally_target"] = (1, 0, 2),           // multiplayer: AnyAlly cards go to the ally with the most unblocked incoming damage
         ["library_puzzle"] = (0, 0, 3),         // library: bonus for attacks that can knock out the warden until clue 1 (3 knockouts) is solved

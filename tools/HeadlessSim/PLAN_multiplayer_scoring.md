@@ -193,6 +193,8 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
   - 第一幕重跑（mpg_a1b）改用 `MANOSABA_BIN=bin/modsnap_NM` 固定 DLL 快照，避免開發者在主目錄建置時影響模擬。
   - 第一幕重跑完成並重算分數（`--override output/mpg_fix2/*.csv`），與舊分數相關 0.986。Miria 分片 7 在 LuckTransfer 中途後整個程序勝率崩落（68% → 13%），5 張卡各自單獨重跑都正常 → 程序內狀態外洩，原因未明；已用單獨重跑結果取代。日後重算前先檢查各分片 win 與 base_win 差距 > 5% 的異常。
   - 第二幕多人分數 `--mp-a2`（第一幕 1:0.6 混合，第二幕起只用第二幕）：7 隊 × 40 局，勝 30→29、層數 −0.61、王 −12 → 不採用，維持關閉（`mp_card_quality_a2.json` 保留）。
+  - 5 共同事件投票 `mp_event_vote`：7 隊 × 40 局，勝 34→34、層數 −0.05（共享事件少，幾乎無差）→ 維持關閉。
+  - P5 開工：`Manosaba/AiTeammate/AiPeer.cs`（以 AI id 入列動作、冒名送訊息、丟棄送給 AI 的封包）、`AiChoices.cs`（AI 的卡牌選擇由房主用 bot 作答並冒名同步）。尚未有任何入口會註冊 AI，所以目前完全不影響遊戲。
   - BorrowYourBody `mp_noop_skip`：−0.039 → −0.047（雜訊內）→ 維持關閉。
   - 14 初步結論：原版 2 人敵血 ×2.2～2.6、敵方格檔與能力層數也放大，所以多人本來就不一定比單人好打。Noah 同角色 80% > 單人 65%；Nanoka 65%→25%、Anan 平均層數 33.6→20.1 落差最大，下一步逐場比對這兩位。
   - 14 結論：原版怪物攻擊 `AttackCommand.FromMonster` 預設 `TargetingAllOpponents`，每次攻擊打全部玩家，所以每人受傷與單人相同，敵血卻 ×2.2～2.6；bot 的 `IncomingDamage` 以每人受全額計算是正確的。Anan 雙人多死在第一幕菁英 BYGONE_EFFIGY（敵血倍增後打不完），屬遊戲難度設計，不是 bot 錯誤。多人勝率要高於單人只能靠大廳倍率／加成設計（開發者決定）。
@@ -226,6 +228,15 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
   2. 客戶端：`BroadcastMessage(message, exclude: 無, overrideSenderId: aiId)`。
   這樣地圖投票、事件投票、寶箱、休息處、獎勵、`PlayerChoiceMessage` 都能沿用原本的同步器，不必逐一改寫。
 - **大廳**：`StartRunLobby.Players` 是 `StartRunLobbyPlayer` 清單，開局時 `LobbyBeginRunMessage.playersInLobby` 會把整份清單送給所有人，各端依清單建立玩家。房主加入一筆 id 為 AI 專用值、已就緒、指定角色的 `StartRunLobbyPlayer`，再廣播 `PlayerJoinedMessage`，客戶端大廳就會顯示這名玩家。
+
+### P5 技術細節（2026-12-10 讀反編譯原始碼）
+
+- **戰鬥動作**：`ActionQueueSynchronizer.RequestEnqueue` 在房主端一律以房主 id 入列，不能直接用。改用反射呼叫私有 `EnqueueAction(action, aiId)`：房主本地入列，並以 `ActionEnqueuedMessage { playerId = aiId }` 通知客戶端，客戶端依 aiId 重建動作。AI 的出牌 = `new PlayCardAction(card, target)`、用藥水 = 藥水使用動作、結束回合 = `new EndPlayerTurnAction(ai, turnNumber)`。
+- **地圖投票、換幕**也是動作：`VoteForMapCoordAction(ai, source, vote)`、`VoteToMoveToNextActAction(ai, act)`，同樣走 `EnqueueAction(..., aiId)`。
+- **卡牌觸發的選擇**（`CardSelectCmd`）：每個選擇先 `ReserveChoiceId(player)`，本地玩家走 `ShouldSelectLocalCard` → 畫面 → `SyncLocalChoice`；其他人 `WaitForRemoteChoice`。AI 的做法：房主端讓 `ShouldSelectLocalCard(ai)` 為真並用 bot 選擇器（`LocalSelector`／`PushSelector`）作答，再以 aiId 冒名送出 `PlayerChoiceMessage`（`SyncLocalChoice` 原本用房主 id 廣播，需改成冒名廣播）。注意 `LocalSelector` 路徑原本不呼叫 `SyncLocalChoice`，要自己補。
+- **訊息型同步器**（需冒名送訊息）：`RewardsSetSynchronizer`（`RewardSelectedMessage`／`RewardSetSkippedMessage`）、`RewardSynchronizer`、`RestSiteSynchronizer`（`OptionIndexChosenMessage`／`RestSiteSkippedMessage`）、`EventSynchronizer`（`OptionIndexChosenMessage`／`VotedForSharedEventOptionMessage`）、`TreasureRoomRelicSynchronizer`、`OneOffSynchronizer`。
+- **大廳**：`StartRunLobby` 私有 `TryAddPlayerInFirstAvailableSlot(unlockState, maxAsc, isModded, id)` 加入 AI，`isReady = true`；開局 `LobbyBeginRunMessage.playersInLobby` 會帶給所有客戶端。房主送訊息給 aiId 時沒有對應連線，需攔截 `SendMessage(..., aiId)` 改為丟棄或本地處理。
+- **ChecksumTracker**：各端回報 checksum，需確認房主是否等待 AI 的回報（若會等，AI 端要由房主代算代送或略過）。
 
 ### P5 實作步驟
 

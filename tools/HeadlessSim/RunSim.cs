@@ -794,8 +794,28 @@ static partial class RunSim
         var failed = new HashSet<string>();
         for (int i = 0; i < 20 && !ev.IsFinished && !player.Creature.IsDead; i++)
         {
-            var opt = Decisions.EventPick(ev.Id.Entry, ev.CurrentOptions.Where(o => !o.IsLocked && !failed.Contains(o.TextKey)).ToList(),
-                player, policy0, res.Character, run.CurrentActIndex, i == 0, rng, CombatEvents);
+            var opts = ev.CurrentOptions.Where(o => !o.IsLocked && !failed.Contains(o.TextKey)).ToList();
+            var opt = Decisions.EventPick(ev.Id.Entry, opts, player, policy0, res.Character, run.CurrentActIndex, i == 0, rng, CombatEvents);
+            if (opt != null && Party != null && room.CanonicalEvent.IsShared && policy0["mp_event_vote"] > 0)
+            {
+                // shared event: every living player votes with its own planner; majority wins, ties go to the weakest player's choice
+                var ballots = new List<(Player q, string key)>();
+                foreach (var q in Party.Where(q => !q.Creature.IsDead))
+                {
+                    if (q == player) { ballots.Add((q, opt.TextKey)); continue; }
+                    var qp = SwitchTo(q, sel) ?? policy0;
+                    PartyInfo.TryGetValue(q, out var inf);
+                    var qo = Decisions.EventPick(ev.Id.Entry, opts, q, qp, inf.ch ?? res.Character, run.CurrentActIndex, i == 0, new System.Random(StableHash(ev.Id.Entry) + i), CombatEvents);
+                    if (qo != null) ballots.Add((q, qo.TextKey));
+                }
+                SwitchTo(player, sel);
+                var top = ballots.GroupBy(b => b.key).Select(g => (g.Key, n: g.Count())).ToList();
+                int max = top.Max(t => t.n);
+                var tied = top.Where(t => t.n == max).Select(t => t.Key).ToHashSet();
+                string win = tied.Count == 1 ? tied.First()
+                    : ballots.Where(b => tied.Contains(b.key)).OrderBy(b => (double)b.q.Creature.CurrentHp / Math.Max(1, b.q.Creature.MaxHp)).First().key;
+                opt = opts.FirstOrDefault(o => o.TextKey == win) ?? opt;
+            }
             if (opt == null) break;
             chosen.Add(opt.TextKey);
             if (!CombatEvents) { await opt.Chosen(); }
