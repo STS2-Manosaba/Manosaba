@@ -227,6 +227,8 @@ sealed class Policy
         ["doom_rule"] = (0, 0, 1),            // Doom on players: lethal HP = HP - Doom; skip AllyDoom cards that would doom a player
         ["enc_enrage_mult"] = (1, 0, 3),      // Enrage skill penalty scale
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
+        ["fop_order"] = (0, 0, 1),            // FutureOfPotions without Meruru: only play it after the block cards (no penalty)
+        ["fop_risk"] = (0, 0, 2),             // FutureOfPotions 5% self-kill without Meruru: play after block, cost 5% of a lost combat
         ["sloth_draw"] = (0, 0, 1),           // Sloth: draw worth 0 when the card slots left <= playable cards in hand
         ["hand_dmg_in"] = (0, 0, 1),          // incoming damage includes unplayable end-of-turn status cards in hand (Wither, Burn, Decay)
         ["potion_last_stand"] = (0, 0, 1),    // after the cards: lethal damage still coming -> drink every effective potion
@@ -1467,6 +1469,14 @@ sealed class Policy
             }
             int prio = Var(c, "Cards") > 0 || Var(c, "Energy") > 0 ? 0 : c.Type == CardType.Power ? 1 : dmg == 0 && block == 0 ? 2 : dmg > 0 ? 3 : 4;
             if (enabler) prio = Math.Min(prio, 1);
+            // FutureOfPotions (common card): without Meruru in the run, 5% to take damage equal to current HP (Unpowered, so Block
+            // stops it). Play it after the block cards, and charge 5% of a lost combat unless Block already covers the HP.
+            if ((this["fop_risk"] > 0 || this["fop_order"] > 0) && c.GetType().Name == "FutureOfPotions"
+                && !player.RunState.Players.Any(pl => pl.Character?.GetType().Name == "HikamiMeruru"))
+            {
+                prio = 5;
+                if (player.Creature.Block + block < player.Creature.CurrentHp) other -= this["fop_risk"] * 0.05 * 100;
+            }
             bool aoe = c.TargetType == TargetType.AllEnemies || aoeFx;
             // 易傷：0 無、1 單體、2 全體（目標已有易傷則不計）；上易傷的牌先於其他攻擊打出
             int vuln = 0;
