@@ -238,6 +238,24 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
 - **大廳**：`StartRunLobby` 私有 `TryAddPlayerInFirstAvailableSlot(unlockState, maxAsc, isModded, id)` 加入 AI，`isReady = true`；開局 `LobbyBeginRunMessage.playersInLobby` 會帶給所有客戶端。房主送訊息給 aiId 時沒有對應連線，需攔截 `SendMessage(..., aiId)` 改為丟棄或本地處理。
 - **ChecksumTracker**：各端回報 checksum，需確認房主是否等待 AI 的回報（若會等，AI 端要由房主代算代送或略過）。
 
+### P5 目前進度（2026-12-10，已建置、未實機測試）
+
+程式在 `Manosaba/AiTeammate/`，只有房主在大廳按「加入 AI 隊友」後才會啟動，其餘情況不影響遊戲。
+
+| 檔案 | 內容 |
+|---|---|
+| `AiPeer.cs` | 以 AI id 入列動作（反射 `EnqueueAction`）、冒名送訊息（本地 handler＋廣播給客戶端）、丟棄送給 AI 的封包 |
+| `AiLobby.cs` | 多人角色選擇畫面左上：角色選單＋加入／移除 AI 隊友；五語 `settings_ui.json`（`AI_TEAMMATE.add/remove`） |
+| `AiTeammateDriver.cs` | 戰鬥：所有真人結束回合後才行動，藥水（含給隊友）→ `Policy.ChooseCard` 出牌 → 結束回合；地圖：真人都投完後跟多數 |
+| `AiChoices.cs` | AI 的卡牌觸發選擇：攔 `WaitForRemoteChoice`，用擷取到的選項由 bot 作答並冒名同步 |
+| `AiRooms.cs` | 休息處（<60% 血回血，否則鍛造，之後略過）、換幕投票（跟房主同時） |
+| `AiEvents.cs` | 寶箱（等真人選完，挑沒人選的）、共同事件（跟真人多數）、自己的事件副本（bot 事件決策） |
+| `AiRewards.cs` | 戰鬥獎勵：依序領取（藥水欄滿則略過），剩下的略過 |
+
+尚未處理／需實測確認：商店（AI 不購物，直接離開即可）、卡牌獎勵畫面是否走 `CardSelectCmd`（若不是，AI 的選卡會卡住約 5 秒後略過）、存檔讀檔後重新掛上 AI（第 6 步）、客戶端顯示 AI 名稱（沒有 Steam 名稱）。
+
+實測建議順序：房主一人＋1 名 AI 開多人局 → 第一場戰鬥（AI 是否出牌、結束回合）→ 獎勵 → 地圖投票 → 休息處 → 事件 → 寶箱 → 換幕。遊戲 log 搜尋 `[Manosaba AI]`。
+
 ### P5 實作步驟
 
 1. **AiPeer（房主端）**：保存 AI 的 id 與角色；提供 `Send(message)` 走上面的「本地分派 + 冒名廣播」。用 Harmony／反射取得 `NetHostGameService` 的 `_messageBus` 與 `BroadcastMessage`。
