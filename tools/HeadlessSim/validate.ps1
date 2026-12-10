@@ -38,7 +38,9 @@ foreach ($j in $jobs) {
     $nb += " " + $(if ($j[0] -eq "A") { $ExtraA } else { $ExtraB })
     $d = if ($j[0] -eq "B" -and $BinB) { Join-Path $here "bin/$BinB/net9.0/HeadlessSim.dll" } else { $dll }
     $a = "`"$d`" run $($j[1]) --runs $Runs --seed $Seed --asc $Asc --policy `"$($j[2])`" $nb --json `"$o\$($j[0])_$($j[1]).json`""
-    $running += Start-Process dotnet -ArgumentList $a -NoNewWindow -PassThru -RedirectStandardOutput "$o\$($j[0])_$($j[1]).log" -RedirectStandardError "$o\$($j[0])_$($j[1]).err"
+    $p = Start-Process dotnet -ArgumentList $a -NoNewWindow -PassThru -RedirectStandardOutput "$o\$($j[0])_$($j[1]).log" -RedirectStandardError "$o\$($j[0])_$($j[1]).err"
+    try { $p.PriorityClass = 'Idle' } catch {}
+    $running += $p
 }
 $running | ForEach-Object { $_.WaitForExit() }
 $env:PYTHONIOENCODING = "utf-8"
