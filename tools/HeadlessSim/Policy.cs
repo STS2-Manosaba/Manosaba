@@ -229,7 +229,8 @@ sealed class Policy
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
         ["leader_end"] = (0, 0, 1),           // killing the last primary enemy also kills its minions (engine) -> combat ends in the kill math
         ["fop_order"] = (0, 0, 1),            // FutureOfPotions without Meruru: only play it after the block cards (no penalty)
-        ["fop_pick"] = (0, 0, 3),             // FutureOfPotions without Meruru: lower its pick value by this
+        ["pick_nudge"] = (0, 0, 3),           // scale of the PickNudge table (per character / card pick corrections)
+        ["fop_pick"] = (0, 0, 3),            // FutureOfPotions without Meruru: lower its pick value by this
         ["fop_risk"] = (0, 0, 2),             // FutureOfPotions 5% self-kill without Meruru: play after block, cost 5% of a lost combat
         ["sloth_draw"] = (0, 0, 1),           // Sloth: draw worth 0 when the card slots left <= playable cards in hand
         ["hand_dmg_in"] = (0, 0, 1),          // incoming damage includes unplayable end-of-turn status cards in hand (Wither, Burn, Decay)
@@ -2171,6 +2172,12 @@ sealed class Policy
         return v + this["upg_fit"] * fit;
     }
 
+    /// <summary>Pick-value corrections from run-level forced-card checks: Anan + SleepingPill +7.6 / +5.3 / +7.0 run score.</summary>
+    static readonly Dictionary<(string, string), double> PickNudge = new()
+    {
+        [("NatsumeAnan", "SleepingPill")] = 0.4,
+    };
+
     public double PickValue(CardModel c, Player? player, bool synergy = true)
     {
         double q = CardValues.Quality(c);
@@ -2198,6 +2205,9 @@ sealed class Policy
                 if (y != nm && sy.TryGetValue(string.CompareOrdinal(nm, y) < 0 ? nm + "|" + y : y + "|" + nm, out var sv)) q += this["w_syn_pick"] * sv;
         }
         q += this["w_equip_pick"] * CocoRules.PickBonus(c, player);
+        // run-level checks (card_pairs_scan.ps1, 3 seeds all positive) the fight-level values miss
+        if (this["pick_nudge"] > 0 && CardValues.Character is { } nch && PickNudge.TryGetValue((nch, c.GetType().Name), out var nudge))
+            q += this["pick_nudge"] * nudge;
         // FutureOfPotions without Meruru: forced into every starting deck it costs ~7-9 run score (5% self-kill per play adds up)
         if (this["fop_pick"] > 0 && c.GetType().Name == "FutureOfPotions"
             && !player.RunState.Players.Any(pl => pl.Character?.GetType().Name == "HikamiMeruru")) q -= this["fop_pick"];
