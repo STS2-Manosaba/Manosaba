@@ -65,5 +65,7 @@
  "fortify_late": 5,
  "potion_last_stand": 1,
  "sloth_draw": 1,
- "fop_pick": 1.0
+ "fop_pick": 1.0,
+ "heal_cap": 1.0,
+ "hand_hits_first": 1.0
 }
