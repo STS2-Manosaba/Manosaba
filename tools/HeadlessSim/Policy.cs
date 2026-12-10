@@ -234,7 +234,10 @@ sealed class Policy
         ["hand_dmg_in"] = (0, 0, 1),          // incoming damage includes unplayable end-of-turn status cards in hand (Wither, Burn, Decay)
         ["potion_last_stand"] = (0, 0, 1),    // after the cards: lethal damage still coming -> drink every effective potion
         ["fortify_late"] = (0, 0, 30),        // use Fortifier after the cards when it would stop at least this much damage (0 = off)
-        ["enemy_slippery"] = (0, 0, 1),       // Vantom Slippery: cap the set's HP damage at hits within the stacks + later hits' share
+        ["slumber_rule"] = (0, 0, 2),         // Slumbering Beetle: penalty per free turn lost to hits that get through its block (x hpW x Rollout)
+        ["mp_pick_threshold"] = (0, 0, 1.6),   // multiplayer: reward/shop pick threshold (0 = use pick_threshold)
+        ["slumber_dot"] = (0, 0, 2),          // with slumber_rule: new Poison/Burn on a sleeping Slumbering Beetle also costs free turns
+        ["enemy_slippery"] = (0, 0, 1),     // Vantom Slippery: cap the set's HP damage at hits within the stacks + later hits' share
         ["slip_strip"] = (0, 0, 2),           // with enemy_slippery: value per Slippery stack stripped (later hit lands in full)
         ["race_rule"] = (0, 0, 2),          // long fights: damage worth hpW x incoming/turn / our damage/turn per point (x this)
         ["race_boss_only"] = (1, 0, 1),       // race_rule only in boss fights
@@ -1805,6 +1808,32 @@ sealed class Policy
                     }
                 }
             }
+            // Slumbering Beetle (Slumber S): -1 per enemy turn and per damage instance that gets through its block; Rollout starts S+1
+            // enemy turns from now when left alone, but on the next-but-one turn when woken by hits -> each unblocked hit costs a free turn
+            // Poison / Burn tick as Unblockable damage at the start of the enemy turn: each tick also takes a stack (ignoring Plating),
+            // so a new DoT makes Slumber drop 2 per enemy turn -> about S/2 free turns lost (slumber_dot)
+            if (this["slumber_rule"] > 0)
+            {
+                double sHits = set.Where(k => k.Card.Type == CardType.Attack).Sum(k => Math.Max(1, Hits(k.Card)));
+                double sDmg = set.Sum(k => k.Single + k.Aoe);
+                for (int i = 0; i < enemies.Count; i++)
+                {
+                    if (hp[i] <= 0) continue;
+                    var e = enemies[i];
+                    if (e.Powers.FirstOrDefault(pw => pw.GetType().Name == "SlumberPower") is not { Amount: > 1 } slum) continue;
+                    double through = sHits > 0 ? aoe + dmgTo[i] - e.Block : 0;
+                    double hitLost = through <= 0 ? 0 : Math.Min(slum.Amount - 1, Math.Ceiling(through / Math.Max(1, sDmg / sHits)));
+                    double dotLost = 0;
+                    if (this["slumber_dot"] > 0 && !e.Powers.Any(pw => pw.GetType().Name is "PoisonPower" or "BurnPower")
+                        && set.Any(k => (Var(k.Card, "PoisonPower") > 0 || Var(k.Card, "BurnPower") > 0)
+                            && (k.Target == e || k.Card.TargetType == TargetType.AllEnemies)))
+                        dotLost = Math.Floor((slum.Amount - hitLost) / 2);
+                    double lost = Math.Min(slum.Amount - 1, hitLost + this["slumber_dot"] * dotLost);
+                    if (lost <= 0) continue;
+                    int str = e.Powers.FirstOrDefault(pw => pw.GetType().Name == "StrengthPower")?.Amount ?? 0;
+                    v -= this["slumber_rule"] * hpW * lost * (18 + Math.Max(0, str));
+                }
+            }
             // 會成長的敵人：預估還要 T 回合才殺得掉，期間每回合多 growth 力量 × 段數 → 額外傷害 g·h·T(T+1)/2（早點打它，代價就小）
             if (this["w_growth"] > 0)
             {
@@ -1902,7 +1931,11 @@ sealed class Policy
 
     /// <summary>Reward/shop pick threshold: base + deck_size_penalty per card above 12 (effective size).</summary>
     public double PickThreshold(Player player) =>
-        this["pick_threshold"] + this["deck_size_penalty"] * Math.Max(0, EffectiveDeckSize(player) - 12);
+        BasePickThreshold + this["deck_size_penalty"] * Math.Max(0, EffectiveDeckSize(player) - 12);
+
+    /// <summary>pick_threshold, or mp_pick_threshold in multiplayer when set (> 0).</summary>
+    public double BasePickThreshold =>
+        CardValues.Multiplayer && this["mp_pick_threshold"] > 0 ? this["mp_pick_threshold"] : this["pick_threshold"];
 
     /// <summary>Learned pick values from exploration runs (pick_values.json).</summary>
     public static Dictionary<string, Dictionary<string, double>>? PickLearned;
@@ -2232,7 +2265,7 @@ sealed class BotSelector : ICardSelector
             Skips.Add(string.Join("/", offered.Select(c => c.GetType().Name)));
             return new CardRewardSelection();
         }
-        double threshold = Player != null ? Policy.PickThreshold(Player) : Policy["pick_threshold"];
+        double threshold = Player != null ? Policy.PickThreshold(Player) : Policy.BasePickThreshold;
         var best = options.Select(o => o.Card).Where(c => !CardValues.IsExcluded(c)).OrderByDescending(c => Policy.PickValue(c, Player)).FirstOrDefault();
         if (best != null && Policy.PickValue(best, Player, synergy: false) >= threshold)
         {

@@ -960,7 +960,7 @@ static partial class RunSim
         for (int i = 0; i < 6; i++)
         {
             int deck = player.Deck.Cards.Count;
-            double threshold = p["pick_threshold"] + p["deck_size_penalty"] * Math.Max(0, deck - 12);
+            double threshold = p.BasePickThreshold + p["deck_size_penalty"] * Math.Max(0, deck - 12);
             var cands = new List<(MerchantEntry e, double v, BotSelector.Ctx ctx, string name)>();
             if (!bought.Contains("remove") && inv.CardRemovalEntry is { } rem && rem.EnoughGold && player.Deck.Cards.Any(c => RelicRules.RemoveScore(c, player) < 0.7))
                 cands.Add((rem, p["shop_remove_value"], BotSelector.Ctx.Remove, "remove"));

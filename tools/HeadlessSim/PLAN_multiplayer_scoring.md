@@ -256,7 +256,16 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
       - 今日採用合計（fortify_late＋potion_last_stand＋sloth_draw）單人回歸：3 種子 × 13 × 30，+0.46／+0.06／+0.23、勝 184→186 → 單人無退步。
       - KAISER_CRAB 多人敗局檢查：兩蟹各 500+ 血，目標分配與格擋合理，主因是血量放大。
       - 網頁組合表重跑（mpp_e1，藥水修正＋sloth_draw）：78 組勝 182→190、層 +0.06、王 +13。
-      - 待查：THE_INSATIABLE、CEREMONIAL_BEAST、QUEEN；菁英 PHROG_PARASITE、DECIMILLIPEDE、BYGONE_EFFIGY、INFESTED_PRISMS、ENTOMANCER。
+      - 攻略清單核對完畢（12/10）：THE_INSATIABLE（流沙 enc_sand3/4、enc_sand_race）、CEREMONIAL_BEAST（plow_rule＋破犁爆發）、BYGONE_EFFIGY（前 2 回合睡眠＝來襲 0 自然全力輸出；Slow 先打非攻擊牌）、INFESTED_PRISMS（VitalSpark→tainted_rule）都已有對應規則，無新可量化建議。
+      - 多人時怪物攻擊用 FromMonster → TargetingAllOpponents，每位玩家都吃全額傷害（KAISER 兩側除外），不存在「沒被瞄準的隊友全力輸出」的空間。
+      - 弱勢 7 角色逐回合（val_trace_weak，1806 回合）：留牌多為刻意（NarehateFeeding 自身災厄會致死、Trauma 魔女化、Suicide 自傷）；來襲 0 卻 ≥10 格擋 108 回合，剩下的牌幾乎都無法打出 → 無新錯誤。TEST_SUBJECT 復活回合敵人列表為空時整手攻擊打空，但手牌回合結束本來就棄掉，影響小。
+      - 多人營火門檻（rest_heal_below 0.7→0.8、rest_margin 0.4→0.5，原本只用單人調）：7 隊 × 60（種子 10500）：0.8 勝 60→50、層 −0.36、王 −24；margin 0.5 勝 60→54、層 +0.25、王 −3 → 維持單人設定。
+      - 多人路線（pp_w_hp_end 8→12、pp_v_card 0.5→1.0，原本只用單人調）：pp_w_hp_end 12 勝 60→47、層 −0.26、王 −18；pp_v_card 1.0 勝 60→57、層 −0.27、王 −7 → 非戰鬥參數多人也在局部最佳。
+      - 普通戰死亡率（單人 1970 敗局）：SLUMBERING_BEETLE 0.12（一般 0.05～0.07）。Beetle 睡眠層數每敵方回合 −1、每段穿過格擋的傷害也 −1；被打醒會提早開始 Rollout（18＋每次 2 力量）。`slumber_rule`：每段穿過格擋的攻擊扣「少一個免費回合」的 Rollout 傷害。只打該戰（第二幕快照，13 角 × 60）：種子 1 勝 72.0→72.8／72.6（0.5／1）、掉血 0.537→0.534／0.533；種子 7 勝 72.3→72.4／72.5；多人 97.7 三者相同 → 邏輯修正、雜訊內不退步，整局單人回歸 3 種子 × 390：−0.10／−0.23／+0.03、勝 146→145 → 關閉。使用者 12/10 提醒：毒／灼燒在敵方回合開始造成無法格擋傷害，每跳也扣 1 層睡眠 → 加 `slumber_dot`（新上 DoT 約少一半免費回合）。只打該戰 2 種子：現行／只算段數／加 DoT 勝 72.0／72.6／72.8、72.3／72.5／71.9；Alisa 13→17、23→23 → 雜訊，關閉（Alisa 低勝率不是灼燒提早喚醒造成）。
+      - MECHA_KNIGHT（第三幕菁英，死亡率 0.12）：Flamethrower 塞 4 張 Burn，回合結束在手上扣血 → 用此戰重測 `hand_dmg_in`：單人 26.7→26.5、多人 75.2→75.1 → 關閉。
+      - 陣亡帶藥水（修正後 3 種子 1024 敗局）：58 局，其中 Meruru 15 局帶格擋／止痛藥水；逐回合查證是 AutomatedPotionMix 在死前最後一刻才生成，非 bot 錯誤。
+      - 模擬器偶發「Collection was modified」（玩家死亡移除能力、hook 監聽清單）：約每 800 局 1 次，都在同步迴圈內 → 判斷為模擬器非同步續程並行（遊戲為單執行緒），不影響結果。
+      - 多人選牌門檻（新參數 `mp_pick_threshold`，只在多人取代 pick_threshold；7 隊 × 60）：0.9 種子 10500 勝 60→61、層 +0.34、王 +7；種子 11500 勝 39→44、層 +0.38、王 +17；種子 12500 勝 47→47、層 −0.56、王 −14。0.8 種子 11500 勝 39→50、層 −0.10；種子 12500 勝 47→50、層 −0.63、王 −8。1.1 勝 60→51、層 −1.22、王 −42。→ 第三種子反轉，合計雜訊內，維持關閉（1.1 明顯較差，門檻不該再提高）。
     - 整隊陣亡（現行 policy，980 局）：VANTOM 60、TEST_SUBJECT 56、THE_KIN 56、AEONGLASS 51、KAISER_CRAB 47、KNOWLEDGE_DEMON 44、THE_INSATIABLE 38；菁英最多 PHROG_PARASITE 32。
     - 盤點（12/10）：怪物施加但 bot 程式完全沒提到的能力 28 個（Frail、Plating、Tangled、Shrink、Constrict、Hex、PaperCuts、ChainsOfBinding、Ravenous、Infested…），Plow 與 Nemesis 已處理，其餘待逐一評估。
     - 91 組重跑（mpp_c1，同種子 300）：平均通關率 10.5% → 11.8%、層數 +0.57，已更新網頁。
