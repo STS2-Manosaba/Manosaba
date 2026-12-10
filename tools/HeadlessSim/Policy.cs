@@ -227,7 +227,11 @@ sealed class Policy
         ["doom_rule"] = (0, 0, 1),            // Doom on players: lethal HP = HP - Doom; skip AllyDoom cards that would doom a player
         ["enc_enrage_mult"] = (1, 0, 3),      // Enrage skill penalty scale
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
-        ["race_rule"] = (0, 0, 2),            // long fights: damage worth hpW x incoming/turn / our damage/turn per point (x this)
+        ["potion_last_stand"] = (0, 0, 1),    // after the cards: lethal damage still coming -> drink every effective potion
+        ["fortify_late"] = (0, 0, 30),        // use Fortifier after the cards when it would stop at least this much damage (0 = off)
+        ["enemy_slippery"] = (0, 0, 1),       // Vantom Slippery: cap the set's HP damage at hits within the stacks + later hits' share
+        ["slip_strip"] = (0, 0, 2),           // with enemy_slippery: value per Slippery stack stripped (later hit lands in full)
+        ["race_rule"] = (0, 0, 2),          // long fights: damage worth hpW x incoming/turn / our damage/turn per point (x this)
         ["race_boss_only"] = (1, 0, 1),       // race_rule only in boss fights
         ["race_min_turns"] = (2, 0, 10),      // race_rule only while the fight should last at least this many more turns
         ["boss_hp_mult"] = (1.3, 0.2, 2),    // boss fights: w_hp_taken multiplier (was hard-coded 1.3)
@@ -1692,6 +1696,20 @@ sealed class Policy
                 double setHits = set.Where(k => k.Card.Type == CardType.Attack).Sum(k => Math.Max(1, Hits(k.Card)));
                 for (int i = 0; i < enemies.Count; i++)
                     if (enemies[i].Powers.Any(pw => pw.GetType().Name == "IntangiblePower" && pw.Amount > 0)) room[i] = Math.Min(room[i], setHits);
+            }
+            // Vantom's Slippery (S stacks, x players): each damage instance takes at most 1 HP and uses a stack ->
+            // HP the set can take = hits within the stacks + the share of damage carried by the hits after them
+            if (this["enemy_slippery"] > 0)
+            {
+                double setHits = set.Where(k => k.Card.Type == CardType.Attack).Sum(k => Math.Max(1, Hits(k.Card)));
+                double setDmg = set.Sum(k => k.Single + k.Aoe);
+                for (int i = 0; i < enemies.Count; i++)
+                    if (enemies[i].Powers.FirstOrDefault(pw => pw.GetType().Name == "SlipperyPower") is { Amount: > 0 } sl && setHits > 0)
+                    {
+                        room[i] = Math.Min(room[i], setHits <= sl.Amount ? setHits : sl.Amount + setDmg * (setHits - sl.Amount) / setHits);
+                        // each stack stripped now lets a later hit land in full: value ~ (average hit damage - 1)
+                        v += this["slip_strip"] * this["w_damage"] * Math.Min(setHits, sl.Amount) * Math.Max(0, setDmg / setHits - 1) / 10.0;
+                    }
             }
             if (this["enemy_take_mul"] > 0)
                 for (int i = 0; i < enemies.Count; i++) room[i] /= takeMul[i];

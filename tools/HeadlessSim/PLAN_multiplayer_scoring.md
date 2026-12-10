@@ -226,6 +226,15 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
       - `race_rule`（關閉）：長期戰每點傷害加值 hpW × 敵方每回合傷害 ÷ 我方每回合輸出（只在 Boss、剩 ≥2 回合）。單人只打 Boss（13 角色 × 40，各幕三王）：第一幕 67.5 → 60.8（0.5）→ 56.3（1），第二幕 28.8 → 24.9 → 22.9，掉血深度也一致變差 → 明顯有害。
       - 單人只打 Boss 掃 `boss_hp_mult` 1.0／1.3／1.6／2.0：第一幕 67.4／67.5／66.5／65.9，第二幕 27.8／28.8／29.3／28.5 → 不敏感，維持 1.3。結論：Boss 戰攻守比例已在局部最佳，「用血換輸出」整體有害。
       - `mp_block_mult` 1.4（vs 1.2）：勝 50→49、層 −0.23、王 −8 → 維持 1.2。
+    - **玩家攻略對照（使用者 12/10 要求，持續進行）**：依整隊陣亡排行，逐一搜尋網路攻略（PC Gamer、untapped.gg、mobalytics、game8 等），把可量化的打法轉成 bot 規則，用只打該戰的 A/B 驗證。
+      - VANTOM：Slippery 期間每段只扣 1 血並消耗 1 層 → 先用多段／低費攻擊剝層，大單發留到層數歸零後；第 2、3 回合（尾刺）要格擋；跨幕回血，Wound 比血量更要緊。→ `enemy_slippery`（擊殺計算上限）＋`slip_strip`（剝層價值），只打 VANTOM（60 份）：單人 70.5 / 69.8 / 71.1 / 70.2（現行／上限／＋0.5／＋1），多人 77.6 / 75.5 / 76.5 / 77.7 → 雜訊，關閉。
+    - 陣亡時身上的藥水（新欄位 `PotionsAtDeath`）：雙人 1008 人次陣亡中 152 帶藥水、單人 657 中 99；最多的是 Fortifier（74／58）與 LesserPainKillerPotion。
+      - Fortifier（目前格擋 ×2）只在出牌前判斷，那時格擋通常為 0 → 從未使用。`fortify_late` 5：出牌後若可多擋 ≥5 就用。
+      - 瀕死全用只在出牌前判斷 → `potion_last_stand`：出牌後剩餘傷害仍致命就喝掉所有有效藥水。
+      - 兩者合開：單人 2 種子 × 390 +0.13／−0.13（勝 69→69 兩組），雙人 7 隊 × 60 勝 44→46、層 +0.08 → 雜訊內、邏輯修正，採用。
+      - THE_KIN：擊殺 Priest 即結束戰鬥；能 2～3 回合打死就集火 Priest。（舊分析：KIN 目標選擇正確，待用攻略再核對）
+      - TEST_SUBJECT：第一形態 100 血，可硬吃／藥水撐第一擊、在第二擊前打倒；第一形態技能給 Boss 力量（已測 enc_enrage_mult，雜訊）；第二形態未格擋塞 Wound（已測 stabs_rule，雜訊）。
+      - 待查：AEONGLASS、KAISER_CRAB、KNOWLEDGE_DEMON、THE_INSATIABLE、CEREMONIAL_BEAST、QUEEN；菁英 PHROG_PARASITE、DECIMILLIPEDE、BYGONE_EFFIGY、INFESTED_PRISMS、ENTOMANCER。
     - 整隊陣亡（現行 policy，980 局）：VANTOM 60、TEST_SUBJECT 56、THE_KIN 56、AEONGLASS 51、KAISER_CRAB 47、KNOWLEDGE_DEMON 44、THE_INSATIABLE 38；菁英最多 PHROG_PARASITE 32。
     - 盤點（12/10）：怪物施加但 bot 程式完全沒提到的能力 28 個（Frail、Plating、Tangled、Shrink、Constrict、Hex、PaperCuts、ChainsOfBinding、Ravenous、Infested…），Plow 與 Nemesis 已處理，其餘待逐一評估。
     - 91 組重跑（mpp_c1，同種子 300）：平均通關率 10.5% → 11.8%、層數 +0.57，已更新網頁。

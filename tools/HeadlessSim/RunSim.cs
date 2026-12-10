@@ -37,6 +37,7 @@ sealed class RunResult
     public bool Won;
     public int Act, Floor, Hp, MaxHp, Gold, Combats, Elites, Errors, BossesKilled, ActsTotal;
     public string DeathCause = "";
+    public string PotionsAtDeath = "";   // potions still held when the run ended in a loss
     public List<string> Deck = new(), Relics = new(), Picks = new(), Skips = new(), MultiplayerOnlyInDeck = new(), Offers = new();
     public List<RoomLog> Rooms = new();
     public List<string> ErrorMessages = new();
@@ -122,7 +123,7 @@ static partial class RunSim
                     log.HpAfter = player.Creature.CurrentHp;
                     res.Rooms.Add(log);
                     if (Verbose) Console.WriteLine($"  A{log.Act} F{log.Floor,2} {log.Type,-9} {log.Detail,-40} HP {log.HpBefore}->{log.HpAfter}/{player.Creature.MaxHp} gold {player.Gold} deck {player.Deck.Cards.Count}");
-                    if (player.Creature.IsDead) { res.DeathCause = log.Detail; return Finish(res, player, selector, false); }
+                    if (player.Creature.IsDead) { res.DeathCause = log.Detail; res.PotionsAtDeath = string.Join("/", player.Potions.Select(x => x.GetType().Name)); return Finish(res, player, selector, false); }
                     if (point == map.BossMapPoint || point == map.SecondBossMapPoint && map.SecondBossMapPoint != null) break;
                     point = ChoosePath(point, player, policy, rng, res, act);
                 }
@@ -641,6 +642,23 @@ static partial class RunSim
                     SkillUses++;
                 }
             }
+            // Fortifier (double current Block) is only checked before cards are played, when Block is usually 0 -> it was never used.
+            // After the cards: use it when Block > 0 and some incoming damage still gets through (prevents min(Block, overflow)).
+            if (policy["fortify_late"] > 0 && CombatManager.Instance.IsInProgress && !player.Creature.IsDead && player.Creature.Block > 0
+                && player.Potions.FirstOrDefault(pt => pt.GetType().Name == "Fortifier") is { } fort
+                && Math.Min(player.Creature.Block, Policy.IncomingDamage(player, combat) - player.Creature.Block) >= policy["fortify_late"])
+            {
+                await UsePotionList(player, combat, new List<PotionModel> { fort });
+                FortifyUses++;
+            }
+            // Last stand: the danger check runs only before the cards; if the damage still coming after them is lethal,
+            // drink every potion that does something now (heal / block first) instead of dying with them
+            if (policy["potion_last_stand"] > 0 && CombatManager.Instance.IsInProgress && !player.Creature.IsDead && player.Potions.Any()
+                && Policy.IncomingDamage(player, combat) - player.Creature.Block >= player.Creature.CurrentHp)
+            {
+                var last = player.Potions.Where(pt => !NeverUsePotions.Contains(pt.GetType().Name) && PotionRules.Effective(pt, player, combat)).ToList();
+                if (last.Count > 0) { await UsePotionList(player, combat, last); LastStandUses++; }
+            }
             tl?.Add($"  end HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState?.Energy} [{string.Join(",", player.Creature.Powers.Select(pw => pw.GetType().Name.Replace("Power", "") + pw.Amount))}] | pot {string.Join(",", player.Potions.Select(pt => pt.GetType().Name))} | left {string.Join(",", (player.PlayerCombatState?.Hand.Cards ?? []).Select(c => c.GetType().Name + (c.CanPlay(out _, out _) ? "" : "!") + ":" + (c.EnergyCost.CostsX ? -1 : c.EnergyCost.GetResolved())))}");
             if (Trace) Console.WriteLine($"    end T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} powers [{string.Join(", ", player.Creature.Powers.Select(pw => pw.GetType().Name + " " + pw.Amount))}] dead={player.Creature.IsDead}"
                 + (player.PlayerCombatState?.OrbQueue is { } oq && oq.Orbs.Count > 0 ? $" orbs {oq.Orbs.Count}/{oq.Capacity} [{string.Join(",", oq.Orbs.Select(o => o.GetType().Name.Replace("PaintOrb", "")))}]" : ""));
@@ -687,6 +705,7 @@ static partial class RunSim
     /// <summary>補登記卡牌 ID 的次數（搜尋讀檔後偶爾有牌沒被登記，打出時會拋例外中止戰鬥）。</summary>
     public static int CardIdRepairs;
     public static int PotionPreUses;
+    public static int FortifyUses, LastStandUses;
     public static int SkillUses;
     /// <summary>事件修正（預設開，--no-event-fix 關）：戰鬥型事件改為實際開戰、Amalgamator 自行實作、UI 例外的選項改選其他。</summary>
     public static bool CombatEvents = true;

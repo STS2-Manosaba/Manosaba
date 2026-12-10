@@ -73,7 +73,7 @@ static partial class RunSim
                     if (Verbose) Console.WriteLine($"  A{log.Act} F{floor,2} {log.Type,-9} {log.Detail,-34} " + string.Join("  ", players.Select(p => $"{p.Creature.CurrentHp}/{p.Creature.MaxHp}")));
                     if (Wiped() || log.Type == "Boss" && res.BossesKilled == bossesBefore)
                     {
-                        foreach (var r in results) r.DeathCause = log.Detail;
+                        for (int i = 0; i < results.Count; i++) { results[i].DeathCause = log.Detail; results[i].PotionsAtDeath = string.Join("/", players[i].Potions.Select(x => x.GetType().Name)); }
                         goto done;
                     }
                     if (point == map.BossMapPoint || point == map.SecondBossMapPoint && map.SecondBossMapPoint != null) break;
