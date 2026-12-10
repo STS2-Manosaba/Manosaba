@@ -218,6 +218,7 @@ sealed class Policy
         ["mp_cover_strict"] = (0, 0, 1),       // multiplayer: ScapeGoat/LeiaProtect only when the covered ally would die or is much lower
         ["mp_ally_block"] = (0, 0, 1),         // multiplayer: block given to an ally is valued against that ally's unblocked damage, not ours
         ["mp_heartburn"] = (0, 0, 1),          // multiplayer: LetHeartBurn only when doomed or its Burn covers most enemy HP
+        ["mp_block_mult"] = (1, 0.5, 2),      // multiplayer: multiply w_block
         ["mp_potion_ally"] = (0, 0, 1),       // multiplayer: heal / block potions that can target any player go to the teammate who needs them most
         ["mp_noop_skip"] = (0, 0, 1),         // multiplayer: skip ally cards that would do nothing (BorrowYourBody with no ally Strength)
         ["mp_hold_suspicion"] = (0, 0, 1),     // multiplayer: never pass GuiltSuspicion on (costs 1 energy; holding it only grants Guilt)
@@ -370,6 +371,7 @@ sealed class Policy
                 q.P["w_hp_taken"] = p["w_hp_taken"] * (1 - 0.3 * s); q.P["w_damage"] = p["w_damage"] * (1 + 0.25 * s); break;
         }
         if (boss) q.P["w_hp_taken"] = q.P["w_hp_taken"] * (1 + 0.3 * s);
+        if (CardValues.Multiplayer && q.P.TryGetValue("mp_block_mult", out var bm)) q.P["w_block"] = q.P["w_block"] * bm;
         return q;
     }
 

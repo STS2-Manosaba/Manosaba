@@ -55,5 +55,6 @@
  "mp_sacrifice": 1,
  "mp_cover_strict": 1,
  "mp_ally_block": 1,
- "mp_potion_ally": 1
+ "mp_block_mult": 1.2,
+  "mp_potion_ally": 1
 }
