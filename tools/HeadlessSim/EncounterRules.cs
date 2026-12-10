@@ -126,6 +126,13 @@ static class EncounterRules
             v -= dmgW * Math.Max(0, per - 1) * eaten;   // 被滑溜吃掉的傷害
             v += 0.25 * eaten;                          // 每段磨掉 1 層的價值
         }
+        // multiplayer variant: Slippery scales with players (x2 for a pair), so big single hits are wasted twice as long; lighter scale than the failed solo rule
+        if (p["mp_slip"] > 0 && CardValues.Multiplayer && attack && Enemy(combat, "SlipperyPower") is > 0 and var slip2)
+        {
+            double per = Policy.Var(c, "Damage") + Policy.Var(c, "CalculatedDamage");
+            int eaten = Math.Min(hits, slip2);
+            v -= p["mp_slip"] * dmgW * Math.Max(0, per - 1) * eaten / 10.0;
+        }
         return v;
     }
 

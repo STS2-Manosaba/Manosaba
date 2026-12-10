@@ -228,6 +228,8 @@ sealed class Policy
         ["enc_enrage_mult"] = (1, 0, 3),      // Enrage skill penalty scale
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
         ["mp_boss_hp_mult"] = (1, 0.5, 3),    // multiplayer boss fights: multiply w_hp_taken
+        ["plow_rule"] = (0, 0, 2),            // Ceremonial Beast Plow: value of pushing it to Plow HP (stun + Strength removed)
+        ["mp_slip"] = (0, 0, 2),              // multiplayer Vantom Slippery: penalty for damage a hit loses to Slippery (scaled /10 like damage values)
         ["mp_damage_mult"] = (1, 0.5, 2),     // multiplayer: multiply w_damage (enemy HP scales with players, fights last longer)
         ["mp_block_mult"] = (1, 0.5, 2),      // multiplayer: multiply w_block
         ["mp_potion_ally"] = (0, 0, 1),       // multiplayer: heal / block potions that can target any player go to the teammate who needs them most
@@ -1682,6 +1684,13 @@ sealed class Policy
                         v += this["w_stun"] * hpW * Math.Max(threat[i], nextThreat[i]);
                     if (imbalanced[i] && threat[i] > 0 && allBlocked)
                         v += this["w_stun"] * hpW * Math.Max(threat[i], nextThreat[i]);
+                    // Ceremonial Beast's Plow: dropping it to Plow HP or below stuns it and strips all its Strength
+                    if (this["plow_rule"] > 0 && e.Powers.FirstOrDefault(pw => pw.GetType().Name == "PlowPower") is { Amount: > 0 } plow
+                        && e.CurrentHp > plow.Amount && hp[i] <= plow.Amount)
+                    {
+                        int str = e.Powers.FirstOrDefault(pw => pw.GetType().Name == "StrengthPower")?.Amount ?? 0;
+                        v += this["plow_rule"] * (this["w_stun"] * hpW * Math.Max(threat[i], nextThreat[i]) + hpW * Math.Max(0, str) * 3);
+                    }
                 }
             }
             // 會成長的敵人：預估還要 T 回合才殺得掉，期間每回合多 growth 力量 × 段數 → 額外傷害 g·h·T(T+1)/2（早點打它，代價就小）
