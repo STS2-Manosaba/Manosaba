@@ -63,5 +63,6 @@
  "mp_mend_below": 0.65,
  "mp_potion_ally": 1,
  "fortify_late": 5,
- "potion_last_stand": 1
+ "potion_last_stand": 1,
+ "sloth_draw": 1
 }

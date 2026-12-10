@@ -227,6 +227,7 @@ sealed class Policy
         ["doom_rule"] = (0, 0, 1),            // Doom on players: lethal HP = HP - Doom; skip AllyDoom cards that would doom a player
         ["enc_enrage_mult"] = (1, 0, 3),      // Enrage skill penalty scale
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
+        ["sloth_draw"] = (0, 0, 1),           // Sloth: draw worth 0 when the card slots left <= playable cards in hand
         ["hand_dmg_in"] = (0, 0, 1),          // incoming damage includes unplayable end-of-turn status cards in hand (Wither, Burn, Decay)
         ["potion_last_stand"] = (0, 0, 1),    // after the cards: lethal damage still coming -> drink every effective potion
         ["fortify_late"] = (0, 0, 30),        // use Fortifier after the cards when it would stop at least this much damage (0 = off)
@@ -1122,6 +1123,11 @@ sealed class Policy
         var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
         int majoka = MajokaOf(player);
         drawW = PileAware ? this["w_draw"] + this["w_draw_pile"] * (PileQuality(pcs) - 0.8) : double.NaN;
+        // Sloth (Knowledge Demon): when the cards left to play this turn are fewer than the playable cards already in hand,
+        // a drawn card cannot be played -> draw is worth nothing (found in a Leia loss: Shrug x2 over a free FinalAttack)
+        if (this["sloth_draw"] > 0 && player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "SlothPower") is { } slothD
+            && slothD.Amount - slothD.DisplayAmount <= pcs.Hand.Cards.Count(k => k.CanPlay(out _, out _)))
+            drawW = 0;
         debuffPayoff = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => DebuffTransfer.Contains(k.GetType().Name));
         // 自身減益層數（LuckTransfer 會以 ×4 轉給敵人）
 

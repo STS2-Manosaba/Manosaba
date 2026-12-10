@@ -243,6 +243,9 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
         - 異蛙寄生蟲（PHROG_PARASITE）：死後放 4 隻 Wriggler（18～22 血、首回合暈眩），InfestedPower 阻止戰鬥結束 → bot 會誤給 +100 戰鬥結束分。`adapt_rule` 改為通用：任何 ShouldStopCombatFromEnding 的能力（Adaptable、Infested、SteamEruption、Stock、Surprise）都不給。第一幕快照只打 PHROG_PARASITE（60 份）：單人 94.6 vs 94.6、多人 96.6 vs 96.6 → 決策相同，關閉。
         - `hand_dmg_in` 只打 AEONGLASS＋TEST_SUBJECT：單人 4.8 vs 4.8、多人 15.9 vs 16.2 → 關閉。
         - Vantom 中文攻略另指出尾刺會直接塞 3 張 Wound，建議 2～3 個循環內解決。
+      - 逐回合檢查敗局（`--boss-trace` + `boss_turn_scan.py`，6 中強角色 × 60 局，63 場 Boss 敗局、3186 回合）：
+        - Sloth 下抽牌無用：Leia 打 KNOWLEDGE_DEMON，Boss 不攻擊的回合把 3 個名額給 Dancing＋Shrug×2（格擋＋抽牌），留下 0 費 FinalAttack＋與兩張 Strike。`sloth_draw`（剩餘名額 ≤ 手上可打牌數時抽牌價值 0，採用）：只打該王，單人 31.4→33.0、33.0→33.2，多人 61.5→63.2、63.0→63.3，掉血深度四組全改善。
+        - 來襲 0 卻結束時 ≥10 格擋：355／3186 回合，多為附帶抽牌／能量的格擋牌且同回合有攻擊，屬合理取捨；有能量卻留牌多為 HouseKeeping 或已在自己回合死亡。未發現其他通用錯誤。
       - 待查：THE_INSATIABLE、CEREMONIAL_BEAST、QUEEN；菁英 PHROG_PARASITE、DECIMILLIPEDE、BYGONE_EFFIGY、INFESTED_PRISMS、ENTOMANCER。
     - 整隊陣亡（現行 policy，980 局）：VANTOM 60、TEST_SUBJECT 56、THE_KIN 56、AEONGLASS 51、KAISER_CRAB 47、KNOWLEDGE_DEMON 44、THE_INSATIABLE 38；菁英最多 PHROG_PARASITE 32。
     - 盤點（12/10）：怪物施加但 bot 程式完全沒提到的能力 28 個（Frail、Plating、Tangled、Shrink、Constrict、Hex、PaperCuts、ChainsOfBinding、Ravenous、Infested…），Plow 與 Nemesis 已處理，其餘待逐一評估。
