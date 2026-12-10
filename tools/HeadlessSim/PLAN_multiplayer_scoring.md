@@ -249,6 +249,10 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
         - 引擎：最後一個主要敵人死亡時，剩下的爪牙（MinionPower：KinFollower、TorchHeadAmalgam、Ovicopter、Fabricator…）一起死。bot 擊殺計算要求全部敵人死才算結束 → `leader_end`。只打 THE_KIN：單人 63.2／63.2、多人 68.9／68.9（完全相同）；QUEEN：單人 3.5→3.7、多人 23.7／23.7 → 決策幾乎不變，關閉。
         - FutureOfPotions（共用卡）：隊伍沒有 Meruru 時 5% 受到等於目前生命的傷害（Unpowered，可被格擋），Noah R6008 打 QUEEN 第 1 回合因此暴斃。約 9% 跑局有此牌。`fop_risk`（排在格擋後＋扣 5% 戰敗分）−0.47／−0.16、勝 117→107；`fop_order`（只排在格擋後）−0.66／+0.59 → 都關閉（影響局數太少，量不出）。卡牌設計不動。
         - 來襲 0 卻結束時 ≥10 格擋：355／3186 回合，多為附帶抽牌／能量的格擋牌且同回合有攻擊，屬合理取捨；有能量卻留牌多為 HouseKeeping 或已在自己回合死亡。未發現其他通用錯誤。
+      - QUEEN（中英文一致）：先集火爪牙 TorchHeadAmalgam（Queen 每回合給它 +1 力量），再爆發 Queen；Bound 鎖回合開始的手牌。核對：bot 單體目標依「剩血 − 威脅」，爪牙多在第 4～5 回合死，之後才打 Queen → 已符合攻略。
+      - 殘殺千足蟲：中文攻略再次強調 AOE 同時壓血（reattach_balance 已試失敗）。
+      - 多人選牌權重 MpWeight（現 0.5，原只測 210 局）：7 隊 × 60（種子 9000）0.75 勝 53→58、層 −0.38、王 −6；1.0 勝 53→50、層 −0.28、王 −4；0.25 勝 53→39、層 −0.77、王 −33 → 0.5 為最佳點，多人分數對選牌很重要。
+      - 網頁組合表重跑（mpp_e1，藥水修正＋sloth_draw）：78 組勝 182→190、層 +0.06、王 +13。
       - 待查：THE_INSATIABLE、CEREMONIAL_BEAST、QUEEN；菁英 PHROG_PARASITE、DECIMILLIPEDE、BYGONE_EFFIGY、INFESTED_PRISMS、ENTOMANCER。
     - 整隊陣亡（現行 policy，980 局）：VANTOM 60、TEST_SUBJECT 56、THE_KIN 56、AEONGLASS 51、KAISER_CRAB 47、KNOWLEDGE_DEMON 44、THE_INSATIABLE 38；菁英最多 PHROG_PARASITE 32。
     - 盤點（12/10）：怪物施加但 bot 程式完全沒提到的能力 28 個（Frail、Plating、Tangled、Shrink、Constrict、Hex、PaperCuts、ChainsOfBinding、Ravenous、Infested…），Plow 與 Nemesis 已處理，其餘待逐一評估。
