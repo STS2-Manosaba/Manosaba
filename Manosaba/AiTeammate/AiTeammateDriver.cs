@@ -52,7 +52,11 @@ public sealed partial class AiTeammateDriver : Node
             {
                 if (TryStartTurn(run, ai)) return;
             }
-            else if (TryMapVote(run, ai)) return;
+            else
+            {
+                if (run.CurrentRoom is MegaCrit.Sts2.Core.Rooms.MerchantRoom shop) TaskHelperRunNoBusy(AiShop.Visit(run, shop));
+                if (TryMapVote(run, ai)) return;
+            }
         }
     }
 
@@ -78,6 +82,12 @@ public sealed partial class AiTeammateDriver : Node
         try { await t; }
         catch (Exception e) { Log.Error($"[Manosaba AI] turn failed: {e}"); }
         finally { _busy = false; }
+    }
+
+    private static async void TaskHelperRunNoBusy(Task t)
+    {
+        try { await t; }
+        catch (Exception e) { Log.Error($"[Manosaba AI] step failed: {e}"); }
     }
 
     private static bool StillTurn(Player ai, int turn) =>

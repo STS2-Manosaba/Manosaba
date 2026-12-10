@@ -113,3 +113,15 @@ internal static class Patch_LoadRunLobby_RestoreAiTeammates
         }
     }
 }
+
+/// <summary>AI teammates have no platform account: show a fixed name on every machine (recognised by id range).</summary>
+[HarmonyPatch(typeof(MegaCrit.Sts2.Core.Platform.PlatformUtil), nameof(MegaCrit.Sts2.Core.Platform.PlatformUtil.GetPlayerNameRaw))]
+internal static class Patch_AiTeammateName
+{
+    private static bool Prefix(ulong playerId, ref string __result)
+    {
+        if (!AiPeer.IsAiRange(playerId)) return true;
+        __result = AiLobby.Text("AI_TEAMMATE.name", "AI teammate") + $" {playerId - AiPeer.FirstAiId + 1}";
+        return false;
+    }
+}
