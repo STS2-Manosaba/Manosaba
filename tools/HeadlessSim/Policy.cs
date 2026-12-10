@@ -218,6 +218,8 @@ sealed class Policy
         ["mp_cover_strict"] = (0, 0, 1),       // multiplayer: ScapeGoat/LeiaProtect only when the covered ally would die or is much lower
         ["mp_ally_block"] = (0, 0, 1),         // multiplayer: block given to an ally is valued against that ally's unblocked damage, not ours
         ["mp_heartburn"] = (0, 0, 1),          // multiplayer: LetHeartBurn only when doomed or its Burn covers most enemy HP
+        ["mp_mend"] = (0, 0, 1),             // multiplayer rest site: MEND a teammate still low after their own rest
+        ["mp_mend_below"] = (0.5, 0.2, 0.9),
         ["mp_block_mult"] = (1, 0.5, 2),      // multiplayer: multiply w_block
         ["mp_potion_ally"] = (0, 0, 1),       // multiplayer: heal / block potions that can target any player go to the teammate who needs them most
         ["mp_noop_skip"] = (0, 0, 1),         // multiplayer: skip ally cards that would do nothing (BorrowYourBody with no ally Strength)

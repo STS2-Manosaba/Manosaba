@@ -56,5 +56,7 @@
  "mp_cover_strict": 1,
  "mp_ally_block": 1,
  "mp_block_mult": 1.2,
+  "mp_mend": 1,
+  "mp_mend_below": 0.65,
   "mp_potion_ally": 1
 }

@@ -34,8 +34,14 @@ internal static class AiChoices
         _pending[player.NetId] = new Pending(options.ToList(), min, max, kind, ctx);
     }
 
+    private static readonly Dictionary<ulong, ulong> _pendingTarget = [];
+
+    /// <summary>The AI's next player-target choice (e.g. the MEND rest option) picks this player.</summary>
+    internal static void CaptureTarget(Player player, Player target) => _pendingTarget[player.NetId] = target.NetId;
+
     internal static PlayerChoiceResult? Answer(Player player)
     {
+        if (_pendingTarget.Remove(player.NetId, out var target)) return PlayerChoiceResult.FromPlayerId(target);
         if (!_pending.Remove(player.NetId, out var p)) return null;
         List<CardModel> picked;
         try

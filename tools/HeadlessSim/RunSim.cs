@@ -444,7 +444,7 @@ static partial class RunSim
             {
                 case CombatRoom cr: await Combat(run, player, cr, policy, sel, res, log); break;
                 case EventRoom er: await EventParty(run, player, er, policy, sel, res, log, rng); break;
-                case RestSiteRoom rr: foreach (var q in Party ?? new() { player }) await Rest(run, q, rr, SwitchTo(q, sel) ?? policy, sel, log); break;
+                case RestSiteRoom rr: await RestParty(run, player, rr, policy, sel, log); break;
                 case MerchantRoom mr: foreach (var q in Party ?? new() { player }) await Shop(run, q, mr, SwitchTo(q, sel) ?? policy, sel, log); break;
                 case TreasureRoom tr: foreach (var q in Party ?? new() { player }) { SwitchTo(q, sel); await Treasure(run, q, tr, sel, log); } break;
             }
@@ -849,11 +849,59 @@ static partial class RunSim
         if (chosen.Count > 0) log.Detail += " [" + string.Join(">", chosen.Select(k => k.Split('.').Last())) + "]";
     }
 
-    static async Task Rest(RunState run, Player player, RestSiteRoom room, Policy p, BotSelector sel, RoomLog log)
+    /// <summary>
+    /// 多人營火：先決定每人選項，再讓原本不休息的人在「隊友自己休息後仍低於 mp_mend_below」時改用 MEND 幫隊友補血。
+    /// MEND 一律由這裡直接結算（原版 OnSelect 要等 UI 選目標）。
+    /// </summary>
+    static async Task RestParty(RunState run, Player player, RestSiteRoom room, Policy policy, BotSelector sel, RoomLog log)
     {
+        var party = Party ?? new() { player };
         if (!RoomHookDone) { RoomHookDone = true; await Hook.AfterRoomEntered(run, room); }
-        var opts = RestSiteOption.Generate(player);
-        var pick = Decisions.RestPick(opts, player, p, PreBoss, PathPlan);
+        var plans = new List<(Player q, Policy p, List<RestSiteOption> opts, RestSiteOption? pick)>();
+        foreach (var q in party)
+        {
+            var qp = SwitchTo(q, sel) ?? policy;
+            var opts = RestSiteOption.Generate(q);
+            plans.Add((q, qp, opts, Decisions.RestPick(opts, q, qp, PreBoss, PathPlan)));
+        }
+        var mendTo = new Dictionary<Player, Player>();
+        if (party.Count > 1 && policy["mp_mend"] > 0)
+        {
+            double After(Player t) => ((double)t.Creature.CurrentHp
+                + (plans.First(x => x.q == t).pick is HealRestSiteOption ? (double)HealRestSiteOption.GetBaseHealAmount(t.Creature) : 0)
+                + mendTo.Count(kv => kv.Value == t) * (double)MendRestSiteOption.GetHealAmount(t)) / t.Creature.MaxHp;
+            foreach (var pl in plans.Where(x => x.pick is not HealRestSiteOption && x.opts.Any(o => o.OptionId == "MEND" && o.IsEnabled)))
+            {
+                var t = party.Where(o => o != pl.q && !o.Creature.IsDead).OrderBy(After).FirstOrDefault();
+                if (t != null && After(t) < policy["mp_mend_below"]) mendTo[pl.q] = t;
+            }
+        }
+        foreach (var (q, qp, opts, pick0) in plans)
+        {
+            SwitchTo(q, sel);
+            var pick = pick0;
+            if (pick?.OptionId == "MEND" && !mendTo.ContainsKey(q))
+            {
+                var t = party.Where(o => o != q && !o.Creature.IsDead).OrderBy(o => (double)o.Creature.CurrentHp / o.Creature.MaxHp).FirstOrDefault();
+                if (t != null) mendTo[q] = t; else pick = opts.FirstOrDefault(o => o.OptionId != "MEND");
+            }
+            if (mendTo.TryGetValue(q, out var target))
+            {
+                log.Detail = "Mend";
+                MendCount++;
+                await CreatureCmd.Heal(target.Creature, MendRestSiteOption.GetHealAmount(target));
+                await Hook.AfterRestSiteHeal(target.RunState, target, isMimicked: false);
+                await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+                continue;
+            }
+            await Rest(run, q, room, qp, sel, log, pick);
+        }
+    }
+
+    public static int MendCount;
+
+    static async Task Rest(RunState run, Player player, RestSiteRoom room, Policy p, BotSelector sel, RoomLog log, RestSiteOption? pick)
+    {
         if (pick == null) return;
         sel.Context = pick is SmithRestSiteOption ? BotSelector.Ctx.Upgrade : pick is CookRestSiteOption ? BotSelector.Ctx.Remove : BotSelector.Ctx.Event;
         log.Detail = pick.GetType().Name.Replace("RestSiteOption", "");

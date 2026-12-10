@@ -38,6 +38,14 @@ internal static class AiRooms
                 if (opts == null || opts.Count == 0) continue;
                 double hp = (double)ai.Creature.CurrentHp / Math.Max(1, ai.Creature.MaxHp);
                 int idx = opts.FindIndex(o => o.OptionId == (hp < 0.6 ? "HEAL" : "SMITH"));
+                // MEND: when not resting, heal a teammate who stays low even after resting once (sim mp_mend, threshold 0.65 minus one rest of 0.3)
+                var mate = run.Players.Where(o => o != ai && !o.Creature.IsDead).OrderBy(o => (double)o.Creature.CurrentHp / Math.Max(1, o.Creature.MaxHp)).FirstOrDefault();
+                int mend = opts.FindIndex(o => o.OptionId == "MEND" && o.IsEnabled);
+                if (hp >= 0.6 && mend >= 0 && mate != null && (double)mate.Creature.CurrentHp / Math.Max(1, mate.Creature.MaxHp) < 0.35)
+                {
+                    idx = mend;
+                    AiChoices.CaptureTarget(ai, mate);
+                }
                 if (idx < 0) idx = opts.FindIndex(o => o.OptionId is "HEAL" or "SMITH");
                 if (idx < 0) idx = 0;
                 var loc = RestBuffer(sync).CurrentLocation;
