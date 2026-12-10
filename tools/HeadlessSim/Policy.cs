@@ -228,7 +228,9 @@ sealed class Policy
         ["enc_enrage_mult"] = (1, 0, 3),      // Enrage skill penalty scale
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
         ["mp_boss_hp_mult"] = (1, 0.5, 3),    // multiplayer boss fights: multiply w_hp_taken
+        ["enemy_take_mul"] = (0, 0, 1),       // enemy-side damage multipliers (Vulnerable on it, Flutter): kill math in card units
         ["enemy_intangible"] = (0, 0, 1),     // Intangible enemies take 1 per hit: cap planned damage at the set's hit count
+        ["constrict_rule"] = (0, 0, 1),       // Constrict: add its end-of-turn damage to the incoming damage to block
         ["plow_rule"] = (0, 0, 2),            // Ceremonial Beast Plow: value of pushing it to Plow HP (stun + Strength removed)
         ["mp_slip"] = (0, 0, 2),              // multiplayer Vantom Slippery: penalty for damage a hit loses to Slippery (scaled /10 like damage values)
         ["mp_damage_mult"] = (1, 0.5, 2),     // multiplayer: multiply w_damage (enemy HP scales with players, fights last longer)
@@ -488,6 +490,8 @@ sealed class Policy
     public static bool DiesBeforeActing(Creature e) =>
         PreTurnDotAware && e.IsAlive && PreTurnDamage(e) >= e.CurrentHp;
 
+    public static bool ConstrictAware;
+
     public static int IncomingDamage(Player player, ICombatState combat)
     {
         int total = 0;
@@ -497,6 +501,8 @@ sealed class Policy
                 try { total += intent.GetTotalDamage(new[] { player.Creature }, e); } catch { }
             }
         if (FriendlyFireAware) total += ExpectedFriendlyFire(player, combat);
+        // Constrict (Slithering Strangler): blockable damage to the player at the end of the player's turn
+        if (ConstrictAware) total += player.Creature.Powers.Where(pw => pw.GetType().Name == "ConstrictPower").Sum(pw => Math.Max(0, pw.Amount));
         return total;
     }
 
@@ -953,6 +959,15 @@ sealed class Policy
         "GazeGuiding", "HallucinationMagic", "FireJudgementCourt", "Brainwash", "Clairvoyance",
     };
 
+    /// <summary>Product of the enemy's own powers' multipliers on a powered card attack from this player (clamped 0.1..4).</summary>
+    static double TakeMul(Creature e, Player player)
+    {
+        double m = 1;
+        foreach (var pw in e.Powers)
+            try { m *= (double)pw.ModifyDamageMultiplicative(e, 10m, MegaCrit.Sts2.Core.ValueProps.ValueProp.Move, player.Creature, null, null); } catch { }
+        return Math.Clamp(m, 0.1, 4);
+    }
+
     static bool Vulnerable(Creature e) => e.Powers.Any(pw => pw.GetType().Name == "VulnerablePower");
 
     internal static int ThreatOf(Creature e, Player player)
@@ -1073,6 +1088,7 @@ sealed class Policy
         PreTurnDotAware = this["pre_turn_dot"] > 0;
         FriendlyFireAware = this["mp_ff"] > 0;
         JigaiAware = this["jigai_rule"] > 0;
+        ConstrictAware = this["constrict_rule"] > 0;
         double? remTurns = null;
         var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
         int majoka = MajokaOf(player);
@@ -1545,6 +1561,9 @@ sealed class Policy
         int faceSide = facing == 0 ? 0
             : Enumerable.Range(0, enemies.Count).Where(i => side[i] == 1).Sum(i => rawThreat[i]) >= Enumerable.Range(0, enemies.Count).Where(i => side[i] == -1).Sum(i => rawThreat[i]) ? 1 : -1;
         bool crabBal = CrabBalance(enemies);
+        // Enemy-side damage taken multipliers (Vulnerable already on it x1.5, Flutter x0.5, ...): card previews have no target, so
+        // the set's damage is in card units -> the enemy's HP and cap in card units are HP / mul (block is not multiplied)
+        var takeMul = enemies.Select(e => this["enemy_take_mul"] > 0 ? TakeMul(e, player) : 1.0).ToArray();
         // 行動前的毒／灼燒／災厄傷害（無視格檔）：擊殺門檻 = 生命 − 該傷害 + 格檔；已足以致死者門檻為 0
         var preDot = enemies.Select(e => PreTurnDotAware ? PreTurnDamage(e) : 0).ToArray();
         // 非攻擊招式的長期代價（塞狀態牌、減益、強化、召喚）：影響擊殺價值與集火順序
@@ -1644,7 +1663,9 @@ sealed class Policy
                 for (int i = 0; i < enemies.Count; i++)
                     if (enemies[i].Powers.Any(pw => pw.GetType().Name == "IntangiblePower" && pw.Amount > 0)) room[i] = Math.Min(room[i], setHits);
             }
-            var hp = enemies.Select((e, i) => (e.CurrentHp <= preDot[i] ? 0 : e.CurrentHp - preDot[i] + e.Block) - Math.Min(aoe, room[i] + e.Block)).ToArray();
+            if (this["enemy_take_mul"] > 0)
+                for (int i = 0; i < enemies.Count; i++) room[i] /= takeMul[i];
+            var hp = enemies.Select((e, i) => (e.CurrentHp <= preDot[i] ? 0 : (e.CurrentHp - preDot[i]) / takeMul[i] + e.Block) - Math.Min(aoe, room[i] + e.Block)).ToArray();
             for (int i = 0; i < enemies.Count; i++) room[i] = Math.Max(0, room[i] - Math.Max(0, aoe - enemies[i].Block));
             double dealt = aoe * enemies.Count;
             var dmgTo = new double[enemies.Count];
@@ -1719,7 +1740,7 @@ sealed class Policy
             {
                 double str = set.Sum(k => k.Card.TargetType == TargetType.Self ? Var(k.Card, "StrengthPower") : 0);
                 double pool2 = nextDmg + str * nextAttacks;
-                bool VulnNext(int i) => HasPwAmt(enemies[i], "VulnerablePower") >= 2
+                bool VulnNext(int i) => HasPwAmt(enemies[i], "VulnerablePower") >= 2 && this["enemy_take_mul"] <= 0
                     || set.Any(k => Var(k.Card, "VulnerablePower") >= 2 && (k.Card.TargetType == TargetType.AllEnemies || k.Target == enemies[i]));
                 var ord2 = Enumerable.Range(0, enemies.Count).Where(i => hp[i] > 0 && !ill[i])
                     .OrderByDescending(i => (nextThreat[i] + threat[i] + 1) / Math.Max(1, hp[i] / (VulnNext(i) ? 1.5 : 1))).ToList();

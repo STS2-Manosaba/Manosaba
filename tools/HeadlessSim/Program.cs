@@ -486,7 +486,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                     var baseline = new Dictionary<string, List<(string enc, bool win, double hpLoss, int turns)>>();
                     foreach (var s in seeds) { UseSnap(s); baseline[s] = await RunSim.Gauntlet(c, s, policy, baseExtra[s], encs); }
                     Console.WriteLine($"[{c} shard {shard[0]}/{shard[1]}] {mine.Count} 張卡 × {seeds.Count} 種子 × {encs.Count} 遭遇；基準勝率 " +
-                                      $"{baseline.Values.SelectMany(x => x).Average(x => x.win ? 1.0 : 0):P0}");
+                                      $"{baseline.Values.SelectMany(x => x).Average(x => x.win ? 1.0 : 0):P0} base_hp_loss {baseline.Values.SelectMany(x => x).Average(x => x.hpLoss):F4}");
                     foreach (var (vname, vid, card, vtag) in mine)
                     {
                         var sw = System.Diagnostics.Stopwatch.StartNew();

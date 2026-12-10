@@ -214,6 +214,8 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
     - Vantom Slippery 多人版 `mp_slip`（扣掉被滑溜吃掉的傷害，/10 尺度；舊單人規則少除 10 才會讓 bot 不攻擊）：隊伍快照 74.7→75.8、75.5→75.5 → 關閉。
     - Ceremonial Beast Plow `plow_rule`（採用，單人多人都生效）：打到 Plow 門檻以下會暈眩並清除力量，原本 w_stun 沒涵蓋。只打該王：單人 69.3→70.7、68.2→69.5（100 份），多人 78.4→79.1。
     - 敵人 Intangible `enemy_intangible`（採用）：Test Subject 的 Nemesis 每隔一回合無形，原本 bot 當全額傷害估計；改為本組出牌的攻擊段數上限。只打 Test Subject：多人 13.2→13.8、11.8→12.9，單人 3.6→4.0。
+    - Constrict `constrict_rule`（關閉）：回合結束的可格擋傷害加進 IncomingDamage。起始牌組只打 SLITHERING_STRANGLER_NORMAL（13 角色 × 200 局）：勝率 89.2 vs 89.4，掉血 0.4907 vs 0.4915 → 雜訊。starter_enc_ab.ps1 的報告現在也列平均掉血（勝率飽和時用）。
+    - 敵方受傷倍率 `enemy_take_mul`（關閉）：擊殺計算時把敵人自己的 ModifyDamageMultiplicative（已上的易傷 ×1.5、Flutter ×0.5…）換算成卡面單位。雙人 7 隊三輪：勝 40→39 / 30→35 / 55→46，層數 +0.55 / −0.19 / −0.38，王 +10 / +5 / −12 → 雜訊。
     - 盤點（12/10）：怪物施加但 bot 程式完全沒提到的能力 28 個（Frail、Plating、Tangled、Shrink、Constrict、Hex、PaperCuts、ChainsOfBinding、Ravenous、Infested…），Plow 與 Nemesis 已處理，其餘待逐一評估。
     - 91 組重跑（mpp_c1，同種子 300）：平均通關率 10.5% → 11.8%、層數 +0.57，已更新網頁。
     - 今日合計（MEND＋Sloth，種子 2000，7 隊 × 40 局）：勝 29→37、層數 +0.38、王 +18。
