@@ -1,0 +1,92 @@
+using Godot;
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Entities.Multiplayer;
+using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Logging;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Multiplayer.Game;
+using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
+using MegaCrit.Sts2.Core.Multiplayer.Messages.Lobby;
+using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
+
+namespace Manosaba.AiTeammate;
+
+/// <summary>
+/// Host lobby controls for AI teammates (P5): pick a Manosaba character and add / remove an AI player. The AI is a
+/// normal lobby player (ready, own slot) announced to clients with PlayerJoinedMessage; its id is registered with
+/// AiPeer so the host drives it during the run.
+/// </summary>
+internal static class AiLobby
+{
+    private static readonly System.Reflection.MethodInfo? TryAddSlot =
+        AccessTools.Method(typeof(StartRunLobby), "TryAddPlayerInFirstAvailableSlot");
+
+    internal static string Text(string key, string fallback) =>
+        LocString.GetIfExists("settings_ui", "MANOSABA-" + key)?.GetFormattedText() ?? fallback;
+
+    internal static List<CharacterModel> Characters() =>
+        ModelDb.AllCharacters.Where(c => c.GetType().Namespace?.StartsWith("Manosaba") == true)
+            .OrderBy(c => c.GetType().Name, StringComparer.Ordinal).ToList();
+
+    internal static bool Add(StartRunLobby lobby, CharacterModel character)
+    {
+        if (lobby.NetService.Type != NetGameType.Host || TryAddSlot == null) return false;
+        var host = lobby.LocalPlayer;
+        ulong id = AiPeer.NextFreeId();
+        if (TryAddSlot.Invoke(lobby, [host.unlockState, host.maxMultiplayerAscensionUnlocked, true, id]) is not StartRunLobbyPlayer added)
+            return false;   // lobby full
+        int idx = lobby.Players.FindIndex(p => p.id == id);
+        added.character = character;
+        added.isReady = true;
+        lobby.Players[idx] = added;
+        AiPeer.Register(id);
+        lobby.LobbyListener.PlayerConnected(added);
+        lobby.NetService.SendMessage(new PlayerJoinedMessage { lobbyPlayer = added });
+        Log.Info($"[Manosaba AI] added AI teammate {id} as {character.GetType().Name}");
+        return true;
+    }
+
+    internal static bool RemoveLast(StartRunLobby lobby)
+    {
+        if (lobby.NetService.Type != NetGameType.Host) return false;
+        int idx = lobby.Players.FindLastIndex(p => AiPeer.IsAi(p.id));
+        if (idx < 0) return false;
+        var p = lobby.Players[idx];
+        lobby.Players.RemoveAt(idx);
+        AiPeer.Unregister(p.id);
+        lobby.LobbyListener.RemotePlayerDisconnected(p);
+        lobby.NetService.SendMessage(new PlayerLeftMessage { playerId = p.id });
+        return true;
+    }
+}
+
+/// <summary>Adds the AI teammate row (character picker + add / remove) to the host's multiplayer character select.</summary>
+[HarmonyPatch(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.InitializeMultiplayerAsHost))]
+internal static class Patch_CharacterSelect_AiTeammateControls
+{
+    private static void Postfix(NCharacterSelectScreen __instance)
+    {
+        AiPeer.Clear();
+        if (__instance.GetNodeOrNull("ManosabaAiTeammate") != null) return;
+        var chars = AiLobby.Characters();
+        if (chars.Count == 0) return;
+        var box = new HBoxContainer { Name = "ManosabaAiTeammate", Position = new Vector2(40, 40) };
+        box.AddThemeConstantOverride("separation", 8);
+        var picker = new OptionButton();
+        foreach (var c in chars) picker.AddItem(c.Title.GetFormattedText());
+        var add = new Button { Text = AiLobby.Text("AI_TEAMMATE.add", "Add AI teammate") };
+        var remove = new Button { Text = AiLobby.Text("AI_TEAMMATE.remove", "Remove AI teammate") };
+        add.Pressed += () =>
+        {
+            if (__instance.Lobby is { } lobby && picker.Selected >= 0) AiLobby.Add(lobby, chars[picker.Selected]);
+        };
+        remove.Pressed += () =>
+        {
+            if (__instance.Lobby is { } lobby) AiLobby.RemoveLast(lobby);
+        };
+        box.AddChild(picker);
+        box.AddChild(add);
+        box.AddChild(remove);
+        __instance.AddChild(box);
+    }
+}

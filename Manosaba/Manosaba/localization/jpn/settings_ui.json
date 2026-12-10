@@ -62,6 +62,8 @@
   "MANOSABA-AUTOPILOT_ENABLED.title": "オート操作",
   "MANOSABA-AUTOPILOT_ENABLED.hover.title": "オート操作",
   "MANOSABA-AUTOPILOT_ENABLED.hover.desc": "シングルプレイ専用。bot が冒険を代行します：カードのプレイ、ポーションの使用、報酬の獲得、ルート選択、イベント、休憩所、ショップ、宝箱まで、すべて通常の画面とアニメーションで行われます。冒険中は左上のボタンでいつでもオン／オフを切り替えられます。Manosaba のキャラクター専用です。ゲーム起動時や冒険の開始・再開時は常にオフになります。",
+  "MANOSABA-AI_TEAMMATE.add": "AIの仲間を追加",
+  "MANOSABA-AI_TEAMMATE.remove": "AIの仲間を削除",
   "MANOSABA-AUTOPILOT_ENABLED.buttonOn": "オート操作：オン",
   "MANOSABA-AUTOPILOT_ENABLED.buttonOff": "オート操作：オフ",
   "MANOSABA-AUTOPILOT_ENABLED.paused": "オート操作を一時停止しました（エラー）",
