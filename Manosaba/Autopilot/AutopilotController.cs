@@ -313,7 +313,18 @@ public sealed partial class AutopilotController : Node
             if (player.Potions.Any() && policy["potion_smart"] > 0)
             {
                 await RelicRules.CraftPotions(player);
-                await UsePotions(player, combat, policy.SmartPotions(player, combat, turn, big, AutopilotBrain.NeverUsePotions), turn);
+                if (policy["pot_seq"] > 0)
+                    // one potion at a time, crafting and judging again after each (same as the sim)
+                    for (int pq = 0; pq < 15 && StillMyTurn(player, turn); pq++)
+                    {
+                        var one = policy.SmartPotions(player, combat, turn, big, AutopilotBrain.NeverUsePotions);
+                        if (one.Count == 0) break;
+                        int before = player.Potions.Count();
+                        await UsePotions(player, combat, [one[0]], turn);
+                        await RelicRules.CraftPotions(player);
+                        if (player.Potions.Contains(one[0]) && player.Potions.Count() >= before) break;   // not used: stop instead of retrying
+                    }
+                else await UsePotions(player, combat, policy.SmartPotions(player, combat, turn, big, AutopilotBrain.NeverUsePotions), turn);
             }
             // 格擋／能量藥水：喝與不喝各規劃一次整回合，價值差大於保留價值才喝（與模擬器同一套規則）
             for (int pg = 0; pg < 5 && StillMyTurn(player, turn) && policy.NextPlanPotion(player, combat, turn, big, AutopilotBrain.NeverUsePotions) is { } planPot; pg++)
@@ -421,6 +432,8 @@ public sealed partial class AutopilotController : Node
                 + $" | enemies [{string.Join(", ", combat.Enemies.Select(e => e.Monster?.GetType().Name ?? e.GetType().Name))}]");
             LogDecision($"  deck [{string.Join(", ", player.Deck.Cards.Select(CardName))}]");
             LogDecision($"  relics [{string.Join(", ", player.Relics.Select(r => r.GetType().Name))}] potions [{string.Join(", ", player.Potions.Select(p => p.GetType().Name))}]");
+            // replay data (tools/HeadlessSim replay mode): exact encounter, potion slots and relic saved state (levels, counters)
+            LogDecision($"  encounter {combat.Encounter?.Id.Entry} slots {player.MaxPotionCount} relicstate [{string.Join(", ", player.Relics.Select(r => r.GetType().Name + "|" + RelicSavedState(r)).Where(x => !x.EndsWith('|')))}]");
         }
         else if (!CombatManager.Instance.IsInProgress && _fightStart is { } s)
         {
@@ -433,6 +446,19 @@ public sealed partial class AutopilotController : Node
     // ───────────── 決策紀錄 ─────────────
 
     internal static string CardName(CardModel c) => c.GetType().Name + (c.IsUpgraded ? "+" : "");
+
+    /// <summary>A relic's [SavedProperty] simple values as Prop=val;Prop=val (same format as the sim's RunSim.RelicState).</summary>
+    internal static string RelicSavedState(RelicModel r)
+    {
+        try
+        {
+            return string.Join(";", r.GetType().GetProperties(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic)
+                .Where(p => p.CanRead && p.GetCustomAttributes(typeof(MegaCrit.Sts2.Core.Saves.Runs.SavedPropertyAttribute), true).Length > 0
+                            && (p.PropertyType.IsPrimitive || p.PropertyType == typeof(decimal) || p.PropertyType == typeof(string)))
+                .Select(p => p.Name + "=" + Convert.ToString(p.GetValue(r), System.Globalization.CultureInfo.InvariantCulture)));
+        }
+        catch { return ""; }
+    }
 
     internal static void LogDecision(string line)
     {

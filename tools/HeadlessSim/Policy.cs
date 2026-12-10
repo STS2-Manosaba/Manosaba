@@ -234,6 +234,10 @@ sealed class Policy
         ["confident_loss"] = (0.05, 0, 1),
         ["confident_thin"] = (0, 0, 1),       // ... also exempt small-deck cards (draw, exhaust others, cost <= 1 powers / exhaust cards)
         ["meruru_select"] = (0, 0, 2),       // Meruru PotionSelect: choose block / strength / heal by the situation and pairs to craft
+        ["heal_cap"] = (0, 0, 1),             // card Heal value capped by the HP missing (all players: the most missing)
+        ["hand_hits_first"] = (0, 0, 1),      // DeathPendulum-like attacks (hits = Skills in hand) are played before those Skills
+        ["pot_seq"] = (0, 0, 1),              // potions one at a time (craft and judge again after each); non-heals first so Catalyst procs feed the heals
+        ["meruru_v2"] = (0, 0, 1),            // Meruru (replay of user fights 12/11): craft Flex first, keep Catalyst for crafting, PotionSelect leans Strength in big fights
         ["meruru_pot_free"] = (0, 0, 1),      // Meruru: use potions by value in normal fights too; drink heals that fit
         ["pick_nudge"] = (0, 0, 3),          // scale of the PickNudge table (per character / card pick corrections)
         ["fop_pick"] = (0, 0, 3),            // FutureOfPotions without Meruru: lower its pick value by this
@@ -830,6 +834,13 @@ sealed class Policy
             // 給自己的減益（米莉亞等）：不是對敵效果。牌組有轉移減益的牌（LuckTransfer）時算正收益，否則算代價
             // 治療（HealingPower，類似再生）：N 層總共回 N(N+1)/2
             if (key == "HealingPower" && this["healing_power"] > 0) { v += this["w_heal"] * x * (x + 1) / 2; continue; }
+            // heal_cap: a heal is worth only the HP it can restore (GrandHeal at 78/80 was played as a 20-HP heal)
+            if (key == "Heal" && this["heal_cap"] > 0 && c.Owner?.Creature is { } hc)
+            {
+                var team = hc.CombatState?.PlayerCreatures.Where(a => a.IsAlive && a.Player != null).ToList() ?? new() { hc };
+                x = c.TargetType is TargetType.AllAllies or TargetType.AnyAlly or TargetType.AnyPlayer && team.Count > 1
+                    ? team.Max(a => Math.Min(x, a.MaxHp - a.CurrentHp)) : Math.Min(x, hc.MaxHp - hc.CurrentHp);
+            }
             if (this["w_self_debuff"] > 0 && c.TargetType == TargetType.Self && w is "w_vuln" or "w_weak" or "w_dot")
             {
                 v += (debuffPayoff ? this["w_self_debuff_payoff"] : -this["w_self_debuff"]) * x;
@@ -1006,6 +1017,9 @@ sealed class Policy
     /// <summary>牌組（本場所有牌堆）有把自身減益轉給敵人的牌。</summary>
     bool debuffPayoff;
     static readonly HashSet<string> DebuffTransfer = new() { "LuckTransfer" };
+
+    /// <summary>Attacks whose hit count comes from the cards in hand (DeathPendulum: Skills in hand).</summary>
+    static readonly HashSet<string> HandHitCards = new() { "DeathPendulum" };
 
     static readonly HashSet<string> MahouCards = new()
     {
@@ -1661,6 +1675,8 @@ sealed class Policy
             }
             int prio = Var(c, "Cards") > 0 || Var(c, "Energy") > 0 ? 0 : c.Type == CardType.Power ? 1 : dmg == 0 && block == 0 ? 2 : dmg > 0 ? 3 : 4;
             if (enabler) prio = Math.Min(prio, 1);
+            // hits counted from the hand (DeathPendulum: one hit per Skill in hand): play it before the Skills that feed it
+            if (this["hand_hits_first"] > 0 && HandHitCards.Contains(c.GetType().Name) && hits > 0) prio = -1;
             // FutureOfPotions (common card): without Meruru in the run, 5% to take damage equal to current HP (Unpowered, so Block
             // stops it). Play it after the block cards, and charge 5% of a lost combat unless Block already covers the HP.
             if ((this["fop_risk"] > 0 || this["fop_order"] > 0) && c.GetType().Name == "FutureOfPotions"
@@ -2313,6 +2329,8 @@ sealed class Policy
         bool engineFree = this["meruru_pot_free"] > 0 && CardValues.Character == "HikamiMeruru";
         bool eliteSave = this["elite_pot_save"] > 0 && combat.Encounter?.RoomType == MegaCrit.Sts2.Core.Rooms.RoomType.Elite
                          && c.CurrentHp >= this["elite_pot_save"] * c.MaxHp;
+        bool merV2 = this["meruru_v2"] > 0 && CardValues.Character == "HikamiMeruru";
+        RelicRules.CraftByValue = merV2;
 
         double Value(PotionModel p)
         {
@@ -2320,6 +2338,11 @@ sealed class Policy
             double block = PVar(p, "Block"), heal = PVar(p, "Heal"), str = PVar(p, "StrengthPower") + PVar(p, "Strength"),
                 dmg = PVar(p, "Damage"), weak = PVar(p, "WeakPower");
             if (n.Contains("Flex") && str <= 0) str = 2;
+            // Meruru v2: Catalyst is a crafting part (normal + Catalyst -> greater), a lone lesser potion waits for its pair
+            if (merV2 && n == "Catalyst") return 0;
+            if (merV2 && n.StartsWith("Lesser") && block <= 0 && heal <= 0 && !(str > 0 && atkHits * str >= 8)) return 0;
+            // Greater Flex is permanent Strength: drink it at once in any fight that lasts
+            if (merV2 && n == "GreaterFlexPotion" && (bigFight || turn <= 2) && atkHits > 0) return 2;
             if (this["potion_effect"] > 0 && heal <= 0)
                 heal = n switch { "BloodPotion" => 0.2 * c.MaxHp, "RegenPotion" => 15, "Ambergris" => 0.1 * c.MaxHp, _ => 0 };
             // 大戰第一回合：進攻／輔助藥水照舊規則直接用（避免帶著藥水死掉）；只有格擋、回血依狀況
@@ -2355,6 +2378,10 @@ sealed class Policy
         }
         if (!player.HasOpenPotionSlots && res.Count == 0)               // 欄位滿：用當下價值最高的一瓶，避免新藥水浪費
             res.Add(pots.OrderByDescending(Value).First());
+        // pot_seq: the caller drinks only the first, then crafts and asks again -> heals last (a Catalyst from the cauldron
+        // can still turn a normal heal into a greater one), otherwise by value
+        if (this["pot_seq"] > 0 && res.Count > 1)
+            res = res.OrderBy(p => PVar(p, "Heal") > 0 ? 1 : 0).ThenByDescending(Value).ToList();
         return res;
     }
 
@@ -2464,7 +2491,9 @@ sealed class BotSelector : ICardSelector
             {
                 string nm = c.GetType().Name;
                 if (nm.Contains("Block")) return 0.25 * Math.Min(5, unmetM) + 0.6 + (Have("LesserBlockPotion") % 2 == 1 ? 1.0 : 0);
-                if (nm.Contains("Flex")) return 0.2 * hitsM + 0.8 + (Have("LesserFlexPotion") % 2 == 1 ? 1.0 : 0);
+                if (nm.Contains("Flex")) return 0.2 * hitsM + 0.8 + (Have("LesserFlexPotion") % 2 == 1 ? 1.0 : 0)
+                    + (Policy["meruru_v2"] > 0 ? (csM.Encounter?.RoomType is MegaCrit.Sts2.Core.Rooms.RoomType.Elite or MegaCrit.Sts2.Core.Rooms.RoomType.Boss ? 0.8 : 0)
+                                                 + (Have("Catalyst") > 0 || Have("FlexPotion") > 0 ? 0.4 : 0) : 0);
                 return 0.25 * Math.Min(2, missingM) * lowM + (Have("LesserPainKillerPotion") % 2 == 1 ? 0.3 : 0);
             }
             var bestM = list.OrderByDescending(ScoreM).First();

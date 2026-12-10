@@ -219,6 +219,18 @@ static partial class RunSim
                 if (AddRelic != null && player.Relics.All(r => r.GetType().Name != AddRelic) && ModelDb.AllRelics.FirstOrDefault(r => r.GetType().Name == AddRelic) is { } ar)
                     player.AddRelicInternal(ar.ToMutable(), silent: true);
                 await RunManager.Instance.SetActInternal(EncAct.TryGetValue(encId, out var ea) ? ea : 0);
+                if (StartMaxHp is { } smh) player.Creature.SetMaxHpInternal(smh);
+                if (StartHp is { } sh) player.Creature.SetCurrentHpInternal(sh);
+                if (StartPotions != null)
+                {
+                    foreach (var p in player.Potions.ToList()) player.DiscardPotionInternal(p, silent: true);
+                    if (StartSlots is { } ss && ss > player.MaxPotionCount) player.AddToMaxPotionCount(ss - player.MaxPotionCount);
+                    else if (StartSlots is { } ss2 && ss2 < player.MaxPotionCount) player.SubtractFromMaxPotionCount(player.MaxPotionCount - ss2);
+                    if (StartPotions.Count > player.MaxPotionCount) player.AddToMaxPotionCount(StartPotions.Count - player.MaxPotionCount);
+                    foreach (var pn in StartPotions)
+                        if (FindPotion(pn) is { } pm) player.AddPotionInternal(pm.ToMutable(), silent: true);
+                        else res.ErrorMessages.Add("unknown potion " + pn);
+                }
                 var enc = (ModelDb.AllEncounters.FirstOrDefault(e => e.Id.Entry == encId)
                     ?? AppDomain.CurrentDomain.GetAssemblies().SelectMany(a => { try { return a.GetTypes(); } catch { return Type.EmptyTypes; } })
                         .Where(t => typeof(EncounterModel).IsAssignableFrom(t) && !t.IsAbstract && ModelDb.Contains(t) && ModelDb.GetEntry(t) == encId)
@@ -339,6 +351,15 @@ static partial class RunSim
     public static (string relic, string state)? StartRelicState;
     /// <summary>--add-relic Name：試煉開戰前加入的遺物（測試用）。</summary>
     public static string? AddRelic;
+    /// <summary>replay 模式：開戰時的 HP／最大 HP 與藥水欄（null 表示不覆寫）。</summary>
+    public static int? StartHp, StartMaxHp, StartSlots;
+    public static List<string>? StartPotions;
+
+    public static PotionModel? FindPotion(string name) =>
+        ModelDb.AllPotions.FirstOrDefault(p => p.GetType().Name == name)
+        ?? AppDomain.CurrentDomain.GetAssemblies().SelectMany(a => { try { return a.GetTypes(); } catch { return Type.EmptyTypes; } })
+            .Where(t => t.Name == name && typeof(PotionModel).IsAssignableFrom(t) && !t.IsAbstract && ModelDb.Contains(t))
+            .Select(t => ModelDb.GetById<PotionModel>(ModelDb.GetId(t))).FirstOrDefault();
 
     /// <summary>--upgraded：試煉加入的受測卡以升級版加入（量升級差距）。</summary>
     public static bool UpgradeExtra;
@@ -597,7 +618,16 @@ static partial class RunSim
             if (player.Potions.Any() && policy["potion_smart"] > 0)
             {
                 await RelicRules.CraftPotions(player);
-                await UsePotionList(player, combat, policy.SmartPotions(player, combat, turns, big, NeverUsePotions));
+                if (policy["pot_seq"] > 0)
+                    for (int pq = 0; pq < 15 && CombatManager.Instance.IsInProgress; pq++)
+                    {
+                        var one = policy.SmartPotions(player, combat, turns, big, NeverUsePotions);
+                        if (one.Count == 0) break;
+                        await UsePotionList(player, combat, new List<PotionModel> { one[0] });
+                        if (player.Potions.Contains(one[0])) break;   // not used: stop instead of retrying
+                        await RelicRules.CraftPotions(player);
+                    }
+                else await UsePotionList(player, combat, policy.SmartPotions(player, combat, turns, big, NeverUsePotions));
             }
             else if (player.Potions.Any() && policy.PotionsToUse(player, combat, turns, big) is > 0 and var np) await UsePotions(player, combat, np);
             // Block / energy potions judged by the whole turn plan (user 12/10): drinking first frees the energy of the Defends it replaces
@@ -745,6 +775,7 @@ static partial class RunSim
         foreach (var potion in potions)
         {
             if (!CombatManager.Instance.IsInProgress) return;
+            if (Trace) Console.WriteLine($"      potion {potion.GetType().Name}");
             Creature? target = null;
             if (potion.TargetType == TargetType.AnyEnemy)
                 target = PotionRules.EnemyTarget(potion, player, combat);

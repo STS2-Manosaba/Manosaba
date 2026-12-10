@@ -208,6 +208,8 @@ static class RelicRules
         .Select(a => a.GetType("Manosaba.Characters.HikamiMeruru.PotionCraft.PotionCraftService")).FirstOrDefault(t => t != null);
     public static int Crafts;
     public static bool BestRecipe = true;
+    /// <summary>Policy meruru_v2: choose among craftable recipes by result kind (Strength first), set by Policy.SmartPotions.</summary>
+    public static bool CraftByValue;
 
     static object? BestCraftable(Player player)
     {
@@ -220,6 +222,13 @@ static class RelicRules
             if (can == null || can.Invoke(r, new object[] { player.PotionSlots }) is not true) continue;
             string res = (r.GetType().GetProperty("ResultPotionType")?.GetValue(r))?.GetType().Name ?? "";
             int tier = res.StartsWith("Greater") ? 2 : res is "VitalPotion" or "Tredecim" ? 3 : res.StartsWith("Lesser") ? 0 : 1;
+            if (CraftByValue)
+            {   // user play: Catalyst goes to Strength first (permanent), heal last unless low; Tredecim only when no greater is craftable
+                bool low = player.Creature.CurrentHp < 0.5 * player.Creature.MaxHp;
+                double kind = res.Contains("Flex") ? 6 : res.Contains("Energy") ? 5 : res.Contains("Block") ? 4 : res.Contains("Weak") ? 3
+                    : res.Contains("Beetle") ? 2 : res.Contains("PainKiller") ? (low ? 7 : 1) : 0;
+                tier = res == "Tredecim" ? 15 : res == "VitalPotion" ? 40 : tier * 10 + (int)kind;
+            }
             if (tier > bestTier) { bestTier = tier; best = r; }
         }
         return best;
@@ -239,6 +248,7 @@ static class RelicRules
             // 可合成的配方中選結果等級最高的（最高級 > 上級 > 一般）；BestRecipe=false 時沿用配方表第一個
             var recipe = BestRecipe ? BestCraftable(player) : find.Invoke(null, new object[] { player.PotionSlots });
             if (recipe == null) return;
+            if (Policy.Trace) Console.WriteLine($"      craft {recipe}");
             if (craft.Invoke(null, new object[] { player, player.PotionSlots, recipe }) is not Task<bool> t || !await t) return;
             Crafts++;
         }

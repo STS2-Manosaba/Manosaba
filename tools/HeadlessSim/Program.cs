@@ -509,6 +509,56 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                 }
                 return 0;
             }
+            case "replay":
+            {
+                // replay X --spec output/replay_meruru.json --runs N [--floors 14,25]：
+                // 以玩家實戰開戰時的牌組／遺物／藥水／HP 重打同一場遭遇（spec 由 replay_extract.py 產生），比較 bot 與玩家的結束 HP
+                var spec = JsonDocument.Parse(File.ReadAllText(Opt("--spec") ?? throw new ArgumentException("--spec 必填"))).RootElement;
+                var floors = Opt("--floors")?.Split(',').Select(int.Parse).ToHashSet();
+                var acts = MegaCrit.Sts2.Core.Models.ActModel.GetDefaultList().ToList();
+                static List<string> Arr(JsonElement e, string k) => e.TryGetProperty(k, out var a) ? a.EnumerateArray().Select(x => x.GetString()!).ToList() : new();
+                foreach (var f in spec.EnumerateArray())
+                {
+                    int floor = f.GetProperty("floor").GetInt32(), act = f.GetProperty("act").GetInt32();
+                    if (floors != null && !floors.Contains(floor)) continue;
+                    string ch = f.GetProperty("character").GetString()!, type = f.GetProperty("type").GetString()!;
+                    var enemies = Arr(f, "enemies");
+                    var want = enemies.Distinct().OrderBy(x => x).ToList();
+                    var A = acts[Math.Min(act, acts.Count) - 1];
+                    var pool = (type switch { "Elite" => A.AllEliteEncounters, "Boss" => A.AllBossEncounters, _ => A.AllRegularEncounters })
+                        .Concat(MegaCrit.Sts2.Core.Models.ModelDb.AllEncounters).Distinct().ToList();
+                    List<string> Mons(MegaCrit.Sts2.Core.Models.EncounterModel e) { try { return e.AllPossibleMonsters.Select(m => m.GetType().Name).Distinct().OrderBy(x => x).ToList(); } catch { return new(); } }
+                    string? recEnc = f.TryGetProperty("encounter", out var re) ? re.GetString() : null;
+                    var enc = (recEnc != null ? MegaCrit.Sts2.Core.Models.ModelDb.AllEncounters.FirstOrDefault(e => e.Id.Entry == recEnc) : null)
+                        ?? pool.FirstOrDefault(e => Mons(e).SequenceEqual(want)) ?? pool.FirstOrDefault(e => want.All(Mons(e).Contains));
+                    if (enc == null) { Console.WriteLine($"F{floor} {string.Join("/", enemies)}: 找不到遭遇"); continue; }
+                    string encId = enc.Id.Entry;
+                    RunSim.EncAct[encId] = act - 1;
+                    RunSim.Ascension = f.GetProperty("asc").GetInt32();
+                    RunSim.SnapDeck = Arr(f, "deck");
+                    var rstate = f.TryGetProperty("relicState", out var rsj) ? rsj.EnumerateObject().ToDictionary(x => x.Name, x => x.Value.GetString() ?? "") : new();
+                    RunSim.SnapRelics = Arr(f, "relics").Select(r => rstate.TryGetValue(r, out var st) ? r + "||" + st : r).ToList();
+                    RunSim.StartSlots = f.TryGetProperty("slots", out var sl) ? sl.GetInt32() : null;
+                    RunSim.StartPotions = Arr(f, "potions");
+                    int maxHp = f.GetProperty("maxHp").GetInt32();
+                    RunSim.StartHp = f.GetProperty("hp").GetInt32(); RunSim.StartMaxHp = maxHp;
+                    var missing = RunSim.StartPotions.Where(p => RunSim.FindPotion(p) == null).ToList();
+                    int userEnd = f.TryGetProperty("hpEnd", out var he) ? he.GetInt32() : -1;
+                    var ends = new List<int>(); int wins = 0;
+                    for (int i = 0; i < runs; i++)
+                    {
+                        if (Policy.Trace) Console.WriteLine($"── F{floor} {encId} seed P{seedBase + i}");
+                        var r = (await RunSim.Gauntlet(ch, $"P{seedBase + i}", policy, Array.Empty<string>(), new[] { encId }))[0];
+                        if (r.win) wins++;
+                        ends.Add(r.win ? (int)Math.Round((1 - r.hpLoss) * maxHp) : 0);
+                    }
+                    ends.Sort();
+                    Console.WriteLine($"F{floor,2} {type,-7} {encId,-34} start {RunSim.StartHp}/{maxHp} you {userEnd,3} | bot win {wins}/{runs} avg {ends.Average():F1} med {ends[ends.Count / 2]} min {ends[0]}" +
+                                      (missing.Count > 0 ? $"  !unknown potions {string.Join(",", missing)}" : ""));
+                }
+                RunSim.SnapDeck = null; RunSim.SnapRelics = null; RunSim.StartPotions = null; RunSim.StartSlots = null; RunSim.StartHp = null; RunSim.StartMaxHp = null;
+                return 0;
+            }
             case "card":
             {
                 var card = Opt("--card") ?? throw new ArgumentException("--card 必填");

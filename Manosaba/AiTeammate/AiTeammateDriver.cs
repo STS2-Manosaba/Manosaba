@@ -115,7 +115,17 @@ public sealed partial class AiTeammateDriver : Node
             // same order as the autopilot (AutopilotController.PlayTurn); Meruru potion crafting is left out (not a synced action)
             if (policy["use_skills"] > 0) await UseSkill(ai, turn);
             if (ai.Potions.Any() && policy["potion_smart"] > 0)
-                await UsePotions(ai, combat, policy.SmartPotions(ai, combat, turn, big, AutopilotBrain.NeverUsePotions), turn);
+            {
+                if (policy["pot_seq"] > 0)
+                    for (int pq = 0; pq < 15 && StillTurn(ai, turn); pq++)
+                    {
+                        var one = policy.SmartPotions(ai, combat, turn, big, AutopilotBrain.NeverUsePotions);
+                        if (one.Count == 0) break;
+                        await UsePotions(ai, combat, [one[0]], turn);
+                        if (ai.Potions.Contains(one[0])) break;   // not used: stop instead of retrying
+                    }
+                else await UsePotions(ai, combat, policy.SmartPotions(ai, combat, turn, big, AutopilotBrain.NeverUsePotions), turn);
+            }
             for (int pg = 0; pg < 5 && StillTurn(ai, turn) && policy.NextPlanPotion(ai, combat, turn, big, AutopilotBrain.NeverUsePotions) is { } planPot; pg++)
                 await UsePotions(ai, combat, [planPot], turn);
 
