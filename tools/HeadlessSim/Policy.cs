@@ -227,7 +227,10 @@ sealed class Policy
         ["doom_rule"] = (0, 0, 1),            // Doom on players: lethal HP = HP - Doom; skip AllyDoom cards that would doom a player
         ["enc_enrage_mult"] = (1, 0, 3),      // Enrage skill penalty scale
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
-        ["boss_hp_mult"] = (1.3, 0.2, 2),     // boss fights: w_hp_taken multiplier (was hard-coded 1.3)
+        ["race_rule"] = (0, 0, 2),            // long fights: damage worth hpW x incoming/turn / our damage/turn per point (x this)
+        ["race_boss_only"] = (1, 0, 1),       // race_rule only in boss fights
+        ["race_min_turns"] = (2, 0, 10),      // race_rule only while the fight should last at least this many more turns
+        ["boss_hp_mult"] = (1.3, 0.2, 2),    // boss fights: w_hp_taken multiplier (was hard-coded 1.3)
         ["boss_dmg_mult"] = (1, 0.5, 2),      // boss fights: w_damage multiplier
         ["mp_boss_hp_mult"] = (1, 0.5, 3),   // multiplayer boss fights: multiply w_hp_taken
         ["stabs_rule"] = (0, 0, 3),           // PainfulStabs (Test Subject form 2): unblocked hits add Wounds -> penalty x hits
@@ -871,6 +874,10 @@ sealed class Policy
 
     /// <summary>預計剩餘回合數（含本回合）：敵人總生命＋格擋 ÷ 我方每回合平均輸出（全牌堆平均攻擊傷害 × 預期打出張數，至少 6）。</summary>
     static double RemainingTurns(Player player, PlayerCombatState pcs, List<Creature> enemies)
+        => enemies.Sum(e => e.CurrentHp + e.Block) / PerTurnDamage(pcs);
+
+    /// <summary>Expected attack damage per turn from the whole combat deck (min 6).</summary>
+    static double PerTurnDamage(PlayerCombatState pcs)
     {
         var all = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards)
             .Where(k => k.Type is not (CardType.Status or CardType.Curse)).ToList();
@@ -881,7 +888,7 @@ sealed class Policy
             double played = Math.Min(5, pcs.MaxEnergy / avgCost);
             perTurn = Math.Max(6, played * all.Where(k => k.Type == CardType.Attack).Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k)) / all.Count);
         }
-        return enemies.Sum(e => e.CurrentHp + e.Block) / perTurn;
+        return perTurn;
     }
 
     /// <summary>
@@ -1603,6 +1610,16 @@ sealed class Policy
         bool energyCarry = this["energy_carry"] > 0 && (player.Relics.Any(r => r.GetType().Name == "IceCream")
             || player.Creature.Powers.Any(pw => pw.GetType().Name == "EnergyInFridgePower"));
         double nextThreatSum =enemies.Select(e => (double)NextThreat(e, player)).Sum();
+        // Race value (user 12/10): in a long fight each point of damage shortens it by 1/perTurn turns, and each turn saved
+        // is a turn of enemy attacks not taken -> damage is worth hpW x (average incoming per turn / our damage per turn).
+        double raceK = 0;
+        if (this["race_rule"] > 0 && (this["race_boss_only"] <= 0 || combat.Encounter?.RoomType == MegaCrit.Sts2.Core.Rooms.RoomType.Boss))
+        {
+            double perTurnDmg = PerTurnDamage(pcs);
+            double turnsLeft = enemies.Sum(e => e.CurrentHp + e.Block) / perTurnDmg;
+            if (turnsLeft >= this["race_min_turns"])
+                raceK = this["race_rule"] * (threat.Sum() + nextThreatSum) / 2.0 / perTurnDmg;
+        }
         double baseline = Evaluate(new List<Cand>());
         double bestV = double.NegativeInfinity;
         List<Cand>? bestSet = null;
@@ -1814,6 +1831,7 @@ sealed class Policy
             double toGuard = Math.Min(taken, guardHp);
             if (toGuard > 0) { taken -= toGuard; v += -this["guard_cost"] * hpW * toGuard + guardMajoka; }
             v += this["w_damage"] * dealt / 10.0 - hpW * taken + this["w_block_excess"] * wasted / 10.0;
+            if (raceK > 0) v += raceK * hpW * dealt;
             if (taken >= lethalHp) v -= this["plan_lethal_penalty"];
             return v;
         }
