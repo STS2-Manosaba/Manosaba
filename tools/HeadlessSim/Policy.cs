@@ -223,6 +223,7 @@ sealed class Policy
         ["enc_sand3"] = (4, 0, 100),          // The Insatiable: value of FranticEscape when own Sandpit is 3
         ["enc_sand4"] = (0.5, 0, 100),        // ... when own Sandpit is 4
         ["enc_sand_race"] = (0, 0, 50),       // The Insatiable: extra FranticEscape value when the boss will outlast own Sandpit at the current damage rate
+        ["sloth_rule"] = (0, 0, 1),           // Sloth (Knowledge Demon): only plan as many cards as the turn still allows
         ["mp_boss_hp_mult"] = (1, 0.5, 3),    // multiplayer boss fights: multiply w_hp_taken
         ["mp_block_mult"] = (1, 0.5, 2),      // multiplayer: multiply w_block
         ["mp_potion_ally"] = (0, 0, 1),       // multiplayer: heal / block potions that can target any player go to the teammate who needs them most
@@ -1552,9 +1553,14 @@ sealed class Policy
         int n = cands.Count;
         // Ceremonial Beast 的 Ringing：本回合只能打 1 張牌 → 只評估單張組合
         bool oneCard = this["ringing_rule"] > 0 && player.Creature.Powers.Any(pw => pw.GetType().Name == "RingingPower");
+        // Knowledge Demon's Sloth: at most Amount cards per turn (DisplayAmount = cards played this turn) -> only sets that fit the slots left
+        int slothSlots = int.MaxValue;
+        if (this["sloth_rule"] > 0 && player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "SlothPower") is { } sloth)
+            slothSlots = Math.Max(0, sloth.Amount - sloth.DisplayAmount);
         for (int mask = 1; mask < 1 << n; mask++)
         {
             if (oneCard && (mask & (mask - 1)) != 0) continue;
+            if (slothSlots < n && System.Numerics.BitOperations.PopCount((uint)mask) > slothSlots) continue;
             int cost = 0; bool hasX = false;
             var set = new List<Cand>();
             bool dup = false;
