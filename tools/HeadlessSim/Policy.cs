@@ -239,6 +239,7 @@ sealed class Policy
         ["pot_seq"] = (0, 0, 1),              // potions one at a time (craft and judge again after each); non-heals first so Catalyst procs feed the heals
         ["meruru_v2"] = (0, 0, 1),            // Meruru (replay of user fights 12/11): craft Flex first, keep Catalyst for crafting, PotionSelect leans Strength in big fights
         ["meruru_pot_free"] = (0, 0, 2),      // Meruru: use potions by value in normal fights too; drink heals that fit
+        ["meruru_mp"] = (0, 0, 1),            // also apply meruru_select / meruru_v2 / meruru_pot_free / pot_seq in multiplayer (MP A/B 12/11: wins 16->12, kept solo-only)
         ["pick_nudge"] = (0, 0, 3),          // scale of the PickNudge table (per character / card pick corrections)
         ["fop_pick"] = (0, 0, 3),            // FutureOfPotions without Meruru: lower its pick value by this
         ["fop_risk"] = (0, 0, 2),             // FutureOfPotions 5% self-kill without Meruru: play after block, cost 5% of a lost combat
@@ -385,6 +386,10 @@ sealed class Policy
 
     /// <summary>各角色的參數覆寫（policy_char.json：角色 → 參數 → 值），由各角色分別調參得到。</summary>
     public static Dictionary<string, Dictionary<string, double>>? CharOverrides;
+
+    /// <summary>Meruru potion rules (and pot_seq) run solo only unless meruru_mp is on.</summary>
+    public bool MeruruOn(Player p) => p.RunState.Players.Count <= 1 || this["meruru_mp"] > 0;
+    public bool PotSeq(Player p) => this["pot_seq"] > 0 && MeruruOn(p);
 
     /// <summary>套用該角色的參數覆寫；沒有覆寫則回傳自己。</summary>
     public Policy ForCharacter(string? character)
@@ -2328,12 +2333,12 @@ sealed class Policy
         // drink heals that fit, so the slots stay open for new ones (user play 12/11)
         // meruru_pot_free 2: only once the deck has a potion engine power (user: "we also get potions from PotionFactory /
         // AutomatedPotionMix"); before that, potions are kept for the act boss
-        bool engineFree = this["meruru_pot_free"] > 0 && CardValues.Character == "HikamiMeruru"
+        bool engineFree = this["meruru_pot_free"] > 0 && MeruruOn(player) && player.Character?.GetType().Name == "HikamiMeruru"
                           && (this["meruru_pot_free"] < 2 || player.Deck.Cards.Any(k => k.GetType().Name is "PotionFactory" or "AutomatedPotionMix"));
         bool eliteSave = this["elite_pot_save"] > 0 && combat.Encounter?.RoomType == MegaCrit.Sts2.Core.Rooms.RoomType.Elite
                          && c.CurrentHp >= this["elite_pot_save"] * c.MaxHp;
-        bool merV2 = this["meruru_v2"] > 0 && CardValues.Character == "HikamiMeruru";
-        RelicRules.CraftByValue = merV2;
+        bool merV2 = this["meruru_v2"] > 0 && MeruruOn(player) && player.Character?.GetType().Name == "HikamiMeruru";
+        if (player.Character?.GetType().Name == "HikamiMeruru") RelicRules.CraftByValue = merV2;   // only the crafting player sets it (multiplayer)
 
         double Value(PotionModel p)
         {
@@ -2383,7 +2388,7 @@ sealed class Policy
             res.Add(pots.OrderByDescending(Value).First());
         // pot_seq: the caller drinks only the first, then crafts and asks again -> heals last (a Catalyst from the cauldron
         // can still turn a normal heal into a greater one), otherwise by value
-        if (this["pot_seq"] > 0 && res.Count > 1)
+        if (PotSeq(player) && res.Count > 1)
             res = res.OrderBy(p => PVar(p, "Heal") > 0 ? 1 : 0).ThenByDescending(Value).ToList();
         return res;
     }
@@ -2480,7 +2485,7 @@ sealed class BotSelector : ICardSelector
         // Meruru PotionSelect (user play 12/11): lesser potions are crafted in pairs (2 lesser -> normal, + Catalyst -> greater,
         // greater Flex = permanent Strength). Block when damage leaks now, Strength with many attack hits (multi-hit attacks),
         // heal only when low; completing a pair already in the slots is worth extra.
-        if (Context == Ctx.Combat && Policy["meruru_select"] > 0 && list.Count > 1 && n == 1
+        if (Context == Ctx.Combat && Policy["meruru_select"] > 0 && Player != null && Policy.MeruruOn(Player) && list.Count > 1 && n == 1
             && list.All(c => c.GetType().Name.StartsWith("PotionSelectLesser")) && Player?.Creature.CombatState is { } csM)
         {
             var me = Player.Creature;

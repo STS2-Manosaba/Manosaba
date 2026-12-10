@@ -313,7 +313,7 @@ public sealed partial class AutopilotController : Node
             if (player.Potions.Any() && policy["potion_smart"] > 0)
             {
                 await RelicRules.CraftPotions(player);
-                if (policy["pot_seq"] > 0)
+                if (policy.PotSeq(player))
                     // one potion at a time, crafting and judging again after each (same as the sim)
                     for (int pq = 0; pq < 15 && StillMyTurn(player, turn); pq++)
                     {

@@ -116,7 +116,7 @@ public sealed partial class AiTeammateDriver : Node
             if (policy["use_skills"] > 0) await UseSkill(ai, turn);
             if (ai.Potions.Any() && policy["potion_smart"] > 0)
             {
-                if (policy["pot_seq"] > 0)
+                if (policy.PotSeq(ai))
                     for (int pq = 0; pq < 15 && StillTurn(ai, turn); pq++)
                     {
                         var one = policy.SmartPotions(ai, combat, turn, big, AutopilotBrain.NeverUsePotions);

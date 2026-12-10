@@ -618,7 +618,7 @@ static partial class RunSim
             if (player.Potions.Any() && policy["potion_smart"] > 0)
             {
                 await RelicRules.CraftPotions(player);
-                if (policy["pot_seq"] > 0)
+                if (policy.PotSeq(player))
                     for (int pq = 0; pq < 15 && CombatManager.Instance.IsInProgress; pq++)
                     {
                         var one = policy.SmartPotions(player, combat, turns, big, NeverUsePotions);

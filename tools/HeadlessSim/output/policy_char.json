@@ -30,5 +30,11 @@
  "Defect": {
   "hand_hazard": 1.0,
   "status_payoff": 1.0
+ },
+ "HikamiMeruru": {
+  "meruru_select": 1.0,
+  "meruru_pot_free": 2.0,
+  "meruru_v2": 1.0,
+  "pot_seq": 1.0
  }
 }
