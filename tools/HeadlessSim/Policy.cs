@@ -229,7 +229,9 @@ sealed class Policy
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
         ["leader_end"] = (0, 0, 1),           // killing the last primary enemy also kills its minions (engine) -> combat ends in the kill math
         ["fop_order"] = (0, 0, 1),            // FutureOfPotions without Meruru: only play it after the block cards (no penalty)
-        ["meruru_select"] = (0, 0, 2),        // Meruru PotionSelect: choose block / strength / heal by the situation and pairs to craft
+        ["confident_skip"] = (0, 0, 3),       // last 4 fights cost < confident_loss HP each: raise the pick threshold by this (free cantrips exempt)
+        ["confident_loss"] = (0.05, 0, 1),
+        ["meruru_select"] = (0, 0, 2),       // Meruru PotionSelect: choose block / strength / heal by the situation and pairs to craft
         ["meruru_pot_free"] = (0, 0, 1),      // Meruru: use potions by value in normal fights too; drink heals that fit
         ["pick_nudge"] = (0, 0, 3),          // scale of the PickNudge table (per character / card pick corrections)
         ["fop_pick"] = (0, 0, 3),            // FutureOfPotions without Meruru: lower its pick value by this
@@ -2117,7 +2119,23 @@ sealed class Policy
 
     /// <summary>Reward/shop pick threshold: base + deck_size_penalty per card above 12 (effective size).</summary>
     public double PickThreshold(Player player) =>
-        BasePickThreshold + this["deck_size_penalty"] * Math.Max(0, EffectiveDeckSize(player) - 12);
+        BasePickThreshold + this["deck_size_penalty"] * Math.Max(0, EffectiveDeckSize(player) - 12)
+        + (Confident() ? this["confident_skip"] : 0);
+
+    /// <summary>
+    /// The deck already wins comfortably (user play 12/11): the last 4 hallway / elite fights each cost little HP on
+    /// average. Then most card rewards are skipped (higher threshold); free cantrips stay pickable (PickValue).
+    /// </summary>
+    bool Confident()
+    {
+        if (this["confident_skip"] <= 0 || Decisions.RestFights is not { } fs) return false;
+        var last = fs.Where(f => f.Type is "Monster" or "Elite").TakeLast(4).ToList();
+        return last.Count == 4 && last.Average(f => f.Loss) < this["confident_loss"];
+    }
+
+    /// <summary>0-cost card that draws (SleepingPill...): adds no weight to the deck.</summary>
+    static bool FreeCantrip(CardModel c) =>
+        !c.EnergyCost.CostsX && c.EnergyCost.GetResolved() == 0 && Var(c, "Cards") >= 1 && c.Type is not (CardType.Status or CardType.Curse);
 
     /// <summary>pick_threshold, or mp_pick_threshold in multiplayer when set (> 0).</summary>
     public double BasePickThreshold =>
@@ -2207,6 +2225,7 @@ sealed class Policy
                 if (y != nm && sy.TryGetValue(string.CompareOrdinal(nm, y) < 0 ? nm + "|" + y : y + "|" + nm, out var sv)) q += this["w_syn_pick"] * sv;
         }
         q += this["w_equip_pick"] * CocoRules.PickBonus(c, player);
+        if (FreeCantrip(c) && Confident()) q += this["confident_skip"];
         // run-level checks (card_pairs_scan.ps1, 3 seeds all positive) the fight-level values miss
         if (this["pick_nudge"] > 0 && CardValues.Character is { } nch && PickNudge.TryGetValue((nch, c.GetType().Name), out var nudge))
             q += this["pick_nudge"] * nudge;
