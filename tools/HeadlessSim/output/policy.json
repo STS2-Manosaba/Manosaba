@@ -65,5 +65,8 @@
  "fortify_late": 5,
  "potion_last_stand": 1,
  "sloth_draw": 1,
- "block_potion_plan": 1
+ "block_potion_plan": 1,
+ "energy_potion_plan": 1,
+ "energy_potion_keep": 3.0,
+ "energy_potion_keep_big": 1.0
 }
