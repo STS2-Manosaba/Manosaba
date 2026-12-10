@@ -239,6 +239,7 @@ sealed class Policy
         ["pot_seq"] = (0, 0, 1),              // potions one at a time (craft and judge again after each); non-heals first so Catalyst procs feed the heals
         ["meruru_v2"] = (0, 0, 1),            // Meruru (replay of user fights 12/11): craft Flex first, keep Catalyst for crafting, PotionSelect leans Strength in big fights
         ["meruru_pot_free"] = (0, 0, 2),      // Meruru: use potions by value in normal fights too; drink heals that fit
+        ["suck_rule"] = (0, 0, 3),            // Fossil Stalker Suck: unblocked hits give it Strength -> cost of letting damage through
         ["meruru_mp"] = (0, 0, 1),            // also apply meruru_select / meruru_v2 / meruru_pot_free / pot_seq in multiplayer (MP A/B 12/11: wins 16->12, kept solo-only)
         ["pick_nudge"] = (0, 0, 3),          // scale of the PickNudge table (per character / card pick corrections)
         ["fop_pick"] = (0, 0, 3),            // FutureOfPotions without Meruru: lower its pick value by this
@@ -2097,6 +2098,12 @@ sealed class Policy
                 for (int i = 0; i < enemies.Count; i++)
                     if (hp[i] > 0 && threat[i] > 0 && HasPw(enemies[i], "PainfulStabsPower"))
                         v -= this["stabs_rule"] * hpW * 2 * growth[i].hits;
+            // Fossil Stalker's Suck: each hit that gets through gives it Amount Strength -> every later hit (about 3 more attack
+            // turns) hurts Amount more
+            if (this["suck_rule"] > 0 && taken > 0 && !noAttack)
+                for (int i = 0; i < enemies.Count; i++)
+                    if (hp[i] > 0 && threat[i] > 0 && enemies[i].Powers.FirstOrDefault(pw => pw.GetType().Name == "SuckPower") is { Amount: > 0 } sk)
+                        v -= this["suck_rule"] * hpW * sk.Amount * growth[i].hits * 3 * growth[i].hits;
             // 下回合致死風險：下回合仍存活敵人的威脅 − 我方下回合預期格擋 ≥ 本回合後剩餘生命 → 扣分（傾向先殺／削弱會出大招的敵人）
             if (this["next_lethal"] > 0 && look > 0)
             {

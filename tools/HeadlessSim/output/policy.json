@@ -67,5 +67,6 @@
  "sloth_draw": 1,
  "fop_pick": 1.0,
  "heal_cap": 1.0,
- "hand_hits_first": 1.0
+ "hand_hits_first": 1.0,
+ "suck_rule": 1.0
 }
