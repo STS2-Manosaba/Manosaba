@@ -238,6 +238,7 @@ sealed class Policy
         ["mp_pick_threshold"] = (0, 0, 1.6),   // multiplayer: reward/shop pick threshold (0 = use pick_threshold)
         ["wither_pen"] = (0.15, 0, 2),        // Aeonglass WitheringPresence: cost per card played (every 6 cards add a Wither to hand)
         ["fortify_big_only"] = (0, 0, 1),     // fortify_late only in elite / boss fights (keep Fortifier out of hallway fights)
+        ["elite_pot_save"] = (0, 0, 1),       // elite fights above this HP ratio: no blanket turn-1 potion use (save for the boss)
         ["vuln_cycle"] = (0, 0, 2),           // Vulnerable on later turns valued by our expected damage in those turns (replaces flat w_vuln)
         ["weak_cycle"] = (0, 0, 2),          // Weak on later turns valued by the enemy's move cycle (replaces flat w_weak per stack)
         ["energy_potion_plan"] = (0, 0, 1),   // energy potions: drink when the turn plan gains more than keep x energy
@@ -2255,6 +2256,10 @@ sealed class Policy
         bool finishing = enemies.Count > 0 && enemies.Sum(e => e.CurrentHp + e.Block) <= handDmg;
         int missing = c.MaxHp - c.CurrentHp;
         int incoming = IncomingDamage(player, combat);
+        // elite fights: no blanket turn-1 use; each potion only on its own condition (strength with attacks in hand, damage that
+        // kills, Weak vs a big hit) or in danger, so more potions reach the act boss (user 12/10: hold potions for the known boss)
+        bool eliteSave = this["elite_pot_save"] > 0 && combat.Encounter?.RoomType == MegaCrit.Sts2.Core.Rooms.RoomType.Elite
+                         && c.CurrentHp >= this["elite_pot_save"] * c.MaxHp;
 
         double Value(PotionModel p)
         {
@@ -2266,7 +2271,7 @@ sealed class Policy
                 heal = n switch { "BloodPotion" => 0.2 * c.MaxHp, "RegenPotion" => 15, "Ambergris" => 0.1 * c.MaxHp, _ => 0 };
             // 大戰第一回合：進攻／輔助藥水照舊規則直接用（避免帶著藥水死掉）；只有格擋、回血依狀況
 
-            if (bigFight && turn == 1 && block <= 0 && heal <= 0 && !(this["energy_potion_plan"] > 0 && PVar(p, "Energy") > 0)) return 1;
+            if (bigFight && turn == 1 && block <= 0 && heal <= 0 && !(this["energy_potion_plan"] > 0 && PVar(p, "Energy") > 0) && !eliteSave) return 1;
             if ((block > 0 || heal > 0) && PotionRules.AllyTarget(p, player, combat) is { } t && t != c)
             {   // multiplayer: judge by the teammate the potion would go to
                 int tUnmet = Math.Max(0, IncomingDamage(t.Player!, combat) - t.Block), tMiss = t.MaxHp - t.CurrentHp;
@@ -2276,10 +2281,10 @@ sealed class Policy
             if (block > 0) return unmet > 0 && unmet >= this["potion_block_leak"] * block ? 1 + Math.Min(unmet, block) / 10.0 : 0;
             if (heal > 0) return missing >= heal * 0.8 && (c.CurrentHp < this["potion_heal_below"] * c.MaxHp || finishing) ? 1 + heal / 10.0 : 0;
             if (str > 0) return atkHits * str >= 8 ? 1 + atkHits * str / 10.0 : 0;
-            if (dmg > 0) return bigFight || enemies.Any(e => e.CurrentHp + e.Block <= dmg) ? 1 + dmg / 10.0 : 0;
+            if (dmg > 0) return bigFight && !eliteSave || enemies.Any(e => e.CurrentHp + e.Block <= dmg) ? 1 + dmg / 10.0 : 0;
             if (weak > 0) return incoming >= 12 ? 1 + incoming / 20.0 : 0;
             if (this["energy_potion_plan"] > 0 && PVar(p, "Energy") > 0) return 0;   // energy potions: judged by the turn plan (RunSim)
-            return bigFight && turn == 1 ? 1 : 0;                         // 抽牌、能量、未知：沿用大戰第一回合
+            return bigFight && turn == 1 && !eliteSave ? 1 : 0;           // 抽牌、能量、未知：沿用大戰第一回合
         }
         // 只需騰出一格（即將產生藥水）：用當下價值最高的一瓶
         if (freeOne) return new List<PotionModel> { pots.OrderByDescending(Value).First() };
