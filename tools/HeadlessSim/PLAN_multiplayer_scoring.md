@@ -266,6 +266,8 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
       - 陣亡帶藥水（修正後 3 種子 1024 敗局）：58 局，其中 Meruru 15 局帶格擋／止痛藥水；逐回合查證是 AutomatedPotionMix 在死前最後一刻才生成，非 bot 錯誤。
       - 模擬器偶發「Collection was modified」（玩家死亡移除能力、hook 監聽清單）：約每 800 局 1 次，都在同步迴圈內 → 判斷為模擬器非同步續程並行（遊戲為單執行緒），不影響結果。
       - 多人選牌門檻（新參數 `mp_pick_threshold`，只在多人取代 pick_threshold；7 隊 × 60）：0.9 種子 10500 勝 60→61、層 +0.34、王 +7；種子 11500 勝 39→44、層 +0.38、王 +17；種子 12500 勝 47→47、層 −0.56、王 −14。0.8 種子 11500 勝 39→50、層 −0.10；種子 12500 勝 47→50、層 −0.63、王 −8。1.1 勝 60→51、層 −1.22、王 −42。→ 第三種子反轉，合計雜訊內，維持關閉（1.1 明顯較差，門檻不該再提高）。
+      - 多人逐回合（mpt_boss5，6 隊 × 40＋各成員單人）：進 Boss 血量比例多人 0.86～0.89 與單人相同。AEONGLASS 多人血量 1368（單人 535 的 2.56 倍），戰鬥拉長使 Wither 堆滿手牌（每打 6 張＋每次增強塞入並升級）。把每張出牌扣分改為參數 `wither_pen`（0.15）：只打 AEONGLASS 0／0.15／0.4 多人 16.8／16.6／17.1、單人 6.5／6.8／6.6 → 無差別，維持 0.15。
+      - 今日採用（fortify_late、potion_last_stand、sloth_draw）多人回歸：policy_before vs policy，種子 14000／15000 測試中（mpa_today_*）。
     - 整隊陣亡（現行 policy，980 局）：VANTOM 60、TEST_SUBJECT 56、THE_KIN 56、AEONGLASS 51、KAISER_CRAB 47、KNOWLEDGE_DEMON 44、THE_INSATIABLE 38；菁英最多 PHROG_PARASITE 32。
     - 盤點（12/10）：怪物施加但 bot 程式完全沒提到的能力 28 個（Frail、Plating、Tangled、Shrink、Constrict、Hex、PaperCuts、ChainsOfBinding、Ravenous、Infested…），Plow 與 Nemesis 已處理，其餘待逐一評估。
     - 91 組重跑（mpp_c1，同種子 300）：平均通關率 10.5% → 11.8%、層數 +0.57，已更新網頁。

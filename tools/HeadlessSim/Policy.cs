@@ -236,6 +236,7 @@ sealed class Policy
         ["fortify_late"] = (0, 0, 30),        // use Fortifier after the cards when it would stop at least this much damage (0 = off)
         ["slumber_rule"] = (0, 0, 2),         // Slumbering Beetle: penalty per free turn lost to hits that get through its block (x hpW x Rollout)
         ["mp_pick_threshold"] = (0, 0, 1.6),   // multiplayer: reward/shop pick threshold (0 = use pick_threshold)
+        ["wither_pen"] = (0.15, 0, 2),        // Aeonglass WitheringPresence: cost per card played (every 6 cards add a Wither to hand)
         ["slumber_dot"] = (0, 0, 2),          // with slumber_rule: new Poison/Burn on a sleeping Slumbering Beetle also costs free turns
         ["enemy_slippery"] = (0, 0, 1),     // Vantom Slippery: cap the set's HP damage at hits within the stacks + later hits' share
         ["slip_strip"] = (0, 0, 2),           // with enemy_slippery: value per Slippery stack stripped (later hit lands in full)

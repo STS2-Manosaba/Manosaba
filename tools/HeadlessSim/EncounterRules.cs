@@ -110,7 +110,7 @@ static class EncounterRules
             else if (attack && c.TargetType != TargetType.AllEnemies) v -= p["library_rule"] * dmgW * 0.6 * (Policy.Var(c, "Damage") + Policy.Var(c, "CalculatedDamage")) * Math.Max(1, hits);
         }
         // Aeonglass（WitheringPresence）：每打 6 張塞一張 Wither 進手牌
-        if (Enemy(combat, "WitheringPresencePower") > 0 || Self(player, "WitheringPresencePower") > 0) v -= 0.15;
+        if (Enemy(combat, "WitheringPresencePower") > 0 || Self(player, "WitheringPresencePower") > 0) v -= p["wither_pen"];
         // Hunter Killer（Tender，在玩家身上）：每打一張失去 1 力量與 1 敏捷
         if (Self(player, "TenderPower") > 0) v -= 0.25;
         // Bygone Effigy（Slow）：每打一張牌，敵人本回合受到的攻擊傷害 +10% → 便宜的非攻擊牌先打有加成
