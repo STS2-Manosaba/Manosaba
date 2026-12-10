@@ -612,6 +612,15 @@ static partial class RunSim
                     await UsePotionList(player, combat, new List<PotionModel> { bp });
                     BlockPlanUses++;
                 }
+            if (policy["energy_potion_plan"] > 0 && CombatManager.Instance.IsInProgress)
+                foreach (var ep in player.Potions.Where(pt => Policy.PotionEnergy(pt) > 0 && !NeverUsePotions.Contains(pt.GetType().Name)).ToList())
+                {
+                    int pe = (int)Policy.PotionEnergy(ep);
+                    double gain = policy.EnergyPotionGain(player, combat, turns, pe);
+                    double keep = (big ? policy["energy_potion_keep_big"] : policy["energy_potion_keep"]) * pe;
+                    if (double.IsNaN(gain) || gain <= keep) continue;
+                    await UsePotionList(player, combat, new List<PotionModel> { ep });
+                }
             else if (player.Potions.Any() && policy.PotionsToUse(player, combat, turns, big) is > 0 and var np) await UsePotions(player, combat, np);
             }
             var tried = triedIn ?? new HashSet<CardModel>();

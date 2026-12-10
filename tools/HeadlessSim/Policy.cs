@@ -238,6 +238,10 @@ sealed class Policy
         ["mp_pick_threshold"] = (0, 0, 1.6),   // multiplayer: reward/shop pick threshold (0 = use pick_threshold)
         ["wither_pen"] = (0.15, 0, 2),        // Aeonglass WitheringPresence: cost per card played (every 6 cards add a Wither to hand)
         ["fortify_big_only"] = (0, 0, 1),     // fortify_late only in elite / boss fights (keep Fortifier out of hallway fights)
+        ["weak_cycle"] = (0, 0, 2),           // Weak on later turns valued by the enemy's move cycle (replaces flat w_weak per stack)
+        ["energy_potion_plan"] = (0, 0, 1),   // energy potions: drink when the turn plan gains more than keep x energy
+        ["energy_potion_keep"] = (1.5, 0, 10), // ... kept value per energy in normal fights
+        ["energy_potion_keep_big"] = (0.5, 0, 10), // ... in elite / boss fights
         ["block_potion_plan"] = (0, 0, 1),    // block potions: drink when the turn plan gains more than the potion's kept value
         ["block_potion_keep"] = (1.0, 0, 5),   // ... kept value in normal fights = this x w_hp_taken x potion block
         ["block_potion_keep_big"] = (0.6, 0, 5), // ... in elite / boss fights
@@ -1049,6 +1053,58 @@ sealed class Policy
         return (g, hits);
     }
 
+    /// <summary>
+    /// Attack damage of enemy e on its next n moves (index 0 = the move it shows now), following its move state machine.
+    /// Random branches give the weighted average; past an unknown branch the rest repeat the average so far.
+    /// </summary>
+    internal static double[] FutureAttacks(Creature e, Player player, int n)
+    {
+        var res = new double[Math.Max(0, n)];
+        if (n <= 0) return res;
+        try
+        {
+            var m = e.Monster;
+            var sm = m?.MoveStateMachine;
+            if (m == null || sm == null) return res;
+            double Dmg(MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine.MoveState mv)
+            {
+                double t = 0;
+                foreach (var intent in mv.Intents.OfType<AttackIntent>())
+                    try { t += intent.GetTotalDamage(new[] { player.Creature }, e); } catch { }
+                return t;
+            }
+            object? st = m.NextMove;
+            int i = 0;
+            for (; i < n; i++)
+            {
+                if (st is MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine.MoveState mv)
+                {
+                    res[i] = Dmg(mv);
+                    st = mv.FollowUpState ?? (mv.FollowUpStateId != null && sm.States.TryGetValue(mv.FollowUpStateId, out var s2) ? s2 : null);
+                }
+                else if (st is MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine.RandomBranchState rb)
+                {
+                    double sum = 0, wsum = 0;
+                    foreach (var b in rb.States)
+                    {
+                        double w;
+                        try { w = b.GetWeight(); } catch { continue; }
+                        if (w <= 0 || !sm.States.TryGetValue(b.stateId, out var bs) || bs is not MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine.MoveState bm) continue;
+                        sum += w * Dmg(bm); wsum += w;
+                    }
+                    res[i] = wsum > 0 ? sum / wsum : (i > 0 ? res.Take(i).Average() : 0);
+                    i++;
+                    break;
+                }
+                else break;
+            }
+            double avg = i > 0 ? res.Take(i).Average() : 0;
+            for (; i < n; i++) res[i] = avg;
+        }
+        catch { }
+        return res;
+    }
+
     internal static double NextThreat(Creature e, Player player)
     {
         try
@@ -1123,6 +1179,8 @@ sealed class Policy
     /// </summary>
     /// <summary>Block assumed already gained this turn (block-potion planning); 0 in normal play.</summary>
     public double VirtualBlock;
+    /// <summary>Energy assumed already gained this turn (energy-potion planning); 0 in normal play.</summary>
+    public int VirtualEnergy;
     /// <summary>Value of the best card set found by the last ChooseCard (NaN when it had no candidates).</summary>
     public double LastPlanValue = double.NaN;
 
@@ -1143,11 +1201,24 @@ sealed class Policy
     }
 
     public static double PotionBlock(PotionModel p) => PVar(p, "Block");
+    public static double PotionEnergy(PotionModel p) => PVar(p, "Energy");
+
+    /// <summary>Energy potions judged the same way: turn plan with the potion's energy minus without (NaN when not evaluable).</summary>
+    public double EnergyPotionGain(Player player, ICombatState combat, int turn, int energy)
+    {
+        try
+        {
+            VirtualEnergy = 0; ChooseCard(player, combat, turn, new HashSet<CardModel>()); double v0 = LastPlanValue;
+            VirtualEnergy = energy; ChooseCard(player, combat, turn, new HashSet<CardModel>()); double v1 = LastPlanValue;
+            return v1 - v0;
+        }
+        finally { VirtualEnergy = 0; }
+    }
 
     public (CardModel card, Creature? target)? ChooseCard(Player player, ICombatState combat, int turn, ISet<CardModel> tried)
     {
         var pcs = player.PlayerCombatState!;
-        int energy = pcs.Energy;
+        int energy = pcs.Energy + VirtualEnergy;
         PreTurnDotAware = this["pre_turn_dot"] > 0;
         FriendlyFireAware = this["mp_ff"] > 0;
         JigaiAware = this["jigai_rule"] > 0;
@@ -1491,6 +1562,21 @@ sealed class Policy
             // 對敵人的減傷（暫時減力量、虛弱）換算成本回合格擋：敵人這回合不攻擊時價值趨近 0，帶消耗的牌自然留到需要時
             if (this["w_reduce_block"] > 0 && c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies)
                 block += this["w_reduce_block"] * EnemyReduction(c, enemies, player) * (1 - artiShare);
+            // Weak on later enemy turns, by the enemy's move cycle (user 12/10: plan around known intents): -25% of the attacks it
+            // makes during the turns the new stacks cover (this turn is in EnemyReduction) instead of a flat value per stack
+            if (this["weak_cycle"] > 0 && Var(c, "WeakPower") is var wkv && wkv > 0 && c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies)
+            {
+                var wl = c.TargetType == TargetType.AllEnemies ? enemies : (tgt != null ? new List<Creature> { tgt } : enemies.Take(1).ToList());
+                double fut = 0;
+                int wk = (int)wkv;
+                foreach (var e in wl)
+                {
+                    int w0 = e.Powers.FirstOrDefault(pw => pw.GetType().Name == "WeakPower")?.Amount ?? 0;
+                    var fa = FutureAttacks(e, player, w0 + wk);
+                    for (int t = Math.Max(1, w0); t < w0 + wk; t++) fut += fa[t];
+                }
+                other += (1 - artiShare) * (this["weak_cycle"] * this["w_hp_taken"] * 0.25 * fut - this["w_weak"] * wk * wl.Count);
+            }
             // 漂浮（FloatingPower）：受到的攻擊傷害 −20%，每層撐一個敵方回合。尚未漂浮 → 本回合威脅 ×20% 換算格擋；其餘層數算未來減傷
             if (this["w_float"] > 0 && Var(c, "FloatingPower") is var fl && fl > 0)
             {
@@ -2115,7 +2201,7 @@ sealed class Policy
                 heal = n switch { "BloodPotion" => 0.2 * c.MaxHp, "RegenPotion" => 15, "Ambergris" => 0.1 * c.MaxHp, _ => 0 };
             // 大戰第一回合：進攻／輔助藥水照舊規則直接用（避免帶著藥水死掉）；只有格擋、回血依狀況
 
-            if (bigFight && turn == 1 && block <= 0 && heal <= 0) return 1;
+            if (bigFight && turn == 1 && block <= 0 && heal <= 0 && !(this["energy_potion_plan"] > 0 && PVar(p, "Energy") > 0)) return 1;
             if ((block > 0 || heal > 0) && PotionRules.AllyTarget(p, player, combat) is { } t && t != c)
             {   // multiplayer: judge by the teammate the potion would go to
                 int tUnmet = Math.Max(0, IncomingDamage(t.Player!, combat) - t.Block), tMiss = t.MaxHp - t.CurrentHp;
@@ -2127,6 +2213,7 @@ sealed class Policy
             if (str > 0) return atkHits * str >= 8 ? 1 + atkHits * str / 10.0 : 0;
             if (dmg > 0) return bigFight || enemies.Any(e => e.CurrentHp + e.Block <= dmg) ? 1 + dmg / 10.0 : 0;
             if (weak > 0) return incoming >= 12 ? 1 + incoming / 20.0 : 0;
+            if (this["energy_potion_plan"] > 0 && PVar(p, "Energy") > 0) return 0;   // energy potions: judged by the turn plan (RunSim)
             return bigFight && turn == 1 ? 1 : 0;                         // 抽牌、能量、未知：沿用大戰第一回合
         }
         // 只需騰出一格（即將產生藥水）：用當下價值最高的一瓶
