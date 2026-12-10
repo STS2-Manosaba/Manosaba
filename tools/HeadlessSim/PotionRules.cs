@@ -86,7 +86,7 @@ static class PotionRules
     public static bool AllyAware;
 
     static bool IsHeal(string n) => n is "BloodPotion" or "RegenPotion" or "Ambergris" or "PainKillerPotion" or "LesserPainKillerPotion" or "GreaterPainKillerPotion";
-    static bool IsBlock(string n) => n is "BlockPotion" or "LesserBlockPotion" or "GreaterBlockPotion";
+    public static bool IsBlock(string n) => n is "BlockPotion" or "LesserBlockPotion" or "GreaterBlockPotion";
 
     /// <summary>Player target for an AnyPlayer / AnyAlly heal or block potion; null = no special choice.</summary>
     public static Creature? AllyTarget(PotionModel p, Player player, ICombatState combat)

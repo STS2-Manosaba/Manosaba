@@ -599,6 +599,19 @@ static partial class RunSim
                 await RelicRules.CraftPotions(player);
                 await UsePotionList(player, combat, policy.SmartPotions(player, combat, turns, big, NeverUsePotions));
             }
+            // Block potions judged by the whole turn plan (user 12/10): drinking first frees the energy of the Defends it replaces
+            if (policy["block_potion_plan"] > 0 && CombatManager.Instance.IsInProgress)
+                foreach (var bp in player.Potions.Where(pt => PotionRules.IsBlock(pt.GetType().Name) && !NeverUsePotions.Contains(pt.GetType().Name)).ToList())
+                {
+                    if (PotionRules.AllyTarget(bp, player, combat) is { } at && at != player.Creature) continue;
+                    double pb = Policy.PotionBlock(bp);
+                    if (pb <= 0) continue;
+                    double gain = policy.BlockPotionGain(player, combat, turns, pb);
+                    double keep = (big ? policy["block_potion_keep_big"] : policy["block_potion_keep"]) * policy["w_hp_taken"] * pb;
+                    if (double.IsNaN(gain) || gain <= keep) continue;
+                    await UsePotionList(player, combat, new List<PotionModel> { bp });
+                    BlockPlanUses++;
+                }
             else if (player.Potions.Any() && policy.PotionsToUse(player, combat, turns, big) is > 0 and var np) await UsePotions(player, combat, np);
             }
             var tried = triedIn ?? new HashSet<CardModel>();
@@ -644,7 +657,7 @@ static partial class RunSim
             }
             // Fortifier (double current Block) is only checked before cards are played, when Block is usually 0 -> it was never used.
             // After the cards: use it when Block > 0 and some incoming damage still gets through (prevents min(Block, overflow)).
-            if (policy["fortify_late"] > 0 && CombatManager.Instance.IsInProgress && !player.Creature.IsDead && player.Creature.Block > 0
+            if (policy["fortify_late"] > 0 && (big || policy["fortify_big_only"] <= 0) && CombatManager.Instance.IsInProgress && !player.Creature.IsDead && player.Creature.Block > 0
                 && player.Potions.FirstOrDefault(pt => pt.GetType().Name == "Fortifier") is { } fort
                 && Math.Min(player.Creature.Block, Policy.IncomingDamage(player, combat) - player.Creature.Block) >= policy["fortify_late"])
             {
@@ -705,7 +718,7 @@ static partial class RunSim
     /// <summary>補登記卡牌 ID 的次數（搜尋讀檔後偶爾有牌沒被登記，打出時會拋例外中止戰鬥）。</summary>
     public static int CardIdRepairs;
     public static int PotionPreUses;
-    public static int FortifyUses, LastStandUses;
+    public static int FortifyUses, LastStandUses, BlockPlanUses;
     public static int SkillUses;
     /// <summary>事件修正（預設開，--no-event-fix 關）：戰鬥型事件改為實際開戰、Amalgamator 自行實作、UI 例外的選項改選其他。</summary>
     public static bool CombatEvents = true;

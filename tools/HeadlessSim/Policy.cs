@@ -237,6 +237,10 @@ sealed class Policy
         ["slumber_rule"] = (0, 0, 2),         // Slumbering Beetle: penalty per free turn lost to hits that get through its block (x hpW x Rollout)
         ["mp_pick_threshold"] = (0, 0, 1.6),   // multiplayer: reward/shop pick threshold (0 = use pick_threshold)
         ["wither_pen"] = (0.15, 0, 2),        // Aeonglass WitheringPresence: cost per card played (every 6 cards add a Wither to hand)
+        ["fortify_big_only"] = (0, 0, 1),     // fortify_late only in elite / boss fights (keep Fortifier out of hallway fights)
+        ["block_potion_plan"] = (0, 0, 1),    // block potions: drink when the turn plan gains more than the potion's kept value
+        ["block_potion_keep"] = (1.0, 0, 5),   // ... kept value in normal fights = this x w_hp_taken x potion block
+        ["block_potion_keep_big"] = (0.6, 0, 5), // ... in elite / boss fights
         ["slumber_dot"] = (0, 0, 2),          // with slumber_rule: new Poison/Burn on a sleeping Slumbering Beetle also costs free turns
         ["enemy_slippery"] = (0, 0, 1),     // Vantom Slippery: cap the set's HP damage at hits within the stacks + later hits' share
         ["slip_strip"] = (0, 0, 2),           // with enemy_slippery: value per Slippery stack stripped (later hit lands in full)
@@ -1117,6 +1121,29 @@ sealed class Policy
     /// 選總價值最高的組合，再從中挑先打的牌（抽牌／能量 → 能力 → 減益 → 攻擊 → 格擋）。每打一張就重新規劃。
 
     /// </summary>
+    /// <summary>Block assumed already gained this turn (block-potion planning); 0 in normal play.</summary>
+    public double VirtualBlock;
+    /// <summary>Value of the best card set found by the last ChooseCard (NaN when it had no candidates).</summary>
+    public double LastPlanValue = double.NaN;
+
+    /// <summary>
+    /// Block potions (user 12/10): judge a block potion by the whole turn plan, not by leftover damage alone. Drinking it first
+    /// lets the energy of the Defends it replaces go to attacks or setup. Value of the turn plan with the potion's block assumed,
+    /// minus without; NaN when the plan cannot be evaluated.
+    /// </summary>
+    public double BlockPotionGain(Player player, ICombatState combat, int turn, double block)
+    {
+        try
+        {
+            VirtualBlock = 0; ChooseCard(player, combat, turn, new HashSet<CardModel>()); double v0 = LastPlanValue;
+            VirtualBlock = block; ChooseCard(player, combat, turn, new HashSet<CardModel>()); double v1 = LastPlanValue;
+            return v1 - v0;
+        }
+        finally { VirtualBlock = 0; }
+    }
+
+    public static double PotionBlock(PotionModel p) => PVar(p, "Block");
+
     public (CardModel card, Creature? target)? ChooseCard(Player player, ICombatState combat, int turn, ISet<CardModel> tried)
     {
         var pcs = player.PlayerCombatState!;
@@ -1566,6 +1593,7 @@ sealed class Policy
                 if (alt != null) cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, aoe ? dmg : 0, block, other, alt, prio, vuln, gain));
             }
         }
+        LastPlanValue = double.NaN;
         if (cands.Count == 0) return null;
         if (cands.Count > 12) cands = cands.OrderByDescending(k => k.Other + k.Single / 10 + k.Aoe / 10 + k.Block / 10).Take(12).ToList();
 
@@ -1690,6 +1718,7 @@ sealed class Policy
             double v = Evaluate(set);
             if (v > bestV) { bestV = v; bestSet = set; }
         }
+        LastPlanValue = Math.Max(bestV, baseline);
         if (bestSet == null || bestV <= baseline + 1e-6) return null;
         var first = bestSet.OrderBy(k => k.X || EndsTurn(k.Card) ? 2 : facing != 0 && k.Target != null && Side(k.Target) == faceSide ? 1 : 0)
             .ThenBy(k => k.Priority).ThenByDescending(k => k.Other).First();
@@ -1698,7 +1727,7 @@ sealed class Policy
         double Evaluate(List<Cand> set)
         {
             double v = set.Sum(k => k.Other);
-            double aoe = set.Sum(k => k.Aoe), single = set.Sum(k => k.Single), block = set.Sum(k => k.Block);
+            double aoe = set.Sum(k => k.Aoe), single = set.Sum(k => k.Single), block = set.Sum(k => k.Block) + VirtualBlock;
             // 留能量（冰淇淋、漢娜「冰箱裡的能量」）：沒用完的能量帶到下回合 → 剩餘能量有價值
             if (energyCarry)
                 v += this["energy_carry"] * this["w_energy"] * Math.Max(0, energy + set.Sum(k => k.Gain) - set.Where(k => !k.X).Sum(k => k.Cost) - (set.Any(k => k.X) ? energy : 0));
