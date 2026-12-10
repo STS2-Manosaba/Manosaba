@@ -239,6 +239,7 @@ sealed class Policy
         ["pot_seq"] = (0, 0, 1),              // potions one at a time (craft and judge again after each); non-heals first so Catalyst procs feed the heals
         ["meruru_v2"] = (0, 0, 1),            // Meruru (replay of user fights 12/11): craft Flex first, keep Catalyst for crafting, PotionSelect leans Strength in big fights
         ["meruru_pot_free"] = (0, 0, 2),      // Meruru: use potions by value in normal fights too; drink heals that fit
+        ["skittish_rule"] = (0, 0, 1),        // Phantasmal Gardener Skittish: later attack cards in the turn meet its Block
         ["suck_rule"] = (0, 0, 3),            // Fossil Stalker Suck: unblocked hits give it Strength -> cost of letting damage through
         ["meruru_mp"] = (0, 0, 1),            // also apply meruru_select / meruru_v2 / meruru_pot_free / pot_seq in multiplayer (MP A/B 12/11: wins 16->12, kept solo-only)
         ["pick_nudge"] = (0, 0, 3),          // scale of the PickNudge table (per character / card pick corrections)
@@ -1828,6 +1829,9 @@ sealed class Policy
         var takeMul = enemies.Select(e => this["enemy_take_mul"] > 0 ? TakeMul(e, player) : 1.0).ToArray();
         // 行動前的毒／灼燒／災厄傷害（無視格檔）：擊殺門檻 = 生命 − 該傷害 + 格檔；已足以致死者門檻為 0
         var preDot = enemies.Select(e => PreTurnDotAware ? PreTurnDamage(e) : 0).ToArray();
+        var skittish = enemies.Select(e => this["skittish_rule"] > 0 && e.Powers.OfType<MegaCrit.Sts2.Core.Models.Powers.SkittishPower>().FirstOrDefault() is { } sp
+            && !sp.HasGainedBlockThisTurn ? this["skittish_rule"] * sp.Amount
+            : this["skittish_rule"] > 0 && e.Powers.FirstOrDefault(pw => pw.GetType().Name == "CurlUpPower") is { Amount: > 0 } cu ? this["skittish_rule"] * cu.Amount : 0.0).ToArray();
         // 非攻擊招式的長期代價（塞狀態牌、減益、強化、召喚）：影響擊殺價值與集火順序
         // soft_turns: long-term cost grows with how many turns the fight still lasts (status cards and debuffs keep hurting)
         double softScale = this["soft_turns"] > 0 ? Math.Clamp((RemainingTurns(player, pcs, enemies) - 1) / 3.0, 0.25, 2.0) : 1.0;
@@ -1953,6 +1957,10 @@ sealed class Policy
             if (this["enemy_take_mul"] > 0)
                 for (int i = 0; i < enemies.Count; i++) room[i] /= takeMul[i];
             var hp = enemies.Select((e, i) => (e.CurrentHp <= preDot[i] ? 0 : (e.CurrentHp - preDot[i]) / takeMul[i] + e.Block) - Math.Min(aoe, room[i] + e.Block)).ToArray();
+            // Phantasmal Gardener's Skittish: after the first attack card that gets through each turn it gains Amount Block,
+            // so a set with two or more attack cards meets that Block on the later ones
+            if (skittish.Any(x => x > 0) && set.Count(k => k.Single + k.Aoe > 0) >= 2)
+                for (int i = 0; i < enemies.Count; i++) if (hp[i] > 0) hp[i] += skittish[i];
             for (int i = 0; i < enemies.Count; i++) room[i] = Math.Max(0, room[i] - Math.Max(0, aoe - enemies[i].Block));
             double dealt = aoe * enemies.Count;
             var dmgTo = new double[enemies.Count];
