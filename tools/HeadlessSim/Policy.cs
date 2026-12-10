@@ -238,7 +238,7 @@ sealed class Policy
         ["hand_hits_first"] = (0, 0, 1),      // DeathPendulum-like attacks (hits = Skills in hand) are played before those Skills
         ["pot_seq"] = (0, 0, 1),              // potions one at a time (craft and judge again after each); non-heals first so Catalyst procs feed the heals
         ["meruru_v2"] = (0, 0, 1),            // Meruru (replay of user fights 12/11): craft Flex first, keep Catalyst for crafting, PotionSelect leans Strength in big fights
-        ["meruru_pot_free"] = (0, 0, 1),      // Meruru: use potions by value in normal fights too; drink heals that fit
+        ["meruru_pot_free"] = (0, 0, 2),      // Meruru: use potions by value in normal fights too; drink heals that fit
         ["pick_nudge"] = (0, 0, 3),          // scale of the PickNudge table (per character / card pick corrections)
         ["fop_pick"] = (0, 0, 3),            // FutureOfPotions without Meruru: lower its pick value by this
         ["fop_risk"] = (0, 0, 2),             // FutureOfPotions 5% self-kill without Meruru: play after block, cost 5% of a lost combat
@@ -2326,7 +2326,10 @@ sealed class Policy
         // kills, Weak vs a big hit) or in danger, so more potions reach the act boss (user 12/10: hold potions for the known boss)
         // Meruru makes potions every turn (PotionSelect, AutomatedPotionMix, PotionFactory): use them in normal fights too and
         // drink heals that fit, so the slots stay open for new ones (user play 12/11)
-        bool engineFree = this["meruru_pot_free"] > 0 && CardValues.Character == "HikamiMeruru";
+        // meruru_pot_free 2: only once the deck has a potion engine power (user: "we also get potions from PotionFactory /
+        // AutomatedPotionMix"); before that, potions are kept for the act boss
+        bool engineFree = this["meruru_pot_free"] > 0 && CardValues.Character == "HikamiMeruru"
+                          && (this["meruru_pot_free"] < 2 || player.Deck.Cards.Any(k => k.GetType().Name is "PotionFactory" or "AutomatedPotionMix"));
         bool eliteSave = this["elite_pot_save"] > 0 && combat.Encounter?.RoomType == MegaCrit.Sts2.Core.Rooms.RoomType.Elite
                          && c.CurrentHp >= this["elite_pot_save"] * c.MaxHp;
         bool merV2 = this["meruru_v2"] > 0 && CardValues.Character == "HikamiMeruru";
