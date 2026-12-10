@@ -228,7 +228,10 @@ sealed class Policy
         ["enc_enrage_mult"] = (1, 0, 3),      // Enrage skill penalty scale
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
         ["mp_boss_hp_mult"] = (1, 0.5, 3),    // multiplayer boss fights: multiply w_hp_taken
-        ["enemy_take_mul"] = (0, 0, 1),       // enemy-side damage multipliers (Vulnerable on it, Flutter): kill math in card units
+        ["stabs_rule"] = (0, 0, 3),           // PainfulStabs (Test Subject form 2): unblocked hits add Wounds -> penalty x hits
+        ["adapt_rule"] = (0, 0, 1),          // Adaptable (Test Subject forms 1-2): killing it is not the end of the combat (+100 skipped)
+        ["paper_rule"] = (0, 0, 3),          // PaperCuts (Scroll of Biting): unblocked hits cost max HP -> penalty x Amount x hits
+        ["enemy_take_mul"] = (0, 0, 1),      // enemy-side damage multipliers (Vulnerable on it, Flutter): kill math in card units
         ["enemy_intangible"] = (0, 0, 1),     // Intangible enemies take 1 per hit: cap planned damage at the set's hit count
         ["constrict_rule"] = (0, 0, 1),       // Constrict: add its end-of-turn damage to the incoming damage to block
         ["plow_rule"] = (0, 0, 2),            // Ceremonial Beast Plow: value of pushing it to Plow HP (stun + Strength removed)
@@ -1561,6 +1564,7 @@ sealed class Policy
         int faceSide = facing == 0 ? 0
             : Enumerable.Range(0, enemies.Count).Where(i => side[i] == 1).Sum(i => rawThreat[i]) >= Enumerable.Range(0, enemies.Count).Where(i => side[i] == -1).Sum(i => rawThreat[i]) ? 1 : -1;
         bool crabBal = CrabBalance(enemies);
+        bool adaptable = enemies.Any(e => HasPw(e, "AdaptablePower"));
         // Enemy-side damage taken multipliers (Vulnerable already on it x1.5, Flutter x0.5, ...): card previews have no target, so
         // the set's damage is in card units -> the enemy's HP and cap in card units are HP / mul (block is not multiplied)
         var takeMul = enemies.Select(e => this["enemy_take_mul"] > 0 ? TakeMul(e, player) : 1.0).ToArray();
@@ -1700,7 +1704,8 @@ sealed class Policy
                 }
                 else if (!noAttack) incoming += facing != 0 && side[i] != 0 ? rawThreat[i] * (side[i] == endFacing ? 1.0 : 1.5) : threat[i];
             }
-            if (enemies.Count > 0 && kills == enemies.Count) return v + 100 + this["w_damage"] * dealt / 10.0; // 本回合結束戰鬥
+            // Test Subject's Adaptable: "killing" it only starts its next form (it respawns instead of attacking) -> not the end of the combat
+            if (enemies.Count > 0 && kills == enemies.Count && !(adaptable && this["adapt_rule"] > 0)) return v + 100 + this["w_damage"] * dealt / 10.0; // 本回合結束戰鬥
             // 擊暈（等於少挨一回合攻擊）：鑽地（Tunneler）格擋被全部打掉；失衡（BowlbugRock）攻擊被完全格擋
             if (this["w_stun"] > 0)
             {
@@ -1764,6 +1769,16 @@ sealed class Policy
                         v -= this["w_next_threat"] * hpW * nt;
                     }
             double taken = Math.Max(0, incoming - player.Creature.Block - block);
+            // Scroll of Biting's PaperCuts: each unblocked powered hit also costs Amount max HP for the rest of the run
+            if (this["paper_rule"] > 0 && taken > 0 && !noAttack)
+                for (int i = 0; i < enemies.Count; i++)
+                    if (hp[i] > 0 && threat[i] > 0 && enemies[i].Powers.FirstOrDefault(pw => pw.GetType().Name == "PaperCutsPower") is { Amount: > 0 } pc)
+                        v -= this["paper_rule"] * hpW * pc.Amount * growth[i].hits;
+            // Test Subject form 2's PainfulStabs: each unblocked hit shuffles a Wound into the deck (clogs later draws) -> ~2 HP per hit
+            if (this["stabs_rule"] > 0 && taken > 0 && !noAttack)
+                for (int i = 0; i < enemies.Count; i++)
+                    if (hp[i] > 0 && threat[i] > 0 && HasPw(enemies[i], "PainfulStabsPower"))
+                        v -= this["stabs_rule"] * hpW * 2 * growth[i].hits;
             // 下回合致死風險：下回合仍存活敵人的威脅 − 我方下回合預期格擋 ≥ 本回合後剩餘生命 → 扣分（傾向先殺／削弱會出大招的敵人）
             if (this["next_lethal"] > 0 && look > 0)
             {

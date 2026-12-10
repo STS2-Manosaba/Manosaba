@@ -216,6 +216,10 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
     - 敵人 Intangible `enemy_intangible`（採用）：Test Subject 的 Nemesis 每隔一回合無形，原本 bot 當全額傷害估計；改為本組出牌的攻擊段數上限。只打 Test Subject：多人 13.2→13.8、11.8→12.9，單人 3.6→4.0。
     - Constrict `constrict_rule`（關閉）：回合結束的可格擋傷害加進 IncomingDamage。起始牌組只打 SLITHERING_STRANGLER_NORMAL（13 角色 × 200 局）：勝率 89.2 vs 89.4，掉血 0.4907 vs 0.4915 → 雜訊。starter_enc_ab.ps1 的報告現在也列平均掉血（勝率飽和時用）。
     - 敵方受傷倍率 `enemy_take_mul`（關閉）：擊殺計算時把敵人自己的 ModifyDamageMultiplicative（已上的易傷 ×1.5、Flutter ×0.5…）換算成卡面單位。雙人 7 隊三輪：勝 40→39 / 30→35 / 55→46，層數 +0.55 / −0.19 / −0.38，王 +10 / +5 / −12 → 雜訊。
+    - PaperCuts `paper_rule`（關閉）：Scroll of Biting 每次未格擋攻擊扣最大生命 → 未擋時扣分 × 層數 × 段數。第三幕快照牌組只打 SCROLLS_OF_BITING_NORMAL（13 角色 × 60）：勝率 54.2 / 54.3 / 54.2（0/1/2），掉血 0.664 / 0.662 / 0.663 → 幾乎不改變決策。（起始牌組打這場全滅，第三幕遭遇要用快照牌組測。）
+    - Adaptable `adapt_rule`（關閉）：Test Subject 第一、二形態被打倒只是換形態（下個敵方回合復活、不攻擊），不給 +100 戰鬥結束分。只打該王：多人 14.4→14.5、單人 3.2→3.2，決策完全相同 → 落差是輸出不足，不是判斷。
+    - PainfulStabs `stabs_rule`（關閉）：Test Subject 第二形態未格擋的每段攻擊塞 Wound → 未擋時扣分 × 段數。只打該王（--loss-depth）：多人 14.4 / 14.6 / 14.8，單人 3.2 / 2.8 / 2.8，掉血深度兩邊都略差 → 雜訊。
+    - 整隊陣亡（現行 policy，980 局）：VANTOM 60、TEST_SUBJECT 56、THE_KIN 56、AEONGLASS 51、KAISER_CRAB 47、KNOWLEDGE_DEMON 44、THE_INSATIABLE 38；菁英最多 PHROG_PARASITE 32。
     - 盤點（12/10）：怪物施加但 bot 程式完全沒提到的能力 28 個（Frail、Plating、Tangled、Shrink、Constrict、Hex、PaperCuts、ChainsOfBinding、Ravenous、Infested…），Plow 與 Nemesis 已處理，其餘待逐一評估。
     - 91 組重跑（mpp_c1，同種子 300）：平均通關率 10.5% → 11.8%、層數 +0.57，已更新網頁。
     - 今日合計（MEND＋Sloth，種子 2000，7 隊 × 40 局）：勝 29→37、層數 +0.38、王 +18。

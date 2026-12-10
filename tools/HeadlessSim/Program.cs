@@ -184,7 +184,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                         foreach (var e in encs) l.Add(await RunSim.TeamTrial(TeamFor(i), 0, Array.Empty<string>(), seeds[i], e, policy));
                         baseline[seeds[i]] = l;
                     }
-                    Console.WriteLine($"[{c} shard {shard[0]}/{shard[1]}] {pool.Count} cards x {seeds.Count} seeds x {encs.Count} fights, {teams.Count} team snapshots; base win {baseline.Values.SelectMany(x => x).Average(x => x.win ? 1.0 : 0):P0}");
+                    Console.WriteLine($"[{c} shard {shard[0]}/{shard[1]}] {pool.Count} cards x {seeds.Count} seeds x {encs.Count} fights, {teams.Count} team snapshots; base win {baseline.Values.SelectMany(x => x).Average(x => x.win ? 1.0 : 0):P0} base_hp_loss {baseline.Values.SelectMany(x => x).Average(x => x.loss):F4}");
                     foreach (var card in pool)
                     {
                         var sw = System.Diagnostics.Stopwatch.StartNew();
