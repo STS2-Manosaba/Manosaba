@@ -227,6 +227,7 @@ sealed class Policy
         ["doom_rule"] = (0, 0, 1),            // Doom on players: lethal HP = HP - Doom; skip AllyDoom cards that would doom a player
         ["enc_enrage_mult"] = (1, 0, 3),      // Enrage skill penalty scale
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
+        ["hand_dmg_in"] = (0, 0, 1),          // incoming damage includes unplayable end-of-turn status cards in hand (Wither, Burn, Decay)
         ["potion_last_stand"] = (0, 0, 1),    // after the cards: lethal damage still coming -> drink every effective potion
         ["fortify_late"] = (0, 0, 30),        // use Fortifier after the cards when it would stop at least this much damage (0 = off)
         ["enemy_slippery"] = (0, 0, 1),       // Vantom Slippery: cap the set's HP damage at hits within the stacks + later hits' share
@@ -510,6 +511,7 @@ sealed class Policy
         PreTurnDotAware && e.IsAlive && PreTurnDamage(e) >= e.CurrentHp;
 
     public static bool ConstrictAware;
+    public static bool HandHazardAware;
 
     public static int IncomingDamage(Player player, ICombatState combat)
     {
@@ -522,6 +524,9 @@ sealed class Policy
         if (FriendlyFireAware) total += ExpectedFriendlyFire(player, combat);
         // Constrict (Slithering Strangler): blockable damage to the player at the end of the player's turn
         if (ConstrictAware) total += player.Creature.Powers.Where(pw => pw.GetType().Name == "ConstrictPower").Sum(pw => Math.Max(0, pw.Amount));
+        // Unplayable status cards that hit at the end of the turn while in hand (Wither, Burn, Decay, Infection): blockable damage
+        if (HandHazardAware && player.PlayerCombatState is { } hpcs)
+            total += (int)hpcs.Hand.Cards.Where(k => k.HasTurnEndInHandEffect && k.Keywords.Contains(CardKeyword.Unplayable)).Sum(k => Var(k, "Damage"));
         return total;
     }
 
@@ -1112,6 +1117,7 @@ sealed class Policy
         FriendlyFireAware = this["mp_ff"] > 0;
         JigaiAware = this["jigai_rule"] > 0;
         ConstrictAware = this["constrict_rule"] > 0;
+        HandHazardAware = this["hand_dmg_in"] > 0;
         double? remTurns = null;
         var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
         int majoka = MajokaOf(player);
@@ -1584,7 +1590,8 @@ sealed class Policy
         int faceSide = facing == 0 ? 0
             : Enumerable.Range(0, enemies.Count).Where(i => side[i] == 1).Sum(i => rawThreat[i]) >= Enumerable.Range(0, enemies.Count).Where(i => side[i] == -1).Sum(i => rawThreat[i]) ? 1 : -1;
         bool crabBal = CrabBalance(enemies);
-        bool adaptable = enemies.Any(e => HasPw(e, "AdaptablePower"));
+        // powers that keep the combat going after their owner dies (Adaptable, Infested -> Wrigglers, SteamEruption, Stock, Surprise)
+        bool adaptable = enemies.Any(e => e.Powers.Any(pw => pw.ShouldStopCombatFromEnding()));
         // Enemy-side damage taken multipliers (Vulnerable already on it x1.5, Flutter x0.5, ...): card previews have no target, so
         // the set's damage is in card units -> the enemy's HP and cap in card units are HP / mul (block is not multiplied)
         var takeMul = enemies.Select(e => this["enemy_take_mul"] > 0 ? TakeMul(e, player) : 1.0).ToArray();

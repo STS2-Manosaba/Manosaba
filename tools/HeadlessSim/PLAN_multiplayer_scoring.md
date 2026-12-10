@@ -234,7 +234,16 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
       - 兩者合開：單人 2 種子 × 390 +0.13／−0.13（勝 69→69 兩組），雙人 7 隊 × 60 勝 44→46、層 +0.08 → 雜訊內、邏輯修正，採用。
       - THE_KIN：擊殺 Priest 即結束戰鬥；能 2～3 回合打死就集火 Priest。（舊分析：KIN 目標選擇正確，待用攻略再核對）
       - TEST_SUBJECT：第一形態 100 血，可硬吃／藥水撐第一擊、在第二擊前打倒；第一形態技能給 Boss 力量（已測 enc_enrage_mult，雜訊）；第二形態未格擋塞 Wound（已測 stabs_rule，雜訊）。
-      - 待查：AEONGLASS、KAISER_CRAB、KNOWLEDGE_DEMON、THE_INSATIABLE、CEREMONIAL_BEAST、QUEEN；菁英 PHROG_PARASITE、DECIMILLIPEDE、BYGONE_EFFIGY、INFESTED_PRISMS、ENTOMANCER。
+      - AEONGLASS：攻略一致認為是「比快」的戰鬥，手上 Wither 回合結束扣血，拖久必輸。查證 Wither 傷害是 Unpowered|Move（可格擋），但 IncomingDamage 沒算手上的狀態牌 → `hand_dmg_in`（Wither／Burn／Decay／Infection 等無法打出、回合結束造成傷害的牌計入來襲傷害）測試中。
+      - KAISER_CRAB：左右兩側夾擊，要追蹤哪側攻擊（已有 facing_rule、crab_balance）。
+      - KNOWLEDGE_DEMON：開場選詛咒（已有 kd_curse）＋ Sloth（已採用 sloth_rule），攻略建議快攻。
+      - 中文攻略（使用者 12/10：亞洲玩家攻略更刁鑽，之後中英文都查；B 站、18183、TapTap、smzdm、games.gg 繁中）：
+        - 蜂群術士（Entomancer）：被打就塞暈眩，少用多段 → 已有 `w_hive`。
+        - 殘殺千足蟲（Decimillipede）：沒同時打死的節會復活，要 AOE 同時壓血 → `reattach_balance` 曾試（A10 −0.70）關閉；可再試「AOE 加值」版本。
+        - 異蛙寄生蟲（PHROG_PARASITE）：死後放 4 隻 Wriggler（18～22 血、首回合暈眩），InfestedPower 阻止戰鬥結束 → bot 會誤給 +100 戰鬥結束分。`adapt_rule` 改為通用：任何 ShouldStopCombatFromEnding 的能力（Adaptable、Infested、SteamEruption、Stock、Surprise）都不給。第一幕快照只打 PHROG_PARASITE（60 份）：單人 94.6 vs 94.6、多人 96.6 vs 96.6 → 決策相同，關閉。
+        - `hand_dmg_in` 只打 AEONGLASS＋TEST_SUBJECT：單人 4.8 vs 4.8、多人 15.9 vs 16.2 → 關閉。
+        - Vantom 中文攻略另指出尾刺會直接塞 3 張 Wound，建議 2～3 個循環內解決。
+      - 待查：THE_INSATIABLE、CEREMONIAL_BEAST、QUEEN；菁英 PHROG_PARASITE、DECIMILLIPEDE、BYGONE_EFFIGY、INFESTED_PRISMS、ENTOMANCER。
     - 整隊陣亡（現行 policy，980 局）：VANTOM 60、TEST_SUBJECT 56、THE_KIN 56、AEONGLASS 51、KAISER_CRAB 47、KNOWLEDGE_DEMON 44、THE_INSATIABLE 38；菁英最多 PHROG_PARASITE 32。
     - 盤點（12/10）：怪物施加但 bot 程式完全沒提到的能力 28 個（Frail、Plating、Tangled、Shrink、Constrict、Hex、PaperCuts、ChainsOfBinding、Ravenous、Infested…），Plow 與 Nemesis 已處理，其餘待逐一評估。
     - 91 組重跑（mpp_c1，同種子 300）：平均通關率 10.5% → 11.8%、層數 +0.57，已更新網頁。
