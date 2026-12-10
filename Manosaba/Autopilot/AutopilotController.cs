@@ -315,6 +315,9 @@ public sealed partial class AutopilotController : Node
                 await RelicRules.CraftPotions(player);
                 await UsePotions(player, combat, policy.SmartPotions(player, combat, turn, big, AutopilotBrain.NeverUsePotions), turn);
             }
+            // 格擋／能量藥水：喝與不喝各規劃一次整回合，價值差大於保留價值才喝（與模擬器同一套規則）
+            for (int pg = 0; pg < 5 && StillMyTurn(player, turn) && policy.NextPlanPotion(player, combat, turn, big, AutopilotBrain.NeverUsePotions) is { } planPot; pg++)
+                await UsePotions(player, combat, [planPot], turn);
 
             var tried = new HashSet<CardModel>();
             for (int guard = 0; guard < 40 && StillMyTurn(player, turn); guard++)
@@ -345,6 +348,12 @@ public sealed partial class AutopilotController : Node
                 }
             }
         }
+
+        // 出牌後：Fortifier（格擋加倍）與瀕死全用（剩餘傷害仍致命就喝掉所有有效藥水），與模擬器同一套規則
+        if (StillMyTurn(player, turn) && policy.FortifyLatePotion(player, combat, big) is { } fort)
+            await UsePotions(player, combat, [fort], turn);
+        if (StillMyTurn(player, turn) && policy.LastStandPotions(player, combat, AutopilotBrain.NeverUsePotions) is { Count: > 0 } last)
+            await UsePotions(player, combat, last, turn);
 
         if (StillMyTurn(player, turn))
         {

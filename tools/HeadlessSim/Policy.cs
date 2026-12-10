@@ -1203,6 +1203,52 @@ sealed class Policy
     public static double PotionBlock(PotionModel p) => PVar(p, "Block");
     public static double PotionEnergy(PotionModel p) => PVar(p, "Energy");
 
+    /// <summary>
+    /// Next potion to drink before the cards because the turn plan gains more than the potion's kept value
+    /// (block_potion_plan, energy_potion_plan); null when none. Shared by the simulator and the in-game autopilot.
+    /// </summary>
+    public PotionModel? NextPlanPotion(Player player, ICombatState combat, int turn, bool big, ISet<string> never)
+    {
+        if (this["block_potion_plan"] > 0)
+            foreach (var bp in player.Potions.Where(pt => PotionRules.IsBlock(pt.GetType().Name) && !never.Contains(pt.GetType().Name)).ToList())
+            {
+                if (PotionRules.AllyTarget(bp, player, combat) is { } at && at != player.Creature) continue;
+                double pb = PotionBlock(bp);
+                if (pb <= 0) continue;
+                double gain = BlockPotionGain(player, combat, turn, pb);
+                double keep = (big ? this["block_potion_keep_big"] : this["block_potion_keep"]) * this["w_hp_taken"] * pb;
+                if (!double.IsNaN(gain) && gain > keep) return bp;
+            }
+        if (this["energy_potion_plan"] > 0)
+            foreach (var ep in player.Potions.Where(pt => PotionEnergy(pt) > 0 && !never.Contains(pt.GetType().Name)).ToList())
+            {
+                int pe = (int)PotionEnergy(ep);
+                double gain = EnergyPotionGain(player, combat, turn, pe);
+                double keep = (big ? this["energy_potion_keep_big"] : this["energy_potion_keep"]) * pe;
+                if (!double.IsNaN(gain) && gain > keep) return ep;
+            }
+        return null;
+    }
+
+    /// <summary>
+    /// Fortifier (double current Block) after the cards (fortify_late): it was only checked before them, when Block is usually 0.
+    /// Use it when Block > 0 and the damage that still gets through is at least fortify_late.
+    /// </summary>
+    public PotionModel? FortifyLatePotion(Player player, ICombatState combat, bool big)
+    {
+        if (this["fortify_late"] <= 0 || !(big || this["fortify_big_only"] <= 0) || player.Creature.IsDead || player.Creature.Block <= 0) return null;
+        if (player.Potions.FirstOrDefault(pt => pt.GetType().Name == "Fortifier") is not { } fort) return null;
+        return Math.Min(player.Creature.Block, IncomingDamage(player, combat) - player.Creature.Block) >= this["fortify_late"] ? fort : null;
+    }
+
+    /// <summary>Last stand (potion_last_stand): if the damage still coming after the cards is lethal, every potion that does something now.</summary>
+    public List<PotionModel> LastStandPotions(Player player, ICombatState combat, ISet<string> never)
+    {
+        if (this["potion_last_stand"] <= 0 || player.Creature.IsDead || !player.Potions.Any()
+            || IncomingDamage(player, combat) - player.Creature.Block < player.Creature.CurrentHp) return new();
+        return player.Potions.Where(pt => !never.Contains(pt.GetType().Name) && PotionRules.Effective(pt, player, combat)).ToList();
+    }
+
     /// <summary>Energy potions judged the same way: turn plan with the potion's energy minus without (NaN when not evaluable).</summary>
     public double EnergyPotionGain(Player player, ICombatState combat, int turn, int energy)
     {

@@ -288,7 +288,13 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
 3. 已知本幕 Boss：依 Boss 決定藥水保留量與菁英風險（選牌適性已失敗，不重做）。
 4. 牌堆追蹤：依抽牌堆實際內容決定是否先打能力牌、是否抽牌。
 5. 多人分工：給隊友格擋／資源集中給較強隊友（怪物攻擊打全體，沒有坦克角色）。
-6. 藥水整體規劃：`block_potion_plan` 已採用；`energy_potion_plan`（喝與不喝各規劃整回合，價值差 > 每點能量保留值 × 能量才喝；大戰不再第一回合直接喝）採用保留值 3.0／1.0：單人 3 種子 +0.24／+0.96／+0.39、勝 183→191（1.5／0.5 版 +0.26）；多人種子 16000 勝 42→49、層 +0.89、王 +27，另兩種子確認中；之後攻擊／力量藥水改用同樣的整回合比較。另：RunSim 才有的藥水規則（fortify_late、potion_last_stand、block_potion_plan）尚未接到遊戲內自動戰鬥 AutopilotController，P5 前要補。
+6. **重要更正（12/10 晚）**：RunSim 插入格擋／能量藥水規劃時接在 `if (potion_smart) {...}` 與 `else if (PotionsToUse)` 之間，
+   使 else 改掛在新規則的 if 上 → 新規則「關閉」的那一側會額外執行 PotionsToUse（大戰第一回合把藥水全用掉）。
+   因此 block_potion_plan（bin SF）與 energy_potion_plan（bin SH）的單人／多人 16000 結果，比的是「新規則 vs 多餘的藥水全用」，不是 vs 原本行為。
+   乾淨的比較只有：mpa_bpc（多人，原本 vs block 規劃）勝 146→147 中性；mpa_epc（多人，block vs block＋energy）進行中。
+   已修正（bin SJ），並把三組藥水規則抽成 Policy 共用方法（NextPlanPotion、FortifyLatePotion、LastStandPotions），遊戲內自動戰鬥也接上。
+   乾淨重測：pot_base0（兩者關）vs 現行，單人 3 種子（19000～21000）＋多人種子 19000 進行中；不成立就把兩個參數關掉。
+   藥水整體規劃：`block_potion_plan` 已採用；`energy_potion_plan`（喝與不喝各規劃整回合，價值差 > 每點能量保留值 × 能量才喝；大戰不再第一回合直接喝）採用保留值 3.0／1.0：單人 3 種子 +0.24／+0.96／+0.39、勝 183→191（1.5／0.5 版 +0.26）；多人種子 16000 勝 42→49、層 +0.89、王 +27，另兩種子確認中；之後攻擊／力量藥水改用同樣的整回合比較。另：RunSim 才有的藥水規則（fortify_late、potion_last_stand、block_potion_plan）尚未接到遊戲內自動戰鬥 AutopilotController，P5 前要補。
 7. 玩家紀錄比對：遊戲內新增手動對照紀錄（Autopilot/ShadowLog.cs）——自動戰鬥關閉時，每打一張牌、每用一瓶藥水，在 decisions.log 記下局面與「bot 同局面會打什麼」（you X | bot Y）。請使用者遊玩單人勝率低的角色：Mago（勝 1%、過第一幕 28%）、Meruru（4%、21%）、Ema（2%、50%）、Hiro（5%、62%）、Hanna／Miria（7%、57～61%）。收到紀錄後統計分歧最多的局面類型，再轉成規則。
 
 ## 七、P5：遊戲內 AI 隊友（2026-12-08 使用者提出，排在最後）

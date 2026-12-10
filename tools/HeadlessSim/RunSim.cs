@@ -599,29 +599,13 @@ static partial class RunSim
                 await RelicRules.CraftPotions(player);
                 await UsePotionList(player, combat, policy.SmartPotions(player, combat, turns, big, NeverUsePotions));
             }
-            // Block potions judged by the whole turn plan (user 12/10): drinking first frees the energy of the Defends it replaces
-            if (policy["block_potion_plan"] > 0 && CombatManager.Instance.IsInProgress)
-                foreach (var bp in player.Potions.Where(pt => PotionRules.IsBlock(pt.GetType().Name) && !NeverUsePotions.Contains(pt.GetType().Name)).ToList())
-                {
-                    if (PotionRules.AllyTarget(bp, player, combat) is { } at && at != player.Creature) continue;
-                    double pb = Policy.PotionBlock(bp);
-                    if (pb <= 0) continue;
-                    double gain = policy.BlockPotionGain(player, combat, turns, pb);
-                    double keep = (big ? policy["block_potion_keep_big"] : policy["block_potion_keep"]) * policy["w_hp_taken"] * pb;
-                    if (double.IsNaN(gain) || gain <= keep) continue;
-                    await UsePotionList(player, combat, new List<PotionModel> { bp });
-                    BlockPlanUses++;
-                }
-            if (policy["energy_potion_plan"] > 0 && CombatManager.Instance.IsInProgress)
-                foreach (var ep in player.Potions.Where(pt => Policy.PotionEnergy(pt) > 0 && !NeverUsePotions.Contains(pt.GetType().Name)).ToList())
-                {
-                    int pe = (int)Policy.PotionEnergy(ep);
-                    double gain = policy.EnergyPotionGain(player, combat, turns, pe);
-                    double keep = (big ? policy["energy_potion_keep_big"] : policy["energy_potion_keep"]) * pe;
-                    if (double.IsNaN(gain) || gain <= keep) continue;
-                    await UsePotionList(player, combat, new List<PotionModel> { ep });
-                }
             else if (player.Potions.Any() && policy.PotionsToUse(player, combat, turns, big) is > 0 and var np) await UsePotions(player, combat, np);
+            // Block / energy potions judged by the whole turn plan (user 12/10): drinking first frees the energy of the Defends it replaces
+            for (int pg = 0; pg < 5 && CombatManager.Instance.IsInProgress && policy.NextPlanPotion(player, combat, turns, big, NeverUsePotions) is { } planPot; pg++)
+            {
+                await UsePotionList(player, combat, new List<PotionModel> { planPot });
+                BlockPlanUses++;
+            }
             }
             var tried = triedIn ?? new HashSet<CardModel>();
             for (int guard = 0; guard < maxCards && CombatManager.Instance.IsInProgress && !player.Creature.IsDead; guard++)
@@ -664,22 +648,16 @@ static partial class RunSim
                     SkillUses++;
                 }
             }
-            // Fortifier (double current Block) is only checked before cards are played, when Block is usually 0 -> it was never used.
-            // After the cards: use it when Block > 0 and some incoming damage still gets through (prevents min(Block, overflow)).
-            if (policy["fortify_late"] > 0 && (big || policy["fortify_big_only"] <= 0) && CombatManager.Instance.IsInProgress && !player.Creature.IsDead && player.Creature.Block > 0
-                && player.Potions.FirstOrDefault(pt => pt.GetType().Name == "Fortifier") is { } fort
-                && Math.Min(player.Creature.Block, Policy.IncomingDamage(player, combat) - player.Creature.Block) >= policy["fortify_late"])
+            // Fortifier after the cards (fortify_late) and last stand (potion_last_stand): shared with the in-game autopilot (Policy)
+            if (CombatManager.Instance.IsInProgress && policy.FortifyLatePotion(player, combat, big) is { } fort)
             {
                 await UsePotionList(player, combat, new List<PotionModel> { fort });
                 FortifyUses++;
             }
-            // Last stand: the danger check runs only before the cards; if the damage still coming after them is lethal,
-            // drink every potion that does something now (heal / block first) instead of dying with them
-            if (policy["potion_last_stand"] > 0 && CombatManager.Instance.IsInProgress && !player.Creature.IsDead && player.Potions.Any()
-                && Policy.IncomingDamage(player, combat) - player.Creature.Block >= player.Creature.CurrentHp)
+            if (CombatManager.Instance.IsInProgress && policy.LastStandPotions(player, combat, NeverUsePotions) is { Count: > 0 } last)
             {
-                var last = player.Potions.Where(pt => !NeverUsePotions.Contains(pt.GetType().Name) && PotionRules.Effective(pt, player, combat)).ToList();
-                if (last.Count > 0) { await UsePotionList(player, combat, last); LastStandUses++; }
+                await UsePotionList(player, combat, last);
+                LastStandUses++;
             }
             tl?.Add($"  end HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState?.Energy} [{string.Join(",", player.Creature.Powers.Select(pw => pw.GetType().Name.Replace("Power", "") + pw.Amount))}] | pot {string.Join(",", player.Potions.Select(pt => pt.GetType().Name))} | left {string.Join(",", (player.PlayerCombatState?.Hand.Cards ?? []).Select(c => c.GetType().Name + (c.CanPlay(out _, out _) ? "" : "!") + ":" + (c.EnergyCost.CostsX ? -1 : c.EnergyCost.GetResolved())))}");
             if (Trace) Console.WriteLine($"    end T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} powers [{string.Join(", ", player.Creature.Powers.Select(pw => pw.GetType().Name + " " + pw.Amount))}] dead={player.Creature.IsDead}"
