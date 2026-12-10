@@ -252,6 +252,9 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
       - QUEEN（中英文一致）：先集火爪牙 TorchHeadAmalgam（Queen 每回合給它 +1 力量），再爆發 Queen；Bound 鎖回合開始的手牌。核對：bot 單體目標依「剩血 − 威脅」，爪牙多在第 4～5 回合死，之後才打 Queen → 已符合攻略。
       - 殘殺千足蟲：中文攻略再次強調 AOE 同時壓血（reattach_balance 已試失敗）。
       - 多人選牌權重 MpWeight（現 0.5，原只測 210 局）：7 隊 × 60（種子 9000）0.75 勝 53→58、層 −0.38、王 −6；1.0 勝 53→50、層 −0.28、王 −4；0.25 勝 53→39、層 −0.77、王 −33 → 0.5 為最佳點，多人分數對選牌很重要。
+      - MEND 門檻 mp_mend_below（現 0.65）：7 隊 × 60（種子 9500）0.5 勝 62→55、層 −0.13、王 −9；0.8 勝 62→59、層 +0.28、王 +4 → 維持 0.65。
+      - 今日採用合計（fortify_late＋potion_last_stand＋sloth_draw）單人回歸：3 種子 × 13 × 30，+0.46／+0.06／+0.23、勝 184→186 → 單人無退步。
+      - KAISER_CRAB 多人敗局檢查：兩蟹各 500+ 血，目標分配與格擋合理，主因是血量放大。
       - 網頁組合表重跑（mpp_e1，藥水修正＋sloth_draw）：78 組勝 182→190、層 +0.06、王 +13。
       - 待查：THE_INSATIABLE、CEREMONIAL_BEAST、QUEEN；菁英 PHROG_PARASITE、DECIMILLIPEDE、BYGONE_EFFIGY、INFESTED_PRISMS、ENTOMANCER。
     - 整隊陣亡（現行 policy，980 局）：VANTOM 60、TEST_SUBJECT 56、THE_KIN 56、AEONGLASS 51、KAISER_CRAB 47、KNOWLEDGE_DEMON 44、THE_INSATIABLE 38；菁英最多 PHROG_PARASITE 32。
