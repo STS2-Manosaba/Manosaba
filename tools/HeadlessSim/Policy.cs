@@ -229,6 +229,7 @@ sealed class Policy
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
         ["leader_end"] = (0, 0, 1),           // killing the last primary enemy also kills its minions (engine) -> combat ends in the kill math
         ["fop_order"] = (0, 0, 1),            // FutureOfPotions without Meruru: only play it after the block cards (no penalty)
+        ["fop_pick"] = (0, 0, 3),             // FutureOfPotions without Meruru: lower its pick value by this
         ["fop_risk"] = (0, 0, 2),             // FutureOfPotions 5% self-kill without Meruru: play after block, cost 5% of a lost combat
         ["sloth_draw"] = (0, 0, 1),           // Sloth: draw worth 0 when the card slots left <= playable cards in hand
         ["hand_dmg_in"] = (0, 0, 1),          // incoming damage includes unplayable end-of-turn status cards in hand (Wither, Burn, Decay)
@@ -2197,6 +2198,9 @@ sealed class Policy
                 if (y != nm && sy.TryGetValue(string.CompareOrdinal(nm, y) < 0 ? nm + "|" + y : y + "|" + nm, out var sv)) q += this["w_syn_pick"] * sv;
         }
         q += this["w_equip_pick"] * CocoRules.PickBonus(c, player);
+        // FutureOfPotions without Meruru: forced into every starting deck it costs ~7-9 run score (5% self-kill per play adds up)
+        if (this["fop_pick"] > 0 && c.GetType().Name == "FutureOfPotions"
+            && !player.RunState.Players.Any(pl => pl.Character?.GetType().Name == "HikamiMeruru")) q -= this["fop_pick"];
         // 瑪格：集滿其餘 21 種塔羅牌 → 塔羅牌組加入「世界」（抽牌堆空時打出即勝利）。未擁有的塔羅種類加分，越接近集滿越高
         if (this["w_tarot_collect"] > 0 && IsTarot(c) && c.GetType().Name != "TheWorld")
         {
