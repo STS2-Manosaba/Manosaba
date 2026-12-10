@@ -150,3 +150,14 @@ internal static class Patch_AiCapture_DeckGeneric
     private static void Prefix(Player player, CardSelectorPrefs prefs, Func<CardModel, bool>? filter) =>
         AiChoices.Capture(player, player.Deck.Cards.Where(c => filter == null || filter(c)), prefs.MinSelect, prefs.MaxSelect, AiChoices.Kind.DeckCards, BotSelector.Ctx.Remove);
 }
+
+/// <summary>Card rewards wait for the owner's choice directly (not through CardSelectCmd): capture the offered cards.</summary>
+[HarmonyPatch(typeof(MegaCrit.Sts2.Core.Rewards.CardReward), "OnSelect")]
+internal static class Patch_AiCapture_CardReward
+{
+    private static readonly AccessTools.FieldRef<MegaCrit.Sts2.Core.Rewards.CardReward, List<CardCreationResult>> Cards =
+        AccessTools.FieldRefAccess<MegaCrit.Sts2.Core.Rewards.CardReward, List<CardCreationResult>>("_cards");
+
+    private static void Prefix(MegaCrit.Sts2.Core.Rewards.CardReward __instance) =>
+        AiChoices.Capture(__instance.Player, Cards(__instance).Select(c => c.Card), 0, 1, AiChoices.Kind.Index, BotSelector.Ctx.Reward);
+}
