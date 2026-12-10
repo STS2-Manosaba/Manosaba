@@ -227,6 +227,7 @@ sealed class Policy
         ["doom_rule"] = (0, 0, 1),            // Doom on players: lethal HP = HP - Doom; skip AllyDoom cards that would doom a player
         ["enc_enrage_mult"] = (1, 0, 3),      // Enrage skill penalty scale
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
+        ["leader_end"] = (0, 0, 1),           // killing the last primary enemy also kills its minions (engine) -> combat ends in the kill math
         ["fop_order"] = (0, 0, 1),            // FutureOfPotions without Meruru: only play it after the block cards (no penalty)
         ["fop_risk"] = (0, 0, 2),             // FutureOfPotions 5% self-kill without Meruru: play after block, cost 5% of a lost combat
         ["sloth_draw"] = (0, 0, 1),           // Sloth: draw worth 0 when the card slots left <= playable cards in hand
@@ -1750,6 +1751,16 @@ sealed class Policy
                 double use = Math.Min(pool, Math.Min(hp[i], room[i] + enemies[i].Block));
                 hp[i] -= use; pool -= use; dealt += use; dmgTo[i] += use;
                 if (!double.IsInfinity(room[i])) room[i] -= use;
+            }
+            // Engine: when the last primary enemy dies and only secondary enemies (Minion: KinFollower, ...) are left, they die too.
+            // So killing the leader (KinPriest) ends the combat; the kill math used to keep the followers' attacks coming.
+            if (this["leader_end"] > 0 && enemies.Count > 0)
+            {
+                bool anyPrimary = false, primaryAlive = false;
+                for (int i = 0; i < enemies.Count; i++)
+                    if (!enemies[i].IsSecondaryEnemy) { anyPrimary = true; if (hp[i] > 0) primaryAlive = true; }
+                if (anyPrimary && !primaryAlive)
+                    for (int i = 0; i < enemies.Count; i++) if (hp[i] > 0) hp[i] = 0;
             }
             int kills = 0; double incoming = 0;
             // 回合結束時的朝向：組合中有打向某側的牌 → 依排序，最後打向「應面對的那側」（faceSide）；否則維持目前朝向

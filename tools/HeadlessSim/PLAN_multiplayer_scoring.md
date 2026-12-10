@@ -245,6 +245,8 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
         - Vantom 中文攻略另指出尾刺會直接塞 3 張 Wound，建議 2～3 個循環內解決。
       - 逐回合檢查敗局（`--boss-trace` + `boss_turn_scan.py`，6 中強角色 × 60 局，63 場 Boss 敗局、3186 回合）：
         - Sloth 下抽牌無用：Leia 打 KNOWLEDGE_DEMON，Boss 不攻擊的回合把 3 個名額給 Dancing＋Shrug×2（格擋＋抽牌），留下 0 費 FinalAttack＋與兩張 Strike。`sloth_draw`（剩餘名額 ≤ 手上可打牌數時抽牌價值 0，採用）：只打該王，單人 31.4→33.0、33.0→33.2，多人 61.5→63.2、63.0→63.3，掉血深度四組全改善。
+        - 多人逐回合（mpt_boss4，4 隊 × 30＋各成員單人）：每人死亡率多人偏高的是 THE_KIN 0.24（單人 0.14）、KNOWLEDGE_DEMON 0.24（0.13）、KAISER_CRAB 0.25（0.17）；每回合未擋傷害相近。THE_KIN 攻擊目標 Priest／Follower 各半（單人也是）。
+        - 引擎：最後一個主要敵人死亡時，剩下的爪牙（MinionPower：KinFollower、TorchHeadAmalgam、Ovicopter、Fabricator…）一起死。bot 擊殺計算要求全部敵人死才算結束 → `leader_end`。只打 THE_KIN：單人 63.2／63.2、多人 68.9／68.9（完全相同）；QUEEN：單人 3.5→3.7、多人 23.7／23.7 → 決策幾乎不變，關閉。
         - FutureOfPotions（共用卡）：隊伍沒有 Meruru 時 5% 受到等於目前生命的傷害（Unpowered，可被格擋），Noah R6008 打 QUEEN 第 1 回合因此暴斃。約 9% 跑局有此牌。`fop_risk`（排在格擋後＋扣 5% 戰敗分）−0.47／−0.16、勝 117→107；`fop_order`（只排在格擋後）−0.66／+0.59 → 都關閉（影響局數太少，量不出）。卡牌設計不動。
         - 來襲 0 卻結束時 ≥10 格擋：355／3186 回合，多為附帶抽牌／能量的格擋牌且同回合有攻擊，屬合理取捨；有能量卻留牌多為 HouseKeeping 或已在自己回合死亡。未發現其他通用錯誤。
       - 待查：THE_INSATIABLE、CEREMONIAL_BEAST、QUEEN；菁英 PHROG_PARASITE、DECIMILLIPEDE、BYGONE_EFFIGY、INFESTED_PRISMS、ENTOMANCER。
