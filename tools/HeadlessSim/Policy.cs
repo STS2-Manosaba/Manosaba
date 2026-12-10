@@ -224,6 +224,7 @@ sealed class Policy
         ["enc_sand4"] = (0.5, 0, 100),        // ... when own Sandpit is 4
         ["enc_sand_race"] = (0, 0, 50),       // The Insatiable: extra FranticEscape value when the boss will outlast own Sandpit at the current damage rate
         ["sloth_rule"] = (0, 0, 1),           // Sloth (Knowledge Demon): only plan as many cards as the turn still allows
+        ["doom_rule"] = (0, 0, 1),            // Doom on players: lethal HP = HP - Doom; skip AllyDoom cards that would doom a player
         ["mp_boss_hp_mult"] = (1, 0.5, 3),    // multiplayer boss fights: multiply w_hp_taken
         ["mp_block_mult"] = (1, 0.5, 2),      // multiplayer: multiply w_block
         ["mp_potion_ally"] = (0, 0, 1),       // multiplayer: heal / block potions that can target any player go to the teammate who needs them most
@@ -1095,6 +1096,19 @@ sealed class Policy
                 int curDoom = player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "DoomPower")?.Amount ?? 0;
                 if (curDoom + sd >= player.Creature.CurrentHp - Var(c, "HpLoss")) continue;
             }
+            // Cards that put Doom on every player (Mago's Death: AllyDoom): a player dies at the end of the player turn when HP <= Doom.
+            // Skip when the new Doom would reach any living player's HP after the damage they are about to take.
+            if (this["doom_rule"] > 0 && Var(c, "AllyDoom") is var ad && ad > 0)
+            {
+                bool kills = false;
+                foreach (var pc in combat.PlayerCreatures.Where(pc => pc.IsAlive))
+                {
+                    int doomNow = pc.Powers.FirstOrDefault(pw => pw.GetType().Name == "DoomPower")?.Amount ?? 0;
+                    int unmetP = pc.Player != null ? Math.Max(0, IncomingDamage(pc.Player, combat) - pc.Block) : 0;
+                    if (doomNow + ad >= pc.CurrentHp - unmetP - (pc == player.Creature ? Var(c, "HpLoss") : 0)) { kills = true; break; }
+                }
+                if (kills) continue;
+            }
             // 給自己中毒（米莉亞 監獄餐等）：中毒在回合開始扣血（每次 −1），下回合的毒傷 + 本回合未擋傷害 ≥ 生命就不打
             if (this["self_poison"] > 0 && c.TargetType == TargetType.Self && Var(c, "PoisonPower") is var sp0 && sp0 > 0)
             {
@@ -1486,6 +1500,9 @@ sealed class Policy
         double hpW = this["w_hp_taken"] * (1 + (1 - hpFrac));
         double lethalHp = player.Creature.CurrentHp;
         RelicRules.HpModel(player, this, ref hpW, ref lethalHp);
+        // Doom on the player: death at the end of a player turn with HP <= Doom, so only HP above Doom can be lost
+        if (this["doom_rule"] > 0 && player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "DoomPower") is { Amount: > 0 } myDoom)
+            lethalHp = Math.Max(0, lethalHp - myDoom.Amount);
         var threat = enemies.Select(e => ThreatOf(e, player)).ToArray();
         bool anyReal = enemies.Any(e => !IsIllusion(e));
         var ill = enemies.Select(e => this["target_illusion"] > 0 && anyReal && IsIllusion(e) && ThreatOf(e, player) == 0).ToArray();
