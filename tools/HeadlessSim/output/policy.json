@@ -64,5 +64,6 @@
  "mp_potion_ally": 1,
  "fortify_late": 5,
  "potion_last_stand": 1,
- "sloth_draw": 1
+ "sloth_draw": 1,
+ "fop_pick": 1.0
 }
