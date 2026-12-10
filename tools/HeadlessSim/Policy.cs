@@ -227,7 +227,9 @@ sealed class Policy
         ["doom_rule"] = (0, 0, 1),            // Doom on players: lethal HP = HP - Doom; skip AllyDoom cards that would doom a player
         ["enc_enrage_mult"] = (1, 0, 3),      // Enrage skill penalty scale
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
-        ["mp_boss_hp_mult"] = (1, 0.5, 3),    // multiplayer boss fights: multiply w_hp_taken
+        ["boss_hp_mult"] = (1.3, 0.2, 2),     // boss fights: w_hp_taken multiplier (was hard-coded 1.3)
+        ["boss_dmg_mult"] = (1, 0.5, 2),      // boss fights: w_damage multiplier
+        ["mp_boss_hp_mult"] = (1, 0.5, 3),   // multiplayer boss fights: multiply w_hp_taken
         ["stabs_rule"] = (0, 0, 3),           // PainfulStabs (Test Subject form 2): unblocked hits add Wounds -> penalty x hits
         ["adapt_rule"] = (0, 0, 1),          // Adaptable (Test Subject forms 1-2): killing it is not the end of the combat (+100 skipped)
         ["paper_rule"] = (0, 0, 3),          // PaperCuts (Scroll of Biting): unblocked hits cost max HP -> penalty x Amount x hits
@@ -389,7 +391,14 @@ sealed class Policy
             case "TachibanaSherry":
                 q.P["w_hp_taken"] = p["w_hp_taken"] * (1 - 0.3 * s); q.P["w_damage"] = p["w_damage"] * (1 + 0.25 * s); break;
         }
-        if (boss) q.P["w_hp_taken"] = q.P["w_hp_taken"] * (1 + 0.3 * s);
+        // boss fights: HP left after an act boss mostly returns (the next act's Ancient heals 80% of missing HP at A10),
+        // after the final boss it does not matter -> boss_hp_mult < 1 trades HP for damage (lethal checks are unchanged)
+        if (boss)
+        {
+            double bhm = p.P.TryGetValue("boss_hp_mult", out var bx) ? bx : 1.3;
+            q.P["w_hp_taken"] = q.P["w_hp_taken"] * (1 + (bhm - 1) * s);
+            if (p.P.TryGetValue("boss_dmg_mult", out var bd)) q.P["w_damage"] = q.P["w_damage"] * bd;
+        }
         if (CardValues.Multiplayer && q.P.TryGetValue("mp_block_mult", out var bm)) q.P["w_block"] = q.P["w_block"] * bm;
         if (CardValues.Multiplayer && q.P.TryGetValue("mp_damage_mult", out var dm)) q.P["w_damage"] = q.P["w_damage"] * dm;
         if (CardValues.Multiplayer && boss && q.P.TryGetValue("mp_boss_hp_mult", out var bh)) q.P["w_hp_taken"] = q.P["w_hp_taken"] * bh;

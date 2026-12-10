@@ -219,6 +219,11 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
     - PaperCuts `paper_rule`（關閉）：Scroll of Biting 每次未格擋攻擊扣最大生命 → 未擋時扣分 × 層數 × 段數。第三幕快照牌組只打 SCROLLS_OF_BITING_NORMAL（13 角色 × 60）：勝率 54.2 / 54.3 / 54.2（0/1/2），掉血 0.664 / 0.662 / 0.663 → 幾乎不改變決策。（起始牌組打這場全滅，第三幕遭遇要用快照牌組測。）
     - Adaptable `adapt_rule`（關閉）：Test Subject 第一、二形態被打倒只是換形態（下個敵方回合復活、不攻擊），不給 +100 戰鬥結束分。只打該王：多人 14.4→14.5、單人 3.2→3.2，決策完全相同 → 落差是輸出不足，不是判斷。
     - PainfulStabs `stabs_rule`（關閉）：Test Subject 第二形態未格擋的每段攻擊塞 Wound → 未擋時扣分 × 段數。只打該王（--loss-depth）：多人 14.4 / 14.6 / 14.8，單人 3.2 / 2.8 / 2.8，掉血深度兩邊都略差 → 雜訊。
+    - Boss 戰激進度（使用者 12/10 建議：Boss 戰線長，該用血換輸出；每幕開頭 Ancient 補 80% 已損失生命，第三幕王後血量無用）。原本 Boss 戰 w_hp_taken 寫死 ×1.3（更保守），改為參數 `boss_hp_mult`，另有 `boss_dmg_mult`。
+      - 雙人 7 隊 × 60（種子 1500）：0.7 勝 50→53／王 +5；0.5 勝 50→55、層 +0.27、王 +10；0.7＋傷害 ×1.2 勝 50→54。種子 2500：0.5 勝 50→58、層 −0.17、王 +2；0.3 勝 50→49、層 −0.49、王 −18。
+      - 單人 validate 3 種子 × 13 × 30：+0.66／+0.36／−1.02，勝 166→161 → 單人中性。
+      - 採用：只在多人 `mp_boss_hp_mult` 0.385（等效 1.3 × 0.385 ≈ 0.5），單人維持 1.3。多人有隊友格擋／補血、藥水分享，激進的代價較小。
+      - `mp_block_mult` 1.4（vs 1.2）：勝 50→49、層 −0.23、王 −8 → 維持 1.2。
     - 整隊陣亡（現行 policy，980 局）：VANTOM 60、TEST_SUBJECT 56、THE_KIN 56、AEONGLASS 51、KAISER_CRAB 47、KNOWLEDGE_DEMON 44、THE_INSATIABLE 38；菁英最多 PHROG_PARASITE 32。
     - 盤點（12/10）：怪物施加但 bot 程式完全沒提到的能力 28 個（Frail、Plating、Tangled、Shrink、Constrict、Hex、PaperCuts、ChainsOfBinding、Ravenous、Infested…），Plow 與 Nemesis 已處理，其餘待逐一評估。
     - 91 組重跑（mpp_c1，同種子 300）：平均通關率 10.5% → 11.8%、層數 +0.57，已更新網頁。

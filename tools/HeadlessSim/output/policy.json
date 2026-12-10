@@ -56,10 +56,11 @@
  "mp_cover_strict": 1,
  "mp_ally_block": 1,
  "mp_block_mult": 1.2,
-  "mp_mend": 1,
-  "sloth_rule": 1,
-  "plow_rule": 1,
-  "enemy_intangible": 1,
-  "mp_mend_below": 0.65,
-  "mp_potion_ally": 1
+ "mp_mend": 1,
+ "sloth_rule": 1,
+ "plow_rule": 1,
+ "enemy_intangible": 1,
+ "mp_mend_below": 0.65,
+ "mp_potion_ally": 1,
+ "mp_boss_hp_mult": 0.385
 }
