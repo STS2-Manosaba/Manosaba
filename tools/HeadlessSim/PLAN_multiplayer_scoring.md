@@ -222,7 +222,7 @@ P2 結果（2026-12-08，7 組雙人隊伍，每組 30～40 局）：
     - Boss 戰激進度（使用者 12/10 建議：Boss 戰線長，該用血換輸出；每幕開頭 Ancient 補 80% 已損失生命，第三幕王後血量無用）。原本 Boss 戰 w_hp_taken 寫死 ×1.3（更保守），改為參數 `boss_hp_mult`，另有 `boss_dmg_mult`。
       - 雙人 7 隊 × 60（種子 1500）：0.7 勝 50→53／王 +5；0.5 勝 50→55、層 +0.27、王 +10；0.7＋傷害 ×1.2 勝 50→54。種子 2500：0.5 勝 50→58、層 −0.17、王 +2；0.3 勝 50→49、層 −0.49、王 −18。
       - 單人 validate 3 種子 × 13 × 30：+0.66／+0.36／−1.02，勝 166→161 → 單人中性。
-      - 採用：只在多人 `mp_boss_hp_mult` 0.385（等效 1.3 × 0.385 ≈ 0.5），單人維持 1.3。多人有隊友格擋／補血、藥水分享，激進的代價較小。
+      - 一度只在多人採用 `mp_boss_hp_mult` 0.385（等效 ≈ 0.5），但 78 組雙人 × 20 局（種子 300）同程式比較：關 178 勝／王 1783，開 159 勝／王 1763。各角色不一（Nanoka −16、Miria −10、Hanna −8；Mago +6、Anan +5）。合計 A/B +13、91 組 −19 → 撤回，維持 1.3。Boss 戰「用血換輸出」在整體上沒有穩定效果。
       - `mp_block_mult` 1.4（vs 1.2）：勝 50→49、層 −0.23、王 −8 → 維持 1.2。
     - 整隊陣亡（現行 policy，980 局）：VANTOM 60、TEST_SUBJECT 56、THE_KIN 56、AEONGLASS 51、KAISER_CRAB 47、KNOWLEDGE_DEMON 44、THE_INSATIABLE 38；菁英最多 PHROG_PARASITE 32。
     - 盤點（12/10）：怪物施加但 bot 程式完全沒提到的能力 28 個（Frail、Plating、Tangled、Shrink、Constrict、Hex、PaperCuts、ChainsOfBinding、Ravenous、Infested…），Plow 與 Nemesis 已處理，其餘待逐一評估。
