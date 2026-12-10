@@ -96,10 +96,56 @@ internal static class ShadowLog
     }
 }
 
-[HarmonyPatch(typeof(CardModel), nameof(CardModel.TryManualPlay))]
-internal static class Patch_CardModel_TryManualPlay_ShadowLog
+// Manual plays from the hand UI go through EnqueueManualPlay (TryManualPlay is the autopilot's path)
+[HarmonyPatch(typeof(CardModel), "EnqueueManualPlay")]
+internal static class Patch_CardModel_EnqueueManualPlay_ShadowLog
 {
+    [HarmonyPriority(Priority.First)]
     private static void Prefix(CardModel __instance, Creature? target) => ShadowLog.BeforeCardPlay(__instance, target);
+}
+
+/// <summary>Choose-a-card screens (e.g. Meruru PotionSelect): log the player's pick next to the bot's.</summary>
+[HarmonyPatch(typeof(MegaCrit.Sts2.Core.Commands.CardSelectCmd), nameof(MegaCrit.Sts2.Core.Commands.CardSelectCmd.FromChooseACardScreen))]
+internal static class Patch_CardSelect_ChooseACard_ShadowLog
+{
+    private static void Postfix(IReadOnlyList<CardModel> cards, Player player, ref Task<CardModel?> __result)
+    {
+        if (AutopilotController.Active || !LocalContext.IsMe(player) || !AutopilotBrain.IsSupported(player)) return;
+        if (RunManager.Instance.NetService?.Type != NetGameType.Singleplayer || AutopilotBrain.BasePolicy is not { } bp) return;
+        string bot = "?";
+        try
+        {
+            CardValues.Character = player.Character.GetType().Name;
+            var sel = new BotSelector(bp.ForCharacter(CardValues.Character)) { Player = player, Context = BotSelector.Ctx.Combat };
+            SelectIntent.Method = "FromChooseACardScreen";
+            bot = string.Join(",", sel.GetSelectedCards(cards, 1, 1).GetAwaiter().GetResult().Select(c => c.GetType().Name));
+        }
+        catch (Exception e) { bot = "error " + e.Message; }
+        var options = string.Join(", ", cards.Select(c => c.GetType().Name));
+        var potions = string.Join(", ", player.Potions.Select(p => p.GetType().Name));
+        __result = Log(__result, options, potions, bot, player);
+
+        static async Task<CardModel?> Log(Task<CardModel?> t, string options, string potions, string bot, Player player)
+        {
+            var picked = await t;
+            AutopilotController.LogDecision($"  choose [{options}] slots [{potions}] HP {player.Creature.CurrentHp}/{player.Creature.MaxHp}"
+                + $" | you {picked?.GetType().Name ?? "skip"} | bot {bot}{(picked?.GetType().Name == bot ? " (same)" : "")}");
+            return picked;
+        }
+    }
+}
+
+/// <summary>Meruru potion crafting by hand: log which pair was combined.</summary>
+[HarmonyPatch(typeof(Manosaba.Characters.HikamiMeruru.PotionCraft.PotionCraftService), nameof(Manosaba.Characters.HikamiMeruru.PotionCraft.PotionCraftService.TryCraftPair))]
+internal static class Patch_PotionCraft_ShadowLog
+{
+    private static void Prefix(Player owner, PotionModel first, PotionModel second)
+    {
+        if (AutopilotController.Active || !LocalContext.IsMe(owner)) return;
+        if (RunManager.Instance.NetService?.Type != NetGameType.Singleplayer) return;
+        AutopilotController.LogDecision($"  you craft {first.GetType().Name} + {second.GetType().Name}"
+            + $" (combat {CombatManager.Instance.IsInProgress}) slots [{string.Join(", ", owner.Potions.Select(p => p.GetType().Name))}]");
+    }
 }
 
 [HarmonyPatch(typeof(PotionModel), nameof(PotionModel.EnqueueManualUse))]

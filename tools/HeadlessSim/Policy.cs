@@ -229,7 +229,9 @@ sealed class Policy
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
         ["leader_end"] = (0, 0, 1),           // killing the last primary enemy also kills its minions (engine) -> combat ends in the kill math
         ["fop_order"] = (0, 0, 1),            // FutureOfPotions without Meruru: only play it after the block cards (no penalty)
-        ["pick_nudge"] = (0, 0, 3),           // scale of the PickNudge table (per character / card pick corrections)
+        ["meruru_select"] = (0, 0, 2),        // Meruru PotionSelect: choose block / strength / heal by the situation and pairs to craft
+        ["meruru_pot_free"] = (0, 0, 1),      // Meruru: use potions by value in normal fights too; drink heals that fit
+        ["pick_nudge"] = (0, 0, 3),          // scale of the PickNudge table (per character / card pick corrections)
         ["fop_pick"] = (0, 0, 3),            // FutureOfPotions without Meruru: lower its pick value by this
         ["fop_risk"] = (0, 0, 2),             // FutureOfPotions 5% self-kill without Meruru: play after block, cost 5% of a lost combat
         ["sloth_draw"] = (0, 0, 1),           // Sloth: draw worth 0 when the card slots left <= playable cards in hand
@@ -2272,6 +2274,9 @@ sealed class Policy
         int incoming = IncomingDamage(player, combat);
         // elite fights: no blanket turn-1 use; each potion only on its own condition (strength with attacks in hand, damage that
         // kills, Weak vs a big hit) or in danger, so more potions reach the act boss (user 12/10: hold potions for the known boss)
+        // Meruru makes potions every turn (PotionSelect, AutomatedPotionMix, PotionFactory): use them in normal fights too and
+        // drink heals that fit, so the slots stay open for new ones (user play 12/11)
+        bool engineFree = this["meruru_pot_free"] > 0 && CardValues.Character == "HikamiMeruru";
         bool eliteSave = this["elite_pot_save"] > 0 && combat.Encounter?.RoomType == MegaCrit.Sts2.Core.Rooms.RoomType.Elite
                          && c.CurrentHp >= this["elite_pot_save"] * c.MaxHp;
 
@@ -2293,6 +2298,7 @@ sealed class Policy
                 return tMiss >= heal * 0.8 && (t.CurrentHp < this["potion_heal_below"] * t.MaxHp || tUnmet >= t.CurrentHp) ? 1 + heal / 10.0 : 0;
             }
             if (block > 0) return unmet > 0 && unmet >= this["potion_block_leak"] * block ? 1 + Math.Min(unmet, block) / 10.0 : 0;
+            if (heal > 0 && engineFree) return missing >= heal ? 1 + heal / 10.0 : 0;   // potion engine: overflowing heals free a slot
             if (heal > 0) return missing >= heal * 0.8 && (c.CurrentHp < this["potion_heal_below"] * c.MaxHp || finishing) ? 1 + heal / 10.0 : 0;
             if (str > 0) return atkHits * str >= 8 ? 1 + atkHits * str / 10.0 : 0;
             if (dmg > 0) return bigFight && !eliteSave || enemies.Any(e => e.CurrentHp + e.Block <= dmg) ? 1 + dmg / 10.0 : 0;
@@ -2303,7 +2309,7 @@ sealed class Policy
         // 只需騰出一格（即將產生藥水）：用當下價值最高的一瓶
         if (freeOne) return new List<PotionModel> { pots.OrderByDescending(Value).First() };
         // 普通戰把藥水留給菁英／Boss：只在欄位滿（下方）或瀕死（上方）時用；大戰才依戰況逐瓶判斷
-        if (bigFight || this["potion_hallway"] > 0)
+        if (bigFight || this["potion_hallway"] > 0 || engineFree)
         {
             foreach (var p in pots) if (Value(p) > 0) res.Add(p);
         }
@@ -2407,6 +2413,30 @@ sealed class BotSelector : ICardSelector
         if (!chooseScreen && Policy["ema_present_play"] > 0 && SelectIntent.Method == "FromSimpleGrid" && list.Count > 1
             && list.All(c => c.Pile == null || c.Pile.Type is not (PileType.Hand or PileType.Draw or PileType.Discard or PileType.Exhaust or PileType.Deck or PileType.Play)))
             chooseScreen = true;
+        // Meruru PotionSelect (user play 12/11): lesser potions are crafted in pairs (2 lesser -> normal, + Catalyst -> greater,
+        // greater Flex = permanent Strength). Block when damage leaks now, Strength with many attack hits (multi-hit attacks),
+        // heal only when low; completing a pair already in the slots is worth extra.
+        if (Context == Ctx.Combat && Policy["meruru_select"] > 0 && list.Count > 1 && n == 1
+            && list.All(c => c.GetType().Name.StartsWith("PotionSelectLesser")) && Player?.Creature.CombatState is { } csM)
+        {
+            var me = Player.Creature;
+            int unmetM = Math.Max(0, Policy.IncomingDamage(Player, csM) - me.Block);
+            var handM = Player.PlayerCombatState?.Hand.Cards.Where(k => k.Type == CardType.Attack && k.CanPlay(out _, out _)).ToList() ?? new();
+            int hitsM = handM.Sum(Policy.Hits);
+            int missingM = me.MaxHp - me.CurrentHp;
+            double lowM = me.CurrentHp < 0.5 * me.MaxHp ? 1.5 : 0.5;
+            int Have(string potion) => Player.Potions.Count(p => p.GetType().Name == potion);
+            double ScoreM(CardModel c)
+            {
+                string nm = c.GetType().Name;
+                if (nm.Contains("Block")) return 0.25 * Math.Min(5, unmetM) + 0.6 + (Have("LesserBlockPotion") % 2 == 1 ? 1.0 : 0);
+                if (nm.Contains("Flex")) return 0.2 * hitsM + 0.8 + (Have("LesserFlexPotion") % 2 == 1 ? 1.0 : 0);
+                return 0.25 * Math.Min(2, missingM) * lowM + (Have("LesserPainKillerPotion") % 2 == 1 ? 0.3 : 0);
+            }
+            var bestM = list.OrderByDescending(ScoreM).First();
+            if (Policy.Trace) Console.WriteLine($"      [select] meruru [{string.Join(", ", list.Select(c => $"{c.GetType().Name.Replace("PotionSelect", "").Replace("PotionToken", "")} {ScoreM(c):F2}"))}]");
+            return Task.FromResult(new[] { bestM }.AsEnumerable());
+        }
         // skill / effect "choose 1 of N and auto-play" (FromChooseACardScreen in combat): score each option by its play value now (choose_play)
         if (Context == Ctx.Combat && (Policy["select_play_value"] > 0 && (!chooseScreen || Policy["select_choose_screen"] > 0) || chooseScreen && Policy["choose_play"] > 0)
             && Player?.Creature.CombatState is { } cs && Player.PlayerCombatState is { } pcs)
