@@ -647,6 +647,14 @@ static partial class RunSim
                     try { await RunManager.Instance.ActionExecutor.FinishedExecutingActions(); } catch (Exception e) { res.ErrorMessages.Add("skill: " + Inner(e).Message); }
                     SkillUses++;
                 }
+                // potions are not a fixed step before the cards (user 12/11): after every card (draws, new potions, enemies
+                // dying, block gained) judge the potions again on the current state
+                if (policy["potion_recheck"] > 0 && policy["potion_smart"] > 0 && CombatManager.Instance.IsInProgress && player.Potions.Any())
+                {
+                    await RelicRules.CraftPotions(player);
+                    var again = policy.SmartPotions(player, combat, turns, big, NeverUsePotions);
+                    if (again.Count > 0) { PotionRechecks += again.Count; await UsePotionList(player, combat, again); }
+                }
             }
             // Fortifier after the cards (fortify_late) and last stand (potion_last_stand): shared with the in-game autopilot (Policy)
             if (CombatManager.Instance.IsInProgress && policy.FortifyLatePotion(player, combat, big) is { } fort)
@@ -705,7 +713,7 @@ static partial class RunSim
     /// <summary>補登記卡牌 ID 的次數（搜尋讀檔後偶爾有牌沒被登記，打出時會拋例外中止戰鬥）。</summary>
     public static int CardIdRepairs;
     public static int PotionPreUses;
-    public static int FortifyUses, LastStandUses, BlockPlanUses;
+    public static int FortifyUses, LastStandUses, BlockPlanUses, PotionRechecks;
     public static int SkillUses;
     /// <summary>事件修正（預設開，--no-event-fix 關）：戰鬥型事件改為實際開戰、Amalgamator 自行實作、UI 例外的選項改選其他。</summary>
     public static bool CombatEvents = true;

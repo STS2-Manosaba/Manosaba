@@ -138,6 +138,8 @@ public sealed partial class AiTeammateDriver : Node
                 AiPeer.Enqueue(play, ai.NetId);
                 await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
                 if (policy["use_skills"] > 0 && policy["skill_recheck"] > 0) await UseSkill(ai, turn);
+                if (policy["potion_recheck"] > 0 && policy["potion_smart"] > 0 && StillTurn(ai, turn) && ai.Potions.Any())
+                    await UsePotions(ai, combat, policy.SmartPotions(ai, combat, turn, big, AutopilotBrain.NeverUsePotions), turn);
             }
             if (StillTurn(ai, turn) && policy.FortifyLatePotion(ai, combat, big) is { } fort)
                 await UsePotions(ai, combat, [fort], turn);

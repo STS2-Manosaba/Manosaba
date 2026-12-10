@@ -346,6 +346,12 @@ public sealed partial class AutopilotController : Node
                     await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
                     await Pause(StepDelayMs);
                 }
+                // judge the potions again on the state after this card (same rule as the simulator: potion_recheck)
+                if (policy["potion_recheck"] > 0 && policy["potion_smart"] > 0 && StillMyTurn(player, turn) && player.Potions.Any())
+                {
+                    await RelicRules.CraftPotions(player);
+                    await UsePotions(player, combat, policy.SmartPotions(player, combat, turn, big, AutopilotBrain.NeverUsePotions), turn);
+                }
             }
         }
 

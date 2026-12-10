@@ -229,7 +229,8 @@ sealed class Policy
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
         ["leader_end"] = (0, 0, 1),           // killing the last primary enemy also kills its minions (engine) -> combat ends in the kill math
         ["fop_order"] = (0, 0, 1),            // FutureOfPotions without Meruru: only play it after the block cards (no penalty)
-        ["confident_skip"] = (0, 0, 3),       // last 4 fights cost < confident_loss HP each: raise the pick threshold by this (free cantrips exempt)
+        ["potion_recheck"] = (0, 0, 1),       // judge the potions again after every card played (not only before the cards)
+        ["confident_skip"] = (0, 0, 3),      // last 4 fights cost < confident_loss HP each: raise the pick threshold by this (free cantrips exempt)
         ["confident_loss"] = (0.05, 0, 1),
         ["confident_thin"] = (0, 0, 1),       // ... also exempt small-deck cards (draw, exhaust others, cost <= 1 powers / exhaust cards)
         ["meruru_select"] = (0, 0, 2),       // Meruru PotionSelect: choose block / strength / heal by the situation and pairs to craft
