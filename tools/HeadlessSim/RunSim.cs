@@ -577,6 +577,10 @@ static partial class RunSim
             if (!CombatManager.Instance.IsInProgress || Wiped()) break;
             foreach (var q in party.Where(q => !q.Creature.IsDead && q.PlayerCombatState?.Phase == PlayerTurnPhase.Play))
             { LocalContext.NetId = q.NetId; PlayerCmd.EndTurn(q, canBackOut: false); }
+            // a teammate who died during this turn is not marked ready by the engine (only dead players at turn start are), so the turn never ends
+            if (Party != null)
+                foreach (var q in party.Where(q => q.Creature.IsDead && CombatManager.Instance.IsInProgress && !CombatManager.Instance.IsPlayerReadyToEndTurn(q)))
+                    try { CombatManager.Instance.SetReadyToEndTurn(q, canBackOut: false); } catch { }
             LocalContext.NetId = player.NetId;
         }
         async Task<int> PlayerTurn(Player player, Policy policy, bool pre = true, int maxCards = 40, HashSet<CardModel>? triedIn = null)

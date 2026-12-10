@@ -228,6 +228,7 @@ sealed class Policy
         ["enc_enrage_mult"] = (1, 0, 3),      // Enrage skill penalty scale
         ["mp_enrage"] = (0, 0, 1),            // Enrage (Test Subject): skill penalty x living players (the boss hits everyone)
         ["mp_boss_hp_mult"] = (1, 0.5, 3),    // multiplayer boss fights: multiply w_hp_taken
+        ["mp_damage_mult"] = (1, 0.5, 2),     // multiplayer: multiply w_damage (enemy HP scales with players, fights last longer)
         ["mp_block_mult"] = (1, 0.5, 2),      // multiplayer: multiply w_block
         ["mp_potion_ally"] = (0, 0, 1),       // multiplayer: heal / block potions that can target any player go to the teammate who needs them most
         ["mp_noop_skip"] = (0, 0, 1),         // multiplayer: skip ally cards that would do nothing (BorrowYourBody with no ally Strength)
@@ -382,6 +383,7 @@ sealed class Policy
         }
         if (boss) q.P["w_hp_taken"] = q.P["w_hp_taken"] * (1 + 0.3 * s);
         if (CardValues.Multiplayer && q.P.TryGetValue("mp_block_mult", out var bm)) q.P["w_block"] = q.P["w_block"] * bm;
+        if (CardValues.Multiplayer && q.P.TryGetValue("mp_damage_mult", out var dm)) q.P["w_damage"] = q.P["w_damage"] * dm;
         if (CardValues.Multiplayer && boss && q.P.TryGetValue("mp_boss_hp_mult", out var bh)) q.P["w_hp_taken"] = q.P["w_hp_taken"] * bh;
         return q;
     }
