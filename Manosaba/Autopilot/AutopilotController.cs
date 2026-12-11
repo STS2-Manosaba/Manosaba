@@ -290,6 +290,8 @@ public sealed partial class AutopilotController : Node
         bool boss = roomType == RoomType.Boss;
         bool big = boss || roomType == RoomType.Elite;
         var policy = Policy.Style(basePolicy, CardValues.Character, boss);
+        // multiplayer: heal / block (and, for Meruru, Strength) potions may go to a teammate, same as the sim and the AI teammate
+        PotionRules.AllyAware = player.RunState.Players.Count > 1 && policy["mp_potion_ally"] > 0;
 
         await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
         await Pause(StepDelayMs);
@@ -394,10 +396,12 @@ public sealed partial class AutopilotController : Node
             Creature? target = null;
             if (potion.TargetType == TargetType.AnyEnemy)
                 target = PotionRules.EnemyTarget(potion, player, combat);
-            else if (potion.TargetType is TargetType.AnyAlly or TargetType.Self or TargetType.AnyPlayer)
+            else if (potion.TargetType is TargetType.AnyAlly or TargetType.AnyPlayer)
+                target = PotionRules.AllyTarget(potion, player, combat) ?? player.Creature;
+            else if (potion.TargetType == TargetType.Self)
                 target = player.Creature;
             if (potion.TargetType == TargetType.AnyEnemy && target == null) continue;
-            LogDecision($"  potion {potion.GetType().Name}");
+            LogDecision($"  potion {potion.GetType().Name}{(target != null && target != player.Creature && target.Player != null ? $" -> teammate {target.Player.NetId}" : "")}");
             potion.EnqueueManualUse(target);
             await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
             await Pause(StepDelayMs);
