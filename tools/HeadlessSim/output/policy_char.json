@@ -15,7 +15,8 @@
  },
  "KurobeNanoka": {
   "target_illusion": 0,
-  "pick_threshold": 1.05
+  "pick_threshold": 1.05,
+  "enc_sand_race": 10
  },
  "SawatariCoco": {
   "target_illusion": 0
@@ -35,6 +36,11 @@
   "meruru_select": 1.0,
   "meruru_pot_free": 2.0,
   "meruru_v2": 1.0,
-  "pot_seq": 1.0
+  "pot_seq": 1.0,
+  "enc_sand_race": 10,
+  "meruru_make_room": 1.0
+ },
+ "HoshoMago": {
+  "enc_sand_race": 10
  }
 }

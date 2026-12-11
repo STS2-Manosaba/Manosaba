@@ -248,6 +248,8 @@ static partial class RunSim
                     if (run.CurrentRoom == room) run.PopCurrentRoom();
                 }
                 bool win = !player.Creature.IsDead && res.Errors == 0;
+                // replay: heal still held in potions (carried to the next fight), so keeping a heal is not scored as lost HP
+                LastLeftHeal = player.Potions.Sum(p => (int)Policy.PVar(p, "Heal"));
                 // --loss-depth: a loss scores 1 + enemy HP left (1..2), so fights the deck never wins still rank cards by damage dealt
                 return (encId, win, win ? 1.0 - (double)player.Creature.CurrentHp / max : LossDepth ? 1.0 + log.EnemyLeft : 1.0, log.Turns);
             }
@@ -353,6 +355,7 @@ static partial class RunSim
     public static string? AddRelic;
     /// <summary>replay 模式：開戰時的 HP／最大 HP 與藥水欄（null 表示不覆寫）。</summary>
     public static int? StartHp, StartMaxHp, StartSlots;
+    public static int LastLeftHeal;
     public static List<string>? StartPotions;
 
     public static PotionModel? FindPotion(string name) =>
@@ -644,7 +647,7 @@ static partial class RunSim
                 var pick = policy.ChooseCard(player, combat, turns, tried);
                 if (Trace && guard == 0)
                     Console.WriteLine($"    T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState!.Energy} incoming {Policy.IncomingDamage(player, combat)} " +
-                        $"enemies [{string.Join(", ", combat.Enemies.Where(e => e.IsAlive).Select(e => $"{e.Monster?.GetType().Name} {e.CurrentHp}+{e.Block} {string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))}"))}] " +
+                        $"enemies [{string.Join(", ", combat.Enemies.Where(e => e.IsAlive).Select(e => $"{e.Monster?.GetType().Name} {e.CurrentHp}+{e.Block} {string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))}{string.Concat(e.Powers.Where(x => x.GetType().Name == "SandpitPower").Select(x => $" sand{x.Amount}"))}"))}] " +
                         $"hand [{string.Join(", ", player.PlayerCombatState.Hand.Cards.Select(c => c.GetType().Name))}]");
                 if (tl != null && guard == 0)
                     tl.Add($"T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState!.Energy} in {Policy.IncomingDamage(player, combat)} " +
@@ -692,6 +695,8 @@ static partial class RunSim
                 await UsePotionList(player, combat, new List<PotionModel> { fort });
                 FortifyUses++;
             }
+            // craft first: two lesser halves made this turn (PotionSelect) are one stronger potion, not two weak ones
+            if (CombatManager.Instance.IsInProgress && player.Potions.Any() && policy["potion_last_stand"] > 0) await RelicRules.CraftPotions(player);
             if (CombatManager.Instance.IsInProgress && policy.LastStandPotions(player, combat, NeverUsePotions) is { Count: > 0 } last)
             {
                 await UsePotionList(player, combat, last);

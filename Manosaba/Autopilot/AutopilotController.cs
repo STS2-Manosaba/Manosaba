@@ -369,6 +369,8 @@ public sealed partial class AutopilotController : Node
         // 出牌後：Fortifier（格擋加倍）與瀕死全用（剩餘傷害仍致命就喝掉所有有效藥水），與模擬器同一套規則
         if (StillMyTurn(player, turn) && policy.FortifyLatePotion(player, combat, big) is { } fort)
             await UsePotions(player, combat, [fort], turn);
+        // craft first: two lesser halves made this turn (PotionSelect) are one stronger potion, not two weak ones
+        if (StillMyTurn(player, turn) && player.Potions.Any() && policy["potion_last_stand"] > 0) await RelicRules.CraftPotions(player);
         if (StillMyTurn(player, turn) && policy.LastStandPotions(player, combat, AutopilotBrain.NeverUsePotions) is { Count: > 0 } last)
             await UsePotions(player, combat, last, turn);
 

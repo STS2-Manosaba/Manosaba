@@ -153,6 +153,7 @@ public sealed partial class AiTeammateDriver : Node
             }
             if (StillTurn(ai, turn) && policy.FortifyLatePotion(ai, combat, big) is { } fort)
                 await UsePotions(ai, combat, [fort], turn);
+            if (StillTurn(ai, turn) && ai.Potions.Any() && policy["potion_last_stand"] > 0) await RelicRules.CraftPotions(ai);
             if (StillTurn(ai, turn) && policy.LastStandPotions(ai, combat, AutopilotBrain.NeverUsePotions) is { Count: > 0 } last)
                 await UsePotions(ai, combat, last, turn);
             if (StillTurn(ai, turn)) AiPeer.Enqueue(new EndPlayerTurnAction(ai, turn), ai.NetId);

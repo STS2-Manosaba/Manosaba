@@ -517,8 +517,10 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                 var floors = Opt("--floors")?.Split(',').Select(int.Parse).ToHashSet();
                 var acts = MegaCrit.Sts2.Core.Models.ActModel.GetDefaultList().ToList();
                 static List<string> Arr(JsonElement e, string k) => e.TryGetProperty(k, out var a) ? a.EnumerateArray().Select(x => x.GetString()!).ToList() : new();
-                foreach (var f in spec.EnumerateArray())
+                var specList = spec.EnumerateArray().ToList();
+                for (int fi = 0; fi < specList.Count; fi++)
                 {
+                    var f = specList[fi];
                     int floor = f.GetProperty("floor").GetInt32(), act = f.GetProperty("act").GetInt32();
                     if (floors != null && !floors.Contains(floor)) continue;
                     string ch = f.GetProperty("character").GetString()!, type = f.GetProperty("type").GetString()!;
@@ -544,16 +546,20 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                     RunSim.StartHp = f.GetProperty("hp").GetInt32(); RunSim.StartMaxHp = maxHp;
                     var missing = RunSim.StartPotions.Where(p => RunSim.FindPotion(p) == null).ToList();
                     int userEnd = f.TryGetProperty("hpEnd", out var he) ? he.GetInt32() : -1;
-                    var ends = new List<int>(); int wins = 0;
+                    var ends = new List<int>(); var effs = new List<int>(); int wins = 0;
+                    // effective HP: end HP + heal still held in potions (user: the next fight's starting potions)
+                    int userLeft = fi + 1 < specList.Count ? Arr(specList[fi + 1], "potions").Sum(pn => RunSim.FindPotion(pn) is { } pm ? (int)Policy.PVar(pm, "Heal") : 0) : 0;
+                    int userEff = userEnd < 0 ? -1 : Math.Min(maxHp, userEnd + userLeft);
                     for (int i = 0; i < runs; i++)
                     {
                         if (Policy.Trace) Console.WriteLine($"── F{floor} {encId} seed P{seedBase + i}");
                         var r = (await RunSim.Gauntlet(ch, $"P{seedBase + i}", policy, Array.Empty<string>(), new[] { encId }))[0];
                         if (r.win) wins++;
                         ends.Add(r.win ? (int)Math.Round((1 - r.hpLoss) * maxHp) : 0);
+                        effs.Add(r.win ? Math.Min(maxHp, ends[^1] + RunSim.LastLeftHeal) : 0);
                     }
                     ends.Sort();
-                    Console.WriteLine($"F{floor,2} {type,-7} {encId,-34} start {RunSim.StartHp}/{maxHp} you {userEnd,3} | bot win {wins}/{runs} avg {ends.Average():F1} med {ends[ends.Count / 2]} min {ends[0]}" +
+                    Console.WriteLine($"F{floor,2} {type,-7} {encId,-34} start {RunSim.StartHp}/{maxHp} you {userEnd,3} | bot win {wins}/{runs} avg {ends.Average():F1} med {ends[ends.Count / 2]} min {ends[0]} | eff you {userEff} bot {effs.Average():F1}" +
                                       (missing.Count > 0 ? $"  !unknown potions {string.Join(",", missing)}" : ""));
                 }
                 RunSim.SnapDeck = null; RunSim.SnapRelics = null; RunSim.StartPotions = null; RunSim.StartSlots = null; RunSim.StartHp = null; RunSim.StartMaxHp = null;

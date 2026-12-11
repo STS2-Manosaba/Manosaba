@@ -222,6 +222,7 @@ sealed class Policy
         ["mp_mend_below"] = (0.5, 0.2, 0.9),
         ["enc_sand3"] = (4, 0, 100),          // The Insatiable: value of FranticEscape when own Sandpit is 3
         ["enc_sand4"] = (0.5, 0, 100),        // ... when own Sandpit is 4
+        ["enc_sand_race_s4"] = (1, 0, 3),     //   ...multiplier at Sandpit 4+ (0: race only once Sandpit <= 3)
         ["enc_sand_race"] = (0, 0, 50),       // The Insatiable: extra FranticEscape value when the boss will outlast own Sandpit at the current damage rate
         ["sloth_rule"] = (0, 0, 1),           // Sloth (Knowledge Demon): only plan as many cards as the turn still allows
         ["doom_rule"] = (0, 0, 1),            // Doom on players: lethal HP = HP - Doom; skip AllyDoom cards that would doom a player
@@ -239,6 +240,18 @@ sealed class Policy
         ["pot_seq"] = (0, 0, 1),              // potions one at a time (craft and judge again after each); non-heals first so Catalyst procs feed the heals
         ["meruru_v2"] = (0, 0, 1),            // Meruru (replay of user fights 12/11): craft Flex first, keep Catalyst for crafting, PotionSelect leans Strength in big fights
         ["meruru_pot_free"] = (0, 0, 2),      // Meruru: use potions by value in normal fights too; drink heals that fit
+        ["meruru_stall"] = (0, 0, 1),         // Meruru with a potion engine: keep the last harmless enemy alive and heal up (user play 12/12)
+        ["stall_margin"] = (3, 0, 30),        // ... stall only while HP is more than this below max
+        ["stall_max_in"] = (12, 0, 60),       // ... and the enemy's attack this turn is at most this
+        ["stall_turns"] = (8, 1, 30),         // ... for at most this many turns
+        ["ps_as_block"] = (0, 0, 2),          // Meruru PotionSelect counted as block in the turn plan while hits get through (needs potion_recheck)
+        ["select_heal"] = (0, 0, 5),         // Meruru PotionSelect: heal option bonus at 20+ missing HP (scaled below)
+        ["meruru_make_room"] = (0, 0, 1),    // Meruru engine: drink loose potions so the engine's next potions fit
+        ["engine_first"] = (0, 0, 3),        // pick bonus: first potion engine power (PotionFactory / AutomatedPotionMix)
+        ["engine_dup"] = (0, 0, 3),           // pick penalty per engine power already in the deck (max 2)
+        ["meruru_heal_hold"] = (0, 0, 1),     // Meruru, no engine, cauldron: keep normal heals for a Catalyst upgrade / fight end / danger
+        ["heal_hold_unmet"] = (0.2, 0, 1),    //   ...unless unblocked damage this turn >= this share of HP
+        ["meruru_heal_any"] = (0, 0, 1),      // Meruru with a potion engine: drink heal potions whenever HP is missing (keep slots open)
         ["skittish_rule"] = (0, 0, 1),        // Phantasmal Gardener Skittish: later attack cards in the turn meet its Block
         ["suck_rule"] = (0, 0, 3),            // Fossil Stalker Suck: unblocked hits give it Strength -> cost of letting damage through
         ["meruru_mp"] = (0, 0, 1),            // also apply meruru_select / meruru_v2 / meruru_pot_free / pot_seq in multiplayer (MP A/B 12/11: wins 16->12, kept solo-only)
@@ -388,6 +401,46 @@ sealed class Policy
 
     /// <summary>各角色的參數覆寫（policy_char.json：角色 → 參數 → 值），由各角色分別調參得到。</summary>
     public static Dictionary<string, Dictionary<string, double>>? CharOverrides;
+
+    sealed class StallState { public int Turn = -1, StartTurn = -1, LastHp = -1; public bool Active, Aborted; }
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ICombatState, StallState> StallStates = new();
+    static readonly HashSet<string> NoStallPowers = new() { "EscapeArtistPower", "ThieveryPower", "SandpitPower", "RitualPower", "DemonFormPower", "HeistPower", "SurprisePower" };
+
+    /// <summary>
+    /// meruru_stall (user play 12/12): Meruru with a potion engine power, one enemy left that hits for little and does not
+    /// scale -> do not kill it yet; block and drink potions until HP is near full, then finish it. Ends when HP stops rising,
+    /// after stall_turns turns, or once the enemy hits harder.
+    /// </summary>
+    public bool Stalling(Player player, ICombatState combat, int turn)
+    {
+        if (this["meruru_stall"] <= 0 || !MeruruOn(player) || player.Character?.GetType().Name != "HikamiMeruru") return false;
+        var st = StallStates.GetOrCreateValue(combat);
+        if (st.Turn == turn) return st.Active;
+        st.Turn = turn;
+        var c = player.Creature;
+        var alive = combat.Enemies.Where(e => e.IsAlive).ToList();
+        int incoming = IncomingDamage(player, combat);
+        bool engine = c.Powers.Any(pw => pw.GetType().Name is "PotionFactoryPower" or "AutomatedPotionMixPower");
+        // user: "when the minions are down to one" - fights that started with several enemies, not a lone boss / elite in a quiet turn
+        int startEnemies = 0;
+        try { startEnemies = combat.Encounter?.MonstersWithSlots.Count ?? 0; } catch { }
+        bool ok = !st.Aborted && engine && alive.Count == 1 && Math.Max(startEnemies, combat.Enemies.Count) >= 2
+                  && combat.Encounter?.RoomType != MegaCrit.Sts2.Core.Rooms.RoomType.Boss
+                  && c.CurrentHp < c.MaxHp - this["stall_margin"]
+                  && incoming <= this["stall_max_in"] && Growth(alive[0]).growth <= 0
+                  && !alive[0].Powers.Any(pw => NoStallPowers.Contains(pw.GetType().Name))
+                  && !combat.Enemies.Any(e => e.Powers.Any(pw => pw.GetType().Name == "SandpitPower"));
+        if (ok && st.Active)
+        {
+            // losing ground or too long: stop for the rest of the fight
+            if (c.CurrentHp < st.LastHp - 2 || turn - st.StartTurn >= this["stall_turns"]) { st.Aborted = true; ok = false; }
+        }
+        if (ok && !st.Active) st.StartTurn = turn;
+        st.Active = ok;
+        st.LastHp = c.CurrentHp;
+        if (Trace && ok) Console.WriteLine($"      [stall] T{turn} HP {c.CurrentHp}/{c.MaxHp} enemy {alive[0].Monster?.GetType().Name} {alive[0].CurrentHp} incoming {incoming}");
+        return ok;
+    }
 
     /// <summary>Meruru potion rules (and pot_seq) run solo only unless meruru_mp is on.</summary>
     public bool MeruruOn(Player p) => p.RunState.Players.Count <= 1 || this["meruru_mp"] > 0;
@@ -1446,7 +1499,11 @@ sealed class Policy
                     && k.EnergyCost.GetResolved() <= leftE && k.CanPlay(out _, out _)).Sum(k => Hits(k));
                 double asBlock = this["w_block"] * Math.Min(unmetPs, 5 * rep) / 10.0;
                 double asStr = this["w_damage"] * 2 * rep * psHits / 10.0;
-                other += this["potion_select"] * Math.Max(asBlock, Math.Max(asStr, this["w_heal"] * 2 * rep));
+                // ps_as_block (user F9: PotionSelect -> two lesser Block -> craft -> drink, so the Stalker's hits are blocked):
+                // while hits get through, its lesser Block potions enter the plan as real block (drunk after the card by
+                // potion_recheck), so incoming damage and per-hit penalties (Suck, ...) see them
+                if (this["ps_as_block"] > 0 && unmetPs > 0 && this["potion_recheck"] > 0) block += this["ps_as_block"] * 5 * rep;
+                else other += this["potion_select"] * Math.Max(asBlock, Math.Max(asStr, this["w_heal"] * 2 * rep));
             }
             // 戀人（Mago）：之後打這名敵人的傷害 × 層數% 回血 → 估本回合手上攻擊傷害 × 剩餘回合（上限 4），不超過已損失生命
             if (this["lovers_rule"] > 0 && c.GetType().Name == "TheLovers")
@@ -1777,6 +1834,8 @@ sealed class Policy
             }
         }
         LastPlanValue = double.NaN;
+        // stall (user play 12/12): with a potion engine and one harmless enemy left, keep it alive and heal up first
+        if (Stalling(player, combat, turn)) cands = cands.Where(k => k.Single + k.Aoe <= 0).ToList();
         if (cands.Count == 0) return null;
         if (cands.Count > 12) cands = cands.OrderByDescending(k => k.Other + k.Single / 10 + k.Aoe / 10 + k.Block / 10).Take(12).ToList();
 
@@ -2291,6 +2350,12 @@ sealed class Policy
                 q += this["w_tarot_collect"] * (0.5 + owned.Count / 21.0);
         }   // 可可：補齊同系列套裝的部位（也影響拿不拿）   // 只影響「選哪張」，不影響「拿不拿」（門檻判斷傳 synergy: false）
 
+        // potion engine powers (user 12/12): the first one matters a lot, after it the slots already overflow
+        if ((this["engine_dup"] > 0 || this["engine_first"] > 0) && c.GetType().Name is "PotionFactory" or "AutomatedPotionMix")
+        {
+            int have = deck.Count(k => k.GetType().Name is "PotionFactory" or "AutomatedPotionMix");
+            q += have == 0 ? this["engine_first"] : -this["engine_dup"] * Math.Min(have, 2);
+        }
         q += this["w_boss_prep"] * EncounterRules.BossPick(c, player);
         // 本幕王適性（資料驅動，boss_fit.json）：這張卡打本幕王的表現比它平均表現好多少；王已擊敗則不加
         if (this["w_boss_fit"] > 0 && BossFit != null && player != null
@@ -2311,7 +2376,7 @@ sealed class Policy
     }
 
     /// <summary>本回合要用幾瓶藥水：危險或大戰第一回合全用；藥水欄滿了用一瓶（避免新藥水浪費）。</summary>
-    static double PVar(PotionModel p, string key) =>
+    internal static double PVar(PotionModel p, string key) =>
         p.DynamicVars.TryGetValue(key, out var v) ? (double)v.BaseValue : 0;
 
     /// <summary>
@@ -2333,7 +2398,19 @@ sealed class Policy
         if (pots.Count == 0) return res;
         var c = player.Creature;
         int unmet = Math.Max(0, IncomingDamage(player, combat) - c.Block);
-        if (unmet >= this["potion_danger"] * c.CurrentHp) return pots;   // 瀕死：全部用掉
+        if (unmet >= this["potion_danger"] * c.CurrentHp)                 // 瀕死：全部用掉
+        {
+            // Meruru hold: a normal heal is not needed to survive a non-lethal hit - keep it for its Catalyst upgrade;
+            // drink the rest first so the cauldron may give that Catalyst
+            if (this["meruru_heal_hold"] > 0 && unmet < c.CurrentHp && this["meruru_v2"] > 0 && MeruruOn(player)
+                && player.Character?.GetType().Name == "HikamiMeruru" && player.Relics.Any(r => r.GetType().Name == "WitchesCauldron")
+                && !(this["meruru_pot_free"] >= 2 && player.Deck.Cards.Any(k => k.GetType().Name is "PotionFactory" or "AutomatedPotionMix")))
+            {
+                var keep = pots.Where(p => PVar(p, "Heal") <= 0 || p.GetType().Name.StartsWith("Greater")).ToList();
+                return keep.OrderBy(p => PVar(p, "Heal") > 0 ? 1 : 0).ToList();
+            }
+            return pots;
+        }
 
         var hand = player.PlayerCombatState?.Hand.Cards.ToList() ?? new();
         var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
@@ -2354,7 +2431,13 @@ sealed class Policy
                          && c.CurrentHp >= this["elite_pot_save"] * c.MaxHp;
         bool merV2 = this["meruru_v2"] > 0 && MeruruOn(player) && player.Character?.GetType().Name == "HikamiMeruru";
         if (player.Character?.GetType().Name == "HikamiMeruru") RelicRules.CraftByValue = merV2;   // only the crafting player sets it (multiplayer)
+        bool stall = Stalling(player, combat, turn);
+        bool healAny = this["meruru_heal_any"] > 0 && engineFree;
+        bool holdHeal = this["meruru_heal_hold"] > 0 && merV2 && !engineFree && player.Relics.Any(r => r.GetType().Name == "WitchesCauldron");
 
+        // a potion that is not a crafting part (Catalyst, lesser halves) nor an upgraded one worth saving
+        static bool Loose(PotionModel p) => p.GetType().Name is var n && n != "Catalyst" && n != "Tredecim"
+                                            && !n.StartsWith("Lesser") && !n.StartsWith("Greater");
         double Value(PotionModel p)
         {
             string n = p.GetType().Name;
@@ -2378,7 +2461,14 @@ sealed class Policy
                 return tMiss >= heal * 0.8 && (t.CurrentHp < this["potion_heal_below"] * t.MaxHp || tUnmet >= t.CurrentHp) ? 1 + heal / 10.0 : 0;
             }
             if (block > 0) return unmet > 0 && unmet >= this["potion_block_leak"] * block ? 1 + Math.Min(unmet, block) / 10.0 : 0;
+            // user 12/12: with the engine running, heals are not kept - drink them whenever HP is missing, or to open a slot
+            if (heal > 0 && (stall || healAny)) return missing > 0 || player.MaxPotionCount - player.Potions.Count() <= 1 ? 1 + heal / 10.0 : 0;
+            if (stall && dmg > 0) return 0;   // keep the last enemy alive while healing up
             if (heal > 0 && engineFree) return missing >= heal ? 1 + heal / 10.0 : 0;   // potion engine: overflowing heals free a slot
+            // no engine yet: a normal heal is worth 2x once a Catalyst upgrades it (cauldron) - keep it until the fight's end,
+            // danger (checked above) or a full rack (user F6: Clarity first for the Catalyst, then Greater PainKiller)
+            if (heal > 0 && holdHeal && !n.StartsWith("Greater") && !finishing && player.HasOpenPotionSlots
+                && unmet < this["heal_hold_unmet"] * c.CurrentHp) return 0;
             if (heal > 0) return missing >= heal * 0.8 && (c.CurrentHp < this["potion_heal_below"] * c.MaxHp || finishing) ? 1 + heal / 10.0 : 0;
             if (str > 0) return atkHits * str >= 8 ? 1 + atkHits * str / 10.0 : 0;
             if (dmg > 0) return bigFight && !eliteSave || enemies.Any(e => e.CurrentHp + e.Block <= dmg) ? 1 + dmg / 10.0 : 0;
@@ -2398,6 +2488,16 @@ sealed class Policy
             foreach (var q in pots)
                 if (PotionRules.AllyTarget(q, player, combat) is { } at && at != c
                     && Math.Max(0, IncomingDamage(at.Player!, combat) - at.Block) >= at.CurrentHp && Value(q) > 0) res.Add(q);
+        }
+        // user 12/12: with the engine running, reward potions that are hard to pair (Vulnerable, Weak, Energy, Beetle...) are
+        // used freely to make room - drink as many as the engine will make before the next turn (AutomatedPotionMix at this
+        // turn's end, PotionFactory at the next start) minus the open slots, best-fitting first
+        if (this["meruru_make_room"] > 0 && merV2)
+        {
+            int make = c.Powers.Where(pw => pw.GetType().Name is "PotionFactoryPower" or "AutomatedPotionMixPower").Sum(pw => (int)pw.Amount);
+            int need = make - (player.MaxPotionCount - player.Potions.Count()) - res.Count;
+            if (need > 0)
+                foreach (var p in pots.Where(p => !res.Contains(p) && Loose(p)).OrderByDescending(Value).Take(need)) res.Add(p);
         }
         if (!player.HasOpenPotionSlots && res.Count == 0)               // 欄位滿：用當下價值最高的一瓶，避免新藥水浪費
             res.Add(pots.OrderByDescending(Value).First());
@@ -2510,6 +2610,7 @@ sealed class BotSelector : ICardSelector
             int missingM = me.MaxHp - me.CurrentHp;
             double lowM = me.CurrentHp < 0.5 * me.MaxHp ? 1.5 : 0.5;
             int Have(string potion) => Player.Potions.Count(p => p.GetType().Name == potion);
+            bool engineM = Player.Deck.Cards.Any(k => k.GetType().Name is "PotionFactory" or "AutomatedPotionMix");
             double ScoreM(CardModel c)
             {
                 string nm = c.GetType().Name;
@@ -2517,7 +2618,10 @@ sealed class BotSelector : ICardSelector
                 if (nm.Contains("Flex")) return 0.2 * hitsM + 0.8 + (Have("LesserFlexPotion") % 2 == 1 ? 1.0 : 0)
                     + (Policy["meruru_v2"] > 0 ? (csM.Encounter?.RoomType is MegaCrit.Sts2.Core.Rooms.RoomType.Elite or MegaCrit.Sts2.Core.Rooms.RoomType.Boss ? 0.8 : 0)
                                                  + (Have("Catalyst") > 0 || Have("FlexPotion") > 0 ? 0.4 : 0) : 0);
-                return 0.25 * Math.Min(2, missingM) * lowM + (Have("LesserPainKillerPotion") % 2 == 1 ? 0.3 : 0);
+                // select_heal (user 12/12: heals picked whenever HP is missing): a lesser heal pairs into PainKiller and then
+                // Greater PainKiller (12), so its worth grows with the HP that is missing, not with its own 2 HP
+                return 0.25 * Math.Min(2, missingM) * lowM + (Have("LesserPainKillerPotion") % 2 == 1 ? 0.3 : 0)
+                       + (unmetM == 0 && engineM ? Policy["select_heal"] * Math.Min(1.0, missingM / 20.0) : 0);   // block first while hits get through
             }
             var bestM = list.OrderByDescending(ScoreM).First();
             if (Policy.Trace) Console.WriteLine($"      [select] meruru [{string.Join(", ", list.Select(c => $"{c.GetType().Name.Replace("PotionSelect", "").Replace("PotionToken", "")} {ScoreM(c):F2}"))}]");

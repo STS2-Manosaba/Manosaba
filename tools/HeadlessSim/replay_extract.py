@@ -9,9 +9,13 @@ def items(s):
     s = s.strip()
     return [] if not s else [x.strip() for x in s.split(",")]
 
-fights, cur = [], None
+fights, cur, maxPots = [], None, 0
+potsAny = re.compile(r"potions \[([^\]]*)\]")
 start = re.compile(r"fight start \((\w+)\) (\w+) A(\d+) act (\d+) floor (\d+) HP (\d+)/(\d+) .*enemies \[(.*)\]")
 for ln in lines:
+    # Old logs have no slots line: estimate slots as the most potions held so far in this run.
+    for pm in potsAny.finditer(ln):
+        maxPots = max(maxPots, len(items(pm[1])))
     m = start.search(ln)
     if m:
         cur = dict(type=m[1], character=m[2], asc=int(m[3]), act=int(m[4]), floor=int(m[5]),
@@ -29,6 +33,11 @@ for ln in lines:
         cur["relicState"] = dict(x.split("|", 1) for x in items(e[3]) if "|" in x)
     elif (f := re.search(r"fight done \((\w+)\) HP (\d+) -> (\d+)", ln)):
         cur["hpEnd"] = int(f[3])
+        cur.setdefault("slots", max(maxPots, len(cur.get("potions", [])), 3))
+        cur["slotsEstimated"] = "encounter" not in cur
+        # The estimate already counts the Photo slot bonus; mark it applied so combat start does not add it again.
+        if cur["slotsEstimated"] and "PhotoOfTheGreatWitch" in cur.get("relics", []):
+            cur["relicState"] = {"PhotoOfTheGreatWitch": "AppliedPotionSlotBonus=1"}
         cur = None
 
 fights = [f for f in fights if "deck" in f]

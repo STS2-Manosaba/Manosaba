@@ -46,7 +46,7 @@ static class EncounterRules
                 int done = Math.Max(0, combat.RoundNumber - 1);
                 double dps = done > 0 ? Math.Max(1.0, (boss.MaxHp - boss.CurrentHp) / (double)done) : boss.MaxHp / 10.0;
                 double toKill = boss.CurrentHp / dps;
-                if (toKill > sand - 1) v += p["enc_sand_race"] * (sand <= 3 ? 3 : 1);
+                if (toKill > sand - 1) v += p["enc_sand_race"] * (sand <= 3 ? 3 : sand == 4 ? p["enc_sand_race_s4"] : 0);   // Sandpit 5+: no hurry
             }
         }
         // Test Subject（Enrage）：每打一張技能，敵人 +N 力量（之後每段攻擊都更痛，估 3 回合）
