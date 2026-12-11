@@ -648,7 +648,7 @@ static partial class RunSim
                 if (Trace && guard == 0)
                     Console.WriteLine($"    T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState!.Energy} incoming {Policy.IncomingDamage(player, combat)} " +
                         $"enemies [{string.Join(", ", combat.Enemies.Where(e => e.IsAlive).Select(e => $"{e.Monster?.GetType().Name} {e.CurrentHp}+{e.Block} {string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))}{string.Concat(e.Powers.Where(x => x.GetType().Name == "SandpitPower").Select(x => $" sand{x.Amount}"))}"))}] " +
-                        $"hand [{string.Join(", ", player.PlayerCombatState.Hand.Cards.Select(c => c.GetType().Name))}]");
+                        $"hand [{string.Join(", ", player.PlayerCombatState.Hand.Cards.Select(c => c.GetType().Name))}] pots [{string.Join(", ", player.Potions.Select(pt => pt.GetType().Name))}]");
                 if (tl != null && guard == 0)
                     tl.Add($"T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState!.Energy} in {Policy.IncomingDamage(player, combat)} " +
                         $"| {string.Join(", ", combat.Enemies.Where(e => e.IsAlive).Select(e => $"{e.Monster?.GetType().Name} {e.CurrentHp}+{e.Block} {string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))} [{string.Join(",", e.Powers.Select(pw => pw.GetType().Name.Replace("Power", "") + pw.Amount))}]"))} " +

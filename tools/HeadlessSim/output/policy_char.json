@@ -41,7 +41,12 @@
   "meruru_make_room": 1.0,
   "potion_recheck": 1.0,
   "ps_as_block": 1.0,
-  "engine_first": 1.0
+  "engine_first": 1.0,
+  "firewood_rule": 0.5,
+  "keep_catalyst": 1,
+  "meruru_hall_block": 1,
+  "ps_store": 1,
+  "potion_judge": 0.5
  },
  "HoshoMago": {
   "enc_sand_race": 10

@@ -210,6 +210,9 @@ static class RelicRules
     public static bool BestRecipe = true;
     /// <summary>Policy meruru_v2: choose among craftable recipes by result kind (Strength first), set by Policy.SmartPotions.</summary>
     public static bool CraftByValue;
+    /// <summary>Policy craft_split: keep a lesser Block pair apart while the hit now is small (set by Policy.SmartPotions).</summary>
+    public static bool CraftSplit;
+    public static int CraftSplitNeed = 7;
 
     static object? BestCraftable(Player player)
     {
@@ -221,6 +224,12 @@ static class RelicRules
             var can = r.GetType().GetMethod("CanCraft");
             if (can == null || can.Invoke(r, new object[] { player.PotionSlots }) is not true) continue;
             string res = (r.GetType().GetProperty("ResultPotionType")?.GetValue(r))?.GetType().Name ?? "";
+            // craft_split (user 12/12): two lesser Blocks make 12, better than 5+5 - unless only ~6 is needed now: then one 5
+            // is drunk and the other kept, instead of spending 12 on 6
+            if (CraftSplit && res == "BlockPotion" && player.Creature.CombatState is { } cs
+                && player.Potions.Count(p => p.GetType().Name == "LesserBlockPotion") >= 2
+                && Math.Max(0, Policy.IncomingDamage(player, cs) - player.Creature.Block) is var need && need > 0 && need <= CraftSplitNeed)
+                continue;
             int tier = res.StartsWith("Greater") ? 2 : res is "VitalPotion" or "Tredecim" ? 3 : res.StartsWith("Lesser") ? 0 : 1;
             if (CraftByValue)
             {   // user play: Catalyst goes to Strength first (permanent), heal last unless low; Tredecim only when no greater is craftable

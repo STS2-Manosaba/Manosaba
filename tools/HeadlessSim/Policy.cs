@@ -244,7 +244,15 @@ sealed class Policy
         ["stall_margin"] = (3, 0, 30),        // ... stall only while HP is more than this below max
         ["stall_max_in"] = (12, 0, 60),       // ... and the enemy's attack this turn is at most this
         ["stall_turns"] = (8, 1, 30),         // ... for at most this many turns
-        ["mahou_stall"] = (0, 0, 1),          // keep a weak last enemy alive to reach Majoka 100 while the deck has no Mahou card
+        ["meruru_hall_block"] = (0, 0, 1),    // Meruru: block potions drunk in hallway fights when hits leak (not only in danger)
+        ["craft_split"] = (0, 0, 1),          // Meruru: lesser Block pair not crafted while the hit now is small (drink one 5, keep one)
+        ["craft_split_need"] = (7, 1, 12),    // "small": unblocked damage now <= this
+        ["ps_store"] = (0, 0, 2),            // PotionSelect on a turn without hits: worth its stored block potions
+        ["potion_judge"] = (0, 0, 1),        // danger / last stand: drink by HP saved this turn, only as many as needed (not all)
+        ["keep_catalyst"] = (0, 0, 1),       // never drink a Catalyst while holding the cauldron (crafting part)
+        ["firewood_rule"] = (0, 0, 3),       // Meruru AddFirewood valued by the Catalyst chance it adds this fight (not deck quality)
+        ["w_catalyst"] = (0.8, 0, 5),         //   ...value of one Catalyst (normal -> greater potion)
+        ["mahou_stall"] = (0, 0, 1),         // keep a weak last enemy alive to reach Majoka 100 while the deck has no Mahou card
         ["mahou_stall_turns"] = (6, 1, 20),   //   ...only when the deck's Majoka gets there within this many turns
         ["mahou_stall_hp"] = (12, 0, 60),     //   ...give up after losing this much HP while stalling
         ["mahou_chase"] = (0, 0, 10),        // in combat: value of Majoka toward 100 while the deck has no Mahou card (x share of 100)
@@ -515,6 +523,8 @@ sealed class Policy
 
     /// <summary>決策細節輸出到主控台（模擬器以 SIM_TRACE=1 開啟）。</summary>
     public static bool Trace = Environment.GetEnvironmentVariable("SIM_TRACE") == "1";
+    /// <summary>Per-turn candidate values (SIM_TRACE_CANDS=1): damage / block / other of each card the plan may play.</summary>
+    static readonly bool TraceCands = Environment.GetEnvironmentVariable("SIM_TRACE_CANDS") == "1";
 
     /// <summary>
     /// 只打一次（模擬器 search 0／遊戲內自動戰鬥）時套用的角色打法偏向，取自 search 5 各打法勝出比例明顯偏高的角色：
@@ -1377,8 +1387,75 @@ sealed class Policy
     {
         if (this["potion_last_stand"] <= 0 || player.Creature.IsDead || !player.Potions.Any()
             || IncomingDamage(player, combat) - player.Creature.Block < player.Creature.CurrentHp) return new();
-        return player.Potions.Where(pt => !never.Contains(pt.GetType().Name) && PotionRules.Effective(pt, player, combat)).ToList();
+        var pots = player.Potions.Where(pt => !never.Contains(pt.GetType().Name) && PotionRules.Effective(pt, player, combat)
+                                          && !(pt.GetType().Name == "Catalyst" && KeepCatalyst(player))).ToList();
+        if (this["potion_judge"] <= 0) return pots;
+        // potion_judge: after the cards only potions that change this enemy turn count (block, heal, Weak, killing an
+        // attacker), best first, and only as many as it takes to live; energy / draw / Strength do nothing now
+        var c = player.Creature;
+        int unmet = IncomingDamage(player, combat) - c.Block, missing = c.MaxHp - c.CurrentHp;
+        double left = unmet, hp = c.CurrentHp;
+        var res = new List<PotionModel>();
+        foreach (var p in pots.OrderByDescending(p => SaveNow(p, player, combat, unmet) + Math.Min(missing, PVar(p, "Heal"))))
+        {
+            if (left < hp) break;
+            double s = SaveNow(p, player, combat, unmet), h = Math.Min(missing, PVar(p, "Heal"));
+            if (s <= 0 && h <= 0) continue;
+            res.Add(p); left -= s; hp += h; missing -= (int)h;
+        }
+        return res;
     }
+
+    /// <summary>potion_judge: HP a potion saves from the damage coming this turn (0 = nothing against it; heals counted apart).</summary>
+    public double SaveNow(PotionModel p, Player player, ICombatState combat, int unmet)
+    {
+        string n = p.GetType().Name;
+        if (unmet <= 0) return 0;
+        if (n.Contains("Ghost") || PVar(p, "IntangiblePower") > 0) return unmet;
+        double block = PVar(p, "Block");
+        if (block > 0) return Math.Min(unmet, block);
+        if (PotionRules.AllyTarget(p, player, combat) is { } at && at != player.Creature) return 0;
+        if (n is "WeakPotion" or "GreaterWeakPotion" or "ShacklingPotion" or "BeetleJuice" or "GreaterBeetleJuice" or "PotionOfBinding")
+            return 0.25 * combat.Enemies.Where(e => e.IsAlive).Select(e => ThreatOf(e, player)).DefaultIfEmpty(0).Max();
+        double dmg = PVar(p, "Damage");
+        if (dmg > 0)
+        {
+            var alive = combat.Enemies.Where(e => e.IsAlive).ToList();
+            if (p.TargetType == TargetType.AllEnemies) return alive.Where(e => e.CurrentHp + e.Block <= dmg).Sum(e => ThreatOf(e, player));
+            return PotionRules.EnemyTarget(p, player, combat) is { } t && t.CurrentHp + t.Block <= dmg ? ThreatOf(t, player) : 0;
+        }
+        return 0;
+    }
+
+    /// <summary>potion_judge: potions that help only through the cards still to play (energy, draw, Strength with attacks, Dexterity with block cards).</summary>
+    bool Enabler(PotionModel p, Player player)
+    {
+        var hand = player.PlayerCombatState?.Hand.Cards.ToList() ?? new();
+        if (PVar(p, "StrengthPower") + PVar(p, "Strength") > 0 || p.GetType().Name.Contains("Flex")) return hand.Any(k => k.Type == CardType.Attack);
+        if (PVar(p, "DexterityPower") + PVar(p, "Dexterity") > 0) return hand.Any(k => Var(k, "Block") > 0);
+        return PVar(p, "Energy") > 0 || PVar(p, "Cards") > 0 || PVar(p, "Draw") > 0
+               || p.GetType().Name is "SwiftPotion" or "SneckoOil" or "Clarity" or "GamblersBrew" or "DropletOfPrecognition" or "LiquidMemories"
+                   or "EnergyPotion" or "GreaterEnergyPotion" or "TouchOfInsanity" or "BlessingOfTheForge" or "Ashwater";
+    }
+
+    /// <summary>Block the hand can still give this turn: block cards, cheapest per block first, within the energy.</summary>
+    double HandBlockEstimate(Player player)
+    {
+        var pcs = player.PlayerCombatState; if (pcs == null) return 0;
+        int e = pcs.Energy; double blk = 0;
+        foreach (var k in pcs.Hand.Cards.Where(k => Var(k, "Block") > 0 && k.CanPlay(out _, out _) && !k.EnergyCost.CostsX)
+                     .OrderByDescending(k => Var(k, "Block") / Math.Max(0.5, k.EnergyCost.GetResolved())))
+        {
+            int cost = Math.Max(0, k.EnergyCost.GetResolved());
+            if (cost > e) continue;
+            e -= cost; blk += Var(k, "Block");
+        }
+        return blk;
+    }
+
+    /// <summary>keep_catalyst: with the cauldron, Catalysts are crafting parts only (drinking one wastes it).</summary>
+    public bool KeepCatalyst(Player player) =>
+        this["keep_catalyst"] > 0 && player.Relics.Any(r => r.GetType().Name == "WitchesCauldron");
 
     /// <summary>Energy potions judged the same way: turn plan with the potion's energy minus without (NaN when not evaluable).</summary>
     public double EnergyPotionGain(Player player, ICombatState combat, int turn, int energy)
@@ -1550,6 +1627,14 @@ sealed class Policy
                 // while hits get through, its lesser Block potions enter the plan as real block (drunk after the card by
                 // potion_recheck), so incoming damage and per-hit penalties (Suck, ...) see them
                 if (this["ps_as_block"] > 0 && unmetPs > 0 && this["potion_recheck"] > 0) block += this["ps_as_block"] * 5 * rep;
+                // ps_store (F6 trace: a Buff turn spent on Defends, then 27 damage with no potion): on a turn without hits,
+                // the lesser potions are stored for the next attack (two lessers craft into one, so one slot holds a pair)
+                else if (this["ps_store"] > 0 && unmetPs == 0)
+                {
+                    int open = player.MaxPotionCount - player.Potions.Count();
+                    double kept = Math.Min(rep, open <= 0 ? 0 : open + 1);
+                    other += this["ps_store"] * this["w_block"] * 5 * kept / 10.0;
+                }
                 else other += this["potion_select"] * Math.Max(asBlock, Math.Max(asStr, this["w_heal"] * 2 * rep));
             }
             // 戀人（Mago）：之後打這名敵人的傷害 × 層數% 回血 → 估本回合手上攻擊傷害 × 剩餘回合（上限 4），不超過已損失生命
@@ -1876,6 +1961,18 @@ sealed class Policy
             // 下回合才給能量的牌（EnergyNextTurnPower）不能拿來付本回合的其他牌 → 保留原本的固定價值，不增加本回合預算
             bool nextTurnEnergy = this["next_energy"] > 0 && NextTurnEnergyCards.Contains(c.GetType().Name);
             if (this["energy_need"] > 0 && !x && !nextTurnEnergy && Var(c, "Energy") is var eg && eg > 0) { gain = eg; other -= this["w_energy"] * eg; }
+            // firewood_rule (user F3: the bot played AddFirewood over Strikes and took 7-11 turns on a 41 HP enemy): its worth is
+            // only the Catalyst chance it adds (+Firepower% per potion used this fight, reset each fight), not its deck quality
+            if (this["firewood_rule"] > 0 && c.GetType().Name == "AddFirewood"
+                && player.Relics.FirstOrDefault(r => r.GetType().Name == "WitchesCauldron") is { } cauldron)
+            {
+                int fire = (int)(cauldron.GetType().GetProperty("Firepower")?.GetValue(cauldron) ?? 20);
+                double potsAhead = player.Potions.Count(pt => pt.GetType().Name != "Catalyst")
+                    + 2 * pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Count(k => k.GetType().Name == "PotionSelect" && k != c)
+                    + 2 * player.Creature.Powers.Where(pw => pw.GetType().Name is "PotionFactoryPower" or "AutomatedPotionMixPower").Sum(pw => (double)pw.Amount);
+                double cat = this["w_catalyst"];
+                other = fire >= 100 ? cat : this["firewood_rule"] * Math.Min(1.0, Var(c, "Firepower") / 100.0) * potsAhead * cat;
+            }
             cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, aoe ? dmg : 0, block, other, tgt, prio, vuln, gain));
             // 被包圍：指定目標的牌另提供「打向另一側」的版本，讓組合評估能安排回合結束的朝向（同一張牌只會選一個版本）
             if (this["facing_rule"] > 0 && c.TargetType == TargetType.AnyEnemy && tgt != null && FacingSide(player) != 0 && Side(tgt) != 0)
@@ -1890,6 +1987,8 @@ sealed class Policy
         else if (MajokaStall(player, combat, turn))
             cands = cands.Where(k => k.Single + k.Aoe <= 0 || k.Card.TargetType == TargetType.Self || Var(k.Card, "MajokaPower") > 0).ToList();
         if (cands.Count == 0) return null;
+        if (TraceCands && tried.Count == 0)
+            Console.WriteLine("      [cands] " + string.Join(", ", cands.Select(k => $"{k.Card.GetType().Name} s{k.Single:F0} a{k.Aoe:F0} b{k.Block:F0} o{k.Other:F2}")));
         if (cands.Count > 12) cands = cands.OrderByDescending(k => k.Other + k.Single / 10 + k.Aoe / 10 + k.Block / 10).Take(12).ToList();
 
         double hpFrac = (double)player.Creature.CurrentHp / Math.Max(1, player.Creature.MaxHp);
@@ -2451,10 +2550,16 @@ sealed class Policy
         var pots = player.Potions.Where(p => !never.Contains(p.GetType().Name)).ToList();
         // 只考慮現在喝下去有實際效果的藥水（角色限定、當下無效、自動觸發的都排除）
         if (this["potion_effect"] > 0) pots = pots.Where(p => PotionRules.Effective(p, player, combat)).ToList();
+        // user 12/12: a Catalyst is never drunk - it is kept to craft (normal + Catalyst -> greater, 3 Catalysts -> Tredecim)
+        if (KeepCatalyst(player)) pots = pots.Where(p => p.GetType().Name != "Catalyst").ToList();
         if (pots.Count == 0) return res;
         var c = player.Creature;
         int unmet = Math.Max(0, IncomingDamage(player, combat) - c.Block);
-        if (unmet >= this["potion_danger"] * c.CurrentHp)                 // 瀕死：全部用掉
+        // potion_judge (user 12/12: judge the real effect, not drink everything): danger no longer dumps the rack - the normal
+        // rules run, then only what this hit needs is added (see the end of this method)
+        // potion_judge 0.5 = last stand only (danger keeps the old dump)
+        bool judgeDanger = this["potion_judge"] >= 1 && unmet >= this["potion_danger"] * c.CurrentHp;
+        if (!judgeDanger && unmet >= this["potion_danger"] * c.CurrentHp)                 // 瀕死：全部用掉
         {
             // Meruru hold: a normal heal is not needed to survive a non-lethal hit - keep it for its Catalyst upgrade;
             // drink the rest first so the cauldron may give that Catalyst
@@ -2486,7 +2591,12 @@ sealed class Policy
         bool eliteSave = this["elite_pot_save"] > 0 && combat.Encounter?.RoomType == MegaCrit.Sts2.Core.Rooms.RoomType.Elite
                          && c.CurrentHp >= this["elite_pot_save"] * c.MaxHp;
         bool merV2 = this["meruru_v2"] > 0 && MeruruOn(player) && player.Character?.GetType().Name == "HikamiMeruru";
-        if (player.Character?.GetType().Name == "HikamiMeruru") RelicRules.CraftByValue = merV2;   // only the crafting player sets it (multiplayer)
+        if (player.Character?.GetType().Name == "HikamiMeruru")
+        {   // only the crafting player sets these (multiplayer)
+            RelicRules.CraftByValue = merV2;
+            RelicRules.CraftSplit = merV2 && this["craft_split"] > 0;
+            RelicRules.CraftSplitNeed = (int)this["craft_split_need"];
+        }
         bool stall = Stalling(player, combat, turn);
         bool healAny = this["meruru_heal_any"] > 0 && engineFree;
         bool holdHeal = this["meruru_heal_hold"] > 0 && merV2 && !engineFree && player.Relics.Any(r => r.GetType().Name == "WitchesCauldron");
@@ -2533,11 +2643,17 @@ sealed class Policy
             return bigFight && turn == 1 && !eliteSave ? 1 : 0;           // 抽牌、能量、未知：沿用大戰第一回合
         }
         // 只需騰出一格（即將產生藥水）：用當下價值最高的一瓶
-        if (freeOne) return new List<PotionModel> { pots.OrderByDescending(Value).First() };
+        if (freeOne) return new List<PotionModel> { pots.OrderByDescending(Value).ThenBy(p => p.GetType().Name == "Catalyst" ? 2 : p.GetType().Name.StartsWith("Lesser") ? 1 : 0).First() };
         // 普通戰把藥水留給菁英／Boss：只在欄位滿（下方）或瀕死（上方）時用；大戰才依戰況逐瓶判斷
         if (bigFight || this["potion_hallway"] > 0 || engineFree)
         {
             foreach (var p in pots) if (Value(p) > 0) res.Add(p);
+        }
+        // meruru_hall_block (user F3-F9: block potions drunk in hallway fights whenever hits get through; PotionSelect makes
+        // more, and ps_as_block already planned them as block): block potions by the leak rule in normal fights too
+        else if (this["meruru_hall_block"] > 0 && merV2)
+        {
+            foreach (var p in pots) if (PVar(p, "Block") > 0 && Value(p) > 0) res.Add(p);
         }
         else if (PotionRules.AllyAware)                                   // 普通戰：隊友這回合會死才用
         {
@@ -2559,8 +2675,45 @@ sealed class Policy
         // the engine, heals are drunk as the fight is won (they are made again next fight), when the HP they give is missing
         if (this["meruru_heal_end"] > 0 && merV2 && !bigFight && !engineFree && finishing)
             foreach (var p in pots.Where(p => !res.Contains(p) && PVar(p, "Heal") > 0 && missing >= PVar(p, "Heal") * 0.8)) res.Add(p);
+        if (judgeDanger)
+        {
+            // the cards in hand block first; then potions by HP saved this turn (block, Weak on the big hitter, a kill of an
+            // attacker) until the hit is no longer dangerous; heals only when it is still lethal; energy / draw / Strength /
+            // Dexterity only when that is not enough (they work through the cards)
+            double thr = this["potion_danger"] * c.CurrentHp;
+            double left = unmet - HandBlockEstimate(player) - res.Sum(p => SaveNow(p, player, combat, unmet));
+            foreach (var p in pots.Where(p => !res.Contains(p)).OrderByDescending(p => SaveNow(p, player, combat, unmet)).ToList())
+            {
+                if (left < thr) break;
+                double s = SaveNow(p, player, combat, unmet);
+                if (s <= 0) break;
+                res.Add(p); left -= s;
+            }
+            double hp = c.CurrentHp + res.Sum(p => Math.Min(missing, PVar(p, "Heal")));
+            foreach (var p in pots.Where(p => !res.Contains(p) && PVar(p, "Heal") > 0).OrderByDescending(p => PVar(p, "Heal")).ToList())
+            {
+                if (left < hp) break;
+                res.Add(p); hp += Math.Min(missing, PVar(p, "Heal"));
+            }
+            if (left >= thr)
+                foreach (var p in pots.Where(p => !res.Contains(p) && SaveNow(p, player, combat, unmet) <= 0 && PVar(p, "Heal") <= 0
+                                                  && Enabler(p, player)).ToList())
+                    res.Add(p);
+        }
         if (!player.HasOpenPotionSlots && res.Count == 0)               // 欄位滿：用當下價值最高的一瓶，避免新藥水浪費
-            res.Add(pots.OrderByDescending(Value).First());
+            // ties: crafting parts last (a Catalyst or a lesser half was drunk for nothing in the F3 replay)
+            res.Add(pots.OrderByDescending(Value).ThenBy(p => p.GetType().Name == "Catalyst" ? 2 : p.GetType().Name.StartsWith("Lesser") ? 1 : 0).First());
+        // craft_split: block potions only as many as the hit needs (the recheck after a card drinks the whole list at once:
+        // three lesser Blocks went into a 7-damage hit) - the next one only while the rest still leaks by the leak rule
+        if (this["craft_split"] > 0 && merV2 && res.Count(p => PVar(p, "Block") > 0) > 1)
+        {
+            double leftB = unmet;
+            foreach (var p in res.Where(p => PVar(p, "Block") > 0).OrderByDescending(p => PVar(p, "Block") <= unmet ? PVar(p, "Block") : -PVar(p, "Block")).ToList())
+            {
+                if (leftB <= 0 || leftB < this["potion_block_leak"] * PVar(p, "Block")) res.Remove(p);
+                else leftB -= PVar(p, "Block");
+            }
+        }
         // pot_seq: the caller drinks only the first, then crafts and asks again -> heals last (a Catalyst from the cauldron
         // can still turn a normal heal into a greater one), otherwise by value
         if (PotSeq(player) && res.Count > 1)
