@@ -244,7 +244,12 @@ sealed class Policy
         ["stall_margin"] = (3, 0, 30),        // ... stall only while HP is more than this below max
         ["stall_max_in"] = (12, 0, 60),       // ... and the enemy's attack this turn is at most this
         ["stall_turns"] = (8, 1, 30),         // ... for at most this many turns
-        ["ps_as_block"] = (0, 0, 2),          // Meruru PotionSelect counted as block in the turn plan while hits get through (needs potion_recheck)
+        ["mahou_stall"] = (0, 0, 1),          // keep a weak last enemy alive to reach Majoka 100 while the deck has no Mahou card
+        ["mahou_stall_turns"] = (6, 1, 20),   //   ...only when the deck's Majoka gets there within this many turns
+        ["mahou_stall_hp"] = (12, 0, 60),     //   ...give up after losing this much HP while stalling
+        ["mahou_chase"] = (0, 0, 10),        // in combat: value of Majoka toward 100 while the deck has no Mahou card (x share of 100)
+        ["mahou_chase_pick"] = (0, 0, 3),     // card pick: per 20 Majoka a card gives, while the deck has no Mahou card
+        ["ps_as_block"] = (0, 0, 2),         // Meruru PotionSelect counted as block in the turn plan while hits get through (needs potion_recheck)
         ["select_heal"] = (0, 0, 5),         // Meruru PotionSelect: heal option bonus at 20+ missing HP (scaled below)
         ["meruru_make_room"] = (0, 0, 1),    // Meruru engine: drink loose potions so the engine's next potions fit
         ["engine_first"] = (0, 0, 3),        // pick bonus: first potion engine power (PotionFactory / AutomatedPotionMix)
@@ -439,6 +444,43 @@ sealed class Policy
         st.Active = ok;
         st.LastHp = c.CurrentHp;
         if (Trace && ok) Console.WriteLine($"      [stall] T{turn} HP {c.CurrentHp}/{c.MaxHp} enemy {alive[0].Monster?.GetType().Name} {alive[0].CurrentHp} incoming {incoming}");
+        return ok;
+    }
+
+    sealed class MkStallState { public int Turn = -1, StartTurn = -1, StartHp = -1; public bool Active, Aborted; }
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ICombatState, MkStallState> MkStallStates = new();
+
+    /// <summary>
+    /// mahou_stall (user's Meruru: Majoka 100 in one fight puts GrandHeal in the deck for good): while the deck has no Mahou
+    /// card, one weak non-scaling enemy is left (not a boss) and the deck's Majoka sources can reach 100 within mahou_stall_turns,
+    /// do not kill it; play Majoka cards and block. Stops at Majoka 100, after the turn limit, or once mahou_stall_hp HP is lost.
+    /// </summary>
+    public bool MajokaStall(Player player, ICombatState combat, int turn)
+    {
+        if (this["mahou_stall"] <= 0 || HasMahou(player) || player.RunState.Players.Count > 1) return false;
+        var st = MkStallStates.GetOrCreateValue(combat);
+        if (st.Turn == turn) return st.Active;
+        st.Turn = turn;
+        var c = player.Creature;
+        var pcs = player.PlayerCombatState;
+        int majoka = MajokaOf(player);
+        var alive = combat.Enemies.Where(e => e.IsAlive).ToList();
+        bool ok = !st.Aborted && pcs != null && majoka < 100 && alive.Count == 1
+                  && combat.Encounter?.RoomType != MegaCrit.Sts2.Core.Rooms.RoomType.Boss
+                  && IncomingDamage(player, combat) <= this["stall_max_in"] && Growth(alive[0]).growth <= 0
+                  && !alive[0].Powers.Any(pw => NoStallPowers.Contains(pw.GetType().Name))
+                  && c.CurrentHp > 0.35 * c.MaxHp;
+        if (ok)
+        {
+            // Majoka per turn: the deck's Majoka spread over its cards, about 5 drawn a turn
+            var all = pcs!.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).ToList();
+            double perTurn = all.Count == 0 ? 0 : all.Sum(k => Var(k, "MajokaPower")) * 5.0 / all.Count;
+            ok = perTurn > 0 && (100 - majoka) / perTurn <= this["mahou_stall_turns"] - (st.Active ? turn - st.StartTurn : 0);
+        }
+        if (ok && st.Active && st.StartHp - c.CurrentHp > this["mahou_stall_hp"]) { st.Aborted = true; ok = false; }
+        if (ok && !st.Active) { st.StartTurn = turn; st.StartHp = c.CurrentHp; }
+        st.Active = ok;
+        if (Trace && ok) Console.WriteLine($"      [mkstall] T{turn} majoka {majoka} HP {c.CurrentHp} enemy {alive[0].Monster?.GetType().Name} {alive[0].CurrentHp}");
         return ok;
     }
 
@@ -1086,6 +1128,9 @@ sealed class Policy
         "DeathLoop", "GrandHeal", "LiquidManipulation", "SuperPunch", "MemorySharing", "SkyIsland", "Echoes",
         "GazeGuiding", "HallucinationMagic", "FireJudgementCourt", "Brainwash", "Clairvoyance",
     };
+    /// <summary>The deck already holds the character's Mahou card (Ema has none in the map: treated as holding it).</summary>
+    static bool HasMahou(Player player) =>
+        player.Character?.GetType().Name == "SakurabaEma" || player.Deck.Cards.Any(k => MahouCards.Contains(k.GetType().Name));
 
     /// <summary>Product of the enemy's own powers' multipliers on a powered card attack from this player (clamped 0.1..4).</summary>
     static double TakeMul(Creature e, Player player)
@@ -1650,6 +1695,10 @@ sealed class Policy
             }
             double mk = Var(c, "MajokaPower");
             if (majoka < 100 && majoka + mk >= 100) other += this["w_majoka_cross"];
+            // mahou_chase (user's Meruru: Suicide picked to reach Majoka 100 -> GrandHeal joins the deck for good): while the
+            // deck has no Mahou card yet, every Majoka step toward 100 in this fight is worth a share of that permanent card
+            if (this["mahou_chase"] > 0 && mk > 0 && majoka < 100 && !HasMahou(player))
+                other += this["mahou_chase"] * Math.Min(mk, 100 - majoka) / 100.0;
             // 魔法卡（MajokaPower.mahouCardsMap）效果隨 min(魔女化/100, 1) 放大：層數不足且牌組還有魔女化來源時延後
 
             if (this["w_mahou_hold"] > 0 && majoka < 100 && MahouCards.Contains(c.GetType().Name)
@@ -1836,6 +1885,8 @@ sealed class Policy
         LastPlanValue = double.NaN;
         // stall (user play 12/12): with a potion engine and one harmless enemy left, keep it alive and heal up first
         if (Stalling(player, combat, turn)) cands = cands.Where(k => k.Single + k.Aoe <= 0).ToList();
+        else if (MajokaStall(player, combat, turn))
+            cands = cands.Where(k => k.Single + k.Aoe <= 0 || k.Card.TargetType == TargetType.Self || Var(k.Card, "MajokaPower") > 0).ToList();
         if (cands.Count == 0) return null;
         if (cands.Count > 12) cands = cands.OrderByDescending(k => k.Other + k.Single / 10 + k.Aoe / 10 + k.Block / 10).Take(12).ToList();
 
@@ -2350,6 +2401,9 @@ sealed class Policy
                 q += this["w_tarot_collect"] * (0.5 + owned.Count / 21.0);
         }   // 可可：補齊同系列套裝的部位（也影響拿不拿）   // 只影響「選哪張」，不影響「拿不拿」（門檻判斷傳 synergy: false）
 
+        // mahou_chase_pick: Majoka sources are how the Mahou card is first earned (Majoka 100 in one fight)
+        if (this["mahou_chase_pick"] > 0 && Var(c, "MajokaPower") > 0 && !HasMahou(player))
+            q += this["mahou_chase_pick"] * Var(c, "MajokaPower") / 20.0;
         // potion engine powers (user 12/12): the first one matters a lot, after it the slots already overflow
         if ((this["engine_dup"] > 0 || this["engine_first"] > 0) && c.GetType().Name is "PotionFactory" or "AutomatedPotionMix")
         {
