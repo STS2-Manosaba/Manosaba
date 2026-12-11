@@ -250,7 +250,8 @@ sealed class Policy
         ["ps_heal_end"] = (0, 0, 2),         // Meruru: PotionSelect on the fight's last turn = heals (12 with a Catalyst)
         ["ps_heal_cat"] = (0, 0, 2),         // Meruru hallway + Catalyst: PotionSelect heals when its heal beats this x the block it saves
         ["ps_heal_cat_min"] = (8, 0, 12),    // ps_heal_cat: least missing HP
-        ["eruption_hold"] = (0, 0, 1),       // keep Block potions (up to the eruption's damage) for Waterfall Giant's Steam Eruption
+        ["mp_pot_share"] = (0, 0, 1),        // Meruru multiplayer: Strength potions to the teammate who attacks most; spare heals to teammates
+        ["eruption_hold"] = (0, 0, 1),      // keep Block potions (up to the eruption's damage) for Waterfall Giant's Steam Eruption
         ["ravenous_rule"] = (0, 0, 1),      // a planned kill stuns the other Ravenous enemies (Corpse Slugs): their hits do not count
         ["ps_heal_cat_turns"] = (0, 0, 4),   // ps_heal_cat: only with at most this many turns left (estimated; 0 = any)
         ["meruru_hall_use"] = (0, 0, 1),     // with meruru_hall_block: also Flex / PainKiller families in hallway fights
@@ -2726,6 +2727,8 @@ sealed class Policy
         // so block potions aim at a full block (no leak threshold, no "one 5 is enough" split)
         bool suckFull = this["suck_full"] > 0 && SuckAttacker(player, combat);
         bool healAny = this["meruru_heal_any"] > 0 && engineFree;
+        bool share = this["mp_pot_share"] > 0 && player.RunState.Players.Count > 1 && player.Character?.GetType().Name == "HikamiMeruru";
+        PotionRules.ShareStr = share;
         bool holdHeal = this["meruru_heal_hold"] > 0 && merV2 && !engineFree && player.Relics.Any(r => r.GetType().Name == "WitchesCauldron");
 
         // a potion that is not a crafting part (Catalyst, lesser halves) nor an upgraded one worth saving
@@ -2747,10 +2750,20 @@ sealed class Policy
             // 大戰第一回合：進攻／輔助藥水照舊規則直接用（避免帶著藥水死掉）；只有格擋、回血依狀況
 
             if (bigFight && turn == 1 && block <= 0 && heal <= 0 && !(this["energy_potion_plan"] > 0 && PVar(p, "Energy") > 0) && !eliteSave) return 1;
+            // mp_pot_share: a Strength potion headed to a teammate is judged by that teammate's attacks
+            if (share && str > 0 && PotionRules.AllyTarget(p, player, combat) is { } ts && ts != c)
+            {
+                bool perm = PotionRules.IsPermStr(n);
+                double h = PotionRules.StrHits(ts, perm);
+                if (perm) return (bigFight || turn <= 2) && h > 0 ? 2 : 0;
+                return h * str >= 8 ? 1 + h * str / 10.0 : 0;
+            }
             if ((block > 0 || heal > 0) && PotionRules.AllyTarget(p, player, combat) is { } t && t != c)
             {   // multiplayer: judge by the teammate the potion would go to
                 int tUnmet = Math.Max(0, IncomingDamage(t.Player!, combat) - t.Block), tMiss = t.MaxHp - t.CurrentHp;
                 if (block > 0) return tUnmet > 0 && tUnmet >= this["potion_block_leak"] * block ? 1 + Math.Min(tUnmet, block) / 10.0 : 0;
+                // mp_pot_share: potions Meruru makes again (engine) or that would overflow the rack heal a teammate freely
+                if (share && (engineFree || player.MaxPotionCount - player.Potions.Count() <= 1)) return tMiss >= heal * 0.8 ? 1 + heal / 10.0 : 0;
                 return tMiss >= heal * 0.8 && (t.CurrentHp < this["potion_heal_below"] * t.MaxHp || tUnmet >= t.CurrentHp) ? 1 + heal / 10.0 : 0;
             }
             // suck_full: vs Suck any leak gives the attacker Strength -> any leak is worth a block potion

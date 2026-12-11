@@ -88,11 +88,51 @@ static class PotionRules
     static bool IsHeal(string n) => n is "BloodPotion" or "RegenPotion" or "Ambergris" or "PainKillerPotion" or "LesserPainKillerPotion" or "GreaterPainKillerPotion";
     public static bool IsBlock(string n) => n is "BlockPotion" or "LesserBlockPotion" or "GreaterBlockPotion";
 
+    /// <summary>mp_pot_share (Meruru multiplayer): Strength potions also go to the teammate who attacks most (set per player).</summary>
+    public static bool ShareStr;
+
+    public static bool IsStr(string n) => n.Contains("Flex") || n == "StrengthPotion";
+    /// <summary>Whole-combat Strength (Greater Flex, Strength Potion) vs this turn only (Flex, Lesser Flex).</summary>
+    public static bool IsPermStr(string n) => n is "GreaterFlexPotion" or "StrengthPotion";
+
+    /// <summary>
+    /// mp_pot_share: attack hits a player gets out of Strength - this turn: the hand's attacks the energy left pays for;
+    /// whole combat: attack hits per card in the combat deck x 5 cards a turn.
+    /// </summary>
+    public static double StrHits(Creature a, bool perm)
+    {
+        var pcs = a.Player?.PlayerCombatState;
+        if (pcs == null) return 0;
+        if (perm)
+        {
+            var all = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).ToList();
+            return all.Count == 0 ? 0 : 5.0 * all.Where(k => k.Type == CardType.Attack).Sum(Policy.Hits) / all.Count;
+        }
+        int e = pcs.Energy, hits = 0;
+        foreach (var k in pcs.Hand.Cards.Where(k => k.Type == CardType.Attack && !k.EnergyCost.CostsX && k.CanPlay(out _, out _))
+                     .OrderBy(k => k.EnergyCost.GetResolved()))
+        {
+            int cost = Math.Max(0, k.EnergyCost.GetResolved());
+            if (cost > e) break;
+            e -= cost; hits += Policy.Hits(k);
+        }
+        return hits;
+    }
+
     /// <summary>Player target for an AnyPlayer / AnyAlly heal or block potion; null = no special choice.</summary>
     public static Creature? AllyTarget(PotionModel p, Player player, ICombatState combat)
     {
         if (!AllyAware) return null;
         string n = p.GetType().Name;
+        if (ShareStr && IsStr(n) && p.TargetType == TargetType.AnyPlayer)
+        {
+            bool perm = IsPermStr(n);
+            var mates = combat.PlayerCreatures.Where(a => a.IsAlive && a.Player != null).ToList();
+            if (mates.Count < 2) return null;
+            // a teammate only when it gets clearly more out of it (ties stay with the drinker)
+            var best = mates.OrderByDescending(a => StrHits(a, perm) - (a == player.Creature ? 0 : 0.5)).First();
+            return best == player.Creature ? null : best;
+        }
         if (!IsHeal(n) && !IsBlock(n)) return null;
         var team = combat.PlayerCreatures.Where(a => a.IsAlive && a.Player != null
             && (a != player.Creature || p.TargetType == TargetType.AnyPlayer)).ToList();
