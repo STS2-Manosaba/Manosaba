@@ -245,7 +245,8 @@ sealed class Policy
         ["stall_max_in"] = (12, 0, 60),       // ... and the enemy's attack this turn is at most this
         ["stall_turns"] = (8, 1, 30),         // ... for at most this many turns
         ["meruru_hall_block"] = (0, 0, 1),    // Meruru: block potions drunk in hallway fights when hits leak (not only in danger)
-        ["suck_growth"] = (0, 0, 2),          // Fossil Stalker Suck counted as Strength growth per turn (w_growth: kill it sooner)
+        ["suck_full"] = (0, 0, 1),            // vs Suck: block potions for any leak (no leak threshold / split)
+        ["suck_growth"] = (0, 0, 2),         // Fossil Stalker Suck counted as Strength growth per turn (w_growth: kill it sooner)
         ["ps_heal_end"] = (0, 0, 2),         // Meruru: PotionSelect on the fight's last turn = heals (12 with a Catalyst)
         ["meruru_hall_use"] = (0, 0, 1),     // with meruru_hall_block: also Flex / PainKiller families in hallway fights
         ["ps_room"] = (0, 0, 1),             // Meruru: free Repeat (<=2) slots before PotionSelect, not only when the rack is full
@@ -1430,6 +1431,10 @@ sealed class Policy
             return open < (int)Math.Min(2, Math.Max(1, Var(card, "Repeat")));
         return open < 1 && PotionGen.CardMayProcure(card);
     }
+
+    /// <summary>suck_full: an enemy attacking this turn has SuckPower (gains Strength from unblocked hits).</summary>
+    public static bool SuckAttacker(Player player, ICombatState combat) =>
+        combat.Enemies.Any(e => e.IsAlive && e.Powers.Any(pw => pw.GetType().Name == "SuckPower") && ThreatOf(e, player) > 0);
 
     /// <summary>ps_heal_end: the attacks in hand payable with this much energy kill every enemy (best damage per energy first).</summary>
     public static bool FinishesWith(Player player, ICombatState combat, int energy)
@@ -2671,6 +2676,9 @@ sealed class Policy
             RelicRules.CraftSplitNeed = (int)this["craft_split_need"];
         }
         bool stall = Stalling(player, combat, turn);
+        // suck_full (user 12/12, Fossil Stalker): an attacker with Suck gains Strength from any hit that gets through,
+        // so block potions aim at a full block (no leak threshold, no "one 5 is enough" split)
+        bool suckFull = this["suck_full"] > 0 && SuckAttacker(player, combat);
         bool healAny = this["meruru_heal_any"] > 0 && engineFree;
         bool holdHeal = this["meruru_heal_hold"] > 0 && merV2 && !engineFree && player.Relics.Any(r => r.GetType().Name == "WitchesCauldron");
 
@@ -2699,6 +2707,8 @@ sealed class Policy
                 if (block > 0) return tUnmet > 0 && tUnmet >= this["potion_block_leak"] * block ? 1 + Math.Min(tUnmet, block) / 10.0 : 0;
                 return tMiss >= heal * 0.8 && (t.CurrentHp < this["potion_heal_below"] * t.MaxHp || tUnmet >= t.CurrentHp) ? 1 + heal / 10.0 : 0;
             }
+            // suck_full: vs Suck any leak gives the attacker Strength -> any leak is worth a block potion
+            if (block > 0 && suckFull) return unmet > 0 ? 1 + Math.Min(unmet, block) / 10.0 : 0;
             if (block > 0) return unmet > 0 && unmet >= this["potion_block_leak"] * block ? 1 + Math.Min(unmet, block) / 10.0 : 0;
             // user 12/12: with the engine running, heals are not kept - drink them whenever HP is missing, or to open a slot
             if (heal > 0 && (stall || healAny)) return missing > 0 || player.MaxPotionCount - player.Potions.Count() <= 1 ? 1 + heal / 10.0 : 0;
@@ -2736,6 +2746,10 @@ sealed class Policy
             static bool Family(PotionModel p) => p.GetType().Name is var n && (n.Contains("Block") || n.Contains("Flex") || n == "GreaterPainKillerPotion");
             foreach (var p in pots)
                 if ((PVar(p, "Block") > 0 || this["meruru_hall_use"] > 0 && Family(p)) && Value(p) > 0) res.Add(p);
+        }
+        else if (suckFull)   // any character, hallway: block potions to stop a Suck attacker from growing
+        {
+            foreach (var p in pots) if (PVar(p, "Block") > 0 && Value(p) > 0) res.Add(p);
         }
         else if (PotionRules.AllyAware)                                   // 普通戰：隊友這回合會死才用
         {
@@ -2792,7 +2806,7 @@ sealed class Policy
             double leftB = unmet;
             foreach (var p in res.Where(p => PVar(p, "Block") > 0).OrderByDescending(p => PVar(p, "Block") <= unmet ? PVar(p, "Block") : -PVar(p, "Block")).ToList())
             {
-                if (leftB <= 0 || leftB < this["potion_block_leak"] * PVar(p, "Block")) res.Remove(p);
+                if (leftB <= 0 || !suckFull && leftB < this["potion_block_leak"] * PVar(p, "Block")) res.Remove(p);
                 else leftB -= PVar(p, "Block");
             }
         }

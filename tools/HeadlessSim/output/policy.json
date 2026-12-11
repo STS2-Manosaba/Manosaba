@@ -69,5 +69,6 @@
  "heal_cap": 1.0,
  "hand_hits_first": 1.0,
  "suck_rule": 1.0,
- "potion_judge": 1
+ "potion_judge": 1,
+ "suck_full": 1
 }
