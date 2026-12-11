@@ -245,7 +245,9 @@ sealed class Policy
         ["stall_max_in"] = (12, 0, 60),       // ... and the enemy's attack this turn is at most this
         ["stall_turns"] = (8, 1, 30),         // ... for at most this many turns
         ["meruru_hall_block"] = (0, 0, 1),    // Meruru: block potions drunk in hallway fights when hits leak (not only in danger)
-        ["meruru_hall_use"] = (0, 0, 1),      // with meruru_hall_block: also Flex / PainKiller families in hallway fights
+        ["suck_growth"] = (0, 0, 2),          // Fossil Stalker Suck counted as Strength growth per turn (w_growth: kill it sooner)
+        ["ps_heal_end"] = (0, 0, 2),         // Meruru: PotionSelect on the fight's last turn = heals (12 with a Catalyst)
+        ["meruru_hall_use"] = (0, 0, 1),     // with meruru_hall_block: also Flex / PainKiller families in hallway fights
         ["ps_room"] = (0, 0, 1),             // Meruru: free Repeat (<=2) slots before PotionSelect, not only when the rack is full
         ["ps_craft"] = (0, 0, 1),             // ps_as_block counts PotionSelect's Block pair as crafted (12, 24 with a Catalyst)
         ["craft_split"] = (0, 0, 1),         // Meruru: lesser Block pair not crafted while the hit now is small (drink one 5, keep one)
@@ -1174,6 +1176,8 @@ sealed class Policy
     /// <summary>
     /// 每回合自動增加的力量（儀式、惡魔型態、高壓 2、地盤 1）與攻擊段數；拖越久每下越痛。
     /// </summary>
+    /// <summary>Policy suck_growth, set by ChooseCard (Growth is static).</summary>
+    internal static double SuckGrowth;
     internal static (double growth, int hits) Growth(Creature e)
     {
         double g = 0;
@@ -1185,6 +1189,9 @@ sealed class Policy
                 case "DemonFormPower": g += Math.Max(3, pw.Amount); break;
                 case "HighVoltagePower": g += 2; break;
                 case "TerritorialPower": g += 1; break;
+                // suck_growth (user 12/12: the Stalker gains Strength, so kill it sooner even at some HP): Suck gives Amount
+                // Strength on each attack that gets through - counted as that much growth per turn
+                case "SuckPower": g += SuckGrowth * pw.Amount; break;
             }
         }
         int hits = 1;
@@ -1424,6 +1431,24 @@ sealed class Policy
         return open < 1 && PotionGen.CardMayProcure(card);
     }
 
+    /// <summary>ps_heal_end: the attacks in hand payable with this much energy kill every enemy (best damage per energy first).</summary>
+    public static bool FinishesWith(Player player, ICombatState combat, int energy)
+    {
+        var alive = combat.Enemies.Where(e => e.IsAlive).ToList();
+        if (alive.Count == 0 || energy < 0) return false;
+        double need = alive.Sum(e => e.CurrentHp + e.Block), dmg = 0;
+        var hand = player.PlayerCombatState?.Hand.Cards.Where(k => k.Type == CardType.Attack && !k.EnergyCost.CostsX && k.CanPlay(out _, out _)).ToList() ?? new();
+        double D(CardModel k) => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k)
+                                 * (k.TargetType == TargetType.AllEnemies ? alive.Count : 1);
+        foreach (var k in hand.OrderByDescending(k => D(k) / Math.Max(0.5, k.EnergyCost.GetResolved())))
+        {
+            int c = Math.Max(0, k.EnergyCost.GetResolved());
+            if (c > energy) continue;
+            energy -= c; dmg += D(k);
+        }
+        return dmg >= need;
+    }
+
     /// <summary>potion_judge: HP a potion saves from the damage coming this turn (0 = nothing against it; heals counted apart).</summary>
     public double SaveNow(PotionModel p, Player player, ICombatState combat, int unmet)
     {
@@ -1489,6 +1514,7 @@ sealed class Policy
 
     public (CardModel card, Creature? target)? ChooseCard(Player player, ICombatState combat, int turn, ISet<CardModel> tried)
     {
+        SuckGrowth = this["suck_growth"];
         var pcs = player.PlayerCombatState!;
         int energy = pcs.Energy + VirtualEnergy;
         PreTurnDotAware = this["pre_turn_dot"] > 0;
@@ -1644,7 +1670,9 @@ sealed class Policy
                 // ps_as_block (user F9: PotionSelect -> two lesser Block -> craft -> drink, so the Stalker's hits are blocked):
                 // while hits get through, its lesser Block potions enter the plan as real block (drunk after the card by
                 // potion_recheck), so incoming damage and per-hit penalties (Suck, ...) see them
-                if (this["ps_as_block"] > 0 && unmetPs > 0 && this["potion_recheck"] > 0)
+                bool psEnd = this["ps_heal_end"] > 0 && MeruruOn(player) && FinishesWith(player, combat, energy - cost)
+                             && player.Creature.MaxHp - player.Creature.CurrentHp >= 5;
+                if (!psEnd && this["ps_as_block"] > 0 && unmetPs > 0 && this["potion_recheck"] > 0)
                 {
                     // ps_craft (user F9: PotionSelect -> Block pair -> 12, + a held Catalyst -> Greater Block 24 for the Strength-
                     // scaled hit): the pair is crafted on arrival, so it counts as the crafted potion, not 5+5
@@ -1655,6 +1683,14 @@ sealed class Policy
                 }
                 // ps_store (F6 trace: a Buff turn spent on Defends, then 27 damage with no potion): on a turn without hits,
                 // the lesser potions are stored for the next attack (two lessers craft into one, so one slot holds a pair)
+                // ps_heal_end (user F3 T4: last turn of a hallway fight -> PotionSelect heals -> PainKiller, + Catalyst -> Greater
+                // PainKiller 12): when the energy left after it still kills every enemy, its potions are a heal for free
+                else if (psEnd)
+                {
+                    double healAmt = Math.Min(player.Creature.MaxHp - player.Creature.CurrentHp,
+                                              player.Potions.Any(p => p.GetType().Name == "Catalyst") ? 12 : 5);
+                    other += this["ps_heal_end"] * this["w_block"] * healAmt / 10.0;
+                }
                 else if (this["ps_store"] > 0 && unmetPs == 0)
                 {
                     int open = player.MaxPotionCount - player.Potions.Count();
@@ -2870,9 +2906,12 @@ sealed class BotSelector : ICardSelector
             double lowM = me.CurrentHp < 0.5 * me.MaxHp ? 1.5 : 0.5;
             int Have(string potion) => Player.Potions.Count(p => p.GetType().Name == potion);
             bool engineM = Player.Deck.Cards.Any(k => k.GetType().Name is "PotionFactory" or "AutomatedPotionMix");
+            // ps_heal_end: this turn's attacks end the fight -> block is wasted, heals pair (+ Catalyst) into a big heal
+            bool endM = Policy["ps_heal_end"] > 0 && missingM >= 5 && Policy.FinishesWith(Player, csM, Player.PlayerCombatState?.Energy ?? 0);
             double ScoreM(CardModel c)
             {
                 string nm = c.GetType().Name;
+                if (endM) return nm.Contains("PainKiller") ? 5 : nm.Contains("Block") ? 1 : 0;
                 // ps_as_block planned this card as block while hits get through: pick the block so the plan happens
                 if (nm.Contains("Block")) return 0.25 * Math.Min(5, unmetM) + 0.6 + (Have("LesserBlockPotion") % 2 == 1 ? 1.0 : 0)
                     + (Policy["ps_as_block"] > 0 && Policy["potion_recheck"] > 0 && unmetM > 0 ? 3 : 0);

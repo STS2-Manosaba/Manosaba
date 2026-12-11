@@ -557,6 +557,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                         if (r.win) wins++;
                         ends.Add(r.win ? (int)Math.Round((1 - r.hpLoss) * maxHp) : 0);
                         effs.Add(r.win ? Math.Min(maxHp, ends[^1] + RunSim.LastLeftHeal) : 0);
+                        if (Policy.Trace) Console.WriteLine($"   result {(r.win ? "WIN" : "LOSS")} HP {ends[^1]}");
                     }
                     ends.Sort();
                     Console.WriteLine($"F{floor,2} {type,-7} {encId,-34} start {RunSim.StartHp}/{maxHp} you {userEnd,3} | bot win {wins}/{runs} avg {ends.Average():F1} med {ends[ends.Count / 2]} min {ends[0]} | eff you {userEff} bot {effs.Average():F1}" +
