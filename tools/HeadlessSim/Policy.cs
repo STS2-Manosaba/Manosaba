@@ -2614,7 +2614,9 @@ sealed class BotSelector : ICardSelector
             double ScoreM(CardModel c)
             {
                 string nm = c.GetType().Name;
-                if (nm.Contains("Block")) return 0.25 * Math.Min(5, unmetM) + 0.6 + (Have("LesserBlockPotion") % 2 == 1 ? 1.0 : 0);
+                // ps_as_block planned this card as block while hits get through: pick the block so the plan happens
+                if (nm.Contains("Block")) return 0.25 * Math.Min(5, unmetM) + 0.6 + (Have("LesserBlockPotion") % 2 == 1 ? 1.0 : 0)
+                    + (Policy["ps_as_block"] > 0 && Policy["potion_recheck"] > 0 && unmetM > 0 ? 3 : 0);
                 if (nm.Contains("Flex")) return 0.2 * hitsM + 0.8 + (Have("LesserFlexPotion") % 2 == 1 ? 1.0 : 0)
                     + (Policy["meruru_v2"] > 0 ? (csM.Encounter?.RoomType is MegaCrit.Sts2.Core.Rooms.RoomType.Elite or MegaCrit.Sts2.Core.Rooms.RoomType.Boss ? 0.8 : 0)
                                                  + (Have("Catalyst") > 0 || Have("FlexPotion") > 0 ? 0.4 : 0) : 0);
