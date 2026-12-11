@@ -136,7 +136,7 @@ public sealed partial class AiTeammateDriver : Node
                 if (pick == null) break;
                 tried.Add(pick.Value.card);
                 // potion slots full and this card may make a potion: drink the most useful one first
-                if (policy["potion_pre_use"] > 0 && !ai.HasOpenPotionSlots && ai.Potions.Any() && PotionGen.CardMayProcure(pick.Value.card))
+                if (policy.NeedsRoom(ai, pick.Value.card))
                     await UsePotions(ai, combat, policy.SmartPotions(ai, combat, turn, big, AutopilotBrain.NeverUsePotions, freeOne: true), turn);
                 if (!StillTurn(ai, turn)) break;
                 if (!pick.Value.card.CanPlayTargeting(pick.Value.target)) continue;

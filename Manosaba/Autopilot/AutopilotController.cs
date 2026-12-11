@@ -337,11 +337,16 @@ public sealed partial class AutopilotController : Node
                 if (pick == null) break;
                 tried.Add(pick.Value.card);
                 // 藥水欄已滿且這張牌會產生藥水：先合成，仍滿就用掉當下價值最高的一瓶
-                if (policy["potion_pre_use"] > 0 && !player.HasOpenPotionSlots && player.Potions.Any() && PotionGen.CardMayProcure(pick.Value.card))
+                if (policy.NeedsRoom(player, pick.Value.card))
                 {
                     await RelicRules.CraftPotions(player);
-                    if (!player.HasOpenPotionSlots)
+                    // PotionSelect may need two open slots (ps_room): free up to two, stop if nothing was drunk
+                    for (int fr = 0; fr < 2 && policy.NeedsRoom(player, pick.Value.card); fr++)
+                    {
+                        int before = player.Potions.Count();
                         await UsePotions(player, combat, policy.SmartPotions(player, combat, turn, big, AutopilotBrain.NeverUsePotions, freeOne: true), turn);
+                        if (player.Potions.Count() >= before) break;
+                    }
                 }
                 if (!StillMyTurn(player, turn)) break;
                 if (policy["zuma_gap"] > 0) NoahRules.BeforePlay(pick.Value.card, player);

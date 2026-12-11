@@ -46,7 +46,10 @@
   "keep_catalyst": 1,
   "meruru_hall_block": 1,
   "ps_store": 1,
-  "potion_judge": 0.5
+  "potion_judge": 0.5,
+  "ps_room": 1,
+  "ps_craft": 1,
+  "craft_split": 1
  },
  "HoshoMago": {
   "enc_sand_race": 10

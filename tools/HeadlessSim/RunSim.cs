@@ -658,13 +658,15 @@ static partial class RunSim
                 if (Trace) Console.WriteLine($"      play {pick.Value.card.GetType().Name} -> {pick.Value.target?.Monster?.GetType().Name}");
                 tried.Add(pick.Value.card);
                 // 欄位已滿且這張牌會產生藥水：先合成，仍滿就用掉當下價值最高的一瓶，避免新藥水浪費
-                if (policy["potion_pre_use"] > 0 && !player.HasOpenPotionSlots && player.Potions.Any() && PotionGen.CardMayProcure(pick.Value.card))
+                if (policy.NeedsRoom(player, pick.Value.card))
                 {
                     await RelicRules.CraftPotions(player);
-                    if (!player.HasOpenPotionSlots)
+                    for (int fr = 0; fr < 2 && policy.NeedsRoom(player, pick.Value.card); fr++)
                     {
+                        int before = player.Potions.Count();
                         PotionPreUses++;
                         await UsePotionList(player, combat, policy.SmartPotions(player, combat, turns, big, NeverUsePotions, freeOne: true));
+                        if (player.Potions.Count() >= before) break;
                     }
                 }
                 var fxSnap = CardEffects.Before(player, combat, pick.Value.card);

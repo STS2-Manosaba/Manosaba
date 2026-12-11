@@ -245,7 +245,10 @@ sealed class Policy
         ["stall_max_in"] = (12, 0, 60),       // ... and the enemy's attack this turn is at most this
         ["stall_turns"] = (8, 1, 30),         // ... for at most this many turns
         ["meruru_hall_block"] = (0, 0, 1),    // Meruru: block potions drunk in hallway fights when hits leak (not only in danger)
-        ["craft_split"] = (0, 0, 1),          // Meruru: lesser Block pair not crafted while the hit now is small (drink one 5, keep one)
+        ["meruru_hall_use"] = (0, 0, 1),      // with meruru_hall_block: also Flex / PainKiller families in hallway fights
+        ["ps_room"] = (0, 0, 1),             // Meruru: free Repeat (<=2) slots before PotionSelect, not only when the rack is full
+        ["ps_craft"] = (0, 0, 1),             // ps_as_block counts PotionSelect's Block pair as crafted (12, 24 with a Catalyst)
+        ["craft_split"] = (0, 0, 1),         // Meruru: lesser Block pair not crafted while the hit now is small (drink one 5, keep one)
         ["craft_split_need"] = (7, 1, 12),    // "small": unblocked damage now <= this
         ["ps_store"] = (0, 0, 2),            // PotionSelect on a turn without hits: worth its stored block potions
         ["potion_judge"] = (0, 0, 1),        // danger / last stand: drink by HP saved this turn, only as many as needed (not all)
@@ -1406,6 +1409,21 @@ sealed class Policy
         return res;
     }
 
+    /// <summary>
+    /// potion_pre_use: does this card need potion slots freed first? Normally when the rack is full and the card may make a
+    /// potion; ps_room: PotionSelect makes Repeat potions one by one, so it needs that many open slots (up to 2) - with one
+    /// slot the second lesser potion was lost (F9 trace).
+    /// </summary>
+    public bool NeedsRoom(Player player, CardModel card)
+    {
+        if (this["potion_pre_use"] <= 0 || !player.Potions.Any()) return false;
+        int open = player.MaxPotionCount - player.Potions.Count();
+        // PotionSelect makes its potions through the chosen token card, so the IL scan (CardMayProcure) does not see it
+        if (this["ps_room"] > 0 && card.GetType().Name == "PotionSelect" && MeruruOn(player))
+            return open < (int)Math.Min(2, Math.Max(1, Var(card, "Repeat")));
+        return open < 1 && PotionGen.CardMayProcure(card);
+    }
+
     /// <summary>potion_judge: HP a potion saves from the damage coming this turn (0 = nothing against it; heals counted apart).</summary>
     public double SaveNow(PotionModel p, Player player, ICombatState combat, int unmet)
     {
@@ -1626,7 +1644,15 @@ sealed class Policy
                 // ps_as_block (user F9: PotionSelect -> two lesser Block -> craft -> drink, so the Stalker's hits are blocked):
                 // while hits get through, its lesser Block potions enter the plan as real block (drunk after the card by
                 // potion_recheck), so incoming damage and per-hit penalties (Suck, ...) see them
-                if (this["ps_as_block"] > 0 && unmetPs > 0 && this["potion_recheck"] > 0) block += this["ps_as_block"] * 5 * rep;
+                if (this["ps_as_block"] > 0 && unmetPs > 0 && this["potion_recheck"] > 0)
+                {
+                    // ps_craft (user F9: PotionSelect -> Block pair -> 12, + a held Catalyst -> Greater Block 24 for the Strength-
+                    // scaled hit): the pair is crafted on arrival, so it counts as the crafted potion, not 5+5
+                    double psBlock = 5 * rep;
+                    if (this["ps_craft"] > 0 && rep >= 2 && MeruruOn(player) && player.Relics.Any(r => r.GetType().Name == "PhotoOfTheGreatWitch"))
+                        psBlock = player.Potions.Any(p => p.GetType().Name == "Catalyst") && unmetPs > 12 ? 24 : 12;
+                    block += this["ps_as_block"] * psBlock;
+                }
                 // ps_store (F6 trace: a Buff turn spent on Defends, then 27 damage with no potion): on a turn without hits,
                 // the lesser potions are stored for the next attack (two lessers craft into one, so one slot holds a pair)
                 else if (this["ps_store"] > 0 && unmetPs == 0)
@@ -2576,6 +2602,17 @@ sealed class Policy
         var hand = player.PlayerCombatState?.Hand.Cards.ToList() ?? new();
         var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
         int atkHits = hand.Where(k => k.Type == CardType.Attack).Sum(Hits);
+        int affHits = 0;
+        {   // attack hits the energy left can pay for, cheapest first
+            int e = player.PlayerCombatState?.Energy ?? 0;
+            foreach (var k in hand.Where(k => k.Type == CardType.Attack && !k.EnergyCost.CostsX && k.CanPlay(out _, out _))
+                         .OrderBy(k => k.EnergyCost.GetResolved()))
+            {
+                int cost = Math.Max(0, k.EnergyCost.GetResolved());
+                if (cost > e) break;
+                e -= cost; affHits += Hits(k);
+            }
+        }
         double handDmg = hand.Where(k => k.Type == CardType.Attack).Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k));
         bool finishing = enemies.Count > 0 && enemies.Sum(e => e.CurrentHp + e.Block) <= handDmg;
         int missing = c.MaxHp - c.CurrentHp;
@@ -2614,7 +2651,7 @@ sealed class Policy
             if (merV2 && n == "Catalyst") return 0;
             if (merV2 && n.StartsWith("Lesser") && block <= 0 && heal <= 0 && !(str > 0 && atkHits * str >= 8)) return 0;
             // Greater Flex is permanent Strength: drink it at once in any fight that lasts
-            if (merV2 && n == "GreaterFlexPotion" && (bigFight || turn <= 2) && atkHits > 0) return 2;
+            if (merV2 && n == "GreaterFlexPotion" && (bigFight || turn <= 2 || this["meruru_hall_use"] > 0 && !finishing) && atkHits > 0) return 2;
             if (this["potion_effect"] > 0 && heal <= 0)
                 heal = n switch { "BloodPotion" => 0.2 * c.MaxHp, "RegenPotion" => 15, "Ambergris" => 0.1 * c.MaxHp, _ => 0 };
             // 大戰第一回合：進攻／輔助藥水照舊規則直接用（避免帶著藥水死掉）；只有格擋、回血依狀況
@@ -2636,6 +2673,10 @@ sealed class Policy
             if (heal > 0 && holdHeal && !n.StartsWith("Greater") && !finishing && player.HasOpenPotionSlots
                 && unmet < this["heal_hold_unmet"] * c.CurrentHp) return 0;
             if (heal > 0) return missing >= heal * 0.8 && (c.CurrentHp < this["potion_heal_below"] * c.MaxHp || finishing) ? 1 + heal / 10.0 : 0;
+            // meruru_hall_use: this-turn Strength (Flex, lesser Flex) counts only the attacks the energy left can pay for
+            // (F6 trace: a Flex crafted mid-turn was drunk with one Strike playable)
+            if (str > 0 && this["meruru_hall_use"] > 0 && merV2 && !bigFight && n != "GreaterFlexPotion")
+                return affHits * str >= 8 ? 1 + affHits * str / 10.0 : 0;
             if (str > 0) return atkHits * str >= 8 ? 1 + atkHits * str / 10.0 : 0;
             if (dmg > 0) return bigFight && !eliteSave || enemies.Any(e => e.CurrentHp + e.Block <= dmg) ? 1 + dmg / 10.0 : 0;
             if (weak > 0) return incoming >= 12 ? 1 + incoming / 20.0 : 0;
@@ -2653,7 +2694,12 @@ sealed class Policy
         // more, and ps_as_block already planned them as block): block potions by the leak rule in normal fights too
         else if (this["meruru_hall_block"] > 0 && merV2)
         {
-            foreach (var p in pots) if (PVar(p, "Block") > 0 && Value(p) > 0) res.Add(p);
+            // meruru_hall_use (F3 trace: a Greater Flex made on T2 was held all fight): the PotionSelect families (Block, Flex,
+            // PainKiller - lesser, normal, greater) are made again every fight, so they are used by their own rules here too
+            // normal / lesser PainKillers wait for a Catalyst (5 -> 12; user F6: Clarity first, then Greater PainKiller)
+            static bool Family(PotionModel p) => p.GetType().Name is var n && (n.Contains("Block") || n.Contains("Flex") || n == "GreaterPainKillerPotion");
+            foreach (var p in pots)
+                if ((PVar(p, "Block") > 0 || this["meruru_hall_use"] > 0 && Family(p)) && Value(p) > 0) res.Add(p);
         }
         else if (PotionRules.AllyAware)                                   // 普通戰：隊友這回合會死才用
         {
