@@ -15,7 +15,8 @@ def load(arm):
     return res
 
 
-arms = [(a, load(a)) for a in sys.argv[1:]]
+by_char = "--by-char" in sys.argv
+arms = [(a, load(a)) for a in sys.argv[1:] if a != "--by-char"]
 base_name, base = arms[0]
 for name, x in arms:
     v = list(x.values())
@@ -29,3 +30,17 @@ for name, x in arms:
         if len(df) > 1:
             line += f"  | vs first {s.fmean(df):+.2f} ± {s.stdev(df) / len(df) ** .5:.2f} (n={len(df)})"
     print(line)
+
+# --by-char: per-character paired difference of every arm vs the first (for per-character adoption via policy_char.json)
+if by_char:
+    chars = sorted({k[1] for k in base})
+    for name, x in arms[1:]:
+        print(f"\n{name} vs {base_name} by character")
+        for c in chars:
+            keys = [k for k in x if k in base and k[1] == c]
+            if len(keys) < 2:
+                continue
+            df = [x[k]["Score"] - base[k]["Score"] for k in keys]
+            wd = sum(x[k]["Won"] for k in keys) - sum(base[k]["Won"] for k in keys)
+            ad = sum(x[k]["BossesKilled"] >= 1 for k in keys) - sum(base[k]["BossesKilled"] >= 1 for k in keys)
+            print(f"  {c:16} n={len(keys):4} {s.fmean(df):+6.2f} ± {s.stdev(df) / len(df) ** .5:.2f}  wins {wd:+3}  act1 {ad:+3}")

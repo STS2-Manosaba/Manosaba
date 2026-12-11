@@ -70,5 +70,7 @@
  "hand_hits_first": 1.0,
  "suck_rule": 1.0,
  "potion_judge": 1,
- "suck_full": 1
+ "suck_full": 1,
+ "eruption_hold": 1,
+ "ravenous_rule": 1
 }
