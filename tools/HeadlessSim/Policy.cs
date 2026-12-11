@@ -248,6 +248,11 @@ sealed class Policy
         ["suck_full"] = (0, 0, 1),            // vs Suck: block potions for any leak (no leak threshold / split)
         ["suck_growth"] = (0, 0, 2),         // Fossil Stalker Suck counted as Strength growth per turn (w_growth: kill it sooner)
         ["ps_heal_end"] = (0, 0, 2),         // Meruru: PotionSelect on the fight's last turn = heals (12 with a Catalyst)
+        ["ps_heal_cat"] = (0, 0, 2),         // Meruru hallway + Catalyst: PotionSelect heals when its heal beats this x the block it saves
+        ["ps_heal_cat_min"] = (8, 0, 12),    // ps_heal_cat: least missing HP
+        ["eruption_hold"] = (0, 0, 1),       // keep Block potions (up to the eruption's damage) for Waterfall Giant's Steam Eruption
+        ["ravenous_rule"] = (0, 0, 1),      // a planned kill stuns the other Ravenous enemies (Corpse Slugs): their hits do not count
+        ["ps_heal_cat_turns"] = (0, 0, 4),   // ps_heal_cat: only with at most this many turns left (estimated; 0 = any)
         ["meruru_hall_use"] = (0, 0, 1),     // with meruru_hall_block: also Flex / PainKiller families in hallway fights
         ["ps_room"] = (0, 0, 1),             // Meruru: free Repeat (<=2) slots before PotionSelect, not only when the rack is full
         ["ps_craft"] = (0, 0, 1),             // ps_as_block counts PotionSelect's Block pair as crafted (12, 24 with a Catalyst)
@@ -1454,6 +1459,42 @@ sealed class Policy
         return dmg >= need;
     }
 
+    /// <summary>
+    /// ps_heal_cat (user 12/12 F2/F5: PotionSelect -> two lesser PainKillers -> PainKiller + held Catalyst -> Greater PainKiller,
+    /// 12 HP kept for the next fights): in a hallway fight with a Catalyst held, PotionSelect heals when the HP it gives back
+    /// (up to 12) beats the damage its Block pair (12) would stop this turn.
+    /// </summary>
+    public bool PsHealCat(Player player, ICombatState combat, int unmet)
+    {
+        if (this["ps_heal_cat"] <= 0 || !MeruruOn(player)) return false;
+        if (combat.Encounter?.RoomType is MegaCrit.Sts2.Core.Rooms.RoomType.Elite or MegaCrit.Sts2.Core.Rooms.RoomType.Boss) return false;
+        if (!player.Potions.Any(p => p.GetType().Name == "Catalyst")) return false;
+        if (!player.Relics.Any(r => r.GetType().Name == "PhotoOfTheGreatWitch")) return false;
+        int heal = Math.Min(12, player.Creature.MaxHp - player.Creature.CurrentHp);
+        // only near the fight's end (user: 2 HP / 12 HP left); earlier, the Block pairs are kept for the bigger hits to come
+        // (Sewer Clam trace: heals on its Buff turns, then 23-31 damage hits with no Block potion)
+        if (this["ps_heal_cat_turns"] > 0 && player.PlayerCombatState is { } pcs
+            && RemainingTurns(player, pcs, combat.Enemies.Where(e => e.IsAlive).ToList()) > this["ps_heal_cat_turns"]) return false;
+        return heal >= this["ps_heal_cat_min"] && heal > this["ps_heal_cat"] * Math.Min(unmet, 12);
+    }
+
+    /// <summary>
+    /// eruption_hold: damage of a Steam Eruption still to come (Waterfall Giant: after it falls it blows for its SteamEruption
+    /// amount); 0 when off, none, or the eruption is this turn's move (then the normal rules block it).
+    /// </summary>
+    public int EruptionLeft(Player player, ICombatState combat)
+    {
+        if (this["eruption_hold"] <= 0) return 0;
+        foreach (var e in combat.Enemies)
+        {
+            var pw = e.Powers.FirstOrDefault(x => x.GetType().Name == "SteamEruptionPower");
+            if (pw == null) continue;
+            bool now = e.Monster?.NextMove?.Intents.Any(i => i.GetType().Name == "DeathBlowIntent") == true;
+            if (!now) return (int)pw.Amount;
+        }
+        return 0;
+    }
+
     /// <summary>potion_judge: HP a potion saves from the damage coming this turn (0 = nothing against it; heals counted apart).</summary>
     public double SaveNow(PotionModel p, Player player, ICombatState combat, int unmet)
     {
@@ -1677,6 +1718,7 @@ sealed class Policy
                 // potion_recheck), so incoming damage and per-hit penalties (Suck, ...) see them
                 bool psEnd = this["ps_heal_end"] > 0 && MeruruOn(player) && FinishesWith(player, combat, energy - cost)
                              && player.Creature.MaxHp - player.Creature.CurrentHp >= 5;
+                if (!psEnd && rep >= 2 && PsHealCat(player, combat, unmetPs)) psEnd = true;
                 if (!psEnd && this["ps_as_block"] > 0 && unmetPs > 0 && this["potion_recheck"] > 0)
                 {
                     // ps_craft (user F9: PotionSelect -> Block pair -> 12, + a held Catalyst -> Greater Block 24 for the Strength-
@@ -2272,8 +2314,12 @@ sealed class Policy
                 else if (set.Any(k => k.Target != null && Side(k.Target) == -faceSide)) endFacing = -faceSide;
             }
             bool noAttack = this["dark_sight"] > 0 && set.Any(k => k.Card.GetType().Name == "DarkSight");
+            // ravenous_rule (user 12/12 F9 Corpse Slugs): any enemy death stuns every other Ravenous enemy (its move this turn
+            // is replaced; it gains Strength, which comes with every death anyway) -> a kill also cancels their attacks
+            bool ravStun = this["ravenous_rule"] > 0 && Enumerable.Range(0, enemies.Count).Any(i => hp[i] <= 0);
             for (int i = 0; i < enemies.Count; i++)
             {
+                if (ravStun && hp[i] > 0 && HasPw(enemies[i], "RavenousPower")) continue;
                 if (hp[i] <= 0)
                 {
                     kills++; v += this["w_kill"] * ((ill[i] ? 0 : 1) + (threat[i] + soft[i]) / 10.0);
@@ -2746,6 +2792,10 @@ sealed class Policy
             static bool Family(PotionModel p) => p.GetType().Name is var n && (n.Contains("Block") || n.Contains("Flex") || n == "GreaterPainKillerPotion");
             foreach (var p in pots)
                 if ((PVar(p, "Block") > 0 || this["meruru_hall_use"] > 0 && Family(p)) && Value(p) > 0) res.Add(p);
+            // ps_heal_cat: the Greater PainKiller it made is drunk once its heal is missing (made again next fight)
+            if (this["ps_heal_cat"] > 0)
+                foreach (var p in pots.Where(p => !res.Contains(p) && p.GetType().Name == "GreaterPainKillerPotion" && missing >= 0.8 * PVar(p, "Heal")))
+                    res.Add(p);
         }
         else if (suckFull)   // any character, hallway: block potions to stop a Suck attacker from growing
         {
@@ -2756,6 +2806,16 @@ sealed class Policy
             foreach (var q in pots)
                 if (PotionRules.AllyTarget(q, player, combat) is { } at && at != c
                     && Math.Max(0, IncomingDamage(at.Player!, combat) - at.Block) >= at.CurrentHp && Value(q) > 0) res.Add(q);
+        }
+        // eruption_hold (user 12/12 Waterfall Giant: Block potions saved for the 41-damage eruption after it falls; the bot drank
+        // them on 16-damage turns and took 27 from the eruption): while the eruption is still to come, Block potions are kept
+        // as long as the held Block does not exceed it
+        if (EruptionLeft(player, combat) is var erupt && erupt > 0)
+        {
+            double held = pots.Sum(p => PVar(p, "Block"));
+            foreach (var p in res.Where(p => PVar(p, "Block") > 0).OrderBy(p => PVar(p, "Block")).ToList())
+                if (held - PVar(p, "Block") < erupt) res.Remove(p);
+                else held -= PVar(p, "Block");
         }
         // user 12/12: with the engine running, reward potions that are hard to pair (Vulnerable, Weak, Energy, Beetle...) are
         // used freely to make room - drink as many as the engine will make before the next turn (AutomatedPotionMix at this
@@ -2921,14 +2981,17 @@ sealed class BotSelector : ICardSelector
             int Have(string potion) => Player.Potions.Count(p => p.GetType().Name == potion);
             bool engineM = Player.Deck.Cards.Any(k => k.GetType().Name is "PotionFactory" or "AutomatedPotionMix");
             // ps_heal_end: this turn's attacks end the fight -> block is wasted, heals pair (+ Catalyst) into a big heal
-            bool endM = Policy["ps_heal_end"] > 0 && missingM >= 5 && Policy.FinishesWith(Player, csM, Player.PlayerCombatState?.Energy ?? 0);
+            bool endM = Policy["ps_heal_end"] > 0 && missingM >= 5 && Policy.FinishesWith(Player, csM, Player.PlayerCombatState?.Energy ?? 0)
+                        || Policy.PsHealCat(Player, csM, unmetM);
             double ScoreM(CardModel c)
             {
                 string nm = c.GetType().Name;
                 if (endM) return nm.Contains("PainKiller") ? 5 : nm.Contains("Block") ? 1 : 0;
                 // ps_as_block planned this card as block while hits get through: pick the block so the plan happens
                 if (nm.Contains("Block")) return 0.25 * Math.Min(5, unmetM) + 0.6 + (Have("LesserBlockPotion") % 2 == 1 ? 1.0 : 0)
-                    + (Policy["ps_as_block"] > 0 && Policy["potion_recheck"] > 0 && unmetM > 0 ? 3 : 0);
+                    + (Policy["ps_as_block"] > 0 && Policy["potion_recheck"] > 0 && unmetM > 0 ? 3 : 0)
+                    // eruption_hold: stock Block for the Steam Eruption still to come
+                    + (Policy.EruptionLeft(Player, csM) is var erM && erM > 0 && Player.Potions.Sum(p => Policy.PVar(p, "Block")) < erM ? 3 : 0);
                 if (nm.Contains("Flex")) return 0.2 * hitsM + 0.8 + (Have("LesserFlexPotion") % 2 == 1 ? 1.0 : 0)
                     + (Policy["meruru_v2"] > 0 ? (csM.Encounter?.RoomType is MegaCrit.Sts2.Core.Rooms.RoomType.Elite or MegaCrit.Sts2.Core.Rooms.RoomType.Boss ? 0.8 : 0)
                                                  + (Have("Catalyst") > 0 || Have("FlexPotion") > 0 ? 0.4 : 0) : 0);

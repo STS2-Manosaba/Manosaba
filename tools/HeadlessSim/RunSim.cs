@@ -221,6 +221,13 @@ static partial class RunSim
                 await RunManager.Instance.SetActInternal(EncAct.TryGetValue(encId, out var ea) ? ea : 0);
                 if (StartMaxHp is { } smh) player.Creature.SetMaxHpInternal(smh);
                 if (StartHp is { } sh) player.Creature.SetCurrentHpInternal(sh);
+                // A10 ascension effects add an Ascender's Bane on run setup; a snapshot deck already has its own, so trim extras
+                if (SnapDeck != null)
+                {
+                    int want = SnapDeck.Count(x => x.TrimEnd('+') == "AscendersBane");
+                    foreach (var k in player.Deck.Cards.Where(x => x.GetType().Name == "AscendersBane").Skip(want).ToList())
+                        player.Deck.RemoveInternal(k);
+                }
                 if (StartPotions != null)
                 {
                     foreach (var p in player.Potions.ToList()) player.DiscardPotionInternal(p, silent: true);
