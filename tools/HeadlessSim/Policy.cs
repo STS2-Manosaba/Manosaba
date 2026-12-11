@@ -250,7 +250,9 @@ sealed class Policy
         ["mahou_chase"] = (0, 0, 10),        // in combat: value of Majoka toward 100 while the deck has no Mahou card (x share of 100)
         ["mahou_chase_pick"] = (0, 0, 3),     // card pick: per 20 Majoka a card gives, while the deck has no Mahou card
         ["ps_as_block"] = (0, 0, 2),         // Meruru PotionSelect counted as block in the turn plan while hits get through (needs potion_recheck)
-        ["select_heal"] = (0, 0, 5),         // Meruru PotionSelect: heal option bonus at 20+ missing HP (scaled below)
+        ["select_heal_any"] = (0, 0, 1),      //   ...also without a potion engine in the deck
+        ["meruru_heal_end"] = (0, 0, 1),      // Meruru, hallway, no engine: drink heals as the fight is being won
+        ["select_heal"] = (0, 0, 5),        // Meruru PotionSelect: heal option bonus at 20+ missing HP (scaled below)
         ["meruru_make_room"] = (0, 0, 1),    // Meruru engine: drink loose potions so the engine's next potions fit
         ["engine_first"] = (0, 0, 3),        // pick bonus: first potion engine power (PotionFactory / AutomatedPotionMix)
         ["engine_dup"] = (0, 0, 3),           // pick penalty per engine power already in the deck (max 2)
@@ -2553,6 +2555,10 @@ sealed class Policy
             if (need > 0)
                 foreach (var p in pots.Where(p => !res.Contains(p) && Loose(p)).OrderByDescending(Value).Take(need)) res.Add(p);
         }
+        // meruru_heal_end (user 12/12: early on HP is kept up by blocking and PotionSelect heals): in hallway fights without
+        // the engine, heals are drunk as the fight is won (they are made again next fight), when the HP they give is missing
+        if (this["meruru_heal_end"] > 0 && merV2 && !bigFight && !engineFree && finishing)
+            foreach (var p in pots.Where(p => !res.Contains(p) && PVar(p, "Heal") > 0 && missing >= PVar(p, "Heal") * 0.8)) res.Add(p);
         if (!player.HasOpenPotionSlots && res.Count == 0)               // 欄位滿：用當下價值最高的一瓶，避免新藥水浪費
             res.Add(pots.OrderByDescending(Value).First());
         // pot_seq: the caller drinks only the first, then crafts and asks again -> heals last (a Catalyst from the cauldron
@@ -2677,7 +2683,7 @@ sealed class BotSelector : ICardSelector
                 // select_heal (user 12/12: heals picked whenever HP is missing): a lesser heal pairs into PainKiller and then
                 // Greater PainKiller (12), so its worth grows with the HP that is missing, not with its own 2 HP
                 return 0.25 * Math.Min(2, missingM) * lowM + (Have("LesserPainKillerPotion") % 2 == 1 ? 0.3 : 0)
-                       + (unmetM == 0 && engineM ? Policy["select_heal"] * Math.Min(1.0, missingM / 20.0) : 0);   // block first while hits get through
+                       + (unmetM == 0 && (engineM || Policy["select_heal_any"] > 0) ? Policy["select_heal"] * Math.Min(1.0, missingM / 20.0) : 0);   // block first while hits get through
             }
             var bestM = list.OrderByDescending(ScoreM).First();
             if (Policy.Trace) Console.WriteLine($"      [select] meruru [{string.Join(", ", list.Select(c => $"{c.GetType().Name.Replace("PotionSelect", "").Replace("PotionToken", "")} {ScoreM(c):F2}"))}]");
