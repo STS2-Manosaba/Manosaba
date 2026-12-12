@@ -8,6 +8,10 @@ imgs = {n[len('images/'):-4]: Image.open(io.BytesIO(z.read(n))).convert('RGBA')
 import glob
 if len(sys.argv) > 5:
     for f in glob.glob(sys.argv[5] + '/*.png'): imgs[os.path.basename(f)[:-4]] = Image.open(f).convert('RGBA')
+if os.environ.get('PACK_USED_ONLY'):   # drop rig images no attachment refers to (e.g. replaced by skins)
+    sk = json.load(open(skel, encoding='utf-8'))
+    used = {a.get('path', n) for s in sk['skins'] for v in s['attachments'].values() for n, a in v.items()}
+    imgs = {k: v for k, v in imgs.items() if k in used}
 pad, W = 2, 2048
 items = sorted(imgs.items(), key=lambda kv: -kv[1].height)
 x = y = rowh = 0; pos = {}

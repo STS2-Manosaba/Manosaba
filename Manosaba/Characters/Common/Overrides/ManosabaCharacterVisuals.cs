@@ -184,8 +184,18 @@ namespace Manosaba.Characters.Common.Overrides
 
 			_spineShowsMajoka = isMajoka;
 			_spineBody.Set("skeleton_data_res", isMajoka ? _majokaSpineData : _normalSpineData);
+			// The new skeleton starts on its default skin; let subclasses re-apply theirs.
+			OnSpineSkeletonChanged(_spineBody);
 			// A new skeleton starts with an empty animation state; send the animator back to idle.
 			_creatureNode?.SetAnimationTrigger("Idle");
+		}
+
+		/// <summary>The runtime-built SpineSprite, or null when the static sprite is used.</summary>
+		protected Node2D? SpineBodyNode => _spineBody != null && GodotObject.IsInstanceValid(_spineBody) ? _spineBody : null;
+
+		/// <summary>Called after the Spine body switches skeleton data (normal / majoka).</summary>
+		protected virtual void OnSpineSkeletonChanged(Node2D spineBody)
+		{
 		}
 
 		/// <summary>
@@ -238,7 +248,12 @@ namespace Manosaba.Characters.Common.Overrides
 		{
 			if (_creature != null && UsesSpineBody)
 			{
-				ApplySpineMajokaState(UsesMajokaPortrait(_creature));
+				// Death strips the majoka power; keep the skeleton (and its "die" pose) the creature died in.
+				if (_creature.IsAlive)
+				{
+					ApplySpineMajokaState(UsesMajokaPortrait(_creature));
+				}
+
 				return;
 			}
 

@@ -1,0 +1,1262 @@
+{
+ "canvas": 768,
+ "base": {
+  "psd": "seethrough_output_2M.psd"
+ },
+ "remove_slots": [
+  "footwear",
+  "legwear"
+ ],
+ "slots": [
+  {
+   "name": "shoes_under",
+   "piece": "shoes",
+   "bone": "root",
+   "after": "back hair"
+  },
+  {
+   "name": "shoes_over",
+   "piece": "shoes",
+   "bone": "root",
+   "after": "shoes_under"
+  },
+  {
+   "name": "bottomwear",
+   "piece": "skirt",
+   "bone": "hip",
+   "after": "shoes_over"
+  },
+  {
+   "name": "neck",
+   "piece": "top",
+   "bone": "chest",
+   "after": "bottomwear"
+  },
+  {
+   "name": "topwear",
+   "piece": "top",
+   "bone": "hip",
+   "template": "topwear",
+   "after": "neck"
+  },
+  {
+   "name": "headwear",
+   "piece": "headwear",
+   "bone": "head",
+   "after": "front hair"
+  },
+  {
+   "name": "handwear",
+   "piece": "top",
+   "bone": "upperarm_l",
+   "template": "handwear",
+   "after": "headwear"
+  }
+ ],
+ "body_slots": [
+  {
+   "name": "phone",
+   "bone": "forearm_l",
+   "src": [
+    "png",
+    "parts/m_phone.png",
+    452,
+    89
+   ],
+   "after": "handwear"
+  },
+  {
+   "name": "flash",
+   "bone": "forearm_l",
+   "src": [
+    "png",
+    "parts/flash.png",
+    408,
+    67
+   ],
+   "after": "phone",
+   "blend": "additive",
+   "hidden": true,
+   "alpha_keys": {
+    "power": [
+     [
+      0.55,
+      0
+     ],
+     [
+      0.58,
+      1
+     ],
+     [
+      0.7,
+      0.6
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "flash_s",
+   "bone": "root",
+   "src": [
+    "png",
+    "parts/flash.png",
+    437,
+    -13
+   ],
+   "after": "flash",
+   "blend": "additive",
+   "hidden": true,
+   "alpha_keys": {
+    "attack": [
+     [
+      0.5,
+      0
+     ],
+     [
+      0.53,
+      1
+     ],
+     [
+      0.65,
+      0.6
+     ],
+     [
+      0.85,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "under_body",
+   "bone": "hip",
+   "after": "back hair",
+   "hidden": true,
+   "show": {
+    "attack": [
+     0.16,
+     1.1
+    ]
+   },
+   "src": [
+    [
+     "pose",
+     "base",
+     [
+      "shrink",
+      4,
+      [
+       "layer_cut",
+       "topwear",
+       [
+        [
+         0,
+         0,
+         768,
+         210
+        ],
+        [
+         0,
+         340,
+         768,
+         768
+        ],
+        [
+         456,
+         0,
+         768,
+         768
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "pose",
+     "base",
+     [
+      "shrink",
+      4,
+      [
+       "layer_cut",
+       "bottomwear",
+       [
+        [
+         466,
+         0,
+         768,
+         768
+        ]
+       ],
+       [
+        -12,
+        0
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "under_stand",
+   "bone": "hip",
+   "after": "back hair",
+   "hide": {
+    "attack": [
+     0.16,
+     1.1
+    ]
+   },
+   "src": [
+    [
+     "shrink",
+     2,
+     [
+      "orig_png",
+      "src/stand_base_2M.png",
+      251,
+      368
+     ]
+    ]
+   ]
+  }
+ ],
+ "outfits": {
+  "plain": {
+   "psd": "seethrough_output_2M.psd",
+   "orig": "../../../Manosaba/Manosaba/images/characters/sawatari_coco/SawatariCocoM.png",
+   "pieces": {
+    "headwear": {
+     "headwear": [
+      [
+       "layer",
+       "headwear"
+      ]
+     ]
+    },
+    "top": {
+     "topwear": [
+      [
+       "layer",
+       "topwear"
+      ]
+     ],
+     "handwear": [
+      [
+       "layer",
+       "handwear"
+      ]
+     ]
+    },
+    "skirt": {
+     "bottomwear": [
+      [
+       "layer",
+       "bottomwear"
+      ]
+     ]
+    },
+    "shoes": {
+     "shoes_under": [
+      [
+       "layer",
+       "footwear"
+      ]
+     ],
+     "shoes_over": [
+      [
+       "layer",
+       "legwear"
+      ]
+     ]
+    }
+   },
+   "extend_up": {
+    "shoes_over": [
+     372,
+     430,
+     425,
+     395
+    ]
+   }
+  },
+  "punk_cat": {
+   "psd": "seethrough_punk_cat_2M.psd",
+   "orig": "../../../Manosaba/Manosaba/images/characters/sawatari_coco/equipment/punk_cat_majoka.png",
+   "anchor": {
+    "face": "face",
+    "feet": "footwear"
+   },
+   "pieces": {
+    "headwear": {
+     "headwear": [
+      [
+       "layer",
+       "headwear"
+      ]
+     ]
+    },
+    "top": {
+     "neck": [
+      [
+       "layer",
+       "neck"
+      ]
+     ],
+     "topwear": [
+      [
+       "layer",
+       "topwear"
+      ]
+     ],
+     "handwear": [
+      [
+       "layer",
+       "handwear"
+      ]
+     ]
+    },
+    "skirt": {
+     "bottomwear": [
+      [
+       "layer",
+       "bottomwear"
+      ]
+     ]
+    },
+    "shoes": {
+     "shoes_under": [
+      [
+       "layer",
+       "legwear"
+      ]
+     ],
+     "shoes_over": [
+      [
+       "layer",
+       "footwear"
+      ]
+     ]
+    }
+   },
+   "extend_up": {
+    "shoes_under": [
+     372,
+     430,
+     425,
+     395
+    ]
+   },
+   "fit": {
+    "mysterious_cat": {
+     "shoes_under": [
+      356,
+      10,
+      41
+     ],
+     "shoes_over": [
+      356,
+      10,
+      41
+     ]
+    }
+   }
+  },
+  "cybercat": {
+   "psd": "seethrough_cybercat_2M.psd",
+   "orig": "../../../Manosaba/Manosaba/images/characters/sawatari_coco/equipment/cybercat_majoka.png",
+   "anchor": {
+    "face": "face",
+    "feet": "footwear"
+   },
+   "pieces": {
+    "headwear": {
+     "headwear": [
+      [
+       "layer",
+       "headwear"
+      ]
+     ]
+    },
+    "top": {
+     "neck": [
+      [
+       "layer",
+       "neck"
+      ]
+     ],
+     "topwear": [
+      [
+       "layer",
+       "topwear"
+      ]
+     ],
+     "handwear": [
+      [
+       "layer",
+       "handwear"
+      ]
+     ]
+    },
+    "skirt": {
+     "bottomwear": [
+      [
+       "layer",
+       "bottomwear"
+      ]
+     ]
+    },
+    "shoes": {
+     "shoes_under": [
+      [
+       "layer",
+       "legwear"
+      ]
+     ],
+     "shoes_over": [
+      [
+       "layer",
+       "footwear"
+      ]
+     ]
+    }
+   },
+   "extend_up": {
+    "shoes_under": [
+     372,
+     430,
+     425,
+     395
+    ]
+   },
+   "fit": {
+    "mysterious_cat": {
+     "shoes_under": [
+      364,
+      0,
+      34
+     ],
+     "shoes_over": [
+      364,
+      0,
+      34
+     ]
+    }
+   }
+  },
+  "mysterious_cat": {
+   "psd": "seethrough_mysterious_cat_2M.psd",
+   "orig": "../../../Manosaba/Manosaba/images/characters/sawatari_coco/equipment/mysterious_cat_majoka.png",
+   "anchor": {
+    "face": "face",
+    "feet": "footwear"
+   },
+   "pieces": {
+    "headwear": {
+     "headwear": [
+      [
+       "layer",
+       "headwear"
+      ]
+     ]
+    },
+    "top": {
+     "neck": [
+      [
+       "layer",
+       "neck"
+      ]
+     ],
+     "topwear": [
+      [
+       "layer",
+       "topwear"
+      ]
+     ],
+     "handwear": [
+      [
+       "layer",
+       "handwear"
+      ]
+     ]
+    },
+    "skirt": {
+     "bottomwear": [
+      [
+       "layer_cut",
+       "legwear",
+       [
+        [
+         317,
+         517,
+         373,
+         549
+        ],
+        [
+         268,
+         529,
+         373,
+         816
+        ],
+        [
+         399,
+         543,
+         473,
+         816
+        ]
+       ]
+      ]
+     ]
+    },
+    "shoes": {
+     "shoes_over": [
+      [
+       "layer",
+       "footwear"
+      ]
+     ],
+     "shoes_under": [
+      [
+       "base",
+       "legwear"
+      ]
+     ]
+    }
+   },
+   "extend_up": {
+    "shoes_under": [
+     372,
+     430,
+     425,
+     395
+    ]
+   },
+   "leg_clip": "bottomwear"
+  },
+  "cutie_cats": {
+   "psd": "seethrough_cutie_cats_2M.psd",
+   "orig": "../../../Manosaba/Manosaba/images/characters/sawatari_coco/equipment/cutie_cats_majoka.png",
+   "anchor": {
+    "face": "face",
+    "feet": "legwear",
+    "scale": 1.0
+   },
+   "pieces": {
+    "headwear": {
+     "headwear": [
+      [
+       "layer",
+       "headwear"
+      ]
+     ]
+    },
+    "top": {
+     "neck": [
+      [
+       "layer",
+       "neck"
+      ]
+     ],
+     "topwear": [
+      [
+       "layer",
+       "topwear"
+      ]
+     ],
+     "handwear": [
+      [
+       "layer",
+       "handwear-l"
+      ]
+     ]
+    },
+    "skirt": {
+     "bottomwear": [
+      [
+       "layer",
+       "bottomwear"
+      ]
+     ]
+    },
+    "shoes": {
+     "shoes_under": [
+      [
+       "layer",
+       "legwear"
+      ]
+     ],
+     "shoes_over": [
+      [
+       "png",
+       "parts/cutie_m_boots.png",
+       282,
+       560
+      ]
+     ]
+    }
+   },
+   "extend_up": {
+    "shoes_under": [
+     372,
+     430,
+     425,
+     395
+    ]
+   },
+   "fit": {
+    "mysterious_cat": {
+     "shoes_under": [
+      380,
+      -9,
+      20
+     ],
+     "shoes_over": [
+      380,
+      -9,
+      20
+     ]
+    }
+   }
+  }
+ },
+ "move_before": [
+  [
+   "eyewhite-r",
+   "irides-r"
+  ],
+  [
+   "eyewhite-l",
+   "irides-r"
+  ]
+ ],
+ "poses": {
+  "selfie": {
+   "anim": "attack",
+   "on": 0.16,
+   "off": 1.1,
+   "fallback": "plain",
+   "hide": [
+    "phone",
+    "legclip"
+   ],
+   "outfits": {
+    "plain": {
+     "psd": "seethrough_selfie_plain_2M.psd",
+     "anchor": {
+      "face": "face",
+      "feet": "footwear"
+     },
+     "pieces": {
+      "top": {
+       "neck": [
+        [
+         "layer",
+         "neck"
+        ]
+       ],
+       "topwear": [
+        [
+         "layer",
+         "topwear"
+        ]
+       ],
+       "handwear": [
+        [
+         "layer",
+         "handwear-l"
+        ],
+        [
+         "layer",
+         "handwear-r"
+        ],
+        [
+         "layer",
+         "objects"
+        ]
+       ]
+      },
+      "skirt": {
+       "bottomwear": [
+        [
+         "layer",
+         "bottomwear"
+        ]
+       ]
+      },
+      "shoes": {
+       "shoes_under": [
+        [
+         "bridge",
+         "base",
+         [
+          "layer_cut",
+          "legwear",
+          [
+           [
+            0,
+            0,
+            340,
+            768
+           ]
+          ],
+          [
+           -14,
+           0
+          ]
+         ],
+         [
+          "layer_minus",
+          "legwear",
+          "bottomwear",
+          2
+         ],
+         350,
+         "auto",
+         {
+          "split": 409
+         }
+        ],
+        [
+         "missing",
+         330
+        ],
+        [
+         "layer",
+         "footwear"
+        ]
+       ],
+       "shoes_over": [
+        [
+         "layer",
+         "legwear"
+        ]
+       ]
+      }
+     },
+     "orig": "src/selfie/orig_0.png"
+    },
+    "cutie_cats": {
+     "psd": "seethrough_selfie_cutie_cats_2M.psd",
+     "anchor": {
+      "face": "face",
+      "feet": "legwear",
+      "scale": 1.03
+     },
+     "pieces": {
+      "top": {
+       "neck": [
+        [
+         "layer",
+         "neck"
+        ]
+       ],
+       "topwear": [
+        [
+         "layer",
+         "topwear"
+        ]
+       ],
+       "handwear": [
+        [
+         "layer",
+         "handwear-l"
+        ],
+        [
+         "layer",
+         "handwear-r"
+        ],
+        [
+         "layer",
+         "objects"
+        ]
+       ]
+      },
+      "skirt": {
+       "bottomwear": [
+        [
+         "layer",
+         "bottomwear"
+        ]
+       ]
+      },
+      "shoes": {
+       "shoes_under": [
+        [
+         "bridge",
+         "base",
+         [
+          "layer_cut",
+          "legwear",
+          [
+           [
+            0,
+            0,
+            340,
+            768
+           ]
+          ],
+          [
+           -14,
+           0
+          ]
+         ],
+         [
+          "layer_minus",
+          "legwear",
+          "bottomwear",
+          2
+         ],
+         350,
+         "auto",
+         {
+          "split": 411
+         }
+        ],
+        [
+         "missing",
+         450
+        ],
+        [
+         "layer",
+         "legwear"
+        ]
+       ],
+       "shoes_over": [
+        [
+         "layer",
+         "footwear"
+        ],
+        [
+         "missing",
+         360,
+         450,
+         270,
+         360
+        ]
+       ]
+      }
+     },
+     "orig": "src/selfie/orig_1.png"
+    },
+    "punk_cat": {
+     "psd": "seethrough_selfie_punk_cat_2M.psd",
+     "anchor": {
+      "face": "face",
+      "feet": "footwear"
+     },
+     "pieces": {
+      "top": {
+       "neck": [
+        [
+         "layer",
+         "neck"
+        ]
+       ],
+       "topwear": [
+        [
+         "layer",
+         "topwear"
+        ]
+       ],
+       "handwear": [
+        [
+         "layer",
+         "handwear-l"
+        ],
+        [
+         "layer",
+         "handwear-r"
+        ]
+       ]
+      },
+      "skirt": {
+       "bottomwear": [
+        [
+         "layer",
+         "bottomwear"
+        ]
+       ]
+      },
+      "shoes": {
+       "shoes_under": [
+        [
+         "bridge",
+         "base",
+         [
+          "layer_cut",
+          "legwear",
+          [
+           [
+            0,
+            0,
+            340,
+            768
+           ]
+          ],
+          [
+           -14,
+           0
+          ]
+         ],
+         [
+          "layer_minus",
+          "legwear",
+          "bottomwear",
+          2
+         ],
+         350,
+         "auto",
+         {
+          "split": 396
+         }
+        ],
+        [
+         "missing",
+         450
+        ],
+        [
+         "layer",
+         "legwear"
+        ]
+       ],
+       "shoes_over": [
+        [
+         "layer",
+         "footwear"
+        ]
+       ]
+      }
+     },
+     "orig": "src/selfie/orig_7.png",
+     "shift": {
+      "dx": 18,
+      "waist_y": 291,
+      "neck_y": 128
+     }
+    },
+    "cybercat": {
+     "psd": "seethrough_selfie_cybercat_2M.psd",
+     "anchor": {
+      "face": "face",
+      "feet": "footwear"
+     },
+     "pieces": {
+      "top": {
+       "neck": [
+        [
+         "layer",
+         "neck"
+        ]
+       ],
+       "topwear": [
+        [
+         "orig_gap",
+         370,
+         286,
+         432,
+         310
+        ],
+        [
+         "layer",
+         "topwear"
+        ]
+       ],
+       "handwear": [
+        [
+         "layer",
+         "handwear-l"
+        ],
+        [
+         "layer",
+         "handwear-r"
+        ]
+       ]
+      },
+      "skirt": {
+       "bottomwear": [
+        [
+         "layer",
+         "bottomwear"
+        ]
+       ]
+      },
+      "shoes": {
+       "shoes_under": [
+        [
+         "bridge",
+         "base",
+         [
+          "layer_cut",
+          "legwear",
+          [
+           [
+            0,
+            0,
+            340,
+            768
+           ]
+          ],
+          [
+           -14,
+           0
+          ]
+         ],
+         [
+          "layer_minus",
+          "legwear",
+          "bottomwear",
+          2
+         ],
+         350,
+         "auto",
+         {
+          "split": 379
+         }
+        ],
+        [
+         "missing",
+         450
+        ],
+        [
+         "layer",
+         "legwear"
+        ]
+       ],
+       "shoes_over": [
+        [
+         "layer",
+         "footwear"
+        ]
+       ]
+      }
+     },
+     "orig": "src/selfie/orig_8.png",
+     "shift": {
+      "dx": 22,
+      "waist_y": 305,
+      "neck_y": 128
+     },
+     "fit": {
+      "mysterious_cat": {
+       "shoes_under": [
+        388,
+        -16,
+        27
+       ],
+       "shoes_over": [
+        388,
+        -16,
+        27
+       ],
+       "bottomwear": {
+        "stand": "mysterious_cat__bottomwear",
+        "mirror_up": 362,
+        "dx": 19,
+        "dy": 6
+       }
+      }
+     }
+    },
+    "mysterious_cat": {
+     "psd": "seethrough_selfie_mysterious_cat_2M.psd",
+     "anchor": {
+      "face": "face",
+      "feet": "footwear"
+     },
+     "pieces": {
+      "top": {
+       "neck": [
+        [
+         "layer",
+         "neck"
+        ]
+       ],
+       "topwear": [
+        [
+         "layer",
+         "topwear"
+        ]
+       ],
+       "handwear": [
+        [
+         "layer",
+         "handwear-l"
+        ],
+        [
+         "layer",
+         "handwear-r"
+        ],
+        [
+         "layer",
+         "objects"
+        ]
+       ]
+      },
+      "skirt": {
+       "bottomwear": [
+        [
+         "mirror_up",
+         [
+          "layer_cut",
+          "bottomwear",
+          [
+           [
+            262,
+            420,
+            305,
+            485
+           ],
+           [
+            305,
+            452,
+            343,
+            515
+           ],
+           [
+            285,
+            550,
+            497,
+            640
+           ]
+          ]
+         ],
+         342
+        ]
+       ]
+      },
+      "shoes": {
+       "shoes_under": [
+        [
+         "bridge",
+         "base",
+         [
+          "layer_cut",
+          "legwear",
+          [
+           [
+            0,
+            0,
+            340,
+            768
+           ]
+          ],
+          [
+           -14,
+           0
+          ]
+         ],
+         [
+          "pose",
+          "plain",
+          [
+           "layer_minus",
+           "legwear",
+           "bottomwear",
+           2
+          ]
+         ],
+         350,
+         "auto",
+         {
+          "split": 409
+         }
+        ],
+        [
+         "pose",
+         "plain",
+         [
+          "layer",
+          "legwear"
+         ]
+        ],
+        [
+         "missing",
+         330,
+         768,
+         345,
+         768
+        ]
+       ],
+       "shoes_over": [
+        [
+         "layer_cut",
+         "footwear",
+         [
+          [
+           380,
+           600,
+           480,
+           768
+          ]
+         ],
+         [
+          2,
+          28
+         ]
+        ],
+        [
+         "layer_cut",
+         "footwear",
+         [
+          [
+           200,
+           380,
+           320,
+           520
+          ]
+         ],
+         [
+          8,
+          0
+         ]
+        ]
+       ]
+      }
+     },
+     "orig": "src/selfie/orig_9.png"
+    },
+    "base": {
+     "psd": "seethrough_selfie_base_2M.psd",
+     "anchor": {
+      "like": "plain"
+     },
+     "pieces": {},
+     "orig": "src/selfie/orig_12.png",
+     "thigh_seam": [
+      [
+       350,
+       409
+      ],
+      [
+       380,
+       409
+      ],
+      [
+       410,
+       411
+      ],
+      [
+       430,
+       412
+      ],
+      [
+       460,
+       416
+      ]
+     ]
+    }
+   },
+   "trim": {
+    "shoes": [
+     "bottomwear",
+     2
+    ]
+   },
+   "clip_to_orig": true
+  }
+ }
+}

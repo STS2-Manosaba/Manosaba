@@ -5,6 +5,8 @@ using manosaba.Characters.SawatariCoco.Helpers;
 using manosaba.Characters.SawatariCoco.Relics;
 using manosaba.Extensions;
 using Manosaba.Extensions;
+using MegaCrit.Sts2.Core.Animation;
+using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
 
@@ -64,4 +66,27 @@ public class SawatariCoco : PlaceholderCharacterModel
     public override string CustomAttackSfx => SawatariCocoSfx.Instance.CharacterAttack ?? null!;
     public override string CustomCastSfx => SawatariCocoSfx.Instance.CharacterCast ?? null!;
     public override string CustomDeathSfx => SawatariCocoSfx.Instance.CharacterDeath ?? null!;
+
+    /// <summary>
+    /// Spine body (animations/sawatari_coco, plus _majoka): idle / attack / hurt / power / die; Cast and PowerUp both play "power" (photo flash).
+    /// Outfit pieces are Spine skins picked by SawatariCocoCharacterVisuals.
+    /// </summary>
+    public override CreatureAnimator? SetupCustomAnimationStates(MegaSprite controller)
+    {
+        AnimState idle = new("idle", true);
+        AnimState hurt = new("hurt") { NextState = idle };
+        AnimState attack = new("attack") { NextState = idle };
+        AnimState power = new("power") { NextState = idle };
+        AnimState die = new("die");
+
+        CreatureAnimator animator = new(idle, controller);
+        animator.AddAnyState("Idle", idle);
+        animator.AddAnyState("Relaxed", idle);
+        animator.AddAnyState("Dead", die);
+        animator.AddAnyState("Hit", hurt);
+        animator.AddAnyState("Attack", attack);
+        animator.AddAnyState("Cast", power);
+        animator.AddAnyState("PowerUp", power);
+        return animator;
+    }
 }

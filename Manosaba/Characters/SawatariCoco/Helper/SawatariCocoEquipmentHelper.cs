@@ -163,6 +163,19 @@ public static class SawatariCocoEquipmentHelper
         return $"res://Manosaba/images/characters/sawatari_coco/equipment/{seriesKey}{majokaSuffix}.png";
     }
 
+    /// <summary>Spine skin for one worn piece: "&lt;series&gt;/&lt;piece&gt;", "plain/&lt;piece&gt;" when the slot is empty.</summary>
+    public static string GetPieceSkinName(EquipmentSeries series, EquipmentSlot slot)
+    {
+        string piece = slot switch
+        {
+            EquipmentSlot.Headwear => "headwear",
+            EquipmentSlot.Top => "top",
+            EquipmentSlot.Skirt => "skirt",
+            _ => "shoes",
+        };
+        return $"{GetSeriesFileKey(series) ?? "plain"}/{piece}";
+    }
+
     private static string? GetSeriesFileKey(EquipmentSeries series)
         => series switch
         {
@@ -330,7 +343,7 @@ public static class SawatariCocoEquipmentHelper
     private static int GetSlotScore<T>(Creature creature) where T : EquipmentSlotPowerBase
         => creature.GetPower<T>()?.SlotScore ?? 0;
 
-    private static EquipmentSeries GetSlotSeries(Creature creature, EquipmentSlot slot) => slot switch
+    public static EquipmentSeries GetSlotSeries(Creature creature, EquipmentSlot slot) => slot switch
     {
         EquipmentSlot.Headwear => creature.GetPower<EquipmentHeadwearSlotPower>()?.EquippedSeries ?? EquipmentSeries.None,
         EquipmentSlot.Top => creature.GetPower<EquipmentTopSlotPower>()?.EquippedSeries ?? EquipmentSeries.None,

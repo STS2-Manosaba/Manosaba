@@ -376,3 +376,6 @@ Manosaba/Local.Build.props
 Manosaba/_mods_out/
 Manosaba/_mods_outBaseLib/
 Manosaba/_mods_outManosaba/
+
+# Coco spine build output
+tools/spine_anim/coco/out/
