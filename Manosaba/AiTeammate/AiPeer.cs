@@ -31,7 +31,15 @@ internal static class AiPeer
     /// <summary>True for ids handed out by NextFreeId (used to recognise AI players in a save).</summary>
     internal static bool IsAiRange(ulong id) => id >= FirstAiId && id < FirstAiId + 64;
 
-    internal static void Register(ulong id) => _ids.Add(id);
+    /// <summary>
+    /// Master switch for the AI teammate feature. Off for now (known issues: several AIs can be added, the AI's name
+    /// shows as "anonymous", and in combat the AI only plays after the human ends the turn, then the turn never
+    /// passes to the enemies). With it off no lobby controls are shown and no AI id is ever registered, so every
+    /// other AI patch stays idle.
+    /// </summary>
+    internal const bool Enabled = false;
+
+    internal static void Register(ulong id) { if (Enabled) _ids.Add(id); }
 
     internal static void Unregister(ulong id) => _ids.Remove(id);
 

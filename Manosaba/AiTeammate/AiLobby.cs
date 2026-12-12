@@ -67,6 +67,7 @@ internal static class Patch_CharacterSelect_AiTeammateControls
     private static void Postfix(NCharacterSelectScreen __instance)
     {
         AiPeer.Clear();
+        if (!AiPeer.Enabled) return;
         if (__instance.GetNodeOrNull("ManosabaAiTeammate") != null) return;
         var chars = AiLobby.Characters();
         if (chars.Count == 0) return;
@@ -101,7 +102,7 @@ internal static class Patch_LoadRunLobby_RestoreAiTeammates
     private static void Postfix(LoadRunLobby __instance)
     {
         AiPeer.Clear();
-        if (__instance.NetService.Type != NetGameType.Host) return;
+        if (!AiPeer.Enabled || __instance.NetService.Type != NetGameType.Host) return;
         foreach (var sp in __instance.Run.Players)
         {
             if (!AiPeer.IsAiRange(sp.NetId) || __instance.Players.Any(p => p.id == sp.NetId)) continue;
