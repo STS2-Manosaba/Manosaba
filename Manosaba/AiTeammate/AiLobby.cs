@@ -25,7 +25,7 @@ internal static class AiLobby
         LocString.GetIfExists("settings_ui", "MANOSABA-" + key)?.GetFormattedText() ?? fallback;
 
     internal static List<CharacterModel> Characters() =>
-        ModelDb.AllCharacters.Where(c => c.GetType().Namespace?.StartsWith("Manosaba") == true)
+        ModelDb.AllCharacters.Where(c => c.GetType().Namespace?.StartsWith("manosaba", StringComparison.OrdinalIgnoreCase) == true)
             .OrderBy(c => c.GetType().Name, StringComparer.Ordinal).ToList();
 
     internal static bool Add(StartRunLobby lobby, CharacterModel character)
