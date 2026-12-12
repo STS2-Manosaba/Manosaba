@@ -247,7 +247,8 @@ sealed class Policy
         ["stall_max_in"] = (12, 0, 60),       // ... and the enemy's attack this turn is at most this
         ["stall_turns"] = (8, 1, 30),         // ... for at most this many turns
         ["stall_turns_ne"] = (2, 1, 30),      // ... meruru_stall 2 without an engine: at most this many turns
-        ["ps_future"] = (0, 0, 10),           // Meruru PotionSelect: flat extra value for potions kept / Catalyst rolls
+        ["ps_drink_now"] = (0, 0, 1),         // Meruru hallway: drink lesser/normal Block potions to cover any attack, overshoot ok
+        ["ps_future"] = (0, 0, 10),          // Meruru PotionSelect: flat extra value for potions kept / Catalyst rolls
         ["cat_delay"] = (0, 0, 1),           // Meruru: hold the last hallway kill one turn so PotionSelect + Catalyst heal fits (see CatDelay)
         ["cat_delay_min"] = (12, 0, 40),      // ... HP missing at least this
         ["ps_free_heal"] = (0, 0, 1),        // Meruru PotionSelect: hallway turn with nothing getting through -> PainKillers
@@ -2884,6 +2885,18 @@ sealed class Policy
             static bool Family(PotionModel p) => p.GetType().Name is var n && (n.Contains("Block") || n.Contains("Flex") || n == "GreaterPainKillerPotion");
             foreach (var p in pots)
                 if ((PVar(p, "Block") > 0 || this["meruru_hall_use"] > 0 && Family(p)) && Value(p) > 0) res.Add(p);
+            // ps_drink_now (user 12/13, confirmed: "on purpose, to free the slot and roll the Catalyst"): whenever an attack
+            // comes, lesser / normal Block potions are drunk until it is covered, overshoot allowed (Greater Block keeps its rule)
+            if (this["ps_drink_now"] > 0)
+            {
+                int needB = Math.Max(0, IncomingDamage(player, combat) - c.Block) - (int)res.Sum(p => PVar(p, "Block"));
+                foreach (var p in pots.Where(p => !res.Contains(p) && PVar(p, "Block") > 0 && !p.GetType().Name.StartsWith("Greater"))
+                             .OrderBy(p => PVar(p, "Block")))
+                {
+                    if (needB <= 0) break;
+                    res.Add(p); needB -= (int)PVar(p, "Block");
+                }
+            }
             // ps_heal_cat: the Greater PainKiller it made is drunk once its heal is missing (made again next fight)
             if (this["ps_heal_cat"] > 0)
                 foreach (var p in pots.Where(p => !res.Contains(p) && p.GetType().Name == "GreaterPainKillerPotion" && missing >= 0.8 * PVar(p, "Heal")))
