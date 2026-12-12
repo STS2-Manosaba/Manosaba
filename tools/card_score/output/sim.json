@@ -48,132 +48,132 @@
 "perf": {
 "Defect": {
 "runs": 240,
-"updated": "12/06 20:45",
-"act1": 0.483,
+"updated": "12/12 14:43",
+"act1": 0.6,
 "win": 0.0,
-"first2": 0.058
+"first2": 0.054
 },
 "HasumiLeia": {
 "runs": 240,
-"updated": "12/06 20:47",
-"act1": 0.833,
-"win": 0.071,
-"first2": 0.026
+"updated": "12/12 14:43",
+"act1": 0.858,
+"win": 0.087,
+"first2": 0.029
 },
 "HikamiMeruru": {
 "runs": 240,
-"updated": "12/06 20:44",
-"act1": 0.167,
-"win": 0.037,
-"first2": 0.193
+"updated": "12/12 14:43",
+"act1": 0.446,
+"win": 0.129,
+"first2": 0.101
 },
 "HoshoMago": {
 "runs": 240,
-"updated": "12/06 20:44",
-"act1": 0.188,
+"updated": "12/12 14:43",
+"act1": 0.3,
 "win": 0.0,
 "first2": 0.123
 },
 "Ironclad": {
 "runs": 240,
-"updated": "12/06 20:45",
-"act1": 0.237,
+"updated": "12/12 14:43",
+"act1": 0.304,
 "win": 0.0,
-"first2": 0.042
+"first2": 0.04
 },
 "JogasakiNoah": {
 "runs": 240,
-"updated": "12/06 20:50",
-"act1": 0.979,
-"win": 0.471,
-"first2": 0.023
+"updated": "12/12 14:43",
+"act1": 0.975,
+"win": 0.496,
+"first2": 0.022
 },
 "KurobeNanoka": {
 "runs": 240,
-"updated": "12/06 20:52",
-"act1": 0.946,
-"win": 0.392,
-"first2": 0.005
+"updated": "12/12 14:43",
+"act1": 0.908,
+"win": 0.429,
+"first2": 0.007
 },
 "NatsumeAnan": {
 "runs": 240,
-"updated": "12/06 20:48",
-"act1": 0.7,
-"win": 0.117,
-"first2": 0.048
+"updated": "12/12 14:43",
+"act1": 0.783,
+"win": 0.133,
+"first2": 0.047
 },
 "Necrobinder": {
 "runs": 240,
-"updated": "12/06 20:44",
-"act1": 0.113,
+"updated": "12/12 14:43",
+"act1": 0.196,
 "win": 0.0,
-"first2": 0.054
+"first2": 0.056
 },
 "NikaidoHiro": {
 "runs": 240,
-"updated": "12/06 20:46",
-"act1": 0.521,
-"win": 0.025,
-"first2": 0.062
+"updated": "12/12 14:43",
+"act1": 0.608,
+"win": 0.05,
+"first2": 0.067
 },
 "Regent": {
 "runs": 240,
-"updated": "12/06 20:44",
-"act1": 0.283,
+"updated": "12/12 14:43",
+"act1": 0.412,
 "win": 0.0,
-"first2": 0.06
+"first2": 0.063
 },
 "SaekiMiria": {
 "runs": 240,
-"updated": "12/06 20:47",
-"act1": 0.517,
-"win": 0.021,
-"first2": 0.073
+"updated": "12/12 14:43",
+"act1": 0.642,
+"win": 0.092,
+"first2": 0.07
 },
 "SakurabaEma": {
 "runs": 240,
-"updated": "12/06 20:04",
-"act1": 0.433,
-"win": 0.017,
-"first2": 0.095
+"updated": "12/12 14:43",
+"act1": 0.542,
+"win": 0.021,
+"first2": 0.106
 },
 "SawatariCoco": {
 "runs": 240,
-"updated": "12/06 20:47",
-"act1": 0.7,
-"win": 0.125,
-"first2": 0.089
+"updated": "12/12 14:43",
+"act1": 0.717,
+"win": 0.1,
+"first2": 0.092
 },
 "ShitoAlisa": {
 "runs": 240,
-"updated": "12/06 23:28",
-"act1": 0.629,
+"updated": "12/12 14:43",
+"act1": 0.679,
 "win": 0.087,
-"first2": 0.042
+"first2": 0.04
 },
 "Silent": {
 "runs": 240,
-"updated": "12/06 20:45",
-"act1": 0.188,
+"updated": "12/12 14:43",
+"act1": 0.25,
 "win": 0.0,
-"first2": 0.053
+"first2": 0.056
 },
 "TachibanaSherry": {
 "runs": 240,
-"updated": "12/06 20:48",
-"act1": 0.904,
-"win": 0.237,
-"first2": 0.052
+"updated": "12/12 14:43",
+"act1": 0.896,
+"win": 0.271,
+"first2": 0.056
 },
 "TonoHanna": {
 "runs": 240,
-"updated": "12/06 20:46",
-"act1": 0.471,
-"win": 0.021,
-"first2": 0.065
+"updated": "12/12 14:43",
+"act1": 0.55,
+"win": 0.042,
+"first2": 0.063
 }
 },
-"perf_source": "final10_a10",
+"perf_source": "final12_a10",
 "snaps": 6,
 "vanilla_median": {
 "Rare": 0.0156,
