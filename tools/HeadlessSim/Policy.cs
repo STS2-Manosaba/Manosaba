@@ -247,7 +247,10 @@ sealed class Policy
         ["stall_max_in"] = (12, 0, 60),       // ... and the enemy's attack this turn is at most this
         ["stall_turns"] = (8, 1, 30),         // ... for at most this many turns
         ["stall_turns_ne"] = (2, 1, 30),      // ... meruru_stall 2 without an engine: at most this many turns
-        ["ps_free_heal"] = (0, 0, 1),         // Meruru PotionSelect: hallway turn with nothing getting through -> PainKillers
+        ["ps_future"] = (0, 0, 10),           // Meruru PotionSelect: flat extra value for potions kept / Catalyst rolls
+        ["cat_delay"] = (0, 0, 1),           // Meruru: hold the last hallway kill one turn so PotionSelect + Catalyst heal fits (see CatDelay)
+        ["cat_delay_min"] = (12, 0, 40),      // ... HP missing at least this
+        ["ps_free_heal"] = (0, 0, 1),        // Meruru PotionSelect: hallway turn with nothing getting through -> PainKillers
         ["ps_free_heal_min"] = (6, 0, 30),    // ... when at least this much HP is missing
         ["meruru_hall_block"] = (0, 0, 1),    // Meruru: block potions drunk in hallway fights when hits leak (not only in danger)
         ["suck_full"] = (0, 0, 1),            // vs Suck: block potions for any leak (no leak threshold / split)
@@ -487,6 +490,49 @@ sealed class Policy
         st.LastHp = c.CurrentHp;
         if (Trace && ok) Console.WriteLine($"      [stall] T{turn} HP {c.CurrentHp}/{c.MaxHp} enemy {alive[0].Monster?.GetType().Name} {alive[0].CurrentHp} incoming {incoming}");
         return ok;
+    }
+
+    sealed class CatDelayState { public int Turn = -1; public bool Active, Used; }
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ICombatState, CatDelayState> CatDelayStates = new();
+
+    /// <summary>
+    /// cat_delay (user 12/13, confirmed "with a Catalyst I stall"): Meruru holds a Catalyst, one enemy is left in a hallway fight,
+    /// HP is 12+ below max, PotionSelect comes next turn for sure (draw pile no bigger than the draw, or in hand but this turn's
+    /// energy cannot pay for it) and this turn's hand blocks the whole attack -> skip attacks for ONE turn, so next turn
+    /// PotionSelect -> PainKiller pair -> + Catalyst -> Greater PainKiller (12 HP) fits in the finishing turn.
+    /// </summary>
+    public bool CatDelay(Player player, ICombatState combat, int turn)
+    {
+        if (this["cat_delay"] <= 0 || player.Character?.GetType().Name != "HikamiMeruru" || player.PlayerCombatState is not { } pcs) return false;
+        var st = CatDelayStates.GetOrCreateValue(combat);
+        if (st.Turn == turn) return st.Active;
+        st.Turn = turn;
+        st.Active = false;
+        if (st.Used) return false;
+        var c = player.Creature;
+        var alive = combat.Enemies.Where(e => e.IsAlive).ToList();
+        if (alive.Count != 1 || combat.Encounter?.RoomType is MegaCrit.Sts2.Core.Rooms.RoomType.Elite or MegaCrit.Sts2.Core.Rooms.RoomType.Boss) return false;
+        if (c.MaxHp - c.CurrentHp < this["cat_delay_min"] || !player.Potions.Any(p => p.GetType().Name == "Catalyst")) return false;
+        if (!player.HasOpenPotionSlots) return false;
+        if (alive[0].Powers.Any(pw => NoStallPowers.Contains(pw.GetType().Name))) return false;
+        int energy = pcs.Energy;
+        bool psHand = pcs.Hand.Cards.Any(k => k.GetType().Name == "PotionSelect");
+        bool psNext = !psHand && pcs.DrawPile.Cards.Count <= 5 && pcs.DrawPile.Cards.Any(k => k.GetType().Name == "PotionSelect");
+        if (!psNext && !(psHand && energy < 3)) return false;
+        // this turn's hand must block the whole attack (block cards by block per energy)
+        int need = Math.Max(0, IncomingDamage(player, combat) - c.Block);
+        int blk = 0, e = energy;
+        foreach (var k in pcs.Hand.Cards.Where(k => k.Type != CardType.Attack && Var(k, "Block") > 0 && k.CanPlay(out _, out _))
+                     .OrderByDescending(k => Var(k, "Block") / Math.Max(0.5, k.EnergyCost.GetResolved())))
+        {
+            int cost = Math.Max(0, k.EnergyCost.GetResolved());
+            if (cost > e) continue;
+            e -= cost; blk += (int)Var(k, "Block");
+        }
+        if (blk < need) return false;
+        st.Active = st.Used = true;
+        if (Trace) Console.WriteLine($"      [cat_delay] T{turn} HP {c.CurrentHp}/{c.MaxHp} enemy {alive[0].Monster?.GetType().Name} {alive[0].CurrentHp} need {need} blk {blk}");
+        return true;
     }
 
     sealed class MkStallState { public int Turn = -1, StartTurn = -1, StartHp = -1; public bool Active, Aborted; }
@@ -1766,6 +1812,9 @@ sealed class Policy
                     other += this["ps_store"] * this["w_block"] * 5 * kept / 10.0;
                 }
                 else other += this["potion_select"] * Math.Max(asBlock, Math.Max(asStr, this["w_heal"] * 2 * rep));
+                // ps_future (user 12/12-13: PotionSelect played ~3x per hallway fight, bot ~0.5x): potions not needed now are
+                // kept for later fights, and every potion drunk rolls the Cauldron's Catalyst (20%+) -> heals / bigger blocks
+                if (this["ps_future"] > 0 && MeruruOn(player) && player.HasOpenPotionSlots) other += this["ps_future"];
             }
             // 戀人（Mago）：之後打這名敵人的傷害 × 層數% 回血 → 估本回合手上攻擊傷害 × 剩餘回合（上限 4），不超過已損失生命
             if (this["lovers_rule"] > 0 && c.GetType().Name == "TheLovers")
@@ -2113,7 +2162,7 @@ sealed class Policy
         }
         LastPlanValue = double.NaN;
         // stall (user play 12/12): with a potion engine and one harmless enemy left, keep it alive and heal up first
-        if (Stalling(player, combat, turn)) cands = cands.Where(k => k.Single + k.Aoe <= 0).ToList();
+        if (Stalling(player, combat, turn) || CatDelay(player, combat, turn)) cands = cands.Where(k => k.Single + k.Aoe <= 0).ToList();
         else if (MajokaStall(player, combat, turn))
             cands = cands.Where(k => k.Single + k.Aoe <= 0 || k.Card.TargetType == TargetType.Self || Var(k.Card, "MajokaPower") > 0).ToList();
         // enc_smog_hand (Living Fog): Smoggy is on the player; the first skill played smogs every other skill this turn, but the
