@@ -471,8 +471,15 @@ public sealed partial class AutopilotController : Node
         catch { return ""; }
     }
 
+    /// <summary>
+    /// decisions.log（自動戰鬥決策與手動遊玩對照紀錄）的總開關。發布版關閉，不在玩家電腦額外寫檔；
+    /// 調整平衡、要分析玩家打法時改回 true 重建。
+    /// </summary>
+    internal const bool DecisionLogEnabled = false;
+
     internal static void LogDecision(string line)
     {
+        if (!DecisionLogEnabled) return;
         string stamped = $"{DateTime.Now:HH:mm:ss} {line}";
         try
         {

@@ -24,7 +24,7 @@ internal static class ShadowLog
     private static bool Ready(Player? player, out Policy policy, out ICombatState combat)
     {
         policy = null!; combat = null!;
-        if (AutopilotController.Active || player == null) return false;
+        if (!AutopilotController.DecisionLogEnabled || AutopilotController.Active || player == null) return false;
         if (!CombatManager.Instance.IsInProgress || !RunManager.Instance.IsInProgress) return false;
         if (RunManager.Instance.NetService?.Type != NetGameType.Singleplayer) return false;
         if (!LocalContext.IsMe(player) || !AutopilotBrain.IsSupported(player)) return false;
@@ -110,7 +110,7 @@ internal static class Patch_CardSelect_ChooseACard_ShadowLog
 {
     private static void Postfix(IReadOnlyList<CardModel> cards, Player player, ref Task<CardModel?> __result)
     {
-        if (AutopilotController.Active || !LocalContext.IsMe(player) || !AutopilotBrain.IsSupported(player)) return;
+        if (!AutopilotController.DecisionLogEnabled || AutopilotController.Active || !LocalContext.IsMe(player) || !AutopilotBrain.IsSupported(player)) return;
         if (RunManager.Instance.NetService?.Type != NetGameType.Singleplayer || AutopilotBrain.BasePolicy is not { } bp) return;
         string bot = "?";
         try
@@ -141,7 +141,7 @@ internal static class Patch_PotionCraft_ShadowLog
 {
     private static void Prefix(Player owner, PotionModel first, PotionModel second)
     {
-        if (AutopilotController.Active || !LocalContext.IsMe(owner)) return;
+        if (!AutopilotController.DecisionLogEnabled || AutopilotController.Active || !LocalContext.IsMe(owner)) return;
         if (RunManager.Instance.NetService?.Type != NetGameType.Singleplayer) return;
         AutopilotController.LogDecision($"  you craft {first.GetType().Name} + {second.GetType().Name}"
             + $" (combat {CombatManager.Instance.IsInProgress}) slots [{string.Join(", ", owner.Potions.Select(p => p.GetType().Name))}]");
