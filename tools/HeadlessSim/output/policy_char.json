@@ -52,7 +52,8 @@
   "craft_split": 1,
   "ps_heal_end": 1,
   "ps_heal_cat": 1,
-  "ps_heal_cat_turns": 3
+  "ps_heal_cat_turns": 3,
+  "w_heal": 0.15
  },
  "HoshoMago": {
   "enc_sand_race": 10
