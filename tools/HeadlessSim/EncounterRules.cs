@@ -49,6 +49,11 @@ static class EncounterRules
                 if (toKill > sand - 1) v += p["enc_sand_race"] * (sand <= 3 ? 3 : sand == 4 ? p["enc_sand_race_s4"] : 0);   // Sandpit 5+: no hurry
             }
         }
+        // GrandHeal exhausts every status card in all piles, FranticEscape included -> The Insatiable's Sandpit can no longer
+        // be pushed back (Meruru replay: GrandHeal before the Escapes = 7/40 losses). Cost per Escape it would remove.
+        if (p["enc_gh_frantic"] > 0 && c.GetType().Name == "GrandHeal" && player.PlayerCombatState is { } pcsG
+            && combat.Enemies.Any(e => e.IsAlive && e.Powers.Any(x => x.GetType().Name == "SandpitPower")))
+            v -= p["enc_gh_frantic"] * pcsG.AllCards.Count(k => k.GetType().Name == "FranticEscape" && k.Pile?.Type != MegaCrit.Sts2.Core.Entities.Cards.PileType.Exhaust);
         // Test Subject（Enrage）：每打一張技能，敵人 +N 力量（之後每段攻擊都更痛，估 3 回合）
         if (skill && Enemy(combat, "EnragePower") is > 0 and var enrage)
         {

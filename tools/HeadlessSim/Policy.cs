@@ -222,6 +222,7 @@ sealed class Policy
         ["mp_mend_below"] = (0.5, 0.2, 0.9),
         ["enc_sand3"] = (4, 0, 100),          // The Insatiable: value of FranticEscape when own Sandpit is 3
         ["enc_sand4"] = (0.5, 0, 100),        // ... when own Sandpit is 4
+        ["enc_gh_frantic"] = (0, 0, 100),     // The Insatiable: GrandHeal cost per FranticEscape it would exhaust
         ["enc_sand_race_s4"] = (1, 0, 3),     //   ...multiplier at Sandpit 4+ (0: race only once Sandpit <= 3)
         ["enc_sand_race"] = (0, 0, 50),       // The Insatiable: extra FranticEscape value when the boss will outlast own Sandpit at the current damage rate
         ["sloth_rule"] = (0, 0, 1),           // Sloth (Knowledge Demon): only plan as many cards as the turn still allows
@@ -244,6 +245,9 @@ sealed class Policy
         ["stall_margin"] = (3, 0, 30),        // ... stall only while HP is more than this below max
         ["stall_max_in"] = (12, 0, 60),       // ... and the enemy's attack this turn is at most this
         ["stall_turns"] = (8, 1, 30),         // ... for at most this many turns
+        ["stall_turns_ne"] = (2, 1, 30),      // ... meruru_stall 2 without an engine: at most this many turns
+        ["ps_free_heal"] = (0, 0, 1),         // Meruru PotionSelect: hallway turn with nothing getting through -> PainKillers
+        ["ps_free_heal_min"] = (6, 0, 30),    // ... when at least this much HP is missing
         ["meruru_hall_block"] = (0, 0, 1),    // Meruru: block potions drunk in hallway fights when hits leak (not only in danger)
         ["suck_full"] = (0, 0, 1),            // vs Suck: block potions for any leak (no leak threshold / split)
         ["suck_growth"] = (0, 0, 2),         // Fossil Stalker Suck counted as Strength growth per turn (w_growth: kill it sooner)
@@ -438,6 +442,9 @@ sealed class Policy
     /// scale -> do not kill it yet; block and drink potions until HP is near full, then finish it. Ends when HP stops rising,
     /// after stall_turns turns, or once the enemy hits harder.
     /// </summary>
+    /// <summary>The stall state Stalling decided for the current turn (no recompute).</summary>
+    public static bool StallActive(ICombatState combat) => StallStates.TryGetValue(combat, out var st) && st.Active;
+
     public bool Stalling(Player player, ICombatState combat, int turn)
     {
         if (this["meruru_stall"] <= 0 || !MeruruOn(player) || player.Character?.GetType().Name != "HikamiMeruru") return false;
@@ -448,13 +455,25 @@ sealed class Policy
         var alive = combat.Enemies.Where(e => e.IsAlive).ToList();
         int incoming = IncomingDamage(player, combat);
         bool engine = c.Powers.Any(pw => pw.GetType().Name is "PotionFactoryPower" or "AutomatedPotionMixPower");
+        // meruru_stall 2 (user 12/13 Toadpoles): no engine yet, but heal makers in the deck (PotionSelect pairs, QuickHeal)
+        bool noEngine = !engine && this["meruru_stall"] >= 2
+                        && player.Deck.Cards.Any(k => k.GetType().Name is "PotionSelect" or "QuickHeal");
+        if (noEngine && st.Active && turn - st.StartTurn >= this["stall_turns_ne"]) { st.Aborted = true; st.Active = false; return false; }
+        engine |= noEngine;
+        // meruru_stall 3 (user 12/13: "with a Catalyst, stall"): Catalyst held and a PainKiller source -> stall even in a
+        // one-enemy hallway fight and against a slowly growing enemy, until the Greater PainKiller is made (Catalyst used)
+        bool cat = this["meruru_stall"] >= 3 && player.Potions.Any(p => p.GetType().Name == "Catalyst")
+                   && (player.Potions.Any(p => p.GetType().Name.Contains("PainKiller"))
+                       || player.PlayerCombatState is { } pcsSt && pcsSt.Hand.Cards.Concat(pcsSt.DrawPile.Cards).Any(k => k.GetType().Name == "PotionSelect"))
+                   && c.MaxHp - c.CurrentHp >= 8;
         // user: "when the minions are down to one" - fights that started with several enemies, not a lone boss / elite in a quiet turn
         int startEnemies = 0;
         try { startEnemies = combat.Encounter?.MonstersWithSlots.Count ?? 0; } catch { }
-        bool ok = !st.Aborted && engine && alive.Count == 1 && Math.Max(startEnemies, combat.Enemies.Count) >= 2
+        bool ok = !st.Aborted && engine && alive.Count == 1 && (cat || Math.Max(startEnemies, combat.Enemies.Count) >= 2)
                   && combat.Encounter?.RoomType != MegaCrit.Sts2.Core.Rooms.RoomType.Boss
+                  && (!cat || combat.Encounter?.RoomType != MegaCrit.Sts2.Core.Rooms.RoomType.Elite)
                   && c.CurrentHp < c.MaxHp - this["stall_margin"]
-                  && incoming <= this["stall_max_in"] && Growth(alive[0]).growth <= 0
+                  && incoming <= this["stall_max_in"] && (cat || Growth(alive[0]).growth <= 0)
                   && !alive[0].Powers.Any(pw => NoStallPowers.Contains(pw.GetType().Name))
                   && !combat.Enemies.Any(e => e.Powers.Any(pw => pw.GetType().Name == "SandpitPower"));
         if (ok && st.Active)
@@ -2928,6 +2947,8 @@ sealed class BotSelector : ICardSelector
         int n = Math.Clamp(Math.Max(minSelect, Math.Min(maxSelect, 1)), 0, list.Count);
         var intent = SelectIntent.Current;
         SelectIntent.Current = SelectIntent.Kind.Other;
+        if (Policy.Trace && Context == Ctx.Combat)
+            Console.WriteLine($"      [select-dbg] intent {intent} {SelectIntent.Method} n {n} [{string.Join(", ", list.Select(c => c.GetType().Name))}]");
         if (Context == Ctx.Combat && Policy["select_intent"] > 0 && intent != SelectIntent.Kind.Other)
         {
             if (intent == SelectIntent.Kind.Upgrade)
@@ -2935,10 +2956,13 @@ sealed class BotSelector : ICardSelector
             // 消耗／捨棄／移除／變化：交出最差的（狀態、詛咒、基本牌優先）；可多選時，額外交出所有負價值牌（狀態／詛咒）
 
             // 戰鬥中消耗不受「不可移除」限制（例如 Ascender's Bane），狀態／詛咒一律最先交出
-            double Worst(CardModel c) => c.Type is CardType.Status or CardType.Curse ? -10
+            // FranticEscape is a status card but the only way to push The Insatiable's Sandpit back: keep it while Sandpit is on
+            bool sandOn = Player?.Creature.CombatState?.Enemies.Any(e => e.IsAlive && e.Powers.Any(pw => pw.GetType().Name == "SandpitPower")) == true;
+            double Worst(CardModel c) => sandOn && c.GetType().Name == "FranticEscape" ? 100
+                : c.Type is CardType.Status or CardType.Curse ? -10
                 : RelicRules.RemoveScore(c, Player) is var r && r < 50 ? r : CardValues.Quality(c);
             var worst = list.OrderBy(Worst).ToList();
-            int bad = list.Count(c => c.Type is CardType.Status or CardType.Curse);
+            int bad = list.Count(c => c.Type is CardType.Status or CardType.Curse && !(sandOn && c.GetType().Name == "FranticEscape"));
             int k = Math.Clamp(Math.Max(n, Math.Min(maxSelect, bad)), 0, list.Count);
             return Task.FromResult(worst.Take(k).ToList().AsEnumerable());
         }
@@ -2997,7 +3021,12 @@ sealed class BotSelector : ICardSelector
             bool engineM = Player.Deck.Cards.Any(k => k.GetType().Name is "PotionFactory" or "AutomatedPotionMix");
             // ps_heal_end: this turn's attacks end the fight -> block is wasted, heals pair (+ Catalyst) into a big heal
             bool endM = Policy["ps_heal_end"] > 0 && missingM >= 5 && Policy.FinishesWith(Player, csM, Player.PlayerCombatState?.Energy ?? 0)
-                        || Policy.PsHealCat(Player, csM, unmetM);
+                        || Policy.PsHealCat(Player, csM, unmetM)
+                        // stalling the last enemy to heal up -> heals
+                        || Policy["meruru_stall"] > 0 && Policy.StallActive(csM)
+                        // ps_free_heal (user 12/13, stunned Corpse Slug turn): a hallway turn where nothing gets through -> heals, not Flex
+                        || Policy["ps_free_heal"] > 0 && unmetM == 0 && missingM >= Policy["ps_free_heal_min"]
+                           && csM.Encounter?.RoomType is not (MegaCrit.Sts2.Core.Rooms.RoomType.Elite or MegaCrit.Sts2.Core.Rooms.RoomType.Boss);
             double ScoreM(CardModel c)
             {
                 string nm = c.GetType().Name;

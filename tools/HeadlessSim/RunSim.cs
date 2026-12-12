@@ -682,6 +682,7 @@ static partial class RunSim
                 pick.Value.card.TryManualPlay(pick.Value.target);
                 playedN++;
                 await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+                if (Trace) Console.WriteLine($"        -> [{string.Join(", ", combat.Enemies.Where(e => e.IsAlive).Select(e => $"{e.Monster?.GetType().Name} {e.CurrentHp} {string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))}"))}]");
                 try { CardEffects.After(player, combat, pick.Value.card, fxSnap); } catch { }
                 // 出牌後技能才就緒（例如雪莉 打出能力牌後可用「搜查・分析・解明」）：當回合就發動，不等下回合
                 if (policy["use_skills"] > 0 && policy["skill_recheck"] > 0 && CombatManager.Instance.IsInProgress && CharacterSkills.TryUse(player))
