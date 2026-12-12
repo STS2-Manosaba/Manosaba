@@ -223,6 +223,7 @@ sealed class Policy
         ["enc_sand3"] = (4, 0, 100),          // The Insatiable: value of FranticEscape when own Sandpit is 3
         ["enc_sand4"] = (0.5, 0, 100),        // ... when own Sandpit is 4
         ["enc_gh_frantic"] = (0, 0, 100),     // The Insatiable: GrandHeal cost per FranticEscape it would exhaust
+        ["enc_smog_hand"] = (0, 0, 1),        // Living Fog: a skill's Smog cost counts only playable skills in hand (0 = all piles)
         ["enc_sand_race_s4"] = (1, 0, 3),     //   ...multiplier at Sandpit 4+ (0: race only once Sandpit <= 3)
         ["enc_sand_race"] = (0, 0, 50),       // The Insatiable: extra FranticEscape value when the boss will outlast own Sandpit at the current damage rate
         ["sloth_rule"] = (0, 0, 1),           // Sloth (Knowledge Demon): only plan as many cards as the turn still allows
@@ -2115,6 +2116,14 @@ sealed class Policy
         if (Stalling(player, combat, turn)) cands = cands.Where(k => k.Single + k.Aoe <= 0).ToList();
         else if (MajokaStall(player, combat, turn))
             cands = cands.Where(k => k.Single + k.Aoe <= 0 || k.Card.TargetType == TargetType.Self || Var(k.Card, "MajokaPower") > 0).ToList();
+        // enc_smog_hand (Living Fog): Smoggy is on the player; the first skill played smogs every other skill this turn, but the
+        // planner thinks they can all be played (it played a 0-cost Trauma, then QuickHeal was locked). Keep only the best skill.
+        if (this["enc_smog_hand"] > 0 && player.Creature.Powers.Any(pw => pw.GetType().Name == "SmoggyPower")
+            && cands.Count(k => k.Card.Type == CardType.Skill) > 1)
+        {
+            var best = cands.Where(k => k.Card.Type == CardType.Skill).MaxBy(k => k.Other + (k.Block + k.Single + k.Aoe) / 10.0);
+            cands = cands.Where(k => k.Card.Type != CardType.Skill || k == best).ToList();
+        }
         if (cands.Count == 0) return null;
         if (TraceCands && tried.Count == 0)
             Console.WriteLine("      [cands] " + string.Join(", ", cands.Select(k => $"{k.Card.GetType().Name} s{k.Single:F0} a{k.Aoe:F0} b{k.Block:F0} o{k.Other:F2}")));
