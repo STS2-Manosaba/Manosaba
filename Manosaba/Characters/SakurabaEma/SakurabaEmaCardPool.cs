@@ -24,5 +24,5 @@ public class SakurabaEmaCardPool : CustomCardPoolModel
     public override Color DeckEntryCardColor => SakurabaEma.Color;
     public override bool IsColorless => false;
 
-    protected override CardModel[] GenerateAllCards() => ModelDb.CardPool<CommonCardPool>().AllCards.ToArray();
+    protected override CardModel[] GenerateAllCards() => CommonCardExclusions.CommonCardsFor<SakurabaEmaCardPool>();
 }

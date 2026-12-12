@@ -29,6 +29,6 @@ public class HasumiLeiaCardPool : CustomCardPoolModel
 
     protected override CardModel[] GenerateAllCards()
     {
-        return ModelDb.CardPool<CommonCardPool>().AllCards.ToArray();
+        return CommonCardExclusions.CommonCardsFor<HasumiLeiaCardPool>();
     }
 }

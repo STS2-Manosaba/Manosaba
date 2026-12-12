@@ -60,7 +60,29 @@ static class ModLoader
             prefix: new HarmonyMethod(typeof(ModLoader), nameof(SkipCall))));
         Try("Manosaba config",() => Register(baseLib, "Manosaba", mano.GetType("Manosaba.Config.ManosabaConfig")!));
         PatchAllTolerant(new Harmony("Manosaba"), mano);
+        Try("common card weights override", () => ApplyCommonWeightOverride(mano));
     }
+
+    /// <summary>
+    /// 模擬專用：環境變數 MANOSABA_SIM_COMMON_WEIGHTS="TonoHanna=0.5;SawatariCoco=0.8" 覆寫各角色共用卡權重
+    /// （CommonCardWeights.WeightsByPool），用來比較不同權重而不必改遊戲程式碼。PerCard 不支援，維持遊戲設定。
+    /// </summary>
+    static void ApplyCommonWeightOverride(Assembly mano)
+    {
+        string? spec = Environment.GetEnvironmentVariable("MANOSABA_SIM_COMMON_WEIGHTS");
+        if (string.IsNullOrWhiteSpace(spec)) return;
+        var weightsType = mano.GetType("manosaba.Characters.Common.CommonCardWeights")!;
+        var recordType = weightsType.GetNestedType("PoolWeights")!;
+        var dict = (System.Collections.IDictionary)AccessTools.Field(weightsType, "WeightsByPool").GetValue(null)!;
+        foreach (var part in spec.Split(';', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var kv = part.Split('=');
+            string character = kv[0].Trim();
+            float w = float.Parse(kv[1], System.Globalization.CultureInfo.InvariantCulture);
+            var poolType = mano.GetTypes().First(t => t.Name == character + "CardPool");
+            dict[poolType] = Activator.CreateInstance(recordType, w, null)!;
+            Console.WriteLine($"[sim] common card weight {character} = {w}");
+        }    }
 
     static void Register(Assembly baseLib, string id, Type configType)
     {

@@ -223,9 +223,12 @@ internal static class ManosabaTransformHelper
             return [];
         }
 
+        Type characterPoolType = original.Owner.Character.CardPool.GetType();
         return original.Owner.Character.CardPool
             .GetUnlockedCards(original.Owner.UnlockState, original.RunState.CardMultiplayerConstraint)
-            .Concat(commonPool.GetUnlockedCards(original.Owner.UnlockState, original.RunState.CardMultiplayerConstraint))
+            .Concat(commonPool.GetUnlockedCards(original.Owner.UnlockState, original.RunState.CardMultiplayerConstraint)
+                // 角色卡池已扣掉排除的共用卡；這裡直接併入 CommonCardPool，需再套一次排除清單。
+                .Where(card => !CommonCardExclusions.IsExcluded(characterPoolType, card)))
             .GroupBy(card => card.Id)
             .Select(group => group.First());
     }

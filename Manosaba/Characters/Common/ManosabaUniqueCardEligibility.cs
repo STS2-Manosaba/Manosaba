@@ -102,7 +102,7 @@ public static class ManosabaUniqueCardEligibility
         Rng rng = options.RngOverride ?? player.PlayerRng.Rewards;
         for (int i = 0; i < removedCount && candidates.Count > 0; i++)
         {
-            CardModel? canonical = rng.NextItem(candidates);
+            CardModel? canonical = manosaba.Characters.Common.CommonCardWeights.PickCard(rng, candidates, player);
             if (canonical == null)
                 break;
 

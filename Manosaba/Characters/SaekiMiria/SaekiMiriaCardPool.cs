@@ -29,6 +29,6 @@ public class SaekiMiriaCardPool : CustomCardPoolModel
 
     protected override CardModel[] GenerateAllCards()
     {
-        return ModelDb.CardPool<CommonCardPool>().AllCards.ToArray();
+        return CommonCardExclusions.CommonCardsFor<SaekiMiriaCardPool>();
     }
 }
