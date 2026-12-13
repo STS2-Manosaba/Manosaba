@@ -24,6 +24,11 @@ public static class CommonCardWeights
     {
         // 2026-12 權重掃描（tools/card_balance/runs/hanna_common_weights）：0.25 比 1.0 平均分 +4.1±1.6、勝率 8%→14%。
         [typeof(TonoHannaCardPool)] = new(CommonWeight: 0.25f),
+        // 2026-12 排除＋權重掃描＋重新評分選牌價值（runs/pool_rescore_*，對功能加入前配對）：
+        // 可可 +9.1±2.5、亞里莎 +21.7±2.5；雪莉 -0.4±2.4（持平）。
+        [typeof(global::manosaba.Characters.SawatariCoco.SawatariCocoCardPool)] = new(CommonWeight: 0.25f),
+        [typeof(global::manosaba.Characters.ShitoAlisa.ShitoAlisaCardPool)] = new(CommonWeight: 0.25f),
+        [typeof(global::manosaba.Characters.TachibanaSherry.TachibanaSherryCardPool)] = new(CommonWeight: 0.4f),
 
         // 範例（取消註解並調整數值即可生效）：
         // [typeof(TonoHannaCardPool)] = new(CommonWeight: 0.7f, PerCard: new Dictionary<Type, float>

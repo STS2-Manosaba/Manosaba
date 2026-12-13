@@ -27,6 +27,36 @@ public static class CommonCardExclusions
             typeof(Prison),
             typeof(Wall),
         ],
+        // 以下依 common_weights_all（權重 1.0、480 局）bot 被選率 < 5% 挑選，經開發者確認（雪莉保留持家）：
+        // 不含處刑卡（含典獄長的號令等處刑相關卡）、唯一卡、僅多人卡、與角色卡池連動的卡、溶解、藥水的未來？；
+        // 並保留藥水的未來每格（稀有度×類型）≥3 張、吃不完的糖能力卡 ≥4 張。
+        [typeof(global::manosaba.Characters.SawatariCoco.SawatariCocoCardPool)] =
+        [
+            typeof(FortuneTelling),
+            typeof(GuiltConclusive),
+            typeof(WorldVanquisher),
+            typeof(SleepingPill),
+            typeof(Alibi),
+            typeof(HouseKeeping),
+        ],
+        [typeof(global::manosaba.Characters.ShitoAlisa.ShitoAlisaCardPool)] =
+        [
+            typeof(HouseKeeping),
+            typeof(Prepare),
+            typeof(GuiltConclusive),
+            typeof(SleepingPill),
+            typeof(WorldVanquisher),
+            typeof(Alibi),
+            typeof(PicnicTime),
+            typeof(Prison),
+            typeof(FortuneTelling),
+        ],
+        [typeof(global::manosaba.Characters.TachibanaSherry.TachibanaSherryCardPool)] =
+        [
+            typeof(Prepare),
+            typeof(GuiltConclusive),
+            typeof(WorldVanquisher),
+        ],
     };
 
     public static bool IsExcluded<TPool>(CardModel card) where TPool : CardPoolModel
