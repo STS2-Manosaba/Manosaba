@@ -90,7 +90,7 @@
 
 
 	<PropertyGroup>
-		<BaseLibVersion>3.4.8</BaseLibVersion>
+		<BaseLibVersion>3.4.10</BaseLibVersion>
 	</PropertyGroup>
 
 	<ItemGroup>

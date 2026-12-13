@@ -30,7 +30,9 @@ static class ModLoader
             mods.Add(mod);
             return asm;
         }
-        Add(BaseLibDir, "BaseLibCompatibilityHelper");
+        // 新版 BaseLib 工作坊項目已不附 helper，有才載入
+        if (File.Exists(Path.Combine(BaseLibDir, "BaseLibCompatibilityHelper.dll")))
+            Add(BaseLibDir, "BaseLibCompatibilityHelper");
         var baseLib = Add(BaseLibDir, "BaseLib");
         var mano = Add(ModBin, "Manosaba");
         Console.WriteLine($"    BaseLib {baseLib.GetName().Version} from {BaseLibDir}");
