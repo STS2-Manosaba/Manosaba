@@ -64,9 +64,11 @@ Log "4/4 web scores for $ch"
 # latest full-rescore run folder (output/finalN_a10 with the largest N); the web report reads the same one
 $snap = (Get-ChildItem output -Directory | Where-Object { $_.Name -match '^final(\d+)_a10$' } |
     Sort-Object { [int]($_.Name -replace '^final(\d+)_a10$', '$1') } | Select-Object -Last 1).Name
-if (-not $snap) { throw "no output/finalN_a10 run folder found" }
+# fresh clone: the run folders are not in git (too large). Create one; the 240 runs below write this character's file,
+# and merge_dsim keeps the other characters' act-1 / win rates from the committed sim.json.
+if (-not $snap) { $snap = "final1_a10"; New-Item -ItemType Directory -Force "output\$snap" | Out-Null; Log "no finalN_a10 folder: created $snap" }
 Log "web data folder: $snap"
-Copy-Item "output\$snap\$ch.json" $bak -Force
+if (Test-Path "output\$snap\$ch.json") { Copy-Item "output\$snap\$ch.json" $bak -Force }
 # 240 runs (60 runs = +-6% on the act-1 rate shown on the web; 240 runs = +-3%)
 & dotnet "$bin/HeadlessSim.dll" run $ch --runs 240 --seed 11000 --asc 10 --search 0 --room-snapshots --policy output/policy.json --json "output\$snap\$ch.json" | Select-Object -Last 1 | ForEach-Object { Log $_ }
 Get-ChildItem output -Filter "dgauntlet_${ch}_*.csv" | Copy-Item -Destination $bak -Force

@@ -1,6 +1,6 @@
 ---
 name: card-balance-check
-description: 新增或修改 Manosaba 卡牌（效果、數值、費用、起始卡）後，用無頭模擬驗證強度是否合適，並在開發者接受後把評分同步到 bot 選牌／出牌與網頁報告。用於「驗證這張卡」「這樣改會不會太強／太弱」「平衡某角色」「同步卡牌評分」等需求。
+description: 新增或修改 Manosaba 卡牌（效果、數值、費用、起始卡）、共用卡權重或排除清單後，用無頭模擬驗證強度是否合適，並在開發者接受後把評分同步到 bot 選牌／出牌與網頁報告。用於「驗證這張卡」「這樣改會不會太強／太弱」「平衡某角色」「同步卡牌評分」等需求。
 ---
 
 # 卡牌平衡驗證（card-balance-check）
@@ -82,7 +82,27 @@ powershell -File tools/card_balance/apply.ps1 -Tag <check 的 Tag>
 3. 刪掉改動卡過時的出牌實測效果，並用 60 局重新學習。
 4. 重建該角色的網頁資料：A10 完整跑局 240 局（網頁的第一幕通過率、勝率與牌組快照）、卡池快照試煉、起始卡試煉（多一張／少一張），再合併所有角色產生 `tools/card_score/output/Manosaba_card_strength.html`。另跑一次「受測卡以升級版加入」的同一套試煉，更新該角色的升級差距與升級比例（網頁的升級欄位）。資料寫在最新一輪完整評分的資料夾（`tools/HeadlessSim/output/finalN_a10`，N 最大者，自動選取）；網頁的角色統計（中位數／平均／牌組期望、含共用卡開關）由合併結果自動產生，不需另外處理。
 
-只重建**改動的那個角色**，其他角色沿用既有資料。若改的是共用卡、一次改了多個角色，或改了 bot 規則，對每個受影響的角色各跑一次 apply，或請開發者決定是否全部重建。覆蓋前的檔案都備份在 `runs/<Tag>/backup/`。模擬變體（方案 B）的結果不能 apply。
+只重建**改動的那個角色**，其他角色沿用既有資料。覆蓋前的檔案都備份在 `runs/<Tag>/backup/`。模擬變體（方案 B）的結果不能 apply。
+
+## 影響所有角色的改動：全角色重算（apply_all）
+
+以下改動會影響每個拿得到共用卡的角色，**不是只跑一個角色就夠**：
+- 修改**共用卡**（`Manosaba/Characters/Common/Cards/`）的效果、數值、費用。
+- 修改共用卡**權重**（`CommonCardWeights.cs`）或**排除清單**（`CommonCardExclusions.cs`）。
+- 修改 bot 打法規則。
+
+流程與方案 A 相同（改動前先 `snapshot.ps1` 建基準），比較與同步改用：
+```
+powershell -File tools/card_balance/apply_all.ps1 -Baseline before_<主題> -Prefix <主題> [-Cards <共用卡>] [-Quick] [-Characters A,B] [-NoApply]
+```
+- 依序對每個角色跑 check（重新評分選牌價值＋完整跑局，候選 vs 基準）再 apply（同步評分與網頁），最後寫 `runs/<Prefix>_summary.md` 彙整各角色的第一幕通關率、勝率、平均分差與改動卡的百分位。
+- 預設 12 位角色（瑪格拿不到共用卡，略過）。時間：每位約 2～2.5 小時，全部約 1 天；`-Quick` 每位約 1 小時。先用 `-NoApply` 只看結果、開發者接受後再 apply 也可以（apply 時用 `apply.ps1 -Tag <Prefix>_<角色>` 逐一同步）。
+- 權重／排除只改了某幾位角色時，用 `-Characters` 只跑那幾位；網頁的「共用卡在卡牌獎勵中的占比」直接讀這兩個檔案，重建網頁就會更新。
+- 判讀：改共用卡時看各角色的卡牌百分位是否落在合理區間；改權重／排除時看角色整體分數與勝率（平均分差大於 2 倍標準誤才算有差）。
+
+## 只重建網頁
+
+`python tools/card_score/merge_dsim.py` 再 `python tools/card_score/build_report.py`。原始試煉結果（`HeadlessSim/output/dgauntlet_*.csv`、`bgauntlet_*.csv`）有進 git，所以在任何一台電腦都能重建全部角色；完整跑局資料夾（`finalN_a10`）太大不進 git，沒有的角色沿用 `sim.json` 裡的第一幕通過率與勝率。
 
 ## 注意事項
 

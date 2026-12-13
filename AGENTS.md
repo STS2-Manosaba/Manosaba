@@ -116,6 +116,8 @@
 - 時間：快速版約 30～40 分鐘、完整版約 1.5～2 小時；開發者接受後同步 bot 與網頁評分（apply）再約 30～40 分鐘。執行期間 CPU 滿載。
 - token 成本：模擬都由腳本執行，不耗 token；agent 只讀報告與寫建議，約數千 token。若要在寫進遊戲前先比較多種設計，需要寫模擬用變體，會多一些 token。
 
+**影響所有角色的改動**也要詢問，而且要說明需要全角色重算：修改共用卡（`Manosaba/Characters/Common/Cards/`）、修改共用卡權重 `Manosaba/Characters/Common/CommonCardWeights.cs` 或排除清單 `CommonCardExclusions.cs`。這類改動用 `tools/card_balance/apply_all.ps1`（只改了某幾位角色的權重／排除時加 `-Characters`），每位角色約 2～2.5 小時、全部約 1 天，`-Quick` 約減半；詳見 SKILL.md「全角色重算」。排除共用卡時仍須遵守：處刑卡（含典獄長的號令）同進同出、不排除與角色卡池連動的卡、保留藥水的未來每格（稀有度×類型）至少 3 張與吃不完的糖至少 4 張能力卡（可用 `tools/card_balance/common_pool_audit.py` 檢查）。
+
 若開發者要驗證，**修改卡牌前**先執行 `powershell -File tools/card_balance/snapshot.ps1 -Name <名稱>` 保存基準。開發者未同意時不要執行，也不要自行 apply；apply 只在改動已寫進遊戲、驗證完成且開發者同意後才執行。
 
 ## 角色動畫（character-spine-anim skill）

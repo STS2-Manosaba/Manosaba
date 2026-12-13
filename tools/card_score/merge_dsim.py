@@ -217,6 +217,12 @@ for f in RUNS.glob("*.json"):
                     "act1": round(sum(r["BossesKilled"] >= 1 for r in rs) / len(rs), 3),
                     "win": round(sum(r["Won"] for r in rs) / len(rs), 3),
                     "first2": round(st.fmean(first2), 3) if first2 else None}
+# 完整跑局資料（finalN_a10，約 130 MB）不進 git：別人的電腦上只有自己重跑過的角色。
+# 缺的角色沿用 git 裡現有 sim.json 的實戰表現，避免重建網頁時把其他角色的資料洗掉。
+_prev = HERE / "output" / os.environ.get("SIM_OUT", "sim.json")
+if _prev.exists():
+    for ch, v in json.load(open(_prev, encoding="utf-8")).get("meta", {}).get("perf", {}).items():
+        perf.setdefault(ch, v)
 
 meta = {"method": "snapshot", "logit": LOGIT, "anchor": ANCHOR, "offset": {k: round(v, 4) for k, v in offset.items()},"base_win": {k: round(v, 3) for k, v in base_p.items()},"asc": 10, "encounters": len(encs), "perf": perf, "perf_source": RUNS.name,
         "snaps": round(len(snaps) / max(1, len({c for c, _ in snaps}))), "vanilla_median": {b: round(v, 4) for b, v in med.items()},

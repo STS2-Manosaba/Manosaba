@@ -184,7 +184,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       <h3 class="sub-h">起始牌組偏弱的原因</h3>
       __STARTERS__
     </div>
-    <p class="note">每位角色取卡牌強度的中位數（強度右偏，平均值會被少數強卡拉高，可切換比較）。「牌組期望」＝起始牌組照實際張數，加上之後取得 15 張（依 A10 卡牌獎勵稀有度機率：普通 55%／罕見 33%／稀有 12%）的平均分數，較接近實際牌組；瑪格的獎勵全換成塔羅牌，只計塔羅牌。起始卡分數用另一套試煉，尺度不完全相同。共用卡也放進瑪格的試煉當跨角色對齊的量尺，但不計入共用卡分數。不含 Ancient 特殊卡與多人限定卡。預設只看角色專屬卡；切到「含共用卡」時，模組角色併入共用卡、原版角色併入無色卡，分數用該角色自己的試煉結果（同一張共用卡對不同角色價值不同）。點角色名可在下方卡牌清單篩選該角色。</p>
+    <p class="note">每位角色取卡牌強度的中位數（強度右偏，平均值會被少數強卡拉高，可切換比較）。「牌組期望」＝起始牌組照實際張數，加上之後取得 15 張（依 A10 卡牌獎勵稀有度機率：普通 55%／罕見 33%／稀有 12%）的平均分數，較接近實際牌組；瑪格的獎勵全換成塔羅牌，只計塔羅牌。起始卡分數用另一套試煉，尺度不完全相同。共用卡也放進瑪格的試煉當跨角色對齊的量尺，但不計入共用卡分數。不含 Ancient 特殊卡與多人限定卡。預設只看角色專屬卡；切到「含共用卡」時，模組角色併入共用卡、原版角色併入無色卡，分數用該角色自己的試煉結果（同一張共用卡對不同角色價值不同）；該角色排除的共用卡不計入，「牌組期望」再依該角色的共用卡權重計算抽到的機率（見下方「共用卡在卡牌獎勵中的占比」）。點角色名可在下方卡牌清單篩選該角色。</p>
   </section>
 
   <section aria-labelledby="hm-title">
@@ -195,9 +195,11 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
         <button type="button" data-dim="type" aria-pressed="false">依卡牌類型</button>
       </div>
     </div>
-    <p class="note">每格 = 該角色該組卡牌的相對強度中位數（下方小字為張數）；顏色以 1.00 為中心，橘色偏強、藍色偏弱。</p>
+    <p class="note">每格 = 該角色該組卡牌的模擬強度，依上方「統計方式」取中位數或平均（選「牌組期望」時取平均），下方小字為另一種統計值與張數；「含共用卡」時會併入該角色沒有排除的共用卡。顏色以 1.00 為中心，橘色偏強、藍色偏弱。</p>
     <div class="scroll"><table class="heat" id="heat"></table></div>
   </section>
+
+  __POOLSHARE__
 
   __MULTI__
 
@@ -250,13 +252,15 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
   const ACQ = 15, RW = { Common: 0.55, Uncommon: 0.33, Rare: 0.12 };
   function deckExp(g) {
     const rel = (c) => relOf(c);
-    const byB = (b) => g.cards.filter((c) => c.bucket === b && rel(c) != null).map(rel);
+    // 同稀有度內依抽到的機率加權：角色卡 1，共用卡用該角色的共用卡權重（_w）；多人限定卡單人抽不到，不計
+    const byB = (b) => g.cards.filter((c) => c.bucket === b && rel(c) != null && c.mp !== "MultiplayerOnly");
+    const wmean = (cs) => { const tw = cs.reduce((a, c) => a + (c._w ?? 1), 0); return tw ? cs.reduce((a, c) => a + (c._w ?? 1) * rel(c), 0) / tw : null; };
     let acq = null;
     if (g.pool === "HoshoMago") {
       acq = mean(g.cards.filter((c) => c.rarity === "Ancient" && c.name !== "TheWorld" && rel(c) != null).map(rel));
     } else {
       let s = 0, w = 0;
-      for (const [b, wt] of Object.entries(RW)) { const m = mean(byB(b)); if (m != null) { s += wt * m; w += wt; } }
+      for (const [b, wt] of Object.entries(RW)) { const m = wmean(byB(b)); if (m != null) { s += wt * m; w += wt; } }
       acq = w ? s / w : null;
     }
     if (acq == null) return null;
@@ -275,7 +279,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
   const flagOf = (c) => {
     if (c.bucket === "Ancient") return "special";
     const r = relOf(c);
-    if (r == null) return "none";
+    if (r == null) return c.mp_score != null ? "mponly" : "none";
     if (r >= thS()) return "strong";
     if (r <= thW()) return "weak";
     return "";
@@ -304,7 +308,10 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
         if (!c.sim_per_char || !((c.source === "mod" && c.pool === "Common") || (c.source === "original" && c.pool === "Colorless"))) continue;
         for (const [ch, v] of Object.entries(c.sim_per_char)) {
           const grp = g.get(c.source + "|" + ch);
-          if (grp && v.rel != null) grp.cards.push({ ...c, rel_sim: v.rel, rel_lo: v.lo, rel_hi: v.hi, _shared: true });
+          // 該角色排除的共用卡不會出現，不計入；權重（CommonCardWeights）用於牌組期望
+          if (c.source === "mod" && (DATA.pool_cfg?.exclusions?.[ch] || []).includes(c.name)) continue;
+          const w = c.source === "mod" ? (DATA.pool_cfg?.weights?.[ch] ?? 1) : 1;
+          if (grp && v.rel != null) grp.cards.push({ ...c, rel_sim: v.rel, rel_lo: v.lo, rel_hi: v.hi, _shared: true, _w: w });
         }
       }
     }
@@ -485,6 +492,12 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       ${c.desc_upg ? `<div class="desc upg">升級後：${esc(c.desc_upg)}</div>` : ""}</div>`;
   }
   function simExplain(c) {
+    if (c.rel_sim == null && c.mp_score != null) {
+      const s = (x) => `${x >= 0 ? "+" : ""}${fmt(x, 3)}`;
+      const mate = c.mp_best ? `最搭隊友 ${esc(NAMES[c.mp_best] || c.mp_best)}（<span class="num">${s(c.mp_best_v)}</span>），最不搭隊友 ${esc(NAMES[c.mp_worst] || c.mp_worst)}（<span class="num">${s(c.mp_worst_v)}</span>）。` : "";
+      return `<div class="why"><b>多人模擬結果</b>：多人限定卡無法在單人試煉評分，改用雙人模擬的多人分數 <b class="num">${s(c.mp_score)}</b>（95% 區間 ±<span class="num">${fmt(1.96 * c.mp_se, 3)}</span>${c.mp_chars > 1 ? `，${c.mp_chars} 位角色平均` : ""}）。${mate}
+        <div class="note">多人分數 = 加入這張卡後隊伍勝負差＋全隊少損失的生命比例，0 代表沒差。尺度與單人強度（1.00 = 同稀有度中位數）不同，不判定偏強／偏弱；詳見上方「多人模式」區塊。</div></div>`;
+    }
     if (c.rel_sim == null) return `<div class="why"><b>模擬結果</b>：這張卡沒有戰鬥模擬資料（例如多人限定、基本牌或無法單獨加入牌組的卡），因此沒有分數。</div>`;
     const pct = (x) => x == null ? "–" : `${x >= 0 ? "+" : ""}${fmt(x * 100, 1)}%`;
     const sgn = (x, d = 3) => x == null ? "–" : `${x >= 0 ? "+" : ""}${fmt(x, d)}`;
@@ -523,7 +536,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     });
     $("cardCount").textContent = `${rows.length} 張（點一列看各遭遇類型的模擬結果）`;
     const head = `<tr>${COLS.map(([k, l, cls]) => `<th class="${cls || ""}"><button type="button" data-k="${k}" data-dir="${state.sort.key === k ? (dir > 0 ? "▲" : "▼") : ""}">${l}</button></th>`).join("")}</tr>`;
-    const FLAG = { strong: ["偏強", "strong"], weak: ["偏弱", "weak"], special: ["Ancient", "special"], none: ["無法評分", ""], "": ["", ""] };
+    const FLAG = { strong: ["偏強", "strong"], weak: ["偏弱", "weak"], special: ["Ancient", "special"], none: ["無法評分", ""], mponly: ["多人分數", ""], "": ["", ""] };
     const body = rows.length ? rows.map((c) => {
       const id = c.source + ":" + c.pool + ":" + c.name;
       const [fl, fc] = FLAG[flagOf(c)];
@@ -533,7 +546,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
         <td><i class="src" style="background:${SRC_COLOR[c.source]}"></i>${esc(NAMES[c.pool] || c.pool)}</td>
         <td class="namecell">${esc(c.title || c.name)}${c.title ? ` <span class="note">${esc(c.name)}</span>` : ""}${c.desc ? `<div class="desc">${esc(c.desc)}</div>` : ""}${c.desc_upg ? `<div class="desc upg">＋ ${esc(c.desc_upg)}</div>` : ""}</td>
         <td>${RARITY[c.bucket] || c.rarity}</td><td>${esc(TYPE_ZH[c.type] || c.type)}</td><td class="r num">${c.printed_cost != null ? `${esc(c.printed_cost)}<small class="note">→${esc(c.cost)}</small>` : esc(c.cost)}</td>
-        <td class="r num"><b>${fmt(c.rel_sim)}</b></td><td class="r num">${ci}</td>
+        <td class="r num">${c.rel_sim == null && c.mp_score != null ? `<span class="note">多人</span> <b>${c.mp_score >= 0 ? "+" : ""}${fmt(c.mp_score, 3)}</b>` : `<b>${fmt(c.rel_sim)}</b>`}</td><td class="r num">${c.rel_sim == null && c.mp_score != null ? `<span class="note">±${fmt(1.96 * c.mp_se, 3)}</span>` : ci}</td>
         <td class="r num">${c.sim_dwin == null ? "–" : `${c.sim_dwin >= 0 ? "+" : ""}${fmt(c.sim_dwin * 100, 1)}%`}</td>
         <td class="r num">${c.upg_gap == null ? "–" : `<span class="${Math.abs(c.upg_gap) > 2 * c.upg_se ? "" : "note"}">${c.upg_gap >= 0 ? "+" : ""}${fmt(c.upg_gap)}</span>`}</td>
         <td class="r num">${stageCell(c, "rel_a1")}</td><td class="r num">${stageCell(c, "rel_a3")}</td><td class="r num">${stageCell(c, "rel_loo")}</td>

@@ -242,6 +242,78 @@ def multi_html() -> str:
 tpl = tpl.replace("__MULTI__", multi_html())
 
 
+def pool_config() -> dict:
+    """各角色的共用卡排除清單與權重：直接讀遊戲程式碼（CommonCardExclusions.cs／CommonCardWeights.cs），改設定後重建網頁即更新。"""
+    import re
+    common_dir = Path(__file__).resolve().parents[2] / "Manosaba" / "Characters" / "Common"
+    strip = lambda s: re.sub(r"//[^\n]*", "", s)
+    ex_src = strip((common_dir / "CommonCardExclusions.cs").read_text(encoding="utf-8"))
+    w_src = strip((common_dir / "CommonCardWeights.cs").read_text(encoding="utf-8"))
+    excl = {m.group(1): sorted(set(re.findall(r"typeof\((\w+)\)", m.group(2))))
+            for m in re.finditer(r"(\w+)CardPool\)\]\s*=\s*\[([\s\S]*?)\]", ex_src)}
+    weights = {m.group(1): float(m.group(2))
+               for m in re.finditer(r"(\w+)CardPool\)\]\s*=\s*new\(CommonWeight:\s*([\d.]+)f", w_src)}
+    return {"exclusions": excl, "weights": weights}
+
+
+def pool_share_html(cfg: dict) -> str:
+    """卡牌獎勵中共用卡的占比：每個角色的卡池張數、排除後共用卡張數、各權重下的占比。"""
+    import re
+    from html import escape
+    chars_dir = Path(__file__).resolve().parents[2] / "Manosaba" / "Characters"
+    nonlib = {p.stem for p in chars_dir.rglob("*.cs")
+              if re.search(r"shouldShowInCardLibrary(:|\s*=)\s*false", p.read_text(encoding="utf-8", errors="ignore"))}
+    R = ("Common", "Uncommon", "Rare")
+    RW = {"Common": 0.55, "Uncommon": 0.33, "Rare": 0.12}
+    # 一般獎勵卡：普通／罕見／稀有、會出現在卡牌圖鑑；唯一卡在擁有前也會出現所以要算；多人限定卡單人不會出現，不算
+    elig = [c for c in data["cards"] if c.get("source") == "mod" and c.get("rarity") in R
+            and c.get("mp") != "MultiplayerOnly" and c["name"] not in nonlib]
+    common = [c for c in elig if c["pool"] == "Common"]
+
+    def cnt(cs):
+        return {r: sum(1 for c in cs if c["rarity"] == r) for r in R}
+
+    def share(own, com, w):
+        per = {r: (com[r] * w / (own[r] + com[r] * w)) if own[r] + com[r] * w else 0 for r in R}
+        return sum(RW[r] * per[r] for r in R), per
+
+    fmt3 = lambda d: "／".join(str(d[r]) for r in R)
+    pct = lambda x: f"{x:.0%}"
+    rows = []
+    order = list(CHAR_ZH)
+    for ch in sorted({c["pool"] for c in elig} - {"Common"}, key=lambda c: order.index(c) if c in order else 99):
+        if ch not in CHAR_ZH:
+            continue
+        own = cnt([c for c in elig if c["pool"] == ch])
+        ex = set(cfg["exclusions"].get(ch, []))
+        com = cnt([c for c in common if c["name"] not in ex])
+        w = cfg["weights"].get(ch, 1.0)
+        cur, per = share(own, com, w)
+        alt = "".join(f'<td class="r num">{pct(share(own, com, x)[0])}</td>' for x in (1.0, 0.6, 0.25))
+        setting = "原版" if w == 1.0 and not ex else f"權重 {w:g}" + (f"、排除 {len(ex)} 張" if ex else "")
+        rows.append((cur, f'<tr><td>{escape(CHAR_ZH[ch])}</td><td class="r num">{fmt3(own)}</td><td class="r num">{fmt3(com)}</td>'
+                          f'<td>{setting}</td><td class="r num"><b>{pct(cur)}</b> <small class="note">{"／".join(pct(per[r]) for r in R)}</small></td>{alt}</tr>'))
+    total = cnt(common)
+    ex_list = "".join(f"<li>{escape(CHAR_ZH.get(ch, ch))}：{escape('、'.join(next((c.get('title') or n for c in common if c['name'] == n), n) for n in names))}</li>"
+                      for ch, names in cfg["exclusions"].items() if names)
+    return f"""<section aria-labelledby="ps-title">
+    <h2 id="ps-title">共用卡在卡牌獎勵中的占比</h2>
+    <p class="note">抽卡獎勵、商店與變化先決定稀有度，再從該稀有度的候選卡中抽一張：角色卡權重固定 1，共用卡用該角色的權重（預設 1 = 原版平均抽）。
+    「占比」＝抽到共用卡的機率，依 A10 卡牌獎勵稀有度機率（普通 55%／罕見 33%／稀有 12%）加權，小字為普通／罕見／稀有各自的占比。
+    張數只算一般獎勵卡（普通／罕見／稀有；含唯一卡，擁有前仍會出現；不含多人限定卡與不在圖鑑的衍生卡）。共用卡共 {fmt3(total)} 張。
+    設定直接讀取 <code>CommonCardWeights.cs</code> 與 <code>CommonCardExclusions.cs</code>。</p>
+    <div class="scroll"><table class="mini"><thead><tr><th>角色</th><th class="r">角色卡<br><small>普通／罕見／稀有</small></th><th class="r">可抽到的共用卡<br><small>普通／罕見／稀有</small></th>
+    <th>目前設定</th><th class="r">目前占比</th><th class="r">權重 1</th><th class="r">權重 0.6</th><th class="r">權重 0.25</th></tr></thead>
+    <tbody>{"".join(r for _, r in rows)}</tbody></table></div>
+    {f'<details><summary>各角色排除的共用卡</summary><ul>{ex_list}</ul></details>' if ex_list else ""}
+    <p class="note">「權重 1／0.6／0.25」欄都以目前的排除清單計算，供比較調整幅度。</p>
+  </section>"""
+
+
+data["pool_cfg"] = pool_config()
+tpl = tpl.replace("__POOLSHARE__", pool_share_html(data["pool_cfg"]))
+
+
 def starter_counts() -> dict:
     """mod 角色起始牌組張數（解析 <Character>.cs 的 StartingDeck）；牌組期望分數用。"""
     import re
@@ -261,6 +333,35 @@ def starter_counts() -> dict:
     return res
 
 
+def attach_mp_scores() -> None:
+    """多人限定卡沒有單人模擬分數：把多人模式分數（mp_card_detail.json）掛到卡牌清單，讓網頁顯示而不是「無法評分」。
+    共用卡在多位角色下各有分數，取平均。"""
+    dp = _hs / "mp_card_detail.json"
+    if not dp.exists():
+        return
+    det = json.loads(dp.read_text(encoding="utf-8"))
+    by_card = {}
+    for k, e in det.items():
+        ch, card = k.split("|", 1)
+        by_card.setdefault(card, []).append((ch, e))
+    for c in data["cards"]:
+        if c.get("source") != "mod" or c.get("mp") != "MultiplayerOnly" or c.get("rel_sim") is not None:
+            continue
+        es = by_card.get(c["name"], [])
+        own = [e for ch, e in es if ch == c["pool"]]
+        use = own or [e for _, e in es]
+        if not use:
+            continue
+        n = len(use)
+        c["mp_score"] = round(sum(e["mp"] for e in use) / n, 4)
+        c["mp_se"] = round((sum(e["se"] ** 2 for e in use) ** 0.5) / n, 4)
+        c["mp_chars"] = n
+        if n == 1:
+            e = use[0]
+            c["mp_best"], c["mp_best_v"], c["mp_worst"], c["mp_worst_v"] = e["best"], e["best_v"], e["worst"], e["worst_v"]
+
+
+attach_mp_scores()
 data["starter_counts"] = starter_counts()
 payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 # 範本省略了 <html>/<head>，單檔分享時補上完整文件骨架
