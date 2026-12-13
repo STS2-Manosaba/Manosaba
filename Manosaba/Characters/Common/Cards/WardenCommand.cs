@@ -13,12 +13,12 @@ namespace Manosaba.Characters.Common.Cards;
 [Pool(typeof(CommonCardPool))]
 public sealed class WardenCommand : PathCustomCardModel
 {
-    private const int energyCost = 2;
+    private const int energyCost = 3;
     private const CardType type = CardType.Power;
     private const CardRarity rarity = CardRarity.Rare;
     private const TargetType targetType = TargetType.Self;
     private const bool shouldShowInCardLibrary = true;
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(ManosabaKeywords.Execution)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(ManosabaKeywords.Execution), HoverTipFactory.FromKeyword(CardKeyword.Ethereal)];
 
     public WardenCommand() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
     {

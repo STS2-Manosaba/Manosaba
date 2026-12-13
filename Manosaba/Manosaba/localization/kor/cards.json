@@ -791,7 +791,7 @@
   "MANOSABA-WITCH_ISLAND_EXPEDITION.title": "마녀섬 원정대",
   "MANOSABA-WITCH_ISLAND_EXPEDITION.description": "[gold]마녀섬 원정대[/gold]를 얻습니다.",
   "MANOSABA-WARDEN_COMMAND.title": "간수장의 명령",
-  "MANOSABA-WARDEN_COMMAND.description": "[gold]처형 카드[/gold]를 사용하면 추가로 한 번 더 사용됩니다.",
+  "MANOSABA-WARDEN_COMMAND.description": "매 턴 시작 시 [gold]휘발성[/gold]이 있는 무작위 [gold]처형 카드[/gold]를 1장 [gold]손[/gold]으로 가져옵니다. [gold]처형 카드[/gold]를 사용하면 추가로 한 번 더 사용됩니다.",
   "MANOSABA-INHIBITION.title": "억제",
   "MANOSABA-INHIBITION.description": "대상 플레이어에게 [gold]억제력[/gold]을 {InhibitionPower:diff()} 부여합니다.",
   "MANOSABA-SIMPLE_SPEAR.title": "간이 창",

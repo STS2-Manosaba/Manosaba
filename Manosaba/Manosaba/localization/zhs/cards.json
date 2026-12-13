@@ -791,7 +791,7 @@
   "MANOSABA-WITCH_ISLAND_EXPEDITION.title": "魔女岛远征队",
   "MANOSABA-WITCH_ISLAND_EXPEDITION.description": "获得[gold]魔女岛远征队[/gold]。",
   "MANOSABA-WARDEN_COMMAND.title": "典狱长的号令",
-  "MANOSABA-WARDEN_COMMAND.description": "打出[gold]处刑卡[/gold]时，会被额外打出一次。",
+  "MANOSABA-WARDEN_COMMAND.description": "每回合开始时将一张带有[gold]虚无[/gold]的随机[gold]处刑卡[/gold]加入[gold]手牌[/gold]。打出[gold]处刑卡[/gold]时，会被额外打出一次。",
   "MANOSABA-INHIBITION.title": "抑制",
   "MANOSABA-INHIBITION.description": "给予目标玩家 {InhibitionPower:diff()} 层[gold]抑制力[/gold]。",
   "MANOSABA-SIMPLE_SPEAR.title": "简易长矛",
