@@ -176,6 +176,8 @@ sealed class Policy
 
         ["vuln_rule"] = (0.0, 0, 1),             // 易傷先打並讓同組攻擊 ×1.5；A10 驗證 −0.28±0.49 → 預設關
 
+        ["reduce_save"] = (0, 0, 2),             // one-shot (Exhaust) temp Strength loss: subtract this x its best use on the next turns (Dissolve)
+        ["reduce_save_turns"] = (3, 1, 6),       // reduce_save look-ahead (enemy turns)
         ["w_reduce_block"] = (1.0, 0, 2),        // 對敵減傷（暫時減力量、虛弱）換算成本回合格擋的倍率（0 關閉）
 
         ["select_intent"] = (1.0, 0, 1),        // 戰鬥選牌依用途：消耗／捨棄選最差、升級選收益最高（0 = 一律選最好）
@@ -1181,6 +1183,36 @@ sealed class Policy
         return c.TargetType == TargetType.AllEnemies ? enemies.Sum(Red) : enemies.Select(Red).DefaultIfEmpty(0).Max();
     }
 
+    /// <summary>reduce_save: best damage this card's temp Strength loss would cut on one of the enemies' next turns (1..turns),
+    /// per hit and capped by each attack, from the move state machine (all enemies summed for AllEnemies cards).</summary>
+    static double FutureReductionBest(CardModel c, List<Creature> enemies, Player player, int turns)
+    {
+        double strLoss = Var(c, "StrengthLoss") + Var(c, "EnemyStrengthLoss");
+        if (strLoss <= 0 || turns <= 0) return 0;
+        var each = new List<double[]>();
+        foreach (var e in enemies)
+        {
+            if (!e.IsAlive) continue;
+            each.Add(FutureAttacks(e, player, turns + 1, mv =>
+            {
+                double r = 0;
+                foreach (var intent in mv.Intents.OfType<AttackIntent>())
+                {
+                    double tot = 0;
+                    try { tot = intent.GetTotalDamage(new[] { player.Creature }, e); } catch { }
+                    int hits = intent is MultiAttackIntent mi ? Math.Max(1, mi.Repeats) : 1;
+                    r += Math.Min(tot, strLoss * hits);
+                }
+                return r;
+            }));
+        }
+        if (each.Count == 0) return 0;
+        double best = 0;
+        for (int t = 1; t <= turns; t++)
+            best = Math.Max(best, c.TargetType == TargetType.AllEnemies ? each.Sum(a => a[t]) : each.Max(a => a[t]));
+        return best;
+    }
+
     /// <summary>Hanna 人偶連動：key 人偶用過後，value 人偶發金光（加成成立）。依 TonoHanna/Cards/*Puppet.cs 的 ShouldGlowGoldInternal。</summary>
     static readonly Dictionary<string, string[]> PuppetUnlocks = new()
     {
@@ -1282,7 +1314,8 @@ sealed class Policy
     /// Attack damage of enemy e on its next n moves (index 0 = the move it shows now), following its move state machine.
     /// Random branches give the weighted average; past an unknown branch the rest repeat the average so far.
     /// </summary>
-    internal static double[] FutureAttacks(Creature e, Player player, int n)
+    internal static double[] FutureAttacks(Creature e, Player player, int n,
+        Func<MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine.MoveState, double>? score = null)
     {
         var res = new double[Math.Max(0, n)];
         if (n <= 0) return res;
@@ -1293,6 +1326,7 @@ sealed class Policy
             if (m == null || sm == null) return res;
             double Dmg(MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine.MoveState mv)
             {
+                if (score != null) return score(mv);
                 double t = 0;
                 foreach (var intent in mv.Intents.OfType<AttackIntent>())
                     try { t += intent.GetTotalDamage(new[] { player.Creature }, e); } catch { }
@@ -1839,6 +1873,15 @@ sealed class Policy
             }
             // 出風頭：只對隊友有益，自己受到的強化攻擊加倍 → 單人模式不打
             if (this["temp_str_rule"] > 0 && c.GetType().Name == "AttractAttention" && combat.Players.Count <= 1) continue;
+            // reduce_save (Dissolve 12/13: spent on the first small single hit, or as filler with no attack coming): a one-shot
+            // (Exhaust) temp Strength loss on enemies is held unless this turn's cut is at least reduce_save x its best cut on
+            // one of the next few enemy turns (multi-hit attacks, big hits); never played when nothing attacks now
+            if (this["reduce_save"] > 0 && c.Keywords.Contains(CardKeyword.Exhaust) && c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies
+                && Var(c, "StrengthLoss") + Var(c, "EnemyStrengthLoss") > 0)
+            {
+                double redNow = EnemyReduction(c, enemies, player);
+                if (redNow <= 0 || redNow < this["reduce_save"] * FutureReductionBest(c, enemies, player, (int)this["reduce_save_turns"])) continue;
+            }
             // 情境能力：沒有觸發來源時不打（牢底坐穿要嫌疑、流轉要切換架式的牌）
             if (this["power_ctx"] > 0)
             {
@@ -2011,7 +2054,10 @@ sealed class Policy
             }
             // 對敵人的減傷（暫時減力量、虛弱）換算成本回合格擋：敵人這回合不攻擊時價值趨近 0，帶消耗的牌自然留到需要時
             if (this["w_reduce_block"] > 0 && c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies)
-                block += this["w_reduce_block"] * EnemyReduction(c, enemies, player) * (1 - artiShare);
+            {
+                double red = EnemyReduction(c, enemies, player);
+                block += this["w_reduce_block"] * red * (1 - artiShare);
+            }
             // Weak on later enemy turns, by the enemy's move cycle (user 12/10: plan around known intents): -25% of the attacks it
             // makes during the turns the new stacks cover (this turn is in EnemyReduction) instead of a flat value per stack
             if (this["weak_cycle"] > 0 && Var(c, "WeakPower") is var wkv && wkv > 0 && c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies)
