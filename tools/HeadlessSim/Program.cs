@@ -75,6 +75,16 @@ CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality
         RunSim.RoomSnapshots = args.Contains("--room-snapshots");
         RunSim.RestoreRelicState = !args.Contains("--no-relic-state");
         RunSim.BossTrace = args.Contains("--boss-trace");
+        RunSim.BlockAudit = args.Contains("--block-audit");
+        RunSim.CfxTurns = int.Parse(Opt("--cfx") ?? "0");
+        RunSim.CfxAlts = int.Parse(Opt("--cfx-alts") ?? "3");
+        RunSim.CfxAct = int.Parse(Opt("--cfx-act") ?? "1");
+        string? cfxOut = Opt("--cfx-out");
+        if (cfxOut != null) AppDomain.CurrentDomain.ProcessExit += (_, _) =>
+        {
+            lock (RunSim.CfxRows) System.IO.File.WriteAllLines(cfxOut,
+                new[] { "character,seed,floor,encounter,turn,alt,card,hp_lost,turns,died,hp_before" }.Concat(RunSim.CfxRows));
+        };
         RunSim.FinalizeRelics = !args.Contains("--no-finalize-relics");
         if (args.Contains("--no-event-fix")) RunSim.CombatEvents = false; else EventFixes.Install();
         { int cv = Array.IndexOf(args, "--card-var"); if (cv >= 0 && cv + 1 < args.Length) CardVariants.Install(args[cv + 1]); }

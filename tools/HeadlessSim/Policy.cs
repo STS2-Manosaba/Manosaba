@@ -298,6 +298,7 @@ sealed class Policy
         ["fop_risk"] = (0, 0, 2),             // FutureOfPotions 5% self-kill without Meruru: play after block, cost 5% of a lost combat
         ["sloth_draw"] = (0, 0, 1),           // Sloth: draw worth 0 when the card slots left <= playable cards in hand
         ["hand_dmg_in"] = (0, 0, 1),          // incoming damage includes unplayable end-of-turn status cards in hand (Wither, Burn, Decay)
+        ["hall_block_all"] = (0, 0, 1),       // any character: block potions drunk in hallway fights when hits leak (meruru_hall_block generalized)
         ["puppet_loop"] = (0, 0, 2),          // Hanna: Meruru puppet worth the best card it can take back (Anan / new puppet); pick links Meruru<->Anan, Miria
         ["blood_rule"] = (0, 0, 2),           // Noah: BloodDraw / Ketsujin valued by the damage they add to blood payoffs left in the piles (x discount)
         ["mahou_dynamic"] = (0, 0, 1),        // MemorySharing (Miria) / Brainwash (Anan) read Majoka later, not at play: no Mahou hold
@@ -2971,7 +2972,7 @@ sealed class Policy
         }
         // meruru_hall_block (user F3-F9: block potions drunk in hallway fights whenever hits get through; PotionSelect makes
         // more, and ps_as_block already planned them as block): block potions by the leak rule in normal fights too
-        else if (this["meruru_hall_block"] > 0 && merV2)
+        else if (this["meruru_hall_block"] > 0 && merV2 || this["hall_block_all"] > 0)
         {
             // meruru_hall_use (F3 trace: a Greater Flex made on T2 was held all fight): the PotionSelect families (Block, Flex,
             // PainKiller - lesser, normal, greater) are made again every fight, so they are used by their own rules here too

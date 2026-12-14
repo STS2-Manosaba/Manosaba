@@ -29,6 +29,8 @@ sealed class RoomLog
     public List<string>? Deck, Relics;
     /// <summary>Boss 戰逐回合紀錄（--boss-trace）。</summary>
     public List<string>? TurnLog;
+    /// <summary>--block-audit: per player turn "incoming,startBlock,maxHandBlock,endBlock,attackCardsPlayed,energyStart".</summary>
+    public List<string>? BlockLog;
 }
 
 sealed class RunResult
@@ -99,7 +101,44 @@ static partial class RunSim
                     PreBoss = point.Children.Any(c => c.PointType == MapPointType.Boss);
                     Decisions.RestPoint = point;
                     Decisions.RestFights = res.Rooms.Select(r => new Decisions.Fight(r.Act, r.Type, Math.Max(0, r.HpBefore - r.HpAfter) / (double)player.Creature.MaxHp)).ToList();
-                    if (SearchVariants > 0 && point.PointType is MapPointType.Monster or MapPointType.Elite or MapPointType.Boss or MapPointType.Unknown)
+                    if (CfxTurns > 0 && point.PointType == MapPointType.Monster && run.CurrentActIndex == CfxAct && Party == null)
+                    {
+                        // counterfactual: from the room save, force the first card of turn T to the j-th ranked choice
+                        // (j = 0 is the bot's own play), let the bot finish the fight, record HP lost and turns
+                        var snap = RunManager.Instance.ToSave(null);
+                        var coord = point.coord;
+                        var rows = new List<string>();
+                        for (int T = 1; T <= CfxTurns; T++)
+                            for (int j = 0; j <= CfxAlts; j++)
+                            {
+                                var (r2, pl2) = await Restore(snap);
+                                var pt2 = r2.Map.GetPoint(coord)!;
+                                selector.Player = pl2; int np = selector.Picks.Count, ns = selector.Skips.Count, no = selector.Offers.Count;
+                                CfxTurn = T; CfxIndex = j; CfxCard = null; CfxInvalid = false;
+                                var tmp = new RunResult { Character = character, Seed = seed };
+                                var l2 = new RoomLog();
+                                int hp0 = pl2.Creature.CurrentHp;
+                                try { await Visit(r2, pl2, pt2, policy, selector, tmp, l2, new System.Random(StableHash(seed + "/" + floor))); }
+                                finally
+                                {
+                                    CfxTurn = 0;
+                                    selector.Picks.RemoveRange(np, selector.Picks.Count - np);
+                                    selector.Skips.RemoveRange(ns, selector.Skips.Count - ns);
+                                    selector.Offers.RemoveRange(no, selector.Offers.Count - no);
+                                }
+                                if (CfxInvalid || CfxCard == null) break;
+                                int hpLost = hp0 - Math.Max(0, pl2.Creature.CurrentHp);
+                                rows.Add($"{character},{seed},{floor},{l2.Detail},{T},{j},{CfxCard},{hpLost},{l2.Turns},{(pl2.Creature.IsDead ? 1 : 0)},{hp0}");
+                                if (l2.Turns < T) break;
+                            }
+                        lock (CfxRows) CfxRows.AddRange(rows);
+                        (run, player) = await Restore(snap);
+                        map = run.Map;
+                        point = map.GetPoint(coord)!;
+                        selector.Player = player;
+                        await Visit(run, player, point, policy, selector, res, log, new System.Random(StableHash(seed + "/" + floor)));
+                    }
+                    else if (SearchVariants > 0 && point.PointType is MapPointType.Monster or MapPointType.Elite or MapPointType.Boss or MapPointType.Unknown)
                     {
                         // 戰鬥級搜尋：存檔 → 各種打法各打一次 → 讀檔 → 用最好的打法正式打
                         var snap = RunManager.Instance.ToSave(null);
@@ -417,7 +456,12 @@ static partial class RunSim
     /// <summary>整幕路線規劃（--path-plan）。</summary>
     public static bool PathPlan;
     /// <summary>驗證用：菁英預估損失下限 0.35（--elite-min）。</summary>
-    public static bool RoomSnapshots, BossTrace;
+    public static bool RoomSnapshots, BossTrace, BlockAudit;
+    /// <summary>--cfx T: counterfactual first-card alternatives for turns 1..T of act (CfxAct, 0-based) hallway fights.</summary>
+    public static int CfxTurns, CfxAlts = 3, CfxAct = 1, CfxTurn, CfxIndex;
+    public static string? CfxCard;
+    public static bool CfxInvalid;
+    public static readonly List<string> CfxRows = new();
     static readonly string[] GenPotionOrder = { "SkillPotion", "ColorlessPotion", "PowerPotion", "AttackPotion" };
     static readonly HashSet<string> GenPotions = new(GenPotionOrder);
     public static bool FinalizeRelics = true;
@@ -620,6 +664,19 @@ static partial class RunSim
         async Task<int> PlayerTurn(Player player, Policy policy, bool pre = true, int maxCards = 40, HashSet<CardModel>? triedIn = null)
         {
             int playedN = 0; PotionPolicy = policy; PotionRules.AllyAware = Party != null && policy["mp_potion_ally"] > 0;
+            // block audit: what the hand could block at turn start (block cards only, best set within the energy)
+            int auInc = 0, auBlk0 = 0, auMax = 0, auE = 0, auAtk = 0;
+            if (BlockAudit && pre && Party == null && player.PlayerCombatState is { } aps)
+            {
+                auInc = Policy.IncomingDamage(player, combat); auBlk0 = player.Creature.Block; auE = aps.Energy;
+                var bc = aps.Hand.Cards.Where(k => k.CanPlay(out _, out _) && !k.EnergyCost.CostsX)
+                    .Select(k => (cost: Math.Max(0, k.EnergyCost.GetResolved()), blk: (int)(Policy.Var(k, "Block") + Policy.Var(k, "CalculatedBlock"))))
+                    .Where(t => t.blk > 0).ToList();
+                var best = new int[auE + 1];
+                foreach (var (cost, blk) in bc)
+                    for (int e = auE; e >= cost; e--) best[e] = Math.Max(best[e], best[e - cost] + blk);
+                auMax = best[auE];
+            }
             if (pre) {
             // 角色技能（技能按鈕，免費、冷卻制）：冷卻好就在出牌前發動
             if (policy["use_skills"] > 0 && CharacterSkills.TryUse(player))
@@ -655,6 +712,15 @@ static partial class RunSim
             {
                 if (player.PlayerCombatState?.Phase != PlayerTurnPhase.Play) break;
                 var pick = policy.ChooseCard(player, combat, turns, tried);
+                if (CfxTurn > 0 && turns == CfxTurn && guard == 0 && pre && Party == null)
+                {
+                    // j-th ranked first card: the bot's best plan after excluding its first j choices
+                    var ex = new HashSet<CardModel>(tried);
+                    var alt = pick;
+                    for (int i = 0; i < CfxIndex && alt != null; i++) { ex.Add(alt.Value.card); alt = policy.ChooseCard(player, combat, turns, ex); }
+                    if (alt == null) CfxInvalid = true;
+                    else { pick = alt; CfxCard = alt.Value.card.GetType().Name; }
+                }
                 if (Trace && guard == 0)
                     Console.WriteLine($"    T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState!.Energy} incoming {Policy.IncomingDamage(player, combat)} " +
                         $"enemies [{string.Join(", ", combat.Enemies.Where(e => e.IsAlive).Select(e => $"{e.Monster?.GetType().Name} {e.CurrentHp}+{e.Block} {string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))}{string.Concat(e.Powers.Where(x => x.GetType().Name == "SandpitPower").Select(x => $" sand{x.Amount}"))}"))}] " +
@@ -682,6 +748,7 @@ static partial class RunSim
                 tl?.Add($"  > {pick.Value.card.GetType().Name} -> {pick.Value.target?.Monster?.GetType().Name}");
                 if (Trace) Console.WriteLine($"      play {pick.Value.card.GetType().Name} -> {pick.Value.target?.Monster?.GetType().Name}");
                 tried.Add(pick.Value.card);
+                if (pick.Value.card.Type == CardType.Attack) auAtk++;
                 // 欄位已滿且這張牌會產生藥水：先合成，仍滿就用掉當下價值最高的一瓶，避免新藥水浪費
                 if (policy.NeedsRoom(player, pick.Value.card))
                 {
@@ -731,6 +798,8 @@ static partial class RunSim
                 LastStandUses++;
             }
             tl?.Add($"  end HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState?.Energy} [{string.Join(",", player.Creature.Powers.Select(pw => pw.GetType().Name.Replace("Power", "") + pw.Amount))}] | pot {string.Join(",", player.Potions.Select(pt => pt.GetType().Name))} | left {string.Join(",", (player.PlayerCombatState?.Hand.Cards ?? []).Select(c => c.GetType().Name + (c.CanPlay(out _, out _) ? "" : "!") + ":" + (c.EnergyCost.CostsX ? -1 : c.EnergyCost.GetResolved())))}");
+            if (BlockAudit && pre && Party == null)
+                (log.BlockLog ??= new()).Add($"{auInc},{auBlk0},{auMax},{player.Creature.Block},{auAtk},{auE},{player.Creature.CurrentHp}");
             if (Trace) Console.WriteLine($"    end T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} powers [{string.Join(", ", player.Creature.Powers.Select(pw => pw.GetType().Name + " " + pw.Amount))}] dead={player.Creature.IsDead}"
                 + (player.PlayerCombatState?.OrbQueue is { } oq && oq.Orbs.Count > 0 ? $" orbs {oq.Orbs.Count}/{oq.Capacity} [{string.Join(",", oq.Orbs.Select(o => o.GetType().Name.Replace("PaintOrb", "")))}]" : ""));
             return playedN;
