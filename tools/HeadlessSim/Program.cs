@@ -88,6 +88,7 @@ CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality
         RunSim.FinalizeRelics = !args.Contains("--no-finalize-relics");
         if (args.Contains("--no-event-fix")) RunSim.CombatEvents = false; else EventFixes.Install();
         { int cv = Array.IndexOf(args, "--card-var"); if (cv >= 0 && cv + 1 < args.Length) CardVariants.Install(args[cv + 1]); }
+        if (Opt("--sens") is { } sens) Sensitivity.Install(sens);
         { int vo = Array.IndexOf(args, "--var-override"); if (vo >= 0 && vo + 1 < args.Length) CardVariants.InstallOverrides(args[vo + 1]); }
         RunSim.AddRelic = Opt("--add-relic");
 RunSim.UpgradeExtra = args.Contains("--upgraded");
