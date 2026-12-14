@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using Manosaba.Compatibility;
 using Manosaba.Extensions;
 using Manosaba.Characters.Common.Powers;
 using MegaCrit.Sts2.Core.Commands;
@@ -13,7 +14,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Manosaba.Characters.SaekiMiria.Powers;
 
-public sealed class SlimificationPower : PathCustomPowerModel
+public sealed class SlimificationPower : PathCustomPowerModel, IHpLostBeforeOstyModifier
 {
     private const string RegenGainVar = "RegenGain";
     private int _pendingHpLossTriggers;
@@ -66,18 +67,20 @@ public sealed class SlimificationPower : PathCustomPowerModel
         await CommonActions.Apply<HealingPower>(choiceContext, Owner, cardSource, Amount);
     }
 
-    public override decimal ModifyHpLostBeforeOsty(
+    public decimal ModifyHpLostBeforeOstyCompat(
         Creature target,
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        bool isPreview)
     {
         _ = props;
         _ = dealer;
         _ = cardSource;
 
-        if (target == Owner && amount > 0m)
+        // Damage previews must not queue HP-loss triggers.
+        if (!isPreview && target == Owner && amount > 0m)
         {
             _pendingHpLossTriggers++;
         }

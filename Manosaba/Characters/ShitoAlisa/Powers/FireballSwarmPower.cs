@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Manosaba.Characters.ShitoAlisa.Visuals;
+using Manosaba.Compatibility;
 using Manosaba.Extensions;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -16,7 +17,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace Manosaba.Characters.ShitoAlisa.Powers;
 
 /// <summary>Amount = orbiting fireball stacks (max <see cref="FireballOrbitRing.MaxOrbs"/>). After block, each orb can absorb up to <see cref="DamageAbsorbedPerOrb"/> HP loss.</summary>
-public sealed class FireballSwarmPower : PathCustomPowerModel
+public sealed class FireballSwarmPower : PathCustomPowerModel, IHpLostBeforeOstyModifier
 {
     public const int DamageAbsorbedPerOrb = 3;
 
@@ -91,7 +92,7 @@ public sealed class FireballSwarmPower : PathCustomPowerModel
     }
 
     /// <summary>Runs after block; reduces HP loss and consumes whole orbs (each worth up to <see cref="DamageAbsorbedPerOrb"/>).</summary>
-    public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public decimal ModifyHpLostBeforeOstyCompat(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, bool isPreview)
     {
         if (target != Owner || amount <= 0m)
             return amount;
@@ -104,7 +105,8 @@ public sealed class FireballSwarmPower : PathCustomPowerModel
         decimal absorbed = orbsNeeded * (decimal)DamageAbsorbedPerOrb;
         decimal newAmount = decimal.Max(0m, amount - absorbed);
 
-        if (orbsNeeded > 0)
+        // Damage previews (beta 1211+) must not consume orbs.
+        if (orbsNeeded > 0 && !isPreview)
         {
             Flash();
             Creature ownerRef = Owner;

@@ -1,4 +1,5 @@
 using BaseLib.Extensions;
+using Manosaba.Compatibility;
 using Manosaba.Extensions;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -10,7 +11,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace manosaba.Characters.NatsumeAnan.Powers;
 
-public sealed class CatPower : PathCustomPowerModel
+public sealed class CatPower : PathCustomPowerModel, IHpLostBeforeOstyModifier
 {
     private const int DodgeChancePercent = 25;
     private int _pendingEvades;
@@ -56,14 +57,16 @@ public sealed class CatPower : PathCustomPowerModel
         return Task.CompletedTask;
     }
 
-    public override decimal ModifyHpLostBeforeOsty(
+    public decimal ModifyHpLostBeforeOstyCompat(
         Creature target,
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        bool isPreview)
     {
         _ = cardSource;
+        _ = isPreview;
 
         if (target != Owner)
             return amount;

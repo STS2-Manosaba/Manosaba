@@ -19,6 +19,8 @@ namespace Manosaba.AiTeammate;
 internal static class AiEvents
 {
     private static readonly System.Reflection.FieldInfo? TreasureVotes = AccessTools.Field(typeof(TreasureRoomRelicSynchronizer), "_votes");
+    // beta 1211: relic picking can span several rounds; PickRelicAction must carry the current round.
+    private static readonly System.Reflection.FieldInfo? TreasureRound = AccessTools.Field(typeof(TreasureRoomRelicSynchronizer), "_currentRound");
     private static readonly System.Reflection.FieldInfo? EventVotes = AccessTools.Field(typeof(EventSynchronizer), "_playerVotes");
     private static readonly System.Reflection.FieldInfo? EventPage = AccessTools.Field(typeof(EventSynchronizer), "_pageIndex");
     private static readonly AccessTools.FieldRef<EventSynchronizer, RunLocationTargetedMessageBuffer> EventBuffer =
@@ -27,6 +29,15 @@ internal static class AiEvents
     internal static bool Active => AiPeer.Ids.Count > 0 && RunManager.Instance.NetService?.Type == NetGameType.Host;
 
     // ── treasure ──
+
+    // main/1119: PickRelicAction(Player, int?); beta 1211: PickRelicAction(Player, int?, int roundIndex)
+    private static PickRelicAction NewPickRelicAction(Player ai, int pick, TreasureRoomRelicSynchronizer sync)
+    {
+        var ctor = AccessTools.Constructor(typeof(PickRelicAction), [typeof(Player), typeof(int?), typeof(int)]);
+        if (ctor != null)
+            return (PickRelicAction)ctor.Invoke([ai, (int?)pick, TreasureRound?.GetValue(sync) is int r ? r : 0]);
+        return (PickRelicAction)AccessTools.Constructor(typeof(PickRelicAction), [typeof(Player), typeof(int?)])!.Invoke([ai, (int?)pick]);
+    }
 
     internal static void AfterTreasurePick(TreasureRoomRelicSynchronizer sync)
     {
@@ -40,7 +51,7 @@ internal static class AiEvents
             var taken = run.Players.Select(p => sync.GetPlayerVote(p)).Where(v => v.voteReceived && v.index.HasValue).Select(v => v.index!.Value).ToHashSet();
             int pick = Enumerable.Range(0, relics.Count).FirstOrDefault(i => !taken.Contains(i), 0);
             Log.Info($"[Manosaba AI] {ai.NetId} treasure: {relics[pick].GetType().Name}");
-            AiPeer.Enqueue(new PickRelicAction(ai, pick), ai.NetId);
+            AiPeer.Enqueue(NewPickRelicAction(ai, pick, sync), ai.NetId);
         }
     }
 

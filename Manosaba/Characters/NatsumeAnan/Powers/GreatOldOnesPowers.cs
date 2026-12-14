@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using Manosaba.Compatibility;
 using Manosaba.Extensions;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -33,7 +34,7 @@ public sealed class SanityPower : PathCustomPowerModel
     }
 }
 
-public sealed class CallOfCthulhuPower : PathCustomPowerModel
+public sealed class CallOfCthulhuPower : PathCustomPowerModel, IHpLostAfterOstyModifier
 {
     private const int DamageLimitPerTurn = 15;
 
@@ -58,11 +59,12 @@ public sealed class CallOfCthulhuPower : PathCustomPowerModel
         }
     }
 
-    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public decimal ModifyHpLostAfterOstyCompat(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, bool isPreview)
     {
         _ = props;
         _ = dealer;
         _ = cardSource;
+        _ = isPreview;
 
         if (!CombatManager.Instance.IsInProgress || target != Owner || amount <= 0m)
         {

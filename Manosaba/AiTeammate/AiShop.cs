@@ -29,6 +29,40 @@ internal static class AiShop
 
     private static MerchantRoom? _shopped;
 
+    // ── version adapters ──
+    // main: MerchantRoom.Inventories + MerchantEntry.OnTryPurchaseWrapper (synchronized).
+    // beta 1119+: RunManager.MerchantSynchronizer.GetInventoryFor + MerchantEntryPurchasedMessage
+    //             + MerchantInventory.TryPurchaseEntryWithIdUnsynchronized.
+    private static MerchantInventory? GetInventory(RunState run, MerchantRoom room, Player ai)
+    {
+        if (AccessTools.Property(typeof(MerchantRoom), "Inventories")?.GetValue(room) is System.Collections.IList list)
+        {
+            int slot = run.GetPlayerSlotIndex(ai);
+            return slot < list.Count ? list[slot] as MerchantInventory : null;
+        }
+        object? sync = AccessTools.Property(typeof(RunManager), "MerchantSynchronizer")?.GetValue(RunManager.Instance);
+        var get = sync == null ? null : AccessTools.Method(sync.GetType(), "GetInventoryFor", [typeof(Player)]);
+        try { return get?.Invoke(sync, [ai]) as MerchantInventory; }
+        catch (System.Reflection.TargetInvocationException) { return null; }
+    }
+
+    private static async Task<bool> Purchase(Player ai, MerchantEntry e, MerchantInventory inv)
+    {
+        var wrapper = AccessTools.Method(typeof(MerchantEntry), "OnTryPurchaseWrapper");
+        if (wrapper != null)
+            return await (Task<bool>)wrapper.Invoke(e, [inv, false])!;
+
+        if (AccessTools.Property(typeof(MerchantEntry), "Id")?.GetValue(e) is not uint id) return false;
+        var msgType = AccessTools.TypeByName("MegaCrit.Sts2.Core.Multiplayer.Messages.Game.Sync.MerchantEntryPurchasedMessage");
+        var tryBuy = AccessTools.Method(typeof(MerchantInventory), "TryPurchaseEntryWithIdUnsynchronized", [typeof(uint)]);
+        if (msgType == null || tryBuy == null) return false;
+        object msg = Activator.CreateInstance(msgType)!;
+        AccessTools.Field(msgType, "id")!.SetValue(msg, id);
+        AccessTools.Property(msgType, "Location")!.SetValue(msg, RunManager.Instance.RunLocationTargetedBuffer.CurrentLocation);
+        AccessTools.Method(typeof(AiPeer), nameof(AiPeer.SendToClients))!.MakeGenericMethod(msgType).Invoke(null, [msg, ai.NetId]);
+        return await (Task<bool>)tryBuy.Invoke(inv, [id])!;
+    }
+
     internal static async Task Visit(RunState run, MerchantRoom room)
     {
         if (ReferenceEquals(_shopped, room)) return;
@@ -37,9 +71,7 @@ internal static class AiShop
         if (AutopilotBrain.BasePolicy is not { } basePolicy) return;
         foreach (var ai in run.Players.Where(p => AiPeer.IsAi(p.NetId) && !p.Creature.IsDead).ToList())
         {
-            int slot = run.GetPlayerSlotIndex(ai);
-            if (slot >= room.Inventories.Count) continue;
-            var inv = room.Inventories[slot];
+            if (GetInventory(run, room, ai) is not { } inv) continue;
             string ch = ai.Character.GetType().Name;
             string? prev = CardValues.Character;
             CardValues.Character = ch;
@@ -51,7 +83,7 @@ internal static class AiShop
                     if (ReferenceEquals(e, inv.CardRemovalEntry) || !e.EnoughGold) continue;
                     Acting = ai;
                     bool ok;
-                    try { ok = await e.OnTryPurchaseWrapper(inv); }
+                    try { ok = await Purchase(ai, e, inv); }
                     finally { Acting = null; }
                     Log.Info($"[Manosaba AI] {ai.NetId} shop {name}: {(ok ? "bought" : "failed")}");
                     await RunManager.Instance.ActionExecutor.FinishedExecutingActions();

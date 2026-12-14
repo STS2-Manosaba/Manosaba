@@ -28,12 +28,18 @@ internal static class AiLobby
         ModelDb.AllCharacters.Where(c => c.GetType().Namespace?.StartsWith("manosaba", StringComparison.OrdinalIgnoreCase) == true)
             .OrderBy(c => c.GetType().Name, StringComparer.Ordinal).ToList();
 
+    private static int LobbyInt(StartRunLobbyPlayer p, string field) =>
+        AccessTools.Field(typeof(StartRunLobbyPlayer), field)?.GetValue(p) is int v ? v : 0;
+
     internal static bool Add(StartRunLobby lobby, CharacterModel character)
     {
         if (lobby.NetService.Type != NetGameType.Host || TryAddSlot == null) return false;
         var host = lobby.LocalPlayer;
         ulong id = AiPeer.NextFreeId();
-        if (TryAddSlot.Invoke(lobby, [host.unlockState, host.maxMultiplayerAscensionUnlocked, true, id]) is not StartRunLobbyPlayer added)
+        object?[] slotArgs = TryAddSlot.GetParameters().Length >= 5
+            ? [host.unlockState, LobbyInt(host, "maxStandardAscension"), LobbyInt(host, "maxBlitzAscension"), true, id]   // beta 1119+
+            : [host.unlockState, LobbyInt(host, "maxMultiplayerAscensionUnlocked"), true, id];                            // main
+        if (TryAddSlot.Invoke(lobby, slotArgs) is not StartRunLobbyPlayer added)
             return false;   // lobby full
         int idx = lobby.Players.FindIndex(p => p.id == id);
         added.character = character;
