@@ -1,0 +1,9367 @@
+{
+"meta": {
+"runs": "final8_a10",
+"loo_median": 0.0353,
+"sd": 0.0864
+},
+"cards": {
+"original|Defect|AdaptiveStrike": {
+"rel_a1": 1.335,
+"rel_a2": 1.234,
+"rel_a3": 1.232,
+"stage_w": [
+0.15,
+0.85,
+0.0
+],
+"rel_stage": 1.249
+},
+"original|Defect|BallLightning": {
+"rel_a1": 1.262,
+"rel_a2": 1.373,
+"rel_a3": 1.358,
+"stage_w": [
+0.61,
+0.39,
+0.0
+],
+"rel_stage": 1.305
+},
+"original|Defect|BiasedCognition": {
+"rel_a1": 1.488,
+"rel_a2": 1.603,
+"rel_a3": 1.594,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.54
+},
+"original|Defect|ChargeBattery": {
+"rel_a1": 1.048,
+"rel_a2": 1.065,
+"rel_a3": 1.05,
+"stage_w": [
+0.71,
+0.29,
+0.0
+],
+"rel_stage": 1.053
+},
+"original|Defect|ColdSnap": {
+"rel_a1": 1.175,
+"rel_a2": 1.139,
+"rel_a3": 1.125,
+"stage_w": [
+0.61,
+0.39,
+0.0
+],
+"rel_stage": 1.161
+},
+"original|Defect|Coolheaded": {
+"rel_a1": 1.112,
+"rel_a2": 1.367,
+"rel_a3": 1.352,
+"stage_w": [
+0.57,
+0.42,
+0.0
+],
+"rel_stage": 1.22
+},
+"original|Defect|Defragment": {
+"rel_a1": 1.117,
+"rel_a2": 1.073,
+"rel_a3": 1.071,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.097
+},
+"original|Defect|EchoForm": {
+"rel_a1": 1.186,
+"rel_a2": 1.133,
+"rel_a3": 1.13,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.162
+},
+"original|Defect|FightThrough": {
+"rel_a1": 0.907,
+"rel_a2": 1.097,
+"rel_a3": 1.078,
+"stage_w": [
+0.58,
+0.42,
+0.0
+],
+"rel_stage": 0.987
+},
+"original|Defect|Fusion": {
+"rel_a1": 0.807,
+"rel_a2": 1.131,
+"rel_a3": 1.113,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.952
+},
+"original|Defect|GeneticAlgorithm": {
+"rel_a1": 0.586,
+"rel_a2": 0.666,
+"rel_a3": 0.664,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.622
+},
+"original|Defect|GoForTheEyes": {
+"rel_a1": 1.105,
+"rel_a2": 1.204,
+"rel_a3": 1.189,
+"stage_w": [
+0.53,
+0.47,
+0.0
+],
+"rel_stage": 1.151
+},
+"original|Defect|GunkUp": {
+"rel_a1": 1.21,
+"rel_a2": 0.873,
+"rel_a3": 0.858,
+"stage_w": [
+0.58,
+0.42,
+0.0
+],
+"rel_stage": 1.07
+},
+"original|Defect|Hologram": {
+"rel_a1": 0.837,
+"rel_a2": 0.741,
+"rel_a3": 0.726,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.794
+},
+"original|Defect|Leap": {
+"rel_a1": 0.724,
+"rel_a2": 0.924,
+"rel_a3": 0.909,
+"stage_w": [
+0.63,
+0.37,
+0.0
+],
+"rel_stage": 0.798
+},
+"original|Defect|MachineLearning": {
+"rel_a1": 1.129,
+"rel_a2": 0.946,
+"rel_a3": 0.944,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.047
+},
+"original|Defect|MomentumStrike": {
+"rel_a1": 1.382,
+"rel_a2": 0.864,
+"rel_a3": 0.849,
+"stage_w": [
+0.58,
+0.42,
+0.0
+],
+"rel_stage": 1.166
+},
+"original|Defect|Quadcast": {
+"rel_a1": 1.307,
+"rel_a2": 1.263,
+"rel_a3": 1.254,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.287
+},
+"original|Defect|Reboot": {
+"rel_a1": 0.734,
+"rel_a2": 0.517,
+"rel_a3": 0.515,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.637
+},
+"original|Defect|Scavenge": {
+"rel_a1": 0.746,
+"rel_a2": 0.79,
+"rel_a3": 0.772,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.766
+},
+"original|Defect|Shatter": {
+"rel_a1": 0.941,
+"rel_a2": 1.103,
+"rel_a3": 1.101,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.014
+},
+"original|Defect|Skim": {
+"rel_a1": 0.868,
+"rel_a2": 0.893,
+"rel_a3": 0.875,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.879
+},
+"original|Defect|Spinner": {
+"rel_a1": 2.037,
+"rel_a2": 1.682,
+"rel_a3": 1.679,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.878
+},
+"original|Defect|SweepingBeam": {
+"rel_a1": 1.093,
+"rel_a2": 1.057,
+"rel_a3": 1.042,
+"stage_w": [
+0.61,
+0.39,
+0.0
+],
+"rel_stage": 1.079
+},
+"original|Defect|Tempest": {
+"rel_a1": 1.014,
+"rel_a2": 1.319,
+"rel_a3": 1.301,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.151
+},
+"original|Defect|TrashToTreasure": {
+"rel_a1": 1.052,
+"rel_a2": 0.953,
+"rel_a3": 0.951,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.008
+},
+"original|Defect|Voltaic": {
+"rel_a1": 0.755,
+"rel_a2": 0.831,
+"rel_a3": 0.829,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.789
+},
+"original|Defect|WhiteNoise": {
+"rel_a1": 1.176,
+"rel_a2": 0.982,
+"rel_a3": 0.963,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.089
+},
+"original|Defect|Barrage": {
+"rel_a1": 1.043,
+"rel_a2": 1.064,
+"rel_a3": 1.049,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.052
+},
+"original|Defect|BoostAway": {
+"rel_a1": 0.935,
+"rel_a2": 0.961,
+"rel_a3": 0.946,
+"stage_w": [
+0.58,
+0.42,
+0.0
+],
+"rel_stage": 0.946
+},
+"original|Defect|Buffer": {
+"rel_a1": 0.974,
+"rel_a2": 0.67,
+"rel_a3": 0.668,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.838
+},
+"original|Defect|Capacitor": {
+"rel_a1": 0.861,
+"rel_a2": 0.821,
+"rel_a3": 0.803,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.843
+},
+"original|Defect|Chill": {
+"rel_a1": 1.29,
+"rel_a2": 1.299,
+"rel_a3": 1.281,
+"stage_w": [
+0.65,
+0.35,
+0.0
+],
+"rel_stage": 1.293
+},
+"original|Defect|Compact": {
+"rel_a1": 0.752,
+"rel_a2": 0.942,
+"rel_a3": 0.924,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.837
+},
+"original|Defect|ConsumingShadow": {
+"rel_a1": 1.213,
+"rel_a2": 1.007,
+"rel_a3": 1.005,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.121
+},
+"original|Defect|Darkness": {
+"rel_a1": 1.126,
+"rel_a2": 1.213,
+"rel_a3": 1.195,
+"stage_w": [
+0.42,
+0.58,
+0.0
+],
+"rel_stage": 1.177
+},
+"original|Defect|FlakCannon": {
+"rel_a1": 0.876,
+"rel_a2": 1.232,
+"rel_a3": 1.23,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.035
+},
+"original|Defect|Glacier": {
+"rel_a1": 1.011,
+"rel_a2": 1.131,
+"rel_a3": 1.113,
+"stage_w": [
+0.56,
+0.44,
+0.0
+],
+"rel_stage": 1.064
+},
+"original|Defect|Hailstorm": {
+"rel_a1": 1.261,
+"rel_a2": 1.277,
+"rel_a3": 1.259,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.268
+},
+"original|Defect|Hotfix": {
+"rel_a1": 0.756,
+"rel_a2": 1.165,
+"rel_a3": 1.15,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.939
+},
+"original|Defect|Hyperbeam": {
+"rel_a1": 1.447,
+"rel_a2": 1.293,
+"rel_a3": 1.29,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.378
+},
+"original|Defect|LightningRod": {
+"rel_a1": 1.407,
+"rel_a2": 0.995,
+"rel_a3": 0.981,
+"stage_w": [
+0.57,
+0.43,
+0.0
+],
+"rel_stage": 1.229
+},
+"original|Defect|MeteorStrike": {
+"rel_a1": 0.549,
+"rel_a2": 0.698,
+"rel_a3": 0.696,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.616
+},
+"original|Defect|MultiCast": {
+"rel_a1": 0.44,
+"rel_a2": 0.747,
+"rel_a3": 0.744,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.578
+},
+"original|Defect|Overclock": {
+"rel_a1": 1.092,
+"rel_a2": 1.022,
+"rel_a3": 1.004,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.061
+},
+"original|Defect|Rainbow": {
+"rel_a1": 1.154,
+"rel_a2": 0.934,
+"rel_a3": 0.932,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.055
+},
+"original|Defect|Refract": {
+"rel_a1": 1.254,
+"rel_a2": 1.208,
+"rel_a3": 1.19,
+"stage_w": [
+0.62,
+0.38,
+0.0
+],
+"rel_stage": 1.237
+},
+"original|Defect|Scrape": {
+"rel_a1": 1.012,
+"rel_a2": 1.044,
+"rel_a3": 1.026,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.026
+},
+"original|Defect|SignalBoost": {
+"rel_a1": 0.724,
+"rel_a2": 0.746,
+"rel_a3": 0.744,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.734
+},
+"original|Defect|Storm": {
+"rel_a1": 0.627,
+"rel_a2": 0.752,
+"rel_a3": 0.734,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.683
+},
+"original|Defect|Sunder": {
+"rel_a1": 0.904,
+"rel_a2": 1.106,
+"rel_a3": 1.087,
+"stage_w": [
+0.67,
+0.33,
+0.0
+],
+"rel_stage": 0.971
+},
+"original|Defect|Synchronize": {
+"rel_a1": 0.873,
+"rel_a2": 1.144,
+"rel_a3": 1.126,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.994
+},
+"original|Defect|TeslaCoil": {
+"rel_a1": 1.254,
+"rel_a2": 1.382,
+"rel_a3": 1.364,
+"stage_w": [
+0.47,
+0.53,
+0.0
+],
+"rel_stage": 1.321
+},
+"original|Defect|Turbo": {
+"rel_a1": 0.701,
+"rel_a2": 0.801,
+"rel_a3": 0.786,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.746
+},
+"original|Defect|AllForOne": {
+"rel_a1": 0.821,
+"rel_a2": 1.057,
+"rel_a3": 1.055,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.927
+},
+"original|Defect|BeamCell": {
+"rel_a1": 1.184,
+"rel_a2": 1.223,
+"rel_a3": 1.208,
+"stage_w": [
+0.63,
+0.37,
+0.0
+],
+"rel_stage": 1.198
+},
+"original|Defect|BootSequence": {
+"rel_a1": 1.203,
+"rel_a2": 0.931,
+"rel_a3": 0.913,
+"stage_w": [
+0.48,
+0.52,
+0.0
+],
+"rel_stage": 1.061
+},
+"original|Defect|BulkUp": {
+"rel_a1": 1.371,
+"rel_a2": 0.822,
+"rel_a3": 0.804,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.125
+},
+"original|Defect|Chaos": {
+"rel_a1": 0.784,
+"rel_a2": 0.988,
+"rel_a3": 0.969,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.875
+},
+"original|Defect|Claw": {
+"rel_a1": 1.054,
+"rel_a2": 0.89,
+"rel_a3": 0.875,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.981
+},
+"original|Defect|CompileDriver": {
+"rel_a1": 0.988,
+"rel_a2": 1.171,
+"rel_a3": 1.156,
+"stage_w": [
+0.67,
+0.33,
+0.0
+],
+"rel_stage": 1.049
+},
+"original|Defect|Coolant": {
+"rel_a1": 1.222,
+"rel_a2": 1.055,
+"rel_a3": 1.053,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.147
+},
+"original|Defect|CreativeAi": {
+"rel_a1": 0.504,
+"rel_a2": 0.689,
+"rel_a3": 0.687,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.587
+},
+"original|Defect|DoubleEnergy": {
+"rel_a1": 0.692,
+"rel_a2": 0.724,
+"rel_a3": 0.706,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.706
+},
+"original|Defect|Feral": {
+"rel_a1": 0.403,
+"rel_a2": 0.186,
+"rel_a3": 0.168,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.306
+},
+"original|Defect|FocusedStrike": {
+"rel_a1": 1.066,
+"rel_a2": 1.116,
+"rel_a3": 1.102,
+"stage_w": [
+0.59,
+0.41,
+0.0
+],
+"rel_stage": 1.087
+},
+"original|Defect|Ftl": {
+"rel_a1": 1.21,
+"rel_a2": 1.274,
+"rel_a3": 1.256,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.239
+},
+"original|Defect|Glasswork": {
+"rel_a1": 1.28,
+"rel_a2": 1.124,
+"rel_a3": 1.106,
+"stage_w": [
+0.57,
+0.43,
+0.0
+],
+"rel_stage": 1.212
+},
+"original|Defect|HelixDrill": {
+"rel_a1": 1.007,
+"rel_a2": 0.984,
+"rel_a3": 0.982,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.997
+},
+"original|Defect|IceLance": {
+"rel_a1": 1.51,
+"rel_a2": 1.281,
+"rel_a3": 1.279,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.407
+},
+"original|Defect|Iteration": {
+"rel_a1": 1.08,
+"rel_a2": 0.662,
+"rel_a3": 0.643,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.893
+},
+"original|Defect|Loop": {
+"rel_a1": 0.897,
+"rel_a2": 1.109,
+"rel_a3": 1.091,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.992
+},
+"original|Defect|Modded": {
+"rel_a1": 0.892,
+"rel_a2": 0.949,
+"rel_a3": 0.947,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.918
+},
+"original|Defect|Null": {
+"rel_a1": 1.421,
+"rel_a2": 1.11,
+"rel_a3": 1.092,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.282
+},
+"original|Defect|RocketPunch": {
+"rel_a1": 1.166,
+"rel_a2": 1.184,
+"rel_a3": 1.166,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.174
+},
+"original|Defect|ShadowShield": {
+"rel_a1": 1.326,
+"rel_a2": 1.151,
+"rel_a3": 1.133,
+"stage_w": [
+0.62,
+0.38,
+0.0
+],
+"rel_stage": 1.259
+},
+"original|Defect|Smokestack": {
+"rel_a1": 1.046,
+"rel_a2": 0.994,
+"rel_a3": 0.975,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.023
+},
+"original|Defect|Subroutine": {
+"rel_a1": 0.593,
+"rel_a2": 0.453,
+"rel_a3": 0.435,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.53
+},
+"original|Defect|Supercritical": {
+"rel_a1": 0.74,
+"rel_a2": 0.889,
+"rel_a3": 0.886,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 0.807
+},
+"original|Defect|Synthesis": {
+"rel_a1": 0.923,
+"rel_a2": 1.093,
+"rel_a3": 1.074,
+"stage_w": [
+0.63,
+0.37,
+0.0
+],
+"rel_stage": 0.985
+},
+"original|Defect|Thunder": {
+"rel_a1": 1.327,
+"rel_a2": 1.339,
+"rel_a3": 1.32,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.332
+},
+"original|Defect|Uproar": {
+"rel_a1": 0.898,
+"rel_a2": 1.147,
+"rel_a3": 1.133,
+"stage_w": [
+0.55,
+0.45,
+0.0
+],
+"rel_stage": 1.01
+},
+"mod|HasumiLeia|AdvancedProjection": {
+"rel_a1": 1.021,
+"rel_a2": 0.76,
+"rel_a3": 1.016,
+"stage_w": [
+0.3,
+0.59,
+0.11
+],
+"rel_stage": 0.866,
+"rel_loo": 0.759,
+"loo_se": 0.099,
+"loo_n": 12
+},
+"mod|HasumiLeia|Clusterphobia": {
+"rel_a1": 0.905,
+"rel_a2": 1.098,
+"rel_a3": 0.917,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 1.009
+},
+"mod|HasumiLeia|Dancing": {
+"rel_a1": 1.491,
+"rel_a2": 1.477,
+"rel_a3": 1.269,
+"stage_w": [
+0.31,
+0.49,
+0.2
+],
+"rel_stage": 1.44,
+"rel_loo": 1.236,
+"loo_se": 0.084,
+"loo_n": 30
+},
+"mod|HasumiLeia|GuardBreak": {
+"rel_a1": 1.062,
+"rel_a2": 1.02,
+"rel_a3": 1.002,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 1.028
+},
+"mod|HasumiLeia|Linear": {
+"rel_a1": 1.156,
+"rel_a2": 1.01,
+"rel_a3": 1.046,
+"stage_w": [
+0.33,
+0.48,
+0.19
+],
+"rel_stage": 1.065,
+"rel_loo": 0.862,
+"loo_se": 0.112,
+"loo_n": 14
+},
+"mod|HasumiLeia|ParallelSting": {
+"rel_a1": 1.02,
+"rel_a2": 1.012,
+"rel_a3": 0.963,
+"stage_w": [
+0.53,
+0.47,
+0.0
+],
+"rel_stage": 1.016
+},
+"mod|HasumiLeia|PortableFletchingStation": {
+"rel_a1": 0.842,
+"rel_a2": 0.744,
+"rel_a3": 0.778,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 0.777
+},
+"mod|HasumiLeia|RapierMastery": {
+"rel_a1": 1.131,
+"rel_a2": 1.093,
+"rel_a3": 0.86,
+"stage_w": [
+0.08,
+0.64,
+0.29
+],
+"rel_stage": 1.029,
+"rel_loo": 1.312,
+"loo_se": 0.138,
+"loo_n": 11
+},
+"mod|HasumiLeia|RealisticActing": {
+"rel_a1": 1.339,
+"rel_a2": 1.208,
+"rel_a3": 0.855,
+"stage_w": [
+0.34,
+0.54,
+0.12
+],
+"rel_stage": 1.21,
+"rel_loo": 1.21,
+"loo_se": 0.147,
+"loo_n": 18
+},
+"mod|HasumiLeia|Shrug": {
+"rel_a1": 1.203,
+"rel_a2": 1.244,
+"rel_a3": 1.232,
+"stage_w": [
+0.25,
+0.55,
+0.21
+],
+"rel_stage": 1.231,
+"rel_loo": 0.988,
+"loo_se": 0.081,
+"loo_n": 26
+},
+"mod|HasumiLeia|SlidingStep": {
+"rel_a1": 1.247,
+"rel_a2": 1.28,
+"rel_a3": 1.108,
+"stage_w": [
+0.16,
+0.57,
+0.27
+],
+"rel_stage": 1.228,
+"rel_loo": 1.114,
+"loo_se": 0.204,
+"loo_n": 5
+},
+"mod|HasumiLeia|SpearMastery": {
+"rel_a1": 0.797,
+"rel_a2": 0.769,
+"rel_a3": 0.798,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 0.782
+},
+"mod|HasumiLeia|StarSplash": {
+"rel_a1": 0.958,
+"rel_a2": 1.093,
+"rel_a3": 1.006,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 1.039
+},
+"mod|HasumiLeia|SweepingEdge": {
+"rel_a1": 1.438,
+"rel_a2": 1.25,
+"rel_a3": 1.109,
+"stage_w": [
+0.34,
+0.49,
+0.17
+],
+"rel_stage": 1.29,
+"rel_loo": 1.205,
+"loo_se": 0.099,
+"loo_n": 23
+},
+"mod|HasumiLeia|TreeBranch": {
+"rel_a1": 0.963,
+"rel_a2": 1.062,
+"rel_a3": 0.905,
+"stage_w": [
+0.26,
+0.51,
+0.23
+],
+"rel_stage": 1.0,
+"rel_loo": 0.81,
+"loo_se": 0.114,
+"loo_n": 5
+},
+"mod|HasumiLeia|Comedian": {
+"rel_a1": 1.297,
+"rel_a2": 1.355,
+"rel_a3": 1.029,
+"stage_w": [
+0.3,
+0.49,
+0.22
+],
+"rel_stage": 1.267,
+"rel_loo": 0.683,
+"loo_se": 0.145,
+"loo_n": 6
+},
+"mod|HasumiLeia|GateOfBabylon": {
+"rel_a1": 0.815,
+"rel_a2": 1.1,
+"rel_a3": 0.786,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 0.96
+},
+"mod|HasumiLeia|LookUfo": {
+"rel_a1": 0.835,
+"rel_a2": 0.878,
+"rel_a3": 0.898,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 0.87
+},
+"mod|HasumiLeia|Projection": {
+"rel_a1": 0.844,
+"rel_a2": 0.839,
+"rel_a3": 0.933,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 0.859
+},
+"mod|HasumiLeia|RapierTrick": {
+"rel_a1": 0.816,
+"rel_a2": 1.054,
+"rel_a3": 1.073,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 0.993
+},
+"mod|HasumiLeia|ShowOff": {
+"rel_a1": 1.309,
+"rel_a2": 1.425,
+"rel_a3": 1.062,
+"stage_w": [
+0.3,
+0.52,
+0.18
+],
+"rel_stage": 1.326,
+"rel_loo": 0.795,
+"loo_se": 0.138,
+"loo_n": 10
+},
+"mod|HasumiLeia|SmartSpear": {
+"rel_a1": 0.747,
+"rel_a2": 0.769,
+"rel_a3": 0.861,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 0.781
+},
+"mod|HasumiLeia|StarburstStream": {
+"rel_a1": 1.195,
+"rel_a2": 0.928,
+"rel_a3": 1.063,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 1.027
+},
+"mod|HasumiLeia|StrongSake": {
+"rel_a1": 0.883,
+"rel_a2": 0.997,
+"rel_a3": 0.899,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 0.946
+},
+"mod|HasumiLeia|UnlimitedSpearWork": {
+"rel_a1": 0.847,
+"rel_a2": 0.42,
+"rel_a3": 0.782,
+"stage_w": [
+0.07,
+0.64,
+0.29
+],
+"rel_stage": 0.555,
+"rel_loo": 1.102,
+"loo_se": 0.305,
+"loo_n": 6
+},
+"mod|HasumiLeia|AttractAttention": {
+"rel_a1": -1.028,
+"rel_a2": -0.306,
+"rel_a3": 0.546,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": -0.331
+},
+"mod|HasumiLeia|CeremonialSword": {
+"rel_a1": 1.385,
+"rel_a2": 1.032,
+"rel_a3": 0.954,
+"stage_w": [
+0.05,
+0.57,
+0.38
+],
+"rel_stage": 1.021,
+"rel_loo": 0.793,
+"loo_se": 0.169,
+"loo_n": 6
+},
+"mod|HasumiLeia|DefensiveStance": {
+"rel_a1": 0.851,
+"rel_a2": 1.062,
+"rel_a3": 0.877,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 0.968
+},
+"mod|HasumiLeia|FinalAttack": {
+"rel_a1": 1.101,
+"rel_a2": 1.165,
+"rel_a3": 1.134,
+"stage_w": [
+0.28,
+0.52,
+0.2
+],
+"rel_stage": 1.141,
+"rel_loo": 1.037,
+"loo_se": 0.07,
+"loo_n": 21
+},
+"mod|HasumiLeia|GazeGuiding": {
+"rel_a1": 0.987,
+"rel_a2": 0.982,
+"rel_a3": 1.043,
+"stage_w": [
+0.05,
+0.7,
+0.25
+],
+"rel_stage": 0.998,
+"rel_loo": 1.085,
+"loo_se": 0.16,
+"loo_n": 11
+},
+"mod|HasumiLeia|IAmReborn": {
+"rel_a1": 0.896,
+"rel_a2": 0.879,
+"rel_a3": 0.897,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 0.887
+},
+"mod|HasumiLeia|Juggling": {
+"rel_a1": 0.658,
+"rel_a2": 0.822,
+"rel_a3": 0.906,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 0.794,
+"rel_loo": 0.426,
+"loo_se": 0.143,
+"loo_n": 3
+},
+"mod|HasumiLeia|Pride": {
+"rel_a1": 1.385,
+"rel_a2": 1.555,
+"rel_a3": 1.155,
+"stage_w": [
+0.09,
+0.74,
+0.17
+],
+"rel_stage": 1.473,
+"rel_loo": 1.211,
+"loo_se": 0.108,
+"loo_n": 11
+},
+"mod|HasumiLeia|QuadruplePain": {
+"rel_a1": 0.921,
+"rel_a2": 0.951,
+"rel_a3": 0.945,
+"stage_w": [
+0.39,
+0.42,
+0.19
+],
+"rel_stage": 0.938
+},
+"mod|HasumiLeia|ShowYouTheUnseen": {
+"rel_a1": 0.833,
+"rel_a2": 1.042,
+"rel_a3": 0.919,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 0.961
+},
+"mod|HasumiLeia|SmoothMove": {
+"rel_a1": 1.145,
+"rel_a2": 0.907,
+"rel_a3": 1.027,
+"stage_w": [
+0.12,
+0.54,
+0.34
+],
+"rel_stage": 0.976,
+"rel_loo": 1.115,
+"loo_se": 0.14,
+"loo_n": 10
+},
+"mod|HasumiLeia|StardustMirage": {
+"rel_a1": 0.845,
+"rel_a2": 1.031,
+"rel_a3": 0.909,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 0.956
+},
+"mod|HasumiLeia|TourLive": {
+"rel_a1": 0.855,
+"rel_a2": 0.918,
+"rel_a3": 0.862,
+"stage_w": [
+0.27,
+0.53,
+0.2
+],
+"rel_stage": 0.89
+},
+"mod|HikamiMeruru|PotionFactory": {
+"rel_a1": 2.644,
+"rel_a2": 2.636,
+"rel_a3": 2.668,
+"stage_w": [
+0.75,
+0.17,
+0.08
+],
+"rel_stage": 2.644
+},
+"mod|HikamiMeruru|PrimalPotionPower": {
+"rel_a1": 0.574,
+"rel_a2": 0.516,
+"rel_a3": 0.549,
+"stage_w": [
+0.75,
+0.17,
+0.08
+],
+"rel_stage": 0.562
+},
+"mod|HikamiMeruru|AutomatedPotionMix": {
+"rel_a1": 1.392,
+"rel_a2": 1.35,
+"rel_a3": 1.367,
+"stage_w": [
+0.6,
+0.26,
+0.14
+],
+"rel_stage": 1.378,
+"rel_loo": 1.701,
+"loo_se": 0.171,
+"loo_n": 13
+},
+"mod|HikamiMeruru|CollectData": {
+"rel_a1": 0.786,
+"rel_a2": 0.729,
+"rel_a3": 0.746,
+"stage_w": [
+0.75,
+0.17,
+0.08
+],
+"rel_stage": 0.773
+},
+"mod|HikamiMeruru|GrandHeal": {
+"rel_a1": 0.572,
+"rel_a2": 0.509,
+"rel_a3": 0.535,
+"stage_w": [
+0.75,
+0.17,
+0.08
+],
+"rel_stage": 0.558
+},
+"mod|HikamiMeruru|HikamiMeruruExaid": {
+"rel_a1": 1.381,
+"rel_a2": 1.343,
+"rel_a3": 1.375,
+"stage_w": [
+0.75,
+0.17,
+0.08
+],
+"rel_stage": 1.374,
+"rel_loo": 1.944,
+"loo_se": 0.134,
+"loo_n": 5
+},
+"mod|HikamiMeruru|MeruruInfirmary": {
+"rel_a1": 1.153,
+"rel_a2": 1.105,
+"rel_a3": 1.122,
+"stage_w": [
+0.75,
+0.17,
+0.08
+],
+"rel_stage": 1.142,
+"rel_loo": 1.393,
+"loo_se": 0.254,
+"loo_n": 5
+},
+"mod|HikamiMeruru|PotionThrow": {
+"rel_a1": 0.454,
+"rel_a2": 0.39,
+"rel_a3": 0.407,
+"stage_w": [
+0.75,
+0.17,
+0.08
+],
+"rel_stage": 0.439
+},
+"mod|HikamiMeruru|ShotsFired": {
+"rel_a1": 1.138,
+"rel_a2": 1.094,
+"rel_a3": 1.114,
+"stage_w": [
+0.67,
+0.24,
+0.1
+],
+"rel_stage": 1.125,
+"rel_loo": 1.053,
+"loo_se": 0.115,
+"loo_n": 13
+},
+"mod|HikamiMeruru|WitchesCauldron": {
+"rel_a1": 0.543,
+"rel_a2": 0.484,
+"rel_a3": 0.517,
+"stage_w": [
+0.75,
+0.17,
+0.08
+],
+"rel_stage": 0.531
+},
+"mod|HikamiMeruru|CollectPotions": {
+"rel_a1": 0.743,
+"rel_a2": 0.69,
+"rel_a3": 0.71,
+"stage_w": [
+0.75,
+0.17,
+0.08
+],
+"rel_stage": 0.731
+},
+"mod|HikamiMeruru|Incitement": {
+"rel_a1": 0.657,
+"rel_a2": 0.601,
+"rel_a3": 0.621,
+"stage_w": [
+0.75,
+0.17,
+0.08
+],
+"rel_stage": 0.645,
+"rel_loo": 0.474,
+"loo_se": 0.052,
+"loo_n": 3
+},
+"mod|HikamiMeruru|NanokaPuzzle": {
+"rel_a1": 0.508,
+"rel_a2": 0.448,
+"rel_a3": 0.481,
+"stage_w": [
+0.75,
+0.17,
+0.08
+],
+"rel_stage": 0.496
+},
+"mod|HikamiMeruru|QuickHeal": {
+"rel_a1": 1.109,
+"rel_a2": 1.06,
+"rel_a3": 1.077,
+"stage_w": [
+0.58,
+0.29,
+0.13
+],
+"rel_stage": 1.091,
+"rel_loo": 1.218,
+"loo_se": 0.122,
+"loo_n": 14
+},
+"mod|HoshoMago|Death": {
+"rel_a1": 0.983,
+"rel_a2": 0.994,
+"rel_a3": 0.981,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.985,
+"rel_loo": 1.717,
+"loo_se": 0.157,
+"loo_n": 24
+},
+"mod|HoshoMago|Echoes": {
+"rel_a1": 0.916,
+"rel_a2": 0.925,
+"rel_a3": 0.912,
+"stage_w": [
+0.74,
+0.26,
+0.0
+],
+"rel_stage": 0.918
+},
+"mod|HoshoMago|Judgement": {
+"rel_a1": 1.012,
+"rel_a2": 1.023,
+"rel_a3": 1.01,
+"stage_w": [
+0.66,
+0.34,
+0.0
+],
+"rel_stage": 1.016,
+"rel_loo": 0.865,
+"loo_se": 0.111,
+"loo_n": 17
+},
+"mod|HoshoMago|Temperance": {
+"rel_a1": 0.67,
+"rel_a2": 0.673,
+"rel_a3": 0.66,
+"stage_w": [
+0.95,
+0.05,
+0.0
+],
+"rel_stage": 0.67,
+"rel_loo": -0.125,
+"loo_se": 0.172,
+"loo_n": 7
+},
+"mod|HoshoMago|TheEmperor": {
+"rel_a1": 1.035,
+"rel_a2": 1.047,
+"rel_a3": 1.034,
+"stage_w": [
+0.79,
+0.21,
+0.0
+],
+"rel_stage": 1.037,
+"rel_loo": 1.07,
+"loo_se": 0.135,
+"loo_n": 29
+},
+"mod|HoshoMago|TheHangedMan": {
+"rel_a1": 1.512,
+"rel_a2": 1.535,
+"rel_a3": 1.522,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.517,
+"rel_loo": 1.501,
+"loo_se": 0.117,
+"loo_n": 12
+},
+"mod|HoshoMago|TheHighPriestess": {
+"rel_a1": 1.258,
+"rel_a2": 1.275,
+"rel_a3": 1.262,
+"stage_w": [
+0.65,
+0.35,
+0.0
+],
+"rel_stage": 1.264,
+"rel_loo": 0.999,
+"loo_se": 0.132,
+"loo_n": 19
+},
+"mod|HoshoMago|TheMoon": {
+"rel_a1": 1.374,
+"rel_a2": 1.394,
+"rel_a3": 1.381,
+"stage_w": [
+0.72,
+0.28,
+0.0
+],
+"rel_stage": 1.38,
+"rel_loo": 0.736,
+"loo_se": 0.207,
+"loo_n": 14
+},
+"mod|HoshoMago|TheTower": {
+"rel_a1": 1.139,
+"rel_a2": 1.153,
+"rel_a3": 1.14,
+"stage_w": [
+0.75,
+0.25,
+0.0
+],
+"rel_stage": 1.143,
+"rel_loo": 1.001,
+"loo_se": 0.135,
+"loo_n": 26
+},
+"mod|HoshoMago|Justice": {
+"rel_a1": 0.947,
+"rel_a2": 0.957,
+"rel_a3": 0.944,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.949,
+"rel_loo": 0.819,
+"loo_se": 0.241,
+"loo_n": 13
+},
+"mod|HoshoMago|Strength": {
+"rel_a1": 1.041,
+"rel_a2": 1.053,
+"rel_a3": 1.04,
+"stage_w": [
+0.73,
+0.27,
+0.0
+],
+"rel_stage": 1.044,
+"rel_loo": 1.442,
+"loo_se": 0.155,
+"loo_n": 20
+},
+"mod|HoshoMago|TheChariot": {
+"rel_a1": 1.15,
+"rel_a2": 1.165,
+"rel_a3": 1.152,
+"stage_w": [
+0.76,
+0.24,
+0.0
+],
+"rel_stage": 1.154,
+"rel_loo": 1.103,
+"loo_se": 0.119,
+"loo_n": 21
+},
+"mod|HoshoMago|TheEmpress": {
+"rel_a1": 1.35,
+"rel_a2": 1.369,
+"rel_a3": 1.356,
+"stage_w": [
+0.69,
+0.31,
+0.0
+],
+"rel_stage": 1.356,
+"rel_loo": 1.52,
+"loo_se": 0.132,
+"loo_n": 21
+},
+"mod|HoshoMago|TheHermit": {
+"rel_a1": 1.156,
+"rel_a2": 1.171,
+"rel_a3": 1.158,
+"stage_w": [
+0.79,
+0.21,
+0.0
+],
+"rel_stage": 1.159,
+"rel_loo": 1.001,
+"loo_se": 0.145,
+"loo_n": 16
+},
+"mod|HoshoMago|TheLovers": {
+"rel_a1": 1.026,
+"rel_a2": 1.037,
+"rel_a3": 1.024,
+"stage_w": [
+0.6,
+0.4,
+0.0
+],
+"rel_stage": 1.03,
+"rel_loo": 0.315,
+"loo_se": 0.215,
+"loo_n": 7
+},
+"mod|HoshoMago|TheStar": {
+"rel_a1": 1.661,
+"rel_a2": 1.688,
+"rel_a3": 1.675,
+"stage_w": [
+0.81,
+0.19,
+0.0
+],
+"rel_stage": 1.666,
+"rel_loo": 1.738,
+"loo_se": 0.109,
+"loo_n": 32
+},
+"mod|HoshoMago|WheelOfFortune": {
+"rel_a1": 0.919,
+"rel_a2": 0.928,
+"rel_a3": 0.915,
+"stage_w": [
+0.71,
+0.29,
+0.0
+],
+"rel_stage": 0.922,
+"rel_loo": 0.741,
+"loo_se": 0.152,
+"loo_n": 19
+},
+"mod|HoshoMago|TheDevil": {
+"rel_a1": 0.972,
+"rel_a2": 0.983,
+"rel_a3": 0.97,
+"stage_w": [
+0.69,
+0.31,
+0.0
+],
+"rel_stage": 0.975,
+"rel_loo": 0.16,
+"loo_se": 0.095,
+"loo_n": 6
+},
+"mod|HoshoMago|TheFool": {
+"rel_a1": 1.17,
+"rel_a2": 1.185,
+"rel_a3": 1.172,
+"stage_w": [
+0.73,
+0.27,
+0.0
+],
+"rel_stage": 1.174,
+"rel_loo": 1.003,
+"loo_se": 0.242,
+"loo_n": 12
+},
+"mod|HoshoMago|TheHierophant": {
+"rel_a1": 1.26,
+"rel_a2": 1.277,
+"rel_a3": 1.264,
+"stage_w": [
+0.74,
+0.26,
+0.0
+],
+"rel_stage": 1.264,
+"rel_loo": 1.711,
+"loo_se": 0.325,
+"loo_n": 9
+},
+"mod|HoshoMago|TheMagician": {
+"rel_a1": 1.218,
+"rel_a2": 1.235,
+"rel_a3": 1.221,
+"stage_w": [
+0.71,
+0.29,
+0.0
+],
+"rel_stage": 1.223,
+"rel_loo": 1.456,
+"loo_se": 0.157,
+"loo_n": 17
+},
+"mod|HoshoMago|TheSun": {
+"rel_a1": 0.962,
+"rel_a2": 0.972,
+"rel_a3": 0.959,
+"stage_w": [
+0.76,
+0.24,
+0.0
+],
+"rel_stage": 0.964,
+"rel_loo": 1.857,
+"loo_se": 0.159,
+"loo_n": 21
+},
+"original|Ironclad|Aggression": {
+"rel_a1": 1.817,
+"rel_a2": 1.84,
+"rel_a3": 1.839,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.824
+},
+"original|Ironclad|Armaments": {
+"rel_a1": 0.806,
+"rel_a2": 0.804,
+"rel_a3": 0.791,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.805
+},
+"original|Ironclad|BattleTrance": {
+"rel_a1": 1.433,
+"rel_a2": 1.442,
+"rel_a3": 1.425,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.435
+},
+"original|Ironclad|Bludgeon": {
+"rel_a1": 1.193,
+"rel_a2": 1.196,
+"rel_a3": 1.179,
+"stage_w": [
+0.65,
+0.27,
+0.08
+],
+"rel_stage": 1.193
+},
+"original|Ironclad|Brand": {
+"rel_a1": 1.409,
+"rel_a2": 1.422,
+"rel_a3": 1.421,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.413
+},
+"original|Ironclad|Cascade": {
+"rel_a1": 0.659,
+"rel_a2": 0.654,
+"rel_a3": 0.653,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.657
+},
+"original|Ironclad|DemonForm": {
+"rel_a1": 1.774,
+"rel_a2": 1.796,
+"rel_a3": 1.795,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.781
+},
+"original|Ironclad|Dominate": {
+"rel_a1": 0.941,
+"rel_a2": 0.942,
+"rel_a3": 0.941,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.941
+},
+"original|Ironclad|EvilEye": {
+"rel_a1": 0.951,
+"rel_a2": 0.949,
+"rel_a3": 0.929,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.95
+},
+"original|Ironclad|FeelNoPain": {
+"rel_a1": 0.946,
+"rel_a2": 0.943,
+"rel_a3": 0.927,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.945
+},
+"original|Ironclad|FlameBarrier": {
+"rel_a1": 0.898,
+"rel_a2": 0.894,
+"rel_a3": 0.877,
+"stage_w": [
+0.83,
+0.17,
+0.0
+],
+"rel_stage": 0.897
+},
+"original|Ironclad|Headbutt": {
+"rel_a1": 1.025,
+"rel_a2": 1.029,
+"rel_a3": 1.016,
+"stage_w": [
+0.87,
+0.13,
+0.0
+],
+"rel_stage": 1.026
+},
+"original|Ironclad|Inferno": {
+"rel_a1": 2.187,
+"rel_a2": 2.214,
+"rel_a3": 2.197,
+"stage_w": [
+0.53,
+0.47,
+0.0
+],
+"rel_stage": 2.2
+},
+"original|Ironclad|IronWave": {
+"rel_a1": 1.156,
+"rel_a2": 1.163,
+"rel_a3": 1.149,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.157
+},
+"original|Ironclad|Mangle": {
+"rel_a1": 1.194,
+"rel_a2": 1.201,
+"rel_a3": 1.2,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.196
+},
+"original|Ironclad|Offering": {
+"rel_a1": 1.319,
+"rel_a2": 1.329,
+"rel_a3": 1.328,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.322
+},
+"original|Ironclad|PactsEnd": {
+"rel_a1": 1.212,
+"rel_a2": 1.22,
+"rel_a3": 1.219,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.214
+},
+"original|Ironclad|Pyre": {
+"rel_a1": 1.303,
+"rel_a2": 1.313,
+"rel_a3": 1.313,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.306
+},
+"original|Ironclad|SetupStrike": {
+"rel_a1": 1.21,
+"rel_a2": 1.218,
+"rel_a3": 1.205,
+"stage_w": [
+0.65,
+0.35,
+0.0
+],
+"rel_stage": 1.213
+},
+"original|Ironclad|Stoke": {
+"rel_a1": 0.737,
+"rel_a2": 0.733,
+"rel_a3": 0.732,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.736
+},
+"original|Ironclad|TearAsunder": {
+"rel_a1": 1.515,
+"rel_a2": 1.53,
+"rel_a3": 1.529,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.52
+},
+"original|Ironclad|Tremble": {
+"rel_a1": 0.985,
+"rel_a2": 0.987,
+"rel_a3": 0.974,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.985
+},
+"original|Ironclad|Unmovable": {
+"rel_a1": 1.448,
+"rel_a2": 1.461,
+"rel_a3": 1.46,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.452
+},
+"original|Ironclad|Vicious": {
+"rel_a1": 1.039,
+"rel_a2": 1.039,
+"rel_a3": 1.022,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.038
+},
+"original|Ironclad|Whirlwind": {
+"rel_a1": 1.086,
+"rel_a2": 1.087,
+"rel_a3": 1.07,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.086
+},
+"original|Ironclad|AshenStrike": {
+"rel_a1": 1.003,
+"rel_a2": 0.999,
+"rel_a3": 0.982,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.001
+},
+"original|Ironclad|Bloodletting": {
+"rel_a1": 1.009,
+"rel_a2": 1.005,
+"rel_a3": 0.988,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.007
+},
+"original|Ironclad|BodySlam": {
+"rel_a1": 0.806,
+"rel_a2": 0.802,
+"rel_a3": 0.788,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.804
+},
+"original|Ironclad|Break": {
+"rel_a1": 2.591,
+"rel_a2": 2.624,
+"rel_a3": 2.617,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 2.601
+},
+"original|Ironclad|Bully": {
+"rel_a1": 1.324,
+"rel_a2": 1.328,
+"rel_a3": 1.311,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.325
+},
+"original|Ironclad|Cinder": {
+"rel_a1": 1.047,
+"rel_a2": 1.048,
+"rel_a3": 1.035,
+"stage_w": [
+0.88,
+0.12,
+0.0
+],
+"rel_stage": 1.047
+},
+"original|Ironclad|Conflagration": {
+"rel_a1": 1.163,
+"rel_a2": 1.167,
+"rel_a3": 1.166,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.164
+},
+"original|Ironclad|CrimsonMantle": {
+"rel_a1": 2.076,
+"rel_a2": 2.102,
+"rel_a3": 2.099,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 2.084
+},
+"original|Ironclad|DarkEmbrace": {
+"rel_a1": 0.283,
+"rel_a2": 0.266,
+"rel_a3": 0.265,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.278
+},
+"original|Ironclad|Dismantle": {
+"rel_a1": 1.26,
+"rel_a2": 1.263,
+"rel_a3": 1.246,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.26
+},
+"original|Ironclad|DrumOfBattle": {
+"rel_a1": 0.489,
+"rel_a2": 0.472,
+"rel_a3": 0.456,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.483
+},
+"original|Ironclad|ExpectAFight": {
+"rel_a1": 0.719,
+"rel_a2": 0.708,
+"rel_a3": 0.692,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.715
+},
+"original|Ironclad|FiendFire": {
+"rel_a1": 0.728,
+"rel_a2": 0.722,
+"rel_a3": 0.721,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.726
+},
+"original|Ironclad|Hellraiser": {
+"rel_a1": 0.536,
+"rel_a2": 0.525,
+"rel_a3": 0.524,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.533
+},
+"original|Ironclad|Impervious": {
+"rel_a1": 0.893,
+"rel_a2": 0.891,
+"rel_a3": 0.89,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.892
+},
+"original|Ironclad|Inflame": {
+"rel_a1": 1.672,
+"rel_a2": 1.684,
+"rel_a3": 1.667,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.675
+},
+"original|Ironclad|Juggernaut": {
+"rel_a1": 1.53,
+"rel_a2": 1.542,
+"rel_a3": 1.542,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.534
+},
+"original|Ironclad|MoltenFist": {
+"rel_a1": 1.062,
+"rel_a2": 1.063,
+"rel_a3": 1.05,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.062
+},
+"original|Ironclad|OneTwoPunch": {
+"rel_a1": 0.726,
+"rel_a2": 0.719,
+"rel_a3": 0.719,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.724
+},
+"original|Ironclad|PerfectedStrike": {
+"rel_a1": 1.0,
+"rel_a2": 1.0,
+"rel_a3": 0.987,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.0
+},
+"original|Ironclad|Pillage": {
+"rel_a1": 0.903,
+"rel_a2": 0.896,
+"rel_a3": 0.88,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.9
+},
+"original|Ironclad|PrimalForce": {
+"rel_a1": 2.14,
+"rel_a2": 2.168,
+"rel_a3": 2.167,
+"stage_w": [
+0.48,
+0.52,
+0.0
+],
+"rel_stage": 2.154
+},
+"original|Ironclad|Rage": {
+"rel_a1": 1.082,
+"rel_a2": 1.08,
+"rel_a3": 1.064,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.081
+},
+"original|Ironclad|Rupture": {
+"rel_a1": 1.359,
+"rel_a2": 1.364,
+"rel_a3": 1.347,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.36
+},
+"original|Ironclad|ShrugItOff": {
+"rel_a1": 0.833,
+"rel_a2": 0.829,
+"rel_a3": 0.816,
+"stage_w": [
+0.75,
+0.21,
+0.04
+],
+"rel_stage": 0.832
+},
+"original|Ironclad|Spite": {
+"rel_a1": 1.353,
+"rel_a2": 1.357,
+"rel_a3": 1.341,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.354
+},
+"original|Ironclad|Stomp": {
+"rel_a1": 1.043,
+"rel_a2": 1.04,
+"rel_a3": 1.024,
+"stage_w": [
+1.0,
+0.0,
+0.0
+],
+"rel_stage": 1.043
+},
+"original|Ironclad|SwordBoomerang": {
+"rel_a1": 0.846,
+"rel_a2": 0.842,
+"rel_a3": 0.829,
+"stage_w": [
+0.67,
+0.33,
+0.0
+],
+"rel_stage": 0.845
+},
+"original|Ironclad|Thrash": {
+"rel_a1": 1.0,
+"rel_a2": 1.0,
+"rel_a3": 0.999,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.0
+},
+"original|Ironclad|TrueGrit": {
+"rel_a1": 0.86,
+"rel_a2": 0.856,
+"rel_a3": 0.843,
+"stage_w": [
+0.8,
+0.2,
+0.0
+],
+"rel_stage": 0.859
+},
+"original|Ironclad|Unrelenting": {
+"rel_a1": 1.216,
+"rel_a2": 1.217,
+"rel_a3": 1.2,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.216
+},
+"original|Ironclad|Anger": {
+"rel_a1": 1.662,
+"rel_a2": 1.678,
+"rel_a3": 1.664,
+"stage_w": [
+0.73,
+0.24,
+0.03
+],
+"rel_stage": 1.666
+},
+"original|Ironclad|Barricade": {
+"rel_a1": 0.491,
+"rel_a2": 0.479,
+"rel_a3": 0.478,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.487
+},
+"original|Ironclad|BloodWall": {
+"rel_a1": 0.938,
+"rel_a2": 0.936,
+"rel_a3": 0.923,
+"stage_w": [
+0.89,
+0.11,
+0.0
+],
+"rel_stage": 0.938
+},
+"original|Ironclad|Breakthrough": {
+"rel_a1": 1.24,
+"rel_a2": 1.246,
+"rel_a3": 1.233,
+"stage_w": [
+0.8,
+0.17,
+0.03
+],
+"rel_stage": 1.241
+},
+"original|Ironclad|BurningPact": {
+"rel_a1": 0.715,
+"rel_a2": 0.704,
+"rel_a3": 0.687,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.711
+},
+"original|Ironclad|Colossus": {
+"rel_a1": 0.822,
+"rel_a2": 0.813,
+"rel_a3": 0.797,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.819
+},
+"original|Ironclad|Corruption": {
+"rel_a1": 0.916,
+"rel_a2": 0.909,
+"rel_a3": 0.902,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.914
+},
+"original|Ironclad|Cruelty": {
+"rel_a1": 0.795,
+"rel_a2": 0.786,
+"rel_a3": 0.77,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.792
+},
+"original|Ironclad|Feed": {
+"rel_a1": 0.975,
+"rel_a2": 0.974,
+"rel_a3": 0.973,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.975
+},
+"original|Ironclad|FightMe": {
+"rel_a1": 1.731,
+"rel_a2": 1.744,
+"rel_a3": 1.728,
+"stage_w": [
+0.62,
+0.26,
+0.13
+],
+"rel_stage": 1.734
+},
+"original|Ironclad|ForgottenRitual": {
+"rel_a1": 1.214,
+"rel_a2": 1.215,
+"rel_a3": 1.198,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.214
+},
+"original|Ironclad|Havoc": {
+"rel_a1": 0.737,
+"rel_a2": 0.731,
+"rel_a3": 0.718,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.735
+},
+"original|Ironclad|Hemokinesis": {
+"rel_a1": 1.157,
+"rel_a2": 1.156,
+"rel_a3": 1.14,
+"stage_w": [
+0.7,
+0.23,
+0.07
+],
+"rel_stage": 1.156
+},
+"original|Ironclad|HowlFromBeyond": {
+"rel_a1": 1.33,
+"rel_a2": 1.334,
+"rel_a3": 1.317,
+"stage_w": [
+0.66,
+0.34,
+0.0
+],
+"rel_stage": 1.331
+},
+"original|Ironclad|InfernalBlade": {
+"rel_a1": 0.857,
+"rel_a2": 0.85,
+"rel_a3": 0.833,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.854
+},
+"original|Ironclad|Juggling": {
+"rel_a1": 0.92,
+"rel_a2": 0.914,
+"rel_a3": 0.897,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.918
+},
+"original|Ironclad|NotYet": {
+"rel_a1": 0.663,
+"rel_a2": 0.655,
+"rel_a3": 0.655,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.661
+},
+"original|Ironclad|PommelStrike": {
+"rel_a1": 0.988,
+"rel_a2": 0.987,
+"rel_a3": 0.974,
+"stage_w": [
+0.69,
+0.31,
+0.0
+],
+"rel_stage": 0.988
+},
+"original|Ironclad|Rampage": {
+"rel_a1": 1.22,
+"rel_a2": 1.221,
+"rel_a3": 1.204,
+"stage_w": [
+0.71,
+0.24,
+0.06
+],
+"rel_stage": 1.219
+},
+"original|Ironclad|SecondWind": {
+"rel_a1": 0.69,
+"rel_a2": 0.678,
+"rel_a3": 0.661,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 0.686
+},
+"original|Ironclad|Stampede": {
+"rel_a1": 1.511,
+"rel_a2": 1.519,
+"rel_a3": 1.502,
+"stage_w": [
+0.52,
+0.38,
+0.1
+],
+"rel_stage": 1.513
+},
+"original|Ironclad|StoneArmor": {
+"rel_a1": 1.099,
+"rel_a2": 1.097,
+"rel_a3": 1.081,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.098
+},
+"original|Ironclad|Taunt": {
+"rel_a1": 1.1,
+"rel_a2": 1.102,
+"rel_a3": 1.089,
+"stage_w": [
+0.63,
+0.33,
+0.04
+],
+"rel_stage": 1.1
+},
+"original|Ironclad|Thunderclap": {
+"rel_a1": 1.309,
+"rel_a2": 1.317,
+"rel_a3": 1.303,
+"stage_w": [
+0.78,
+0.18,
+0.04
+],
+"rel_stage": 1.31
+},
+"original|Ironclad|TwinStrike": {
+"rel_a1": 1.067,
+"rel_a2": 1.068,
+"rel_a3": 1.055,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.067
+},
+"original|Ironclad|Uppercut": {
+"rel_a1": 1.169,
+"rel_a2": 1.169,
+"rel_a3": 1.153,
+"stage_w": [
+0.7,
+0.27,
+0.03
+],
+"rel_stage": 1.168
+},
+"mod|JogasakiNoah|Hyakuren": {
+"rel_a1": 0.927,
+"rel_a2": 1.004,
+"rel_a3": 0.958,
+"stage_w": [
+0.01,
+0.52,
+0.46
+],
+"rel_stage": 0.982,
+"rel_loo": 1.03,
+"loo_se": 0.206,
+"loo_n": 9
+},
+"mod|JogasakiNoah|Ketsujin": {
+"rel_a1": 1.049,
+"rel_a2": 0.904,
+"rel_a3": 0.794,
+"stage_w": [
+0.16,
+0.29,
+0.55
+],
+"rel_stage": 0.866,
+"rel_loo": 1.09,
+"loo_se": 0.215,
+"loo_n": 4
+},
+"mod|JogasakiNoah|PaintRefill": {
+"rel_a1": 1.122,
+"rel_a2": 0.846,
+"rel_a3": 0.868,
+"stage_w": [
+0.11,
+0.43,
+0.46
+],
+"rel_stage": 0.885,
+"rel_loo": 0.965,
+"loo_se": 0.103,
+"loo_n": 7
+},
+"mod|JogasakiNoah|Sekibaku": {
+"rel_a1": 1.079,
+"rel_a2": 0.93,
+"rel_a3": 0.733,
+"stage_w": [
+0.2,
+0.39,
+0.41
+],
+"rel_stage": 0.878,
+"rel_loo": 0.845,
+"loo_se": 0.08,
+"loo_n": 4
+},
+"mod|JogasakiNoah|Still": {
+"rel_a1": 1.059,
+"rel_a2": 0.829,
+"rel_a3": 0.784,
+"stage_w": [
+0.18,
+0.42,
+0.39
+],
+"rel_stage": 0.853
+},
+"mod|JogasakiNoah|BloodDraw": {
+"rel_a1": 1.06,
+"rel_a2": 1.097,
+"rel_a3": 0.861,
+"stage_w": [
+0.16,
+0.43,
+0.41
+],
+"rel_stage": 0.994,
+"rel_loo": 0.874,
+"loo_se": 0.082,
+"loo_n": 17
+},
+"mod|JogasakiNoah|ColorBlast": {
+"rel_a1": 0.995,
+"rel_a2": 0.941,
+"rel_a3": 0.699,
+"stage_w": [
+0.09,
+0.46,
+0.45
+],
+"rel_stage": 0.838,
+"rel_loo": 1.085,
+"loo_se": 0.094,
+"loo_n": 11
+},
+"mod|JogasakiNoah|Confusion": {
+"rel_a1": 0.999,
+"rel_a2": 0.943,
+"rel_a3": 0.935,
+"stage_w": [
+0.18,
+0.42,
+0.39
+],
+"rel_stage": 0.95
+},
+"mod|JogasakiNoah|Karibarai": {
+"rel_a1": 1.051,
+"rel_a2": 0.911,
+"rel_a3": 0.919,
+"stage_w": [
+0.22,
+0.42,
+0.36
+],
+"rel_stage": 0.944,
+"rel_loo": 0.99,
+"loo_se": 0.076,
+"loo_n": 29
+},
+"mod|JogasakiNoah|LiquidManipulation": {
+"rel_a1": 1.191,
+"rel_a2": 1.112,
+"rel_a3": 0.889,
+"stage_w": [
+0.0,
+0.41,
+0.59
+],
+"rel_stage": 0.981,
+"rel_loo": 1.127,
+"loo_se": 0.11,
+"loo_n": 5
+},
+"mod|JogasakiNoah|Sekirinyakudou": {
+"rel_a1": 0.816,
+"rel_a2": 1.242,
+"rel_a3": 0.534,
+"stage_w": [
+0.07,
+0.42,
+0.51
+],
+"rel_stage": 0.85,
+"rel_loo": 1.432,
+"loo_se": 0.358,
+"loo_n": 4
+},
+"mod|JogasakiNoah|Zuma": {
+"rel_a1": 1.108,
+"rel_a2": 1.217,
+"rel_a3": 1.336,
+"stage_w": [
+0.07,
+0.46,
+0.47
+],
+"rel_stage": 1.265,
+"rel_loo": 1.488,
+"loo_se": 0.172,
+"loo_n": 8
+},
+"mod|JogasakiNoah|ComplementaryColor": {
+"rel_a1": 1.045,
+"rel_a2": 0.975,
+"rel_a3": 0.984,
+"stage_w": [
+0.18,
+0.42,
+0.39
+],
+"rel_stage": 0.991
+},
+"mod|JogasakiNoah|Kesseiseki": {
+"rel_a1": 1.061,
+"rel_a2": 1.033,
+"rel_a3": 0.957,
+"stage_w": [
+0.26,
+0.41,
+0.33
+],
+"rel_stage": 1.016,
+"rel_loo": 0.905,
+"loo_se": 0.073,
+"loo_n": 36
+},
+"mod|JogasakiNoah|Shiou": {
+"rel_a1": 1.326,
+"rel_a2": 1.165,
+"rel_a3": 0.999,
+"stage_w": [
+0.21,
+0.41,
+0.39
+],
+"rel_stage": 1.134,
+"rel_loo": 1.061,
+"loo_se": 0.065,
+"loo_n": 25
+},
+"mod|JogasakiNoah|SpaceOut": {
+"rel_a1": 1.029,
+"rel_a2": 0.919,
+"rel_a3": 0.825,
+"stage_w": [
+0.27,
+0.43,
+0.3
+],
+"rel_stage": 0.921
+},
+"mod|KurobeNanoka|ActingCool": {
+"rel_a1": 0.67,
+"rel_a2": 0.597,
+"rel_a3": 0.795,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 0.687
+},
+"mod|KurobeNanoka|BestInfoMagic": {
+"rel_a1": 0.893,
+"rel_a2": 0.684,
+"rel_a3": 0.933,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 0.822
+},
+"mod|KurobeNanoka|Camping": {
+"rel_a1": 0.797,
+"rel_a2": 0.673,
+"rel_a3": 0.899,
+"stage_w": [
+0.25,
+0.47,
+0.27
+],
+"rel_stage": 0.767,
+"rel_loo": 0.599,
+"loo_se": 0.085,
+"loo_n": 3
+},
+"mod|KurobeNanoka|EscapeRoute": {
+"rel_a1": 0.969,
+"rel_a2": 1.054,
+"rel_a3": 0.909,
+"stage_w": [
+0.28,
+0.38,
+0.34
+],
+"rel_stage": 0.981,
+"rel_loo": 0.906,
+"loo_se": 0.09,
+"loo_n": 27
+},
+"mod|KurobeNanoka|GushaGusha3": {
+"rel_a1": 1.836,
+"rel_a2": 2.07,
+"rel_a3": 1.163,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 1.678
+},
+"mod|KurobeNanoka|JailerRegeneration": {
+"rel_a1": 1.044,
+"rel_a2": 0.876,
+"rel_a3": 0.968,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 0.946
+},
+"mod|KurobeNanoka|NanokaSearch": {
+"rel_a1": 1.283,
+"rel_a2": 1.279,
+"rel_a3": 1.009,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 1.178
+},
+"mod|KurobeNanoka|Reload": {
+"rel_a1": 0.859,
+"rel_a2": 0.934,
+"rel_a3": 0.93,
+"stage_w": [
+0.19,
+0.46,
+0.35
+],
+"rel_stage": 0.918
+},
+"mod|KurobeNanoka|Snipe": {
+"rel_a1": 1.296,
+"rel_a2": 1.218,
+"rel_a3": 1.027,
+"stage_w": [
+0.08,
+0.35,
+0.57
+],
+"rel_stage": 1.114,
+"rel_loo": 1.329,
+"loo_se": 0.206,
+"loo_n": 3
+},
+"mod|KurobeNanoka|ThreeSixtyNoScope": {
+"rel_a1": 1.541,
+"rel_a2": 1.084,
+"rel_a3": 1.101,
+"stage_w": [
+0.19,
+0.4,
+0.41
+],
+"rel_stage": 1.179,
+"rel_loo": 1.019,
+"loo_se": 0.126,
+"loo_n": 13
+},
+"mod|KurobeNanoka|WardenAttack": {
+"rel_a1": 1.052,
+"rel_a2": 0.964,
+"rel_a3": 0.964,
+"stage_w": [
+0.04,
+0.25,
+0.71
+],
+"rel_stage": 0.967,
+"rel_loo": 1.046,
+"loo_se": 0.18,
+"loo_n": 3
+},
+"mod|KurobeNanoka|WeakeningShot": {
+"rel_a1": 1.27,
+"rel_a2": 1.16,
+"rel_a3": 1.055,
+"stage_w": [
+0.23,
+0.41,
+0.36
+],
+"rel_stage": 1.148,
+"rel_loo": 1.17,
+"loo_se": 0.08,
+"loo_n": 27
+},
+"mod|KurobeNanoka|WoundShot": {
+"rel_a1": 1.245,
+"rel_a2": 0.845,
+"rel_a3": 0.953,
+"stage_w": [
+0.24,
+0.41,
+0.35
+],
+"rel_stage": 0.98,
+"rel_loo": 0.983,
+"loo_se": 0.081,
+"loo_n": 26
+},
+"mod|KurobeNanoka|Aim": {
+"rel_a1": 0.577,
+"rel_a2": 0.718,
+"rel_a3": 0.88,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 0.75
+},
+"mod|KurobeNanoka|BurningWound": {
+"rel_a1": 0.69,
+"rel_a2": 0.929,
+"rel_a3": 0.697,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 0.792
+},
+"mod|KurobeNanoka|DeckShot": {
+"rel_a1": 0.92,
+"rel_a2": 0.703,
+"rel_a3": 1.109,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 0.902
+},
+"mod|KurobeNanoka|EmergencyBlock": {
+"rel_a1": 0.972,
+"rel_a2": 1.058,
+"rel_a3": 1.129,
+"stage_w": [
+0.27,
+0.33,
+0.41
+],
+"rel_stage": 1.064
+},
+"mod|KurobeNanoka|GushaGusha1": {
+"rel_a1": 1.682,
+"rel_a2": 1.621,
+"rel_a3": 0.956,
+"stage_w": [
+0.05,
+0.42,
+0.53
+],
+"rel_stage": 1.271,
+"rel_loo": 1.737,
+"loo_se": 0.244,
+"loo_n": 10
+},
+"mod|KurobeNanoka|HallucinationMagic": {
+"rel_a1": 0.724,
+"rel_a2": 0.672,
+"rel_a3": 0.94,
+"stage_w": [
+0.14,
+0.49,
+0.37
+],
+"rel_stage": 0.778,
+"rel_loo": 0.799,
+"loo_se": 0.071,
+"loo_n": 37
+},
+"mod|KurobeNanoka|MysteriousJungler": {
+"rel_a1": 0.834,
+"rel_a2": 0.886,
+"rel_a3": 0.997,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 0.917
+},
+"mod|KurobeNanoka|RecoilShot": {
+"rel_a1": 1.154,
+"rel_a2": 0.891,
+"rel_a3": 1.159,
+"stage_w": [
+0.28,
+0.42,
+0.31
+],
+"rel_stage": 1.046,
+"rel_loo": 0.933,
+"loo_se": 0.078,
+"loo_n": 35
+},
+"mod|KurobeNanoka|SorryIMissed": {
+"rel_a1": 0.609,
+"rel_a2": 0.789,
+"rel_a3": 0.999,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 0.831
+},
+"mod|KurobeNanoka|SurppressiveShooting": {
+"rel_a1": 0.804,
+"rel_a2": 0.689,
+"rel_a3": 1.033,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 0.843
+},
+"mod|KurobeNanoka|TrapSetting": {
+"rel_a1": 0.733,
+"rel_a2": 0.78,
+"rel_a3": 1.066,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 0.878
+},
+"mod|KurobeNanoka|BouncingShot": {
+"rel_a1": 1.131,
+"rel_a2": 0.717,
+"rel_a3": 0.995,
+"stage_w": [
+0.14,
+0.44,
+0.42
+],
+"rel_stage": 0.891,
+"rel_loo": 1.05,
+"loo_se": 0.235,
+"loo_n": 3
+},
+"mod|KurobeNanoka|Buttstroke": {
+"rel_a1": 1.291,
+"rel_a2": 1.076,
+"rel_a3": 1.15,
+"stage_w": [
+0.22,
+0.36,
+0.42
+],
+"rel_stage": 1.154,
+"rel_loo": 1.238,
+"loo_se": 0.163,
+"loo_n": 7
+},
+"mod|KurobeNanoka|Cooking": {
+"rel_a1": 1.018,
+"rel_a2": 0.754,
+"rel_a3": 1.057,
+"stage_w": [
+0.26,
+0.38,
+0.36
+],
+"rel_stage": 0.932,
+"rel_loo": 0.762,
+"loo_se": 0.155,
+"loo_n": 3
+},
+"mod|KurobeNanoka|DarkSight": {
+"rel_a1": 1.297,
+"rel_a2": 1.023,
+"rel_a3": 0.987,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 1.066
+},
+"mod|KurobeNanoka|EnvironmentExplore": {
+"rel_a1": 0.822,
+"rel_a2": 0.831,
+"rel_a3": 1.064,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 0.917
+},
+"mod|KurobeNanoka|GushaGusha2": {
+"rel_a1": 1.932,
+"rel_a2": 2.168,
+"rel_a3": 1.14,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 1.73
+},
+"mod|KurobeNanoka|MyTurnToProtect": {
+"rel_a1": 0.89,
+"rel_a2": 0.774,
+"rel_a3": 0.963,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 0.87
+},
+"mod|KurobeNanoka|RelicSearch": {
+"rel_a1": 0.54,
+"rel_a2": 0.729,
+"rel_a3": 0.932,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 0.766
+},
+"mod|KurobeNanoka|SteadyShot": {
+"rel_a1": 0.955,
+"rel_a2": 1.038,
+"rel_a3": 0.964,
+"stage_w": [
+0.21,
+0.41,
+0.38
+],
+"rel_stage": 0.993
+},
+"mod|KurobeNanoka|TakeCover": {
+"rel_a1": 0.886,
+"rel_a2": 0.859,
+"rel_a3": 1.18,
+"stage_w": [
+0.27,
+0.38,
+0.35
+],
+"rel_stage": 0.979,
+"rel_loo": 0.998,
+"loo_se": 0.145,
+"loo_n": 11
+},
+"mod|KurobeNanoka|WarningShot": {
+"rel_a1": 1.309,
+"rel_a2": 1.087,
+"rel_a3": 1.243,
+"stage_w": [
+0.32,
+0.42,
+0.26
+],
+"rel_stage": 1.199,
+"rel_loo": 1.348,
+"loo_se": 0.226,
+"loo_n": 4
+},
+"mod|NatsumeAnan|Endurance": {
+"rel_a1": 0.668,
+"rel_a2": 0.772,
+"rel_a3": 0.705,
+"stage_w": [
+0.31,
+0.41,
+0.28
+],
+"rel_stage": 0.721
+},
+"mod|NatsumeAnan|Kokoro": {
+"rel_a1": 0.907,
+"rel_a2": 1.34,
+"rel_a3": 1.331,
+"stage_w": [
+0.31,
+0.41,
+0.28
+],
+"rel_stage": 1.202
+},
+"mod|NatsumeAnan|Nanigaiitai": {
+"rel_a1": 2.371,
+"rel_a2": 1.178,
+"rel_a3": 1.359,
+"stage_w": [
+0.21,
+0.44,
+0.35
+],
+"rel_stage": 1.493,
+"rel_loo": 1.481,
+"loo_se": 0.127,
+"loo_n": 24
+},
+"mod|NatsumeAnan|Wagahaiwanekodearu": {
+"rel_a1": 1.127,
+"rel_a2": 1.293,
+"rel_a3": 1.342,
+"stage_w": [
+0.1,
+0.66,
+0.24
+],
+"rel_stage": 1.289,
+"rel_loo": 1.127,
+"loo_se": 0.207,
+"loo_n": 6
+},
+"mod|NatsumeAnan|Bocchan": {
+"rel_a1": 0.983,
+"rel_a2": 1.556,
+"rel_a3": 1.001,
+"stage_w": [
+0.62,
+0.25,
+0.12
+],
+"rel_stage": 1.129
+},
+"mod|NatsumeAnan|Brainwash": {
+"rel_a1": 0.858,
+"rel_a2": 0.915,
+"rel_a3": 0.892,
+"stage_w": [
+0.23,
+0.49,
+0.28
+],
+"rel_stage": 0.895,
+"rel_loo": 0.719,
+"loo_se": 0.205,
+"loo_n": 8
+},
+"mod|NatsumeAnan|MovableTypePrinting": {
+"rel_a1": 0.55,
+"rel_a2": 1.12,
+"rel_a3": 0.984,
+"stage_w": [
+0.31,
+0.41,
+0.28
+],
+"rel_stage": 0.904
+},
+"mod|NatsumeAnan|NovelCreation": {
+"rel_a1": 0.987,
+"rel_a2": 0.938,
+"rel_a3": 1.18,
+"stage_w": [
+0.35,
+0.48,
+0.16
+],
+"rel_stage": 0.995,
+"rel_loo": 1.233,
+"loo_se": 0.254,
+"loo_n": 9
+},
+"mod|NatsumeAnan|PaperMaking": {
+"rel_a1": 0.768,
+"rel_a2": 0.816,
+"rel_a3": 0.925,
+"stage_w": [
+0.31,
+0.41,
+0.28
+],
+"rel_stage": 0.831
+},
+"mod|NatsumeAnan|Reading": {
+"rel_a1": 1.061,
+"rel_a2": 0.9,
+"rel_a3": 1.092,
+"stage_w": [
+0.31,
+0.41,
+0.28
+],
+"rel_stage": 1.004
+},
+"mod|NatsumeAnan|BookOfGreatOldOnes": {
+"rel_a1": -0.164,
+"rel_a2": 0.383,
+"rel_a3": -0.387,
+"stage_w": [
+0.31,
+0.41,
+0.28
+],
+"rel_stage": -0.003
+},
+"mod|NatsumeAnan|GeniusIdea": {
+"rel_a1": 1.275,
+"rel_a2": 1.183,
+"rel_a3": 1.176,
+"stage_w": [
+0.31,
+0.41,
+0.28
+],
+"rel_stage": 1.21
+},
+"mod|NatsumeAnan|Nandato": {
+"rel_a1": 1.935,
+"rel_a2": 1.272,
+"rel_a3": 1.041,
+"stage_w": [
+0.35,
+0.39,
+0.26
+],
+"rel_stage": 1.445,
+"rel_loo": 1.491,
+"loo_se": 0.176,
+"loo_n": 27
+},
+"mod|NatsumeAnan|Urusai": {
+"rel_a1": 1.562,
+"rel_a2": 0.876,
+"rel_a3": 1.272,
+"stage_w": [
+0.14,
+0.51,
+0.35
+],
+"rel_stage": 1.108,
+"rel_loo": 1.149,
+"loo_se": 0.187,
+"loo_n": 18
+},
+"original|Necrobinder|Afterlife": {
+"rel_a1": 0.781,
+"rel_a2": 0.8,
+"rel_a3": 0.809,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.784
+},
+"original|Necrobinder|BlightStrike": {
+"rel_a1": 0.813,
+"rel_a2": 0.832,
+"rel_a3": 0.842,
+"stage_w": [
+0.94,
+0.06,
+0.0
+],
+"rel_stage": 0.814
+},
+"original|Necrobinder|Calcify": {
+"rel_a1": 1.137,
+"rel_a2": 1.161,
+"rel_a3": 1.166,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.141
+},
+"original|Necrobinder|Cleanse": {
+"rel_a1": 0.804,
+"rel_a2": 0.819,
+"rel_a3": 0.825,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.807
+},
+"original|Necrobinder|Deathbringer": {
+"rel_a1": 1.49,
+"rel_a2": 1.522,
+"rel_a3": 1.528,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.497
+},
+"original|Necrobinder|DeathsDoor": {
+"rel_a1": 1.077,
+"rel_a2": 1.099,
+"rel_a3": 1.105,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.081
+},
+"original|Necrobinder|Defy": {
+"rel_a1": 1.034,
+"rel_a2": 1.058,
+"rel_a3": 1.068,
+"stage_w": [
+0.88,
+0.12,
+0.0
+],
+"rel_stage": 1.037
+},
+"original|Necrobinder|DevourLife": {
+"rel_a1": 0.679,
+"rel_a2": 0.695,
+"rel_a3": 0.718,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.682
+},
+"original|Necrobinder|DrainPower": {
+"rel_a1": 0.857,
+"rel_a2": 0.878,
+"rel_a3": 0.887,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.861
+},
+"original|Necrobinder|Eradicate": {
+"rel_a1": 1.07,
+"rel_a2": 1.095,
+"rel_a3": 1.117,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.075
+},
+"original|Necrobinder|Flatten": {
+"rel_a1": 1.276,
+"rel_a2": 1.307,
+"rel_a3": 1.316,
+"stage_w": [
+1.0,
+0.0,
+0.0
+],
+"rel_stage": 1.276
+},
+"original|Necrobinder|Haunt": {
+"rel_a1": 0.838,
+"rel_a2": 0.854,
+"rel_a3": 0.86,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.841
+},
+"original|Necrobinder|Misery": {
+"rel_a1": 1.444,
+"rel_a2": 1.479,
+"rel_a3": 1.5,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.45
+},
+"original|Necrobinder|Neurosurge": {
+"rel_a1": 1.338,
+"rel_a2": 1.37,
+"rel_a3": 1.392,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.344
+},
+"original|Necrobinder|PullAggro": {
+"rel_a1": 0.942,
+"rel_a2": 0.965,
+"rel_a3": 0.974,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.946
+},
+"original|Necrobinder|Rattle": {
+"rel_a1": 0.864,
+"rel_a2": 0.881,
+"rel_a3": 0.887,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.867
+},
+"original|Necrobinder|Reap": {
+"rel_a1": 0.827,
+"rel_a2": 0.847,
+"rel_a3": 0.857,
+"stage_w": [
+0.85,
+0.15,
+0.0
+],
+"rel_stage": 0.83
+},
+"original|Necrobinder|RightHandHand": {
+"rel_a1": 1.038,
+"rel_a2": 1.059,
+"rel_a3": 1.065,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.042
+},
+"original|Necrobinder|SculptingStrike": {
+"rel_a1": 1.03,
+"rel_a2": 1.054,
+"rel_a3": 1.064,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.034
+},
+"original|Necrobinder|Severance": {
+"rel_a1": 1.015,
+"rel_a2": 1.035,
+"rel_a3": 1.041,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.019
+},
+"original|Necrobinder|SicEm": {
+"rel_a1": 0.819,
+"rel_a2": 0.835,
+"rel_a3": 0.841,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.822
+},
+"original|Necrobinder|SleightOfFlesh": {
+"rel_a1": 1.418,
+"rel_a2": 1.448,
+"rel_a3": 1.454,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.424
+},
+"original|Necrobinder|Sow": {
+"rel_a1": 1.054,
+"rel_a2": 1.079,
+"rel_a3": 1.089,
+"stage_w": [
+0.83,
+0.17,
+0.0
+],
+"rel_stage": 1.058
+},
+"original|Necrobinder|Squeeze": {
+"rel_a1": 1.019,
+"rel_a2": 1.043,
+"rel_a3": 1.065,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.023
+},
+"original|Necrobinder|TimesUp": {
+"rel_a1": 0.549,
+"rel_a2": 0.562,
+"rel_a3": 0.584,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.551
+},
+"original|Necrobinder|Veilpiercer": {
+"rel_a1": 0.981,
+"rel_a2": 1.001,
+"rel_a3": 1.007,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.985
+},
+"original|Necrobinder|Wisp": {
+"rel_a1": 1.098,
+"rel_a2": 1.125,
+"rel_a3": 1.134,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.103
+},
+"original|Necrobinder|BoneShards": {
+"rel_a1": 1.452,
+"rel_a2": 1.483,
+"rel_a3": 1.489,
+"stage_w": [
+0.94,
+0.06,
+0.0
+],
+"rel_stage": 1.454
+},
+"original|Necrobinder|CallOfTheVoid": {
+"rel_a1": 1.04,
+"rel_a2": 1.065,
+"rel_a3": 1.087,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.045
+},
+"original|Necrobinder|DeathMarch": {
+"rel_a1": 1.039,
+"rel_a2": 1.059,
+"rel_a3": 1.065,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.043
+},
+"original|Necrobinder|Debilitate": {
+"rel_a1": 0.991,
+"rel_a2": 1.011,
+"rel_a3": 1.017,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.995
+},
+"original|Necrobinder|Delay": {
+"rel_a1": 0.98,
+"rel_a2": 0.999,
+"rel_a3": 1.005,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.983
+},
+"original|Necrobinder|Dirge": {
+"rel_a1": 0.961,
+"rel_a2": 0.98,
+"rel_a3": 0.986,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.964
+},
+"original|Necrobinder|Dredge": {
+"rel_a1": 0.965,
+"rel_a2": 0.984,
+"rel_a3": 0.99,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.968
+},
+"original|Necrobinder|EndOfDays": {
+"rel_a1": 1.311,
+"rel_a2": 1.342,
+"rel_a3": 1.364,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.317
+},
+"original|Necrobinder|Fear": {
+"rel_a1": 0.892,
+"rel_a2": 0.913,
+"rel_a3": 0.922,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.896
+},
+"original|Necrobinder|ForbiddenGrimoire": {
+"rel_a1": 0.415,
+"rel_a2": 0.419,
+"rel_a3": 0.435,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.416
+},
+"original|Necrobinder|Friendship": {
+"rel_a1": 1.212,
+"rel_a2": 1.237,
+"rel_a3": 1.243,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.217
+},
+"original|Necrobinder|Graveblast": {
+"rel_a1": 1.04,
+"rel_a2": 1.065,
+"rel_a3": 1.075,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.045
+},
+"original|Necrobinder|HighFive": {
+"rel_a1": 1.228,
+"rel_a2": 1.253,
+"rel_a3": 1.259,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.233
+},
+"original|Necrobinder|Lethality": {
+"rel_a1": 1.316,
+"rel_a2": 1.344,
+"rel_a3": 1.35,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.321
+},
+"original|Necrobinder|NecroMastery": {
+"rel_a1": 1.25,
+"rel_a2": 1.28,
+"rel_a3": 1.302,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.256
+},
+"original|Necrobinder|NoEscape": {
+"rel_a1": 0.995,
+"rel_a2": 1.015,
+"rel_a3": 1.021,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.999
+},
+"original|Necrobinder|Pagestorm": {
+"rel_a1": 0.751,
+"rel_a2": 0.764,
+"rel_a3": 0.77,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.753
+},
+"original|Necrobinder|PullFromBelow": {
+"rel_a1": 0.835,
+"rel_a2": 0.851,
+"rel_a3": 0.857,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.838
+},
+"original|Necrobinder|ReaperForm": {
+"rel_a1": 1.242,
+"rel_a2": 1.271,
+"rel_a3": 1.293,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.247
+},
+"original|Necrobinder|Sacrifice": {
+"rel_a1": 0.931,
+"rel_a2": 0.953,
+"rel_a3": 0.975,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.935
+},
+"original|Necrobinder|Seance": {
+"rel_a1": 0.808,
+"rel_a2": 0.827,
+"rel_a3": 0.849,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.811
+},
+"original|Necrobinder|SharedFate": {
+"rel_a1": 1.046,
+"rel_a2": 1.071,
+"rel_a3": 1.093,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.051
+},
+"original|Necrobinder|Snap": {
+"rel_a1": 0.851,
+"rel_a2": 0.871,
+"rel_a3": 0.881,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.855
+},
+"original|Necrobinder|SpiritOfAsh": {
+"rel_a1": 0.668,
+"rel_a2": 0.684,
+"rel_a3": 0.706,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.671
+},
+"original|Necrobinder|Transfigure": {
+"rel_a1": 0.461,
+"rel_a2": 0.472,
+"rel_a3": 0.494,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.463
+},
+"original|Necrobinder|BansheesCry": {
+"rel_a1": 0.317,
+"rel_a2": 0.324,
+"rel_a3": 0.347,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.318
+},
+"original|Necrobinder|BorrowedTime": {
+"rel_a1": 0.771,
+"rel_a2": 0.785,
+"rel_a3": 0.791,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.774
+},
+"original|Necrobinder|Bury": {
+"rel_a1": 0.905,
+"rel_a2": 0.923,
+"rel_a3": 0.929,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.908
+},
+"original|Necrobinder|CaptureSpirit": {
+"rel_a1": 0.967,
+"rel_a2": 0.986,
+"rel_a3": 0.992,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.97
+},
+"original|Necrobinder|Countdown": {
+"rel_a1": 1.037,
+"rel_a2": 1.058,
+"rel_a3": 1.064,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.041
+},
+"original|Necrobinder|DanseMacabre": {
+"rel_a1": 0.961,
+"rel_a2": 0.98,
+"rel_a3": 0.986,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.964
+},
+"original|Necrobinder|Defile": {
+"rel_a1": 1.123,
+"rel_a2": 1.15,
+"rel_a3": 1.16,
+"stage_w": [
+0.81,
+0.19,
+0.0
+],
+"rel_stage": 1.128
+},
+"original|Necrobinder|Demesne": {
+"rel_a1": 1.601,
+"rel_a2": 1.639,
+"rel_a3": 1.661,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.608
+},
+"original|Necrobinder|Eidolon": {
+"rel_a1": 0.728,
+"rel_a2": 0.746,
+"rel_a3": 0.768,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.731
+},
+"original|Necrobinder|EnfeeblingTouch": {
+"rel_a1": 0.973,
+"rel_a2": 0.992,
+"rel_a3": 0.998,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.976
+},
+"original|Necrobinder|Fetch": {
+"rel_a1": 1.422,
+"rel_a2": 1.452,
+"rel_a3": 1.458,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.428
+},
+"original|Necrobinder|GraveWarden": {
+"rel_a1": 1.034,
+"rel_a2": 1.059,
+"rel_a3": 1.068,
+"stage_w": [
+0.86,
+0.14,
+0.0
+],
+"rel_stage": 1.037
+},
+"original|Necrobinder|Hang": {
+"rel_a1": 1.173,
+"rel_a2": 1.202,
+"rel_a3": 1.224,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.178
+},
+"original|Necrobinder|Invoke": {
+"rel_a1": 1.257,
+"rel_a2": 1.287,
+"rel_a3": 1.297,
+"stage_w": [
+0.73,
+0.27,
+0.0
+],
+"rel_stage": 1.265
+},
+"original|Necrobinder|Melancholy": {
+"rel_a1": 1.44,
+"rel_a2": 1.47,
+"rel_a3": 1.476,
+"stage_w": [
+0.69,
+0.31,
+0.0
+],
+"rel_stage": 1.449
+},
+"original|Necrobinder|NegativePulse": {
+"rel_a1": 0.868,
+"rel_a2": 0.889,
+"rel_a3": 0.899,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.872
+},
+"original|Necrobinder|Oblivion": {
+"rel_a1": 1.051,
+"rel_a2": 1.076,
+"rel_a3": 1.098,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.056
+},
+"original|Necrobinder|Parse": {
+"rel_a1": 0.882,
+"rel_a2": 0.899,
+"rel_a3": 0.905,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.885
+},
+"original|Necrobinder|Poke": {
+"rel_a1": 1.351,
+"rel_a2": 1.383,
+"rel_a3": 1.393,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.358
+},
+"original|Necrobinder|Protector": {
+"rel_a1": 1.371,
+"rel_a2": 1.399,
+"rel_a3": 1.414,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.376
+},
+"original|Necrobinder|Putrefy": {
+"rel_a1": 0.976,
+"rel_a2": 0.995,
+"rel_a3": 1.001,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.979
+},
+"original|Necrobinder|Reanimate": {
+"rel_a1": 0.872,
+"rel_a2": 0.892,
+"rel_a3": 0.915,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.876
+},
+"original|Necrobinder|Reave": {
+"rel_a1": 1.289,
+"rel_a2": 1.319,
+"rel_a3": 1.329,
+"stage_w": [
+0.88,
+0.12,
+0.0
+],
+"rel_stage": 1.293
+},
+"original|Necrobinder|Scourge": {
+"rel_a1": 0.958,
+"rel_a2": 0.981,
+"rel_a3": 0.99,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.962
+},
+"original|Necrobinder|SentryMode": {
+"rel_a1": 1.782,
+"rel_a2": 1.825,
+"rel_a3": 1.847,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.79
+},
+"original|Necrobinder|Shroud": {
+"rel_a1": 1.076,
+"rel_a2": 1.098,
+"rel_a3": 1.104,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.08
+},
+"original|Necrobinder|SoulStorm": {
+"rel_a1": 0.963,
+"rel_a2": 0.986,
+"rel_a3": 1.008,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.967
+},
+"original|Necrobinder|Spur": {
+"rel_a1": 0.678,
+"rel_a2": 0.69,
+"rel_a3": 0.696,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.68
+},
+"original|Necrobinder|TheScythe": {
+"rel_a1": 0.744,
+"rel_a2": 0.762,
+"rel_a3": 0.784,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 0.747
+},
+"original|Necrobinder|Undeath": {
+"rel_a1": 1.567,
+"rel_a2": 1.604,
+"rel_a3": 1.626,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.574
+},
+"mod|NikaidoHiro|Accomplice": {
+"rel_a1": 0.882,
+"rel_a2": 0.796,
+"rel_a3": 0.982,
+"stage_w": [
+0.43,
+0.41,
+0.16
+],
+"rel_stage": 0.863
+},
+"mod|NikaidoHiro|EmaDogAttack": {
+"rel_a1": 1.071,
+"rel_a2": 0.783,
+"rel_a3": 1.274,
+"stage_w": [
+0.43,
+0.41,
+0.16
+],
+"rel_stage": 0.986,
+"rel_loo": 1.875,
+"loo_se": 0.463,
+"loo_n": 3
+},
+"mod|NikaidoHiro|Flux": {
+"rel_a1": 0.717,
+"rel_a2": 0.723,
+"rel_a3": 0.814,
+"stage_w": [
+0.43,
+0.41,
+0.16
+],
+"rel_stage": 0.735,
+"rel_loo": 1.154,
+"loo_se": 0.213,
+"loo_n": 6
+},
+"mod|NikaidoHiro|LaboursOfHiro": {
+"rel_a1": 1.039,
+"rel_a2": 1.031,
+"rel_a3": 1.23,
+"stage_w": [
+0.34,
+0.5,
+0.16
+],
+"rel_stage": 1.066,
+"rel_loo": 0.908,
+"loo_se": 0.165,
+"loo_n": 4
+},
+"mod|NikaidoHiro|StrikeJin": {
+"rel_a1": 1.136,
+"rel_a2": 0.9,
+"rel_a3": 0.95,
+"stage_w": [
+0.43,
+0.41,
+0.16
+],
+"rel_stage": 1.01,
+"rel_loo": 0.927,
+"loo_se": 0.394,
+"loo_n": 3
+},
+"mod|NikaidoHiro|WitchesSabbath": {
+"rel_a1": 1.305,
+"rel_a2": 1.173,
+"rel_a3": 1.01,
+"stage_w": [
+0.43,
+0.41,
+0.16
+],
+"rel_stage": 1.204,
+"rel_loo": 1.06,
+"loo_se": 0.327,
+"loo_n": 3
+},
+"mod|NikaidoHiro|EmaDogBite": {
+"rel_a1": 0.831,
+"rel_a2": 0.969,
+"rel_a3": 1.11,
+"stage_w": [
+0.43,
+0.41,
+0.16
+],
+"rel_stage": 0.932
+},
+"mod|NikaidoHiro|LifeSentence": {
+"rel_a1": 1.003,
+"rel_a2": 0.597,
+"rel_a3": 0.961,
+"stage_w": [
+0.1,
+0.59,
+0.31
+],
+"rel_stage": 0.75,
+"rel_loo": 1.196,
+"loo_se": 0.213,
+"loo_n": 18
+},
+"mod|NikaidoHiro|Perjury": {
+"rel_a1": 0.898,
+"rel_a2": 1.023,
+"rel_a3": 0.979,
+"stage_w": [
+0.36,
+0.6,
+0.05
+],
+"rel_stage": 0.976,
+"rel_loo": 0.899,
+"loo_se": 0.273,
+"loo_n": 8
+},
+"mod|NikaidoHiro|RonpaNikaidoHiro": {
+"rel_a1": 1.431,
+"rel_a2": 0.666,
+"rel_a3": 0.958,
+"stage_w": [
+0.43,
+0.37,
+0.2
+],
+"rel_stage": 1.053,
+"rel_loo": 0.793,
+"loo_se": 0.166,
+"loo_n": 18
+},
+"mod|NikaidoHiro|StrikeTen": {
+"rel_a1": 1.4,
+"rel_a2": 1.006,
+"rel_a3": 1.423,
+"stage_w": [
+0.52,
+0.32,
+0.17
+],
+"rel_stage": 1.28,
+"rel_loo": 0.923,
+"loo_se": 0.152,
+"loo_n": 21
+},
+"mod|NikaidoHiro|BathroomTalk": {
+"rel_a1": 1.365,
+"rel_a2": 1.28,
+"rel_a3": 1.188,
+"stage_w": [
+0.33,
+0.49,
+0.18
+],
+"rel_stage": 1.291,
+"rel_loo": 2.324,
+"loo_se": 0.352,
+"loo_n": 8
+},
+"mod|NikaidoHiro|DeathLoop": {
+"rel_a1": 1.902,
+"rel_a2": 1.581,
+"rel_a3": 1.339,
+"stage_w": [
+0.52,
+0.38,
+0.11
+],
+"rel_stage": 1.722,
+"rel_loo": 2.284,
+"loo_se": 0.129,
+"loo_n": 37
+},
+"mod|NikaidoHiro|EmaDogRush": {
+"rel_a1": 1.097,
+"rel_a2": 0.941,
+"rel_a3": 0.856,
+"stage_w": [
+0.45,
+0.4,
+0.14
+],
+"rel_stage": 1.0,
+"rel_loo": 0.814,
+"loo_se": 0.157,
+"loo_n": 19
+},
+"mod|NikaidoHiro|GoodSleep": {
+"rel_a1": 0.897,
+"rel_a2": 1.309,
+"rel_a3": 0.948,
+"stage_w": [
+0.51,
+0.37,
+0.12
+],
+"rel_stage": 1.056,
+"rel_loo": 0.827,
+"loo_se": 0.101,
+"loo_n": 33
+},
+"mod|NikaidoHiro|MusouKen": {
+"rel_a1": 0.728,
+"rel_a2": 0.947,
+"rel_a3": 0.982,
+"stage_w": [
+0.43,
+0.41,
+0.16
+],
+"rel_stage": 0.858
+},
+"mod|NikaidoHiro|SeveringSpin": {
+"rel_a1": 1.372,
+"rel_a2": 0.825,
+"rel_a3": 1.054,
+"stage_w": [
+0.39,
+0.39,
+0.22
+],
+"rel_stage": 1.089,
+"rel_loo": 0.909,
+"loo_se": 0.111,
+"loo_n": 18
+},
+"mod|NikaidoHiro|StrikeChi": {
+"rel_a1": 0.715,
+"rel_a2": 0.942,
+"rel_a3": 1.084,
+"stage_w": [
+0.48,
+0.39,
+0.13
+],
+"rel_stage": 0.851,
+"rel_loo": 0.641,
+"loo_se": 0.174,
+"loo_n": 19
+},
+"mod|NikaidoHiro|WellSleep": {
+"rel_a1": 0.83,
+"rel_a2": 1.168,
+"rel_a3": 0.994,
+"stage_w": [
+0.51,
+0.38,
+0.11
+],
+"rel_stage": 0.977,
+"rel_loo": 0.643,
+"loo_se": 0.11,
+"loo_n": 15
+},
+"original|Regent|AstralPulse": {
+"rel_a1": 0.781,
+"rel_a2": 0.745,
+"rel_a3": 0.732,
+"stage_w": [
+0.93,
+0.07,
+0.0
+],
+"rel_stage": 0.779
+},
+"original|Regent|BigBang": {
+"rel_a1": 1.479,
+"rel_a2": 1.46,
+"rel_a3": 1.459,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.475
+},
+"original|Regent|BundleOfJoy": {
+"rel_a1": 1.072,
+"rel_a2": 1.044,
+"rel_a3": 1.043,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.066
+},
+"original|Regent|ChildOfTheStars": {
+"rel_a1": 0.695,
+"rel_a2": 0.654,
+"rel_a3": 0.637,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.686
+},
+"original|Regent|Comet": {
+"rel_a1": 1.047,
+"rel_a2": 1.018,
+"rel_a3": 1.017,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.041
+},
+"original|Regent|Convergence": {
+"rel_a1": 1.04,
+"rel_a2": 1.007,
+"rel_a3": 0.989,
+"stage_w": [
+0.8,
+0.2,
+0.0
+],
+"rel_stage": 1.033
+},
+"original|Regent|CrashLanding": {
+"rel_a1": 1.736,
+"rel_a2": 1.723,
+"rel_a3": 1.722,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.733
+},
+"original|Regent|Devastate": {
+"rel_a1": 1.033,
+"rel_a2": 0.999,
+"rel_a3": 0.982,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.026
+},
+"original|Regent|Genesis": {
+"rel_a1": 0.828,
+"rel_a2": 0.794,
+"rel_a3": 0.793,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.821
+},
+"original|Regent|Glow": {
+"rel_a1": 0.831,
+"rel_a2": 0.796,
+"rel_a3": 0.783,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.823
+},
+"original|Regent|Hegemony": {
+"rel_a1": 1.161,
+"rel_a2": 1.13,
+"rel_a3": 1.113,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.154
+},
+"original|Regent|KinglyPunch": {
+"rel_a1": 1.423,
+"rel_a2": 1.399,
+"rel_a3": 1.382,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.418
+},
+"original|Regent|LunarBlast": {
+"rel_a1": 0.916,
+"rel_a2": 0.88,
+"rel_a3": 0.863,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.908
+},
+"original|Regent|MeteorShower": {
+"rel_a1": 2.067,
+"rel_a2": 2.057,
+"rel_a3": 2.049,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 2.065
+},
+"original|Regent|NeutronAegis": {
+"rel_a1": 0.641,
+"rel_a2": 0.602,
+"rel_a3": 0.601,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.632
+},
+"original|Regent|PaleBlueDot": {
+"rel_a1": 0.755,
+"rel_a2": 0.714,
+"rel_a3": 0.697,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.746
+},
+"original|Regent|Patter": {
+"rel_a1": 0.984,
+"rel_a2": 0.953,
+"rel_a3": 0.939,
+"stage_w": [
+0.75,
+0.25,
+0.0
+],
+"rel_stage": 0.976
+},
+"original|Regent|Radiate": {
+"rel_a1": 0.967,
+"rel_a2": 0.932,
+"rel_a3": 0.915,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.959
+},
+"original|Regent|Reflect": {
+"rel_a1": 0.723,
+"rel_a2": 0.681,
+"rel_a3": 0.664,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.714
+},
+"original|Regent|Royalties": {
+"rel_a1": 0.519,
+"rel_a2": 0.477,
+"rel_a3": 0.476,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.51
+},
+"original|Regent|ShiningStrike": {
+"rel_a1": 1.658,
+"rel_a2": 1.64,
+"rel_a3": 1.622,
+"stage_w": [
+0.8,
+0.2,
+0.0
+],
+"rel_stage": 1.654
+},
+"original|Regent|SolarStrike": {
+"rel_a1": 1.294,
+"rel_a2": 1.27,
+"rel_a3": 1.257,
+"stage_w": [
+0.74,
+0.26,
+0.0
+],
+"rel_stage": 1.288
+},
+"original|Regent|Stardust": {
+"rel_a1": 0.626,
+"rel_a2": 0.582,
+"rel_a3": 0.565,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.616
+},
+"original|Regent|Supermassive": {
+"rel_a1": 1.193,
+"rel_a2": 1.163,
+"rel_a3": 1.146,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.186
+},
+"original|Regent|TheSealedThrone": {
+"rel_a1": 1.058,
+"rel_a2": 1.024,
+"rel_a3": 1.016,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.051
+},
+"original|Regent|VoidForm": {
+"rel_a1": 1.082,
+"rel_a2": 1.053,
+"rel_a3": 1.052,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.076
+},
+"original|Regent|Alignment": {
+"rel_a1": 0.591,
+"rel_a2": 0.546,
+"rel_a3": 0.529,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.581
+},
+"original|Regent|BeatIntoShape": {
+"rel_a1": 1.129,
+"rel_a2": 1.102,
+"rel_a3": 1.101,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.123
+},
+"original|Regent|BlackHole": {
+"rel_a1": 0.991,
+"rel_a2": 0.957,
+"rel_a3": 0.94,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.984
+},
+"original|Regent|CelestialMight": {
+"rel_a1": 1.207,
+"rel_a2": 1.182,
+"rel_a3": 1.168,
+"stage_w": [
+0.71,
+0.29,
+0.0
+],
+"rel_stage": 1.2
+},
+"original|Regent|CloakOfStars": {
+"rel_a1": 0.824,
+"rel_a2": 0.789,
+"rel_a3": 0.775,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.816
+},
+"original|Regent|CosmicIndifference": {
+"rel_a1": 1.019,
+"rel_a2": 0.989,
+"rel_a3": 0.976,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.012
+},
+"original|Regent|CrescentSpear": {
+"rel_a1": 0.969,
+"rel_a2": 0.938,
+"rel_a3": 0.924,
+"stage_w": [
+0.79,
+0.21,
+0.0
+],
+"rel_stage": 0.962
+},
+"original|Regent|ForegoneConclusion": {
+"rel_a1": 0.67,
+"rel_a2": 0.632,
+"rel_a3": 0.631,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.662
+},
+"original|Regent|Furnace": {
+"rel_a1": 1.437,
+"rel_a2": 1.413,
+"rel_a3": 1.395,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.432
+},
+"original|Regent|GammaBlast": {
+"rel_a1": 1.152,
+"rel_a2": 1.121,
+"rel_a3": 1.104,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.145
+},
+"original|Regent|Glimmer": {
+"rel_a1": 0.611,
+"rel_a2": 0.567,
+"rel_a3": 0.55,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.601
+},
+"original|Regent|Guards": {
+"rel_a1": 0.713,
+"rel_a2": 0.675,
+"rel_a3": 0.674,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.705
+},
+"original|Regent|HeirloomHammer": {
+"rel_a1": 1.13,
+"rel_a2": 1.103,
+"rel_a3": 1.102,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.124
+},
+"original|Regent|KnockoutBlow": {
+"rel_a1": 1.407,
+"rel_a2": 1.382,
+"rel_a3": 1.365,
+"stage_w": [
+0.71,
+0.29,
+0.0
+],
+"rel_stage": 1.4
+},
+"original|Regent|MakeItSo": {
+"rel_a1": 1.166,
+"rel_a2": 1.139,
+"rel_a3": 1.138,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.16
+},
+"original|Regent|MonarchsGaze": {
+"rel_a1": 0.602,
+"rel_a2": 0.562,
+"rel_a3": 0.561,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.593
+},
+"original|Regent|Parry": {
+"rel_a1": 0.712,
+"rel_a2": 0.671,
+"rel_a3": 0.654,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.703
+},
+"original|Regent|PhotonCut": {
+"rel_a1": 1.025,
+"rel_a2": 0.995,
+"rel_a3": 0.981,
+"stage_w": [
+0.87,
+0.13,
+0.0
+],
+"rel_stage": 1.021
+},
+"original|Regent|PillarOfCreation": {
+"rel_a1": 0.75,
+"rel_a2": 0.71,
+"rel_a3": 0.693,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.741
+},
+"original|Regent|Prophesize": {
+"rel_a1": 0.538,
+"rel_a2": 0.493,
+"rel_a3": 0.476,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.528
+},
+"original|Regent|Resonance": {
+"rel_a1": 0.574,
+"rel_a2": 0.529,
+"rel_a3": 0.512,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.564
+},
+"original|Regent|SeekingEdge": {
+"rel_a1": 1.676,
+"rel_a2": 1.662,
+"rel_a3": 1.661,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.673
+},
+"original|Regent|SpectrumShift": {
+"rel_a1": 0.806,
+"rel_a2": 0.767,
+"rel_a3": 0.75,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.797
+},
+"original|Regent|SwordSage": {
+"rel_a1": 0.527,
+"rel_a2": 0.485,
+"rel_a3": 0.484,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.518
+},
+"original|Regent|TheSmith": {
+"rel_a1": 0.812,
+"rel_a2": 0.777,
+"rel_a3": 0.776,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.804
+},
+"original|Regent|Arsenal": {
+"rel_a1": 0.847,
+"rel_a2": 0.813,
+"rel_a3": 0.812,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.84
+},
+"original|Regent|Begone": {
+"rel_a1": 0.885,
+"rel_a2": 0.852,
+"rel_a3": 0.838,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.878
+},
+"original|Regent|Bombardment": {
+"rel_a1": 1.807,
+"rel_a2": 1.797,
+"rel_a3": 1.795,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.805
+},
+"original|Regent|Bulwark": {
+"rel_a1": 1.408,
+"rel_a2": 1.383,
+"rel_a3": 1.366,
+"stage_w": [
+0.6,
+0.4,
+0.0
+],
+"rel_stage": 1.398
+},
+"original|Regent|Charge": {
+"rel_a1": 1.376,
+"rel_a2": 1.351,
+"rel_a3": 1.334,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.371
+},
+"original|Regent|CollisionCourse": {
+"rel_a1": 1.204,
+"rel_a2": 1.178,
+"rel_a3": 1.165,
+"stage_w": [
+0.76,
+0.24,
+0.0
+],
+"rel_stage": 1.198
+},
+"original|Regent|Conqueror": {
+"rel_a1": 0.727,
+"rel_a2": 0.686,
+"rel_a3": 0.669,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.718
+},
+"original|Regent|CrushUnder": {
+"rel_a1": 1.248,
+"rel_a2": 1.224,
+"rel_a3": 1.21,
+"stage_w": [
+0.85,
+0.15,
+0.0
+],
+"rel_stage": 1.244
+},
+"original|Regent|DecisionsDecisions": {
+"rel_a1": 0.828,
+"rel_a2": 0.793,
+"rel_a3": 0.792,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.82
+},
+"original|Regent|DyingStar": {
+"rel_a1": 0.823,
+"rel_a2": 0.788,
+"rel_a3": 0.787,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.815
+},
+"original|Regent|GatherLight": {
+"rel_a1": 1.183,
+"rel_a2": 1.157,
+"rel_a3": 1.143,
+"stage_w": [
+0.84,
+0.16,
+0.0
+],
+"rel_stage": 1.179
+},
+"original|Regent|Glitterstream": {
+"rel_a1": 1.123,
+"rel_a2": 1.095,
+"rel_a3": 1.082,
+"stage_w": [
+1.0,
+0.0,
+0.0
+],
+"rel_stage": 1.123
+},
+"original|Regent|GuidingStar": {
+"rel_a1": 0.891,
+"rel_a2": 0.858,
+"rel_a3": 0.844,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.884
+},
+"original|Regent|HeavenlyDrill": {
+"rel_a1": 1.073,
+"rel_a2": 1.044,
+"rel_a3": 1.043,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.067
+},
+"original|Regent|HiddenCache": {
+"rel_a1": 0.979,
+"rel_a2": 0.948,
+"rel_a3": 0.935,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.972
+},
+"original|Regent|IAmInvincible": {
+"rel_a1": 1.203,
+"rel_a2": 1.177,
+"rel_a3": 1.176,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.197
+},
+"original|Regent|KinglyKick": {
+"rel_a1": 1.477,
+"rel_a2": 1.454,
+"rel_a3": 1.437,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.472
+},
+"original|Regent|KnowThyPlace": {
+"rel_a1": 1.336,
+"rel_a2": 1.313,
+"rel_a3": 1.3,
+"stage_w": [
+0.68,
+0.33,
+0.0
+],
+"rel_stage": 1.329
+},
+"original|Regent|ManifestAuthority": {
+"rel_a1": 0.846,
+"rel_a2": 0.808,
+"rel_a3": 0.791,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.838
+},
+"original|Regent|Monologue": {
+"rel_a1": 0.909,
+"rel_a2": 0.872,
+"rel_a3": 0.855,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.901
+},
+"original|Regent|Orbit": {
+"rel_a1": 1.185,
+"rel_a2": 1.155,
+"rel_a3": 1.138,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.178
+},
+"original|Regent|ParticleWall": {
+"rel_a1": 0.716,
+"rel_a2": 0.675,
+"rel_a3": 0.658,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.707
+},
+"original|Regent|Quasar": {
+"rel_a1": 0.415,
+"rel_a2": 0.367,
+"rel_a3": 0.35,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.405
+},
+"original|Regent|RefineBlade": {
+"rel_a1": 1.28,
+"rel_a2": 1.256,
+"rel_a3": 1.243,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.276
+},
+"original|Regent|RoyalGamble": {
+"rel_a1": 0.672,
+"rel_a2": 0.63,
+"rel_a3": 0.613,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.663
+},
+"original|Regent|SevenStars": {
+"rel_a1": 0.63,
+"rel_a2": 0.591,
+"rel_a3": 0.59,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.621
+},
+"original|Regent|SpoilsOfBattle": {
+"rel_a1": 0.955,
+"rel_a2": 0.923,
+"rel_a3": 0.91,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.948
+},
+"original|Regent|SummonForth": {
+"rel_a1": 1.117,
+"rel_a2": 1.086,
+"rel_a3": 1.068,
+"stage_w": [
+0.68,
+0.32,
+0.0
+],
+"rel_stage": 1.107
+},
+"original|Regent|Terraforming": {
+"rel_a1": 0.788,
+"rel_a2": 0.748,
+"rel_a3": 0.731,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 0.779
+},
+"original|Regent|Tyranny": {
+"rel_a1": 1.272,
+"rel_a2": 1.248,
+"rel_a3": 1.247,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.267
+},
+"original|Regent|WroughtInWar": {
+"rel_a1": 1.345,
+"rel_a2": 1.322,
+"rel_a3": 1.309,
+"stage_w": [
+0.85,
+0.15,
+0.0
+],
+"rel_stage": 1.341
+},
+"mod|SaekiMiria|AbsoluteCinema": {
+"rel_a1": 0.659,
+"rel_a2": 1.029,
+"rel_a3": 0.962,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 0.889
+},
+"mod|SaekiMiria|BodySlam": {
+"rel_a1": 0.866,
+"rel_a2": 0.866,
+"rel_a3": 0.969,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 0.895
+},
+"mod|SaekiMiria|Clumsy": {
+"rel_a1": 0.82,
+"rel_a2": 1.033,
+"rel_a3": 0.884,
+"stage_w": [
+0.42,
+0.35,
+0.23
+],
+"rel_stage": 0.909,
+"rel_loo": 0.85,
+"loo_se": 0.117,
+"loo_n": 22
+},
+"mod|SaekiMiria|MemorySharing": {
+"rel_a1": 1.21,
+"rel_a2": 1.356,
+"rel_a3": 1.411,
+"stage_w": [
+0.13,
+0.6,
+0.27
+],
+"rel_stage": 1.352,
+"rel_loo": 1.199,
+"loo_se": 0.14,
+"loo_n": 14
+},
+"mod|SaekiMiria|MovieNoise": {
+"rel_a1": 1.314,
+"rel_a2": 1.07,
+"rel_a3": 0.947,
+"stage_w": [
+0.36,
+0.44,
+0.2
+],
+"rel_stage": 1.132
+},
+"mod|SaekiMiria|Objection": {
+"rel_a1": 1.637,
+"rel_a2": 1.235,
+"rel_a3": 1.16,
+"stage_w": [
+0.28,
+0.39,
+0.33
+],
+"rel_stage": 1.321,
+"rel_loo": 1.241,
+"loo_se": 0.113,
+"loo_n": 26
+},
+"mod|SaekiMiria|PepperRamen": {
+"rel_a1": 1.185,
+"rel_a2": 1.033,
+"rel_a3": 1.053,
+"stage_w": [
+0.12,
+0.43,
+0.45
+],
+"rel_stage": 1.06,
+"rel_loo": 1.431,
+"loo_se": 0.15,
+"loo_n": 8
+},
+"mod|SaekiMiria|UncleWriting": {
+"rel_a1": 1.158,
+"rel_a2": 1.086,
+"rel_a3": 1.096,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 1.112
+},
+"mod|SaekiMiria|BombDefusalMaster": {
+"rel_a1": 1.046,
+"rel_a2": 0.909,
+"rel_a3": 0.969,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 0.971
+},
+"mod|SaekiMiria|CabinetExpansion": {
+"rel_a1": 0.861,
+"rel_a2": 0.932,
+"rel_a3": 0.996,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 0.927
+},
+"mod|SaekiMiria|CutterKnife": {
+"rel_a1": 0.855,
+"rel_a2": 0.805,
+"rel_a3": 0.84,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 0.831
+},
+"mod|SaekiMiria|HeartStopper": {
+"rel_a1": 0.681,
+"rel_a2": 0.891,
+"rel_a3": 1.031,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 0.862
+},
+"mod|SaekiMiria|LuckTransfer": {
+"rel_a1": 0.769,
+"rel_a2": 1.048,
+"rel_a3": 1.006,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 0.945
+},
+"mod|SaekiMiria|MindExpansion": {
+"rel_a1": -0.064,
+"rel_a2": 0.149,
+"rel_a3": 0.497,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 0.178
+},
+"mod|SaekiMiria|MovieViewing": {
+"rel_a1": 1.289,
+"rel_a2": 1.057,
+"rel_a3": 1.252,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 1.188,
+"rel_loo": 0.855,
+"loo_se": 0.172,
+"loo_n": 3
+},
+"mod|SaekiMiria|Sabotage": {
+"rel_a1": 1.622,
+"rel_a2": 1.191,
+"rel_a3": 1.001,
+"stage_w": [
+0.34,
+0.4,
+0.26
+],
+"rel_stage": 1.288,
+"rel_loo": 1.263,
+"loo_se": 0.099,
+"loo_n": 36
+},
+"mod|SaekiMiria|Slimification": {
+"rel_a1": 1.503,
+"rel_a2": 0.866,
+"rel_a3": 1.02,
+"stage_w": [
+0.0,
+0.26,
+0.74
+],
+"rel_stage": 0.98,
+"rel_loo": 1.84,
+"loo_se": 0.238,
+"loo_n": 3
+},
+"mod|SaekiMiria|WalkingMisfortune": {
+"rel_a1": 0.989,
+"rel_a2": 0.933,
+"rel_a3": 1.074,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 0.991
+},
+"mod|SaekiMiria|BalancedNutrition": {
+"rel_a1": 0.547,
+"rel_a2": 0.561,
+"rel_a3": 0.771,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 0.616,
+"rel_loo": -0.045,
+"loo_se": 0.163,
+"loo_n": 3
+},
+"mod|SaekiMiria|CleanUp": {
+"rel_a1": 0.846,
+"rel_a2": 1.088,
+"rel_a3": 1.058,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 1.0
+},
+"mod|SaekiMiria|EvidenceLooting": {
+"rel_a1": 1.069,
+"rel_a2": 1.351,
+"rel_a3": 1.145,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 1.2,
+"rel_loo": 1.477,
+"loo_se": 0.343,
+"loo_n": 3
+},
+"mod|SaekiMiria|Friendly": {
+"rel_a1": 1.915,
+"rel_a2": 1.665,
+"rel_a3": 1.335,
+"stage_w": [
+0.07,
+0.44,
+0.49
+],
+"rel_stage": 1.52,
+"rel_loo": 2.128,
+"loo_se": 0.203,
+"loo_n": 8
+},
+"mod|SaekiMiria|HitTweet": {
+"rel_a1": 1.648,
+"rel_a2": 0.938,
+"rel_a3": 1.101,
+"stage_w": [
+0.19,
+0.6,
+0.21
+],
+"rel_stage": 1.105,
+"rel_loo": 1.08,
+"loo_se": 0.222,
+"loo_n": 8
+},
+"mod|SaekiMiria|Makeup": {
+"rel_a1": 1.279,
+"rel_a2": 1.291,
+"rel_a3": 1.112,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 1.236,
+"rel_loo": 0.864,
+"loo_se": 0.18,
+"loo_n": 5
+},
+"mod|SaekiMiria|MindOverload": {
+"rel_a1": 0.64,
+"rel_a2": 0.75,
+"rel_a3": 0.938,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 0.767
+},
+"mod|SaekiMiria|NarehateFeeding": {
+"rel_a1": 1.154,
+"rel_a2": 1.077,
+"rel_a3": 0.824,
+"stage_w": [
+0.42,
+0.36,
+0.22
+],
+"rel_stage": 1.053,
+"rel_loo": 0.951,
+"loo_se": 0.086,
+"loo_n": 34
+},
+"mod|SaekiMiria|Peacemaker": {
+"rel_a1": 0.823,
+"rel_a2": 0.917,
+"rel_a3": 0.996,
+"stage_w": [
+0.39,
+0.42,
+0.19
+],
+"rel_stage": 0.896
+},
+"mod|SaekiMiria|PrisonMeal": {
+"rel_a1": 1.02,
+"rel_a2": 1.009,
+"rel_a3": 0.914,
+"stage_w": [
+0.44,
+0.31,
+0.25
+],
+"rel_stage": 0.99
+},
+"mod|SaekiMiria|SnsExchange": {
+"rel_a1": 0.658,
+"rel_a2": 0.763,
+"rel_a3": 0.846,
+"stage_w": [
+0.28,
+0.42,
+0.3
+],
+"rel_stage": 0.758,
+"rel_loo": 0.666,
+"loo_se": 0.114,
+"loo_n": 16
+},
+"mod|SaekiMiria|TraumaSharing": {
+"rel_a1": 0.492,
+"rel_a2": 0.778,
+"rel_a3": 0.873,
+"stage_w": [
+0.33,
+0.39,
+0.28
+],
+"rel_stage": 0.711
+},
+"mod|SakurabaEma|AccUhEartsIndictment": {
+"rel_a1": 0.955,
+"rel_a2": 1.152,
+"rel_a3": 1.123,
+"stage_w": [
+0.31,
+0.53,
+0.17
+],
+"rel_stage": 1.087,
+"rel_loo": 0.543,
+"loo_se": 0.125,
+"loo_n": 8
+},
+"mod|SakurabaEma|BookBite": {
+"rel_a1": 1.097,
+"rel_a2": 1.271,
+"rel_a3": 1.23,
+"stage_w": [
+0.62,
+0.19,
+0.19
+],
+"rel_stage": 1.155,
+"rel_loo": 1.052,
+"loo_se": 0.126,
+"loo_n": 8
+},
+"mod|SakurabaEma|DArime": {
+"rel_a1": 0.612,
+"rel_a2": 0.705,
+"rel_a3": 0.676,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 0.654
+},
+"mod|SakurabaEma|Deliberation": {
+"rel_a1": 0.85,
+"rel_a2": 0.82,
+"rel_a3": 0.775,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 0.829
+},
+"mod|SakurabaEma|EndlessEvidence": {
+"rel_a1": 0.639,
+"rel_a2": 1.108,
+"rel_a3": 1.063,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 0.862
+},
+"mod|SakurabaEma|ExhaustiveMethod": {
+"rel_a1": 0.739,
+"rel_a2": 0.87,
+"rel_a3": 0.824,
+"stage_w": [
+0.46,
+0.41,
+0.13
+],
+"rel_stage": 0.804,
+"rel_loo": 0.715,
+"loo_se": 0.113,
+"loo_n": 24
+},
+"mod|SakurabaEma|JointInvestigation": {
+"rel_a1": 0.372,
+"rel_a2": 0.844,
+"rel_a3": 0.815,
+"stage_w": [
+0.11,
+0.5,
+0.39
+],
+"rel_stage": 0.783,
+"rel_loo": 0.48,
+"loo_se": 0.167,
+"loo_n": 16
+},
+"mod|SakurabaEma|MagicToKillTheWitch": {
+"rel_a1": 1.014,
+"rel_a2": 1.005,
+"rel_a3": 0.969,
+"stage_w": [
+0.6,
+0.32,
+0.09
+],
+"rel_stage": 1.007,
+"rel_loo": 0.885,
+"loo_se": 0.091,
+"loo_n": 40
+},
+"mod|SakurabaEma|Question": {
+"rel_a1": 0.887,
+"rel_a2": 1.322,
+"rel_a3": 1.281,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 1.094
+},
+"mod|SakurabaEma|RequestRetrial": {
+"rel_a1": 0.44,
+"rel_a2": 0.86,
+"rel_a3": 0.831,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 0.641
+},
+"mod|SakurabaEma|Sophistry": {
+"rel_a1": 1.071,
+"rel_a2": 1.017,
+"rel_a3": 0.975,
+"stage_w": [
+0.54,
+0.39,
+0.07
+],
+"rel_stage": 1.043,
+"rel_loo": 0.408,
+"loo_se": 0.161,
+"loo_n": 8
+},
+"mod|SakurabaEma|SuspiciousIWasntInvited": {
+"rel_a1": 1.363,
+"rel_a2": 1.235,
+"rel_a3": 1.189,
+"stage_w": [
+0.15,
+0.5,
+0.35
+],
+"rel_stage": 1.238,
+"rel_loo": 1.326,
+"loo_se": 0.098,
+"loo_n": 32
+},
+"mod|SakurabaEma|WitchHammer": {
+"rel_a1": 0.764,
+"rel_a2": 0.657,
+"rel_a3": 0.628,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 0.708
+},
+"mod|SakurabaEma|EnoughRedTape": {
+"rel_a1": 1.421,
+"rel_a2": 1.287,
+"rel_a3": 1.242,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 1.35
+},
+"mod|SakurabaEma|Fever": {
+"rel_a1": 1.36,
+"rel_a2": 1.341,
+"rel_a3": 1.299,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 1.345
+},
+"mod|SakurabaEma|Gluttony": {
+"rel_a1": 0.74,
+"rel_a2": 0.802,
+"rel_a3": 0.773,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 0.766
+},
+"mod|SakurabaEma|InformationNetwork": {
+"rel_a1": 1.06,
+"rel_a2": 0.989,
+"rel_a3": 0.96,
+"stage_w": [
+0.23,
+0.58,
+0.19
+],
+"rel_stage": 0.999,
+"rel_loo": 1.242,
+"loo_se": 0.167,
+"loo_n": 8
+},
+"mod|SakurabaEma|JudgmentHour": {
+"rel_a1": 0.376,
+"rel_a2": 0.832,
+"rel_a3": 0.803,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 0.595,
+"rel_loo": 0.515,
+"loo_se": 0.276,
+"loo_n": 8
+},
+"mod|SakurabaEma|NanokaIsARobot": {
+"rel_a1": 1.342,
+"rel_a2": 1.254,
+"rel_a3": 1.208,
+"stage_w": [
+0.57,
+0.32,
+0.11
+],
+"rel_stage": 1.299,
+"rel_loo": 1.049,
+"loo_se": 0.142,
+"loo_n": 16
+},
+"mod|SakurabaEma|ScorchingMedicineBottle": {
+"rel_a1": 1.196,
+"rel_a2": 1.221,
+"rel_a3": 1.175,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 1.202,
+"rel_loo": 1.22,
+"loo_se": 0.117,
+"loo_n": 24
+},
+"mod|SakurabaEma|Strangle": {
+"rel_a1": 1.019,
+"rel_a2": 1.025,
+"rel_a3": 0.983,
+"stage_w": [
+0.62,
+0.28,
+0.09
+],
+"rel_stage": 1.017,
+"rel_loo": 0.902,
+"loo_se": 0.14,
+"loo_n": 24
+},
+"mod|SakurabaEma|TurnADeafEar": {
+"rel_a1": 1.266,
+"rel_a2": 1.736,
+"rel_a3": 1.694,
+"stage_w": [
+0.52,
+0.36,
+0.12
+],
+"rel_stage": 1.486,
+"rel_loo": 1.589,
+"loo_se": 0.131,
+"loo_n": 32
+},
+"mod|SakurabaEma|WitchIslandTreasureMap": {
+"rel_a1": 0.676,
+"rel_a2": 0.716,
+"rel_a3": 0.687,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 0.692
+},
+"mod|SakurabaEma|BestFriendsGroup": {
+"rel_a1": 1.086,
+"rel_a2": 1.272,
+"rel_a3": 1.226,
+"stage_w": [
+0.11,
+0.53,
+0.37
+],
+"rel_stage": 1.235,
+"rel_loo": 1.061,
+"loo_se": 0.101,
+"loo_n": 24
+},
+"mod|SakurabaEma|DeductionAfterDinner": {
+"rel_a1": 0.89,
+"rel_a2": 0.979,
+"rel_a3": 0.934,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 0.927
+},
+"mod|SakurabaEma|EvidenceStrike": {
+"rel_a1": 1.547,
+"rel_a2": 1.358,
+"rel_a3": 1.316,
+"stage_w": [
+0.54,
+0.36,
+0.1
+],
+"rel_stage": 1.456,
+"rel_loo": 0.77,
+"loo_se": 0.111,
+"loo_n": 32
+},
+"mod|SakurabaEma|Flop": {
+"rel_a1": 1.101,
+"rel_a2": 1.532,
+"rel_a3": 1.49,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 1.306
+},
+"mod|SakurabaEma|LaVIBavellabion": {
+"rel_a1": 0.926,
+"rel_a2": 0.873,
+"rel_a3": 0.844,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 0.896
+},
+"mod|SakurabaEma|Omurice": {
+"rel_a1": 1.007,
+"rel_a2": 1.049,
+"rel_a3": 1.019,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 1.024
+},
+"mod|SakurabaEma|PsychicPhotograph": {
+"rel_a1": 0.835,
+"rel_a2": 0.931,
+"rel_a3": 0.902,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 0.878
+},
+"mod|SakurabaEma|Rebuttal": {
+"rel_a1": 1.09,
+"rel_a2": 0.9,
+"rel_a3": 0.859,
+"stage_w": [
+0.59,
+0.32,
+0.09
+],
+"rel_stage": 1.008,
+"rel_loo": 0.973,
+"loo_se": 0.155,
+"loo_n": 24
+},
+"mod|SakurabaEma|SillyLittleDog": {
+"rel_a1": 1.13,
+"rel_a2": 1.135,
+"rel_a3": 1.089,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 1.126
+},
+"mod|SakurabaEma|SmokeOutEvidence": {
+"rel_a1": 0.605,
+"rel_a2": 0.649,
+"rel_a3": 0.604,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 0.62
+},
+"mod|SakurabaEma|ValentineGift": {
+"rel_a1": 0.738,
+"rel_a2": 1.178,
+"rel_a3": 1.149,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 0.949,
+"rel_loo": 0.737,
+"loo_se": 0.222,
+"loo_n": 8
+},
+"mod|SakurabaEma|WhatIsEmasMagic": {
+"rel_a1": 1.093,
+"rel_a2": 0.834,
+"rel_a3": 0.789,
+"stage_w": [
+0.51,
+0.36,
+0.13
+],
+"rel_stage": 0.96
+},
+"mod|SawatariCoco|Clairvoyance": {
+"rel_a1": 0.678,
+"rel_a2": 0.786,
+"rel_a3": 0.922,
+"stage_w": [
+0.01,
+0.58,
+0.41
+],
+"rel_stage": 0.841,
+"rel_loo": 1.02,
+"loo_se": 0.101,
+"loo_n": 28
+},
+"mod|SawatariCoco|CutieCatsShoes": {
+"rel_a1": 1.203,
+"rel_a2": 0.888,
+"rel_a3": 1.411,
+"stage_w": [
+0.22,
+0.42,
+0.36
+],
+"rel_stage": 1.146
+},
+"mod|SawatariCoco|CybercatShoes": {
+"rel_a1": 1.169,
+"rel_a2": 1.109,
+"rel_a3": 1.221,
+"stage_w": [
+0.19,
+0.38,
+0.43
+],
+"rel_stage": 1.168,
+"rel_loo": 0.835,
+"loo_se": 0.093,
+"loo_n": 20
+},
+"mod|SawatariCoco|EscapeWitchIsland": {
+"rel_a1": 0.71,
+"rel_a2": 0.614,
+"rel_a3": 0.86,
+"stage_w": [
+0.22,
+0.42,
+0.36
+],
+"rel_stage": 0.724
+},
+"mod|SawatariCoco|LucidDream": {
+"rel_a1": 0.955,
+"rel_a2": 1.022,
+"rel_a3": 1.005,
+"stage_w": [
+0.35,
+0.42,
+0.24
+],
+"rel_stage": 0.995
+},
+"mod|SawatariCoco|MysteriousCatShoes": {
+"rel_a1": 1.219,
+"rel_a2": 0.976,
+"rel_a3": 1.213,
+"stage_w": [
+0.43,
+0.2,
+0.37
+],
+"rel_stage": 1.168
+},
+"mod|SawatariCoco|OnlineShopping": {
+"rel_a1": 1.064,
+"rel_a2": 1.014,
+"rel_a3": 0.933,
+"stage_w": [
+0.22,
+0.45,
+0.33
+],
+"rel_stage": 0.999,
+"rel_loo": 1.052,
+"loo_se": 0.126,
+"loo_n": 8
+},
+"mod|SawatariCoco|PunkCatHeadwear": {
+"rel_a1": 0.27,
+"rel_a2": 0.872,
+"rel_a3": 1.335,
+"stage_w": [
+0.22,
+0.42,
+0.36
+],
+"rel_stage": 0.906
+},
+"mod|SawatariCoco|PunkCatTop": {
+"rel_a1": 1.587,
+"rel_a2": 1.518,
+"rel_a3": 1.431,
+"stage_w": [
+0.09,
+0.43,
+0.49
+],
+"rel_stage": 1.482,
+"rel_loo": 1.404,
+"loo_se": 0.199,
+"loo_n": 11
+},
+"mod|SawatariCoco|ShowerStream": {
+"rel_a1": 1.57,
+"rel_a2": 1.286,
+"rel_a3": 1.12,
+"stage_w": [
+0.24,
+0.42,
+0.33
+],
+"rel_stage": 1.299,
+"rel_loo": 1.278,
+"loo_se": 0.102,
+"loo_n": 20
+},
+"mod|SawatariCoco|SlayTheSpireIi": {
+"rel_a1": 0.848,
+"rel_a2": 0.886,
+"rel_a3": 1.04,
+"stage_w": [
+0.22,
+0.42,
+0.36
+],
+"rel_stage": 0.933
+},
+"mod|SawatariCoco|TalkTrash": {
+"rel_a1": 1.293,
+"rel_a2": 0.922,
+"rel_a3": 1.25,
+"stage_w": [
+0.08,
+0.32,
+0.59
+],
+"rel_stage": 1.147,
+"rel_loo": 1.236,
+"loo_se": 0.618,
+"loo_n": 3
+},
+"mod|SawatariCoco|TurnDefenseToOffense": {
+"rel_a1": 0.99,
+"rel_a2": 0.621,
+"rel_a3": 0.833,
+"stage_w": [
+0.22,
+0.42,
+0.36
+],
+"rel_stage": 0.779
+},
+"mod|SawatariCoco|CutieCatsHeadwear": {
+"rel_a1": 0.699,
+"rel_a2": 0.743,
+"rel_a3": 1.077,
+"stage_w": [
+0.22,
+0.42,
+0.36
+],
+"rel_stage": 0.854
+},
+"mod|SawatariCoco|CutieCatsTop": {
+"rel_a1": 1.292,
+"rel_a2": 1.019,
+"rel_a3": 1.163,
+"stage_w": [
+0.32,
+0.33,
+0.35
+],
+"rel_stage": 1.156,
+"rel_loo": 1.099,
+"loo_se": 0.248,
+"loo_n": 7
+},
+"mod|SawatariCoco|CybercatSkirt": {
+"rel_a1": 0.953,
+"rel_a2": 1.145,
+"rel_a3": 0.789,
+"stage_w": [
+0.24,
+0.44,
+0.32
+],
+"rel_stage": 0.985,
+"rel_loo": 1.203,
+"loo_se": 0.161,
+"loo_n": 16
+},
+"mod|SawatariCoco|FanService": {
+"rel_a1": 0.931,
+"rel_a2": 1.061,
+"rel_a3": 1.337,
+"stage_w": [
+0.22,
+0.42,
+0.36
+],
+"rel_stage": 1.132
+},
+"mod|SawatariCoco|InfiniteMirror": {
+"rel_a1": 0.698,
+"rel_a2": 0.966,
+"rel_a3": 1.032,
+"stage_w": [
+0.1,
+0.49,
+0.41
+],
+"rel_stage": 0.966,
+"rel_loo": 1.147,
+"loo_se": 0.154,
+"loo_n": 6
+},
+"mod|SawatariCoco|IWantToPlayAGame": {
+"rel_a1": 1.492,
+"rel_a2": 1.358,
+"rel_a3": 0.994,
+"stage_w": [
+0.22,
+0.42,
+0.36
+],
+"rel_stage": 1.256
+},
+"mod|SawatariCoco|MysteriousCatHeadwear": {
+"rel_a1": 0.934,
+"rel_a2": 1.046,
+"rel_a3": 0.892,
+"stage_w": [
+0.12,
+0.31,
+0.56
+],
+"rel_stage": 0.945,
+"rel_loo": 1.065,
+"loo_se": 0.207,
+"loo_n": 4
+},
+"mod|SawatariCoco|MysteriousCatTop": {
+"rel_a1": 0.981,
+"rel_a2": 0.974,
+"rel_a3": 1.01,
+"stage_w": [
+0.22,
+0.42,
+0.36
+],
+"rel_stage": 0.989
+},
+"mod|SawatariCoco|PunkCatShoes": {
+"rel_a1": 1.149,
+"rel_a2": 1.293,
+"rel_a3": 0.966,
+"stage_w": [
+0.26,
+0.33,
+0.41
+],
+"rel_stage": 1.122,
+"rel_loo": 0.878,
+"loo_se": 0.079,
+"loo_n": 21
+},
+"mod|SawatariCoco|ThanksForTheTip": {
+"rel_a1": 0.785,
+"rel_a2": 0.688,
+"rel_a3": 0.947,
+"stage_w": [
+0.22,
+0.42,
+0.36
+],
+"rel_stage": 0.803
+},
+"mod|SawatariCoco|WithoutThinking": {
+"rel_a1": 0.917,
+"rel_a2": 0.638,
+"rel_a3": 0.944,
+"stage_w": [
+0.06,
+0.25,
+0.69
+],
+"rel_stage": 0.866,
+"rel_loo": 0.745,
+"loo_se": 0.159,
+"loo_n": 4
+},
+"mod|SawatariCoco|CutieCatsPants": {
+"rel_a1": 0.732,
+"rel_a2": 0.743,
+"rel_a3": 0.868,
+"stage_w": [
+0.14,
+0.43,
+0.43
+],
+"rel_stage": 0.795,
+"rel_loo": 0.513,
+"loo_se": 0.202,
+"loo_n": 3
+},
+"mod|SawatariCoco|CybercatHeadwear": {
+"rel_a1": 1.115,
+"rel_a2": 1.133,
+"rel_a3": 1.248,
+"stage_w": [
+0.0,
+0.29,
+0.71
+],
+"rel_stage": 1.214,
+"rel_loo": 1.242,
+"loo_se": 0.272,
+"loo_n": 4
+},
+"mod|SawatariCoco|CybercatTop": {
+"rel_a1": 1.894,
+"rel_a2": 1.434,
+"rel_a3": 1.365,
+"stage_w": [
+0.25,
+0.43,
+0.32
+],
+"rel_stage": 1.528,
+"rel_loo": 1.555,
+"loo_se": 0.094,
+"loo_n": 21
+},
+"mod|SawatariCoco|FlameBait": {
+"rel_a1": 1.082,
+"rel_a2": 1.142,
+"rel_a3": 0.991,
+"stage_w": [
+0.32,
+0.4,
+0.27
+],
+"rel_stage": 1.081,
+"rel_loo": 0.817,
+"loo_se": 0.089,
+"loo_n": 25
+},
+"mod|SawatariCoco|IGuessIHaveNoChoice": {
+"rel_a1": 0.691,
+"rel_a2": 0.874,
+"rel_a3": 1.016,
+"stage_w": [
+0.22,
+0.42,
+0.36
+],
+"rel_stage": 0.885
+},
+"mod|SawatariCoco|InmuKing": {
+"rel_a1": 1.128,
+"rel_a2": 1.347,
+"rel_a3": 1.112,
+"stage_w": [
+0.12,
+0.5,
+0.38
+],
+"rel_stage": 1.231,
+"rel_loo": 1.559,
+"loo_se": 0.155,
+"loo_n": 6
+},
+"mod|SawatariCoco|LetsPlayHideAndSeek": {
+"rel_a1": 0.81,
+"rel_a2": 0.757,
+"rel_a3": 0.854,
+"stage_w": [
+0.22,
+0.42,
+0.36
+],
+"rel_stage": 0.804
+},
+"mod|SawatariCoco|MysteriousCatPants": {
+"rel_a1": 1.185,
+"rel_a2": 1.357,
+"rel_a3": 0.79,
+"stage_w": [
+0.28,
+0.4,
+0.33
+],
+"rel_stage": 1.125,
+"rel_loo": 1.314,
+"loo_se": 0.176,
+"loo_n": 5
+},
+"mod|SawatariCoco|OnAir": {
+"rel_a1": 1.084,
+"rel_a2": 1.209,
+"rel_a3": 1.183,
+"stage_w": [
+0.25,
+0.39,
+0.37
+],
+"rel_stage": 1.169,
+"rel_loo": 1.44,
+"loo_se": 0.147,
+"loo_n": 13
+},
+"mod|SawatariCoco|PunkCatSkirt": {
+"rel_a1": 1.106,
+"rel_a2": 1.302,
+"rel_a3": 0.984,
+"stage_w": [
+0.16,
+0.43,
+0.41
+],
+"rel_stage": 1.141,
+"rel_loo": 0.957,
+"loo_se": 0.093,
+"loo_n": 16
+},
+"mod|SawatariCoco|SharpTongue": {
+"rel_a1": 1.406,
+"rel_a2": 1.262,
+"rel_a3": 1.108,
+"stage_w": [
+0.26,
+0.41,
+0.33
+],
+"rel_stage": 1.249,
+"rel_loo": 0.961,
+"loo_se": 0.136,
+"loo_n": 11
+},
+"mod|SawatariCoco|SimultaneousViewing": {
+"rel_a1": 0.922,
+"rel_a2": 0.954,
+"rel_a3": 0.769,
+"stage_w": [
+0.22,
+0.42,
+0.36
+],
+"rel_stage": 0.88
+},
+"mod|SawatariCoco|TreeHollow": {
+"rel_a1": 1.319,
+"rel_a2": 1.442,
+"rel_a3": 1.273,
+"stage_w": [
+0.0,
+0.42,
+0.58
+],
+"rel_stage": 1.343,
+"rel_loo": 1.536,
+"loo_se": 0.147,
+"loo_n": 7
+},
+"mod|ShitoAlisa|BurnCap": {
+"rel_a1": 1.245,
+"rel_a2": 1.024,
+"rel_a3": 1.022,
+"stage_w": [
+0.6,
+0.33,
+0.07
+],
+"rel_stage": 1.157,
+"rel_loo": 1.12,
+"loo_se": 0.109,
+"loo_n": 32
+},
+"mod|ShitoAlisa|CounterViolence": {
+"rel_a1": 1.218,
+"rel_a2": 1.127,
+"rel_a3": 1.125,
+"stage_w": [
+0.59,
+0.35,
+0.07
+],
+"rel_stage": 1.18,
+"rel_loo": 1.189,
+"loo_se": 0.093,
+"loo_n": 40
+},
+"mod|ShitoAlisa|DisasterGirl": {
+"rel_a1": 0.864,
+"rel_a2": 0.882,
+"rel_a3": 0.876,
+"stage_w": [
+0.58,
+0.34,
+0.08
+],
+"rel_stage": 0.871,
+"rel_loo": 1.217,
+"loo_se": 0.09,
+"loo_n": 8
+},
+"mod|ShitoAlisa|FinalCountdown": {
+"rel_a1": 0.089,
+"rel_a2": 0.138,
+"rel_a3": 0.148,
+"stage_w": [
+0.58,
+0.34,
+0.08
+],
+"rel_stage": 0.11
+},
+"mod|ShitoAlisa|FireSword": {
+"rel_a1": 1.513,
+"rel_a2": 1.061,
+"rel_a3": 1.059,
+"stage_w": [
+0.63,
+0.32,
+0.05
+],
+"rel_stage": 1.348,
+"rel_loo": 1.153,
+"loo_se": 0.139,
+"loo_n": 24
+},
+"mod|ShitoAlisa|RestrictionRelease": {
+"rel_a1": 1.116,
+"rel_a2": 0.943,
+"rel_a3": 0.953,
+"stage_w": [
+0.58,
+0.34,
+0.08
+],
+"rel_stage": 1.044,
+"rel_loo": 1.248,
+"loo_se": 0.167,
+"loo_n": 16
+},
+"mod|ShitoAlisa|SpreadBurn": {
+"rel_a1": 0.827,
+"rel_a2": 0.846,
+"rel_a3": 0.84,
+"stage_w": [
+0.58,
+0.34,
+0.08
+],
+"rel_stage": 0.834
+},
+"mod|ShitoAlisa|ThisIsFine": {
+"rel_a1": 1.153,
+"rel_a2": 1.075,
+"rel_a3": 1.085,
+"stage_w": [
+0.58,
+0.34,
+0.08
+],
+"rel_stage": 1.121,
+"rel_loo": 2.087,
+"loo_se": 0.177,
+"loo_n": 8
+},
+"mod|ShitoAlisa|FireJudgementCourt": {
+"rel_a1": 1.205,
+"rel_a2": 0.885,
+"rel_a3": 0.888,
+"stage_w": [
+0.13,
+0.6,
+0.27
+],
+"rel_stage": 0.928,
+"rel_loo": 1.181,
+"loo_se": 0.088,
+"loo_n": 24
+},
+"mod|ShitoAlisa|FireTornado": {
+"rel_a1": 0.964,
+"rel_a2": 0.728,
+"rel_a3": 0.721,
+"stage_w": [
+0.58,
+0.34,
+0.08
+],
+"rel_stage": 0.864
+},
+"mod|ShitoAlisa|LoveFlame": {
+"rel_a1": 0.708,
+"rel_a2": 0.585,
+"rel_a3": 0.579,
+"stage_w": [
+0.58,
+0.34,
+0.08
+],
+"rel_stage": 0.656
+},
+"mod|ShitoAlisa|ScaldingTouch": {
+"rel_a1": 0.861,
+"rel_a2": 0.88,
+"rel_a3": 0.89,
+"stage_w": [
+0.58,
+0.34,
+0.08
+],
+"rel_stage": 0.87
+},
+"mod|ShitoAlisa|FireOnFire": {
+"rel_a1": 1.121,
+"rel_a2": 0.812,
+"rel_a3": 0.805,
+"stage_w": [
+0.58,
+0.34,
+0.08
+],
+"rel_stage": 0.99,
+"rel_loo": 1.199,
+"loo_se": 0.084,
+"loo_n": 8
+},
+"mod|ShitoAlisa|Flaming": {
+"rel_a1": 1.693,
+"rel_a2": 1.591,
+"rel_a3": 1.584,
+"stage_w": [
+0.74,
+0.26,
+0.0
+],
+"rel_stage": 1.667,
+"rel_loo": 1.382,
+"loo_se": 0.143,
+"loo_n": 8
+},
+"mod|ShitoAlisa|MagicianRed": {
+"rel_a1": 0.823,
+"rel_a2": 0.724,
+"rel_a3": 0.718,
+"stage_w": [
+0.58,
+0.34,
+0.08
+],
+"rel_stage": 0.781
+},
+"mod|ShitoAlisa|Scorching": {
+"rel_a1": 2.096,
+"rel_a2": 1.905,
+"rel_a3": 1.898,
+"stage_w": [
+0.46,
+0.43,
+0.12
+],
+"rel_stage": 1.991,
+"rel_loo": 2.518,
+"loo_se": 0.138,
+"loo_n": 32
+},
+"mod|ShitoAlisa|SnakeFire": {
+"rel_a1": 1.285,
+"rel_a2": 0.961,
+"rel_a3": 0.958,
+"stage_w": [
+0.55,
+0.26,
+0.19
+],
+"rel_stage": 1.138,
+"rel_loo": 0.962,
+"loo_se": 0.142,
+"loo_n": 8
+},
+"mod|ShitoAlisa|SweepUp": {
+"rel_a1": 1.223,
+"rel_a2": 1.412,
+"rel_a3": 1.405,
+"stage_w": [
+0.58,
+0.34,
+0.08
+],
+"rel_stage": 1.302,
+"rel_loo": 1.264,
+"loo_se": 0.133,
+"loo_n": 8
+},
+"mod|ShitoAlisa|YouAreWeakEma": {
+"rel_a1": 1.039,
+"rel_a2": 0.895,
+"rel_a3": 0.889,
+"stage_w": [
+0.58,
+0.34,
+0.08
+],
+"rel_stage": 0.978
+},
+"original|Silent|Abrasive": {
+"rel_a1": 1.078,
+"rel_a2": 1.094,
+"rel_a3": 1.131,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.082
+},
+"original|Silent|Acrobatics": {
+"rel_a1": 0.559,
+"rel_a2": 0.559,
+"rel_a3": 0.58,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.559
+},
+"original|Silent|Backflip": {
+"rel_a1": 0.906,
+"rel_a2": 0.919,
+"rel_a3": 0.943,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.909
+},
+"original|Silent|BladeOfInk": {
+"rel_a1": 1.016,
+"rel_a2": 1.031,
+"rel_a3": 1.068,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.019
+},
+"original|Silent|BouncingFlask": {
+"rel_a1": 0.933,
+"rel_a2": 0.942,
+"rel_a3": 0.963,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.935
+},
+"original|Silent|CloakAndDagger": {
+"rel_a1": 1.102,
+"rel_a2": 1.119,
+"rel_a3": 1.144,
+"stage_w": [
+0.87,
+0.13,
+0.0
+],
+"rel_stage": 1.104
+},
+"original|Silent|DaggerThrow": {
+"rel_a1": 1.112,
+"rel_a2": 1.13,
+"rel_a3": 1.154,
+"stage_w": [
+0.95,
+0.05,
+0.0
+],
+"rel_stage": 1.113
+},
+"original|Silent|DodgeAndRoll": {
+"rel_a1": 0.929,
+"rel_a2": 0.942,
+"rel_a3": 0.966,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.932
+},
+"original|Silent|Envenom": {
+"rel_a1": 1.241,
+"rel_a2": 1.262,
+"rel_a3": 1.299,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.246
+},
+"original|Silent|Expose": {
+"rel_a1": 1.015,
+"rel_a2": 1.026,
+"rel_a3": 1.047,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.018
+},
+"original|Silent|Flechettes": {
+"rel_a1": 0.913,
+"rel_a2": 0.921,
+"rel_a3": 0.942,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.915
+},
+"original|Silent|HiddenDaggers": {
+"rel_a1": 0.673,
+"rel_a2": 0.675,
+"rel_a3": 0.696,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.673
+},
+"original|Silent|KnifeTrap": {
+"rel_a1": 0.631,
+"rel_a2": 0.636,
+"rel_a3": 0.673,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.632
+},
+"original|Silent|Malaise": {
+"rel_a1": 1.025,
+"rel_a2": 1.04,
+"rel_a3": 1.077,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.028
+},
+"original|Silent|Mirage": {
+"rel_a1": 0.749,
+"rel_a2": 0.754,
+"rel_a3": 0.775,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.75
+},
+"original|Silent|NoxiousFumes": {
+"rel_a1": 2.146,
+"rel_a2": 2.185,
+"rel_a3": 2.205,
+"stage_w": [
+0.71,
+0.29,
+0.0
+],
+"rel_stage": 2.157
+},
+"original|Silent|PhantomBlades": {
+"rel_a1": 0.707,
+"rel_a2": 0.71,
+"rel_a3": 0.731,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.708
+},
+"original|Silent|PiercingWail": {
+"rel_a1": 1.023,
+"rel_a2": 1.038,
+"rel_a3": 1.062,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.026
+},
+"original|Silent|Pounce": {
+"rel_a1": 1.071,
+"rel_a2": 1.083,
+"rel_a3": 1.104,
+"stage_w": [
+0.78,
+0.22,
+0.0
+],
+"rel_stage": 1.074
+},
+"original|Silent|SerpentForm": {
+"rel_a1": 1.829,
+"rel_a2": 1.863,
+"rel_a3": 1.9,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.837
+},
+"original|Silent|Sidestep": {
+"rel_a1": 1.157,
+"rel_a2": 1.172,
+"rel_a3": 1.192,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.16
+},
+"original|Silent|Speedster": {
+"rel_a1": 0.252,
+"rel_a2": 0.245,
+"rel_a3": 0.266,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.25
+},
+"original|Silent|SuckerPunch": {
+"rel_a1": 1.233,
+"rel_a2": 1.253,
+"rel_a3": 1.277,
+"stage_w": [
+0.82,
+0.18,
+0.0
+],
+"rel_stage": 1.237
+},
+"original|Silent|Tactician": {
+"rel_a1": 0.813,
+"rel_a2": 0.819,
+"rel_a3": 0.84,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.814
+},
+"original|Silent|Tracking": {
+"rel_a1": 0.396,
+"rel_a2": 0.396,
+"rel_a3": 0.433,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.396
+},
+"original|Silent|Accelerant": {
+"rel_a1": 0.672,
+"rel_a2": 0.674,
+"rel_a3": 0.695,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.672
+},
+"original|Silent|Adrenaline": {
+"rel_a1": 1.144,
+"rel_a2": 1.162,
+"rel_a3": 1.199,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.148
+},
+"original|Silent|Anticipate": {
+"rel_a1": 0.954,
+"rel_a2": 0.968,
+"rel_a3": 0.992,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.957
+},
+"original|Silent|Backstab": {
+"rel_a1": 1.285,
+"rel_a2": 1.302,
+"rel_a3": 1.323,
+"stage_w": [
+0.85,
+0.15,
+0.0
+],
+"rel_stage": 1.288
+},
+"original|Silent|Blur": {
+"rel_a1": 0.898,
+"rel_a2": 0.906,
+"rel_a3": 0.927,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.9
+},
+"original|Silent|BubbleBubble": {
+"rel_a1": 1.261,
+"rel_a2": 1.278,
+"rel_a3": 1.299,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.265
+},
+"original|Silent|Burst": {
+"rel_a1": 0.778,
+"rel_a2": 0.787,
+"rel_a3": 0.824,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.78
+},
+"original|Silent|Dash": {
+"rel_a1": 1.212,
+"rel_a2": 1.228,
+"rel_a3": 1.248,
+"stage_w": [
+0.58,
+0.42,
+0.0
+],
+"rel_stage": 1.219
+},
+"original|Silent|Deflect": {
+"rel_a1": 1.052,
+"rel_a2": 1.068,
+"rel_a3": 1.092,
+"stage_w": [
+0.93,
+0.07,
+0.0
+],
+"rel_stage": 1.053
+},
+"original|Silent|EchoingSlash": {
+"rel_a1": 1.456,
+"rel_a2": 1.478,
+"rel_a3": 1.498,
+"stage_w": [
+0.86,
+0.14,
+0.0
+],
+"rel_stage": 1.459
+},
+"original|Silent|EscapePlan": {
+"rel_a1": 0.962,
+"rel_a2": 0.972,
+"rel_a3": 0.992,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.964
+},
+"original|Silent|FanOfKnives": {
+"rel_a1": 1.032,
+"rel_a2": 1.048,
+"rel_a3": 1.084,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.036
+},
+"original|Silent|FlickFlack": {
+"rel_a1": 0.884,
+"rel_a2": 0.896,
+"rel_a3": 0.92,
+"stage_w": [
+0.86,
+0.14,
+0.0
+],
+"rel_stage": 0.886
+},
+"original|Silent|GrandFinale": {
+"rel_a1": 0.632,
+"rel_a2": 0.638,
+"rel_a3": 0.674,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.633
+},
+"original|Silent|HandTrick": {
+"rel_a1": 0.87,
+"rel_a2": 0.877,
+"rel_a3": 0.898,
+"stage_w": [
+0.81,
+0.19,
+0.0
+],
+"rel_stage": 0.871
+},
+"original|Silent|InfiniteBlades": {
+"rel_a1": 1.328,
+"rel_a2": 1.347,
+"rel_a3": 1.367,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.332
+},
+"original|Silent|LeadingStrike": {
+"rel_a1": 0.905,
+"rel_a2": 0.918,
+"rel_a3": 0.942,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.908
+},
+"original|Silent|MasterPlanner": {
+"rel_a1": 0.167,
+"rel_a2": 0.162,
+"rel_a3": 0.199,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.166
+},
+"original|Silent|Murder": {
+"rel_a1": 0.682,
+"rel_a2": 0.689,
+"rel_a3": 0.726,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.684
+},
+"original|Silent|Pinpoint": {
+"rel_a1": 1.107,
+"rel_a2": 1.12,
+"rel_a3": 1.14,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.11
+},
+"original|Silent|PreciseCut": {
+"rel_a1": 1.25,
+"rel_a2": 1.267,
+"rel_a3": 1.287,
+"stage_w": [
+0.67,
+0.33,
+0.0
+],
+"rel_stage": 1.256
+},
+"original|Silent|Prepared": {
+"rel_a1": 0.77,
+"rel_a2": 0.779,
+"rel_a3": 0.803,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.772
+},
+"original|Silent|Reflex": {
+"rel_a1": 0.951,
+"rel_a2": 0.961,
+"rel_a3": 0.981,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.953
+},
+"original|Silent|Shadowmeld": {
+"rel_a1": 0.868,
+"rel_a2": 0.88,
+"rel_a3": 0.916,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.871
+},
+"original|Silent|Slice": {
+"rel_a1": 1.212,
+"rel_a2": 1.231,
+"rel_a3": 1.255,
+"stage_w": [
+0.75,
+0.25,
+0.0
+],
+"rel_stage": 1.217
+},
+"original|Silent|StormOfSteel": {
+"rel_a1": 0.627,
+"rel_a2": 0.633,
+"rel_a3": 0.67,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.628
+},
+"original|Silent|TheHunt": {
+"rel_a1": 0.916,
+"rel_a2": 0.929,
+"rel_a3": 0.966,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.919
+},
+"original|Silent|Untouchable": {
+"rel_a1": 0.803,
+"rel_a2": 0.813,
+"rel_a3": 0.837,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.805
+},
+"original|Silent|Accuracy": {
+"rel_a1": 0.689,
+"rel_a2": 0.692,
+"rel_a3": 0.713,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.69
+},
+"original|Silent|Afterimage": {
+"rel_a1": 1.481,
+"rel_a2": 1.508,
+"rel_a3": 1.544,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.487
+},
+"original|Silent|Assassinate": {
+"rel_a1": 1.364,
+"rel_a2": 1.387,
+"rel_a3": 1.424,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.369
+},
+"original|Silent|BladeDance": {
+"rel_a1": 1.013,
+"rel_a2": 1.028,
+"rel_a3": 1.052,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.016
+},
+"original|Silent|BulletTime": {
+"rel_a1": 0.721,
+"rel_a2": 0.729,
+"rel_a3": 0.766,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.723
+},
+"original|Silent|CalculatedGamble": {
+"rel_a1": 0.751,
+"rel_a2": 0.756,
+"rel_a3": 0.777,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.752
+},
+"original|Silent|CorrosiveWave": {
+"rel_a1": 0.717,
+"rel_a2": 0.725,
+"rel_a3": 0.762,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.719
+},
+"original|Silent|DaggerSpray": {
+"rel_a1": 0.966,
+"rel_a2": 0.98,
+"rel_a3": 1.004,
+"stage_w": [
+0.79,
+0.21,
+0.0
+],
+"rel_stage": 0.969
+},
+"original|Silent|DeadlyPoison": {
+"rel_a1": 1.392,
+"rel_a2": 1.417,
+"rel_a3": 1.441,
+"stage_w": [
+0.9,
+0.1,
+0.0
+],
+"rel_stage": 1.394
+},
+"original|Silent|Expertise": {
+"rel_a1": 0.759,
+"rel_a2": 0.764,
+"rel_a3": 0.784,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.76
+},
+"original|Silent|Finisher": {
+"rel_a1": 0.713,
+"rel_a2": 0.717,
+"rel_a3": 0.738,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.714
+},
+"original|Silent|Footwork": {
+"rel_a1": 1.368,
+"rel_a2": 1.388,
+"rel_a3": 1.408,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.373
+},
+"original|Silent|Haze": {
+"rel_a1": 0.976,
+"rel_a2": 0.986,
+"rel_a3": 1.007,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.978
+},
+"original|Silent|LegSweep": {
+"rel_a1": 1.08,
+"rel_a2": 1.093,
+"rel_a3": 1.113,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.083
+},
+"original|Silent|MementoMori": {
+"rel_a1": 1.034,
+"rel_a2": 1.045,
+"rel_a3": 1.066,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.037
+},
+"original|Silent|Nightmare": {
+"rel_a1": 0.714,
+"rel_a2": 0.722,
+"rel_a3": 0.759,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.716
+},
+"original|Silent|Outbreak": {
+"rel_a1": 0.994,
+"rel_a2": 1.009,
+"rel_a3": 1.046,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.997
+},
+"original|Silent|PoisonedStab": {
+"rel_a1": 1.318,
+"rel_a2": 1.34,
+"rel_a3": 1.364,
+"stage_w": [
+0.75,
+0.25,
+0.0
+],
+"rel_stage": 1.324
+},
+"original|Silent|Predator": {
+"rel_a1": 1.04,
+"rel_a2": 1.056,
+"rel_a3": 1.08,
+"stage_w": [
+0.85,
+0.15,
+0.0
+],
+"rel_stage": 1.042
+},
+"original|Silent|Ricochet": {
+"rel_a1": 0.951,
+"rel_a2": 0.964,
+"rel_a3": 0.989,
+"stage_w": [
+0.87,
+0.13,
+0.0
+],
+"rel_stage": 0.953
+},
+"original|Silent|ShadowStep": {
+"rel_a1": -0.097,
+"rel_a2": -0.109,
+"rel_a3": -0.072,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": -0.1
+},
+"original|Silent|Skewer": {
+"rel_a1": 1.108,
+"rel_a2": 1.121,
+"rel_a3": 1.141,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.111
+},
+"original|Silent|Snakebite": {
+"rel_a1": 1.327,
+"rel_a2": 1.349,
+"rel_a3": 1.373,
+"stage_w": [
+0.71,
+0.29,
+0.0
+],
+"rel_stage": 1.333
+},
+"original|Silent|Strangle": {
+"rel_a1": 1.17,
+"rel_a2": 1.185,
+"rel_a3": 1.205,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.173
+},
+"original|Silent|Suppress": {
+"rel_a1": 2.328,
+"rel_a2": 2.37,
+"rel_a3": 2.399,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 2.338
+},
+"original|Silent|ToolsOfTheTrade": {
+"rel_a1": 1.05,
+"rel_a2": 1.065,
+"rel_a3": 1.102,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 1.053
+},
+"original|Silent|UpMySleeve": {
+"rel_a1": 0.907,
+"rel_a2": 0.916,
+"rel_a3": 0.936,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.909
+},
+"original|Silent|WellLaidPlans": {
+"rel_a1": 0.929,
+"rel_a2": 0.942,
+"rel_a3": 0.978,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.932
+},
+"original|Silent|WraithForm": {
+"rel_a1": 0.011,
+"rel_a2": -0.004,
+"rel_a3": 0.027,
+"stage_w": [
+0.77,
+0.23,
+0.0
+],
+"rel_stage": 0.008
+},
+"mod|TachibanaSherry|Achuba": {
+"rel_a1": 0.985,
+"rel_a2": 0.931,
+"rel_a3": 1.028,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 0.976
+},
+"mod|TachibanaSherry|BigInvestigation": {
+"rel_a1": 0.938,
+"rel_a2": 0.978,
+"rel_a3": 0.952,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 0.961
+},
+"mod|TachibanaSherry|BurnTheHouseDown": {
+"rel_a1": 0.925,
+"rel_a2": 0.795,
+"rel_a3": 0.945,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 0.873
+},
+"mod|TachibanaSherry|DateTime": {
+"rel_a1": 0.975,
+"rel_a2": 0.829,
+"rel_a3": 1.055,
+"stage_w": [
+0.38,
+0.51,
+0.1
+],
+"rel_stage": 0.908
+},
+"mod|TachibanaSherry|FryFryFry": {
+"rel_a1": 0.992,
+"rel_a2": 1.05,
+"rel_a3": 1.128,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 1.068
+},
+"mod|TachibanaSherry|GiveItATry": {
+"rel_a1": 1.386,
+"rel_a2": 1.653,
+"rel_a3": 2.082,
+"stage_w": [
+0.09,
+0.49,
+0.42
+],
+"rel_stage": 1.811,
+"rel_loo": 0.597,
+"loo_se": 0.142,
+"loo_n": 13
+},
+"mod|TachibanaSherry|Ignite": {
+"rel_a1": 1.241,
+"rel_a2": 1.087,
+"rel_a3": 1.227,
+"stage_w": [
+0.18,
+0.5,
+0.33
+],
+"rel_stage": 1.16,
+"rel_loo": 0.958,
+"loo_se": 0.09,
+"loo_n": 11
+},
+"mod|TachibanaSherry|KyuMiraclePartners": {
+"rel_a1": 1.163,
+"rel_a2": 0.962,
+"rel_a3": 1.057,
+"stage_w": [
+0.23,
+0.42,
+0.35
+],
+"rel_stage": 1.042
+},
+"mod|TachibanaSherry|QuickWit": {
+"rel_a1": 1.305,
+"rel_a2": 1.549,
+"rel_a3": 1.162,
+"stage_w": [
+0.13,
+0.54,
+0.34
+],
+"rel_stage": 1.388,
+"rel_loo": 1.593,
+"loo_se": 0.116,
+"loo_n": 4
+},
+"mod|TachibanaSherry|SanFindsClue": {
+"rel_a1": 0.984,
+"rel_a2": 1.141,
+"rel_a3": 1.092,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 1.095
+},
+"mod|TachibanaSherry|SixSeven": {
+"rel_a1": 1.135,
+"rel_a2": 1.458,
+"rel_a3": 1.228,
+"stage_w": [
+0.15,
+0.45,
+0.4
+],
+"rel_stage": 1.318,
+"rel_loo": 1.034,
+"loo_se": 0.101,
+"loo_n": 18
+},
+"mod|TachibanaSherry|SuperPunch": {
+"rel_a1": 1.587,
+"rel_a2": 1.434,
+"rel_a3": 1.188,
+"stage_w": [
+0.08,
+0.51,
+0.42
+],
+"rel_stage": 1.343,
+"rel_loo": 0.211,
+"loo_se": 0.132,
+"loo_n": 18
+},
+"mod|TachibanaSherry|TruthIsOnlyOne": {
+"rel_a1": 1.115,
+"rel_a2": 1.328,
+"rel_a3": 1.18,
+"stage_w": [
+0.18,
+0.41,
+0.41
+],
+"rel_stage": 1.23,
+"rel_loo": 0.907,
+"loo_se": 0.116,
+"loo_n": 15
+},
+"mod|TachibanaSherry|Crossbow": {
+"rel_a1": 1.164,
+"rel_a2": 1.112,
+"rel_a3": 1.114,
+"stage_w": [
+0.15,
+0.48,
+0.37
+],
+"rel_stage": 1.121,
+"rel_loo": 0.933,
+"loo_se": 0.108,
+"loo_n": 6
+},
+"mod|TachibanaSherry|DontRush": {
+"rel_a1": 1.067,
+"rel_a2": 0.964,
+"rel_a3": 1.159,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 1.054
+},
+"mod|TachibanaSherry|GoodMorningSherry": {
+"rel_a1": 1.118,
+"rel_a2": 0.919,
+"rel_a3": 0.974,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 0.974
+},
+"mod|TachibanaSherry|HangingKill": {
+"rel_a1": 1.183,
+"rel_a2": 1.011,
+"rel_a3": 1.011,
+"stage_w": [
+0.07,
+0.54,
+0.39
+],
+"rel_stage": 1.024,
+"rel_loo": 1.142,
+"loo_se": 0.142,
+"loo_n": 5
+},
+"mod|TachibanaSherry|LittleFairy": {
+"rel_a1": 0.659,
+"rel_a2": 0.772,
+"rel_a3": 0.915,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 0.805
+},
+"mod|TachibanaSherry|SearchAnalyzeSolve": {
+"rel_a1": 0.628,
+"rel_a2": 0.957,
+"rel_a3": 0.962,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 0.901
+},
+"mod|TachibanaSherry|Surrender": {
+"rel_a1": 0.548,
+"rel_a2": 0.991,
+"rel_a3": 1.035,
+"stage_w": [
+0.25,
+0.51,
+0.24
+],
+"rel_stage": 0.889,
+"rel_loo": 0.88,
+"loo_se": 0.109,
+"loo_n": 3
+},
+"mod|TachibanaSherry|UnsteadyLegs": {
+"rel_a1": 1.095,
+"rel_a2": 1.405,
+"rel_a3": 1.179,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 1.267
+},
+"mod|TachibanaSherry|WhatDoYouMean": {
+"rel_a1": 0.997,
+"rel_a2": 1.166,
+"rel_a3": 1.096,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 1.11
+},
+"mod|TachibanaSherry|YouAreThis": {
+"rel_a1": 1.321,
+"rel_a2": 1.421,
+"rel_a3": 1.147,
+"stage_w": [
+0.22,
+0.46,
+0.32
+],
+"rel_stage": 1.312,
+"rel_loo": 1.624,
+"loo_se": 0.164,
+"loo_n": 4
+},
+"mod|TachibanaSherry|BerserkerSoul": {
+"rel_a1": 0.881,
+"rel_a2": 0.818,
+"rel_a3": 0.88,
+"stage_w": [
+0.0,
+0.53,
+0.47
+],
+"rel_stage": 0.847
+},
+"mod|TachibanaSherry|Cotton": {
+"rel_a1": 1.064,
+"rel_a2": 1.154,
+"rel_a3": 1.28,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 1.184
+},
+"mod|TachibanaSherry|DirtyEhe": {
+"rel_a1": 0.793,
+"rel_a2": 0.679,
+"rel_a3": 0.916,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 0.786
+},
+"mod|TachibanaSherry|DoublePunch": {
+"rel_a1": 1.247,
+"rel_a2": 1.203,
+"rel_a3": 1.071,
+"stage_w": [
+0.05,
+0.5,
+0.45
+],
+"rel_stage": 1.146,
+"rel_loo": 1.267,
+"loo_se": 0.106,
+"loo_n": 16
+},
+"mod|TachibanaSherry|HorsebackRiding": {
+"rel_a1": 0.801,
+"rel_a2": 1.099,
+"rel_a3": 0.971,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 0.999
+},
+"mod|TachibanaSherry|IceCube": {
+"rel_a1": 1.005,
+"rel_a2": 1.154,
+"rel_a3": 1.209,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 1.148
+},
+"mod|TachibanaSherry|MasterKey": {
+"rel_a1": 1.076,
+"rel_a2": 1.173,
+"rel_a3": 1.077,
+"stage_w": [
+0.31,
+0.41,
+0.28
+],
+"rel_stage": 1.116,
+"rel_loo": 0.853,
+"loo_se": 0.085,
+"loo_n": 19
+},
+"mod|TachibanaSherry|PrisonBreak": {
+"rel_a1": 0.974,
+"rel_a2": 1.134,
+"rel_a3": 0.793,
+"stage_w": [
+0.1,
+0.45,
+0.44
+],
+"rel_stage": 0.967,
+"rel_loo": 0.825,
+"loo_se": 0.092,
+"loo_n": 5
+},
+"mod|TachibanaSherry|RokuBraveFace": {
+"rel_a1": 0.884,
+"rel_a2": 1.024,
+"rel_a3": 1.058,
+"stage_w": [
+0.18,
+0.46,
+0.37
+],
+"rel_stage": 1.012
+},
+"mod|TachibanaSherry|TrustingLeap": {
+"rel_a1": 0.901,
+"rel_a2": 1.018,
+"rel_a3": 1.168,
+"stage_w": [
+0.0,
+0.33,
+0.67
+],
+"rel_stage": 1.119,
+"rel_loo": 0.796,
+"loo_se": 0.09,
+"loo_n": 3
+},
+"mod|TonoHanna|AngelsDice": {
+"rel_a1": 1.06,
+"rel_a2": 1.22,
+"rel_a3": 1.167,
+"stage_w": [
+0.42,
+0.41,
+0.17
+],
+"rel_stage": 1.144,
+"rel_loo": 1.115,
+"loo_se": 0.117,
+"loo_n": 16
+},
+"mod|TonoHanna|DevilsDice": {
+"rel_a1": 1.157,
+"rel_a2": 1.196,
+"rel_a3": 1.144,
+"stage_w": [
+0.36,
+0.49,
+0.15
+],
+"rel_stage": 1.174,
+"rel_loo": 1.083,
+"loo_se": 0.208,
+"loo_n": 12
+},
+"mod|TonoHanna|EnergyInFridge": {
+"rel_a1": 0.415,
+"rel_a2": 0.896,
+"rel_a3": 0.856,
+"stage_w": [
+0.46,
+0.42,
+0.12
+],
+"rel_stage": 0.671
+},
+"mod|TonoHanna|GiveHannaABeer": {
+"rel_a1": 0.907,
+"rel_a2": 0.797,
+"rel_a3": 0.741,
+"stage_w": [
+0.53,
+0.47,
+0.0
+],
+"rel_stage": 0.856,
+"rel_loo": 1.074,
+"loo_se": 0.073,
+"loo_n": 8
+},
+"mod|TonoHanna|HiroPuppet": {
+"rel_a1": 1.573,
+"rel_a2": 1.278,
+"rel_a3": 1.226,
+"stage_w": [
+0.5,
+0.39,
+0.1
+],
+"rel_stage": 1.421,
+"rel_loo": 1.095,
+"loo_se": 0.109,
+"loo_n": 32
+},
+"mod|TonoHanna|IceStrike": {
+"rel_a1": 0.881,
+"rel_a2": 0.893,
+"rel_a3": 0.853,
+"stage_w": [
+0.46,
+0.42,
+0.12
+],
+"rel_stage": 0.883,
+"rel_loo": 0.832,
+"loo_se": 0.37,
+"loo_n": 4
+},
+"mod|TonoHanna|LeiaPuppet": {
+"rel_a1": 0.989,
+"rel_a2": 1.297,
+"rel_a3": 1.241,
+"stage_w": [
+0.49,
+0.33,
+0.18
+],
+"rel_stage": 1.136,
+"rel_loo": 0.632,
+"loo_se": 0.138,
+"loo_n": 16
+},
+"mod|TonoHanna|MealWithReward": {
+"rel_a1": 1.168,
+"rel_a2": 1.329,
+"rel_a3": 1.272,
+"stage_w": [
+0.46,
+0.42,
+0.12
+],
+"rel_stage": 1.248,
+"rel_loo": 0.852,
+"loo_se": 0.252,
+"loo_n": 4
+},
+"mod|TonoHanna|NanokaPuppet": {
+"rel_a1": 0.893,
+"rel_a2": 1.188,
+"rel_a3": 1.135,
+"stage_w": [
+0.49,
+0.39,
+0.12
+],
+"rel_stage": 1.037,
+"rel_loo": 0.969,
+"loo_se": 0.134,
+"loo_n": 24
+},
+"mod|TonoHanna|RiskDice": {
+"rel_a1": 0.814,
+"rel_a2": 1.079,
+"rel_a3": 1.023,
+"stage_w": [
+0.46,
+0.42,
+0.12
+],
+"rel_stage": 0.951
+},
+"mod|TonoHanna|SlipFall": {
+"rel_a1": 0.979,
+"rel_a2": 1.02,
+"rel_a3": 0.968,
+"stage_w": [
+0.55,
+0.42,
+0.03
+],
+"rel_stage": 0.996,
+"rel_loo": 0.97,
+"loo_se": 0.123,
+"loo_n": 20
+},
+"mod|TonoHanna|ToughItOut": {
+"rel_a1": 0.969,
+"rel_a2": 1.151,
+"rel_a3": 1.095,
+"stage_w": [
+0.3,
+0.43,
+0.26
+],
+"rel_stage": 1.081,
+"rel_loo": 0.884,
+"loo_se": 0.122,
+"loo_n": 12
+},
+"mod|TonoHanna|WaterWalk": {
+"rel_a1": 1.166,
+"rel_a2": 1.459,
+"rel_a3": 1.403,
+"stage_w": [
+0.46,
+0.42,
+0.12
+],
+"rel_stage": 1.318
+},
+"mod|TonoHanna|AlisaPuppet": {
+"rel_a1": 2.272,
+"rel_a2": 1.327,
+"rel_a3": 1.271,
+"stage_w": [
+0.51,
+0.46,
+0.03
+],
+"rel_stage": 1.805,
+"rel_loo": 1.321,
+"loo_se": 0.159,
+"loo_n": 20
+},
+"mod|TonoHanna|AscensionElevator": {
+"rel_a1": 0.848,
+"rel_a2": 0.841,
+"rel_a3": 0.788,
+"stage_w": [
+0.65,
+0.35,
+0.0
+],
+"rel_stage": 0.846,
+"rel_loo": 0.887,
+"loo_se": 0.336,
+"loo_n": 4
+},
+"mod|TonoHanna|CocoPuppet": {
+"rel_a1": 1.071,
+"rel_a2": 1.42,
+"rel_a3": 1.364,
+"stage_w": [
+0.55,
+0.39,
+0.06
+],
+"rel_stage": 1.225,
+"rel_loo": 1.667,
+"loo_se": 0.176,
+"loo_n": 12
+},
+"mod|TonoHanna|EmaPuppet": {
+"rel_a1": 2.035,
+"rel_a2": 1.686,
+"rel_a3": 1.646,
+"stage_w": [
+0.35,
+0.47,
+0.19
+],
+"rel_stage": 1.799,
+"rel_loo": 2.005,
+"loo_se": 0.157,
+"loo_n": 16
+},
+"mod|TonoHanna|FingerSupportLine": {
+"rel_a1": 1.146,
+"rel_a2": 1.101,
+"rel_a3": 1.044,
+"stage_w": [
+0.7,
+0.3,
+0.0
+],
+"rel_stage": 1.133,
+"rel_loo": 0.919,
+"loo_se": 0.298,
+"loo_n": 4
+},
+"mod|TonoHanna|GoodnightYoungLady": {
+"rel_a1": 0.43,
+"rel_a2": 0.797,
+"rel_a3": 0.757,
+"stage_w": [
+0.46,
+0.42,
+0.12
+],
+"rel_stage": 0.624
+},
+"mod|TonoHanna|HannaPuppet": {
+"rel_a1": 1.253,
+"rel_a2": 1.509,
+"rel_a3": 1.468,
+"stage_w": [
+0.38,
+0.5,
+0.12
+],
+"rel_stage": 1.407,
+"rel_loo": 1.512,
+"loo_se": 0.116,
+"loo_n": 16
+},
+"mod|TonoHanna|LittleMatchGirl": {
+"rel_a1": 1.252,
+"rel_a2": 1.06,
+"rel_a3": 1.004,
+"stage_w": [
+0.37,
+0.43,
+0.21
+],
+"rel_stage": 1.119,
+"rel_loo": 0.95,
+"loo_se": 0.146,
+"loo_n": 16
+},
+"mod|TonoHanna|MeruruPuppet": {
+"rel_a1": 0.888,
+"rel_a2": 0.908,
+"rel_a3": 0.868,
+"stage_w": [
+0.41,
+0.29,
+0.31
+],
+"rel_stage": 0.888,
+"rel_loo": 1.093,
+"loo_se": 0.204,
+"loo_n": 8
+},
+"mod|TonoHanna|NoahPuppet": {
+"rel_a1": 1.458,
+"rel_a2": 1.186,
+"rel_a3": 1.133,
+"stage_w": [
+0.5,
+0.4,
+0.1
+],
+"rel_stage": 1.316,
+"rel_loo": 0.862,
+"loo_se": 0.094,
+"loo_n": 32
+},
+"mod|TonoHanna|Sewing": {
+"rel_a1": 1.131,
+"rel_a2": 1.19,
+"rel_a3": 1.137,
+"stage_w": [
+0.53,
+0.36,
+0.11
+],
+"rel_stage": 1.153,
+"rel_loo": 1.084,
+"loo_se": 0.175,
+"loo_n": 4
+},
+"mod|TonoHanna|SkyIsland": {
+"rel_a1": 0.416,
+"rel_a2": 0.791,
+"rel_a3": 0.744,
+"stage_w": [
+0.08,
+0.64,
+0.28
+],
+"rel_stage": 0.749,
+"rel_loo": 0.459,
+"loo_se": 0.15,
+"loo_n": 12
+},
+"mod|TonoHanna|SteelBallRun": {
+"rel_a1": 2.057,
+"rel_a2": 1.283,
+"rel_a3": 1.243,
+"stage_w": [
+0.46,
+0.42,
+0.12
+],
+"rel_stage": 1.633
+},
+"mod|TonoHanna|WitchIslandCanFly": {
+"rel_a1": 1.446,
+"rel_a2": 1.232,
+"rel_a3": 1.179,
+"stage_w": [
+0.53,
+0.42,
+0.06
+],
+"rel_stage": 1.342,
+"rel_loo": 1.084,
+"loo_se": 0.137,
+"loo_n": 12
+},
+"mod|TonoHanna|AnAnPuppet": {
+"rel_a1": 1.294,
+"rel_a2": 1.197,
+"rel_a3": 1.144,
+"stage_w": [
+0.36,
+0.46,
+0.18
+],
+"rel_stage": 1.223,
+"rel_loo": 1.228,
+"loo_se": 0.125,
+"loo_n": 28
+},
+"mod|TonoHanna|DreamsInjuredWings": {
+"rel_a1": 1.846,
+"rel_a2": 1.664,
+"rel_a3": 1.612,
+"stage_w": [
+0.29,
+0.51,
+0.2
+],
+"rel_stage": 1.706,
+"rel_loo": 1.581,
+"loo_se": 0.179,
+"loo_n": 16
+},
+"mod|TonoHanna|EmergencySuture": {
+"rel_a1": 0.805,
+"rel_a2": 1.048,
+"rel_a3": 1.008,
+"stage_w": [
+0.46,
+0.42,
+0.12
+],
+"rel_stage": 0.932
+},
+"mod|TonoHanna|HighSense": {
+"rel_a1": 0.649,
+"rel_a2": 1.051,
+"rel_a3": 1.011,
+"stage_w": [
+0.46,
+0.42,
+0.12
+],
+"rel_stage": 0.862,
+"rel_loo": 0.799,
+"loo_se": 0.108,
+"loo_n": 4
+},
+"mod|TonoHanna|MargoPuppet": {
+"rel_a1": 1.333,
+"rel_a2": 1.577,
+"rel_a3": 1.521,
+"stage_w": [
+0.21,
+0.51,
+0.28
+],
+"rel_stage": 1.51,
+"rel_loo": 1.309,
+"loo_se": 0.169,
+"loo_n": 12
+},
+"mod|TonoHanna|MiriaPuppet": {
+"rel_a1": 1.248,
+"rel_a2": 0.765,
+"rel_a3": 0.709,
+"stage_w": [
+0.51,
+0.37,
+0.12
+],
+"rel_stage": 1.004,
+"rel_loo": 1.262,
+"loo_se": 0.176,
+"loo_n": 12
+},
+"mod|TonoHanna|RefuseMajo": {
+"rel_a1": 0.629,
+"rel_a2": 0.858,
+"rel_a3": 0.818,
+"stage_w": [
+0.46,
+0.42,
+0.12
+],
+"rel_stage": 0.748
+},
+"mod|TonoHanna|SherryPuppet": {
+"rel_a1": 0.732,
+"rel_a2": 1.222,
+"rel_a3": 1.182,
+"stage_w": [
+0.38,
+0.53,
+0.09
+],
+"rel_stage": 1.033,
+"rel_loo": 1.232,
+"loo_se": 0.157,
+"loo_n": 20
+},
+"mod|Common|Boulders": {
+"rel_a1": 1.106,
+"rel_a2": 0.991,
+"rel_a3": 0.982,
+"stage_w": [
+0.44,
+0.35,
+0.21
+],
+"rel_stage": 1.05,
+"rel_loo": 0.927,
+"loo_se": 0.038,
+"loo_n": 227
+},
+"mod|Common|Bullseye": {
+"rel_a1": 1.13,
+"rel_a2": 1.052,
+"rel_a3": 0.996,
+"stage_w": [
+0.45,
+0.36,
+0.19
+],
+"rel_stage": 1.078,
+"rel_loo": 0.977,
+"loo_se": 0.03,
+"loo_n": 258
+},
+"mod|Common|ConcentratedFire": {
+"rel_a1": 0.992,
+"rel_a2": 0.971,
+"rel_a3": 0.92,
+"stage_w": [
+0.36,
+0.42,
+0.22
+],
+"rel_stage": 0.977,
+"rel_loo": 0.871,
+"loo_se": 0.109,
+"loo_n": 19
+},
+"mod|Common|CulpritVerdict": {
+"rel_a1": 0.949,
+"rel_a2": 0.951,
+"rel_a3": 0.879,
+"stage_w": [
+0.35,
+0.39,
+0.26
+],
+"rel_stage": 0.937,
+"rel_loo": 1.038,
+"loo_se": 0.115,
+"loo_n": 18
+},
+"mod|Common|ForgeSpear": {
+"rel_a1": 1.002,
+"rel_a2": 0.801,
+"rel_a3": 0.823,
+"stage_w": [
+0.36,
+0.4,
+0.24
+],
+"rel_stage": 0.894,
+"rel_loo": 0.656,
+"loo_se": 0.086,
+"loo_n": 23
+},
+"mod|Common|HouseKeeping": {
+"rel_a1": 0.639,
+"rel_a2": 0.805,
+"rel_a3": 0.859,
+"stage_w": [
+0.31,
+0.38,
+0.31
+],
+"rel_stage": 0.77,
+"rel_loo": 0.82,
+"loo_se": 0.16,
+"loo_n": 10
+},
+"mod|Common|Immolation": {
+"rel_a1": 1.92,
+"rel_a2": 1.355,
+"rel_a3": 1.273,
+"stage_w": [
+0.18,
+0.49,
+0.33
+],
+"rel_stage": 1.397,
+"rel_loo": 1.373,
+"loo_se": 0.061,
+"loo_n": 100
+},
+"mod|Common|OpeningStatement": {
+"rel_a1": 1.097,
+"rel_a2": 1.141,
+"rel_a3": 1.064,
+"stage_w": [
+0.35,
+0.39,
+0.26
+],
+"rel_stage": 1.1,
+"rel_loo": 1.107,
+"loo_se": 0.06,
+"loo_n": 132
+},
+"mod|Common|PiercingDeathSpear": {
+"rel_a1": 1.202,
+"rel_a2": 1.144,
+"rel_a3": 1.111,
+"stage_w": [
+0.43,
+0.36,
+0.22
+],
+"rel_stage": 1.162,
+"rel_loo": 1.01,
+"loo_se": 0.044,
+"loo_n": 111
+},
+"mod|Common|Suicide": {
+"rel_a1": 0.773,
+"rel_a2": 0.841,
+"rel_a3": 0.874,
+"stage_w": [
+0.35,
+0.38,
+0.27
+],
+"rel_stage": 0.837,
+"rel_loo": 0.867,
+"loo_se": 0.192,
+"loo_n": 8
+},
+"mod|Common|YukiBackflip": {
+"rel_a1": 1.087,
+"rel_a2": 1.139,
+"rel_a3": 1.078,
+"stage_w": [
+0.4,
+0.39,
+0.21
+],
+"rel_stage": 1.091,
+"rel_loo": 0.977,
+"loo_se": 0.041,
+"loo_n": 223
+},
+"mod|Common|Alibi": {
+"rel_a1": 0.772,
+"rel_a2": 0.925,
+"rel_a3": 0.891,
+"stage_w": [
+0.37,
+0.39,
+0.24
+],
+"rel_stage": 0.852,
+"rel_loo": 0.72,
+"loo_se": 0.097,
+"loo_n": 11
+},
+"mod|Common|Counterargument": {
+"rel_a1": 1.127,
+"rel_a2": 1.022,
+"rel_a3": 0.973,
+"stage_w": [
+0.34,
+0.44,
+0.22
+],
+"rel_stage": 1.04,
+"rel_loo": 0.725,
+"loo_se": 0.053,
+"loo_n": 97
+},
+"mod|Common|Dissolve": {
+"rel_a1": 1.012,
+"rel_a2": 1.111,
+"rel_a3": 1.064,
+"stage_w": [
+0.37,
+0.39,
+0.24
+],
+"rel_stage": 1.056,
+"rel_loo": 1.409,
+"loo_se": 0.319,
+"loo_n": 6
+},
+"mod|Common|Electrocution": {
+"rel_a1": 1.033,
+"rel_a2": 0.947,
+"rel_a3": 0.991,
+"stage_w": [
+0.42,
+0.36,
+0.22
+],
+"rel_stage": 1.01,
+"rel_loo": 0.821,
+"loo_se": 0.082,
+"loo_n": 66
+},
+"mod|Common|FortuneTelling": {
+"rel_a1": 0.821,
+"rel_a2": 0.96,
+"rel_a3": 0.91,
+"stage_w": [
+0.38,
+0.39,
+0.23
+],
+"rel_stage": 0.886,
+"rel_loo": 0.859,
+"loo_se": 0.129,
+"loo_n": 4
+},
+"mod|Common|FutureOfPotions": {
+"rel_a1": 1.085,
+"rel_a2": 0.994,
+"rel_a3": 0.953,
+"stage_w": [
+0.41,
+0.36,
+0.23
+],
+"rel_stage": 1.021,
+"rel_loo": 1.046,
+"loo_se": 0.073,
+"loo_n": 62
+},
+"mod|Common|Guillotine": {
+"rel_a1": 0.958,
+"rel_a2": 0.93,
+"rel_a3": 0.951,
+"stage_w": [
+0.44,
+0.36,
+0.2
+],
+"rel_stage": 0.947,
+"rel_loo": 0.887,
+"loo_se": 0.058,
+"loo_n": 107
+},
+"mod|Common|IronMaiden": {
+"rel_a1": 1.155,
+"rel_a2": 1.075,
+"rel_a3": 1.026,
+"stage_w": [
+0.39,
+0.42,
+0.18
+],
+"rel_stage": 1.092,
+"rel_loo": 1.083,
+"loo_se": 0.05,
+"loo_n": 99
+},
+"mod|Common|Prepare": {
+"rel_a1": 0.655,
+"rel_a2": 0.773,
+"rel_a3": 0.842,
+"stage_w": [
+0.34,
+0.39,
+0.27
+],
+"rel_stage": 0.749,
+"rel_loo": 0.624,
+"loo_se": 0.14,
+"loo_n": 14
+},
+"mod|Common|SleepingPill": {
+"rel_a1": 1.009,
+"rel_a2": 1.107,
+"rel_a3": 1.126,
+"stage_w": [
+0.39,
+0.39,
+0.22
+],
+"rel_stage": 1.057,
+"rel_loo": 0.897,
+"loo_se": 0.071,
+"loo_n": 56
+},
+"mod|Common|Wall": {
+"rel_a1": 1.28,
+"rel_a2": 1.112,
+"rel_a3": 1.053,
+"stage_w": [
+0.36,
+0.41,
+0.23
+],
+"rel_stage": 1.172,
+"rel_loo": 1.219,
+"loo_se": 0.07,
+"loo_n": 45
+},
+"mod|Common|WitchLanguageMastery": {
+"rel_a1": 2.008,
+"rel_a2": 1.529,
+"rel_a3": 1.376,
+"stage_w": [
+0.28,
+0.45,
+0.27
+],
+"rel_stage": 1.627,
+"rel_loo": 1.838,
+"loo_se": 0.078,
+"loo_n": 64
+},
+"mod|Common|DeathPendulum": {
+"rel_a1": 0.811,
+"rel_a2": 0.842,
+"rel_a3": 0.876,
+"stage_w": [
+0.44,
+0.36,
+0.2
+],
+"rel_stage": 0.837,
+"rel_loo": 0.832,
+"loo_se": 0.088,
+"loo_n": 54
+},
+"mod|Common|Gallows": {
+"rel_a1": 0.889,
+"rel_a2": 0.806,
+"rel_a3": 0.843,
+"stage_w": [
+0.35,
+0.42,
+0.23
+],
+"rel_stage": 0.857,
+"rel_loo": 0.858,
+"loo_se": 0.124,
+"loo_n": 18
+},
+"mod|Common|GuiltConclusive": {
+"rel_a1": 0.773,
+"rel_a2": 0.849,
+"rel_a3": 0.868,
+"stage_w": [
+0.37,
+0.39,
+0.24
+],
+"rel_stage": 0.832
+},
+"mod|Common|Hotpot": {
+"rel_a1": 1.091,
+"rel_a2": 1.008,
+"rel_a3": 0.988,
+"stage_w": [
+0.47,
+0.34,
+0.18
+],
+"rel_stage": 1.043,
+"rel_loo": 0.914,
+"loo_se": 0.031,
+"loo_n": 270
+},
+"mod|Common|PicnicTime": {
+"rel_a1": 0.817,
+"rel_a2": 0.97,
+"rel_a3": 0.884,
+"stage_w": [
+0.34,
+0.37,
+0.29
+],
+"rel_stage": 0.888,
+"rel_loo": 0.979,
+"loo_se": 0.085,
+"loo_n": 26
+},
+"mod|Common|Prison": {
+"rel_a1": 1.179,
+"rel_a2": 1.127,
+"rel_a3": 1.045,
+"stage_w": [
+0.37,
+0.39,
+0.24
+],
+"rel_stage": 1.135,
+"rel_loo": 1.289,
+"loo_se": 0.118,
+"loo_n": 39
+},
+"mod|Common|WardenCommand": {
+"rel_a1": 1.34,
+"rel_a2": 1.201,
+"rel_a3": 1.21,
+"stage_w": [
+0.37,
+0.39,
+0.24
+],
+"rel_stage": 1.29
+},
+"mod|Common|WorldVanquisher": {
+"rel_a1": 0.918,
+"rel_a2": 1.086,
+"rel_a3": 1.057,
+"stage_w": [
+0.36,
+0.4,
+0.24
+],
+"rel_stage": 1.013,
+"rel_loo": 1.369,
+"loo_se": 0.316,
+"loo_n": 10
+}
+}
+}

@@ -20,3 +20,8 @@ output/*
 !output/mp_card_mates.json
 !output/mp_card_quality_mates.json
 !output/mp_pairs.json
+# raw gauntlet results (~25 MB): merge_dsim.py rebuilds the web scores of ALL characters from these,
+# so they must be shared for anyone else to run card_balance apply without wiping other characters' scores
+!output/dgauntlet_*.csv
+!output/bgauntlet_*.csv
+!output/stage_scores.json
