@@ -298,6 +298,9 @@ sealed class Policy
         ["fop_risk"] = (0, 0, 2),             // FutureOfPotions 5% self-kill without Meruru: play after block, cost 5% of a lost combat
         ["sloth_draw"] = (0, 0, 1),           // Sloth: draw worth 0 when the card slots left <= playable cards in hand
         ["hand_dmg_in"] = (0, 0, 1),          // incoming damage includes unplayable end-of-turn status cards in hand (Wither, Burn, Decay)
+        ["mahou_dynamic"] = (0, 0, 1),        // MemorySharing (Miria) / Brainwash (Anan) read Majoka later, not at play: no Mahou hold
+        ["deathloop_rule"] = (0, 0, 1),       // Hiro DeathLoop: counts the revive in the lethal check of the set; no Mahou hold (play early)
+        ["gen_last_stand"] = (0, 0, 1),       // sim: lethal turn and no card left -> drink a card potion (Skill/Colorless/Power/Attack) and keep playing
         ["potion_last_stand"] = (0, 0, 1),    // after the cards: lethal damage still coming -> drink every effective potion
         ["fortify_late"] = (0, 0, 30),        // use Fortifier after the cards when it would stop at least this much damage (0 = off)
         ["slumber_rule"] = (0, 0, 2),         // Slumbering Beetle: penalty per free turn lost to hits that get through its block (x hpW x Rollout)
@@ -394,6 +397,8 @@ sealed class Policy
         ["energy_carry"] = (0.5, 0, 2),        // 能量會保留時（冰淇淋／冰箱裡的能量），每點剩餘能量 × w_energy × 此值；1.0：冰淇淋 +0.0037、冰箱 −0.046；0.5：冰箱 −0.0008 → 0.5
         ["retain_hold"] = (0.7, 0, 2),         // 保留牌現在打出的機會成本（下回合價值 × 此權重）
         ["power_turns"] = (1.0, 0, 1),         // 能力牌價值依預計剩餘回合（取代依回合數衰減）
+        ["stance_rule"] = (0, 0, 1),         // Hiro: Ten/Jin/Chi switch stance -> rest of the set gets the new +-20% damage/block, stance card first
+        ["stance_next"] = (0.5, 0, 2),       // stance_rule: weight of the stance left for next turn (x lookahead next-turn damage / block)
         ["lookahead"] = (0.5, 0, 1),           // 兩回合前瞻（模型）：下回合先手擊殺、留下的易傷／力量／虛弱；1.0：+0.49/−1.08；0.5：−0.04/+1.16/+0.21（1170 局）→ 0.5
         ["accurate_rule"] = (0.0, 0, 1),       // 奈葉香 精準：依手上槍擊傷害換算；Nanoka 2×60 −1.49/+0.68 → 關
         ["warden_rule"] = (1.0, 0, 3),         // 典獄長的號令：處刑牌 ×(1+層數)；打出號令依剩餘處刑牌數加分
@@ -1408,6 +1413,9 @@ sealed class Policy
     double DrawWeight => double.IsNaN(drawW) ? this["w_draw"] : drawW;
 
     static readonly HashSet<string> StanceCards = new() { "StrikeChi", "StrikeJin", "StrikeTen", "MusouKen", "SeveringSpin" };
+    static string? StanceOf(CardModel c) => c.GetType().Name switch { "StrikeTen" => "High", "StrikeJin" => "Mid", "StrikeChi" => "Low", _ => null };
+    static double StanceDmg(string s) => s == "High" ? 1.2 : s == "Low" ? 0.8 : 1.0;
+    static double StanceBlk(string s) => s == "High" ? 0.8 : s == "Low" ? 1.2 : 1.0;
     static readonly HashSet<string> NextTurnEnergyCards =new() { "PicnicTime", "Prepare", "Dancing", "EnvironmentExplore", "NanokaSearch", "Persuasion", "WitchIslandCanFly" };
     static readonly HashSet<string> ThinCards =new() { "RapierTrick", "PaperMaking", "CleanUp", "Cotton", "WhatDoYouMean" };
 
@@ -2012,6 +2020,8 @@ sealed class Policy
             // 魔法卡（MajokaPower.mahouCardsMap）效果隨 min(魔女化/100, 1) 放大：層數不足且牌組還有魔女化來源時延後
 
             if (this["w_mahou_hold"] > 0 && majoka < 100 && MahouCards.Contains(c.GetType().Name)
+                && !(this["deathloop_rule"] > 0 && c.GetType().Name == "DeathLoop")   // its heal reads Majoka at death: play early, stack later
+                && !(this["mahou_dynamic"] > 0 && c.GetType().Name is "MemorySharing" or "Brainwash")   // read Majoka every turn / live
                 && pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => k != c && Var(k, "MajokaPower") > 0))
                 other -= this["w_mahou_hold"] * (1 - majoka / 100.0);
             PlayValue(c, player, combat, turn, 0, out var tgt);
@@ -2311,6 +2321,9 @@ sealed class Policy
             if (turnsLeft >= this["race_min_turns"])
                 raceK = this["race_rule"] * (threat.Sum() + nextThreatSum) / 2.0 / perTurnDmg;
         }
+        bool stanceOn = this["stance_rule"] > 0;
+        string curStance = player.Creature.Powers.Any(pw => pw.GetType().Name == "HighStancePower") ? "High"
+            : player.Creature.Powers.Any(pw => pw.GetType().Name == "LowStancePower") ? "Low" : "Mid";
         double baseline = Evaluate(new List<Cand>());
         double bestV = double.NegativeInfinity;
         List<Cand>? bestSet = null;
@@ -2352,6 +2365,7 @@ sealed class Policy
         LastPlanValue = Math.Max(bestV, baseline);
         if (bestSet == null || bestV <= baseline + 1e-6) return null;
         var first = bestSet.OrderBy(k => k.X || EndsTurn(k.Card) ? 2 : facing != 0 && k.Target != null && Side(k.Target) == faceSide ? 1 : 0)
+            .ThenBy(k => stanceOn && StanceOf(k.Card) is { } fs && fs != curStance ? 0 : 1)
             .ThenBy(k => k.Priority).ThenByDescending(k => k.Other).First();
         return (first.Card, first.Target);
 
@@ -2374,6 +2388,17 @@ sealed class Policy
                 var vc = set.Where(k => k.Vuln > 0).OrderByDescending(k => k.Vuln).First();
                 single = set.Sum(k => k == vc ? k.Single : k.Single * 1.5);
                 if (vc.Vuln == 2) aoe = set.Sum(k => k == vc ? k.Aoe : k.Aoe * 1.5);
+            }
+            // stance_rule (Hiro): a Strike-Ten/Jin/Chi switches stance after its own hit -> the other cards of the set
+            // (played after it) get the new stance's damage/block multiplier, and the stance stays for next turn
+            if (stanceOn && set.Where(k => StanceOf(k.Card) is { } s0 && s0 != curStance).Select(k => StanceOf(k.Card)).Distinct().Count() == 1)
+            {
+                var sc = set.First(k => StanceOf(k.Card) is { } s1 && s1 != curStance);
+                string ns = StanceOf(sc.Card)!;
+                double rd = StanceDmg(ns) / StanceDmg(curStance), rb = StanceBlk(ns) / StanceBlk(curStance);
+                double dS = set.Where(k => k != sc).Sum(k => k.Single), dA = set.Where(k => k != sc).Sum(k => k.Aoe), dB = set.Where(k => k != sc).Sum(k => k.Block);
+                single += (rd - 1) * dS; aoe += (rd - 1) * dA; block += (rb - 1) * dB;
+                v += this["stance_next"] * ((rd - 1) * this["w_damage"] * nextDmg / 10.0 + (rb - 1) * hpW * Math.Min(nextBlock, nextThreatSum));
             }
             // 擊殺模擬：群傷先套用，單體傷害依「威脅 / 剩餘 HP」高者優先集中
             // 硬化外殼：每回合最多失去 cap 點生命（格擋另計）
@@ -2588,7 +2613,12 @@ sealed class Policy
             if (toGuard > 0) { taken -= toGuard; v += -this["guard_cost"] * hpW * toGuard + guardMajoka; }
             v += this["w_damage"] * dealt / 10.0 - hpW * taken + this["w_block_excess"] * wasted / 10.0;
             if (raceK > 0) v += raceK * hpW * dealt;
-            if (taken >= lethalHp) v -= this["plan_lethal_penalty"];
+            // deathloop_rule (Hiro): playing DeathLoop now (+50 Majoka) means a lethal hit revives at min(Majoka,100)% max HP
+            double lethalSet = lethalHp;
+            if (this["deathloop_rule"] > 0 && !player.Creature.Powers.Any(pw => pw.GetType().Name == "DeathLoopPower")
+                && set.Any(k => k.Card.GetType().Name == "DeathLoop"))
+                lethalSet += Math.Max(1, player.Creature.MaxHp * Math.Min(100, majoka + 50) / 100.0);
+            if (taken >= lethalSet) v -= this["plan_lethal_penalty"];
             return v;
         }
     }

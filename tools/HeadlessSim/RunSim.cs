@@ -418,6 +418,8 @@ static partial class RunSim
     public static bool PathPlan;
     /// <summary>驗證用：菁英預估損失下限 0.35（--elite-min）。</summary>
     public static bool RoomSnapshots, BossTrace;
+    static readonly string[] GenPotionOrder = { "SkillPotion", "ColorlessPotion", "PowerPotion", "AttackPotion" };
+    static readonly HashSet<string> GenPotions = new(GenPotionOrder);
     public static bool FinalizeRelics = true;
     public static bool EliteMin { get => Decisions.EliteMin; set => Decisions.EliteMin = value; }
     /// <summary>"角色|難度(0/10)|幕" → [菁英平均損失 HP 比例, 菁英戰死亡率]；--no-elite-risk 時為 null。</summary>
@@ -648,6 +650,7 @@ static partial class RunSim
             }
             }
             var tried = triedIn ?? new HashSet<CardModel>();
+            int genTries = 0;
             for (int guard = 0; guard < maxCards && CombatManager.Instance.IsInProgress && !player.Creature.IsDead; guard++)
             {
                 if (player.PlayerCombatState?.Phase != PlayerTurnPhase.Play) break;
@@ -660,7 +663,22 @@ static partial class RunSim
                     tl.Add($"T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState!.Energy} in {Policy.IncomingDamage(player, combat)} " +
                         $"| {string.Join(", ", combat.Enemies.Where(e => e.IsAlive).Select(e => $"{e.Monster?.GetType().Name} {e.CurrentHp}+{e.Block} {string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))} [{string.Join(",", e.Powers.Select(pw => pw.GetType().Name.Replace("Power", "") + pw.Amount))}]"))} " +
                         $"| hand {string.Join(",", player.PlayerCombatState.Hand.Cards.Select(c => c.GetType().Name + (c.IsUpgraded ? "+" : "")))}");
-                if (pick == null) break;
+                if (pick == null)
+                {
+                    // gen_last_stand: no card left to play and the enemy turn is still lethal -> drink a card potion
+                    // (Skill/Colorless/Attack/Power: the chosen card costs 0 this turn) and keep playing; deaths held them unused
+                    if (policy["gen_last_stand"] > 0 && genTries < 2 && CombatManager.Instance.IsInProgress
+                        && Policy.IncomingDamage(player, combat) - player.Creature.Block >= player.Creature.CurrentHp
+                        && player.Potions.Where(pt => GenPotions.Contains(pt.GetType().Name))
+                               .OrderBy(pt => Array.IndexOf(GenPotionOrder, pt.GetType().Name)).FirstOrDefault() is { } gp)
+                    {
+                        genTries++;
+                        tl?.Add($"  * gen potion {gp.GetType().Name}");
+                        await UsePotionList(player, combat, new List<PotionModel> { gp });
+                        continue;
+                    }
+                    break;
+                }
                 tl?.Add($"  > {pick.Value.card.GetType().Name} -> {pick.Value.target?.Monster?.GetType().Name}");
                 if (Trace) Console.WriteLine($"      play {pick.Value.card.GetType().Name} -> {pick.Value.target?.Monster?.GetType().Name}");
                 tried.Add(pick.Value.card);
