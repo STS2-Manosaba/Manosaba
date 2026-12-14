@@ -24,6 +24,15 @@
 		<IsOSX Condition="$([MSBuild]::IsOSPlatform('OSX'))">true</IsOSX>
 	</PropertyGroup>
 
+	<!-- MANOSABA_MOD: compiled into the mod DLL (not the headless simulator). Shared simulator files use it
+	     to keep simulator-only file I/O out of the Workshop upload. -->
+	<PropertyGroup>
+		<DefineConstants>$(DefineConstants);MANOSABA_MOD</DefineConstants>
+		<!-- Workshop rule 1: the generated GodotPlugins initializer calls NativeLibrary.SetDllImportResolver.
+		     Mods are loaded by the game, so it is not needed (BaseLib disables it the same way). -->
+		<GodotDisabledSourceGenerators>GodotPluginsInitializer</GodotDisabledSourceGenerators>
+	</PropertyGroup>
+
 	<!-- Local overrides (ignored by git): copy Local.Build.props.example to Local.Build.props -->
 	<Import Project="Local.Build.props" Condition="Exists('Local.Build.props')" />
 

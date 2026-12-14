@@ -483,8 +483,12 @@ public sealed partial class AutopilotController : Node
         string stamped = $"{DateTime.Now:HH:mm:ss} {line}";
         try
         {
-            Directory.CreateDirectory(LogDir);
-            File.AppendAllText(Path.Combine(LogDir, "decisions.log"), stamped + System.Environment.NewLine);
+            // Workshop rule 5: no global filesystem access. Write through the game's ModStorage
+            // (beta 1211+, via reflection so main still builds); main has no ModStorage -> game log.
+            if (DecisionStorage.Value is { } storage && AppendTextMethod != null)
+                AppendTextMethod.Invoke(storage, ["decisions.log", stamped + System.Environment.NewLine]);
+            else
+                Log.Info("[Manosaba decisions] " + stamped);
         }
         catch
         {
@@ -492,5 +496,9 @@ public sealed partial class AutopilotController : Node
         }
     }
 
-    private static string LogDir => Path.Combine(OS.GetUserDataDir(), "manosaba_autopilot");
+    private static readonly Type? ModStorageType = HarmonyLib.AccessTools.TypeByName("MegaCrit.Sts2.Core.Modding.ModStorage");
+    private static readonly System.Reflection.MethodInfo? AppendTextMethod =
+        ModStorageType == null ? null : HarmonyLib.AccessTools.Method(ModStorageType, "AppendText", [typeof(string), typeof(string)]);
+    private static readonly Lazy<object?> DecisionStorage = new(() =>
+        ModStorageType == null ? null : HarmonyLib.AccessTools.Method(ModStorageType, "For", [typeof(string)])?.Invoke(null, ["Manosaba"]));
 }

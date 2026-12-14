@@ -599,7 +599,9 @@ sealed class Policy
         return q;
     }
 
+#if !MANOSABA_MOD   // simulator-only file I/O; kept out of the mod DLL (Workshop rule 5)
     public static Policy Load(string? path) => FromJson(path != null && File.Exists(path) ? File.ReadAllText(path) : null);
+#endif
 
     /// <summary>以 JSON 覆寫預設參數（自動戰鬥從 mod 內嵌資源讀取）。</summary>
     public static Policy FromJson(string? json)
@@ -648,8 +650,10 @@ sealed class Policy
         return q;
     }
 
+#if !MANOSABA_MOD   // simulator-only file I/O; kept out of the mod DLL (Workshop rule 5)
     public void Save(string path) =>
         File.WriteAllText(path, JsonSerializer.Serialize(P, new JsonSerializerOptions { WriteIndented = true }));
+#endif
 
     // ───────────── 戰鬥 ─────────────
 

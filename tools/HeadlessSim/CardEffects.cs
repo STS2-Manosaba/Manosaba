@@ -34,6 +34,7 @@ static class CardEffects
 
     static string Key(CardModel c) => $"{CardValues.Character}|{c.GetType().Name}{(c.IsUpgraded ? "+" : "")}";
 
+#if !MANOSABA_MOD   // simulator-only file I/O; kept out of the mod DLL (Workshop rule 5)
     public static void Load(string dir)
     {
         if (!Directory.Exists(dir)) return;
@@ -53,6 +54,7 @@ static class CardEffects
         }
         Console.WriteLine($"    card effects: {Known.Count} cards, {Known.Values.Sum(s => s.N)} plays from {dir}");
     }
+#endif
 
     /// <summary>載入合併後的單一 JSON（遊戲內自動戰鬥以內嵌資源 card_effects.json 使用，與模擬器同一份實測值）。</summary>
     public static void LoadJson(string json)
@@ -66,12 +68,14 @@ static class CardEffects
         }
     }
 
+#if !MANOSABA_MOD   // simulator-only file I/O; kept out of the mod DLL (Workshop rule 5)
     public static void Save(string dir)
     {
         if (Session.Count == 0) return;
         Directory.CreateDirectory(dir);
         File.WriteAllText(Path.Combine(dir, $"fx_{Environment.ProcessId}_{Guid.NewGuid():N}.json"), JsonSerializer.Serialize(Session));
     }
+#endif
 
     /// <summary>出牌前的快照。</summary>
     public sealed record Snap(Dictionary<Creature, int> Enemy, int Block, int Hand, int Energy, int Hp);

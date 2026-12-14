@@ -17,12 +17,14 @@ static class CardValues
     /// <summary>模擬品質的混合權重（0 = 只用靜態先驗）。</summary>
     public static double SimWeight = 1.0;   // sim-only card values (A10 +0.29, wins 38->44); static only when no sim data
 
+#if !MANOSABA_MOD   // simulator-only file I/O; kept out of the mod DLL (Workshop rule 5)
     public static void LoadSim(string path)
     {
         if (!File.Exists(path)) return;
         LoadSimJson(File.ReadAllText(path));
         Console.WriteLine($"    sim card values: {Sim.Sum(kv => kv.Value.Count)} entries from {path}");
     }
+#endif
 
     /// <summary>
     /// 依幕數變化的模擬品質（角色 → 卡 → [第一幕, 第二幕, 第三幕]），card_sim_values_act.json。
@@ -31,12 +33,14 @@ static class CardValues
     /// </summary>
     static Dictionary<string, Dictionary<string, double[]>> ActSim = new();
 
+#if !MANOSABA_MOD   // simulator-only file I/O; kept out of the mod DLL (Workshop rule 5)
     public static void LoadActSim(string path)
     {
         if (!File.Exists(path)) return;
         ActSim = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double[]>>>(File.ReadAllText(path)) ?? new();
         Console.WriteLine($"    act card values: {ActSim.Sum(kv => kv.Value.Count)} entries from {path}");
     }
+#endif
 
     static bool TryActSim(CardModel c, string name, out double s)
     {
@@ -114,21 +118,25 @@ static class CardValues
     public static void LoadMpSimJson(string json) =>
         MpSim = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(json) ?? new();
 
+#if !MANOSABA_MOD   // simulator-only file I/O; kept out of the mod DLL (Workshop rule 5)
     public static void LoadMpSim(string path)
     {
         if (!File.Exists(path)) return;
         LoadMpSimJson(File.ReadAllText(path));
         Console.WriteLine($"    mp card values: {MpSim.Sum(kv => kv.Value.Count)} entries from {path}");
     }
+#endif
 
     public static void LoadSimJson(string json) =>
         Sim = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(json) ?? new();
 
+#if !MANOSABA_MOD   // simulator-only file I/O; kept out of the mod DLL (Workshop rule 5)
     public static void Load(string csvPath)
     {
         if (!File.Exists(csvPath)) { Console.WriteLine($"[warn] 找不到 {csvPath}，卡牌先驗一律 1.0"); return; }
         LoadCsvLines(File.ReadAllLines(csvPath));
     }
+#endif
 
     /// <summary>以 cards.csv 內容載入（自動戰鬥從 mod 內嵌資源讀取）。</summary>
     public static void LoadCsvLines(string[] lines)
@@ -217,12 +225,14 @@ static class CardValues
     /// <summary>bot 升級選擇是否使用模擬升級差距（--upg-gaps-on）。整局 A/B（與 upg_fit 合測）3×390 局 −0.21/−1.74/+0.60 → 預設關；資料仍供網頁使用。</summary>
     public static bool UseUpgSim = false;
 
+#if !MANOSABA_MOD   // simulator-only file I/O; kept out of the mod DLL (Workshop rule 5)
     public static void LoadUpgSim(string path)
     {
         if (!File.Exists(path)) return;
         LoadUpgSimJson(File.ReadAllText(path));
         Console.WriteLine($"    upgrade gaps: {UpgSim.Sum(kv => kv.Value.Count)} entries from {path}");
     }
+#endif
 
     public static void LoadUpgSimJson(string json) =>
         UpgSim = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(json) ?? new();
@@ -258,12 +268,14 @@ static class CardValues
     /// <summary>學習時暫時覆寫某張卡的傾向。</summary>
     public static (string card, double bias)? BiasOverride;
 
+#if !MANOSABA_MOD   // simulator-only file I/O; kept out of the mod DLL (Workshop rule 5)
     public static void LoadBias(string path)
     {
         if (!File.Exists(path)) return;
         LoadBiasJson(File.ReadAllText(path));
         Console.WriteLine($"    play bias: {Bias.Sum(kv => kv.Value.Count)} entries from {path}");
     }
+#endif
 
     public static void LoadBiasJson(string json) =>
         Bias = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(json) ?? new();
