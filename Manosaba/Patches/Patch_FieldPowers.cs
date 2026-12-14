@@ -59,3 +59,21 @@ public static class Patch_FieldPower_ModifyDamage
     private static void Postfix(List<AbstractModel> modifiers, List<AbstractModel> __state) =>
         modifiers.AddRange(__state);
 }
+
+// Field powers are not creature hook listeners. Dispatch once for the whole player side.
+[HarmonyPatch(typeof(Hook), nameof(Hook.AfterSideTurnStart))]
+public static class Patch_FieldPower_PlayerTurnStart
+{
+    [HarmonyPostfix]
+    private static async Task Postfix(Task __result, ICombatState combatState, CombatSide side, IReadOnlyList<Creature> participants)
+    {
+        await __result;
+        if (side != CombatSide.Player) return;
+        foreach (var power in FieldPowerState.Get(combatState).ToArray())
+        {
+            if (CombatManager.Instance.IsOverOrEnding) break;
+            if (power.Amount > 0)
+                await power.AfterSideTurnStart(side, participants, combatState);
+        }
+    }
+}

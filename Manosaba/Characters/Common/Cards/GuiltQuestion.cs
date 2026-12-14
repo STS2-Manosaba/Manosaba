@@ -1,21 +1,23 @@
 using BaseLib.Utils;
-using manosaba.Characters.Common;
+using MegaCrit.Sts2.Core.Models.CardPools;
+using manosaba.Characters.SakurabaEma.Combat;
 using manosaba.Characters.SakurabaEma.Cards;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Models;
 
 namespace Manosaba.Characters.Common.Cards;
 
-[Pool(typeof(CommonCardPool))]
+[Pool(typeof(TokenCardPool))]
 public sealed class GuiltQuestion : EmaTrialCard
 {
-    public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
+    public override bool CanBeGeneratedInCombat => false;
+    public override bool CanBeGeneratedByModifiers => false;
+    public override int MaxUpgradeLevel => 0;
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [..base.CanonicalKeywords, CardKeyword.Exhaust];
     protected override IEnumerable<IHoverTip> TrialExtraHoverTips => [HoverTipFactory.FromCard<GuiltSuspicion>()];
 
-    public GuiltQuestion() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyAlly, true) { }
+    public GuiltQuestion() : base(0, CardType.Skill, CardRarity.Token, TargetType.AnyPlayer, true) { }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -23,8 +25,6 @@ public sealed class GuiltQuestion : EmaTrialCard
             return;
 
         for (int i = 0; i < 2; i++)
-            await CardPileCmd.AddGeneratedCardToCombat(combat.CreateCard<GuiltSuspicion>(teammate), PileType.Hand, teammate);
+            await EmaCardGeneration.Add(combat.CreateCard<GuiltSuspicion>(teammate), PileType.Hand, teammate);
     }
-
-    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }

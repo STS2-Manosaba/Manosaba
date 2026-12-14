@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using Manosaba.Combat;
@@ -26,12 +27,23 @@ public abstract class EmaTrialCard : PathCustomCardModel
     {
     }
 
-    public const int ProgressThreshold = 10;
+    internal static int ProgressThreshold(int players) => 10 + 5 * (Math.Clamp(players, 1, 4) - 1);
+
+    internal static int RequiredProgress(CardModel card) => ProgressThreshold(card.IsMutable
+        ? card.CombatState?.Players.Count ?? card.Owner?.RunState.Players.Count ?? 1 : 1);
+
+    protected override void AddExtraArgsToDescription(LocString description)
+    {
+        base.AddExtraArgsToDescription(description);
+        if (HasProgressEffect)
+            description.Add("RequiredProgress", RequiredProgress(this));
+    }
+
     public static int Progress(CardModel card) =>
         (card.CombatState ?? card.Owner?.Creature?.CombatState) is { } field
             ? FieldPowerState.Get(field).OfType<InterrogationProgressPower>().FirstOrDefault()?.Amount ?? 0
             : 0;
-    public static bool ProgressReady(CardModel card) => Progress(card) >= ProgressThreshold;
+    public static bool ProgressReady(CardModel card) => Progress(card) >= RequiredProgress(card);
 
     protected ValueProp TrialMoveValueProp =>
         Owner?.Creature?.GetPowerAmount<LawDevilPower>() > 0m
@@ -95,7 +107,7 @@ public abstract class EmaTrialCard : PathCustomCardModel
                 yield return HoverTipFactory.FromPower<LawDevilPower>();
             }
             if (HasProgressEffect)
-                yield return HoverTipFactory.FromPower<InterrogationProgressPower>();
+                yield return InterrogationProgressPower.ForCard(this);
             foreach (IHoverTip tip in TrialExtraHoverTips) yield return tip;
         }
     }

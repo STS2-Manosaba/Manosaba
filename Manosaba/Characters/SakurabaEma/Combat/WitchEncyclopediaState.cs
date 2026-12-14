@@ -39,15 +39,22 @@ public sealed class WitchEncyclopediaState
     public static bool ShouldStore(CardModel card) =>
         card.Keywords.Contains(ManosabaKeywords.Evidence) || card.Keywords.Contains(ManosabaKeywords.Testimony);
 
-    internal static int PlayLimit(CardModel card) => card.IsUpgraded ? 5 : 3;
+    private static int PlayLimit(CardModel card) => card switch
+    {
+        TestimonyCardBase or FruitBasketEvidence or DismantledBroom or BrokenPunishmentRoomPadlock
+            or PunishmentRoomKey or WardenStatue or GuardRecording or RedPaintOnStoneFloor
+            or Note169231 or LargerDoor or ControlPanelEvidence or VentEvidence => card.IsUpgraded ? 2 : 1,
+        _ => card.IsUpgraded ? 5 : 3
+    };
 
     internal static int RemainingUses(CardModel card)
     {
-        var owner = card.Owner.Creature;
+        if (!card.IsMutable || card.Owner?.Creature is not { CombatState: { } combat } owner)
+            return PlayLimit(card);
         // Reserve the whole replay series when it starts so nested plays respect the same limit.
         int used = CombatManager.Instance.History.CardPlaysStarted
             .Where(entry => entry.Actor == owner && entry.CardPlay.Card.Id == card.Id &&
-                entry.CardPlay.IsFirstInSeries && entry.HappenedThisTurn(owner.CombatState))
+                entry.CardPlay.IsFirstInSeries && entry.HappenedThisTurn(combat))
             .Sum(entry => entry.CardPlay.PlayCount);
         return Math.Max(0, PlayLimit(card) - used);
     }

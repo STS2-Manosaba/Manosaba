@@ -76,6 +76,7 @@ public sealed partial class NFieldPowerDisplay : VBoxContainer
         // PowerModel.HoverTips accesses Owner. Build the field tooltip directly instead.
         var description = new LocString("powers", $"{power.Id.Entry}.smartDescription");
         description.Add("Amount", power.Amount);
+        power.AddFieldArgs(description);
         var tip = new HoverTip(new LocString("powers", $"{power.Id.Entry}.title"), description, power.Icon);
         var node = NHoverTipSet.CreateAndShow(row, tip);
         if (node != null)

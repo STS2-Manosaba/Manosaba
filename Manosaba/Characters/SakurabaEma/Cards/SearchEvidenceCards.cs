@@ -68,11 +68,12 @@ public abstract class SearchEvidenceCard : EvidenceCard
     {
         if (CombatState != null) CardCmd.PreviewCardPileAdd(await EmaCardGeneration.Add(CombatState.CreateCard(canonical, Owner), PileType.Hand, Owner));
     }
-    protected async Task GenerateAndPlay(PlayerChoiceContext context, CardModel canonical, bool upgraded = false)
+    protected async Task GenerateAndPlay(PlayerChoiceContext context, CardModel canonical, bool upgraded = false, bool exhaust = false)
     {
         if (CombatState == null) return;
         CardModel card = CombatState.CreateCard(canonical, Owner);
         if (upgraded && card.IsUpgradable) CardCmd.Upgrade(card);
+        if (exhaust) card.AddKeyword(CardKeyword.Exhaust);
         CardPileAddResult result = await WitchEncyclopediaState.AddForImmediatePlay(card, Owner);
         CardCmd.PreviewCardPileAdd(result);
         if (result.success && !card.HasBeenRemovedFromState) await CardCmd.AutoPlay(context, card, null);

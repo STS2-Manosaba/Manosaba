@@ -71,11 +71,11 @@ public sealed class NoahsButterflyDrawing : SearchEvidenceCard
 public sealed class WitchIslandPrisonBlueprint : SearchEvidenceCard
 {
     protected override IEnumerable<IHoverTip> EvidenceHoverTips =>
-        [HoverTipFactory.FromCard<HouseKeeping>(), HoverTipFactory.FromPower<GuiltPower>()];
+        [HoverTipFactory.FromCard<HouseKeeping>(), HoverTipFactory.FromKeyword(CardKeyword.Exhaust), HoverTipFactory.FromPower<GuiltPower>()];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<GuiltPower>(1)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
-        await GenerateAndPlay(context, ModelDb.Card<HouseKeeping>());
+        await GenerateAndPlay(context, ModelDb.Card<HouseKeeping>(), IsUpgraded, exhaust: true);
         await BuffMatches<GuiltPower>(context, "tachibana_sherry", DynamicVars["GuiltPower"].BaseValue);
     }
     protected override void OnUpgrade() => DynamicVars["GuiltPower"].UpgradeValueBy(1);

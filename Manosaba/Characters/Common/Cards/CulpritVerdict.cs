@@ -1,5 +1,5 @@
 using BaseLib.Utils;
-using manosaba.Characters.Common;
+using MegaCrit.Sts2.Core.Models.CardPools;
 using manosaba.Characters.SakurabaEma.Cards;
 using manosaba.Characters.SakurabaEma.Powers;
 using Manosaba.Characters.Common.Powers;
@@ -8,21 +8,19 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 
 namespace Manosaba.Characters.Common.Cards;
 
-[Pool(typeof(CommonCardPool))]
+[Pool(typeof(TokenCardPool))]
 public sealed class CulpritVerdict : EmaTrialCard
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("RequiredRound", 5m)];
+    public override bool CanBeGeneratedInCombat => false;
+    public override bool CanBeGeneratedByModifiers => false;
+    public override int MaxUpgradeLevel => 0;
     protected override IEnumerable<IHoverTip> TrialExtraHoverTips =>
         [HoverTipFactory.FromPower<GuiltPower>(), HoverTipFactory.FromPower<TrueCulpritPower>()];
-    protected override bool IsPlayable => base.IsPlayable && CombatState is { } combat
-        && combat.RoundNumber >= DynamicVars["RequiredRound"].IntValue;
 
-    public CulpritVerdict() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.None, true) { }
+    public CulpritVerdict() : base(0, CardType.Power, CardRarity.Token, TargetType.None, true) { }
 
     internal static IReadOnlyList<Creature> FindCulprits(ICombatState combat)
     {
@@ -37,12 +35,10 @@ public sealed class CulpritVerdict : EmaTrialCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (CombatState is not { } combat || combat.RoundNumber < DynamicVars["RequiredRound"].IntValue)
+        if (CombatState is not { } combat)
             return;
 
         foreach (Creature creature in FindCulprits(combat))
             await CommonActions.Apply<TrueCulpritPower>(choiceContext, creature, this, 1m);
     }
-
-    protected override void OnUpgrade() => DynamicVars["RequiredRound"].UpgradeValueBy(-2m);
 }

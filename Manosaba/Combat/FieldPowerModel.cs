@@ -12,6 +12,7 @@ public abstract class FieldPowerModel : PathCustomPowerModel
     public ICombatState Field { get; private set; } = null!;
     public virtual bool ShowAtZero => false;
 
+    internal virtual void AddFieldArgs(MegaCrit.Sts2.Core.Localization.LocString description) { }
     internal void BindToField(ICombatState field) => Field = field;
     internal void NotifyAmountChanged() => InvokeDisplayAmountChanged();
 

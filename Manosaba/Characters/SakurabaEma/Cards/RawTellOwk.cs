@@ -15,7 +15,7 @@ namespace manosaba.Characters.SakurabaEma.Cards;
 public sealed class RawTellOwk : PathCustomCardModel
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<InterrogationStartPower>(), HoverTipFactory.FromPower<InterrogationProgressPower>()];
+        [HoverTipFactory.FromPower<InterrogationStartPower>(), InterrogationProgressPower.ForCard(this)];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Progress", 10m)];
 
     public RawTellOwk() : base(0, CardType.Power, CardRarity.Uncommon, TargetType.Self, true)

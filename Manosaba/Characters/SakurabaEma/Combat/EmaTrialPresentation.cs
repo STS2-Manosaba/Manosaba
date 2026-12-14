@@ -1,4 +1,3 @@
-using Godot;
 using Manosaba.Characters.Common.Commands;
 using Manosaba.Config;
 using manosaba.Characters.SakurabaEma.Cards;
@@ -14,7 +13,7 @@ namespace manosaba.Characters.SakurabaEma.Combat;
 public static class EmaTrialPresentation
 {
     public sealed record Cue(string CardName, string VoiceSource, RefuteCutInVariant? CutIn = null,
-        int RequiredProgress = 10, string? Bgm = null)
+        int? RequiredProgress = null, string? Bgm = null)
     {
         public string VoicePath => $"res://Manosaba/audio/SFX/ema/{CardName}.ogg";
     }
@@ -48,11 +47,6 @@ public static class EmaTrialPresentation
         _ => null
     };
 
-    public static bool IsEligible(CardModel card, Cue cue) =>
-        card.Owner?.Character is SakurabaEma
-        && (cue.CutIn == null || (EmaTrialCard.Progress(card) >= cue.RequiredProgress
-            && !card.Owner.Creature.HasPower<SpecialMagicPower>()));
-
     private static bool ClaimPlayback(ManosabaFxPlayMode mode, ref bool playedThisRun)
     {
         if (mode == ManosabaFxPlayMode.Never || (mode == ManosabaFxPlayMode.OncePerRun && playedThisRun))
@@ -65,11 +59,13 @@ public static class EmaTrialPresentation
     public static async Task Play(CardModel card)
     {
         Cue? cue = GetCue(card);
-        if (!TestMode.IsOff || cue == null || !IsEligible(card, cue)
+        if (!TestMode.IsOff || cue == null || card.Owner?.Character is not SakurabaEma
             || NCombatRoom.Instance is not { } room || !room.IsInsideTree())
             return;
 
-        if (cue.Bgm is { } bgm)
+        bool eligible = cue.CutIn != null && EmaTrialCard.Progress(card) >= (cue.RequiredProgress ?? EmaTrialCard.RequiredProgress(card))
+            && !card.Owner.Creature.HasPower<SpecialMagicPower>();
+        if (eligible && cue.Bgm is { } bgm)
         {
             bool playBgm = card is AccUhEartsBase
                 ? ClaimPlayback(ManosabaConfig.AccUhEartsBgmFrequency, ref _accUhEartsPlayedThisRun)
@@ -78,22 +74,14 @@ public static class EmaTrialPresentation
                 SfxCmd.Play(bgm, 1f);
         }
 
-        if (cue.CutIn is { } variant
+        if (eligible && cue.CutIn is { } variant
             && ClaimPlayback(ManosabaConfig.EmaWitchTrialAudioFrequency, ref _cutInPlayedThisRun))
         {
             await RefuteCutInCmd.Play(variant, cue.VoicePath);
         }
         else
         {
-            var voice = new AudioStreamPlayer
-            {
-                Stream = ResourceLoader.Load<AudioStream>(cue.VoicePath),
-                Bus = "SFX",
-                VolumeLinear = ManosabaConfig.GetManosabaSfxVolume()
-            };
-            room.AddChild(voice);
-            voice.Finished += () => voice.QueueFree();
-            voice.Play();
+            SfxCmd.Play($"event:/Manosaba/audio/SFX/ema/{cue.CardName}.ogg", 1f);
         }
     }
 }

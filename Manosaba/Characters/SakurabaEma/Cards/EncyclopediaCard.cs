@@ -11,6 +11,6 @@ public abstract class EncyclopediaCard(int energyCost, CardType type, CardRarity
     protected override void AddExtraArgsToDescription(LocString description)
     {
         base.AddExtraArgsToDescription(description);
-        description.Add("PlaysPerTurn", WitchEncyclopediaState.PlayLimit(this));
+        description.Add("RemainingUses", WitchEncyclopediaState.RemainingUses(this));
     }
 }
