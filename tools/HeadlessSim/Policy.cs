@@ -298,6 +298,8 @@ sealed class Policy
         ["fop_risk"] = (0, 0, 2),             // FutureOfPotions 5% self-kill without Meruru: play after block, cost 5% of a lost combat
         ["sloth_draw"] = (0, 0, 1),           // Sloth: draw worth 0 when the card slots left <= playable cards in hand
         ["hand_dmg_in"] = (0, 0, 1),          // incoming damage includes unplayable end-of-turn status cards in hand (Wither, Burn, Decay)
+        ["puppet_loop"] = (0, 0, 2),          // Hanna: Meruru puppet worth the best card it can take back (Anan / new puppet); pick links Meruru<->Anan, Miria
+        ["blood_rule"] = (0, 0, 2),           // Noah: BloodDraw / Ketsujin valued by the damage they add to blood payoffs left in the piles (x discount)
         ["mahou_dynamic"] = (0, 0, 1),        // MemorySharing (Miria) / Brainwash (Anan) read Majoka later, not at play: no Mahou hold
         ["deathloop_rule"] = (0, 0, 1),       // Hiro DeathLoop: counts the revive in the lethal check of the set; no Mahou hold (play early)
         ["gen_last_stand"] = (0, 0, 1),       // sim: lethal turn and no card left -> drink a card potion (Skill/Colorless/Power/Attack) and keep playing
@@ -1413,6 +1415,7 @@ sealed class Policy
     double DrawWeight => double.IsNaN(drawW) ? this["w_draw"] : drawW;
 
     static readonly HashSet<string> StanceCards = new() { "StrikeChi", "StrikeJin", "StrikeTen", "MusouKen", "SeveringSpin" };
+    static readonly HashSet<string> BloodPayoffs = new() { "PiercingBlood", "SuperNova", "Kesseiseki", "Karibarai", "Shiou", "Hyakuren" };
     static string? StanceOf(CardModel c) => c.GetType().Name switch { "StrikeTen" => "High", "StrikeJin" => "Mid", "StrikeChi" => "Low", _ => null };
     static double StanceDmg(string s) => s == "High" ? 1.2 : s == "Low" ? 0.8 : 1.0;
     static double StanceBlk(string s) => s == "High" ? 0.8 : s == "Low" ? 1.2 : 1.0;
@@ -2024,6 +2027,21 @@ sealed class Policy
                 && !(this["mahou_dynamic"] > 0 && c.GetType().Name is "MemorySharing" or "Brainwash")   // read Majoka every turn / live
                 && pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => k != c && Var(k, "MajokaPower") > 0))
                 other -= this["w_mahou_hold"] * (1 - majoka / 100.0);
+            // blood_rule (Noah): blood orbs are stored damage - each blood payoff (PiercingBlood, SuperNova, ...) evokes the highest
+            // orb and adds its value. BloodDraw makes orbs (3 layers, +1 per turn), Ketsujin adds layers to every orb; the planner
+            // saw neither (Ketsujin picked 70x, played 0/80). Value = damage they add to the payoffs still in the combat piles.
+            if (this["blood_rule"] > 0 && c.GetType().Name is "BloodDraw" or "Ketsujin")
+            {
+                var pool = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Where(k => k != c).ToList();
+                int payoffs = pool.Count(k => BloodPayoffs.Contains(k.GetType().Name));
+                var bloodOrbs = pcs.OrbQueue?.Orbs.Where(o => o.GetType().Name == "BloodOrb").ToList() ?? new();
+                double perLayer = bloodOrbs.Count > 0 && bloodOrbs[0].GetType().GetProperty("Layers")?.GetValue(bloodOrbs[0]) is decimal ly && ly > 0
+                    ? (double)bloodOrbs[0].PassiveVal / (double)ly : 1.0;
+                double add = c.GetType().Name == "BloodDraw"
+                    ? Math.Min(Var(c, "Repeat"), Math.Max(0, payoffs - bloodOrbs.Count)) * 5.0 * perLayer
+                    : Math.Min(bloodOrbs.Count, payoffs) * Var(c, "BloodOrbPassive") * perLayer;
+                other += this["blood_rule"] * this["w_damage"] * add / 10.0;
+            }
             PlayValue(c, player, combat, turn, 0, out var tgt);
             if (this["mp_ally_block"] > 0 && c.TargetType == TargetType.AnyAlly && block > 0 && tgt != null && tgt != player.Creature
                 && c.GetType().Name is not ("ScapeGoat" or "LeiaProtect"))

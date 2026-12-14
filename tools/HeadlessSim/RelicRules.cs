@@ -13,6 +13,8 @@ static class RelicRules
     public static bool HealTweak;
     /// <summary>Hanna 人偶收藏規則（--puppet-rules，驗證中）。</summary>
     public static bool PuppetRules;
+    /// <summary>puppet_loop (pick side), copied from the policy in PuppetBonus.</summary>
+    public static double PuppetLoop;
     /// <summary>驗證用：移除卡牌維持舊排序（只看品質），--old-remove。</summary>
     public static bool OldRemove;
 
@@ -111,6 +113,7 @@ static class RelicRules
 
     static double PuppetBonus(CardModel c, Player player, Policy p)
     {
+        PuppetLoop = p["puppet_loop"];
         if (!IsPuppet(c) || player.PlayerCombatState == null) return 0;
         string name = c.GetType().Name;
         var hand = player.PlayerCombatState.Hand.Cards;
@@ -127,6 +130,21 @@ static class RelicRules
         // 可可／艾瑪人偶：之後每打一張人偶都觸發 → 依牌組中的人偶數量加分（尚未有該能力時）
         if (name is "CocoPuppet" or "EmaPuppet" && !HasPower(player, name + "Power"))
             v += p["puppet_engine"] * player.PlayerCombatState.AllCards.Count(IsPuppet);
+        // puppet_loop: Meruru puppet takes a card back from the exhaust pile - worth the best puppet there (Anan: reusable
+        // Strength cut + 3 HP; a puppet not collected yet: a new collection type)
+        if (p["puppet_loop"] > 0 && name == "MeruruPuppet")
+        {
+            var ex = player.PlayerCombatState.ExhaustPile.Cards.Where(k => k != c).ToList();
+            double best = 0;
+            foreach (var k in ex)
+            {
+                double kv = IsPuppet(k) ? 0.5 + CardValues.Quality(k) : 0.5 * CardValues.Quality(k);
+                if (IsPuppet(k) && !UsedPuppet(player, k.GetType().Name)) kv += p["puppet_new"];
+                if (k.GetType().Name == "AnAnPuppet") kv += 0.5;
+                best = Math.Max(best, kv);
+            }
+            v += p["puppet_loop"] * best;
+        }
         return v;
     }
 
@@ -139,6 +157,14 @@ static class RelicRules
         if (!deckPuppets.Contains(c.GetType().Name)) v += 0.15;
         if (PuppetNeeds.TryGetValue(c.GetType().Name, out var needs) && needs.All(deckPuppets.Contains)) v += 0.15;
         if (PuppetNeeds.Any(kv => kv.Value.Contains(c.GetType().Name) && deckPuppets.Contains(kv.Key))) v += 0.15;
+        // puppet_loop: Meruru retrieves Anan (reuse), Miria transforms cards into more puppets
+        if (PuppetLoop > 0)
+        {
+            string n = c.GetType().Name;
+            if (n == "MeruruPuppet" && deckPuppets.Contains("AnAnPuppet")) v += 0.15 * PuppetLoop;
+            if (n == "AnAnPuppet" && deckPuppets.Contains("MeruruPuppet")) v += 0.1 * PuppetLoop;
+            if (n == "MiriaPuppet") v += 0.02 * PuppetLoop * player.Deck.Cards.Count(k => k.Rarity == CardRarity.Basic);
+        }
         return v;
     }
 
