@@ -57,5 +57,13 @@
  },
  "HoshoMago": {
   "enc_sand_race": 10
+ },
+ "ShitoAlisa": {
+  "common_late": 0.7,
+  "common_late_n": 4
+ },
+ "SakurabaEma": {
+  "common_late": 0.7,
+  "common_late_n": 4
  }
 }

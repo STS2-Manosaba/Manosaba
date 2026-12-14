@@ -298,6 +298,8 @@ sealed class Policy
         ["fop_risk"] = (0, 0, 2),             // FutureOfPotions 5% self-kill without Meruru: play after block, cost 5% of a lost combat
         ["sloth_draw"] = (0, 0, 1),           // Sloth: draw worth 0 when the card slots left <= playable cards in hand
         ["hand_dmg_in"] = (0, 0, 1),          // incoming damage includes unplayable end-of-turn status cards in hand (Wither, Burn, Decay)
+        ["common_late"] = (0, 0, 1),          // pick: shared Manosaba cards x this once the deck has common_late_n non-basic cards (0 = off)
+        ["common_late_n"] = (4, 0, 20),
         ["hall_block_all"] = (0, 0, 1),       // any character: block potions drunk in hallway fights when hits leak (meruru_hall_block generalized)
         ["puppet_loop"] = (0, 0, 2),          // Hanna: Meruru puppet worth the best card it can take back (Anan / new puppet); pick links Meruru<->Anan, Miria
         ["blood_rule"] = (0, 0, 2),           // Noah: BloodDraw / Ketsujin valued by the damage they add to blood payoffs left in the piles (x discount)
@@ -3274,8 +3276,13 @@ sealed class BotSelector : ICardSelector
             return new CardRewardSelection();
         }
         double threshold = Player != null ? Policy.PickThreshold(Player) : Policy.BasePickThreshold;
-        var best = options.Select(o => o.Card).Where(c => !CardValues.IsExcluded(c)).OrderByDescending(c => Policy.PickValue(c, Player)).FirstOrDefault();
-        if (best != null && Policy.PickValue(best, Player, synergy: false) >= threshold)
+        // common_late (user idea 12/14): once the deck already has common_late_n non-basic picks (enough for act 1), shared
+        // Manosaba cards (Boulders, Hotpot, ...) are discounted -> the character's own cards win ties, or the reward is skipped
+        bool late = Policy["common_late"] > 0 && Player != null
+            && Player.Deck.Cards.Count(k => k.Rarity is not (CardRarity.Basic or CardRarity.Curse or CardRarity.Status)) >= Policy["common_late_n"];
+        double Mul(CardModel c) => late && c.GetType().Namespace == "Manosaba.Characters.Common.Cards" ? Policy["common_late"] : 1.0;
+        var best = options.Select(o => o.Card).Where(c => !CardValues.IsExcluded(c)).OrderByDescending(c => Policy.PickValue(c, Player) * Mul(c)).FirstOrDefault();
+        if (best != null && Policy.PickValue(best, Player, synergy: false) * Mul(best) >= threshold)
         {
             Picks.Add(best.GetType().Name);
             Offers.Add($"{floor}|{string.Join("/", offered.Select(c => c.GetType().Name))}|{best.GetType().Name}|0");
