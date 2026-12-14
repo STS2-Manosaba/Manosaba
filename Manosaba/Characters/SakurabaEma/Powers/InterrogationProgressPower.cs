@@ -6,7 +6,6 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
-using MegaCrit.Sts2.Core.Models;
 using static manosaba.Characters.SakurabaEma.Powers.InterrogationStartPower;
 using manosaba.Extensions;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -21,15 +20,6 @@ public sealed class InterrogationProgressPower : FieldPowerModel
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromCard<CulpritVerdict>(), HoverTipFactory.FromCard<GuiltConclusive>()];
-
-    internal static HoverTip ForCard(CardModel card)
-    {
-        var power = ModelDb.Power<InterrogationProgressPower>();
-        var description = new LocString("powers", power.SmartDescriptionLocKey);
-        description.Add("Amount", card.IsMutable ? EmaTrialCard.Progress(card) : 0);
-        description.Add("RequiredProgress", EmaTrialCard.RequiredProgress(card));
-        return new HoverTip(power, description.GetFormattedText(), false);
-    }
 
     internal override void AddFieldArgs(LocString description) =>
         description.Add("RequiredProgress", RequiredProgress);

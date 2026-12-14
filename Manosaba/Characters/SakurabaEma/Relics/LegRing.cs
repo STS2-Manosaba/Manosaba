@@ -46,7 +46,7 @@ public sealed class LegRing : LevelingPathCustomRelicModel, Manosaba.Compatibili
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [..base.ExtraHoverTips, SearchTimePower.RequirementHoverTip(GetSearchCardRequirement(RelicLevel)), HoverTipFactory.FromCard<RawTellOwk>(),
-            HoverTipFactory.FromPower<InterrogationStartPower>(), HoverTipFactory.FromPower<GuiltPower>(),
+            HoverTipFactory.FromPower<GuiltPower>(),
             HoverTipFactory.FromCard<Rebuttal>(), HoverTipFactory.FromCard<Question>(), HoverTipFactory.FromCard<Agreement>()];
 
     internal static int GetSearchCardRequirement(int relicLevel)

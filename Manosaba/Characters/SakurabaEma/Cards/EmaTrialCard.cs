@@ -102,12 +102,7 @@ public abstract class EmaTrialCard : PathCustomCardModel
         {
             yield return HoverTipFactory.FromKeyword(ManosabaKeywords.Trial);
             if (Type == CardType.Attack)
-            {
-                yield return HoverTipFactory.FromPower<InterrogationStartPower>();
                 yield return HoverTipFactory.FromPower<LawDevilPower>();
-            }
-            if (HasProgressEffect)
-                yield return InterrogationProgressPower.ForCard(this);
             foreach (IHoverTip tip in TrialExtraHoverTips) yield return tip;
         }
     }
