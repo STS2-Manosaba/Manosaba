@@ -402,6 +402,7 @@ sealed class Policy
         ["energy_carry"] = (0.5, 0, 2),        // 能量會保留時（冰淇淋／冰箱裡的能量），每點剩餘能量 × w_energy × 此值；1.0：冰淇淋 +0.0037、冰箱 −0.046；0.5：冰箱 −0.0008 → 0.5
         ["retain_hold"] = (0.7, 0, 2),         // 保留牌現在打出的機會成本（下回合價值 × 此權重）
         ["energy_power"] = (0, 0, 2),          // per-turn energy powers: value per energy per remaining turn
+        ["perm_stat"] = (0, 0, 2),             // non-power self Strength / Dexterity loss valued by turns left x hits / block cards per turn
         ["power_turns"] = (1.0, 0, 1),        // 能力牌價值依預計剩餘回合（取代依回合數衰減）
         ["stance_rule"] = (0, 0, 1),         // Hiro: Ten/Jin/Chi switch stance -> rest of the set gets the new +-20% damage/block, stance card first
         ["stance_next"] = (0.5, 0, 2),       // stance_rule: weight of the stance left for next turn (x lookahead next-turn damage / block)
@@ -1836,6 +1837,21 @@ sealed class Policy
                     && k.EnergyCost.GetResolved() <= leftE && k.CanPlay(out _, out _)).Sum(k => Hits(k));
                 other -= this["w_str"] * Var(c, "StrengthPower");
                 other += this["temp_str_rule"] * this["w_damage"] * Var(c, "StrengthPower") * tempHits / 10.0;
+            }
+            // perm_stat: a non-power card's own Strength / Dexterity loss lasts the combat -> value it by the turns left and
+            // the deck's attack hits / block cards per turn (flat w_str ignored the fight length; DexterityLoss fell into w_var_other as a gain)
+            if (this["perm_stat"] > 0 && c.TargetType == TargetType.Self && c.Type != CardType.Power
+                && c.GetType().Name is not ("HouseKeeping" or "ShowOff")   // temporary Strength / own power, valued elsewhere
+                && (Var(c, "StrengthPower") > 0 || Var(c, "DexterityLoss") > 0))
+            {
+                remTurns ??= RemainingTurns(player, pcs, enemies);
+                var deckAll = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Where(k => k != c).ToList();
+                double nDeck = Math.Max(1, deckAll.Count), turnsLeft = Math.Max(0, remTurns.Value - 1) + 0.5;
+                double hitsPerTurn = deckAll.Where(k => k.Type == CardType.Attack).Sum(k => Hits(k)) / nDeck * 5;
+                double blockPerTurn = deckAll.Count(k => Var(k, "Block") > 0) / nDeck * 5;
+                double s = Var(c, "StrengthPower"), dl = Var(c, "DexterityLoss");
+                other -= this["w_str"] * s + this["w_var_other"] * dl;
+                other += this["perm_stat"] * turnsLeft * (this["w_damage"] * s * hitsPerTurn - 0.5 * this["w_block"] * dl * blockPerTurn) / 10.0;
             }
             // 藥水選擇（Meruru）：重複 Repeat 次，三選一 輕效格擋（5）／輕效力量（本回合 2）／輕效止痛（回 2）
             if (this["potion_select"] > 0 && c.GetType().Name == "PotionSelect")
