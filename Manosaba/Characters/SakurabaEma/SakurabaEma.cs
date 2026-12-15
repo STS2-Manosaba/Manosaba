@@ -55,7 +55,5 @@ public class SakurabaEma : PlaceholderCharacterModel
 
     public override string CharacterSelectSfx => ManosabaCharacterSfx.CharacterSelectEvent(CharacterId);
     public override string CharacterTransitionSfx => "event:/sfx/ui/wipe_ironclad";
-    public override string CustomAttackSfx => SakurabaEmaSfx.Instance.CharacterAttack ?? null!;
-    public override string CustomCastSfx => SakurabaEmaSfx.Instance.CharacterCast ?? null!;
     public override string CustomDeathSfx => SakurabaEmaSfx.Instance.CharacterDeath ?? null!;
 }

@@ -12,19 +12,7 @@ public sealed class SakurabaEmaSfx : CharacterSfxBase
 
     private const string Dir = "event:/Manosaba/audio/SFX/ema/";
 
-    private static readonly string?[] AttackPool =
-    [
-        Dir + "vo_attack_chigau.ogg", // 0101Adv02_Ema001 ――ちがう！
-        Dir + "vo_attack_konohito.ogg", // 0102Trial07_Ema050 この人だ！
-        Dir + "vo_attack_matte.ogg", // 0105Bad01_Ema001 待って！！
-    ];
-
-    private static readonly string?[] CastPool =
-    [
-        Dir + "vo_cast_makasete.ogg", // 0101Trial10_Ema003 ……うん！ 任せて！
-        Dir + "vo_cast_minnamite.ogg", // 0105Trial08_Ema098 みんな、見て……！
-        Dir + "vo_cast_yoshi.ogg", // 0103Adv05_Ema003 ……よし！
-    ];
+    // 艾瑪不設攻擊／施法語音：出牌時只播審判卡原本的語音（EmaTrialPresentation），避免重疊。
 
     private static readonly string?[] BlockBreakPool =
     [
@@ -41,8 +29,6 @@ public sealed class SakurabaEmaSfx : CharacterSfxBase
         Dir + "vo_blockhit_wawa.ogg", // 0102Adv17_Ema004 わわっ……！
     ];
 
-    public override string? CharacterAttack => SfxPathPick.PickRandomNonEmpty(AttackPool);
-    public override string? CharacterCast => SfxPathPick.PickRandomNonEmpty(CastPool);
     public override string? BlockBreak => SfxPathPick.PickRandomNonEmpty(BlockBreakPool);
     public override string? BlockHit => SfxPathPick.PickRandomNonEmpty(BlockHitPool);
 
