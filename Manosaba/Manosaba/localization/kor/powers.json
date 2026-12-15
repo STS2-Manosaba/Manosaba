@@ -359,6 +359,8 @@
   "MANOSABA-RELIC_SEARCH_POWER.title": "유물 환시",
   "MANOSABA-RELIC_SEARCH_POWER.description": "전투 종료 시 [gold]유물[/gold]을 얻을 기회가 생깁니다.",
   "MANOSABA-RELIC_SEARCH_POWER.smartDescription": "전투 종료 시, 1회당 50% 확률로 [gold]유물[/gold]을 1개 얻습니다. 총 [blue]{Amount}[/blue]회 추첨합니다.",
+  "MANOSABA-NANOKA_EXTREME_DASH_SCALING_POWER.title": "X 대시 성장",
+  "MANOSABA-NANOKA_EXTREME_DASH_SCALING_POWER.description": "이번 전투 동안 나노카의 [gold]X 대시[/gold]가 추가 [gold]정확[/gold] 보너스를 얻습니다. 사용할 때마다 해당 카드의 기본 [gold]정확[/gold] 수치만큼 보너스가 증가합니다.",
   "MANOSABA-TRAP_SETTING_POWER.title": "함정 설치",
   "MANOSABA-TRAP_SETTING_POWER.description": "부여된 뒤 두 번째 턴에 받는 [gold]총격[/gold] 피해가 2배가 됩니다.",
   "MANOSABA-TRAP_SETTING_POWER.smartDescription": "부여된 뒤 두 번째 턴에 받는 [gold]총격[/gold] 피해가 2배가 됩니다.",

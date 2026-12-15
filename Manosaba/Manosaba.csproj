@@ -146,6 +146,7 @@
 		<None Include="Manosaba.json" />
 		<None Include="nuget.config" />
 		<None Include="project.godot" />
+		<None Remove="GPT_PROJECT_CONTEXT.md" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -359,6 +359,8 @@
   "MANOSABA-RELIC_SEARCH_POWER.title": "遺物幻視",
   "MANOSABA-RELIC_SEARCH_POWER.description": "戦闘終了時、[gold]レリック[/gold]を獲得できることがある。",
   "MANOSABA-RELIC_SEARCH_POWER.smartDescription": "戦闘終了時、1回ごとの抽選で50%の確率で[gold]レリック[/gold]を1つ獲得する。抽選回数は[blue]{Amount}[/blue]回。",
+  "MANOSABA-NANOKA_EXTREME_DASH_SCALING_POWER.title": "Xダッシュ成長",
+  "MANOSABA-NANOKA_EXTREME_DASH_SCALING_POWER.description": "この戦闘中、ナノカの[gold]Xダッシュ[/gold]は追加の[gold]精確[/gold]ボーナスを得る。プレイするたび、そのカードの基礎[gold]精確[/gold]値だけボーナスが増加する。",
   "MANOSABA-TRAP_SETTING_POWER.title": "罠設置",
   "MANOSABA-TRAP_SETTING_POWER.description": "付与された次の次のターン、受ける[gold]銃撃[/gold]ダメージが2倍になる。",
   "MANOSABA-TRAP_SETTING_POWER.smartDescription": "付与された次の次のターン、受ける[gold]銃撃[/gold]ダメージが2倍になる。",

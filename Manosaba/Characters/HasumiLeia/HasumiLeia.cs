@@ -36,7 +36,8 @@ public class HasumiLeia : PlaceholderCharacterModel
 
 	public override IReadOnlyList<RelicModel> StartingRelics =>
 	[
-		ModelDb.Relic<Rapier>()
+		ModelDb.Relic<Rapier>(),
+		ModelDb.Relic<TemporaryLeiaPerformanceRelic>()
 	];
 
 	public override CardPoolModel CardPool => ModelDb.CardPool<HasumiLeiaCardPool>();
