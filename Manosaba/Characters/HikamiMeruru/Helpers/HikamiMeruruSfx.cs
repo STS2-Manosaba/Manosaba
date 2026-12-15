@@ -3,61 +3,55 @@ using Manosaba.Audio;
 namespace manosaba.Characters.HikamiMeruru.Helpers;
 
 /// <summary>
-/// 與 <see cref="Manosaba.Characters.TachibanaSherry.Helpers.SherrySfx"/> 相同原理：掛在角色 <c>CustomAttackSfx</c> /
-/// <c>CustomCastSfx</c> / <c>CustomDeathSfx</c>，並於 <c>Entry</c> 內 <c>CharacterSfxRegistry.Register</c>。
+/// 角色語音：掛在角色 <c>CustomAttackSfx</c> / <c>CustomCastSfx</c> / <c>CustomDeathSfx</c>，
+/// 並於 <c>Entry</c> 內 <c>CharacterSfxRegistry.Register</c>。語音取自原作 Voice 資料夾（註解為原始檔與台詞）。
 /// </summary>
 public sealed class HikamiMeruruSfx : CharacterSfxBase
 {
     public static readonly HikamiMeruruSfx Instance = new();
 
-    // ===== A 區：角色層級（BaseLib CustomAttackSfx / CustomCastSfx；由 TriggerAnim Attack/Cast 觸發）=====
-    // 建議路徑（與 Sherry 同層）：res://Manosaba/audio/SFX/hikami_meruru/
-    // public override string? CharacterAttack => "event:/Manosaba/audio/SFX/hikami_meruru/attack.ogg";
-    // public override string? CharacterCast => "event:/Manosaba/audio/SFX/hikami_meruru/cast.ogg";
-    // public override string? CharacterDeath => "event:/Manosaba/audio/SFX/hikami_meruru/death.ogg";
+    private const string Dir = "event:/Manosaba/audio/SFX/meruru/";
 
-    // ===== B 區：卡牌類型（卡牌 OnPlay 中直接呼叫 CharacterSfxBase.Play；多數 Attack 已走 TriggerAnim + A 區）=====
-    // public override string? AttackCardHit => null;
-    // public override string? SkillCardCast => null;
-    // public override string? PowerCardActivate => null;
+    private static readonly string?[] AttackPool =
+    [
+        Dir + "attack_hai.ogg", // 0103Bad02_Meruru004 はい！
+        Dir + "attack_hai2.ogg", // 0104Trial01_Meruru001 は、はい……！
+    ];
 
-    // ===== C 區：戰鬥框架附加音效（原版音效保留，額外疊加）=====
-    // public override string? BlockGain   => null;
-    // public override string? BlockBreak  => null;
-    // public override string? BlockHit    => null;
-    // public override string? Heal        => null;
-    // public override string? BuffApply   => null;
-    // public override string? DebuffApply => null;
-    // public override string? GainEnergy  => null;
+    private static readonly string?[] CastPool =
+    [
+        Dir + "cast_makasete.ogg", // 0205Trial05_Meruru006 ……私に任せてください。
+        Dir + "cast_wakarimashita.ogg", // 0205Trial19_Meruru002 ……わかりました。
+    ];
 
-    // ===== D 區：非戰鬥場景附加音效（原版音效保留，額外疊加）=====
-    // --- 商店 ---
-    // public override string? ShopWelcome    => null;
-    // public override string? ShopThankYou   => null;
-    // public override string? ShopCantAfford => null;
-    // --- 地圖 ---
-    // public override string? MapOpen       => null;
-    // public override string? MapClose      => null;
-    // public override string? MapSelectNode => null;
-    // --- 寶箱 ---
-    // public override string? TreasureOpen => null;
-    // --- 金幣 ---
-    // public override string? GoldGainSmall  => null;
-    // public override string? GoldGainMedium => null;
-    // public override string? GoldGainLarge  => null;
-    // --- 戰鬥開始/結束 ---
-    // public override string? CombatStart    => null;
-    // public override string? CombatVictory  => null;
-    // public override string? TurnStartPlayer => null;
-    // public override string? TurnStartEnemy  => null;
-    // --- 營火 ---
-    // public override string? RestSiteHeal  => null;
-    // public override string? RestSiteSmith => null;
-    // --- 獎勵 ---
-    // public override string? RelicGet  => null;
-    // public override string? PotionGet => null;
-    // --- 卡牌操作 ---
-    // public override string? CardDraw    => null;
-    // public override string? CardExhaust => null;
-    // public override string? CardSelect  => null;
+    private static readonly string?[] BlockBreakPool =
+    [
+        Dir + "blockbreak_hi.ogg", // 0205Bad01_Meruru002 ひっ……！？
+        Dir + "blockbreak_hya.ogg", // 0105Trial07_Meruru007 ひゃっ！？
+        Dir + "blockbreak_uu.ogg", // 0105Trial08_Meruru021 うぅ……！？
+        Dir + "blockbreak_uu2.ogg", // 0105Trial08_Meruru020 ……うぅっ！？
+    ];
+
+    private static readonly string?[] BlockHitPool =
+    [
+        Dir + "blockhit_yada.ogg", // 0105Adv09_Meruru062 やだ……。
+        Dir + "blockhit_e.ogg", // 0205Trial01_Meruru030 えっ……！？
+    ];
+
+    public override string? CharacterAttack => SfxPathPick.PickRandomNonEmpty(AttackPool);
+    public override string? CharacterCast => SfxPathPick.PickRandomNonEmpty(CastPool);
+    public override string? BlockBreak => SfxPathPick.PickRandomNonEmpty(BlockBreakPool);
+    public override string? BlockHit => SfxPathPick.PickRandomNonEmpty(BlockHitPool);
+
+    public override string? CharacterDeath => Dir + "death_gomennasai.ogg"; // 0105Bad01_Meruru004 ごめんなさい。
+    public override string? ShopThankYou => Dir + "shop_thanks_hai.ogg"; // 0205Trial14_Meruru001 ……はい。
+    public override string? ShopCantAfford => Dir + "shop_cantafford_sonna.ogg"; // 0104Trial08_Meruru008 そんな……！
+    public override string? MapSelectNode => Dir + "map_select_ano.ogg"; // 0105Adv09_Meruru048 あの。
+    public override string? TreasureOpen => Dir + "treasure_korewa.ogg"; // 0102Adv20_Meruru008 これは……。
+    public override string? CombatStart => Dir + "combat_start_haiii.ogg"; // 0101Adv30_Meruru003 はいぃぃぃ……！
+    public override string? CombatVictory => Dir + "victory_mochiron.ogg"; // 0104Adv01_Meruru011 もちろんです……！
+    public override string? RestSiteHeal => Dir + "rest_heal_suiminyaku.ogg"; // 0104Trial06_Meruru007 【睡眠薬】……？
+    public override string? RestSiteSmith => Dir + "rest_smith_hai.ogg"; // 0104Adv03_Meruru019 ……はい！
+    public override string? RelicGet => Dir + "relic_iindesuka.ogg"; // 0105Bad02_Meruru016 ……いいんですか？
+    public override string? PotionGet => Dir + "potion_sonokusuri.ogg"; // 0105Trial08_Meruru018 ……そ、その薬は……。
 }

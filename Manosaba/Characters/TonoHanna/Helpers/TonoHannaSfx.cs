@@ -74,7 +74,7 @@ public sealed class TonoHannaSfx : CharacterSfxBase
     // public override string? GoldGainMedium => null;
     // public override string? GoldGainLarge  => null;
     // --- 戰鬥開始/結束 ---
-    // public override string? CombatStart    => null;
+    public override string? CombatStart    => "event:/Manosaba/audio/SFX/hanna/combat_start_ayashii.ogg"; // 0201Trial11_Hanna004 あ……怪しいですわ！
     public override string? CombatVictory  => "event:/Manosaba/audio/SFX/hanna/sonodouridesuwa.ogg";
     // public override string? TurnStartPlayer => null;
     // public override string? TurnStartEnemy  => null;

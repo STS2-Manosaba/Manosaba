@@ -71,7 +71,7 @@ public class SherrySfx : CharacterSfxBase
     // public override string? GoldGainMedium => null;
     // public override string? GoldGainLarge  => null;
     // --- 戰鬥開始/結束 ---
-    // public override string? CombatStart    => null;
+    public override string? CombatStart    => "event:/Manosaba/audio/SFX/sherry/combat_start_hajimemashou.ogg"; // 0204Trial00_Sherry001 それでは……話し合いを始めましょうか！
     public override string? CombatVictory  => "event:/Manosaba/audio/SFX/sherry/kawaii.MP3";
     // public override string? TurnStartPlayer => null;
     // public override string? TurnStartEnemy  => null;

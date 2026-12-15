@@ -24,6 +24,8 @@ using manosaba.Characters.NikaidoHiro.Relics;
 using manosaba.Characters.SaekiMiria;
 using manosaba.Characters.SaekiMiria.Helpers;
 using manosaba.Characters.SaekiMiria.Relics;
+using manosaba.Characters.SakurabaEma;
+using manosaba.Characters.SakurabaEma.Helpers;
 using manosaba.Characters.SakurabaEma.Relics;
 using manosaba.Characters.HasumiLeia;
 using manosaba.Characters.HasumiLeia.Helpers;
@@ -97,6 +99,7 @@ public class Entry
         CharacterSfxRegistry.Register(HikamiMeruru.CharacterId, HikamiMeruruSfx.Instance);
         CharacterSfxRegistry.Register(TonoHanna.CharacterId, TonoHannaSfx.Instance);
         CharacterSfxRegistry.Register(SawatariCoco.CharacterId, SawatariCocoSfx.Instance);
+        CharacterSfxRegistry.Register(SakurabaEma.CharacterId, SakurabaEmaSfx.Instance);
         Log.Debug("Mod initialized!");
     }
 }

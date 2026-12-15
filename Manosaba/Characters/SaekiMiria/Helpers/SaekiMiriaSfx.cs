@@ -3,61 +3,58 @@ using Manosaba.Audio;
 namespace manosaba.Characters.SaekiMiria.Helpers;
 
 /// <summary>
-/// 與 <see cref="Manosaba.Characters.TachibanaSherry.Helpers.SherrySfx"/> 相同原理：掛在角色 <c>CustomAttackSfx</c> /
-/// <c>CustomCastSfx</c> / <c>CustomDeathSfx</c>，並於 <c>Entry</c> 內 <c>CharacterSfxRegistry.Register</c>。
+/// 角色語音：掛在角色 <c>CustomAttackSfx</c> / <c>CustomCastSfx</c> / <c>CustomDeathSfx</c>，
+/// 並於 <c>Entry</c> 內 <c>CharacterSfxRegistry.Register</c>。語音取自原作 Voice 資料夾（註解為原始檔與台詞）。
 /// </summary>
 public sealed class SaekiMiriaSfx : CharacterSfxBase
 {
     public static readonly SaekiMiriaSfx Instance = new();
 
-    // ===== A 區：角色層級（BaseLib CustomAttackSfx / CustomCastSfx；由 TriggerAnim Attack/Cast 觸發）=====
-    // 建議路徑（與 Sherry 同層）：res://Manosaba/audio/SFX/saeki_miria/
-    // public override string? CharacterAttack => "event:/Manosaba/audio/SFX/saeki_miria/attack.ogg";
-    // public override string? CharacterCast => "event:/Manosaba/audio/SFX/saeki_miria/cast.ogg";
-    // public override string? CharacterDeath => "event:/Manosaba/audio/SFX/saeki_miria/death.ogg";
+    private const string Dir = "event:/Manosaba/audio/SFX/miria/";
 
-    // ===== B 區：卡牌類型（卡牌 OnPlay 中直接呼叫 CharacterSfxBase.Play；多數 Attack 已走 TriggerAnim + A 區）=====
-    // public override string? AttackCardHit => null;
-    // public override string? SkillCardCast => null;
-    // public override string? PowerCardActivate => null;
+    private static readonly string?[] AttackPool =
+    [
+        Dir + "attack_waa.ogg", // 0101Adv12_Miria002 わぁっ！
+        Dir + "attack_zako.ogg", // 0101Adv22_Miria002 ザコ……。
+        Dir + "attack_mochiron.ogg", // 0102Adv02_Miria003 もちろん……っっ
+    ];
 
-    // ===== C 區：戰鬥框架附加音效（原版音效保留，額外疊加）=====
-    // public override string? BlockGain   => null;
-    // public override string? BlockBreak  => null;
-    // public override string? BlockHit    => null;
-    // public override string? Heal        => null;
-    // public override string? BuffApply   => null;
-    // public override string? DebuffApply => null;
-    // public override string? GainEnergy  => null;
+    private static readonly string?[] CastPool =
+    [
+        Dir + "cast_ganbarimasu.ogg", // 0202Adv05_Miria006 はい、頑張ります……。
+        Dir + "cast_kinishinaide.ogg", // 0102Adv11_Miria011 気にしないでいいから。
+        Dir + "cast_machigau.ogg", // 0206Trial08_Miria001 人は……間違うよ。
+    ];
 
-    // ===== D 區：非戰鬥場景附加音效（原版音效保留，額外疊加）=====
-    // --- 商店 ---
-    // public override string? ShopWelcome    => null;
-    // public override string? ShopThankYou   => null;
-    // public override string? ShopCantAfford => null;
-    // --- 地圖 ---
-    // public override string? MapOpen       => null;
-    // public override string? MapClose      => null;
-    // public override string? MapSelectNode => null;
-    // --- 寶箱 ---
-    // public override string? TreasureOpen => null;
-    // --- 金幣 ---
-    // public override string? GoldGainSmall  => null;
-    // public override string? GoldGainMedium => null;
-    // public override string? GoldGainLarge  => null;
-    // --- 戰鬥開始/結束 ---
-    // public override string? CombatStart    => null;
-    // public override string? CombatVictory  => null;
-    // public override string? TurnStartPlayer => null;
-    // public override string? TurnStartEnemy  => null;
-    // --- 營火 ---
-    // public override string? RestSiteHeal  => null;
-    // public override string? RestSiteSmith => null;
-    // --- 獎勵 ---
-    // public override string? RelicGet  => null;
-    // public override string? PotionGet => null;
-    // --- 卡牌操作 ---
-    // public override string? CardDraw    => null;
-    // public override string? CardExhaust => null;
-    // public override string? CardSelect  => null;
+    private static readonly string?[] BlockBreakPool =
+    [
+        Dir + "blockbreak_itai.ogg", // 0204Adv01_Miria006 あうっ、痛い！
+        Dir + "blockbreak_ugu.ogg", // 0205Trial18_Miria030 うぐっ……！
+        Dir + "blockbreak_gu.ogg", // 0102Adv16_Miria001 ぐっ……。
+        Dir + "blockbreak_uwa.ogg", // 0102Bad02_Miria001 うわっ！？
+        Dir + "blockbreak_hie.ogg", // 0205Bad01_Miria001 ひっ、ひぇっ！？
+    ];
+
+    private static readonly string?[] BlockHitPool =
+    [
+        Dir + "blockhit_kowai.ogg", // 0102Adv05_Miria018 怖い怖い、怖いって～！！
+        Dir + "blockhit_haa.ogg", // 0101Adv12_Miria005 はあぁ……。
+    ];
+
+    public override string? CharacterAttack => SfxPathPick.PickRandomNonEmpty(AttackPool);
+    public override string? CharacterCast => SfxPathPick.PickRandomNonEmpty(CastPool);
+    public override string? BlockBreak => SfxPathPick.PickRandomNonEmpty(BlockBreakPool);
+    public override string? BlockHit => SfxPathPick.PickRandomNonEmpty(BlockHitPool);
+
+    public override string? CharacterDeath => Dir + "death_gomen.ogg"; // 0102Adv16_Miria005 ……みんな、ごめん。
+    public override string? ShopThankYou => Dir + "shop_thanks_kiniitta.ogg"; // 0102Bad02_Miria047 気に入ってくれた？
+    public override string? ShopCantAfford => Dir + "shop_cantafford_haa.ogg"; // 0101Adv12_Miria001 ……はあ。
+    public override string? MapSelectNode => Dir + "map_select_nandai.ogg"; // 0102Adv05_Miria006 ん？ なんだい？
+    public override string? TreasureOpen => Dir + "treasure_ringo.ogg"; // 0101Trial14_Miria007 ……リンゴだ！
+    public override string? CombatStart => Dir + "combat_start_ojisan.ogg"; // 0102Adv06_Miria003 おじさんでいいよもう……。
+    public override string? CombatVictory => Dir + "victory_sugoine.ogg"; // 0202Adv05_Miria008 え、もう？ すごいね……。
+    public override string? RestSiteHeal => Dir + "rest_heal_oyasumi.ogg"; // 0102Bad02_Miria024 うん、おやすみ。
+    public override string? RestSiteSmith => Dir + "rest_smith_tashikani.ogg"; // 0203Trial12_Miria003 た、たしかに……！
+    public override string? RelicGet => Dir + "relic_attakai.ogg"; // 0102Bad02_Miria074 あったかい……。
+    public override string? PotionGet => Dir + "potion_majokorosu.ogg"; // 0203Trial08_Miria008 【魔女を殺す薬】……だっけ。
 }

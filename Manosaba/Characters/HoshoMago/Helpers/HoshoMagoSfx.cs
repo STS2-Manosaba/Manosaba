@@ -3,61 +3,58 @@ using Manosaba.Audio;
 namespace manosaba.Characters.HoshoMago.Helpers;
 
 /// <summary>
-/// 與 <see cref="Manosaba.Characters.TachibanaSherry.Helpers.SherrySfx"/> 相同原理：掛在角色 <c>CustomAttackSfx</c> /
-/// <c>CustomCastSfx</c> / <c>CustomDeathSfx</c>，並於 <c>Entry</c> 內 <c>CharacterSfxRegistry.Register</c>。
+/// 角色語音：掛在角色 <c>CustomAttackSfx</c> / <c>CustomCastSfx</c> / <c>CustomDeathSfx</c>，
+/// 並於 <c>Entry</c> 內 <c>CharacterSfxRegistry.Register</c>。語音取自原作 Voice 資料夾（註解為原始檔與台詞）。
 /// </summary>
 public sealed class HoshoMagoSfx : CharacterSfxBase
 {
     public static readonly HoshoMagoSfx Instance = new();
 
-    // ===== A 區：角色層級（BaseLib CustomAttackSfx / CustomCastSfx；由 TriggerAnim Attack/Cast 觸發）=====
-    // 建議路徑（與 Sherry 同層）：res://Manosaba/audio/SFX/hosho_mago/
-    // public override string? CharacterAttack => "event:/Manosaba/audio/SFX/hosho_mago/attack.ogg";
-    // public override string? CharacterCast => "event:/Manosaba/audio/SFX/hosho_mago/cast.ogg";
-    // public override string? CharacterDeath => "event:/Manosaba/audio/SFX/hosho_mago/death.ogg";
+    private const string Dir = "event:/Manosaba/audio/SFX/mago/";
 
-    // ===== B 區：卡牌類型（卡牌 OnPlay 中直接呼叫 CharacterSfxBase.Play；多數 Attack 已走 TriggerAnim + A 區）=====
-    // public override string? AttackCardHit => null;
-    // public override string? SkillCardCast => null;
-    // public override string? PowerCardActivate => null;
+    private static readonly string?[] AttackPool =
+    [
+        Dir + "attack_kyakka.ogg", // 0105Trial06_Margo013 却下。
+        Dir + "attack_usone.ogg", // 0205Trial09_Margo012 嘘ね。
+        Dir + "attack_hattari.ogg", // 0201Trial11_Margo037 ハッタリね。
+    ];
 
-    // ===== C 區：戰鬥框架附加音效（原版音效保留，額外疊加）=====
-    // public override string? BlockGain   => null;
-    // public override string? BlockBreak  => null;
-    // public override string? BlockHit    => null;
-    // public override string? Heal        => null;
-    // public override string? BuffApply   => null;
-    // public override string? DebuffApply => null;
-    // public override string? GainEnergy  => null;
+    private static readonly string?[] CastPool =
+    [
+        Dir + "cast_souiukoto.ogg", // 0102Trial02_Margo004 そういうこと♡
+        Dir + "cast_fufufu.ogg", // 0205Trial09_Margo022 ……ふふふ♡
+        Dir + "cast_fufu.ogg", // 0201Trial11_Margo036 ……ふふ。
+    ];
 
-    // ===== D 區：非戰鬥場景附加音效（原版音效保留，額外疊加）=====
-    // --- 商店 ---
-    // public override string? ShopWelcome    => null;
-    // public override string? ShopThankYou   => null;
-    // public override string? ShopCantAfford => null;
-    // --- 地圖 ---
-    // public override string? MapOpen       => null;
-    // public override string? MapClose      => null;
-    // public override string? MapSelectNode => null;
-    // --- 寶箱 ---
-    // public override string? TreasureOpen => null;
-    // --- 金幣 ---
-    // public override string? GoldGainSmall  => null;
-    // public override string? GoldGainMedium => null;
-    // public override string? GoldGainLarge  => null;
-    // --- 戰鬥開始/結束 ---
-    // public override string? CombatStart    => null;
-    // public override string? CombatVictory  => null;
-    // public override string? TurnStartPlayer => null;
-    // public override string? TurnStartEnemy  => null;
-    // --- 營火 ---
-    // public override string? RestSiteHeal  => null;
-    // public override string? RestSiteSmith => null;
-    // --- 獎勵 ---
-    // public override string? RelicGet  => null;
-    // public override string? PotionGet => null;
-    // --- 卡牌操作 ---
-    // public override string? CardDraw    => null;
-    // public override string? CardExhaust => null;
-    // public override string? CardSelect  => null;
+    private static readonly string?[] BlockBreakPool =
+    [
+        Dir + "blockbreak_ku.ogg", // 0201Trial11_Margo055 くっ……！
+        Dir + "blockbreak_ku2.ogg", // 0104Trial04_Margo021 くっ……！
+        Dir + "blockbreak_ku3.ogg", // 0201Trial11_Margo058 くっ……！
+        Dir + "blockbreak_hiaaa.ogg", // 0201Adv09_Margo001 ひあああああぁっ！
+        Dir + "blockbreak_goho.ogg", // 0105Adv07_Margo017 ごほっ……。
+    ];
+
+    private static readonly string?[] BlockHitPool =
+    [
+        Dir + "blockhit_fuun.ogg", // 0201Trial08_Margo010 ……ふぅん？
+        Dir + "blockhit_hisshine.ogg", // 0205Trial08_Margo017 ……必死ね。
+    ];
+
+    public override string? CharacterAttack => SfxPathPick.PickRandomNonEmpty(AttackPool);
+    public override string? CharacterCast => SfxPathPick.PickRandomNonEmpty(CastPool);
+    public override string? BlockBreak => SfxPathPick.PickRandomNonEmpty(BlockBreakPool);
+    public override string? BlockHit => SfxPathPick.PickRandomNonEmpty(BlockHitPool);
+
+    public override string? CharacterDeath => Dir + "death_watashinomake.ogg"; // 0201Trial12_Margo030 私の負け……。
+    public override string? ShopThankYou => Dir + "shop_thanks_arigato.ogg"; // 0102Trial06_Margo016 ふふ、ありがと♡
+    public override string? ShopCantAfford => Dir + "shop_cantafford_zannen.ogg"; // 0105Trial02_Margo008 あら、残念。
+    public override string? MapSelectNode => Dir + "map_select_ara.ogg"; // 0101Adv13_Margo001 ――あら。
+    public override string? TreasureOpen => Dir + "treasure_koreyo.ogg"; // 0104Trial06_Margo035 これよ。
+    public override string? CombatStart => Dir + "combat_start_hajimete.ogg"; // 0102Adv26_Margo001 ええ。始めて構わないわ。
+    public override string? CombatVictory => Dir + "victory_kouei.ogg"; // 0201Trial11_Margo012 あら、お褒めいただき光栄だわ♡
+    public override string? RestSiteHeal => Dir + "rest_heal_yasuminasai.ogg"; // 0105Trial08_Margo010 もう、休みなさい。
+    public override string? RestSiteSmith => Dir + "rest_smith_iiwayo.ogg"; // 0103Trial03_Margo007 いいわよ。
+    public override string? RelicGet => Dir + "relic_naruhodone.ogg"; // 0104Trial08_Margo006 ……なるほどね。
+    public override string? PotionGet => Dir + "potion_kizuwonaosu.ogg"; // 0105Trial05_Margo008 傷を治す――。
 }

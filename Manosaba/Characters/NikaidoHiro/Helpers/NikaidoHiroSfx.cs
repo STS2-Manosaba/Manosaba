@@ -3,61 +3,58 @@ using Manosaba.Audio;
 namespace manosaba.Characters.NikaidoHiro.Helpers;
 
 /// <summary>
-/// 與 <see cref="Manosaba.Characters.TachibanaSherry.Helpers.SherrySfx"/> 相同原理：掛在角色 <c>CustomAttackSfx</c> /
-/// <c>CustomCastSfx</c> / <c>CustomDeathSfx</c>，並於 <c>Entry</c> 內 <c>CharacterSfxRegistry.Register</c>。
+/// 角色語音：掛在角色 <c>CustomAttackSfx</c> / <c>CustomCastSfx</c> / <c>CustomDeathSfx</c>，
+/// 並於 <c>Entry</c> 內 <c>CharacterSfxRegistry.Register</c>。語音取自原作 Voice 資料夾（註解為原始檔與台詞）。
 /// </summary>
 public sealed class NikaidoHiroSfx : CharacterSfxBase
 {
     public static readonly NikaidoHiroSfx Instance = new();
 
-    // ===== A 區：角色層級（BaseLib CustomAttackSfx / CustomCastSfx；由 TriggerAnim Attack/Cast 觸發）=====
-    // 建議路徑（與 Sherry 同層）：res://Manosaba/audio/SFX/nikaido_hiro/
-    // public override string? CharacterAttack => "event:/Manosaba/audio/SFX/nikaido_hiro/attack.ogg";
-    // public override string? CharacterCast => "event:/Manosaba/audio/SFX/nikaido_hiro/cast.ogg";
-    // public override string? CharacterDeath => "event:/Manosaba/audio/SFX/nikaido_hiro/death.ogg";
+    private const string Dir = "event:/Manosaba/audio/SFX/hiro/";
 
-    // ===== B 區：卡牌類型（卡牌 OnPlay 中直接呼叫 CharacterSfxBase.Play；多數 Attack 已走 TriggerAnim + A 區）=====
-    // public override string? AttackCardHit => null;
-    // public override string? SkillCardCast => null;
-    // public override string? PowerCardActivate => null;
+    private static readonly string?[] AttackPool =
+    [
+        Dir + "attack_usoda.ogg", // 0201Adv26_Hiro009 嘘だ！！
+        Dir + "attack_kyakka.ogg", // 0201Adv13_Hiro025 却下。
+        Dir + "attack_matta.ogg", // 0206Trial02_Hiro013 ……待った！
+    ];
 
-    // ===== C 區：戰鬥框架附加音效（原版音效保留，額外疊加）=====
-    // public override string? BlockGain   => null;
-    // public override string? BlockBreak  => null;
-    // public override string? BlockHit    => null;
-    // public override string? Heal        => null;
-    // public override string? BuffApply   => null;
-    // public override string? DebuffApply => null;
-    // public override string? GainEnergy  => null;
+    private static readonly string?[] CastPool =
+    [
+        Dir + "cast_kibou.ogg", // 0205Trial10_Hiro044 【希望】だ。
+        Dir + "cast_mahou.ogg", // 0203Trial10_Hiro047 ――魔法だ。
+        Dir + "cast_iidarou.ogg", // 0203Trial12_Hiro057 ……いいだろう。
+    ];
 
-    // ===== D 區：非戰鬥場景附加音效（原版音效保留，額外疊加）=====
-    // --- 商店 ---
-    // public override string? ShopWelcome    => null;
-    // public override string? ShopThankYou   => null;
-    // public override string? ShopCantAfford => null;
-    // --- 地圖 ---
-    // public override string? MapOpen       => null;
-    // public override string? MapClose      => null;
-    // public override string? MapSelectNode => null;
-    // --- 寶箱 ---
-    // public override string? TreasureOpen => null;
-    // --- 金幣 ---
-    // public override string? GoldGainSmall  => null;
-    // public override string? GoldGainMedium => null;
-    // public override string? GoldGainLarge  => null;
-    // --- 戰鬥開始/結束 ---
-    // public override string? CombatStart    => null;
-    // public override string? CombatVictory  => null;
-    // public override string? TurnStartPlayer => null;
-    // public override string? TurnStartEnemy  => null;
-    // --- 營火 ---
-    // public override string? RestSiteHeal  => null;
-    // public override string? RestSiteSmith => null;
-    // --- 獎勵 ---
-    // public override string? RelicGet  => null;
-    // public override string? PotionGet => null;
-    // --- 卡牌操作 ---
-    // public override string? CardDraw    => null;
-    // public override string? CardExhaust => null;
-    // public override string? CardSelect  => null;
+    private static readonly string?[] BlockBreakPool =
+    [
+        Dir + "blockbreak_ugu.ogg", // 0203Adv10_Hiro006 うぐ……っ
+        Dir + "blockbreak_ugu2.ogg", // 0202Adv14_Hiro021 うぐっ！？
+        Dir + "blockbreak_guu.ogg", // 0205Trial12_Hiro064 ぐぅっ……！？
+        Dir + "blockbreak_ku.ogg", // 0202Bad01_Hiro014 くっ！
+        Dir + "blockbreak_kaha.ogg", // 0203Bad01_Hiro019 くっ、かはっ……。
+    ];
+
+    private static readonly string?[] BlockHitPool =
+    [
+        Dir + "blockhit_kotowaru.ogg", // 0201Adv24_Hiro021 ……断る。
+        Dir + "blockhit_usodane.ogg", // 0201Trial08_Hiro032 ……嘘だね。
+    ];
+
+    public override string? CharacterAttack => SfxPathPick.PickRandomNonEmpty(AttackPool);
+    public override string? CharacterCast => SfxPathPick.PickRandomNonEmpty(CastPool);
+    public override string? BlockBreak => SfxPathPick.PickRandomNonEmpty(BlockBreakPool);
+    public override string? BlockHit => SfxPathPick.PickRandomNonEmpty(BlockHitPool);
+
+    public override string? CharacterDeath => Dir + "death_sumanai.ogg"; // CommonBad11_Hiro001 すまない……。
+    public override string? ShopThankYou => Dir + "shop_thanks_tasukaru.ogg"; // 0205Trial23_Hiro040 ……助かるよ。
+    public override string? ShopCantAfford => Dir + "shop_cantafford_dameda.ogg"; // 0201Adv08_Hiro015 ダメだ。
+    public override string? MapSelectNode => Dir + "map_select_tsugi.ogg"; // 0201Adv04_Hiro017 次！
+    public override string? TreasureOpen => Dir + "treasure_korewa.ogg"; // 0202Adv10_Hiro012 これは……。
+    public override string? CombatStart => Dir + "combat_start_junbi.ogg"; // 0204Adv01_Hiro010 準備はいいか？
+    public override string? CombatVictory => Dir + "victory_ijou.ogg"; // 0201Adv04_Hiro028 以上！
+    public override string? RestSiteHeal => Dir + "rest_heal_fuu.ogg"; // 0201Adv21_Hiro022 ……ふぅ。
+    public override string? RestSiteSmith => Dir + "rest_smith_sonotoori.ogg"; // 0202Trial09_Hiro050 その通り。
+    public override string? RelicGet => Dir + "relic_kansha.ogg"; // 0201Trial02_Hiro008 ……ああ、ありがとう。感謝する。
+    public override string? PotionGet => Dir + "potion_majokorosu.ogg"; // 0202Adv19_Hiro006 ……【魔女を殺す薬】か。
 }
