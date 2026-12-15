@@ -35,6 +35,9 @@ static class CardVariants
                 h.Patch(AccessTools.Method(AccessTools.TypeByName("Manosaba.Characters.TonoHanna.Cards." + card), "OnPlay"),
                     postfix: new HarmonyMethod(typeof(CardVariants), nameof(PostExtra)));
         if (On.Contains("leia_vuln") || On.Contains("leia_vuln2")) InstallLeia(h);
+        if (On.Contains("fridge_noretain"))
+            h.Patch(AccessTools.Method(AccessTools.TypeByName("Manosaba.Characters.TonoHanna.Powers.EnergyInFridgePower"), "ShouldPlayerResetEnergy"),
+                prefix: new HarmonyMethod(typeof(CardVariants), nameof(PreResetTrue)));
         Console.WriteLine("    card variants: " + string.Join(",", On));
     }
 
@@ -51,6 +54,7 @@ static class CardVariants
         ("diw_draw2", "DreamsInjuredWings"), ("sew_tutor", "Sewing"), ("fly_energy", "WitchIslandCanFly"),
         ("devil_dmg", "DevilsDice"), ("angel_draw", "AngelsDice"),
         // 第二批（更有感）：
+        ("fridge_nostr", "EnergyInFridge"),     // diagnosis: cancel the -2 Strength
         ("diw_energy", "DreamsInjuredWings"),   // 夢的翅膀：再獲得 1 能量
         ("devil_weak", "DevilsDice"),           // 惡魔的骰子：再給 1 層虛弱
         ("angel_energy", "AngelsDice"),         // 天使的骰子：點數 ≥4 時（格擋 ≥8）再獲得 1 能量
@@ -108,6 +112,7 @@ static class CardVariants
             switch (code)
             {
                 case "diw_draw2": await CardPileCmd.Draw(ctx, 2, owner); break;
+                case "fridge_nostr": await PowerCmd.Apply<MegaCrit.Sts2.Core.Models.Powers.StrengthPower>(ctx, owner.Creature, 2m, owner.Creature, card); break;
                 case "angel_draw": await CardPileCmd.Draw(ctx, 1, owner); break;
                 case "fly_draw": await CardPileCmd.Draw(ctx, 1, owner); break;
                 case "diw_draw1": await CardPileCmd.Draw(ctx, 1, owner); break;
@@ -207,6 +212,8 @@ static class CardVariants
             foreach (var v in vars.Where(v => v.Name == name)) v.BaseValue = val;
         __result = vars;
     }
+
+    static bool PreResetTrue(ref bool __result) { __result = true; return false; }
 
     static bool PreSuspicion(CardModel __instance, PlayerChoiceContext choiceContext, ref Task __result)
     {

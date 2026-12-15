@@ -401,7 +401,8 @@ sealed class Policy
         ["next_lethal"] = (0.0, 0, 50),        // 下回合致死風險扣分（下回合威脅 − 預期格擋 ≥ 剩餘生命）；8：固定牌組 52452 對 −0.0007±0.0009 → 關
         ["energy_carry"] = (0.5, 0, 2),        // 能量會保留時（冰淇淋／冰箱裡的能量），每點剩餘能量 × w_energy × 此值；1.0：冰淇淋 +0.0037、冰箱 −0.046；0.5：冰箱 −0.0008 → 0.5
         ["retain_hold"] = (0.7, 0, 2),         // 保留牌現在打出的機會成本（下回合價值 × 此權重）
-        ["power_turns"] = (1.0, 0, 1),         // 能力牌價值依預計剩餘回合（取代依回合數衰減）
+        ["energy_power"] = (0, 0, 2),          // per-turn energy powers: value per energy per remaining turn
+        ["power_turns"] = (1.0, 0, 1),        // 能力牌價值依預計剩餘回合（取代依回合數衰減）
         ["stance_rule"] = (0, 0, 1),         // Hiro: Ten/Jin/Chi switch stance -> rest of the set gets the new +-20% damage/block, stance card first
         ["stance_next"] = (0.5, 0, 2),       // stance_rule: weight of the stance left for next turn (x lookahead next-turn damage / block)
         ["lookahead"] = (0.5, 0, 1),           // 兩回合前瞻（模型）：下回合先手擊殺、留下的易傷／力量／虛弱；1.0：+0.49/−1.08；0.5：−0.04/+1.16/+0.21（1170 局）→ 0.5
@@ -1426,6 +1427,7 @@ sealed class Policy
     static string? StanceOf(CardModel c) => c.GetType().Name switch { "StrikeTen" => "High", "StrikeJin" => "Mid", "StrikeChi" => "Low", _ => null };
     static double StanceDmg(string s) => s == "High" ? 1.2 : s == "Low" ? 0.8 : 1.0;
     static double StanceBlk(string s) => s == "High" ? 0.8 : s == "Low" ? 1.2 : 1.0;
+    static readonly Dictionary<string, double> EnergyPerTurnPowers = new() { ["EnergyInFridge"] = 1, ["MysteriousJungler"] = 1 };
     static readonly HashSet<string> NextTurnEnergyCards =new() { "PicnicTime", "Prepare", "Dancing", "EnvironmentExplore", "NanokaSearch", "Persuasion", "WitchIslandCanFly" };
     static readonly HashSet<string> ThinCards =new() { "RapierTrick", "PaperMaking", "CleanUp", "Cotton", "WhatDoYouMean" };
 
@@ -2011,6 +2013,13 @@ sealed class Policy
                     other += this["w_power"] * Math.Clamp((remTurns.Value - 1) / 3.0, 0, 1.5);
                 }
                 else other += this["w_power"] * Math.Max(0, 1 - this["power_decay"] * (turn - 1));
+                // energy_power: powers that give energy every turn (sensitivity 12/14: +1 energy/turn is the strongest lever
+                // for weak characters) are worth k per energy per remaining turn on top of the generic power value
+                if (this["energy_power"] > 0 && EnergyPerTurnPowers.TryGetValue(c.GetType().Name, out double ept))
+                {
+                    remTurns ??= RemainingTurns(player, pcs, enemies);
+                    other += this["energy_power"] * ept * Math.Max(0, remTurns.Value - 1);
+                }
             }
             // Alisa Blazing: each stack retaliates (Burn, Final Countdown, Blast) on every Fireball Swarm absorption;
             // expected absorptions = current swarm stacks + swarm likely gained over the remaining turns
