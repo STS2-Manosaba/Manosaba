@@ -29,7 +29,7 @@ public static class EnergySwordHistory
 
     public static int GetPowerCardsPlayed(CardModel card)
     {
-        ICombatState? combatState = card.CombatState ?? card.Owner?.PlayerCombatState;
+        ICombatState? combatState = card.CombatState;
         if (combatState == null || card.Owner is not { } owner)
         {
             return 0;

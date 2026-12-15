@@ -56,7 +56,7 @@ public sealed class EnergySword : PathCustomCardModel
             decimal damage = GetBaseVar().BaseValue + GetExtraVar().BaseValue * EnergySwordHistory.GetPowerCardsPlayed(card);
             if (runGlobalHooks)
             {
-                ICombatState? combatState = card.CombatState ?? card.Owner?.Creature?.CombatState;
+                ICombatState? combatState = card.CombatState;
                 if (combatState == null || card.Owner == null)
                 {
                     PreviewValue = Math.Max(damage, 0m);
@@ -71,6 +71,7 @@ public sealed class EnergySword : PathCustomCardModel
                         damage,
                         Props,
                         card,
+                        null,
                         ModifyDamageHookType.All,
                         previewMode,
                         out IEnumerable<AbstractModel> _);
@@ -115,7 +116,7 @@ public sealed class EnergySword : PathCustomCardModel
         decimal damage = DynamicVars.CalculationBase.BaseValue +
             DynamicVars.ExtraDamage.BaseValue * EnergySwordHistory.GetPowerCardsPlayed(this);
         await DamageCmd.Attack(damage)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .Targeting(target)
             .Execute(choiceContext);
     }
