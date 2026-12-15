@@ -615,7 +615,7 @@ TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G35,BYGONE_EFFIGY_ELITE,0,1.0000,9,0,1
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G35,BYRDONIS_ELITE,0,1.0000,9,0,1.0000,9
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G35,CEREMONIAL_BEAST_BOSS,0,1.0000,8,0,1.0000,7
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G35,CUBEX_CONSTRUCT_NORMAL,1,0.4394,8,1,0.2424,7
-TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G35,FLYCONID_NORMAL,1,0.3333,9,1,0.3788,8
+TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G35,FLYCONID_NORMAL,1,0.3636,9,1,0.3788,8
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G35,FOGMOG_NORMAL,1,0.8182,11,1,0.6515,10
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G35,INKLETS_NORMAL,1,0.1818,6,1,0.2727,5
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G35,MAWLER_NORMAL,1,0.3333,9,1,0.2424,8
@@ -4612,7 +4612,7 @@ TonoHanna,Suspicion+1,Basic,Skill,0,G17,BYRDONIS_ELITE,0,1.0000,6,0,1.0000,8
 TonoHanna,Suspicion+1,Basic,Skill,0,G17,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,7
 TonoHanna,Suspicion+1,Basic,Skill,0,G17,CUBEX_CONSTRUCT_NORMAL,1,0.4242,7,1,0.4242,8
 TonoHanna,Suspicion+1,Basic,Skill,0,G17,FLYCONID_NORMAL,1,0.5758,9,1,0.2727,9
-TonoHanna,Suspicion+1,Basic,Skill,0,G17,FOGMOG_NORMAL,1,0.6364,9,1,0.5606,11
+TonoHanna,Suspicion+1,Basic,Skill,0,G17,FOGMOG_NORMAL,1,0.7576,10,1,0.5606,11
 TonoHanna,Suspicion+1,Basic,Skill,0,G17,INKLETS_NORMAL,1,0.0455,5,1,0.1061,5
 TonoHanna,Suspicion+1,Basic,Skill,0,G17,MAWLER_NORMAL,1,0.5606,8,1,0.3939,11
 TonoHanna,Suspicion+1,Basic,Skill,0,G17,NIBBITS_NORMAL,1,0.8788,12,1,0.6061,10
@@ -4725,7 +4725,7 @@ TonoHanna,Suspicion+1,Basic,Skill,0,G23,INKLETS_NORMAL,1,0.1515,4,1,0.2576,5
 TonoHanna,Suspicion+1,Basic,Skill,0,G23,MAWLER_NORMAL,1,0.1515,8,1,0.3939,8
 TonoHanna,Suspicion+1,Basic,Skill,0,G23,NIBBITS_NORMAL,1,0.5000,7,1,0.6818,10
 TonoHanna,Suspicion+1,Basic,Skill,0,G23,OVERGROWTH_CRAWLERS,0,1.0000,9,0,1.0000,10
-TonoHanna,Suspicion+1,Basic,Skill,0,G23,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,9
+TonoHanna,Suspicion+1,Basic,Skill,0,G23,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,9
 TonoHanna,Suspicion+1,Basic,Skill,0,G23,RUBY_RAIDERS_NORMAL,1,0.5303,7,1,0.7727,11
 TonoHanna,Suspicion+1,Basic,Skill,0,G23,SLIMES_NORMAL,1,0.3182,10,1,0.2121,8
 TonoHanna,Suspicion+1,Basic,Skill,0,G23,SLITHERING_STRANGLER_NORMAL,1,0.3939,8,0,1.0000,10
@@ -4851,7 +4851,7 @@ TonoHanna,Suspicion+1,Basic,Skill,0,G30,INKLETS_NORMAL,1,0.3939,7,1,0.1667,5
 TonoHanna,Suspicion+1,Basic,Skill,0,G30,MAWLER_NORMAL,1,0.5000,7,1,0.5000,8
 TonoHanna,Suspicion+1,Basic,Skill,0,G30,NIBBITS_NORMAL,1,0.6212,10,0,1.0000,11
 TonoHanna,Suspicion+1,Basic,Skill,0,G30,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.7273,11
-TonoHanna,Suspicion+1,Basic,Skill,0,G30,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
+TonoHanna,Suspicion+1,Basic,Skill,0,G30,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
 TonoHanna,Suspicion+1,Basic,Skill,0,G30,RUBY_RAIDERS_NORMAL,1,0.1970,7,1,0.6212,7
 TonoHanna,Suspicion+1,Basic,Skill,0,G30,SLIMES_NORMAL,1,0.3939,9,1,0.2727,9
 TonoHanna,Suspicion+1,Basic,Skill,0,G30,SLITHERING_STRANGLER_NORMAL,1,0.5909,11,1,0.3182,8
@@ -4862,7 +4862,7 @@ TonoHanna,Suspicion+1,Basic,Skill,0,G30,VINE_SHAMBLER_NORMAL,1,0.5455,8,1,0.1364
 TonoHanna,Suspicion+1,Basic,Skill,0,G31,BYGONE_EFFIGY_ELITE,1,0.8788,9,0,1.0000,9
 TonoHanna,Suspicion+1,Basic,Skill,0,G31,BYRDONIS_ELITE,0,1.0000,8,0,1.0000,8
 TonoHanna,Suspicion+1,Basic,Skill,0,G31,CEREMONIAL_BEAST_BOSS,0,1.0000,8,0,1.0000,8
-TonoHanna,Suspicion+1,Basic,Skill,0,G31,CUBEX_CONSTRUCT_NORMAL,1,0.6212,8,1,0.7273,9
+TonoHanna,Suspicion+1,Basic,Skill,0,G31,CUBEX_CONSTRUCT_NORMAL,1,0.7121,8,1,0.7273,9
 TonoHanna,Suspicion+1,Basic,Skill,0,G31,FLYCONID_NORMAL,1,0.7121,9,1,0.5909,9
 TonoHanna,Suspicion+1,Basic,Skill,0,G31,FOGMOG_NORMAL,0,1.0000,11,1,0.5152,9
 TonoHanna,Suspicion+1,Basic,Skill,0,G31,INKLETS_NORMAL,1,0.1970,5,1,0.2273,4
@@ -7067,7 +7067,7 @@ TonoHanna,Thrifty-1,Basic,Skill,1,G33,NIBBITS_NORMAL,1,0.7727,11,1,0.5000,10
 TonoHanna,Thrifty-1,Basic,Skill,1,G33,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.8939,10
 TonoHanna,Thrifty-1,Basic,Skill,1,G33,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,10
 TonoHanna,Thrifty-1,Basic,Skill,1,G33,RUBY_RAIDERS_NORMAL,1,0.5758,6,1,0.8485,11
-TonoHanna,Thrifty-1,Basic,Skill,1,G33,SLIMES_NORMAL,1,0.4091,10,1,0.2879,10
+TonoHanna,Thrifty-1,Basic,Skill,1,G33,SLIMES_NORMAL,1,0.3636,9,1,0.2879,10
 TonoHanna,Thrifty-1,Basic,Skill,1,G33,SLITHERING_STRANGLER_NORMAL,1,0.6061,8,1,0.6212,8
 TonoHanna,Thrifty-1,Basic,Skill,1,G33,SNAPPING_JAXFRUIT_NORMAL,1,0.4848,8,1,0.3636,10
 TonoHanna,Thrifty-1,Basic,Skill,1,G33,THE_KIN_BOSS,0,1.0000,7,0,1.0000,8

@@ -19,11 +19,9 @@ public static class CommonCardExclusions
         [typeof(TonoHannaCardPool)] =
         [
             typeof(Alibi),
-            typeof(GuiltConclusive),
             typeof(Prepare),
             typeof(HouseKeeping),
             typeof(FortuneTelling),
-            typeof(CulpritVerdict),
             typeof(Prison),
             typeof(Wall),
         ],
@@ -33,7 +31,6 @@ public static class CommonCardExclusions
         [typeof(global::manosaba.Characters.SawatariCoco.SawatariCocoCardPool)] =
         [
             typeof(FortuneTelling),
-            typeof(GuiltConclusive),
             typeof(WorldVanquisher),
             typeof(SleepingPill),
             typeof(Alibi),
@@ -43,7 +40,6 @@ public static class CommonCardExclusions
         [
             typeof(HouseKeeping),
             typeof(Prepare),
-            typeof(GuiltConclusive),
             typeof(SleepingPill),
             typeof(WorldVanquisher),
             typeof(Alibi),
@@ -54,7 +50,6 @@ public static class CommonCardExclusions
         [typeof(global::manosaba.Characters.TachibanaSherry.TachibanaSherryCardPool)] =
         [
             typeof(Prepare),
-            typeof(GuiltConclusive),
             typeof(WorldVanquisher),
         ],
     };

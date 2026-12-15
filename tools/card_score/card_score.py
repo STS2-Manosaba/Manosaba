@@ -52,7 +52,7 @@ UPG_VAR_RE = re.compile(r"DynamicVars(?:\.(\w+)|\[\"(\w+)\"\])\.UpgradeValueBy\(
 UPG_COST_RE = re.compile(r"EnergyCost\.UpgradeBy\(\s*(-?\d+)\s*\)")
 ADD_KW_RE = re.compile(r"AddKeyword\(\s*CardKeyword\.(\w+)\s*\)")
 REM_KW_RE = re.compile(r"RemoveKeyword\(\s*CardKeyword\.(\w+)\s*\)")
-POOL_ATTR_RE = re.compile(r"\[Pool\(typeof\((\w+)CardPool\)\)\]")
+POOL_ATTR_RE = re.compile(r"\[Pool\(typeof\((?:global::)?(?:[\w]+\.)*(\w+)CardPool\)\)\]")
 NUM_RE = re.compile(r"^-?\d+(?:\.\d+)?m?$")
 
 
