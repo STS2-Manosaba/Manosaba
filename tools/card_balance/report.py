@@ -78,7 +78,7 @@ def verdict(p):
 
 def gauntlet(side):
     d, meta = {}, {}
-    for f in glob.glob(os.path.join(RUN, f'ctxgauntlet_cb_*-{side}-{it}0_*of3.csv')):
+    for f in glob.glob(os.path.join(RUN, f'ctxgauntlet_cb_*-{side}-{it}0_*of*.csv')):
         for r in csv.DictReader(open(f, encoding='utf-8')):
             d.setdefault(r['card'], []).append(util(r['win'], r['hp_loss']) - util(r['base_win'], r['base_hp_loss']))
             meta[r['card']] = r['rarity']

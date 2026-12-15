@@ -1521,6 +1521,18 @@ sealed class Policy
     }
 
     /// <summary>Last stand (potion_last_stand): if the damage still coming after the cards is lethal, every potion that does something now.</summary>
+    static readonly string[] GenPotionOrder = { "SkillPotion", "ColorlessPotion", "PowerPotion", "AttackPotion" };
+
+    /// <summary>gen_last_stand: no card left to play and the enemy turn is still lethal -> a card potion
+    /// (Skill/Colorless/Power/Attack: the chosen card costs 0 this turn), so the turn can go on. Shared by sim and autopilot.</summary>
+    public PotionModel? GenLastStandPotion(Player player, ICombatState combat)
+    {
+        if (this["gen_last_stand"] <= 0 || player.Creature.IsDead
+            || IncomingDamage(player, combat) - player.Creature.Block < player.Creature.CurrentHp) return null;
+        return player.Potions.Where(pt => Array.IndexOf(GenPotionOrder, pt.GetType().Name) >= 0)
+            .OrderBy(pt => Array.IndexOf(GenPotionOrder, pt.GetType().Name)).FirstOrDefault();
+    }
+
     public List<PotionModel> LastStandPotions(Player player, ICombatState combat, ISet<string> never)
     {
         if (this["potion_last_stand"] <= 0 || player.Creature.IsDead || !player.Potions.Any()

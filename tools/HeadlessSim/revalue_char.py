@@ -12,7 +12,8 @@ src = sys.argv[4] if len(sys.argv) > 4 else os.path.join(OUT, 'card_sim_values.j
 
 
 def util(w, hp):
-    return 1 - hp if w else -0.5
+    # loss: hp_loss is 1.0, or 1 + enemy HP left (0..1) with --loss-depth -> deeper losses score lower
+    return 1 - hp if w else -0.5 - 0.5 * max(0.0, hp - 1.0)
 
 
 d = defaultdict(list)

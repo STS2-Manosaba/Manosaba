@@ -333,10 +333,22 @@ public sealed partial class AutopilotController : Node
                 await UsePotions(player, combat, [planPot], turn);
 
             var tried = new HashSet<CardModel>();
+            int genTries = 0;
             for (int guard = 0; guard < 40 && StillMyTurn(player, turn); guard++)
             {
                 var pick = policy.ChooseCard(player, combat, turn, tried);
-                if (pick == null) break;
+                if (pick == null)
+                {
+                    // gen_last_stand（與模擬器同一規則）：沒牌可打且敵方回合仍致命 → 喝產生卡牌的藥水再繼續出牌
+                    if (genTries < 2 && policy.GenLastStandPotion(player, combat) is { } gp)
+                    {
+                        genTries++;
+                        LogDecision($"  gen potion {gp.GetType().Name}");
+                        await UsePotions(player, combat, [gp], turn);
+                        continue;
+                    }
+                    break;
+                }
                 tried.Add(pick.Value.card);
                 // 藥水欄已滿且這張牌會產生藥水：先合成，仍滿就用掉當下價值最高的一瓶
                 if (policy.NeedsRoom(player, pick.Value.card))

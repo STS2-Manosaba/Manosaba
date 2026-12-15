@@ -25,7 +25,9 @@ param(
     [int]$Runs = 240,
     [int]$GSeeds = 10,
     [int]$BSeeds = 20,
-    [int]$Seed = 15000
+    [int]$Seed = 15000,
+    [string]$GExtra = "",
+    [int]$Shards = 0
 )
 $ErrorActionPreference = "Stop"
 $sim = Resolve-Path (Join-Path $PSScriptRoot "..\HeadlessSim")
@@ -42,6 +44,8 @@ $bin = "bin/CB/net9.0"
 Log "build HeadlessSim -> $bin"
 dotnet build . -o $bin 2>&1 | Select-String " error |Build succeeded" | ForEach-Object { Log $_.Line }
 $dll = "$bin/HeadlessSim.dll"
+# shards per side scale with the cores (2 sides run at once; every run is deterministic per seed/card, so the split changes no result)
+if ($Shards -le 0) { $Shards = [Math]::Max(3, [Math]::Floor([Environment]::ProcessorCount / 2) - 1) }
 
 # starter-deck gauntlets start every relic fresh; characters whose cards scale with run-long state get a typical
 # early-run value instead (Coco: ~7 fans; A/B 2026-12-04 +0.87+-0.75, kept because it is closer to real play)
@@ -51,6 +55,8 @@ $candArgs = ""
 if ($Variant) { $candArgs += " --card-var $Variant" }
 if ($Override) { $candArgs += " --var-override `"$Override`"" }
 $sides = [ordered]@{ "cand" = $candArgs; "base" = "" }
+# -GExtra: extra gauntlet-only args for the candidate side (e.g. --loss-depth A/B of the scoring method)
+$gx = @{ "cand" = $GExtra; "base" = "" }
 $baseBin = ""
 if ($Baseline) {
     $baseBin = Join-Path $PSScriptRoot "baselines\$Baseline"
@@ -67,15 +73,15 @@ function Start-Sim($side, $argline, $log) {
 }
 
 for ($it = 1; $it -le $Iters; $it++) {
-    Log "iter $it : pool gauntlet ($GSeeds seeds x 3 shards per side)"
+    Log "iter $it : pool gauntlet ($GSeeds seeds x $Shards shards per side)"
     $p = @()
     foreach ($side in $sides.Keys) {
         $sv = if ($it -eq 1) { "" } else { "--sim-values `"$run\values_${side}_$($it - 1).json`"" }
-        for ($s = 0; $s -lt 3; $s++) {
-            $p += Start-Sim $side "gauntlet $Character --runs $GSeeds --shard $s/3 --base-filter zzz --base-count 0 --ctx-tag cb_$Tag-$side-$it --asc 10 --search 0 --policy output/policy.json $gArgs $($sides[$side]) $sv" "$run\g_${side}_${it}_$s.log"
+        for ($s = 0; $s -lt $Shards; $s++) {
+            $p += Start-Sim $side "gauntlet $Character --runs $GSeeds --shard $s/$Shards --base-filter zzz --base-count 0 --ctx-tag cb_$Tag-$side-$it --asc 10 --search 0 --policy output/policy.json $gArgs $($sides[$side]) $($gx[$side]) $sv" "$run\g_${side}_${it}_$s.log"
         }
         if ($it -eq 1) {
-            $p += Start-Sim $side "gauntlet $Character --runs $BSeeds --basic --ctx-tag cb_$Tag-$side --asc 10 --search 0 --policy output/policy.json $gArgs $($sides[$side])" "$run\b_$side.log"
+            $p += Start-Sim $side "gauntlet $Character --runs $BSeeds --basic --ctx-tag cb_$Tag-$side --asc 10 --search 0 --policy output/policy.json $gArgs $($sides[$side]) $($gx[$side])" "$run\b_$side.log"
         }
     }
     $p | ForEach-Object { $_.WaitForExit() }
@@ -83,15 +89,22 @@ for ($it = 1; $it -le $Iters; $it++) {
     Get-ChildItem output -Filter "vgauntlet_cb_$Tag-*" | Move-Item -Destination $run -Force
     Log "iter $it : re-value picks"
     foreach ($side in $sides.Keys) {
-        python revalue_char.py $Character "$run\ctxgauntlet_cb_$Tag-$side-${it}0_${Character}_*of3.csv" "$run\values_${side}_$it.json" | Out-File -Append "$run\values.log" -Encoding utf8
+        python revalue_char.py $Character "$run\ctxgauntlet_cb_$Tag-$side-${it}0_${Character}_*of$Shards.csv" "$run\values_${side}_$it.json" | Out-File -Append "$run\values.log" -Encoding utf8
     }
     Log "iter $it : full runs ($Runs per side)"
     New-Item -ItemType Directory -Force "$run\it$it" | Out-Null
     $p = @()
     foreach ($side in $sides.Keys) {
-        $p += Start-Sim $side "run $Character --runs $Runs --seed $Seed --asc 10 --search 0 --policy output/policy.json $($sides[$side]) --sim-values `"$run\values_${side}_$it.json`" --json `"$run\it$it\$side.json`"" "$run\r_${side}_$it.log"
+        # consecutive seed blocks per shard, merged back in seed order below
+        $per = [Math]::Ceiling($Runs / $Shards)
+        for ($s = 0; $s -lt $Shards; $s++) {
+            $n = [Math]::Min($per, $Runs - $s * $per)
+            if ($n -le 0) { break }
+            $p += Start-Sim $side "run $Character --runs $n --seed $($Seed + $s * $per) --asc 10 --search 0 --policy output/policy.json $($sides[$side]) --sim-values `"$run\values_${side}_$it.json`" --json `"$run\it$it\${side}_$s.json`"" "$run\r_${side}_${it}_$s.log"
+        }
     }
     $p | ForEach-Object { $_.WaitForExit() }
+    foreach ($side in $sides.Keys) { python (Join-Path $PSScriptRoot "merge_runs.py") "$run\it$it\$side.json" "$run\it$it\${side}_*.json" }
 }
 Log "report"
 python (Join-Path $PSScriptRoot "report.py") $run | Tee-Object -FilePath "$run\report.txt"

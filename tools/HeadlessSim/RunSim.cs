@@ -462,8 +462,6 @@ static partial class RunSim
     public static string? CfxCard;
     public static bool CfxInvalid;
     public static readonly List<string> CfxRows = new();
-    static readonly string[] GenPotionOrder = { "SkillPotion", "ColorlessPotion", "PowerPotion", "AttackPotion" };
-    static readonly HashSet<string> GenPotions = new(GenPotionOrder);
     public static bool FinalizeRelics = true;
     public static bool EliteMin { get => Decisions.EliteMin; set => Decisions.EliteMin = value; }
     /// <summary>"角色|難度(0/10)|幕" → [菁英平均損失 HP 比例, 菁英戰死亡率]；--no-elite-risk 時為 null。</summary>
@@ -733,10 +731,7 @@ static partial class RunSim
                 {
                     // gen_last_stand: no card left to play and the enemy turn is still lethal -> drink a card potion
                     // (Skill/Colorless/Attack/Power: the chosen card costs 0 this turn) and keep playing; deaths held them unused
-                    if (policy["gen_last_stand"] > 0 && genTries < 2 && CombatManager.Instance.IsInProgress
-                        && Policy.IncomingDamage(player, combat) - player.Creature.Block >= player.Creature.CurrentHp
-                        && player.Potions.Where(pt => GenPotions.Contains(pt.GetType().Name))
-                               .OrderBy(pt => Array.IndexOf(GenPotionOrder, pt.GetType().Name)).FirstOrDefault() is { } gp)
+                    if (genTries < 2 && CombatManager.Instance.IsInProgress && policy.GenLastStandPotion(player, combat) is { } gp)
                     {
                         genTries++;
                         tl?.Add($"  * gen potion {gp.GetType().Name}");
