@@ -21,6 +21,7 @@
  "combat_select_best": 0.7,
  "deck_size_penalty": 0.03,
  "pick_threshold": 1.0,
+ "pick_nudge": 1,
  "rest_heal_below": 0.7,
  "rest_loss_k": 1,
  "rest_margin": 0.4,

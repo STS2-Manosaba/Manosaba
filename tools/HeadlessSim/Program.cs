@@ -584,6 +584,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
             case "card":
             {
                 var card = Opt("--card") ?? throw new ArgumentException("--card 必填");
+                if (Opt("--add-floor") is { } af) { var p = af.Split('-'); RunSim.AddFloorMin = int.Parse(p[0]); RunSim.AddFloorMax = int.Parse(p[^1]); }
                 var seeds = Enumerable.Range(seedBase, runs).Select(i => $"C{i}").ToList();
                 var a = new List<RunResult>(); var b = new List<RunResult>();
                 foreach (var c in chars)

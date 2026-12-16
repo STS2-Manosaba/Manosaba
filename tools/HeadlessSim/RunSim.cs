@@ -57,6 +57,8 @@ static partial class RunSim
     static readonly MethodInfo CreateRoom = AccessTools.Method(typeof(RunManager), "CreateRoom");
 
     public static bool Verbose;
+    /// <summary>card mode --add-floor A-B: add the extra cards at a per-seed floor in A..B instead of the starting deck (0 = start).</summary>
+    public static int AddFloorMin, AddFloorMax;
     public static bool Trace => Policy.Trace;
     public static int MaxActs = 99;
     public static int Ascension { get => Decisions.Ascension; set => Decisions.Ascension = value; }
@@ -67,7 +69,10 @@ static partial class RunSim
         CardValues.Character = character;
         policy = policy.ForCharacter(character);
         var player = Player.CreateForNewRun(Boot.Character(character), UnlockState.all, 1uL);
-        foreach (var id in extraDeck ?? Array.Empty<string>()) AddCardToDeck(player, id);
+        // --add-floor A-B: extra cards join the deck before a floor drawn per seed from A..B (like picking them up mid-run)
+        int addAt = AddFloorMax > 0 ? AddFloorMin + (int)((uint)StableHash(seed + "/addfloor") % (uint)(AddFloorMax - AddFloorMin + 1)) : 0;
+        var deferred = addAt > 0 ? extraDeck?.ToList() : null;
+        if (deferred == null) foreach (var id in extraDeck ?? Array.Empty<string>()) AddCardToDeck(player, id);
         var run = RunState.CreateForTest(new[] { player }, ascensionLevel: Ascension, seed: seed);
         LocalContext.NetId = player.NetId;
         RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
@@ -90,6 +95,15 @@ static partial class RunSim
                 {
                     floor++;
                     res.Floor = floor;
+                    if (deferred != null && floor >= addAt)
+                    {
+                        foreach (var id in deferred)
+                        {
+                            var canon = ModelDb.AllCards.First(c => c.GetType().Name.Equals(id, StringComparison.OrdinalIgnoreCase));
+                            await CardPileCmd.Add(run.CreateCard(canon, player), PileType.Deck);
+                        }
+                        deferred = null;
+                    }
                     var log = new RoomLog { Act = act + 1, Floor = floor, HpBefore = player.Creature.CurrentHp };
                     if (RoomSnapshots)
                     {

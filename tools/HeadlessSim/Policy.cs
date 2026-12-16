@@ -2788,6 +2788,12 @@ sealed class Policy
     static readonly Dictionary<(string, string), double> PickNudge = new()
     {
         [("NatsumeAnan", "SleepingPill")] = 0.4,
+        // 12/17 mid-run forced add (3 seeds x 40, floors 3-20): GiveItATry -5.1 (bot value 1.82), SearchAnalyzeSolve -17.1,
+        // DirtyEhe -10.7, Meruru NanokaPuzzle -13.0
+        [("TachibanaSherry", "GiveItATry")] = -1.0,
+        [("TachibanaSherry", "SearchAnalyzeSolve")] = -0.5,
+        [("TachibanaSherry", "DirtyEhe")] = -0.5,
+        [("HikamiMeruru", "NanokaPuzzle")] = -0.5,
     };
 
     public double PickValue(CardModel c, Player? player, bool synergy = true)
