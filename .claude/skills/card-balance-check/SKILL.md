@@ -12,8 +12,8 @@ description: 新增或修改 Manosaba 卡牌（效果、數值、費用、起始
 ## 何時使用、先問開發者
 
 新增或修改卡牌後，**先詢問開發者是否要跑這個流程**，並說明：
-- 會做什麼：對該角色跑「重新評分選牌價值 → 完整 A10 跑局」，候選與基準各一份，再判定改動的卡在同稀有度中的強度百分位。
-- 時間：`-Quick` 約 30～40 分鐘（1 輪、每邊 120 局）；完整約 1.5～2 小時（2 輪、每邊 240 局）。同步網頁（apply）再約 30～40 分鐘。期間電腦 CPU 滿載，玩遊戲會變慢。
+- 會做什麼：對該角色跑「重新評分選牌價值 → 完整 A10 跑局」，候選與基準各一份；再對改動的卡跑**整局強度**（冒險途中拿到這張卡 vs 沒拿，與網頁主分數同一種測法），判定它比原版同稀有度典型卡強或弱。
+- 時間：`-Quick` 約 40～50 分鐘（1 輪、每邊 120 局）；完整約 1.75～2.25 小時（2 輪、每邊 240 局）；每多一張改動卡，整局強度約再加 10 分鐘。同步網頁（apply）再約 1 小時。期間電腦 CPU 滿載，玩遊戲會變慢。
 - token：腳本執行不耗 token；agent 只讀報告與寫建議，約數千 token。若要先試「還沒寫進遊戲的設計」，需要寫模擬用 patch，會多花一些 token（見下方「方案 B」）。
 
 開發者沒同意就不要跑。
@@ -44,11 +44,15 @@ powershell -File tools/card_balance/check.ps1 -Character TonoHanna -Cards Angels
 
 ## 判讀與建議
 
-`report.md` 有兩段：
+`report.md` 有三段，**判斷太強／太弱以「整局強度」為主**：
+
+**整局強度**（與網頁主分數同一種測法）：每個種子在第 2～35 層隨機一層把這張卡加進牌組，跑完整 A10，和同種子沒拿這張卡比較整局分數（到達層數＋每幕 Boss 10＋通關 30＋剩餘生命比例）。強度 1.00 = 原版同稀有度中位數；95% 區間整段高於 1.00 判定偏強、整段低於 1.00 判定偏弱，跨過 1.00 視為在誤差內。它包含整局影響（副作用、拖慢牌組、引擎型卡的累積價值），2026-12 的整局驗證中比起始牌組戰鬥試煉更接近實際結果。
+
+其餘兩段：
 
 **角色整體**：第一幕通關率、勝率、平均分（候選 − 基準，同種子配對 ± 標準誤），並列出其他角色的第一幕通關率作量級參考。差距小於 2 倍標準誤視為「沒有可測得的差異」。
 
-**卡牌強度**（同一把尺：起始牌組單卡試煉 Δ效用，與 mod 角色同稀有度卡牌比較）：
+**卡牌強度**（參考；起始牌組單卡試煉 Δ效用，與 mod 角色同稀有度卡牌比較，也是 bot 選牌價值的來源）：
 
 | 判定 | 百分位 | 建議方向 |
 |---|---|---|
@@ -80,7 +84,7 @@ powershell -File tools/card_balance/apply.ps1 -Tag <check 的 Tag>
 1. 重跑靜態卡牌資料（全部卡牌，約 10 秒）。
 2. 把該角色重新評分後的選牌價值寫入 `card_sim_values.json`。
 3. 刪掉改動卡過時的出牌實測效果，並用 60 局重新學習。
-4. 重建該角色的網頁資料：A10 完整跑局 240 局（網頁的第一幕通過率、勝率與牌組快照）、卡池快照試煉、起始卡試煉（多一張／少一張），再合併所有角色產生 `tools/card_score/output/Manosaba_card_strength.html`。另跑一次「受測卡以升級版加入」的同一套試煉，更新該角色的升級差距與升級比例（網頁的升級欄位）。資料寫在最新一輪完整評分的資料夾（`tools/HeadlessSim/output/finalN_a10`，N 最大者，自動選取）；網頁的角色統計（中位數／平均／牌組期望、含共用卡開關）由合併結果自動產生，不需另外處理。
+4. 重建該角色的網頁資料：A10 完整跑局 240 局（網頁的第一幕通過率、勝率與牌組快照）、卡池快照試煉、起始卡試煉（多一張／少一張），再合併所有角色產生 `tools/card_score/output/Manosaba_card_strength.html`。另跑一次「受測卡以升級版加入」的同一套試煉，更新該角色的升級差距與升級比例（網頁的升級欄位）。最後重跑該角色全部卡池的**整局強度**（每張卡 120 個種子，寫入 `tools/HeadlessSim/output/midscan_a1/`，`merge_midscan.py` 換算成網頁主分數，含第一幕／第二幕拿到的分期強度）。資料寫在最新一輪完整評分的資料夾（`tools/HeadlessSim/output/finalN_a10`，N 最大者，自動選取）；網頁的角色統計（中位數／平均／牌組期望、含共用卡開關）由合併結果自動產生，不需另外處理。
 
 只重建**改動的那個角色**，其他角色沿用既有資料。覆蓋前的檔案都備份在 `runs/<Tag>/backup/`。模擬變體（方案 B）的結果不能 apply。
 
@@ -96,13 +100,13 @@ powershell -File tools/card_balance/apply.ps1 -Tag <check 的 Tag>
 powershell -File tools/card_balance/apply_all.ps1 -Baseline before_<主題> -Prefix <主題> [-Cards <共用卡>] [-Quick] [-Characters A,B] [-NoApply]
 ```
 - 依序對每個角色跑 check（重新評分選牌價值＋完整跑局，候選 vs 基準）再 apply（同步評分與網頁），最後寫 `runs/<Prefix>_summary.md` 彙整各角色的第一幕通關率、勝率、平均分差與改動卡的百分位。
-- 預設 12 位角色（瑪格拿不到共用卡，略過）。時間：每位約 2～2.5 小時，全部約 1 天；`-Quick` 每位約 1 小時。先用 `-NoApply` 只看結果、開發者接受後再 apply 也可以（apply 時用 `apply.ps1 -Tag <Prefix>_<角色>` 逐一同步）。
+- 預設 12 位角色（瑪格拿不到共用卡，略過）。時間：每位約 3～3.5 小時（含整局強度重掃），全部約 1.5 天；`-Quick` 每位約 1.5 小時。先用 `-NoApply` 只看結果、開發者接受後再 apply 也可以（apply 時用 `apply.ps1 -Tag <Prefix>_<角色>` 逐一同步）。
 - 權重／排除只改了某幾位角色時，用 `-Characters` 只跑那幾位；網頁的「共用卡在卡牌獎勵中的占比」直接讀這兩個檔案，重建網頁就會更新。
 - 判讀：改共用卡時看各角色的卡牌百分位是否落在合理區間；改權重／排除時看角色整體分數與勝率（平均分差大於 2 倍標準誤才算有差）。
 
 ## 只重建網頁
 
-`python tools/card_score/merge_dsim.py` 再 `python tools/card_score/build_report.py`。原始試煉結果（`HeadlessSim/output/dgauntlet_*.csv`、`bgauntlet_*.csv`）有進 git，所以在任何一台電腦都能重建全部角色；完整跑局資料夾（`finalN_a10`）太大不進 git，沒有的角色沿用 `sim.json` 裡的第一幕通過率與勝率。
+`python tools/card_score/merge_midscan.py`、`python tools/card_score/merge_dsim.py`，再 `python tools/card_score/build_report.py`。整局強度的原始資料 `HeadlessSim/output/midscan_a1/*.csv` 也進 git；全部角色從頭重跑用 `tools/HeadlessSim/midscan_all.ps1`（約 6～8 小時）。原始試煉結果（`HeadlessSim/output/dgauntlet_*.csv`、`bgauntlet_*.csv`）有進 git，所以在任何一台電腦都能重建全部角色；完整跑局資料夾（`finalN_a10`）太大不進 git，沒有的角色沿用 `sim.json` 裡的第一幕通過率與勝率。
 
 ## 注意事項
 

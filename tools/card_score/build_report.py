@@ -56,6 +56,26 @@ if _gd:
         c["rel_upg"] = round(c["rel_sim"] + gap, 3)
         c["upg_p"] = p
         c["rel_exp"] = round(c["rel_sim"] + (p or 0) * gap, 3)
+# 整局強度（merge_midscan.py → output/midscan.json；可選）：有整局資料的卡改用整局強度當主分數，
+# 原本的快照戰鬥試煉分數保留在 snap_*，網頁當參考值。升級後分數沿用快照試煉的升級差距。
+_mp = HERE / "output" / "midscan.json"
+if _mp.exists():
+    _ms = json.loads(_mp.read_text(encoding="utf-8"))
+    data["run_meta"] = _ms["meta"]
+    for c in data["cards"]:
+        e = _ms["cards"].get(f"{c['source']}|{c['pool']}|{c['name']}")
+        if not e or c.get("sim_kind") == "basic":
+            continue
+        c["snap_rel"], c["snap_lo"], c["snap_hi"] = c.get("rel_sim"), c.get("rel_lo"), c.get("rel_hi")
+        if c.get("sim_per_char"):
+            c["snap_per_char"] = c["sim_per_char"]
+        c.update(e)
+        c["rel_sim"], c["rel_lo"], c["rel_hi"], c["sim_dwin"] = e["run_rel"], e["run_lo"], e["run_hi"], e["run_dwin"]
+        if e.get("run_per_char"):
+            c["sim_per_char"] = e["run_per_char"]
+        if c.get("upg_gap") is not None:
+            c["rel_upg"] = round(c["rel_sim"] + c["upg_gap"], 3)
+            c["rel_exp"] = round(c["rel_sim"] + (c.get("upg_p") or 0) * c["upg_gap"], 3)
 # 分階段強度與實際貢獻（stage_merge.py；可選）
 _ss = json.loads((_hs / "stage_scores.json").read_text(encoding="utf-8")) if (_hs / "stage_scores.json").exists() else {}
 if _ss:

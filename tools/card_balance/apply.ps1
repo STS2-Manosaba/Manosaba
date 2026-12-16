@@ -111,6 +111,20 @@ Get-ChildItem $ua -Filter "*.csv" | Copy-Item -Destination output -Force
 Copy-Item "output\upgrade_gaps*.json" $bak -Force -ErrorAction SilentlyContinue
 python upgrade_gaps.py $ua $ub --merge | Select-Object -First 1 | ForEach-Object { Log $_ }
 python upgrade_p.py "output\$snap" | ForEach-Object { Log $_ }
+# run-level strength (the web's main score): every pool card of this character added mid-run (floors 2-35), full A10 runs,
+# 120 seeds per card, paired with the same seed without it -> output/midscan_a1/midscan_<ch>_*.csv -> merge_midscan.py
+Log "run-level card scan for $ch"
+$ms = "output\midscan_a1"
+New-Item -ItemType Directory -Force $ms | Out-Null
+Get-ChildItem $ms -Filter "midscan_${ch}_*.csv" -ErrorAction SilentlyContinue | Copy-Item -Destination $bak -Force
+Get-ChildItem $ms -Filter "midscan_${ch}_*.csv" -ErrorAction SilentlyContinue | Remove-Item
+$msShards = [Math]::Max(3, [Environment]::ProcessorCount - 1)
+$p = @()
+for ($s = 0; $s -lt $msShards; $s++) {
+    $p += Start-Process dotnet -ArgumentList "$bin/HeadlessSim.dll midscan $ch --runs 120 --seed 1 --asc 10 --policy output/policy.json --add-floor 2-35 --shard $s/$msShards --csv-prefix midscan_a1" -NoNewWindow -PassThru -RedirectStandardOutput "$run\web_ms$s.log"
+}
+foreach ($x in $p) { try { $x.PriorityClass = 'Idle' } catch {} }
+$p | ForEach-Object { $_.WaitForExit() }
 $env:PERF_RUNS = $snap
-Push-Location $score; python merge_dsim.py | Select-Object -Last 1 | ForEach-Object { Log $_ }; python build_report.py | Select-Object -Last 1 | ForEach-Object { Log $_ }; Pop-Location
+Push-Location $score; python merge_midscan.py | Select-Object -Last 1 | ForEach-Object { Log $_ }; python merge_dsim.py | Select-Object -Last 1 | ForEach-Object { Log $_ }; python build_report.py | Select-Object -Last 1 | ForEach-Object { Log $_ }; Pop-Location
 Log "done"

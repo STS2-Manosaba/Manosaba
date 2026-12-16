@@ -112,11 +112,11 @@
 
 新增卡牌或修改卡牌效果／數值／費用後，交付前**詢問開發者是否要套用 `card-balance-check` skill**（說明在 `tools/card_balance/SKILL.md`；Claude 版在 `.claude/skills/`、Codex 版在 `.codex/skills/`，內容相同）。詢問時一併說明：
 
-- 會做什麼：用無頭模擬比較「改動前快照」與「改動後」，重新評分 bot 的選牌價值後跑完整 A10 跑局，回報該角色第一幕通關率／勝率的變化，以及改動卡在同稀有度卡牌中的強度百分位與建議調整方向。
-- 時間：快速版約 30～40 分鐘、完整版約 1.5～2 小時；開發者接受後同步 bot 與網頁評分（apply）再約 30～40 分鐘。執行期間 CPU 滿載。
+- 會做什麼：用無頭模擬比較「改動前快照」與「改動後」，重新評分 bot 的選牌價值後跑完整 A10 跑局，回報該角色第一幕通關率／勝率的變化；並測改動卡的**整局強度**（冒險途中拿到這張卡 vs 沒拿的整局結果，與網頁主分數同一種測法），判定它比原版同稀有度典型卡強或弱，給建議調整方向。
+- 時間：快速版約 40～50 分鐘、完整版約 1.75～2.25 小時（每多一張改動卡約再加 10 分鐘）；開發者接受後同步 bot 與網頁評分（apply）再約 1 小時。執行期間 CPU 滿載。
 - token 成本：模擬都由腳本執行，不耗 token；agent 只讀報告與寫建議，約數千 token。若要在寫進遊戲前先比較多種設計，需要寫模擬用變體，會多一些 token。
 
-**影響所有角色的改動**也要詢問，而且要說明需要全角色重算：修改共用卡（`Manosaba/Characters/Common/Cards/`）、修改共用卡權重 `Manosaba/Characters/Common/CommonCardWeights.cs` 或排除清單 `CommonCardExclusions.cs`。這類改動用 `tools/card_balance/apply_all.ps1`（只改了某幾位角色的權重／排除時加 `-Characters`），每位角色約 2～2.5 小時、全部約 1 天，`-Quick` 約減半；詳見 SKILL.md「全角色重算」。排除共用卡時仍須遵守：處刑卡（含典獄長的號令）同進同出、不排除與角色卡池連動的卡、保留藥水的未來每格（稀有度×類型）至少 3 張與吃不完的糖至少 4 張能力卡（可用 `tools/card_balance/common_pool_audit.py` 檢查）。
+**影響所有角色的改動**也要詢問，而且要說明需要全角色重算：修改共用卡（`Manosaba/Characters/Common/Cards/`）、修改共用卡權重 `Manosaba/Characters/Common/CommonCardWeights.cs` 或排除清單 `CommonCardExclusions.cs`。這類改動用 `tools/card_balance/apply_all.ps1`（只改了某幾位角色的權重／排除時加 `-Characters`），每位角色約 3～3.5 小時、全部約 1.5 天，`-Quick` 約減半；詳見 SKILL.md「全角色重算」。排除共用卡時仍須遵守：處刑卡（含典獄長的號令）同進同出、不排除與角色卡池連動的卡、保留藥水的未來每格（稀有度×類型）至少 3 張與吃不完的糖至少 4 張能力卡（可用 `tools/card_balance/common_pool_audit.py` 檢查）。
 
 若開發者要驗證，**修改卡牌前**先執行 `powershell -File tools/card_balance/snapshot.ps1 -Name <名稱>` 保存基準。開發者未同意時不要執行，也不要自行 apply；apply 只在改動已寫進遊戲、驗證完成且開發者同意後才執行。
 

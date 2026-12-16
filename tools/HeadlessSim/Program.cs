@@ -581,6 +581,53 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                 RunSim.SnapDeck = null; RunSim.SnapRelics = null; RunSim.StartPotions = null; RunSim.StartSlots = null; RunSim.StartHp = null; RunSim.StartMaxHp = null;
                 return 0;
             }
+            case "midscan":
+            {
+                // Run-level card value: every pool card (or --cards) is added at a per-seed floor (--add-floor A-B, default 2-35)
+                // of a full run; paired with the same seed without it. One CSV row per (card, seed): midscan_<char>_<i>of<n>.csv
+                var af = (Opt("--add-floor") ?? "2-35").Split('-');
+                RunSim.AddFloorMin = int.Parse(af[0]); RunSim.AddFloorMax = int.Parse(af[^1]);
+                var sh = (Opt("--shard") ?? "0/1").Split('/').Select(int.Parse).ToArray();
+                var only = Opt("--cards")?.Split(',').ToHashSet(StringComparer.OrdinalIgnoreCase);
+                var seeds = Enumerable.Range(seedBase, runs).Select(i => $"M{i}").ToList();
+                foreach (var c in chars)
+                {
+                    var pool = Boot.Character(c).CardPool.AllCards
+                        .Where(k => k.Rarity is MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Common
+                                    or MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Uncommon
+                                    or MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Rare
+                                    or MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Ancient)
+                        .Where(k => k.MultiplayerConstraint != MegaCrit.Sts2.Core.Entities.Cards.CardMultiplayerConstraint.MultiplayerOnly)
+                        .Where(k => !CardValues.IsExcluded(k))
+                        .Where(k => only == null || only.Contains(k.GetType().Name))
+                        .Select(k => k.GetType().Name).Distinct().OrderBy(x => x)
+                        .Where((_, i) => i % sh[1] == sh[0]).ToList();
+                    var path = Path.Combine(OutDir, Opt("--csv-prefix") ?? "", $"midscan_{c}_{sh[0]}of{sh[1]}.csv");
+                    Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                    // resume: skip cards already complete in the csv
+                    var done = File.Exists(path) ? File.ReadAllLines(path).Skip(1).Select(l => l.Split(',')[1]).GroupBy(x => x)
+                        .Where(g => g.Count() >= seeds.Count).Select(g => g.Key).ToHashSet() : new HashSet<string>();
+                    if (!File.Exists(path)) File.WriteAllText(path, "char,card,seed,add_floor,base_score,card_score,base_won,card_won,base_floor,card_floor,base_err,card_err\n");
+                    else { var keep = File.ReadAllLines(path).Where((l, i) => i == 0 || done.Contains(l.Split(',')[1])); File.WriteAllLines(path, keep); }
+                    var bases = new Dictionary<string, RunResult>();
+                    foreach (var card in pool.Where(k => !done.Contains(k)))
+                    {
+                        var rows = new List<string>();
+                        foreach (var s in seeds)
+                        {
+                            if (!bases.TryGetValue(s, out var b)) bases[s] = b = await RunSim.Run(c, s, policy);
+                            // the run ended before the pickup floor: the card run is the same run (deterministic per seed)
+                            var r = b.Floor < RunSim.AddFloorFor(s) && !b.Won ? b : await RunSim.Run(c, s, policy, new[] { card });
+                            rows.Add(string.Join(",", c, card, s, RunSim.AddFloorFor(s), b.Score.ToString("F3", System.Globalization.CultureInfo.InvariantCulture),
+                                r.Score.ToString("F3", System.Globalization.CultureInfo.InvariantCulture), b.Won ? 1 : 0, r.Won ? 1 : 0, b.Floor, r.Floor, b.Errors, r.Errors));
+                        }
+                        File.AppendAllLines(path, rows);
+                        Console.WriteLine($"{c} {card} done");
+                    }
+                }
+                Console.WriteLine("SHARD DONE");
+                return 0;
+            }
             case "card":
             {
                 var card = Opt("--card") ?? throw new ArgumentException("--card 必填");

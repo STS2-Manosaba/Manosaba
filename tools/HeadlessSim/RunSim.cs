@@ -59,6 +59,8 @@ static partial class RunSim
     public static bool Verbose;
     /// <summary>card mode --add-floor A-B: add the extra cards at a per-seed floor in A..B instead of the starting deck (0 = start).</summary>
     public static int AddFloorMin, AddFloorMax;
+    public static int AddFloorFor(string seed) =>
+        AddFloorMax > 0 ? AddFloorMin + (int)((uint)StableHash(seed + "/addfloor") % (uint)(AddFloorMax - AddFloorMin + 1)) : 0;
     public static bool Trace => Policy.Trace;
     public static int MaxActs = 99;
     public static int Ascension { get => Decisions.Ascension; set => Decisions.Ascension = value; }
@@ -70,7 +72,7 @@ static partial class RunSim
         policy = policy.ForCharacter(character);
         var player = Player.CreateForNewRun(Boot.Character(character), UnlockState.all, 1uL);
         // --add-floor A-B: extra cards join the deck before a floor drawn per seed from A..B (like picking them up mid-run)
-        int addAt = AddFloorMax > 0 ? AddFloorMin + (int)((uint)StableHash(seed + "/addfloor") % (uint)(AddFloorMax - AddFloorMin + 1)) : 0;
+        int addAt = AddFloorFor(seed);
         var deferred = addAt > 0 ? extraDeck?.ToList() : null;
         if (deferred == null) foreach (var id in extraDeck ?? Array.Empty<string>()) AddCardToDeck(player, id);
         var run = RunState.CreateForTest(new[] { player }, ascensionLevel: Ascension, seed: seed);

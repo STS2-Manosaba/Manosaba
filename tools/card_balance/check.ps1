@@ -106,6 +106,26 @@ for ($it = 1; $it -le $Iters; $it++) {
     $p | ForEach-Object { $_.WaitForExit() }
     foreach ($side in $sides.Keys) { python (Join-Path $PSScriptRoot "merge_runs.py") "$run\it$it\$side.json" "$run\it$it\${side}_*.json" }
 }
+# run-level strength of the changed cards (same measure as the web's main score): card added mid-run (floors 2-35),
+# 120 seeds per card, paired with the same seed without it; both sides with their last re-valued picks
+if ($Cards) {
+    Log "run-level scan of $Cards (120 seeds per card per side)"
+    $p = @()
+    $cl = $Cards.Split(",")
+    foreach ($side in $sides.Keys) {
+        for ($s = 0; $s -lt $cl.Count; $s++) {
+            $p += Start-Sim $side "midscan $Character --cards $($cl[$s]) --runs 120 --seed 1 --asc 10 --policy output/policy.json --add-floor 2-35 --csv-prefix cb_$Tag-ms-$side-$s $($sides[$side]) --sim-values `"$run\values_${side}_$Iters.json`"" "$run\ms_${side}_$s.log"
+        }
+    }
+    $p | ForEach-Object { $_.WaitForExit() }
+    foreach ($side in $sides.Keys) {
+        New-Item -ItemType Directory -Force "$run\midscan_$side" | Out-Null
+        Get-ChildItem output -Directory -Filter "cb_$Tag-ms-$side-*" | ForEach-Object {
+            Get-ChildItem $_.FullName -Filter "*.csv" | ForEach-Object { Move-Item $_.FullName "$run\midscan_$side\$($_.Directory.Name)_$($_.Name)" -Force }
+            Remove-Item $_.FullName -Recurse -Force
+        }
+    }
+}
 Log "report"
 python (Join-Path $PSScriptRoot "report.py") $run | Tee-Object -FilePath "$run\report.txt"
 Log "done -> $run\report.md"

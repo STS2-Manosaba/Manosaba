@@ -151,5 +151,42 @@ for r in card_rows:
     else:
         L.append(f'| {r["card"]} | — | — | — | — | {r["verdict"]} | — |')
 L += ['', '判定尺度：同稀有度 mod 卡 < 25 百分位偏弱、25–90 合理、90–95 偏強、> 95 過強；起始卡邊際價值 > +0.13 偏強、> +0.24 過強（各角色核心起始卡約 +0.13～+0.24）。']
+
+# ---- 整局強度（網頁主分數同一種測法）：冒險途中（第 2～35 層）拿到這張卡 vs 同種子沒拿，整局分數差 ----
+MS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'card_score', 'output', 'midscan.json')
+
+
+def run_delta(side):
+    out = {}
+    for f in glob.glob(os.path.join(RUN, f'midscan_{side}', '*.csv')):
+        for r in csv.DictReader(open(f, encoding='utf-8')):
+            if int(r['base_floor']) < int(r['add_floor']) and r['base_won'] != '1':
+                continue   # 基準局沒活到加卡那一層：拿不到這張卡
+            out.setdefault(r['card'], []).append(float(r['card_score']) - float(r['base_score']))
+    return out
+
+
+mc, mb = run_delta('cand'), run_delta('base')
+if mc and os.path.exists(MS):
+    ms = json.load(open(MS, encoding='utf-8'))
+    med, sd = ms['meta']['median'], ms['meta']['sd']
+    rel = lambda d, rar: 1 + 0.4 * (d - med.get(rar, statistics.median(med.values()))) / sd
+    rar_of = {r['card']: r.get('rarity') for r in card_rows}
+    allrel = sorted(x for k, e in ms['cards'].items() if k.startswith('mod|') for x in [e['run_rel']])
+    L += ['', '## 整局強度（與網頁主分數相同測法）', '',
+          '冒險途中（第 2～35 層隨機一層）把這張卡加進牌組，跑完整 A10；同種子沒拿這張卡的整局分數相減。強度 1.00 = 原版同稀有度中位數。', '',
+          '| 卡 | 基準 Δ 整局分數 | 候選 Δ 整局分數 | 候選強度（95% 區間） | 全 mod 卡百分位 | 判定 |', '|---|---|---|---|---|---|']
+    res['run'] = {}
+    for c in sorted(mc):
+        m, se = mse(mc[c])
+        b = statistics.fmean(mb[c]) if mb.get(c) else float('nan')
+        rar = rar_of.get(c) or ''
+        r_, lo, hi = rel(m, rar), rel(m - 1.96 * se, rar), rel(m + 1.96 * se, rar)
+        p = sum(1 for x in allrel if x <= r_) / len(allrel) if allrel else float('nan')
+        v = '偏強（區間整段 > 1.00）' if lo > 1 else '偏弱（區間整段 < 1.00）' if hi < 1 else '在誤差內'
+        res['run'][c] = {'cand': m, 'se': se, 'base': b, 'rel': r_, 'lo': lo, 'hi': hi, 'pct': p, 'verdict': v}
+        L.append(f'| {c} | {b:+.2f} | {m:+.2f} ± {se:.2f} | {r_:.2f}（{lo:.2f}～{hi:.2f}） | {p:.0%} | {v} |')
+    L += ['', '整局強度包含整局影響（副作用、拖慢牌組、後期才發揮），是判斷太強／太弱的主要依據；上方「卡牌強度」是起始牌組戰鬥試煉，只作參考。']
+    json.dump(res, open(os.path.join(RUN, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
 open(os.path.join(RUN, 'report.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print('\n'.join(L))
