@@ -46,6 +46,10 @@ CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality
         { var mpm = Path.Combine(OutDir, "mp_card_quality_mates.json"); if (File.Exists(mpm)) CardValues.LoadMpMatesJson(File.ReadAllText(mpm)); }
         { var mp2 = Path.Combine(OutDir, "mp_card_quality_a2.json"); if (File.Exists(mp2)) CardValues.LoadMpSimA2Json(File.ReadAllText(mp2)); CardValues.UseMpA2 = args.Contains("--mp-a2"); }
         CardValues.UseMates = !args.Contains("--no-mp-mates");
+        // 3-4 player tables (--mp4-values / output/mp_card_quality_4p.json); --mp4 turns them on (off by default)
+        { var p4 = Opt("--mp4-values") ?? Path.Combine(OutDir, "mp_card_quality_4p.json"); if (File.Exists(p4)) CardValues.LoadMpSim4Json(File.ReadAllText(p4)); }
+        { var m4 = Path.Combine(OutDir, "mp_card_quality_mates_4p.json"); if (File.Exists(m4)) CardValues.LoadMpMates4Json(File.ReadAllText(m4)); }
+        CardValues.UseMp4 = args.Contains("--mp4");
         if (Opt("--mp-weight") is { } mw) CardValues.MpWeight = double.Parse(mw, System.Globalization.CultureInfo.InvariantCulture);
         if (!args.Contains("--no-act-values")) CardValues.LoadActSim(Opt("--act-values") ?? Path.Combine(OutDir, "card_sim_values_act.json"));
         if (Opt("--act-weights") is { } aw) CardValues.ActWeights = aw.Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();

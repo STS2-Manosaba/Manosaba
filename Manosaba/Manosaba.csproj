@@ -128,6 +128,8 @@
 		<EmbeddedResource Include="..\tools\HeadlessSim\output\card_sim_values.json" LogicalName="Manosaba.Autopilot.card_sim_values.json" Condition="Exists('..\tools\HeadlessSim\output\card_sim_values.json')" />
 		<EmbeddedResource Include="..\tools\HeadlessSim\output\mp_card_quality_mates.json" LogicalName="Manosaba.Autopilot.mp_card_quality_mates.json" Condition="Exists('..\tools\HeadlessSim\output\mp_card_quality_mates.json')" />
 		<EmbeddedResource Include="..\tools\HeadlessSim\output\mp_card_quality.json" LogicalName="Manosaba.Autopilot.mp_card_quality.json" Condition="Exists('..\tools\HeadlessSim\output\mp_card_quality.json')" />
+		<EmbeddedResource Include="..\tools\HeadlessSim\output\mp_card_quality_4p.json" LogicalName="Manosaba.Autopilot.mp_card_quality_4p.json" Condition="Exists('..\tools\HeadlessSim\output\mp_card_quality_4p.json')" />
+		<EmbeddedResource Include="..\tools\HeadlessSim\output\mp_card_quality_mates_4p.json" LogicalName="Manosaba.Autopilot.mp_card_quality_mates_4p.json" Condition="Exists('..\tools\HeadlessSim\output\mp_card_quality_mates_4p.json')" />
 		<EmbeddedResource Include="..\tools\HeadlessSim\output\upgrade_gaps.json" LogicalName="Manosaba.Autopilot.upgrade_gaps.json" Condition="Exists('..\tools\HeadlessSim\output\upgrade_gaps.json')" />
 		<EmbeddedResource Include="..\tools\HeadlessSim\output\card_effects.json" LogicalName="Manosaba.Autopilot.card_effects.json" Condition="Exists('..\tools\HeadlessSim\output\card_effects.json')" />
 		<EmbeddedResource Include="..\tools\HeadlessSim\output\play_bias.json" LogicalName="Manosaba.Autopilot.play_bias.json" Condition="Exists('..\tools\HeadlessSim\output\play_bias.json')" />

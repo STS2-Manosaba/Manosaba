@@ -92,9 +92,22 @@ static class CardValues
         return act >= 1 ? v2 : (ActWeights[0] * v1 + ActWeights[1] * v2) / (ActWeights[0] + ActWeights[1]);
     }
 
+    /// <summary>3-4 player team-trial tables (mp_card_quality_4p.json / _mates_4p.json, from 4-player snapshots);
+    /// used instead of the 2-player tables when the team has 3+ players and the character has 4p values.</summary>
+    static Dictionary<string, Dictionary<string, double>> MpSim4 = new();
+    static Dictionary<string, Dictionary<string, Dictionary<string, double>>> MpMates4 = new();
+    public static bool UseMp4 = false; // 4p tables: 2 A/B rounds (6080 games) within noise, off
+    public static void LoadMpSim4Json(string json) =>
+        MpSim4 = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(json) ?? new();
+    public static void LoadMpMates4Json(string json) =>
+        MpMates4 = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, Dictionary<string, double>>>>(json) ?? new();
+    static bool Big => UseMp4 && Mates.Length >= 2 && Character != null && MpSim4.ContainsKey(Character);
+    static Dictionary<string, Dictionary<string, double>> SimTbl => Big ? MpSim4 : MpSim;
+    static Dictionary<string, Dictionary<string, Dictionary<string, double>>> MatesTbl => Big && MpMates4.Count > 0 ? MpMates4 : MpMates;
+
     static double MpValue(string name, double fallback)
     {
-        if (UseMates && Mates.Length > 0 && MpMates.TryGetValue(Character!, out var mm) && mm.TryGetValue(name, out var per))
+        if (UseMates && Mates.Length > 0 && MatesTbl.TryGetValue(Character!, out var mm) && mm.TryGetValue(name, out var per))
         {
             var vs = Mates.Where(per.ContainsKey).Select(m => per[m]).ToList();
             if (vs.Count > 0) return vs.Average();
@@ -103,14 +116,14 @@ static class CardValues
     }
 
     static double MpBlend(CardModel c, string name, double single) =>
-        Multiplayer && MpWeight > 0 && Character != null && MpSim.TryGetValue(Character, out var mv) && mv.TryGetValue(name, out var mq)
+        Multiplayer && MpWeight > 0 && Character != null && SimTbl.TryGetValue(Character, out var mv) && mv.TryGetValue(name, out var mq)
             ? (1 - MpWeight) * single + MpWeight * MpActValue(c, name, MpValue(name, mq)) : single;
 
     // multiplayer-only cards have no single-player value
     static bool MpOnly(CardModel c, string name, out double q)
     {
         q = 0;
-        if (!(Multiplayer && MpWeight > 0 && Character != null && MpSim.TryGetValue(Character, out var mv) && mv.TryGetValue(name, out q))) return false;
+        if (!(Multiplayer && MpWeight > 0 && Character != null && SimTbl.TryGetValue(Character, out var mv) && mv.TryGetValue(name, out q))) return false;
         q = MpActValue(c, name, MpValue(name, q));
         return true;
     }

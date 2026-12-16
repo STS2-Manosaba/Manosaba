@@ -9,6 +9,7 @@ import collections, csv, glob, json, os, statistics as st, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 pat = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "output", "mpg_*", "*.csv")
+SFX = sys.argv[sys.argv.index("--suffix") + 1] if "--suffix" in sys.argv else ""   # e.g. _4p: separate 4-player tables
 single_path = sys.argv[sys.argv.index("--single") + 1] if "--single" in sys.argv else None
 
 vals = collections.defaultdict(list)
@@ -39,7 +40,7 @@ nested = collections.defaultdict(dict)
 for k, v in sorted(out.items(), key=lambda kv: -kv[1]):
     ch, card = k.split("|", 1)
     nested[ch][card] = v
-json.dump(nested, open(os.path.join(HERE, "output", "mp_card_values.json"), "w", encoding="utf-8"), indent=1)
+json.dump(nested, open(os.path.join(HERE, "output", "mp_card_values" + SFX + ".json"), "w", encoding="utf-8"), indent=1)
 
 single = json.load(open(single_path, encoding="utf-8")) if single_path and os.path.exists(single_path) else {}
 def se(v): return st.stdev(v) / len(v) ** 0.5 if len(v) > 1 else 0
@@ -66,11 +67,11 @@ for k in rows:
     w = min(m.items(), key=lambda kv: kv[1]) if m else ("", 0)
     detail[k] = {"mp": out[k], "se": round(se(vals[k]), 4), "n": len(vals[k]), "rarity": info[k][1], "mp_only": info[k][2],
                  "best": b[0], "best_v": round(b[1], 4), "worst": w[0], "worst_v": round(w[1], 4)}
-json.dump(detail, open(os.path.join(HERE, "output", "mp_card_detail.json"), "w", encoding="utf-8"), indent=1)
+json.dump(detail, open(os.path.join(HERE, "output", "mp_card_detail" + SFX + ".json"), "w", encoding="utf-8"), indent=1)
 
 # per-teammate means (for picks that know the teammate): {Character: {Card: {Mate: [mean, n]}}}
 mates_out = collections.defaultdict(dict)
 for k in rows:
     ch, card = k.split("|", 1)
     mates_out[ch][card] = {m: [round(st.fmean(v), 4), len(v)] for m, v in by_mate[k].items()}
-json.dump(mates_out, open(os.path.join(HERE, "output", "mp_card_mates.json"), "w", encoding="utf-8"), indent=1)
+json.dump(mates_out, open(os.path.join(HERE, "output", "mp_card_mates" + SFX + ".json"), "w", encoding="utf-8"), indent=1)
