@@ -315,6 +315,7 @@ sealed class Policy
         ["dog_noammo"] = (0, 0, 1),         //   also use the dog model when the deck has no dog cards (hurt: -4 in the 12/17 test)
         ["dog_cost"] = (0.5, 0, 4),          //   dog HP lost to hits, charged as this x lost damage
         ["mid_nudge"] = (0, 0, 3),          // scale of MidNudge (pick rate vs midscan run value, CI clear of 1.00, 12/17)
+        ["mago_nudge"] = (0, 0, 3),         // scale of MagoNudge (tarot pick rate vs midscan run value, 12/17)
         ["hiro_nudge"] = (0, 0, 3),         // scale of HiroNudge (Hiro pick rate vs midscan run value, 12/17)
         ["pick_nudge"] = (0, 0, 3),         // scale of the PickNudge table (per character / card pick corrections)
         ["fop_pick"] = (0, 0, 3),            // FutureOfPotions without Meruru: lower its pick value by this
@@ -2991,6 +2992,13 @@ sealed class Policy
     // over-picked weak ones down. StrikeJin 8% picked / rel 1.46, Bullseye 20% / 1.35, StrikeTen 23% / 1.21, Wall 12% / 1.25,
     // BathroomTalk 2% / 1.28, LaboursOfHiro 30% / 1.41; GoodSleep 67% / 0.92, Electrocution 60% / 0.78, ForgeSpear 51% / 0.68,
     // YukiBackflip 14% / 0.67.
+    // 12/17 Mago tarot: TheHierophant 12% picked / rel 1.37, Strength 38% / 1.29, TheHighPriestess 44% / 1.42;
+    // TheTower 56% / 0.88, WheelOfFortune 37% / 0.77, TheMoon 35% / 0.75, Justice 23% / 0.59
+    static readonly Dictionary<string, double> MagoNudge = new()
+    {
+        ["TheHierophant"] = 0.4, ["Strength"] = 0.2, ["TheHighPriestess"] = 0.2,
+        ["TheTower"] = -0.3, ["WheelOfFortune"] = -0.3, ["TheMoon"] = -0.3, ["Justice"] = -0.2,
+    };
     static readonly Dictionary<string, double> HiroNudge = new()
     {
         ["StrikeJin"] = 0.5, ["Bullseye"] = 0.3, ["StrikeTen"] = 0.3, ["Wall"] = 0.3, ["BathroomTalk"] = 0.3, ["LaboursOfHiro"] = 0.3,
@@ -3050,6 +3058,8 @@ sealed class Policy
         // run-level checks (card_pairs_scan.ps1, 3 seeds all positive) the fight-level values miss
         if (this["mid_nudge"] > 0 && CardValues.Character is { } mch && MidNudge.TryGetValue((mch, c.GetType().Name), out var mn))
             q += this["mid_nudge"] * mn;
+        if (this["mago_nudge"] > 0 && CardValues.Character == "HoshoMago" && MagoNudge.TryGetValue(c.GetType().Name, out var mgn))
+            q += this["mago_nudge"] * mgn;
         if (this["hiro_nudge"] > 0 && CardValues.Character == "NikaidoHiro" && HiroNudge.TryGetValue(c.GetType().Name, out var hn))
             q += this["hiro_nudge"] * hn;
         if (this["pick_nudge"] > 0 && CardValues.Character is { } nch && PickNudge.TryGetValue((nch, c.GetType().Name), out var nudge))
