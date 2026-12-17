@@ -638,7 +638,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                     foreach (var s in seeds)
                     {
                         a.Add(await RunSim.Run(c, s, policy));
-                        b.Add(await RunSim.Run(c, s, policy, new[] { card }));
+                        b.Add(await RunSim.Run(c, s, policy, card.Split(',')));   // comma list: several forced cards
                     }
                 double diff = b.Average(r => r.Score) - a.Average(r => r.Score);
                 Console.WriteLine($"基準：{Tuner.Summary(a)} score {a.Average(r => r.Score):F2}");

@@ -79,5 +79,7 @@
  "enc_gh_frantic": 8,
  "enc_smog_hand": 1,
  "deathloop_rule": 1,
- "gen_last_stand": 1
+ "gen_last_stand": 1,
+ "loop_stall": 1,
+ "loop_die": 1
 }
