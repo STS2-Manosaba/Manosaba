@@ -41,7 +41,6 @@ public static class CommonCardExclusions
             typeof(HouseKeeping),
             typeof(Prepare),
             typeof(SleepingPill),
-            typeof(WorldVanquisher),
             typeof(Alibi),
             typeof(PicnicTime),
             typeof(Prison),
