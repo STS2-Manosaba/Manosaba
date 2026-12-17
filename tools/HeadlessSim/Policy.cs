@@ -314,6 +314,7 @@ sealed class Policy
         ["dog_pick"] = (0, 0, 3),            //   pick bonus: dog cards per 10 deck summon (starter: 10), summon cards once dog cards are in
         ["dog_noammo"] = (0, 0, 1),         //   also use the dog model when the deck has no dog cards (hurt: -4 in the 12/17 test)
         ["dog_cost"] = (0.5, 0, 4),          //   dog HP lost to hits, charged as this x lost damage
+        ["hiro_nudge"] = (0, 0, 3),         // scale of HiroNudge (Hiro pick rate vs midscan run value, 12/17)
         ["pick_nudge"] = (0, 0, 3),         // scale of the PickNudge table (per character / card pick corrections)
         ["fop_pick"] = (0, 0, 3),            // FutureOfPotions without Meruru: lower its pick value by this
         ["fop_risk"] = (0, 0, 2),             // FutureOfPotions 5% self-kill without Meruru: play after block, cost 5% of a lost combat
@@ -2985,6 +2986,15 @@ sealed class Policy
     }
 
     /// <summary>Pick-value corrections from run-level forced-card checks: Anan + SleepingPill +7.6 / +5.3 / +7.0 run score.</summary>
+    // 12/17 Hiro: bot pick rate vs midscan run value (rel, 1.00 = typical same-rarity card). Under-picked strong cards up,
+    // over-picked weak ones down. StrikeJin 8% picked / rel 1.46, Bullseye 20% / 1.35, StrikeTen 23% / 1.21, Wall 12% / 1.25,
+    // BathroomTalk 2% / 1.28, LaboursOfHiro 30% / 1.41; GoodSleep 67% / 0.92, Electrocution 60% / 0.78, ForgeSpear 51% / 0.68,
+    // YukiBackflip 14% / 0.67.
+    static readonly Dictionary<string, double> HiroNudge = new()
+    {
+        ["StrikeJin"] = 0.5, ["Bullseye"] = 0.3, ["StrikeTen"] = 0.3, ["Wall"] = 0.3, ["BathroomTalk"] = 0.3, ["LaboursOfHiro"] = 0.3,
+        ["GoodSleep"] = -0.3, ["Electrocution"] = -0.4, ["ForgeSpear"] = -0.4, ["YukiBackflip"] = -0.3,
+    };
     static readonly Dictionary<(string, string), double> PickNudge = new()
     {
         [("NatsumeAnan", "SleepingPill")] = 0.4,
@@ -3025,6 +3035,8 @@ sealed class Policy
         q += this["w_equip_pick"] * CocoRules.PickBonus(c, player);
         if (Confident() && (FreeCantrip(c) || this["confident_thin"] > 0 && ThinFriendly(c))) q += this["confident_skip"];
         // run-level checks (card_pairs_scan.ps1, 3 seeds all positive) the fight-level values miss
+        if (this["hiro_nudge"] > 0 && CardValues.Character == "NikaidoHiro" && HiroNudge.TryGetValue(c.GetType().Name, out var hn))
+            q += this["hiro_nudge"] * hn;
         if (this["pick_nudge"] > 0 && CardValues.Character is { } nch && PickNudge.TryGetValue((nch, c.GetType().Name), out var nudge))
             q += this["pick_nudge"] * nudge;
         // dog_pick (Hiro): pick values come from starter-deck fights where the dog has only 5 HP. Dog cards hit for the dog's HP, so
