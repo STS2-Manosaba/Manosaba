@@ -297,6 +297,7 @@ sealed class Policy
         ["loop_gain"] = (0.3, 0, 1),         //   ...only when the revive heal beats current HP by this x max HP
         ["loop_kill"] = (3, 1, 10),          //   ...and that enemy dies within this many turns of our damage afterwards
         ["loop_turns"] = (5, 1, 20),         //   ...at most this many turns of stalling
+        ["hiro_remove"] = (0, 0, 2),         // Hiro removal order: 1 = Trauma / Intimidate before Strike, 2 = also EmaNikaidoHiro (no early damage)
         ["majoka_req_fix"] = (0, 0, 1),      // card vars read by meaning (var_audit.py): requirement / cost / set-to / exhaust count are not gains
         ["wv_chase"] = (0, 0, 20),           // WorldVanquisher in a pile: Majoka step = this x share of the need (fight won at 250)
         ["wv_stall"] = (0, 0, 1),            //   keep the last weak enemy alive while Majoka reaches the need
@@ -694,7 +695,7 @@ sealed class Policy
         if (character == null || CharOverrides == null || !CharOverrides.TryGetValue(character, out var ov) || ov.Count == 0) return this;
         var q = Clone();
         foreach (var kv in ov) if (q.P.ContainsKey(kv.Key)) q.P[kv.Key] = kv.Value;
-        GenFix = q["gen_cards_fix"] > 0; MajokaReqFix = q["majoka_req_fix"] > 0;
+        GenFix = q["gen_cards_fix"] > 0; MajokaReqFix = q["majoka_req_fix"] > 0; RelicRules.HiroRemove = (int)q["hiro_remove"];
         return q;
     }
 
@@ -709,7 +710,7 @@ sealed class Policy
         if (!string.IsNullOrWhiteSpace(json))
             foreach (var kv in JsonSerializer.Deserialize<Dictionary<string, double>>(json)!)
                 if (p.P.ContainsKey(kv.Key)) p.P[kv.Key] = kv.Value;
-        GenFix = p["gen_cards_fix"] > 0; MajokaReqFix = p["majoka_req_fix"] > 0;
+        GenFix = p["gen_cards_fix"] > 0; MajokaReqFix = p["majoka_req_fix"] > 0; RelicRules.HiroRemove = (int)p["hiro_remove"];
         return p;
     }
 

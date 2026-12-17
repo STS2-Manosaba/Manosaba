@@ -17,6 +17,7 @@ static class RelicRules
     public static double PuppetLoop;
     /// <summary>驗證用：移除卡牌維持舊排序（只看品質），--old-remove。</summary>
     public static bool OldRemove;
+    public static int HiroRemove;   // policy hiro_remove
 
     static RelicModel? Relic(Player p, string cls) => p.Relics.FirstOrDefault(r => r.GetType().Name == cls);
     public static int Level(RelicModel? r) => r?.GetType().GetProperty("RelicLevel")?.GetValue(r) is int lv ? lv : 0;
@@ -181,6 +182,12 @@ static class RelicRules
         if (c.Type == CardType.Curse) return -10;
         if (c.Type == CardType.Status) return -8;
         // 只有「沒有額外效果」的起始卡：Basic 稀有度且沒有任何關鍵字（例如 Leia 的 Strike 帶「劍技」，會被其他卡利用）
+        if (HiroRemove > 0)
+        {
+            string n = c.GetType().Name;
+            if (n is "TraumaNikaidoHiro" or "Intimidate") return -6 + q * 0.01;
+            if (HiroRemove > 1 && n == "EmaNikaidoHiro") return -5.5 + q * 0.01;
+        }
         bool basic = c.Rarity == CardRarity.Basic && c.Keywords.Count == 0;
         if (basic && c.Tags.Contains(CardTag.Strike)) return -5 + q * 0.01;
         if (basic && c.Tags.Contains(CardTag.Defend)) return -4 + q * 0.01;
