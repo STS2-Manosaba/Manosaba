@@ -83,6 +83,10 @@ CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality
         RunSim.CfxTurns = int.Parse(Opt("--cfx") ?? "0");
         RunSim.CfxAlts = int.Parse(Opt("--cfx-alts") ?? "3");
         RunSim.CfxAct = int.Parse(Opt("--cfx-act") ?? "1");
+        if (Policy.VarDiag != null) AppDomain.CurrentDomain.ProcessExit += (_, _) =>
+        {
+            lock (Policy.VarDiag) foreach (var kv in Policy.VarDiag) Console.WriteLine($"VARDIAG {kv.Key} {kv.Value.n} {kv.Value.d / kv.Value.n:F2} {kv.Value.b / kv.Value.n:F2}");
+        };
         string? cfxOut = Opt("--cfx-out");
         if (cfxOut != null) AppDomain.CurrentDomain.ProcessExit += (_, _) =>
         {
@@ -579,6 +583,24 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                                       (missing.Count > 0 ? $"  !unknown potions {string.Join(",", missing)}" : ""));
                 }
                 RunSim.SnapDeck = null; RunSim.SnapRelics = null; RunSim.StartPotions = null; RunSim.StartSlots = null; RunSim.StartHp = null; RunSim.StartMaxHp = null;
+                return 0;
+            }
+            case "vardump":
+            {
+                // every mod card (all character pools): type, target and its DynamicVars (name=value, var class)
+                foreach (var o in Boot.ModCharacters)
+                    foreach (var k in Boot.Character(o).CardPool.AllCards.GroupBy(x => x.GetType().Name).Select(g => g.First()))
+                        Console.WriteLine($"VD|{o}|{k.GetType().Name}|{k.Type}|{k.TargetType}|" + string.Join(";", k.DynamicVars.Values.Select(v => $"{v.Name}={v.BaseValue}:{v.GetType().Name}")));
+                // tokens / generated cards outside the pools: every concrete CardModel type of the mod assembly
+                var pooled = Boot.ModCharacters.SelectMany(o => Boot.Character(o).CardPool.AllCards).Select(k => k.GetType()).ToHashSet();
+                var modAsm = Boot.Character(Boot.ModCharacters.First()).CardPool.AllCards.First().GetType().Assembly;
+                foreach (var ty in modAsm.GetTypes().Where(x => !x.IsAbstract && typeof(MegaCrit.Sts2.Core.Models.CardModel).IsAssignableFrom(x) && !pooled.Contains(x)).OrderBy(x => x.Name))
+                {
+                    MegaCrit.Sts2.Core.Models.CardModel? k = null;
+                    try { k = (MegaCrit.Sts2.Core.Models.CardModel)typeof(MegaCrit.Sts2.Core.Models.ModelDb).GetMethod("Card")!.MakeGenericMethod(ty).Invoke(null, null)!; } catch { }
+                    if (k == null) continue;
+                    Console.WriteLine($"VD|Token|{ty.Name}|{k.Type}|{k.TargetType}|" + string.Join(";", k.DynamicVars.Values.Select(v => $"{v.Name}={v.BaseValue}:{v.GetType().Name}")));
+                }
                 return 0;
             }
             case "midscan":

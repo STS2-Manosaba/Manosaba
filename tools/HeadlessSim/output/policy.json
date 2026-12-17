@@ -87,5 +87,6 @@
  "hiro_nudge": 1,
  "mid_nudge": 1,
  "mago_nudge": 2,
- "weak_nudge": 2
+ "weak_nudge": 2,
+ "calc_fix": 1
 }

@@ -72,6 +72,9 @@ sealed class Policy
         // 整回合規劃
         ["meruru_style"] = (1, 0, 2),        // Meruru one-pass style: 1 = setup (old), 0 = neutral, 2 = aggressive
         ["miria_def"] = (0, 0, 1),           // Miria: w_hp_taken x(1+v), w_block x(1+v/2)
+        ["next_block"] = (0, 0, 1.5),        // EscapeRoute: block arrives next turn; value = next_block * w_block * Block / 10, none this turn
+        ["guil_exact"] = (0, 0, 2),          // Guillotine: execute bonus only when the hit actually leaves a target below the threshold
+        ["calc_fix"] = (0, 0, 1),            // compute CalculatedDamage/Block from combat state; ExtraDamage of calculated cards not flat; Power Damage/Block not on play
         ["w_hp_taken"] = (0.25, 0, 1.5),    // 每承受 1 點傷害的代價（低血量時加倍）
 
         ["plan_lethal_penalty"] = (50, 0, 200), // 計畫結果會被打死
@@ -704,7 +707,7 @@ sealed class Policy
         if (character == null || CharOverrides == null || !CharOverrides.TryGetValue(character, out var ov) || ov.Count == 0) return this;
         var q = Clone();
         foreach (var kv in ov) if (q.P.ContainsKey(kv.Key)) q.P[kv.Key] = kv.Value;
-        GenFix = q["gen_cards_fix"] > 0; MajokaReqFix = q["majoka_req_fix"] > 0; RelicRules.HiroRemove = (int)q["hiro_remove"]; RelicRules.AtkKeep = q["atk_keep"];
+        GenFix = q["gen_cards_fix"] > 0; MajokaReqFix = q["majoka_req_fix"] > 0; CalcFix = q["calc_fix"] > 0; RelicRules.HiroRemove = (int)q["hiro_remove"]; RelicRules.AtkKeep = q["atk_keep"];
         return q;
     }
 
@@ -719,7 +722,7 @@ sealed class Policy
         if (!string.IsNullOrWhiteSpace(json))
             foreach (var kv in JsonSerializer.Deserialize<Dictionary<string, double>>(json)!)
                 if (p.P.ContainsKey(kv.Key)) p.P[kv.Key] = kv.Value;
-        GenFix = p["gen_cards_fix"] > 0; MajokaReqFix = p["majoka_req_fix"] > 0; RelicRules.HiroRemove = (int)p["hiro_remove"]; RelicRules.AtkKeep = p["atk_keep"];
+        GenFix = p["gen_cards_fix"] > 0; MajokaReqFix = p["majoka_req_fix"] > 0; CalcFix = p["calc_fix"] > 0; RelicRules.HiroRemove = (int)p["hiro_remove"]; RelicRules.AtkKeep = p["atk_keep"];
         return p;
     }
 
@@ -910,12 +913,27 @@ sealed class Policy
     /// 原本只讀 Repeat 會當成 1 次；修正納入 --relic-rules 開關以便 A/B。
 
     /// </summary>
+    static System.Reflection.MethodInfo? _kotoGet;
+    static int KotodamaGet(CardModel c)
+    {
+        _kotoGet ??= c.GetType().Assembly.GetType("manosaba.Characters.NatsumeAnan.KotodamaEnergy")?.GetMethod("Get", new[] { typeof(Player) });
+        try { return _kotoGet?.Invoke(null, new object[] { c.Owner }) is int n ? n : 1; } catch { return 1; }
+    }
     internal static int Hits(CardModel c)
     {
         if (RelicRules.Enabled && c.CombatState != null && c.DynamicVars.TryGetValue("CalculatedHits", out var h)
             && h is MegaCrit.Sts2.Core.Localization.DynamicVars.CalculatedVar cv)
         {
             try { return (int)Math.Max(0, cv.Calculate(null)); } catch { }
+        }
+        if (CalcFix && c.Owner?.Creature is { } oc)
+        {
+            switch (c.GetType().Name)
+            {
+                case "DoublePunch": return Math.Min(5, Math.Max(1, oc.GetPowerAmount<MegaCrit.Sts2.Core.Models.Powers.StrengthPower>() + 1));
+                case "FinalAttack": return 3;
+                case "Urusai": return Math.Max(0, KotodamaGet(c));
+            }
         }
         return (int)Math.Max(1, Var(c, "Repeat"));
     }
@@ -924,10 +942,61 @@ sealed class Policy
     internal static bool GenFix;
     internal static bool IsGenCount(CardModel c) => GenCards.Table.TryGetValue(c.GetType().Name, out var g) && g.CardsVar;
 
+    /// <summary>SIM_VARDIAG=1: per card, the damage / block the play score assumed (printed at exit; compare with learned effects).</summary>
+    public static readonly Dictionary<string, (int n, double d, double b)>? VarDiag =
+        Environment.GetEnvironmentVariable("SIM_VARDIAG") == "1" ? new() : null;
+    public static bool CalcFix;
+    static bool DeckHas(CardModel c, string name) => c.Owner?.Deck?.Cards.Any(k => k.GetType().Name == name) == true;
+    /// <summary>calc_fix: Mago tarot "if your deck has X" bonuses (deck = Owner.Deck, as the cards check). null = no change.</summary>
+    static double? MagoVar(CardModel c, string key)
+    {
+        double Base(string k) => c.DynamicVars.TryGetValue(k, out var d) ? (double)d.BaseValue : 0;
+        switch (c.GetType().Name, key)
+        {
+            case ("TheChariot", "Repeat"): return Base("Repeat") + (DeckHas(c, "Strength") ? Base("StrengthRepeatBonus") : 0);
+            case ("TheStar", "Block"): return Base("Block") * (DeckHas(c, "TheSun") && DeckHas(c, "TheMoon") && DeckHas(c, "TheStar") ? 2 : 1);
+            case ("TheMagician", "MajokaPower"):
+                return Base("MajokaPower") * (c.Owner?.Deck?.Cards.Where(IsTarot).Select(k => k.GetType().Name).Distinct().Count() ?? 1);
+            case ("WheelOfFortune", "Cards"): return Base("Cards") + (DeckHas(c, "TheHangedMan") ? Base("HangedManCards") : 0);
+            case ("Judgement", "Energy"):
+            {
+                int deb = c.Owner?.Creature?.Powers.Count(pw => pw.Type == MegaCrit.Sts2.Core.Entities.Powers.PowerType.Debuff) ?? 0;
+                return deb * (DeckHas(c, "TheHierophant") && DeckHas(c, "TheHighPriestess") && DeckHas(c, "Justice") ? 2 : 1);
+            }
+            case ("TheTower", "DoomPower"): return DeckHas(c, "Death") ? Base("DeathDoom") : 0;
+            case ("TheLovers", "TheLoversPower"): return Base("TheLoversPower") + (DeckHas(c, "TheDevil") ? Base("DevilBonus") : 0);
+        }
+        return null;
+    }
     internal static double Var(CardModel c, string key)
     {
         if (GenFix && key == "Cards" && IsGenCount(c)) return 0;
+        if (CalcFix && IsTarot(c) && MagoVar(c, key) is { } mv) return mv;
         if (!c.DynamicVars.TryGetValue(key, out var v)) return 0;
+        if (CalcFix)
+        {
+            // headless runs never refresh card previews: compute calculated vars from the combat state
+            // (single-target cards: the best living enemy, e.g. TheMoon scales with the target's Poison / Doom / Burn)
+            if (v is MegaCrit.Sts2.Core.Localization.DynamicVars.CalculatedVar cv && c.CombatState != null)
+            {
+                try
+                {
+                    double r = (double)cv.Calculate(null);
+                    if (c.TargetType == TargetType.AnyEnemy)
+                        foreach (var e in c.CombatState.Enemies.Where(e => e.IsAlive)) r = Math.Max(r, (double)cv.Calculate(e));
+                    return r;
+                }
+                catch { }
+            }
+            // ExtraDamage / ExtraBlock of a calculated card is a per-unit multiplier, not flat damage
+            if ((key == "ExtraDamage" && c.DynamicVars.ContainsKey("CalculatedDamage")) || (key == "ExtraBlock" && c.DynamicVars.ContainsKey("CalculatedBlock"))) return 0;
+            // FingerSupportLine: each X gains a random 0..Block -> expected Block / 2
+            if (key == "Block" && c.GetType().Name == "FingerSupportLine") return (double)v.BaseValue / 2;
+            // Toxic-like statuses: Damage hits the owner at turn end while held, it is not dealt on play
+            if (key == "Damage" && c.Type is CardType.Status or CardType.Curse) return 0;
+            // a Power's Damage / Block is a triggered effect, not dealt on play
+            if (c.Type == CardType.Power && key is "Damage" or "Block") return 0;
+        }
         var pv = (double)v.PreviewValue;
         double val = pv > 0 ? pv : (double)v.BaseValue;
         return MajokaReqFix ? VarFixed(c, key, val) : val;
@@ -1158,10 +1227,40 @@ sealed class Policy
         "CalculationBase", "CalculationExtra", "Calculated", "Gold", "MaxHp",
     };
 
+    /// <summary>calc_fix: vars that are not an effect amount (vardump 12/18): costs, requirements, caps, per-unit multipliers,
+    /// scores, conditional bonus amounts (folded into Var by MagoVar) and amounts other rules already value.</summary>
+    static readonly HashSet<string> NotEffectVars = new()
+    {
+        "EquipmentScore", "BulletCost", "MajokaRequired", "EnergyThreshold", "MinCards", "StrengthCap", "MaxPlays", "MaxHits",
+        "BattlesRemaining", "Progress", "BeheadedThreshold", "DamagePerCard", "DamagePerProgress", "BlockPerArgument", "BlockPerCost",
+        "Multiplier", "BaseMultiplier", "ElevatorMultiplier", "DoubleElevatorDamage", "DoubleEelDamage", "DamageMultiplier",
+        "BlockMultiplier", "SelfDamageMultiplier", "ReflectMultiplier", "Hits", "DevilBonus", "HangedManCards", "StrengthRepeatBonus",
+        "DeathDoom", "TemperanceBlock", "ExhaustedCards", "BonusPerGun", "FireballGainPerSpread", "NanokaPieces", "Firepower",
+        "TheLoversPower", "Summon", "SusPower", "BlazingPower", "BonusBlock", "AllyBlock", "AllyDoom", "DamageReductionPercent",
+        "Attacks", "Draw", "Transform", "Evidence", "MajokaThreshold", "Threshold", "VulnerableThreshold", "DamagePerUse", "BonusDamage",
+    };
+    /// <summary>calc_fix: vanilla-like effects that have a weight of their own instead of w_var_other.</summary>
+    static string? CalcFixBucket(string key) => key switch
+    {
+        "VigorPower" or "TemporaryStrength" or "FleetingStrengthPower" => "w_str",
+        "FleetingDexterityPower" => "w_dex",
+        "BleedPower" => "w_dot",
+        "HealingPower" or "RegenPower" => "w_heal",
+        "PlatingPower" => "w_dex",
+        "EnemyDoom" => "w_dot",
+        _ => null,
+    };
+
     /// <summary>卡牌其他變數（抽牌、能量、施加能力…）換算的價值；權重由 bench 調參學習。</summary>
     double Features(CardModel c, int enemyCount)
     {
         double v = 0;
+        // calc_fix: tarot amounts that exist only through a deck condition / combat state (no var of their own)
+        if (CalcFix && IsTarot(c))
+        {
+            if (!c.DynamicVars.ContainsKey("DoomPower")) v += this["w_dot"] * Var(c, "DoomPower") * (c.TargetType == TargetType.AllEnemies ? Math.Max(1, enemyCount) : 1);
+            if (!c.DynamicVars.ContainsKey("Energy")) v += this["w_energy"] * Var(c, "Energy");
+        }
         foreach (var dv in c.DynamicVars.Values)
         {
             var key = dv.Name;
@@ -1175,10 +1274,11 @@ sealed class Policy
             if (key == "KotodamaCost" && this["kotodama_block"] > 0) continue;
   // 花費不是收益（寫字板格擋另外換算）
 
-            double x = (double)(dv.PreviewValue > 0 ? dv.PreviewValue : dv.BaseValue);
-            if (MajokaReqFix) x = VarFixed(c, key, x);
+            if (CalcFix && NotEffectVars.Contains(key)) continue;   // costs, thresholds, multipliers, scores, values handled elsewhere
+            double x = CalcFix ? Var(c, key) : (double)(dv.PreviewValue > 0 ? dv.PreviewValue : dv.BaseValue);
+            if (MajokaReqFix && !CalcFix) x = VarFixed(c, key, x);
             if (x == 0) continue;
-            string w = key switch
+            string w = CalcFix && CalcFixBucket(key) is { } cb ? cb : key switch
             {
                 "Cards" => "_draw",
                 "Energy" => "w_energy",
@@ -1969,9 +2069,32 @@ sealed class Policy
             double dmg = (Var(c, "Damage") + Var(c, "CalculatedDamage") + Var(c, "ExtraDamage")) * hits;
             // 斷頭台：打完目標生命 < 門檻% 即處死 → 對低血敵人等同多 門檻%×最大生命 的傷害
             if (this["guillotine_rule"] > 0 && Var(c, "BeheadedThreshold") is var bt && bt > 0 && enemies.Count > 0)
-                dmg += bt / 100.0 * enemies.Min(e => e.MaxHp);
+            {
+                if (this["guil_exact"] > 0)
+                {
+                    // exact: bonus only when the hit leaves some enemy alive below the threshold (it is then executed)
+                    double best = 0;
+                    foreach (var e in enemies)
+                    {
+                        double thr = bt + (e.Powers.Any(pw => pw.GetType().Name == "DeathSentencePower") ? 5 : 0);
+                        double left = e.CurrentHp + e.Block - dmg;
+                        if (left > 0 && left < thr / 100.0 * e.MaxHp) best = Math.Max(best, left);
+                    }
+                    dmg += this["guil_exact"] * best;
+                }
+                else dmg += bt / 100.0 * enemies.Min(e => e.MaxHp);
+            }
             double block = Var(c, "Block") + Var(c, "CalculatedBlock"); block += RelicRules.ExtraBlock(c, player);
             double other = this["w_quality"] * CardValues.Quality(c) * 0.5 + Features(c, enemies.Count) + CardValues.PlayBias(c);
+            // calc_fix: playing a held turn-end self-damage status (Toxic) exhausts it -> saves that HP
+            if (CalcFix && c.Type == CardType.Status && c.HasTurnEndInHandEffect && c.DynamicVars.TryGetValue("Damage", out var tdv))
+                other += this["w_hp_taken"] * (double)tdv.BaseValue;
+            // next_block: EscapeRoute gains its Block, removes it, and grants it next turn (BlockNextTurnPower) -> no block this turn
+            if (this["next_block"] > 0 && c.GetType().Name == "EscapeRoute")
+            {
+                other += this["next_block"] * this["w_block"] * block / 10.0;
+                block = 0;
+            }
             // 自傷牌（self_damage）：Damage 是打自己（自刎歸天等），不是對敵傷害 → 不算輸出、扣血換算成負的格擋價值；會致死就不打
             if (this["self_damage"] > 0 && IsSelfDamage(c) && dmg > 0)
             {
@@ -2187,6 +2310,13 @@ sealed class Policy
                 if (Var(c, "HpLoss") <= 0) other += this["w_hploss"] * fx.hpLoss;
                 if (fx.dmg + fx.block + fx.draw + fx.energy < 0.5 && dmg <= 0 && block <= 0) other += DelayedBonus;
             }
+            if (VarDiag != null && c.CanPlay(out _, out _))
+                lock (VarDiag)
+                {
+                    string dk = (CardValues.Character ?? "?") + "|" + c.GetType().Name;
+                    VarDiag.TryGetValue(dk, out var dv);
+                    VarDiag[dk] = (dv.n + 1, dv.d + dmg, dv.b + block);
+                }
             else
             {
                 if (CardEffects.Learning) other += CardEffects.ExploreBonus;
