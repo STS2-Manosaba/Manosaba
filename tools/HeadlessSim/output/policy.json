@@ -82,5 +82,6 @@
  "gen_last_stand": 1,
  "loop_stall": 1,
  "loop_die": 1,
- "majoka_req_fix": 1
+ "majoka_req_fix": 1,
+ "atk_keep": 0.3
 }

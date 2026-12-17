@@ -297,6 +297,9 @@ sealed class Policy
         ["loop_gain"] = (0.3, 0, 1),         //   ...only when the revive heal beats current HP by this x max HP
         ["loop_kill"] = (3, 1, 10),          //   ...and that enemy dies within this many turns of our damage afterwards
         ["loop_turns"] = (5, 1, 20),         //   ...at most this many turns of stalling
+        ["atk_keep"] = (0, 0, 0.6),          // removal: a basic Strike is not a priority removal if attacks would drop below this share of the deck
+        ["atk_pick"] = (0, 0, 3),            // card pick: Attack bonus atk_pick * (atk_target - attack share) / atk_target when the deck is short of attacks
+        ["atk_target"] = (0.35, 0.1, 0.7),
         ["hiro_remove"] = (0, 0, 2),         // Hiro removal order: 1 = Trauma / Intimidate before Strike, 2 = also EmaNikaidoHiro (no early damage)
         ["majoka_req_fix"] = (0, 0, 1),      // card vars read by meaning (var_audit.py): requirement / cost / set-to / exhaust count are not gains
         ["wv_chase"] = (0, 0, 20),           // WorldVanquisher in a pile: Majoka step = this x share of the need (fight won at 250)
@@ -695,7 +698,7 @@ sealed class Policy
         if (character == null || CharOverrides == null || !CharOverrides.TryGetValue(character, out var ov) || ov.Count == 0) return this;
         var q = Clone();
         foreach (var kv in ov) if (q.P.ContainsKey(kv.Key)) q.P[kv.Key] = kv.Value;
-        GenFix = q["gen_cards_fix"] > 0; MajokaReqFix = q["majoka_req_fix"] > 0; RelicRules.HiroRemove = (int)q["hiro_remove"];
+        GenFix = q["gen_cards_fix"] > 0; MajokaReqFix = q["majoka_req_fix"] > 0; RelicRules.HiroRemove = (int)q["hiro_remove"]; RelicRules.AtkKeep = q["atk_keep"];
         return q;
     }
 
@@ -710,7 +713,7 @@ sealed class Policy
         if (!string.IsNullOrWhiteSpace(json))
             foreach (var kv in JsonSerializer.Deserialize<Dictionary<string, double>>(json)!)
                 if (p.P.ContainsKey(kv.Key)) p.P[kv.Key] = kv.Value;
-        GenFix = p["gen_cards_fix"] > 0; MajokaReqFix = p["majoka_req_fix"] > 0; RelicRules.HiroRemove = (int)p["hiro_remove"];
+        GenFix = p["gen_cards_fix"] > 0; MajokaReqFix = p["majoka_req_fix"] > 0; RelicRules.HiroRemove = (int)p["hiro_remove"]; RelicRules.AtkKeep = p["atk_keep"];
         return p;
     }
 
@@ -3046,6 +3049,12 @@ sealed class Policy
         }   // 可可：補齊同系列套裝的部位（也影響拿不拿）   // 只影響「選哪張」，不影響「拿不拿」（門檻判斷傳 synergy: false）
 
         // mahou_chase_pick: Majoka sources are how the Mahou card is first earned (Majoka 100 in one fight)
+        // atk_pick: pick what the deck needs - attacks when the attack share is low
+        if (this["atk_pick"] > 0 && player != null && c.Type == CardType.Attack)
+        {
+            double share = RelicRules.AttackShare(player), tgt = this["atk_target"];
+            if (share < tgt) q += this["atk_pick"] * (tgt - share) / tgt;
+        }
         if (this["mahou_chase_pick"] > 0 && MajokaGain(c) > 0 && !HasMahou(player))
             q += this["mahou_chase_pick"] * MajokaGain(c) / 20.0;
         // wv_pick (user 12/17: Hiro's Majoka build ends fights with WorldVanquisher at 250 Majoka): take it once the deck has

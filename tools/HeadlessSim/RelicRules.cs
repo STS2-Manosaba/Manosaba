@@ -18,6 +18,12 @@ static class RelicRules
     /// <summary>驗證用：移除卡牌維持舊排序（只看品質），--old-remove。</summary>
     public static bool OldRemove;
     public static int HiroRemove;   // policy hiro_remove
+    public static double AtkKeep;   // policy atk_keep
+    public static double AttackShare(Player p)
+    {
+        var cards = p.Deck.Cards.Where(k => k.Type is not (CardType.Curse or CardType.Status)).ToList();
+        return cards.Count == 0 ? 0 : (double)cards.Count(k => k.Type == CardType.Attack) / cards.Count;
+    }
 
     static RelicModel? Relic(Player p, string cls) => p.Relics.FirstOrDefault(r => r.GetType().Name == cls);
     public static int Level(RelicModel? r) => r?.GetType().GetProperty("RelicLevel")?.GetValue(r) is int lv ? lv : 0;
@@ -189,7 +195,16 @@ static class RelicRules
             if (HiroRemove > 1 && n == "EmaNikaidoHiro") return -5.5 + q * 0.01;
         }
         bool basic = c.Rarity == CardRarity.Basic && c.Keywords.Count == 0;
-        if (basic && c.Tags.Contains(CardTag.Strike)) return -5 + q * 0.01;
+        if (basic && c.Tags.Contains(CardTag.Strike))
+        {
+            if (AtkKeep > 0 && player != null)
+            {
+                var cards = player.Deck.Cards.Where(k => k.Type is not (CardType.Curse or CardType.Status)).ToList();
+                int atk = cards.Count(k => k.Type == CardType.Attack);
+                if (cards.Count > 1 && (double)(atk - 1) / (cards.Count - 1) < AtkKeep) return q;   // deck short of attacks: keep it
+            }
+            return -5 + q * 0.01;
+        }
         if (basic && c.Tags.Contains(CardTag.Defend)) return -4 + q * 0.01;
         if (IsPuppet(c) && player != null && Relic(player, "FeatherFan") != null) q += 1.0;
         return q;
