@@ -86,5 +86,6 @@
  "atk_keep": 0.3,
  "hiro_nudge": 1,
  "mid_nudge": 1,
- "mago_nudge": 2
+ "mago_nudge": 2,
+ "weak_nudge": 2
 }

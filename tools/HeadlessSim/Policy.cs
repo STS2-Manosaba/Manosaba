@@ -315,6 +315,7 @@ sealed class Policy
         ["dog_noammo"] = (0, 0, 1),         //   also use the dog model when the deck has no dog cards (hurt: -4 in the 12/17 test)
         ["dog_cost"] = (0.5, 0, 4),          //   dog HP lost to hits, charged as this x lost damage
         ["mid_nudge"] = (0, 0, 3),          // scale of MidNudge (pick rate vs midscan run value, CI clear of 1.00, 12/17)
+        ["weak_nudge"] = (0, 0, 3),         // scale of WeakNudge (Meruru / Miria / Hanna pick rate vs midscan run value, 12/17)
         ["mago_nudge"] = (0, 0, 3),         // scale of MagoNudge (tarot pick rate vs midscan run value, 12/17)
         ["hiro_nudge"] = (0, 0, 3),         // scale of HiroNudge (Hiro pick rate vs midscan run value, 12/17)
         ["pick_nudge"] = (0, 0, 3),         // scale of the PickNudge table (per character / card pick corrections)
@@ -2994,6 +2995,15 @@ sealed class Policy
     // YukiBackflip 14% / 0.67.
     // 12/17 Mago tarot: TheHierophant 12% picked / rel 1.37, Strength 38% / 1.29, TheHighPriestess 44% / 1.42;
     // TheTower 56% / 0.88, WheelOfFortune 37% / 0.77, TheMoon 35% / 0.75, Justice 23% / 0.59
+    // 12/17 Hanna (weak characters pass), looser cut than MidNudge (pick rate vs midscan rel, hv_ANK30 runs)
+    static readonly Dictionary<(string, string), double> WeakNudge = new()
+    {
+        // Meruru / Miria entries tested 12/17 (4x60): Meruru -0.6 / -0.3, Miria -1.1 / -3.1 -> dropped; Hanna +10.3 / +13.5
+        [("TonoHanna", "MiriaPuppet")] = 0.4, [("TonoHanna", "NanokaPuppet")] = 0.3, [("TonoHanna", "DreamsInjuredWings")] = 0.4,
+        [("TonoHanna", "SlipFall")] = 0.2, [("TonoHanna", "HiroPuppet")] = -0.2, [("TonoHanna", "LittleMatchGirl")] = -0.3,
+        [("TonoHanna", "FingerSupportLine")] = -0.3, [("TonoHanna", "LeiaPuppet")] = -0.3, [("TonoHanna", "WitchIslandCanFly")] = -0.2,
+        [("TonoHanna", "GiveHannaABeer")] = -0.2,
+    };
     static readonly Dictionary<string, double> MagoNudge = new()
     {
         ["TheHierophant"] = 0.4, ["Strength"] = 0.2, ["TheHighPriestess"] = 0.2,
@@ -3058,6 +3068,8 @@ sealed class Policy
         // run-level checks (card_pairs_scan.ps1, 3 seeds all positive) the fight-level values miss
         if (this["mid_nudge"] > 0 && CardValues.Character is { } mch && MidNudge.TryGetValue((mch, c.GetType().Name), out var mn))
             q += this["mid_nudge"] * mn;
+        if (this["weak_nudge"] > 0 && CardValues.Character is { } wch && WeakNudge.TryGetValue((wch, c.GetType().Name), out var wn))
+            q += this["weak_nudge"] * wn;
         if (this["mago_nudge"] > 0 && CardValues.Character == "HoshoMago" && MagoNudge.TryGetValue(c.GetType().Name, out var mgn))
             q += this["mago_nudge"] * mgn;
         if (this["hiro_nudge"] > 0 && CardValues.Character == "NikaidoHiro" && HiroNudge.TryGetValue(c.GetType().Name, out var hn))
