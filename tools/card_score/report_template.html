@@ -127,7 +127,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
 <div class="wrap">
   <header>
     <h1>Manosaba 卡牌強度</h1>
-    <p class="sub">每張卡的強度來自整局模擬：用遊戲本體在無頭模式跑完整的 A10 冒險，比較「冒險途中拿到這張卡」與「沒拿」的整局結果。<b>強度 1.00</b> 代表原版正式版同稀有度卡的中位數。</p>
+    <p class="sub">每張卡的強度來自整局模擬：用遊戲本體在無頭模式跑完整的 A10 冒險，比較「冒險途中拿到這張卡」與「沒拿」的整局結果。<b>強度 1.00</b> 代表<b>同一位角色</b>能拿到的卡（專屬＋共用）同稀有度的中位數：高於 1.00 是這位角色卡池裡偏強的卡，低於 1.00 偏弱。</p>
   </header>
 
   <section aria-labelledby="me-title">
@@ -136,7 +136,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       <ol>
         <li><b>中途拿到這張卡</b>：每個隨機種子在第 2～35 層之間固定抽一層，進入那一層前把這張卡加進牌組，就像在那裡選了它；之後照常跑完整局 A10 冒險。每張卡每位角色 <span class="num" id="mRunSeeds">–</span> 個種子。</li>
         <li><b>配對比較</b>：同一個種子再跑一次不拿這張卡的冒險。兩局的整局分數相減就是這張卡的 <b>Δ 整局分數</b>。整局分數 = 到達層數 ＋ 每打倒一幕 Boss 10 ＋ 通關 30 ＋ 剩餘生命比例。基準局沒活到加卡那一層的種子不計入（那一局拿不到這張卡）。</li>
-        <li><b>換算</b>：以原版 5 位正式角色同稀有度卡的 Δ 中位數為 1.00，依原版的分散程度縮放成強度。</li>
+        <li><b>換算（每位角色各自校正）</b>：以該角色同稀有度卡的 Δ 中位數為 1.00，依所有角色卡相對各自中位數的分散程度縮放成強度。強角色（例如諾雅、奈葉香）不拿卡也常通關，加卡的 Δ 普遍偏低；弱角色常死，加卡的 Δ 普遍偏高，所以 Δ 不能跨角色直接比，角色整體強弱請看通關率。共用卡是各角色校正後再平均。</li>
         <li><b>分期</b>：依加卡層數分成「第一幕拿到」（第 2～16 層）與「第二幕拿到」（第 17～35 層），看這張卡是前期卡還是後期卡。</li>
       </ol>
       <p class="note">每張卡旁的範圍是 95% 信賴區間，區間跨過 1.00 的卡不宜判定強弱。分數代表 bot 照遊戲內自動戰鬥的打法使用這張卡的結果，包含它對整局的影響（例如副作用、拖慢牌組、後期才發揮），不是熟練玩家的上限。</p>
@@ -440,7 +440,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     const kinds = ["normal", "elite", "boss"].filter((k) => by[k] && by[k].n >= 10);
     const lines = [];
     // 差距（以原版中位數為準的 Δ 效用差，換成「每場約多／少幾 % 勝率」的直觀說法）
-    if (c.run_rel != null) lines.push(`冒險途中拿到這張卡，整局分數平均 <b class="num">${c.run_d >= 0 ? "+" : ""}${fmt(c.run_d, 2)}</b>、通關率 ${c.run_dwin >= 0 ? "提高" : "降低"} <b class="num">${fmt(Math.abs(c.run_dwin) * 100, 1)}%</b>，強度 <b class="num">${fmt(c.rel_sim)}</b>（原版同稀有度中位數 = 1.00）。`);
+    if (c.run_rel != null) lines.push(`冒險途中拿到這張卡，整局分數平均 <b class="num">${c.run_d >= 0 ? "+" : ""}${fmt(c.run_d, 2)}</b>、通關率 ${c.run_dwin >= 0 ? "提高" : "降低"} <b class="num">${fmt(Math.abs(c.run_dwin) * 100, 1)}%</b>，強度 <b class="num">${fmt(c.rel_sim)}</b>（同角色同稀有度中位數 = 1.00）。`);
     else if (c.sim_dwin != null) lines.push(`加入這張卡後，平均每場勝率 ${c.sim_dwin >= 0 ? "提高" : "降低"} <b class="num">${fmt(Math.abs(c.sim_dwin) * 100, 1)}%</b>，模擬強度 <b class="num">${fmt(c.rel_sim)}</b>（原版同稀有度中位數 = 1.00）。`);
     // 強弱來自哪類戰鬥
     if (kinds.length >= 2) {
@@ -509,8 +509,8 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     const rows = ["normal", "elite", "boss"].filter((k) => by[k]).map((k) => `<tr><td>${TYPE_NAME[k]}</td><td class="r num">${by[k].n}</td><td class="r num">${pct(by[k].base_win)}</td><td class="r num">${pct(by[k].dwin)}</td><td class="r num">${sgn(by[k].du)}</td></tr>`).join("");
     const sure = simSure(c);
     const verdict = c.rel_lo == null ? "" : sure
-      ? (c.rel_lo > 1 ? "95% 區間整段高於 1.00，可以確定強於原版同稀有度的典型卡。" : "95% 區間整段低於 1.00，可以確定弱於原版同稀有度的典型卡。")
-      : "95% 區間跨過 1.00，和原版典型卡的差距在誤差內，不宜判定強弱。";
+      ? (c.rel_lo > 1 ? `95% 區間整段高於 1.00，可以確定強於${c.run_rel != null ? "同角色同稀有度" : "原版同稀有度"}的典型卡。` : `95% 區間整段低於 1.00，可以確定弱於${c.run_rel != null ? "同角色同稀有度" : "原版同稀有度"}的典型卡。`)
+      : "95% 區間跨過 1.00，和典型卡的差距在誤差內，不宜判定強弱。";
     const rb = c.run_by || {};
     const phase = [["act1", "第一幕拿到（第 2～16 層）"], ["act2", "第二幕拿到（第 17～35 層）"]].filter(([k]) => rb[k])
       .map(([k, l]) => `<tr><td>${l}</td><td class="r num">${rb[k].n}</td><td class="r num">${sgn(rb[k].d, 2)}${rb[k].se != null ? ` <span class="note">±${fmt(1.96 * rb[k].se, 2)}</span>` : ""}</td><td class="r num">${fmt(c[k === "act1" ? "run_a1" : "run_a2"])}</td></tr>`).join("");

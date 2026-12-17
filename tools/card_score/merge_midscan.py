@@ -57,40 +57,37 @@ def summary(xs):
 
 
 S = {k: summary(v) for k, v in rows.items() if len(v) >= 5}
-van = defaultdict(list)
+# 每位角色各自校正：1.00 = 該角色可拿到的卡（專屬＋共用）同稀有度中位數。
+# 強角色加卡容易到頂、弱角色容易受益，跨角色直接比 Δ 會混進角色強弱。
+anchor = "per_char"
+bych = defaultdict(lambda: defaultdict(list))
 for (ch, card), s in S.items():
-    if ch in VANILLA and rar_of.get(card) in BUCKETS:
-        van[rar_of[card]].append(s[0])
-allv = [x for v in van.values() for x in v]
-if len(allv) < 10:
-    # 還沒有原版角色資料：暫以 mod 角色同稀有度卡為基準（網頁註明）
-    for (ch, card), s in S.items():
-        if rar_of.get(card) in BUCKETS:
-            van[rar_of[card]].append(s[0])
-    allv = [x for v in van.values() for x in v]
-    anchor = "mod"
-else:
-    anchor = "vanilla"
-sd = st.pstdev(allv) or 1.0
-med = {b: st.median(v) for b, v in van.items()}
-med_all = st.median(allv)
-rel = lambda du, rar: 1 + 0.4 * (du - med.get(rar, med_all)) / sd
+    if rar_of.get(card) in BUCKETS:
+        bych[ch][rar_of[card]].append(s[0])
+med = {}
+for ch, b in bych.items():
+    allc = [x for v in b.values() for x in v]
+    med[ch] = {r: st.median(v) if len(v) >= 5 else st.median(allc) for r, v in b.items()}
+    med[ch]["_all"] = st.median(allc)
+resid = [s[0] - med[ch].get(rar_of.get(card), med[ch]["_all"]) for (ch, card), s in S.items() if ch in med]
+sd = st.pstdev(resid) or 1.0
+rel = lambda du, rar, ch: 1 + 0.4 * (du - med.get(ch, {}).get(rar, med.get(ch, {}).get("_all", 0))) / sd
 
 
-def item(s, rar, chars=1):
+def item(s, rar, ch, chars=1):
     du, se, dwin, by, n = s
     ok = se == se
-    return {"run_rel": round(rel(du, rar), 3), "run_lo": round(rel(du - 1.96 * se, rar), 3) if ok else None,
-            "run_hi": round(rel(du + 1.96 * se, rar), 3) if ok else None, "run_d": round(du, 3),
+    return {"run_rel": round(rel(du, rar, ch), 3), "run_lo": round(rel(du - 1.96 * se, rar, ch), 3) if ok else None,
+            "run_hi": round(rel(du + 1.96 * se, rar, ch), 3) if ok else None, "run_d": round(du, 3),
             "run_se": round(se, 3) if ok else None, "run_dwin": round(dwin, 4), "run_by": by, "run_n": n, "run_chars": chars,
-            "run_a1": round(rel(by["act1"]["d"], rar), 3) if by.get("act1", {}).get("n", 0) >= 10 else None,
-            "run_a2": round(rel(by["act2"]["d"], rar), 3) if by.get("act2", {}).get("n", 0) >= 10 else None}
+            "run_a1": round(rel(by["act1"]["d"], rar, ch), 3) if by.get("act1", {}).get("n", 0) >= 10 else None,
+            "run_a2": round(rel(by["act2"]["d"], rar, ch), 3) if by.get("act2", {}).get("n", 0) >= 10 else None}
 
 
 out, shared = {}, defaultdict(list)
 for (ch, card), s in S.items():
     if (ch, card) in pools:
-        out[f"{'original' if ch in VANILLA else 'mod'}|{ch}|{card}"] = item(s, rar_of.get(card))
+        out[f"{'original' if ch in VANILLA else 'mod'}|{ch}|{card}"] = item(s, rar_of.get(card), ch)
     else:
         shared[card].append((ch, s))
 for card, lst in shared.items():
@@ -101,21 +98,27 @@ for card, lst in shared.items():
         if not xs:
             continue
         rar = rar_of.get(card)
-        du = st.fmean(x[1][0] for x in xs)
-        ses = [x[1][1] for x in xs if x[1][1] == x[1][1]]
+        # 共用卡：各角色先各自校正，再平均（rel 是線性的，等同平均校正後的 Δ）
+        per = [(ch, s, item(s, rar, ch)) for ch, s in xs]
+        m = lambda f: st.fmean(f(p) for p in per)
+        ses = [s[1] for _, s, _ in per if s[1] == s[1]]
         se = math.sqrt(sum(e * e for e in ses)) / len(ses) if ses else float("nan")
+        rr = m(lambda p: p[2]["run_rel"])
+        half = 1.96 * 0.4 * se / sd if se == se else None
         by = {}
         for ph in ("act1", "act2"):
-            ps = [x[1][3][ph] for x in xs if ph in x[1][3]]
+            ps = [p[1][3][ph] for p in per if ph in p[1][3]]
             if ps:
                 by[ph] = {"n": sum(p["n"] for p in ps), "d": round(st.fmean(p["d"] for p in ps), 3), "se": None}
-        it = item((du, se, st.fmean(x[1][2] for x in xs), by, sum(x[1][4] for x in xs)), rar, chars=len(xs))
-        it["run_per_char"] = {ch: {"rel": round(rel(s[0], rar), 3),
-                                   "lo": round(rel(s[0] - 1.96 * s[1], rar), 3) if s[1] == s[1] else None,
-                                   "hi": round(rel(s[0] + 1.96 * s[1], rar), 3) if s[1] == s[1] else None} for ch, s in xs}
+        ph = lambda k: (lambda v: round(st.fmean(v), 3) if v else None)([p[2][k] for p in per if p[2][k] is not None])
+        it = {"run_rel": round(rr, 3), "run_lo": round(rr - half, 3) if half is not None else None,
+              "run_hi": round(rr + half, 3) if half is not None else None, "run_d": round(m(lambda p: p[1][0]), 3),
+              "run_se": round(se, 3) if se == se else None, "run_dwin": round(m(lambda p: p[1][2]), 4), "run_by": by,
+              "run_n": sum(p[1][4] for p in per), "run_chars": len(per), "run_a1": ph("run_a1"), "run_a2": ph("run_a2")}
+        it["run_per_char"] = {ch: {"rel": i["run_rel"], "lo": i["run_lo"], "hi": i["run_hi"]} for ch, _, i in per}
         out[f"{src}|{pool}|{card}"] = it
 
-meta = {"tag": tag, "anchor": anchor, "median": {b: round(v, 3) for b, v in med.items()}, "sd": round(sd, 3),
+meta = {"tag": tag, "anchor": anchor, "median": {ch: {b: round(v, 3) for b, v in m.items()} for ch, m in med.items()}, "sd": round(sd, 3),
         "n_cards": len(out), "seeds": max((reach[k][1] for k in reach), default=0),
         "reach": {ch: round(sum(v[0] for k, v in reach.items() if k[0] == ch) / max(1, sum(v[1] for k, v in reach.items() if k[0] == ch)), 3)
                   for ch in sorted({k[0] for k in reach})}}

@@ -170,11 +170,12 @@ mc, mb = run_delta('cand'), run_delta('base')
 if mc and os.path.exists(MS):
     ms = json.load(open(MS, encoding='utf-8'))
     med, sd = ms['meta']['median'], ms['meta']['sd']
-    rel = lambda d, rar: 1 + 0.4 * (d - med.get(rar, statistics.median(med.values()))) / sd
+    mch = med.get(CH, {})  # 每位角色各自校正
+    rel = lambda d, rar: 1 + 0.4 * (d - mch.get(rar, mch.get('_all', 0))) / sd
     rar_of = {r['card']: r.get('rarity') for r in card_rows}
     allrel = sorted(x for k, e in ms['cards'].items() if k.startswith('mod|') for x in [e['run_rel']])
     L += ['', '## 整局強度（與網頁主分數相同測法）', '',
-          '冒險途中（第 2～35 層隨機一層）把這張卡加進牌組，跑完整 A10；同種子沒拿這張卡的整局分數相減。強度 1.00 = 原版同稀有度中位數。', '',
+          '冒險途中（第 2～35 層隨機一層）把這張卡加進牌組，跑完整 A10；同種子沒拿這張卡的整局分數相減。強度 1.00 = 同角色（專屬＋共用）同稀有度卡的中位數。', '',
           '| 卡 | 基準 Δ 整局分數 | 候選 Δ 整局分數 | 候選強度（95% 區間） | 全 mod 卡百分位 | 判定 |', '|---|---|---|---|---|---|']
     res['run'] = {}
     for c in sorted(mc):
