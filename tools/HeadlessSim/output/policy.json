@@ -84,5 +84,6 @@
  "loop_die": 1,
  "majoka_req_fix": 1,
  "atk_keep": 0.3,
- "hiro_nudge": 1
+ "hiro_nudge": 1,
+ "mid_nudge": 1
 }

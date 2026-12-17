@@ -314,6 +314,7 @@ sealed class Policy
         ["dog_pick"] = (0, 0, 3),            //   pick bonus: dog cards per 10 deck summon (starter: 10), summon cards once dog cards are in
         ["dog_noammo"] = (0, 0, 1),         //   also use the dog model when the deck has no dog cards (hurt: -4 in the 12/17 test)
         ["dog_cost"] = (0.5, 0, 4),          //   dog HP lost to hits, charged as this x lost damage
+        ["mid_nudge"] = (0, 0, 3),          // scale of MidNudge (pick rate vs midscan run value, CI clear of 1.00, 12/17)
         ["hiro_nudge"] = (0, 0, 3),         // scale of HiroNudge (Hiro pick rate vs midscan run value, 12/17)
         ["pick_nudge"] = (0, 0, 3),         // scale of the PickNudge table (per character / card pick corrections)
         ["fop_pick"] = (0, 0, 3),            // FutureOfPotions without Meruru: lower its pick value by this
@@ -2995,6 +2996,18 @@ sealed class Policy
         ["StrikeJin"] = 0.5, ["Bullseye"] = 0.3, ["StrikeTen"] = 0.3, ["Wall"] = 0.3, ["BathroomTalk"] = 0.3, ["LaboursOfHiro"] = 0.3,
         ["GoodSleep"] = -0.3, ["Electrocution"] = -0.4, ["ForgeSpear"] = -0.4, ["YukiBackflip"] = -0.3,
     };
+    // 12/17 all characters: picked >= 40% with midscan CI below 1.00, or picked <= 30% with CI above 1.00 (pickgap_all)
+    static readonly Dictionary<(string, string), double> MidNudge = new()
+    {
+        [("HasumiLeia", "UnlimitedSpearWork")] = -0.6, [("HasumiLeia", "RapierMastery")] = 0.4,
+        [("HikamiMeruru", "MeruruInfirmary")] = 0.4,
+        [("JogasakiNoah", "WardenCommand")] = 0.4, [("JogasakiNoah", "WitchLanguageMastery")] = 0.4,
+        [("JogasakiNoah", "Prison")] = 0.3, [("JogasakiNoah", "IronMaiden")] = 0.3,
+        [("SaekiMiria", "Makeup")] = 0.4, [("SaekiMiria", "UncleWriting")] = 0.4,
+        [("SakurabaEma", "Omurice")] = 0.4, [("SakurabaEma", "Question")] = 0.3, [("SakurabaEma", "Dissolve")] = 0.3,
+        [("SawatariCoco", "InmuKing")] = 0.6,
+        [("ShitoAlisa", "OpeningStatement")] = 0.4, [("ShitoAlisa", "Dissolve")] = 0.3,
+    };
     static readonly Dictionary<(string, string), double> PickNudge = new()
     {
         [("NatsumeAnan", "SleepingPill")] = 0.4,
@@ -3035,6 +3048,8 @@ sealed class Policy
         q += this["w_equip_pick"] * CocoRules.PickBonus(c, player);
         if (Confident() && (FreeCantrip(c) || this["confident_thin"] > 0 && ThinFriendly(c))) q += this["confident_skip"];
         // run-level checks (card_pairs_scan.ps1, 3 seeds all positive) the fight-level values miss
+        if (this["mid_nudge"] > 0 && CardValues.Character is { } mch && MidNudge.TryGetValue((mch, c.GetType().Name), out var mn))
+            q += this["mid_nudge"] * mn;
         if (this["hiro_nudge"] > 0 && CardValues.Character == "NikaidoHiro" && HiroNudge.TryGetValue(c.GetType().Name, out var hn))
             q += this["hiro_nudge"] * hn;
         if (this["pick_nudge"] > 0 && CardValues.Character is { } nch && PickNudge.TryGetValue((nch, c.GetType().Name), out var nudge))
