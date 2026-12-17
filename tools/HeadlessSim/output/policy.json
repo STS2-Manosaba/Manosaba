@@ -81,5 +81,6 @@
  "deathloop_rule": 1,
  "gen_last_stand": 1,
  "loop_stall": 1,
- "loop_die": 1
+ "loop_die": 1,
+ "majoka_req_fix": 1
 }

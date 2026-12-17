@@ -297,6 +297,12 @@ sealed class Policy
         ["loop_gain"] = (0.3, 0, 1),         //   ...only when the revive heal beats current HP by this x max HP
         ["loop_kill"] = (3, 1, 10),          //   ...and that enemy dies within this many turns of our damage afterwards
         ["loop_turns"] = (5, 1, 20),         //   ...at most this many turns of stalling
+        ["majoka_req_fix"] = (0, 0, 1),      // card vars read by meaning (var_audit.py): requirement / cost / set-to / exhaust count are not gains
+        ["wv_chase"] = (0, 0, 20),           // WorldVanquisher in a pile: Majoka step = this x share of the need (fight won at 250)
+        ["wv_stall"] = (0, 0, 1),            //   keep the last weak enemy alive while Majoka reaches the need
+        ["wv_turns"] = (8, 1, 30),           //   ...when the deck gets there within this many turns
+        ["wv_boss"] = (0, 0, 1),             //   ...also in boss fights
+        ["wv_pick"] = (0, 0, 3),             //   pick WorldVanquisher with Majoka sources in the deck, Majoka sources once it is in
         ["loop_majoka"] = (0, 0, 2),         //   ...value Majoka played while stalling as revive heal; count hand Majoka in the heal
         ["loop_die"] = (2, 0.5, 5),         //   ...only when HP + block + dog HP <= this x incoming damage (dies soon)
         ["loop_boss"] = (0, 0, 1),          //   ...also in boss fights
@@ -588,7 +594,7 @@ sealed class Policy
         {
             // Majoka per turn: the deck's Majoka spread over its cards, about 5 drawn a turn
             var all = pcs!.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).ToList();
-            double perTurn = all.Count == 0 ? 0 : all.Sum(k => Var(k, "MajokaPower")) * 5.0 / all.Count;
+            double perTurn = all.Count == 0 ? 0 : all.Sum(k => MajokaGain(k)) * 5.0 / all.Count;
             ok = perTurn > 0 && (100 - majoka) / perTurn <= this["mahou_stall_turns"] - (st.Active ? turn - st.StartTurn : 0);
         }
         if (ok && st.Active && st.StartHp - c.CurrentHp > this["mahou_stall_hp"]) { st.Aborted = true; ok = false; }
@@ -618,7 +624,7 @@ sealed class Policy
         double heal = c.MaxHp * Math.Min(100, MajokaOf(player)) / 100.0;
         // loop_majoka: the heal reads Majoka at death; count the Majoka cards in hand that can still be played first
         if (this["loop_majoka"] > 0 && pcs != null)
-            heal = c.MaxHp * Math.Min(100, MajokaOf(player) + pcs.Hand.Cards.Where(k => k.CanPlay()).Sum(k => Var(k, "MajokaPower"))) / 100.0;
+            heal = c.MaxHp * Math.Min(100, MajokaOf(player) + pcs.Hand.Cards.Where(k => k.CanPlay()).Sum(k => MajokaGain(k))) / 100.0;
         Creature? tgt = null;
         bool stalling = st.Target != null && st.StartTurn >= 0;
         bool dl = c.Powers.Any(pw => pw.GetType().Name == "DeathLoopPower" && pw.Amount >= 1);
@@ -649,6 +655,35 @@ sealed class Policy
         return tgt;
     }
 
+    /// <summary>
+    /// wv_stall: WorldVanquisher in a pile and one non-scaling enemy left (bosses with wv_boss): do not kill it while the deck's
+    /// Majoka (about 5 cards drawn a turn) reaches the need within wv_turns turns; stops after the limit or once mahou_stall_hp is lost.
+    /// </summary>
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ICombatState, MkStallState> WvStates = new();
+    public bool WvStall(Player player, ICombatState combat, int turn)
+    {
+        if (this["wv_stall"] <= 0 || player.PlayerCombatState is not { } pcs || !HasWv(pcs)) return false;
+        var st = WvStates.GetOrCreateValue(combat);
+        if (st.Turn == turn) return st.Active;
+        st.Turn = turn;
+        var c = player.Creature;
+        int majoka = MajokaOf(player);
+        var all = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).ToList();
+        double need = WvNeed(all.FirstOrDefault(k => k.GetType().Name == "WorldVanquisher"), player);
+        var alive = combat.Enemies.Where(e => e.IsAlive).ToList();
+        double perTurn = all.Count == 0 ? 0 : all.Sum(k => MajokaGain(k)) * 5.0 / all.Count;
+        bool ok = !st.Aborted && majoka < need && alive.Count == 1 && perTurn > 0
+                  && (this["wv_boss"] > 0 || combat.Encounter?.RoomType != MegaCrit.Sts2.Core.Rooms.RoomType.Boss)
+                  && Growth(alive[0]).growth <= 0 && !alive[0].Powers.Any(pw => NoStallPowers.Contains(pw.GetType().Name))
+                  && (need - majoka) / perTurn <= this["wv_turns"] - (st.Active ? turn - st.StartTurn : 0)
+                  && c.CurrentHp > 0.35 * c.MaxHp;
+        if (ok && st.Active && st.StartHp - c.CurrentHp > this["mahou_stall_hp"]) { st.Aborted = true; ok = false; }
+        if (ok && !st.Active) { st.StartTurn = turn; st.StartHp = c.CurrentHp; }
+        st.Active = ok;
+        if (Trace && ok) Console.WriteLine($"      [wvstall] T{turn} majoka {majoka}/{need} HP {c.CurrentHp} enemy {alive[0].Monster?.GetType().Name} {alive[0].CurrentHp}");
+        return ok;
+    }
+
     /// <summary>Meruru potion rules (and pot_seq) run solo only unless meruru_mp is on.</summary>
     public bool MeruruOn(Player p) => p.RunState.Players.Count <= 1 || this["meruru_mp"] > 0;
     public bool PotSeq(Player p) => this["pot_seq"] > 0 && MeruruOn(p);
@@ -659,7 +694,7 @@ sealed class Policy
         if (character == null || CharOverrides == null || !CharOverrides.TryGetValue(character, out var ov) || ov.Count == 0) return this;
         var q = Clone();
         foreach (var kv in ov) if (q.P.ContainsKey(kv.Key)) q.P[kv.Key] = kv.Value;
-        GenFix = q["gen_cards_fix"] > 0;
+        GenFix = q["gen_cards_fix"] > 0; MajokaReqFix = q["majoka_req_fix"] > 0;
         return q;
     }
 
@@ -674,7 +709,7 @@ sealed class Policy
         if (!string.IsNullOrWhiteSpace(json))
             foreach (var kv in JsonSerializer.Deserialize<Dictionary<string, double>>(json)!)
                 if (p.P.ContainsKey(kv.Key)) p.P[kv.Key] = kv.Value;
-        GenFix = p["gen_cards_fix"] > 0;
+        GenFix = p["gen_cards_fix"] > 0; MajokaReqFix = p["majoka_req_fix"] > 0;
         return p;
     }
 
@@ -765,6 +800,19 @@ sealed class Policy
     static bool DogAttacking(PlayerCombatState pcs) =>
         pcs.Pets.Any(pt => pt.IsAlive && pt.Monster?.GetType().Name == "SakurabaEmaDog" && pt.Powers.Any(pw => pw.GetType().Name == "EmaDogAttackPower"));
     static bool IsDogCard(CardModel k) => k.GetType().Name is "EmaDogBite" or "EmaDogRush" or "EmaDogAttack";
+
+    /// <summary>
+    /// Majoka a card gives. WorldVanquisher (win at 250 total) and WitchesSabbath (needs 100 on every player) carry a
+    /// "MajokaPower" var that is a requirement, not a gain: with majoka_req_fix they count 0 (they were read as +250 / +100).
+    /// </summary>
+    internal static bool MajokaReqFix;
+    static readonly HashSet<string> MajokaReqCards = new() { "WorldVanquisher", "WitchesSabbath" };
+    internal static double MajokaGain(CardModel c) => Var(c, "MajokaPower");
+    /// <summary>WorldVanquisher still in a combat pile (it plays itself from any pile at turn end once total Majoka > 250 per player).</summary>
+    static bool HasWv(PlayerCombatState pcs) =>
+        pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => k.GetType().Name == "WorldVanquisher");
+    static double WvNeed(CardModel? wv, Player player) =>
+        (wv != null && wv.DynamicVars.TryGetValue("MajokaPower", out var nv) ? (double)nv.BaseValue : 250) * Math.Max(1, player.RunState.Players.Count);
 
     static int PowerAmt(Creature c, string name) => c.Powers.FirstOrDefault(pw => pw.GetType().Name == name)?.Amount ?? 0;
 
@@ -865,7 +913,32 @@ sealed class Policy
         if (GenFix && key == "Cards" && IsGenCount(c)) return 0;
         if (!c.DynamicVars.TryGetValue(key, out var v)) return 0;
         var pv = (double)v.PreviewValue;
-        return pv > 0 ? pv : (double)v.BaseValue;
+        double val = pv > 0 ? pv : (double)v.BaseValue;
+        return MajokaReqFix ? VarFixed(c, key, val) : val;
+    }
+
+    /// <summary>
+    /// var_audit.py (12/17): vars whose name reads as a gain but the card text uses as a requirement, cost or set-to value.
+    /// WorldVanquisher / WitchesSabbath MajokaPower = requirement; GiveItATry / HikamiMeruruExaid / PsychicPhotograph /
+    /// SteelBallRun "raise Majoka to X" = gain max(0, X - current); Perjury SusPower = Suspicion spent; SmokeOutEvidence Cards =
+    /// cards exhausted; MiriaPuppet Cards = cards transformed (not draw).
+    /// </summary>
+    static readonly HashSet<string> MajokaSetTo = new() { "GiveItATry", "HikamiMeruruExaid", "PsychicPhotograph", "SteelBallRun" };
+    static readonly HashSet<(string, string)> NotGain = new()
+    {
+        ("WorldVanquisher", "MajokaPower"), ("WitchesSabbath", "MajokaPower"), ("Perjury", "SusPower"),
+        ("SmokeOutEvidence", "Cards"), ("MiriaPuppet", "Cards"),
+    };
+    static double VarFixed(CardModel c, string key, double val)
+    {
+        string n = c.GetType().Name;
+        if (NotGain.Contains((n, key))) return 0;
+        if (key == "MajokaPower" && MajokaSetTo.Contains(n))
+        {
+            int cur = c.Owner?.Creature?.Powers.FirstOrDefault(p => p.GetType().Name == "MajokaPower")?.Amount ?? 0;
+            return Math.Max(0, val - cur);
+        }
+        return val;
     }
 
     /// <summary>估計打出 card 的即時價值（未除以費用）。</summary>
@@ -1083,9 +1156,11 @@ sealed class Policy
             if (key == "FloatingPower" && this["w_float"] > 0) continue;   // 漂浮另外換算
             if (key == "AccuratePower" && this["accurate_rule"] > 0) continue;   // 精準另外依槍擊傷害換算
             if (key == "JigaiPower" && JigaiAware) continue;  // 已換算成減傷＋傷害
-            if (key == "KotodamaCost" && this["kotodama_block"] > 0) continue;  // 花費不是收益（寫字板格擋另外換算）
+            if (key == "KotodamaCost" && this["kotodama_block"] > 0) continue;
+  // 花費不是收益（寫字板格擋另外換算）
 
             double x = (double)(dv.PreviewValue > 0 ? dv.PreviewValue : dv.BaseValue);
+            if (MajokaReqFix) x = VarFixed(c, key, x);
             if (x == 0) continue;
             string w = key switch
             {
@@ -2146,18 +2221,25 @@ sealed class Policy
                 double absorbs = Math.Min(swarmNow + 0.5 * Math.Max(0, remTurns.Value - 1), 6);
                 other += this["w_blazing"] * blz * absorbs;
             }
-            double mk = Var(c, "MajokaPower");
+            double mk = MajokaGain(c);
             if (majoka < 100 && majoka + mk >= 100) other += this["w_majoka_cross"];
             // mahou_chase (user's Meruru: Suicide picked to reach Majoka 100 -> GrandHeal joins the deck for good): while the
             // deck has no Mahou card yet, every Majoka step toward 100 in this fight is worth a share of that permanent card
             if (this["mahou_chase"] > 0 && mk > 0 && majoka < 100 && !HasMahou(player))
                 other += this["mahou_chase"] * Math.Min(mk, 100 - majoka) / 100.0;
+            // wv_chase: with WorldVanquisher in a pile, the fight is won at turn end once Majoka reaches its need (250 solo):
+            // every Majoka step is a share of winning this fight outright
+            if (this["wv_chase"] > 0 && mk > 0 && HasWv(pcs))
+            {
+                double need = WvNeed(pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).FirstOrDefault(k => k.GetType().Name == "WorldVanquisher"), player);
+                if (majoka < need) other += this["wv_chase"] * Math.Min(mk, need - majoka) / need;
+            }
             // 魔法卡（MajokaPower.mahouCardsMap）效果隨 min(魔女化/100, 1) 放大：層數不足且牌組還有魔女化來源時延後
 
             if (this["w_mahou_hold"] > 0 && majoka < 100 && MahouCards.Contains(c.GetType().Name)
                 && !(this["deathloop_rule"] > 0 && c.GetType().Name == "DeathLoop")   // its heal reads Majoka at death: play early, stack later
                 && !(this["mahou_dynamic"] > 0 && c.GetType().Name is "MemorySharing" or "Brainwash")   // read Majoka every turn / live
-                && pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => k != c && Var(k, "MajokaPower") > 0))
+                && pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => k != c && MajokaGain(k) > 0))
                 other -= this["w_mahou_hold"] * (1 - majoka / 100.0);
             // blood_rule (Noah): blood orbs are stored damage - each blood payoff (PiercingBlood, SuperNova, ...) evokes the highest
             // orb and adds its value. BloodDraw makes orbs (3 layers, +1 per turn), Ketsujin adds layers to every orb; the planner
@@ -2382,6 +2464,8 @@ sealed class Policy
                     ? k with { Other = k.Other + this["loop_majoka"] * this["w_hp_taken"] * player.Creature.MaxHp * Math.Min(mk, 100 - mk0) / 100.0 }
                     : k).ToList();
         }
+        else if (WvStall(player, combat, turn))
+            cands = cands.Where(k => k.Single + k.Aoe <= 0 || k.Card.TargetType == TargetType.Self || MajokaGain(k.Card) > 0).ToList();
         else if (MajokaStall(player, combat, turn))
             cands = cands.Where(k => k.Single + k.Aoe <= 0 || k.Card.TargetType == TargetType.Self || Var(k.Card, "MajokaPower") > 0).ToList();
         // enc_smog_hand (Living Fog): Smoggy is on the player; the first skill played smogs every other skill this turn, but the
@@ -2961,8 +3045,19 @@ sealed class Policy
         }   // 可可：補齊同系列套裝的部位（也影響拿不拿）   // 只影響「選哪張」，不影響「拿不拿」（門檻判斷傳 synergy: false）
 
         // mahou_chase_pick: Majoka sources are how the Mahou card is first earned (Majoka 100 in one fight)
-        if (this["mahou_chase_pick"] > 0 && Var(c, "MajokaPower") > 0 && !HasMahou(player))
-            q += this["mahou_chase_pick"] * Var(c, "MajokaPower") / 20.0;
+        if (this["mahou_chase_pick"] > 0 && MajokaGain(c) > 0 && !HasMahou(player))
+            q += this["mahou_chase_pick"] * MajokaGain(c) / 20.0;
+        // wv_pick (user 12/17: Hiro's Majoka build ends fights with WorldVanquisher at 250 Majoka): take it once the deck has
+        // Majoka sources, and Majoka sources once it is in the deck
+        if (this["wv_pick"] > 0)
+        {
+            var dk = player.Deck.Cards;
+            double deckMk = dk.Sum(k => MajokaGain(k));
+            if (c.GetType().Name == "WorldVanquisher" && !dk.Any(k => k.GetType().Name == "WorldVanquisher"))
+                q += this["wv_pick"] * Math.Min(1.5, deckMk / 40.0);
+            else if (MajokaGain(c) > 0 && dk.Any(k => k.GetType().Name == "WorldVanquisher"))
+                q += this["wv_pick"] * Math.Min(1.0, MajokaGain(c) / 20.0);
+        }
         // potion engine powers (user 12/12): the first one matters a lot, after it the slots already overflow
         if ((this["engine_dup"] > 0 || this["engine_first"] > 0) && c.GetType().Name is "PotionFactory" or "AutomatedPotionMix")
         {
