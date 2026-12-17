@@ -146,9 +146,9 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
 
   <section aria-labelledby="cs-title">
     <h2 id="cs-title">角色強度</h2>
-    <p class="note">角色本身強不強，看「不拿任何額外卡」的基準局：每位角色 A10 整局 <span class="num" id="csSeeds">–</span> 個種子，bot 照常選牌與戰鬥。卡池強度 = 該角色專屬卡「跨角色強度」的中位數（1.00 = 該角色身上的典型共用卡）。</p>
+    <p class="note">角色本身強不強，看「不拿任何額外卡」的基準局：每位角色 A10 整局 <span class="num" id="csSeeds">–</span> 個種子，bot 照常選牌與戰鬥。專屬卡的兩欄是該角色專屬卡的中位數：拿到後通關率含角色本身強度；卡本身貢獻是 logit 尺度、換算成通關率 50% 的角色的提升。</p>
     <div class="scroll"><table class="mini" id="charTable"></table></div>
-    <p class="note">卡牌的「強度」欄是同角色校正（1.00 = 同角色同稀有度中位數），用來判斷這張卡在該角色裡要不要調整；「跨角色」欄以每位角色身上的共用卡當共同量尺（1.00 = 該角色身上的典型共用卡），用來比較不同角色的卡。強角色加卡容易到頂、弱角色容易受益，共用卡也會一起被放大或壓縮，相除後大致抵消；幾乎不通關的角色仍較不準。沒有測到共用卡的角色（例如卡池不含共用卡）沒有跨角色分數。</p>
+    <p class="note">卡牌清單有三種分數，回答不同問題：<b>強度</b>（同角色校正，1.00 = 同角色同稀有度中位數）判斷這張卡在該角色裡要不要調整；<b>拿到後通關率</b>看實際拿到它的局打得多好（含角色強度）；<b>卡本身貢獻</b>比較不同角色的卡誰比較強。</p>
   </section>
 
   <section aria-labelledby="fd-title" class="findings">
@@ -162,6 +162,10 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       <div class="controls">
         <div class="seg" role="group" aria-label="分數模式" id="mode">
           <button type="button" data-mode="sim" aria-pressed="true">模擬強度</button>
+        </div>
+        <div class="seg" role="group" aria-label="總覽指標" id="ovm">
+          <button type="button" data-ovm="abs" aria-pressed="true" title="拿到這張卡那些局的通關率，含角色本身強度">拿到後通關率</button>
+          <button type="button" data-ovm="contrib" aria-pressed="false" title="卡本身讓通關率提高多少（logit 尺度，換算成通關率 50% 的角色）">卡本身貢獻</button>
         </div>
         <div class="seg" role="group" aria-label="統計方式" id="agg">
           <button type="button" data-agg="median" aria-pressed="true">中位數</button>
@@ -181,7 +185,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       <span><i class="dot" style="background:var(--mod)"></i>Manosaba 模組</span>
       <span><i class="dot" style="background:var(--orig)"></i>原版正式版</span>
       <span><i class="dot" style="background:var(--beta)"></i>原版 beta（愚者）</span>
-      <span>直線 = 1.00（該角色身上的典型共用卡）</span>
+      <span id="refLegend"></span>
     </div>
     <div class="axis" aria-hidden="true"><span></span><div class="ticks" id="ticks"></div><span></span></div>
     <div class="bars" id="bars"></div>
@@ -193,7 +197,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       <h3 class="sub-h">起始牌組偏弱的原因</h3>
       __STARTERS__
     </div>
-    <p class="note"><b>總覽與下方分組比較用「跨角色」分數</b>：1.00 = 該角色身上的典型共用卡，可以比較不同角色的卡池強弱。卡牌清單的「強度」欄是同角色校正，每位角色依定義都在 1.00 附近，所以不用來比較角色。共用卡是量尺本身（依定義在 1.00 附近），切到「含共用卡」會把角色之間的差距壓小，比較卡池強弱請看「只看專屬卡」。每位角色取跨角色分數的中位數（強度右偏，平均值會被少數強卡拉高，可切換比較）。「牌組期望」＝起始牌組照實際張數，加上之後取得 15 張（依 A10 卡牌獎勵稀有度機率：普通 55%／罕見 33%／稀有 12%）的平均分數，較接近實際牌組；瑪格的獎勵全換成塔羅牌，只計塔羅牌。起始卡沒有整局試驗、沒有跨角色分數，「牌組期望」只計取得的卡。共用卡也放進瑪格的試煉當跨角色對齊的量尺，但不計入共用卡分數。不含 Ancient 特殊卡與多人限定卡。預設只看角色專屬卡；切到「含共用卡」時，模組角色併入共用卡、原版角色併入無色卡，分數用該角色自己的試煉結果（同一張共用卡對不同角色價值不同）；該角色排除的共用卡不計入，「牌組期望」再依該角色的共用卡權重計算抽到的機率（見下方「共用卡在卡牌獎勵中的占比」）。點角色名可在下方卡牌清單篩選該角色。</p>
+    <p class="note"><b>總覽與下方分組比較有兩種指標</b>，可用上方按鈕切換。<b>拿到後通關率</b>（預設）：冒險途中拿到這張卡的那些局最後的通關率；它包含角色本身多強，所以強角色的卡自然排前面，最直觀，但不能用來判斷單張卡要不要調整。<b>卡本身貢獻</b>：拿到這張卡讓通關率提高多少，用對數勝算（logit）尺度換算成「若是通關率 50% 的角色，拿到後提高幾個百分點」；logit 會攤平到頂效應（同樣的實力，67% 的角色只能多幾個百分點、3% 的角色更少），所以不同角色可以互相比較。基準局通關不到 5 局的角色 logit 太不穩，改用整局分數差換算（卡牌詳情會註明「估計」）。卡牌清單的「強度」欄是同角色校正（每位角色依定義都在 1.00 附近），用來判斷單張卡要不要調整。偏強／偏弱張數依清單的「強度」欄與門檻計算。每位角色取指標的中位數（強度右偏，平均值會被少數強卡拉高，可切換比較）。「牌組期望」＝起始牌組照實際張數，加上之後取得 15 張（依 A10 卡牌獎勵稀有度機率：普通 55%／罕見 33%／稀有 12%）的平均分數，較接近實際牌組；瑪格的獎勵全換成塔羅牌，只計塔羅牌。起始卡沒有整局試驗、沒有跨角色分數，「牌組期望」只計取得的卡。共用卡也放進瑪格的試煉當跨角色對齊的量尺，但不計入共用卡分數。不含 Ancient 特殊卡與多人限定卡。預設只看角色專屬卡；切到「含共用卡」時，模組角色併入共用卡、原版角色併入無色卡，分數用該角色自己的試煉結果（同一張共用卡對不同角色價值不同）；該角色排除的共用卡不計入，「牌組期望」再依該角色的共用卡權重計算抽到的機率（見下方「共用卡在卡牌獎勵中的占比」）。點角色名可在下方卡牌清單篩選該角色。</p>
   </section>
 
   <section aria-labelledby="hm-title">
@@ -204,7 +208,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
         <button type="button" data-dim="type" aria-pressed="false">依卡牌類型</button>
       </div>
     </div>
-    <p class="note">每格 = 該角色該組卡牌的跨角色分數（1.00 = 該角色身上的典型共用卡），依上方「統計方式」取中位數或平均（選「牌組期望」時取平均），下方小字為另一種統計值與張數；「含共用卡」時會併入該角色沒有排除的共用卡。顏色以 1.00 為中心，橘色偏強、藍色偏弱。</p>
+    <p class="note">每格 = 該角色該組卡牌在上方所選指標（拿到後通關率／卡本身貢獻）的值，依上方「統計方式」取中位數或平均（選「牌組期望」時取平均），下方小字為另一種統計值與張數；「含共用卡」時會併入該角色沒有排除的共用卡。顏色：拿到後通關率以全部模組卡的中位數為中心，卡本身貢獻以 0 為中心；橘色偏高、藍色偏低。</p>
     <div class="scroll"><table class="heat" id="heat"></table></div>
   </section>
 
@@ -252,7 +256,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     get(k, d) { try { const v = localStorage.getItem("cs-" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem("cs-" + k, JSON.stringify(v)); } catch {} }
   };
-  const state = { mode: "sim", dim: store.get("dim", "bucket"), sort: store.get("sort", { key: "rel", dir: -1 }), open: new Set(), agg: store.get("agg", "median"), shared: store.get("shared", false) };
+  const state = { ovm: store.get("ovm", "abs"), mode: "sim", dim: store.get("dim", "bucket"), sort: store.get("sort", { key: "rel", dir: -1 }), open: new Set(), agg: store.get("agg", "median"), shared: store.get("shared", false) };
   // 「牌組期望」只用在角色整體分數；稀有度細格等子集合沿用平均
   const aggOf = (xs) => state.agg === "median" ? median(xs) : mean(xs);
   const aggName = () => state.agg === "mean" ? "平均" : state.agg === "deck" ? "牌組期望" : "中位數";
@@ -294,9 +298,23 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     return "";
   };
   const counted = (c) => c.bucket !== "Ancient" && relOf(c) != null;
-  // 角色總覽／稀有度熱圖用的分數：有整局資料時用跨角色分數（run_x）；完全沒有整局資料的報告退回原本的強度
-  const HAS_RUN = () => DATA.cards.some((c) => c.run_x != null);
-  const xOf = (c) => HAS_RUN() ? (c.run_x ?? null) : relOf(c);
+  // 角色總覽／分組比較用的指標（有整局資料時）：
+  //   abs     = 拿到後通關率（run_pwin）：拿到這張卡那些局的通關率，含角色本身強度，最直觀
+  //   contrib = 卡本身貢獻（run_c50）：logit 尺度的通關率提升，換算成「通關率 50% 的角色拿到後提高幾個百分點」
+  // 完全沒有整局資料的報告退回原本的強度
+  const HAS_RUN = () => DATA.cards.some((c) => c.run_pwin != null);
+  const xOf = (c) => HAS_RUN() ? (c[state.ovm === "abs" ? "run_pwin" : "run_c50"] ?? null) : relOf(c);
+  const pctS = (v, d = 1) => v == null ? "–" : `${v > 0 ? "+" : ""}${fmt(v * 100, d)}%`;
+  const pctA = (v, d = 1) => v == null ? "–" : `${fmt(v * 100, d)}%`;
+  const mfmt = (v) => !HAS_RUN() ? fmt(v) : state.ovm === "abs" ? pctA(v) : pctS(v);
+  let ABS_MID = 0.3;   // 拿到後通關率的熱圖中心：模組卡中位數（init 時計算）
+  const heatM = (v) => {
+    if (v == null) return "transparent";
+    if (!HAS_RUN()) return heatColor(v);
+    const t = Math.max(-1, Math.min(1, state.ovm === "abs" ? (v - ABS_MID) / 0.25 : v / 0.08));
+    const pct = Math.round(Math.abs(t) * 70);
+    return t >= 0 ? `color-mix(in srgb, var(--strong) ${pct}%, transparent)` : `color-mix(in srgb, var(--weak) ${pct}%, transparent)`;
+  };
   const countedX = (c) => c.bucket !== "Ancient" && xOf(c) != null;
   const mean = (xs) => xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
   const median = (xs) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -324,7 +342,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
           // 該角色排除的共用卡不會出現，不計入；權重（CommonCardWeights）用於牌組期望
           if (c.source === "mod" && (DATA.pool_cfg?.exclusions?.[ch] || []).includes(c.name)) continue;
           const w = c.source === "mod" ? (DATA.pool_cfg?.weights?.[ch] ?? 1) : 1;
-          if (grp && v.rel != null) grp.cards.push({ ...c, rel_sim: v.rel, rel_lo: v.lo, rel_hi: v.hi, run_x: v.x ?? null, _shared: true, _w: w });
+          if (grp && v.rel != null) grp.cards.push({ ...c, rel_sim: v.rel, rel_lo: v.lo, rel_hi: v.hi, run_x: v.x ?? null, run_pwin: v.pwin ?? null, run_c50: v.c50 ?? null, _shared: true, _w: w });
         }
       }
     }
@@ -344,20 +362,26 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       const cs = g.cards.filter(g.pool === "HoshoMago" ? (c) => xOf(c) != null : countedX);
       const xs = cs.map(xOf);
       return { ...g, avg: state.agg === "deck" ? deckExp(g) : aggOf(xs), med: median(xs), mn: mean(xs), n: cs.length, u: state.agg === "median" ? uPool(g.source, g.pool) : null,
-        strong: cs.filter((c) => xOf(c) >= thS()).length, weak: cs.filter((c) => xOf(c) <= thW()).length };
+        strong: cs.filter((c) => flagOf(c) === "strong").length, weak: cs.filter((c) => flagOf(c) === "weak").length };
     });
     const noX = rows.filter((r) => r.avg == null && r.pool !== "Deprecated");
-    $("noX").textContent = noX.length && HAS_RUN() ? `沒有跨角色分數（沒有測到共用卡當量尺）：${noX.map((r) => NAMES[r.pool] || r.pool).join("、")}。` : "";
+    $("noX").textContent = noX.length && HAS_RUN() ? `沒有整局資料：${noX.map((r) => NAMES[r.pool] || r.pool).join("、")}。` : "";
     rows = rows.filter((r) => r.avg != null).sort((a, b) => b.avg - a.avg);
-    const max = Math.max(2, Math.ceil(Math.max(...rows.map((r) => Math.max(r.avg, r.u ? r.u[2] : 0))) * 2) / 2);
-    const pos = (v) => (v / max * 100).toFixed(2) + "%";
-    $("ticks").innerHTML = Array.from({ length: max * 2 + 1 }, (_, i) => i / 2)
-      .map((v) => `<span class="num" style="left:${pos(v)}">${v.toFixed(1)}</span>`).join("");
+    // 軸：拿到後通關率 0%～；卡本身貢獻以 0 為中心；沒有整局資料時沿用 0～max、1.00 參考線
+    let lo = 0, hi, step, ref, base = 0, tick;
+    if (!HAS_RUN()) { hi = Math.max(2, Math.ceil(Math.max(...rows.map((r) => Math.max(r.avg, r.u ? r.u[2] : 0))) * 2) / 2); step = 0.5; ref = 1; tick = (v) => v.toFixed(1); }
+    else if (state.ovm === "abs") { hi = Math.max(0.2, Math.ceil(Math.max(...rows.map((r) => r.avg)) * 10) / 10); step = 0.1; ref = null; tick = (v) => `${Math.round(v * 100)}%`; }
+    else { lo = Math.min(-0.04, Math.floor(Math.min(...rows.map((r) => r.avg)) * 50) / 50); hi = Math.max(0.04, Math.ceil(Math.max(...rows.map((r) => r.avg)) * 50) / 50); step = 0.02; ref = 0; tick = (v) => `${v > 0 ? "+" : ""}${Math.round(v * 100)}%`; }
+    const pos = (v) => ((v - lo) / (hi - lo) * 100).toFixed(2) + "%";
+    const nT = Math.round((hi - lo) / step);
+    $("ticks").innerHTML = Array.from({ length: nT + 1 }, (_, i) => lo + i * step)
+      .map((v) => `<span class="num" style="left:${pos(v)}">${tick(v)}</span>`).join("");
+    const fillStyle = (v) => { const a = Math.min(base, v), b = Math.max(base, v); return `left:${pos(a)};width:calc(${pos(b)} - ${pos(a)})`; };
     $("bars").innerHTML = rows.map((r) => `
       <div class="bar-row"${r.u ? ` data-tip="1" title="${esc(tipOf(r))}"` : ""}>
         <a class="bar-name" href="#cards-title" data-pool="${r.pool}" title="${esc(r.pool)}">${esc(NAMES[r.pool] || r.pool)}<small>${r.source === "mod" ? "" : r.source === "original" ? "原版" : "beta"}</small></a>
-        <div class="track"><div class="fill" style="width:${pos(r.avg)};background:${SRC_COLOR[r.source]}"></div><div class="ref" style="left:${pos(1)}"></div>${r.u ? `<div class="err" style="left:${pos(r.u[0])};width:calc(${pos(r.u[2])} - ${pos(r.u[0])})"></div>` : ""}</div>
-        <div class="bar-meta"><span class="main"><b class="num">${fmt(r.avg)}</b></span><span class="num alt">${state.agg === "mean" ? "中位" : "平均"} ${fmt(state.agg === "mean" ? r.med : r.mn)}</span>${r.u ? `<span class="num rng">${fmt(r.u[0])}~${fmt(r.u[2])}</span>` : ""}<span class="num">${r.n} 張</span><span class="num" style="color:var(--strong)">強 ${r.strong}</span><span class="num" style="color:var(--weak)">弱 ${r.weak}</span></div>
+        <div class="track"><div class="fill" style="position:absolute;${fillStyle(r.avg)};background:${SRC_COLOR[r.source]}"></div>${ref != null ? `<div class="ref" style="left:${pos(ref)}"></div>` : ""}${r.u ? `<div class="err" style="left:${pos(r.u[0])};width:calc(${pos(r.u[2])} - ${pos(r.u[0])})"></div>` : ""}</div>
+        <div class="bar-meta"><span class="main"><b class="num">${mfmt(r.avg)}</b></span><span class="num alt">${state.agg === "mean" ? "中位" : "平均"} ${mfmt(state.agg === "mean" ? r.med : r.mn)}</span>${r.u ? `<span class="num rng">${fmt(r.u[0])}~${fmt(r.u[2])}</span>` : ""}<span class="num">${r.n} 張</span><span class="num" style="color:var(--strong)">強 ${r.strong}</span><span class="num" style="color:var(--weak)">弱 ${r.weak}</span></div>
       </div>`).join("");
     $("bars").querySelectorAll("a[data-pool]").forEach((a) => a.addEventListener("click", () => { $("fPool").value = a.dataset.pool; renderCards(); }));
 
@@ -365,11 +389,11 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     const oriR = rows.filter((r) => r.source === "original" && r.pool !== "Colorless");
     const beta = rows.find((r) => r.source === "original-beta");
     $("stats").innerHTML = [
-      [`模組角色（${aggName()}的平均）`, fmt(mean(modR.map((r) => r.avg))), `${modR.length} 位角色`],
-      [`原版角色（${aggName()}的平均）`, fmt(mean(oriR.map((r) => r.avg))), `${oriR.length} 位角色`],
-      ["愚者（beta）", fmt(beta?.avg), "不納入原版基準"],
-      ["最強模組角色", esc(NAMES[modR[0]?.pool] || "–"), fmt(modR[0]?.avg)],
-      ["最弱模組角色", esc(NAMES[modR.at(-1)?.pool] || "–"), fmt(modR.at(-1)?.avg)],
+      [`模組角色（${aggName()}的平均）`, mfmt(mean(modR.map((r) => r.avg))), `${modR.length} 位角色`],
+      [`原版角色（${aggName()}的平均）`, mfmt(mean(oriR.map((r) => r.avg))), `${oriR.length} 位角色`],
+      ["愚者（beta）", mfmt(beta?.avg), "不納入原版基準"],
+      ["最高模組角色", esc(NAMES[modR[0]?.pool] || "–"), mfmt(modR[0]?.avg)],
+      ["最低模組角色", esc(NAMES[modR.at(-1)?.pool] || "–"), mfmt(modR.at(-1)?.avg)],
     ].map(([k, v, s]) => `<div class="stat"><span>${k}</span><b>${v}</b><span class="num">${s}</span></div>`).join("");
   }
 
@@ -382,7 +406,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     const label = (k) => byType ? TYPES[k] : RARITY[k];
     const head = `<tr><th>角色</th>${cols.map((b) => `<th class="r">${label(b)}</th>`).join("")}${byType ? "" : `<th class="r">Ancient（參考）</th>`}<th class="r">整體</th></tr>`;
     const body = rows.map((g) => {
-      const cell = (cs) => { const xs = cs.map(xOf), v = aggOf(xs); if (v == null) return `<td class="cell">–</td>`; const o = state.agg === "mean" ? median(xs) : mean(xs); return `<td class="cell" style="background:${heatColor(v)}" title="中位數 ${fmt(median(xs))}／平均 ${fmt(mean(xs))}">${fmt(v)}<small>${state.agg === "mean" ? "中位" : "平均"} ${fmt(o)}・${cs.length} 張</small></td>`; };
+      const cell = (cs) => { const xs = cs.map(xOf), v = aggOf(xs); if (v == null) return `<td class="cell">–</td>`; const o = state.agg === "mean" ? median(xs) : mean(xs); return `<td class="cell" style="background:${heatM(v)}" title="中位數 ${mfmt(median(xs))}／平均 ${mfmt(mean(xs))}">${mfmt(v)}<small>${state.agg === "mean" ? "中位" : "平均"} ${mfmt(o)}・${cs.length} 張</small></td>`; };
       const by = (k) => g.cards.filter((c) => (byType ? c.type === k && c.bucket !== "Ancient" : c.bucket === k) && xOf(c) != null);
       const anc = g.cards.filter((c) => c.bucket === "Ancient" && xOf(c) != null);
       return `<tr><td><i class="src" style="background:${SRC_COLOR[g.source]}"></i>${esc(NAMES[g.pool] || g.pool)}</td>${cols.map((k) => cell(by(k))).join("")}${byType ? "" : cell(anc)}${cell(g.cards.filter(countedX))}</tr>`;
@@ -392,7 +416,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
 
   const COLS = [
     ["pool", "角色"], ["title", "卡名"], ["rarity", "稀有度"], ["type", "類型"], ["cost", "費", "r"],
-    ["rel_sim", "強度", "r"], ["rel_lo", "95% 區間", "r"], ["run_x", "跨角色", "r"],["sim_dwin", "Δ 通關率", "r"], ["run_a1", "第一幕拿到", "r"], ["run_a2", "第二幕拿到", "r"], ["snap_rel", "戰鬥試煉", "r"], ["upg_gap", "升級差距", "r"],
+    ["rel_sim", "強度", "r"], ["rel_lo", "95% 區間", "r"], ["run_pwin", "拿到後通關率", "r"], ["run_c50", "卡本身貢獻", "r"],["sim_dwin", "Δ 通關率", "r"], ["run_a1", "第一幕拿到", "r"], ["run_a2", "第二幕拿到", "r"], ["snap_rel", "戰鬥試煉", "r"], ["upg_gap", "升級差距", "r"],
     ["flag", "標記"]
   ];
   // 整局試驗的分期強度：與整體強度差 0.15 以上時上色（前期卡／後期卡）
@@ -577,7 +601,8 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
         <td class="namecell">${esc(c.title || c.name)}${c.title ? ` <span class="note">${esc(c.name)}</span>` : ""}${c.desc ? `<div class="desc">${esc(c.desc)}</div>` : ""}${c.desc_upg ? `<div class="desc upg">＋ ${esc(c.desc_upg)}</div>` : ""}</td>
         <td>${RARITY[c.bucket] || c.rarity}</td><td>${esc(TYPE_ZH[c.type] || c.type)}</td><td class="r num">${c.printed_cost != null ? `${esc(c.printed_cost)}<small class="note">→${esc(c.cost)}</small>` : esc(c.cost)}</td>
         <td class="r num">${c.rel_sim == null && c.mp_score != null ? `<span class="note">多人</span> <b>${c.mp_score >= 0 ? "+" : ""}${fmt(c.mp_score, 3)}</b>` : `<b>${fmt(c.rel_sim)}</b>`}</td><td class="r num">${c.rel_sim == null && c.mp_score != null ? `<span class="note">±${fmt(1.96 * c.mp_se, 3)}</span>` : ci}</td>
-        <td class="r num">${c.run_x == null ? "–" : fmt(c.run_x)}</td>
+        <td class="r num">${pctA(c.run_pwin)}</td>
+        <td class="r num">${c.run_c50 == null ? "–" : `${pctS(c.run_c50)}${c.run_cest ? `<small class="note">估計</small>` : ""}`}</td>
         <td class="r num">${c.sim_dwin == null ? "–" : `${c.sim_dwin >= 0 ? "+" : ""}${fmt(c.sim_dwin * 100, 1)}%`}</td>
         <td class="r num">${runPhase(c, "run_a1")}</td><td class="r num">${runPhase(c, "run_a2")}</td>
         <td class="r num">${c.snap_rel == null ? "–" : `<span class="note">${fmt(c.snap_rel)}</span>`}</td>
@@ -601,13 +626,16 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     const rows = Object.entries(chs).sort((a, b) => b[1].score - a[1].score);
     if (!rows.length) { $("charTable").innerHTML = `<tbody><tr><td class="empty">沒有整局資料。</td></tr></tbody>`; return; }
     $("csSeeds").textContent = Math.max(...rows.map(([, v]) => v.n));
-    $("charTable").innerHTML = `<thead><tr><th>角色</th><th class="r">通關率</th><th class="r">平均到達層數</th><th class="r">平均整局分數</th><th class="r">卡池強度（跨角色）</th><th class="r">專屬卡數</th></tr></thead><tbody>${rows.map(([ch, v]) =>
-      `<tr><td>${esc(NAMES[ch] || ch)}${v.vanilla ? ` <span class="note">原版</span>` : ""}</td><td class="r num">${fmt(v.win * 100, 1)}%</td><td class="r num">${fmt(v.floor, 1)}</td><td class="r num">${fmt(v.score, 1)}</td><td class="r num">${v.pool_x == null ? `<span class="note">無共用卡量尺</span>` : fmt(v.pool_x)}</td><td class="r num">${v.pool_n}</td></tr>`).join("")}</tbody>`;
+    $("charTable").innerHTML = `<thead><tr><th>角色</th><th class="r">通關率</th><th class="r">平均到達層數</th><th class="r">平均整局分數</th><th class="r">專屬卡拿到後通關率</th><th class="r">專屬卡本身貢獻</th><th class="r">專屬卡數</th></tr></thead><tbody>${rows.map(([ch, v]) =>
+      `<tr><td>${esc(NAMES[ch] || ch)}${v.vanilla ? ` <span class="note">原版</span>` : ""}</td><td class="r num">${fmt(v.win * 100, 1)}%</td><td class="r num">${fmt(v.floor, 1)}</td><td class="r num">${fmt(v.score, 1)}</td><td class="r num">${pctA(v.pool_pwin)}</td><td class="r num">${pctS(v.pool_c50)}${v.c_est ? `<small class="note">估計</small>` : ""}</td><td class="r num">${v.pool_n}</td></tr>`).join("")}</tbody>`;
   }
 
   function renderAll() {
     document.querySelectorAll("#mode button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
     document.querySelectorAll("#agg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.agg === state.agg)));
+    document.querySelectorAll("#ovm button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ovm === state.ovm)));
+    $("ovm").hidden = !HAS_RUN();
+    $("refLegend").textContent = !HAS_RUN() ? "直線 = 原版中位數 1.00" : state.ovm === "abs" ? "長條 = 拿到後通關率" : "直線 = 0（沒有貢獻）";
     document.querySelectorAll("#shared button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.shared === "1") === state.shared)));
     renderOverview(); renderHeat(); renderCards();
   }
@@ -641,6 +669,8 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     $("mSnaps").textContent = sm.snaps ?? "–"; $("mEncs").textContent = sm.encounters ?? "–";
     $("mRunSeeds").textContent = data.run_meta?.seeds ?? "–";
     renderChars(data.run_meta?.chars || {});
+    { const v = data.cards.filter((c) => c.source === "mod" && c.run_pwin != null).map((c) => c.run_pwin); if (v.length) ABS_MID = median(v); }
+    document.querySelectorAll("#ovm button").forEach((b) => b.addEventListener("click", () => { state.ovm = b.dataset.ovm; store.set("ovm", state.ovm); renderAll(); }));
     renderPerf(); renderAll();
   }
 

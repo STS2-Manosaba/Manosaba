@@ -106,7 +106,7 @@ powershell -File tools/card_balance/apply_all.ps1 -Baseline before_<主題> -Pre
 
 ## 只重建網頁
 
-`python tools/card_score/merge_midscan.py`、`python tools/card_score/merge_dsim.py`，再 `python tools/card_score/build_report.py`。整局強度的原始資料 `HeadlessSim/output/midscan_a1/*.csv` 很大（數百 MB）不進 git；`merge_midscan.py` 把每張卡的統計與各角色基準局存在 `tools/card_score/output/midscan.json`（有進 git）的 `raw`，本機沒有某角色的 CSV 就沿用它，所以 apply 只重跑一位角色也能在任何一台電腦重建完整網頁（含角色強度與跨角色欄）。全部角色從頭重跑用 `tools/HeadlessSim/midscan_all.ps1`（約 6～8 小時，含原版 5 角色時另加 2～3 小時）。原始試煉結果（`HeadlessSim/output/dgauntlet_*.csv`、`bgauntlet_*.csv`）有進 git，所以在任何一台電腦都能重建全部角色；完整跑局資料夾（`finalN_a10`）太大不進 git，沒有的角色沿用 `sim.json` 裡的第一幕通過率與勝率。
+`python tools/card_score/merge_midscan.py`、`python tools/card_score/merge_dsim.py`，再 `python tools/card_score/build_report.py`。整局強度的原始資料 `HeadlessSim/output/midscan_a1/*.csv` 很大（數百 MB）不進 git；`merge_midscan.py` 把每張卡的統計與各角色基準局存在 `tools/card_score/output/midscan.json`（有進 git）的 `raw`，本機沒有某角色的 CSV 就沿用它，所以 apply 只重跑一位角色也能在任何一台電腦重建完整網頁（含角色強度與「拿到後通關率」「卡本身貢獻」欄）。全部角色從頭重跑用 `tools/HeadlessSim/midscan_all.ps1`（約 6～8 小時，含原版 5 角色時另加 2～3 小時）。原始試煉結果（`HeadlessSim/output/dgauntlet_*.csv`、`bgauntlet_*.csv`）有進 git，所以在任何一台電腦都能重建全部角色；完整跑局資料夾（`finalN_a10`）太大不進 git，沒有的角色沿用 `sim.json` 裡的第一幕通過率與勝率。
 
 ## 注意事項
 

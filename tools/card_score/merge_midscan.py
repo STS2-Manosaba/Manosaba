@@ -43,7 +43,8 @@ for f in glob.glob(str(OUT / tag / "midscan_*.csv")):
         if bf < af and not bw:
             continue
         reach[k][0] += 1
-        rows[k].append((float(r["card_score"]) - float(r["base_score"]), int(r["card_won"]) - int(r["base_won"]), af))
+        rows[k].append((float(r["card_score"]) - float(r["base_score"]), int(r["card_won"]) - int(r["base_won"]), af,
+                        float(r["card_score"]), int(r["card_won"]), int(r["base_won"])))
 
 
 def summary(xs):
@@ -55,7 +56,9 @@ def summary(xs):
         if ys:
             by[name] = {"n": len(ys), "d": round(st.fmean(ys), 3),
                         "se": round(st.stdev(ys) / math.sqrt(len(ys)), 3) if len(ys) > 1 else None}
-    return st.fmean(d), se, st.fmean(x[1] for x in xs), by, len(d)
+    # 後三項：拿到這張卡那些局的平均整局分數、通關率，以及同一批種子不拿卡的通關率
+    return (st.fmean(d), se, st.fmean(x[1] for x in xs), by, len(d),
+            st.fmean(x[3] for x in xs), st.fmean(x[4] for x in xs), st.fmean(x[5] for x in xs))
 
 
 S = {k: summary(v) for k, v in rows.items() if len(v) >= 5}
@@ -71,8 +74,8 @@ if _old.exists():
     have = {k[0] for k in basef}
     for key, v in _raw.get("cards", {}).items():
         ch, card = key.split("|")
-        if ch not in have:
-            S[(ch, card)] = (v[0], v[1] if v[1] is not None else float("nan"), v[2], v[3], v[4])
+        if ch not in have and len(v) >= 8:
+            S[(ch, card)] = (v[0], v[1] if v[1] is not None else float("nan"), *v[2:8])
     for key, v in _raw.get("reach", {}).items():
         ch, card = key.split("|")
         if ch not in have:
@@ -80,7 +83,7 @@ if _old.exists():
     for ch, v in _raw.get("base", {}).items():
         if ch not in have:
             bstat[ch] = v
-raw = {"cards": {f"{c}|{k}": [s[0], s[1] if s[1] == s[1] else None, s[2], s[3], s[4]] for (c, k), s in S.items()},
+raw = {"cards": {f"{c}|{k}": [s[0], s[1] if s[1] == s[1] else None, *s[2:8]] for (c, k), s in S.items()},
        "reach": {f"{c}|{k}": v for (c, k), v in reach.items()}, "base": bstat}
 # 每位角色各自校正：1.00 = 該角色可拿到的卡（專屬＋共用）同稀有度中位數。
 # 強角色加卡容易到頂、弱角色容易受益，跨角色直接比 Δ 會混進角色強弱。
@@ -100,7 +103,7 @@ rel = lambda du, rar, ch: 1 + 0.4 * (du - med.get(ch, {}).get(rar, med.get(ch, {
 
 
 def item(s, rar, ch, chars=1):
-    du, se, dwin, by, n = s
+    du, se, dwin, by, n = s[:5]
     ok = se == se
     return {"run_rel": round(rel(du, rar, ch), 3), "run_lo": round(rel(du - 1.96 * se, rar, ch), 3) if ok else None,
             "run_hi": round(rel(du + 1.96 * se, rar, ch), 3) if ok else None, "run_d": round(du, 3),
@@ -167,6 +170,41 @@ for key, it in out.items():
         x = xrel(it["run_d"], ch)
         it["run_x"] = round(x, 3) if x is not None else None
 
+# ---- 拿到後表現與卡本身貢獻 ----
+# 拿到後表現（run_pwin / run_pscore）：拿到這張卡那些局的通關率與平均整局分數。包含角色本身多強，最直觀，
+#   但不能用來判斷這張卡要不要調整。
+# 卡本身貢獻（run_c）：對數勝算（logit）尺度的通關率提升 = logit(拿到後通關率) − logit(同一批種子不拿卡的通關率)。
+#   logit 會攤平到頂效應：同樣 +0.3，67% 的角色變 73%，3% 的角色變 4%，代表同等的實力。
+#   網頁顯示成 run_c50 = 「若是通關率 50% 的角色，拿到後通關率提高幾個百分點」。
+#   基準局通關不到 5 局的角色 logit 太不穩，改用整局分數差 × 全體迴歸斜率（logit 對整局分數差）估計（run_cest = true）。
+def lg(p, n):
+    return math.log((p * n + 0.5) / (n - p * n + 0.5))
+
+
+lgc = {k: lg(s[6], s[4]) - lg(s[7], s[4]) for k, s in S.items() if s[7] * s[4] >= 5}
+_den = sum(S[k][0] ** 2 for k in lgc)
+slope = sum(lgc[k] * S[k][0] for k in lgc) / _den if _den else 0.0
+contrib = lambda k: (lgc[k], False) if k in lgc else (slope * S[k][0], True)
+c50 = lambda c: 1 / (1 + math.exp(-c)) - 0.5
+for key, it in out.items():
+    src, ch, card = key.split("|")
+    if it.get("run_per_char"):
+        pw, ps, cs, ests = [], [], [], []
+        for c, s in shared.get(card, []):
+            if c not in it["run_per_char"]:
+                continue
+            cv, est = contrib((c, card))
+            it["run_per_char"][c].update({"pwin": round(s[6], 4), "pscore": round(s[5], 2), "c50": round(c50(cv), 4)})
+            pw.append(s[6]); ps.append(s[5]); cs.append(c50(cv)); ests.append(est)
+        if pw:
+            it.update({"run_pwin": round(st.fmean(pw), 4), "run_pscore": round(st.fmean(ps), 2),
+                       "run_c50": round(st.fmean(cs), 4), "run_cest": all(ests)})
+    else:
+        s = S[(ch, card)]
+        cv, est = contrib((ch, card))
+        it.update({"run_pwin": round(s[6], 4), "run_pscore": round(s[5], 2), "run_bwin": round(s[7], 4),
+                   "run_c": round(cv, 4), "run_c50": round(c50(cv), 4), "run_cest": est})
+
 # ---- 角色強度：不拿任何卡的基準局 ----
 chars = {}
 for ch in sorted(bstat):
@@ -175,9 +213,12 @@ for ch in sorted(bstat):
     chars[ch] = {"vanilla": ch in VANILLA, "n": b["n"], "win": round(b["win"], 4),
                  "score": round(b["score"], 2), "floor": round(b["floor"], 2),
                  "pool_x": round(st.median(own), 3) if own else None, "pool_n": len(own),
+                 "pool_pwin": (lambda v: round(st.median(v), 4) if v else None)([it["run_pwin"] for key, it in out.items() if key.split("|")[1] == ch and it.get("run_pwin") is not None]),
+                 "pool_c50": (lambda v: round(st.median(v), 4) if v else None)([it["run_c50"] for key, it in out.items() if key.split("|")[1] == ch and it.get("run_c50") is not None]),
+                 "c_est": b["win"] * b["n"] < 5,
                  "yard_med": round(ystat[ch][0], 3) if ch in ystat else None, "yard_sd": round(ystat[ch][1], 3) if ch in ystat else None}
 
-meta = {"tag": tag, "chars": chars, "anchor": anchor, "median": {ch: {b: round(v, 3) for b, v in m.items()} for ch, m in med.items()}, "sd": round(sd, 3),
+meta = {"tag": tag, "chars": chars, "c_slope": round(slope, 4), "anchor": anchor, "median": {ch: {b: round(v, 3) for b, v in m.items()} for ch, m in med.items()}, "sd": round(sd, 3),
         "n_cards": len(out), "seeds": max((reach[k][1] for k in reach), default=0),
         "reach": {ch: round(sum(v[0] for k, v in reach.items() if k[0] == ch) / max(1, sum(v[1] for k, v in reach.items() if k[0] == ch)), 3)
                   for ch in sorted({k[0] for k in reach})}}
