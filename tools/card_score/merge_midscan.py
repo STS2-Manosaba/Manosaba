@@ -59,6 +59,29 @@ def summary(xs):
 
 
 S = {k: summary(v) for k, v in rows.items() if len(v) >= 5}
+# 原始 CSV 很大（數百 MB，不進 git）。midscan.json 的 "raw" 保存每張卡的統計與基準局，
+# 本機沒有某角色的 CSV 時沿用上次的統計；apply.ps1 只重跑一位角色，其他角色照樣保留，校正仍用全部角色。
+bstat = {}
+for ch in {k[0] for k in basef}:
+    bs = [v for k, v in basef.items() if k[0] == ch]
+    bstat[ch] = {"n": len(bs), "win": st.fmean(v[1] for v in bs), "score": st.fmean(v[0] for v in bs), "floor": st.fmean(v[2] for v in bs)}
+_old = HERE / "output" / "midscan.json"
+if _old.exists():
+    _raw = json.loads(_old.read_text(encoding="utf-8")).get("raw", {})
+    have = {k[0] for k in basef}
+    for key, v in _raw.get("cards", {}).items():
+        ch, card = key.split("|")
+        if ch not in have:
+            S[(ch, card)] = (v[0], v[1] if v[1] is not None else float("nan"), v[2], v[3], v[4])
+    for key, v in _raw.get("reach", {}).items():
+        ch, card = key.split("|")
+        if ch not in have:
+            reach[(ch, card)] = v
+    for ch, v in _raw.get("base", {}).items():
+        if ch not in have:
+            bstat[ch] = v
+raw = {"cards": {f"{c}|{k}": [s[0], s[1] if s[1] == s[1] else None, s[2], s[3], s[4]] for (c, k), s in S.items()},
+       "reach": {f"{c}|{k}": v for (c, k), v in reach.items()}, "base": bstat}
 # 每位角色各自校正：1.00 = 該角色可拿到的卡（專屬＋共用）同稀有度中位數。
 # 強角色加卡容易到頂、弱角色容易受益，跨角色直接比 Δ 會混進角色強弱。
 anchor = "per_char"
@@ -141,11 +164,11 @@ for key, it in out.items():
 
 # ---- 角色強度：不拿任何卡的基準局 ----
 chars = {}
-for ch in sorted({k[0] for k in basef}):
-    bs = [v for k, v in basef.items() if k[0] == ch]
+for ch in sorted(bstat):
+    b = bstat[ch]
     own = [it["run_x"] for key, it in out.items() if key.split("|")[1] == ch and it.get("run_x") is not None]
-    chars[ch] = {"vanilla": ch in VANILLA, "n": len(bs), "win": round(st.fmean(v[1] for v in bs), 4),
-                 "score": round(st.fmean(v[0] for v in bs), 2), "floor": round(st.fmean(v[2] for v in bs), 2),
+    chars[ch] = {"vanilla": ch in VANILLA, "n": b["n"], "win": round(b["win"], 4),
+                 "score": round(b["score"], 2), "floor": round(b["floor"], 2),
                  "pool_x": round(st.median(own), 3) if own else None, "pool_n": len(own),
                  "yard_med": round(ystat[ch][0], 3) if ch in ystat else None, "yard_sd": round(ystat[ch][1], 3) if ch in ystat else None}
 
@@ -153,6 +176,6 @@ meta = {"tag": tag, "chars": chars, "anchor": anchor, "median": {ch: {b: round(v
         "n_cards": len(out), "seeds": max((reach[k][1] for k in reach), default=0),
         "reach": {ch: round(sum(v[0] for k, v in reach.items() if k[0] == ch) / max(1, sum(v[1] for k, v in reach.items() if k[0] == ch)), 3)
                   for ch in sorted({k[0] for k in reach})}}
-json.dump({"meta": meta, "cards": out}, open(HERE / "output" / "midscan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+json.dump({"meta": meta, "cards": out, "raw": raw}, open(HERE / "output" / "midscan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 sys.stdout.reconfigure(encoding="utf-8")
 print(f"{len(out)} 張卡 → output/midscan.json；基準 {anchor}，中位數 {meta['median']}，標準差 {sd:.3f}")

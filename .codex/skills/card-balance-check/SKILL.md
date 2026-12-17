@@ -84,7 +84,7 @@ powershell -File tools/card_balance/apply.ps1 -Tag <check 的 Tag>
 1. 重跑靜態卡牌資料（全部卡牌，約 10 秒）。
 2. 把該角色重新評分後的選牌價值寫入 `card_sim_values.json`。
 3. 刪掉改動卡過時的出牌實測效果，並用 60 局重新學習。
-4. 重建該角色的網頁資料：A10 完整跑局 240 局（網頁的第一幕通過率、勝率與牌組快照）、卡池快照試煉、起始卡試煉（多一張／少一張），再合併所有角色產生 `tools/card_score/output/Manosaba_card_strength.html`。另跑一次「受測卡以升級版加入」的同一套試煉，更新該角色的升級差距與升級比例（網頁的升級欄位）。最後重跑該角色全部卡池的**整局強度**（每張卡 120 個種子，寫入 `tools/HeadlessSim/output/midscan_a1/`，`merge_midscan.py` 換算成網頁主分數，含第一幕／第二幕拿到的分期強度）。資料寫在最新一輪完整評分的資料夾（`tools/HeadlessSim/output/finalN_a10`，N 最大者，自動選取）；網頁的角色統計（中位數／平均／牌組期望、含共用卡開關）由合併結果自動產生，不需另外處理。
+4. 重建該角色的網頁資料：A10 完整跑局 240 局（網頁的第一幕通過率、勝率與牌組快照）、卡池快照試煉、起始卡試煉（多一張／少一張），再合併所有角色產生 `tools/card_score/output/Manosaba_card_strength.html`。另跑一次「受測卡以升級版加入」的同一套試煉，更新該角色的升級差距與升級比例（網頁的升級欄位）。最後重跑該角色全部卡池的**整局強度**（每張卡 120 個種子，寫入 `tools/HeadlessSim/output/midscan_a1/`，`merge_midscan.py` 換算成網頁主分數，含第一幕／第二幕拿到的分期強度，並更新「角色強度」區塊與「跨角色」欄）。資料寫在最新一輪完整評分的資料夾（`tools/HeadlessSim/output/finalN_a10`，N 最大者，自動選取）；網頁的角色統計（中位數／平均／牌組期望、含共用卡開關）由合併結果自動產生，不需另外處理。
 
 只重建**改動的那個角色**，其他角色沿用既有資料。覆蓋前的檔案都備份在 `runs/<Tag>/backup/`。模擬變體（方案 B）的結果不能 apply。
 
@@ -106,7 +106,7 @@ powershell -File tools/card_balance/apply_all.ps1 -Baseline before_<主題> -Pre
 
 ## 只重建網頁
 
-`python tools/card_score/merge_midscan.py`、`python tools/card_score/merge_dsim.py`，再 `python tools/card_score/build_report.py`。整局強度的原始資料 `HeadlessSim/output/midscan_a1/*.csv` 也進 git；全部角色從頭重跑用 `tools/HeadlessSim/midscan_all.ps1`（約 6～8 小時）。原始試煉結果（`HeadlessSim/output/dgauntlet_*.csv`、`bgauntlet_*.csv`）有進 git，所以在任何一台電腦都能重建全部角色；完整跑局資料夾（`finalN_a10`）太大不進 git，沒有的角色沿用 `sim.json` 裡的第一幕通過率與勝率。
+`python tools/card_score/merge_midscan.py`、`python tools/card_score/merge_dsim.py`，再 `python tools/card_score/build_report.py`。整局強度的原始資料 `HeadlessSim/output/midscan_a1/*.csv` 很大（數百 MB）不進 git；`merge_midscan.py` 把每張卡的統計與各角色基準局存在 `tools/card_score/output/midscan.json`（有進 git）的 `raw`，本機沒有某角色的 CSV 就沿用它，所以 apply 只重跑一位角色也能在任何一台電腦重建完整網頁（含角色強度與跨角色欄）。全部角色從頭重跑用 `tools/HeadlessSim/midscan_all.ps1`（約 6～8 小時，含原版 5 角色時另加 2～3 小時）。原始試煉結果（`HeadlessSim/output/dgauntlet_*.csv`、`bgauntlet_*.csv`）有進 git，所以在任何一台電腦都能重建全部角色；完整跑局資料夾（`finalN_a10`）太大不進 git，沒有的角色沿用 `sim.json` 裡的第一幕通過率與勝率。
 
 ## 注意事項
 
