@@ -62,7 +62,7 @@ S = {k: summary(v) for k, v in rows.items() if len(v) >= 5}
 anchor = "per_char"
 bych = defaultdict(lambda: defaultdict(list))
 for (ch, card), s in S.items():
-    if rar_of.get(card) in BUCKETS:
+    if rar_of.get(card) in BUCKETS + ("Ancient",):   # 寶生瑪格卡池全是 Ancient
         bych[ch][rar_of[card]].append(s[0])
 med = {}
 for ch, b in bych.items():
