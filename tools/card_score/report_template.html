@@ -181,10 +181,11 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       <span><i class="dot" style="background:var(--mod)"></i>Manosaba 模組</span>
       <span><i class="dot" style="background:var(--orig)"></i>原版正式版</span>
       <span><i class="dot" style="background:var(--beta)"></i>原版 beta（愚者）</span>
-      <span>直線 = 原版中位數 1.00</span>
+      <span>直線 = 1.00（該角色身上的典型共用卡）</span>
     </div>
     <div class="axis" aria-hidden="true"><span></span><div class="ticks" id="ticks"></div><span></span></div>
     <div class="bars" id="bars"></div>
+    <p class="note" id="noX"></p>
     <div id="perfWrap" hidden>
       <h3 class="sub-h">A10 實戰表現</h3>
       <p class="note">bot 完整跑 A10 三幕的結果（每位角色 <span class="num" id="perfRuns">–</span> 局；60 局的第一幕通過率誤差約 ±6%，240 局約 ±3%）。<b>起手勝率</b>＝只用起始牌組打第一幕全部遭遇的勝率；判定方式與下方「起始牌組偏弱的原因」相同。<b>資料時間</b>是該角色最近一次重跑的時間，各角色可能用不同版本的 bot 與卡牌，相差很久的角色比較時要留意。</p>
@@ -192,7 +193,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
       <h3 class="sub-h">起始牌組偏弱的原因</h3>
       __STARTERS__
     </div>
-    <p class="note">每位角色取卡牌強度的中位數（強度右偏，平均值會被少數強卡拉高，可切換比較）。「牌組期望」＝起始牌組照實際張數，加上之後取得 15 張（依 A10 卡牌獎勵稀有度機率：普通 55%／罕見 33%／稀有 12%）的平均分數，較接近實際牌組；瑪格的獎勵全換成塔羅牌，只計塔羅牌。起始卡分數用另一套試煉，尺度不完全相同。共用卡也放進瑪格的試煉當跨角色對齊的量尺，但不計入共用卡分數。不含 Ancient 特殊卡與多人限定卡。預設只看角色專屬卡；切到「含共用卡」時，模組角色併入共用卡、原版角色併入無色卡，分數用該角色自己的試煉結果（同一張共用卡對不同角色價值不同）；該角色排除的共用卡不計入，「牌組期望」再依該角色的共用卡權重計算抽到的機率（見下方「共用卡在卡牌獎勵中的占比」）。點角色名可在下方卡牌清單篩選該角色。</p>
+    <p class="note"><b>總覽與下方分組比較用「跨角色」分數</b>：1.00 = 該角色身上的典型共用卡，可以比較不同角色的卡池強弱。卡牌清單的「強度」欄是同角色校正，每位角色依定義都在 1.00 附近，所以不用來比較角色。共用卡是量尺本身（依定義在 1.00 附近），切到「含共用卡」會把角色之間的差距壓小，比較卡池強弱請看「只看專屬卡」。每位角色取跨角色分數的中位數（強度右偏，平均值會被少數強卡拉高，可切換比較）。「牌組期望」＝起始牌組照實際張數，加上之後取得 15 張（依 A10 卡牌獎勵稀有度機率：普通 55%／罕見 33%／稀有 12%）的平均分數，較接近實際牌組；瑪格的獎勵全換成塔羅牌，只計塔羅牌。起始卡沒有整局試驗、沒有跨角色分數，「牌組期望」只計取得的卡。共用卡也放進瑪格的試煉當跨角色對齊的量尺，但不計入共用卡分數。不含 Ancient 特殊卡與多人限定卡。預設只看角色專屬卡；切到「含共用卡」時，模組角色併入共用卡、原版角色併入無色卡，分數用該角色自己的試煉結果（同一張共用卡對不同角色價值不同）；該角色排除的共用卡不計入，「牌組期望」再依該角色的共用卡權重計算抽到的機率（見下方「共用卡在卡牌獎勵中的占比」）。點角色名可在下方卡牌清單篩選該角色。</p>
   </section>
 
   <section aria-labelledby="hm-title">
@@ -203,7 +204,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
         <button type="button" data-dim="type" aria-pressed="false">依卡牌類型</button>
       </div>
     </div>
-    <p class="note">每格 = 該角色該組卡牌的模擬強度，依上方「統計方式」取中位數或平均（選「牌組期望」時取平均），下方小字為另一種統計值與張數；「含共用卡」時會併入該角色沒有排除的共用卡。顏色以 1.00 為中心，橘色偏強、藍色偏弱。</p>
+    <p class="note">每格 = 該角色該組卡牌的跨角色分數（1.00 = 該角色身上的典型共用卡），依上方「統計方式」取中位數或平均（選「牌組期望」時取平均），下方小字為另一種統計值與張數；「含共用卡」時會併入該角色沒有排除的共用卡。顏色以 1.00 為中心，橘色偏強、藍色偏弱。</p>
     <div class="scroll"><table class="heat" id="heat"></table></div>
   </section>
 
@@ -259,7 +260,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
   // 瑪格：獎勵全換成塔羅牌（均等出現，不含世界），不會取得共用卡。
   const ACQ = 15, RW = { Common: 0.55, Uncommon: 0.33, Rare: 0.12 };
   function deckExp(g) {
-    const rel = (c) => relOf(c);
+    const rel = (c) => xOf(c);
     // 同稀有度內依抽到的機率加權：角色卡 1，共用卡用該角色的共用卡權重（_w）；多人限定卡單人抽不到，不計
     const byB = (b) => g.cards.filter((c) => c.bucket === b && rel(c) != null && c.mp !== "MultiplayerOnly");
     const wmean = (cs) => { const tw = cs.reduce((a, c) => a + (c._w ?? 1), 0); return tw ? cs.reduce((a, c) => a + (c._w ?? 1) * rel(c), 0) / tw : null; };
@@ -293,6 +294,10 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     return "";
   };
   const counted = (c) => c.bucket !== "Ancient" && relOf(c) != null;
+  // 角色總覽／稀有度熱圖用的分數：有整局資料時用跨角色分數（run_x）；完全沒有整局資料的報告退回原本的強度
+  const HAS_RUN = () => DATA.cards.some((c) => c.run_x != null);
+  const xOf = (c) => HAS_RUN() ? (c.run_x ?? null) : relOf(c);
+  const countedX = (c) => c.bucket !== "Ancient" && xOf(c) != null;
   const mean = (xs) => xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
   const median = (xs) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const heatColor = (v) => {
@@ -319,7 +324,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
           // 該角色排除的共用卡不會出現，不計入；權重（CommonCardWeights）用於牌組期望
           if (c.source === "mod" && (DATA.pool_cfg?.exclusions?.[ch] || []).includes(c.name)) continue;
           const w = c.source === "mod" ? (DATA.pool_cfg?.weights?.[ch] ?? 1) : 1;
-          if (grp && v.rel != null) grp.cards.push({ ...c, rel_sim: v.rel, rel_lo: v.lo, rel_hi: v.hi, _shared: true, _w: w });
+          if (grp && v.rel != null) grp.cards.push({ ...c, rel_sim: v.rel, rel_lo: v.lo, rel_hi: v.hi, run_x: v.x ?? null, _shared: true, _w: w });
         }
       }
     }
@@ -335,12 +340,15 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
 
 
   function renderOverview() {
-    const rows = groups().map((g) => {
-      const cs = g.cards.filter(counted);
-      const xs = cs.map(relOf);
+    let rows = groups().map((g) => {
+      const cs = g.cards.filter(g.pool === "HoshoMago" ? (c) => xOf(c) != null : countedX);
+      const xs = cs.map(xOf);
       return { ...g, avg: state.agg === "deck" ? deckExp(g) : aggOf(xs), med: median(xs), mn: mean(xs), n: cs.length, u: state.agg === "median" ? uPool(g.source, g.pool) : null,
-        strong: cs.filter((c) => relOf(c) >= thS()).length, weak: cs.filter((c) => relOf(c) <= thW()).length };
-    }).filter((r) => r.avg != null).sort((a, b) => b.avg - a.avg);
+        strong: cs.filter((c) => xOf(c) >= thS()).length, weak: cs.filter((c) => xOf(c) <= thW()).length };
+    });
+    const noX = rows.filter((r) => r.avg == null && r.pool !== "Deprecated");
+    $("noX").textContent = noX.length && HAS_RUN() ? `沒有跨角色分數（沒有測到共用卡當量尺）：${noX.map((r) => NAMES[r.pool] || r.pool).join("、")}。` : "";
+    rows = rows.filter((r) => r.avg != null).sort((a, b) => b.avg - a.avg);
     const max = Math.max(2, Math.ceil(Math.max(...rows.map((r) => Math.max(r.avg, r.u ? r.u[2] : 0))) * 2) / 2);
     const pos = (v) => (v / max * 100).toFixed(2) + "%";
     $("ticks").innerHTML = Array.from({ length: max * 2 + 1 }, (_, i) => i / 2)
@@ -374,10 +382,10 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     const label = (k) => byType ? TYPES[k] : RARITY[k];
     const head = `<tr><th>角色</th>${cols.map((b) => `<th class="r">${label(b)}</th>`).join("")}${byType ? "" : `<th class="r">Ancient（參考）</th>`}<th class="r">整體</th></tr>`;
     const body = rows.map((g) => {
-      const cell = (cs) => { const xs = cs.map(relOf), v = aggOf(xs); if (v == null) return `<td class="cell">–</td>`; const o = state.agg === "mean" ? median(xs) : mean(xs); return `<td class="cell" style="background:${heatColor(v)}" title="中位數 ${fmt(median(xs))}／平均 ${fmt(mean(xs))}">${fmt(v)}<small>${state.agg === "mean" ? "中位" : "平均"} ${fmt(o)}・${cs.length} 張</small></td>`; };
-      const by = (k) => g.cards.filter((c) => (byType ? c.type === k && c.bucket !== "Ancient" : c.bucket === k) && relOf(c) != null);
-      const anc = g.cards.filter((c) => c.bucket === "Ancient" && relOf(c) != null);
-      return `<tr><td><i class="src" style="background:${SRC_COLOR[g.source]}"></i>${esc(NAMES[g.pool] || g.pool)}</td>${cols.map((k) => cell(by(k))).join("")}${byType ? "" : cell(anc)}${cell(g.cards.filter(counted))}</tr>`;
+      const cell = (cs) => { const xs = cs.map(xOf), v = aggOf(xs); if (v == null) return `<td class="cell">–</td>`; const o = state.agg === "mean" ? median(xs) : mean(xs); return `<td class="cell" style="background:${heatColor(v)}" title="中位數 ${fmt(median(xs))}／平均 ${fmt(mean(xs))}">${fmt(v)}<small>${state.agg === "mean" ? "中位" : "平均"} ${fmt(o)}・${cs.length} 張</small></td>`; };
+      const by = (k) => g.cards.filter((c) => (byType ? c.type === k && c.bucket !== "Ancient" : c.bucket === k) && xOf(c) != null);
+      const anc = g.cards.filter((c) => c.bucket === "Ancient" && xOf(c) != null);
+      return `<tr><td><i class="src" style="background:${SRC_COLOR[g.source]}"></i>${esc(NAMES[g.pool] || g.pool)}</td>${cols.map((k) => cell(by(k))).join("")}${byType ? "" : cell(anc)}${cell(g.cards.filter(countedX))}</tr>`;
     }).join("");
     $("heat").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
   }

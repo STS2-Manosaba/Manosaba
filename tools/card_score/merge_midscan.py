@@ -156,7 +156,12 @@ xrel = lambda du, ch: 1 + 0.4 * (du - ystat[ch][0]) / ystat[ch][1] if ch in ysta
 for key, it in out.items():
     src, ch, card = key.split("|")
     if it.get("run_per_char"):
-        xs = [xrel(s[0], c) for c, s in shared.get(card, []) if c in it["run_per_char"] and c in ystat]
+        xs = []
+        for c, s in shared.get(card, []):
+            if c in it["run_per_char"] and c in ystat:
+                x = xrel(s[0], c)
+                it["run_per_char"][c]["x"] = round(x, 3)   # 網頁「含共用卡」時用該角色身上的跨角色分數
+                xs.append(x)
         it["run_x"] = round(st.fmean(xs), 3) if xs else None
     else:
         x = xrel(it["run_d"], ch)

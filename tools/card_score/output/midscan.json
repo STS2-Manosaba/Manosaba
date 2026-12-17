@@ -203,13 +203,6 @@
 },
 "anchor": "per_char",
 "median": {
-"TachibanaSherry": {
-"Uncommon": -0.873,
-"Rare": -0.252,
-"Common": -0.669,
-"Ancient": -0.252,
-"_all": -0.252
-},
 "Defect": {
 "Rare": 0.44,
 "Common": 0.7,
@@ -319,6 +312,13 @@
 "Ancient": 1.055,
 "_all": 1.055
 },
+"TachibanaSherry": {
+"Uncommon": -0.873,
+"Rare": -0.252,
+"Common": -0.669,
+"Ancient": -0.252,
+"_all": -0.252
+},
 "TonoHanna": {
 "Uncommon": 2.27,
 "Rare": 0.666,
@@ -352,831 +352,6 @@
 }
 },
 "cards": {
-"mod|TachibanaSherry|Achuba": {
-"run_rel": 0.965,
-"run_lo": 0.493,
-"run_hi": 1.437,
-"run_d": -1.231,
-"run_se": 2.489,
-"run_dwin": -0.0273,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -2.546,
-"se": 4.542
-},
-"act2": {
-"n": 63,
-"d": -0.251,
-"se": 2.75
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.838,
-"run_a2": 1.06,
-"run_x": 0.83
-},
-"mod|TachibanaSherry|BurnTheHouseDown": {
-"run_rel": 0.986,
-"run_lo": 0.544,
-"run_hi": 1.428,
-"run_d": -0.398,
-"run_se": 2.329,
-"run_dwin": -0.0091,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -2.418,
-"se": 3.893
-},
-"act2": {
-"n": 63,
-"d": 1.109,
-"se": 2.86
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.79,
-"run_a2": 1.132,
-"run_x": 0.925
-},
-"mod|TachibanaSherry|DirtyEhe": {
-"run_rel": 0.363,
-"run_lo": -0.141,
-"run_hi": 0.868,
-"run_d": -6.832,
-"run_se": 2.66,
-"run_dwin": -0.0909,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -10.452,
-"se": 4.832
-},
-"act2": {
-"n": 63,
-"d": -4.13,
-"se": 2.92
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.013,
-"run_a2": 0.625,
-"run_x": 0.191
-},
-"mod|TachibanaSherry|Ignite": {
-"run_rel": 1.224,
-"run_lo": 0.751,
-"run_hi": 1.698,
-"run_d": 1.446,
-"run_se": 2.495,
-"run_dwin": 0.0273,
-"run_by": {
-"act1": {
-"n": 47,
-"d": 2.793,
-"se": 4.712
-},
-"act2": {
-"n": 63,
-"d": 0.442,
-"se": 2.603
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 1.355,
-"run_a2": 1.127,
-"run_x": 1.135
-},
-"mod|TachibanaSherry|UnsteadyLegs": {
-"run_rel": 1.063,
-"run_lo": 0.582,
-"run_hi": 1.544,
-"run_d": -0.218,
-"run_se": 2.536,
-"run_dwin": -0.0091,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -0.935,
-"se": 4.846
-},
-"act2": {
-"n": 63,
-"d": 0.317,
-"se": 2.594
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.994,
-"run_a2": 1.115,
-"run_x": 0.945
-},
-"mod|TachibanaSherry|FryFryFry": {
-"run_rel": 0.938,
-"run_lo": 0.496,
-"run_hi": 1.38,
-"run_d": -1.512,
-"run_se": 2.331,
-"run_dwin": -0.0091,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -1.698,
-"se": 3.799
-},
-"act2": {
-"n": 63,
-"d": -1.373,
-"se": 2.949
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.92,
-"run_a2": 0.952,
-"run_x": 0.798
-},
-"mod|TachibanaSherry|HangingKill": {
-"run_rel": 1.261,
-"run_lo": 0.831,
-"run_hi": 1.692,
-"run_d": 2.45,
-"run_se": 2.272,
-"run_dwin": 0.0455,
-"run_by": {
-"act1": {
-"n": 47,
-"d": 0.168,
-"se": 4.15
-},
-"act2": {
-"n": 63,
-"d": 4.152,
-"se": 2.489
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 1.041,
-"run_a2": 1.426,
-"run_x": 1.249
-},
-"mod|TachibanaSherry|RokuBraveFace": {
-"run_rel": 0.873,
-"run_lo": 0.45,
-"run_hi": 1.296,
-"run_d": -2.187,
-"run_se": 2.23,
-"run_dwin": -0.0545,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -2.201,
-"se": 3.935
-},
-"act2": {
-"n": 63,
-"d": -2.177,
-"se": 2.589
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.871,
-"run_a2": 0.874,
-"run_x": 0.721
-},
-"mod|TachibanaSherry|BerserkerSoul": {
-"run_rel": 0.012,
-"run_lo": -0.498,
-"run_hi": 0.522,
-"run_d": -11.084,
-"run_se": 2.688,
-"run_dwin": -0.1727,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -15.379,
-"se": 5.131
-},
-"act2": {
-"n": 63,
-"d": -7.881,
-"se": 2.688
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": -0.404,
-"run_a2": 0.322,
-"run_x": -0.294
-},
-"mod|TachibanaSherry|Cotton": {
-"run_rel": 1.064,
-"run_lo": 0.617,
-"run_hi": 1.511,
-"run_d": -0.007,
-"run_se": 2.356,
-"run_dwin": 0.0091,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -0.59,
-"se": 4.033
-},
-"act2": {
-"n": 63,
-"d": 0.429,
-"se": 2.833
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 1.008,
-"run_a2": 1.106,
-"run_x": 0.969
-},
-"mod|TachibanaSherry|DontRush": {
-"run_rel": 1.186,
-"run_lo": 0.731,
-"run_hi": 1.642,
-"run_d": 1.054,
-"run_se": 2.4,
-"run_dwin": 0.0364,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -1.48,
-"se": 4.29
-},
-"act2": {
-"n": 63,
-"d": 2.944,
-"se": 2.713
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.941,
-"run_a2": 1.369,
-"run_x": 1.09
-},
-"mod|TachibanaSherry|HorsebackRiding": {
-"run_rel": 0.914,
-"run_lo": 0.442,
-"run_hi": 1.386,
-"run_d": -1.763,
-"run_se": 2.489,
-"run_dwin": -0.0364,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -3.94,
-"se": 5.198
-},
-"act2": {
-"n": 63,
-"d": -0.138,
-"se": 1.989
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.703,
-"run_a2": 1.071,
-"run_x": 0.769
-},
-"mod|TachibanaSherry|SanFindsClue": {
-"run_rel": 0.989,
-"run_lo": 0.546,
-"run_hi": 1.432,
-"run_d": -0.986,
-"run_se": 2.336,
-"run_dwin": -0.0273,
-"run_by": {
-"act1": {
-"n": 47,
-"d": 1.939,
-"se": 4.119
-},
-"act2": {
-"n": 63,
-"d": -3.168,
-"se": 2.68
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 1.272,
-"run_a2": 0.778,
-"run_x": 0.858
-},
-"mod|TachibanaSherry|SuperPunch": {
-"run_rel": 1.403,
-"run_lo": 0.966,
-"run_hi": 1.841,
-"run_d": 3.915,
-"run_se": 2.306,
-"run_dwin": 0.0818,
-"run_by": {
-"act1": {
-"n": 47,
-"d": 4.073,
-"se": 4.125
-},
-"act2": {
-"n": 63,
-"d": 3.797,
-"se": 2.628
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 1.419,
-"run_a2": 1.392,
-"run_x": 1.416
-},
-"mod|TachibanaSherry|BigInvestigation": {
-"run_rel": 0.925,
-"run_lo": 0.442,
-"run_hi": 1.408,
-"run_d": -1.441,
-"run_se": 2.547,
-"run_dwin": -0.0091,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -0.396,
-"se": 4.369
-},
-"act2": {
-"n": 63,
-"d": -2.219,
-"se": 3.053
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 1.026,
-"run_a2": 0.85,
-"run_x": 0.806
-},
-"mod|TachibanaSherry|Crossbow": {
-"run_rel": 1.0,
-"run_lo": 0.474,
-"run_hi": 1.526,
-"run_d": -0.873,
-"run_se": 2.775,
-"run_dwin": 0.0,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -0.075,
-"se": 5.242
-},
-"act2": {
-"n": 63,
-"d": -1.468,
-"se": 2.901
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 1.077,
-"run_a2": 0.942,
-"run_x": 0.87
-},
-"mod|TachibanaSherry|DoublePunch": {
-"run_rel": 1.514,
-"run_lo": 1.004,
-"run_hi": 2.023,
-"run_d": 5.055,
-"run_se": 2.685,
-"run_dwin": 0.1091,
-"run_by": {
-"act1": {
-"n": 47,
-"d": 6.164,
-"se": 4.726
-},
-"act2": {
-"n": 63,
-"d": 4.227,
-"se": 3.122
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 1.621,
-"run_a2": 1.433,
-"run_x": 1.546
-},
-"mod|TachibanaSherry|KyuMiraclePartners": {
-"run_rel": 1.168,
-"run_lo": 0.67,
-"run_hi": 1.666,
-"run_d": 0.864,
-"run_se": 2.624,
-"run_dwin": 0.0182,
-"run_by": {
-"act1": {
-"n": 47,
-"d": 0.153,
-"se": 4.958
-},
-"act2": {
-"n": 63,
-"d": 1.395,
-"se": 2.743
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 1.099,
-"run_a2": 1.219,
-"run_x": 1.068
-},
-"mod|TachibanaSherry|SearchAnalyzeSolve": {
-"run_rel": -0.104,
-"run_lo": -0.6,
-"run_hi": 0.392,
-"run_d": -11.66,
-"run_se": 2.615,
-"run_dwin": -0.1545,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -18.106,
-"se": 4.487
-},
-"act2": {
-"n": 63,
-"d": -6.851,
-"se": 2.995
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": -0.728,
-"run_a2": 0.361,
-"run_x": -0.359
-},
-"mod|TachibanaSherry|Surrender": {
-"run_rel": 0.647,
-"run_lo": 0.105,
-"run_hi": 1.188,
-"run_d": -4.524,
-"run_se": 2.856,
-"run_dwin": -0.0364,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -8.072,
-"se": 5.002
-},
-"act2": {
-"n": 63,
-"d": -1.877,
-"se": 3.305
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.303,
-"run_a2": 0.903,
-"run_x": 0.454
-},
-"mod|TachibanaSherry|WhatDoYouMean": {
-"run_rel": 1.43,
-"run_lo": 1.002,
-"run_hi": 1.858,
-"run_d": 3.57,
-"run_se": 2.258,
-"run_dwin": 0.0727,
-"run_by": {
-"act1": {
-"n": 47,
-"d": 5.515,
-"se": 4.113
-},
-"act2": {
-"n": 63,
-"d": 2.119,
-"se": 2.492
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 1.618,
-"run_a2": 1.29,
-"run_x": 1.377
-},
-"mod|TachibanaSherry|DateTime": {
-"run_rel": 0.662,
-"run_lo": 0.165,
-"run_hi": 1.159,
-"run_d": -3.743,
-"run_se": 2.621,
-"run_dwin": -0.0636,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -6.989,
-"se": 4.41
-},
-"act2": {
-"n": 63,
-"d": -1.322,
-"se": 3.178
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.348,
-"run_a2": 0.896,
-"run_x": 0.543
-},
-"mod|TachibanaSherry|GiveItATry": {
-"run_rel": 0.594,
-"run_lo": 0.098,
-"run_hi": 1.089,
-"run_d": -4.449,
-"run_se": 2.613,
-"run_dwin": -0.0636,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -7.544,
-"se": 4.818
-},
-"act2": {
-"n": 63,
-"d": -2.14,
-"se": 2.811
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.294,
-"run_a2": 0.817,
-"run_x": 0.463
-},
-"mod|TachibanaSherry|LittleFairy": {
-"run_rel": 0.737,
-"run_lo": 0.262,
-"run_hi": 1.211,
-"run_d": -3.595,
-"run_se": 2.503,
-"run_dwin": -0.0455,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -6.05,
-"se": 4.765
-},
-"act2": {
-"n": 63,
-"d": -1.764,
-"se": 2.558
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.499,
-"run_a2": 0.914,
-"run_x": 0.56
-},
-"mod|TachibanaSherry|PrisonBreak": {
-"run_rel": 0.951,
-"run_lo": 0.471,
-"run_hi": 1.43,
-"run_d": -1.179,
-"run_se": 2.529,
-"run_dwin": -0.0273,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -4.379,
-"se": 4.853
-},
-"act2": {
-"n": 63,
-"d": 1.209,
-"se": 2.525
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.641,
-"run_a2": 1.182,
-"run_x": 0.836
-},
-"mod|TachibanaSherry|TrustingLeap": {
-"run_rel": 0.851,
-"run_lo": 0.344,
-"run_hi": 1.359,
-"run_d": -2.206,
-"run_se": 2.675,
-"run_dwin": -0.0455,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -4.588,
-"se": 4.718
-},
-"act2": {
-"n": 63,
-"d": -0.43,
-"se": 3.085
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.621,
-"run_a2": 1.023,
-"run_x": 0.718
-},
-"mod|TachibanaSherry|GoodMorningSherry": {
-"run_rel": 0.578,
-"run_lo": 0.102,
-"run_hi": 1.055,
-"run_d": -5.229,
-"run_se": 2.513,
-"run_dwin": -0.1,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -5.484,
-"se": 4.216
-},
-"act2": {
-"n": 63,
-"d": -5.038,
-"se": 3.09
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.554,
-"run_a2": 0.597,
-"run_x": 0.374
-},
-"mod|TachibanaSherry|IceCube": {
-"run_rel": 1.215,
-"run_lo": 0.727,
-"run_hi": 1.703,
-"run_d": 1.347,
-"run_se": 2.572,
-"run_dwin": 0.0364,
-"run_by": {
-"act1": {
-"n": 47,
-"d": 4.069,
-"se": 4.596
-},
-"act2": {
-"n": 63,
-"d": -0.683,
-"se": 2.909
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 1.478,
-"run_a2": 1.018,
-"run_x": 1.124
-},
-"mod|TachibanaSherry|MasterKey": {
-"run_rel": 1.431,
-"run_lo": 0.982,
-"run_hi": 1.881,
-"run_d": 3.789,
-"run_se": 2.368,
-"run_dwin": 0.0818,
-"run_by": {
-"act1": {
-"n": 47,
-"d": 4.2,
-"se": 4.602
-},
-"act2": {
-"n": 63,
-"d": 3.482,
-"se": 2.344
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 1.471,
-"run_a2": 1.402,
-"run_x": 1.402
-},
-"mod|TachibanaSherry|QuickWit": {
-"run_rel": 1.198,
-"run_lo": 0.685,
-"run_hi": 1.711,
-"run_d": 1.793,
-"run_se": 2.703,
-"run_dwin": 0.0727,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -3.411,
-"se": 5.115
-},
-"act2": {
-"n": 63,
-"d": 5.676,
-"se": 2.716
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.694,
-"run_a2": 1.574,
-"run_x": 1.174
-},
-"mod|TachibanaSherry|SixSeven": {
-"run_rel": 1.106,
-"run_lo": 0.636,
-"run_hi": 1.576,
-"run_d": 0.223,
-"run_se": 2.478,
-"run_dwin": 0.0,
-"run_by": {
-"act1": {
-"n": 47,
-"d": -1.85,
-"se": 4.978
-},
-"act2": {
-"n": 63,
-"d": 1.77,
-"se": 2.244
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 0.905,
-"run_a2": 1.256,
-"run_x": 0.995
-},
-"mod|TachibanaSherry|TruthIsOnlyOne": {
-"run_rel": 1.396,
-"run_lo": 0.941,
-"run_hi": 1.851,
-"run_d": 3.222,
-"run_se": 2.4,
-"run_dwin": 0.0545,
-"run_by": {
-"act1": {
-"n": 47,
-"d": 5.302,
-"se": 4.425
-},
-"act2": {
-"n": 63,
-"d": 1.67,
-"se": 2.598
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 1.598,
-"run_a2": 1.246,
-"run_x": 1.337
-},
-"mod|TachibanaSherry|YouAreThis": {
-"run_rel": 1.485,
-"run_lo": 1.046,
-"run_hi": 1.924,
-"run_d": 4.139,
-"run_se": 2.313,
-"run_dwin": 0.0545,
-"run_by": {
-"act1": {
-"n": 47,
-"d": 5.831,
-"se": 4.127
-},
-"act2": {
-"n": 63,
-"d": 2.877,
-"se": 2.635
-}
-},
-"run_n": 110,
-"run_chars": 1,
-"run_a1": 1.649,
-"run_a2": 1.363,
-"run_x": 1.442
-},
 "original|Defect|AdaptiveStrike": {
 "run_rel": 1.151,
 "run_lo": 0.914,
@@ -18527,6 +17702,831 @@
 "run_a2": 1.098,
 "run_x": null
 },
+"mod|TachibanaSherry|Achuba": {
+"run_rel": 0.965,
+"run_lo": 0.493,
+"run_hi": 1.437,
+"run_d": -1.231,
+"run_se": 2.489,
+"run_dwin": -0.0273,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -2.546,
+"se": 4.542
+},
+"act2": {
+"n": 63,
+"d": -0.251,
+"se": 2.75
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.838,
+"run_a2": 1.06,
+"run_x": 0.83
+},
+"mod|TachibanaSherry|BurnTheHouseDown": {
+"run_rel": 0.986,
+"run_lo": 0.544,
+"run_hi": 1.428,
+"run_d": -0.398,
+"run_se": 2.329,
+"run_dwin": -0.0091,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -2.418,
+"se": 3.893
+},
+"act2": {
+"n": 63,
+"d": 1.109,
+"se": 2.86
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.79,
+"run_a2": 1.132,
+"run_x": 0.925
+},
+"mod|TachibanaSherry|DirtyEhe": {
+"run_rel": 0.363,
+"run_lo": -0.141,
+"run_hi": 0.868,
+"run_d": -6.832,
+"run_se": 2.66,
+"run_dwin": -0.0909,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -10.452,
+"se": 4.832
+},
+"act2": {
+"n": 63,
+"d": -4.13,
+"se": 2.92
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.013,
+"run_a2": 0.625,
+"run_x": 0.191
+},
+"mod|TachibanaSherry|Ignite": {
+"run_rel": 1.224,
+"run_lo": 0.751,
+"run_hi": 1.698,
+"run_d": 1.446,
+"run_se": 2.495,
+"run_dwin": 0.0273,
+"run_by": {
+"act1": {
+"n": 47,
+"d": 2.793,
+"se": 4.712
+},
+"act2": {
+"n": 63,
+"d": 0.442,
+"se": 2.603
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 1.355,
+"run_a2": 1.127,
+"run_x": 1.135
+},
+"mod|TachibanaSherry|UnsteadyLegs": {
+"run_rel": 1.063,
+"run_lo": 0.582,
+"run_hi": 1.544,
+"run_d": -0.218,
+"run_se": 2.536,
+"run_dwin": -0.0091,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -0.935,
+"se": 4.846
+},
+"act2": {
+"n": 63,
+"d": 0.317,
+"se": 2.594
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.994,
+"run_a2": 1.115,
+"run_x": 0.945
+},
+"mod|TachibanaSherry|FryFryFry": {
+"run_rel": 0.938,
+"run_lo": 0.496,
+"run_hi": 1.38,
+"run_d": -1.512,
+"run_se": 2.331,
+"run_dwin": -0.0091,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -1.698,
+"se": 3.799
+},
+"act2": {
+"n": 63,
+"d": -1.373,
+"se": 2.949
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.92,
+"run_a2": 0.952,
+"run_x": 0.798
+},
+"mod|TachibanaSherry|HangingKill": {
+"run_rel": 1.261,
+"run_lo": 0.831,
+"run_hi": 1.692,
+"run_d": 2.45,
+"run_se": 2.272,
+"run_dwin": 0.0455,
+"run_by": {
+"act1": {
+"n": 47,
+"d": 0.168,
+"se": 4.15
+},
+"act2": {
+"n": 63,
+"d": 4.152,
+"se": 2.489
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 1.041,
+"run_a2": 1.426,
+"run_x": 1.249
+},
+"mod|TachibanaSherry|RokuBraveFace": {
+"run_rel": 0.873,
+"run_lo": 0.45,
+"run_hi": 1.296,
+"run_d": -2.187,
+"run_se": 2.23,
+"run_dwin": -0.0545,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -2.201,
+"se": 3.935
+},
+"act2": {
+"n": 63,
+"d": -2.177,
+"se": 2.589
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.871,
+"run_a2": 0.874,
+"run_x": 0.721
+},
+"mod|TachibanaSherry|BerserkerSoul": {
+"run_rel": 0.012,
+"run_lo": -0.498,
+"run_hi": 0.522,
+"run_d": -11.084,
+"run_se": 2.688,
+"run_dwin": -0.1727,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -15.379,
+"se": 5.131
+},
+"act2": {
+"n": 63,
+"d": -7.881,
+"se": 2.688
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": -0.404,
+"run_a2": 0.322,
+"run_x": -0.294
+},
+"mod|TachibanaSherry|Cotton": {
+"run_rel": 1.064,
+"run_lo": 0.617,
+"run_hi": 1.511,
+"run_d": -0.007,
+"run_se": 2.356,
+"run_dwin": 0.0091,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -0.59,
+"se": 4.033
+},
+"act2": {
+"n": 63,
+"d": 0.429,
+"se": 2.833
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 1.008,
+"run_a2": 1.106,
+"run_x": 0.969
+},
+"mod|TachibanaSherry|DontRush": {
+"run_rel": 1.186,
+"run_lo": 0.731,
+"run_hi": 1.642,
+"run_d": 1.054,
+"run_se": 2.4,
+"run_dwin": 0.0364,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -1.48,
+"se": 4.29
+},
+"act2": {
+"n": 63,
+"d": 2.944,
+"se": 2.713
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.941,
+"run_a2": 1.369,
+"run_x": 1.09
+},
+"mod|TachibanaSherry|HorsebackRiding": {
+"run_rel": 0.914,
+"run_lo": 0.442,
+"run_hi": 1.386,
+"run_d": -1.763,
+"run_se": 2.489,
+"run_dwin": -0.0364,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -3.94,
+"se": 5.198
+},
+"act2": {
+"n": 63,
+"d": -0.138,
+"se": 1.989
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.703,
+"run_a2": 1.071,
+"run_x": 0.769
+},
+"mod|TachibanaSherry|SanFindsClue": {
+"run_rel": 0.989,
+"run_lo": 0.546,
+"run_hi": 1.432,
+"run_d": -0.986,
+"run_se": 2.336,
+"run_dwin": -0.0273,
+"run_by": {
+"act1": {
+"n": 47,
+"d": 1.939,
+"se": 4.119
+},
+"act2": {
+"n": 63,
+"d": -3.168,
+"se": 2.68
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 1.272,
+"run_a2": 0.778,
+"run_x": 0.858
+},
+"mod|TachibanaSherry|SuperPunch": {
+"run_rel": 1.403,
+"run_lo": 0.966,
+"run_hi": 1.841,
+"run_d": 3.915,
+"run_se": 2.306,
+"run_dwin": 0.0818,
+"run_by": {
+"act1": {
+"n": 47,
+"d": 4.073,
+"se": 4.125
+},
+"act2": {
+"n": 63,
+"d": 3.797,
+"se": 2.628
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 1.419,
+"run_a2": 1.392,
+"run_x": 1.416
+},
+"mod|TachibanaSherry|BigInvestigation": {
+"run_rel": 0.925,
+"run_lo": 0.442,
+"run_hi": 1.408,
+"run_d": -1.441,
+"run_se": 2.547,
+"run_dwin": -0.0091,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -0.396,
+"se": 4.369
+},
+"act2": {
+"n": 63,
+"d": -2.219,
+"se": 3.053
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 1.026,
+"run_a2": 0.85,
+"run_x": 0.806
+},
+"mod|TachibanaSherry|Crossbow": {
+"run_rel": 1.0,
+"run_lo": 0.474,
+"run_hi": 1.526,
+"run_d": -0.873,
+"run_se": 2.775,
+"run_dwin": 0.0,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -0.075,
+"se": 5.242
+},
+"act2": {
+"n": 63,
+"d": -1.468,
+"se": 2.901
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 1.077,
+"run_a2": 0.942,
+"run_x": 0.87
+},
+"mod|TachibanaSherry|DoublePunch": {
+"run_rel": 1.514,
+"run_lo": 1.004,
+"run_hi": 2.023,
+"run_d": 5.055,
+"run_se": 2.685,
+"run_dwin": 0.1091,
+"run_by": {
+"act1": {
+"n": 47,
+"d": 6.164,
+"se": 4.726
+},
+"act2": {
+"n": 63,
+"d": 4.227,
+"se": 3.122
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 1.621,
+"run_a2": 1.433,
+"run_x": 1.546
+},
+"mod|TachibanaSherry|KyuMiraclePartners": {
+"run_rel": 1.168,
+"run_lo": 0.67,
+"run_hi": 1.666,
+"run_d": 0.864,
+"run_se": 2.624,
+"run_dwin": 0.0182,
+"run_by": {
+"act1": {
+"n": 47,
+"d": 0.153,
+"se": 4.958
+},
+"act2": {
+"n": 63,
+"d": 1.395,
+"se": 2.743
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 1.099,
+"run_a2": 1.219,
+"run_x": 1.068
+},
+"mod|TachibanaSherry|SearchAnalyzeSolve": {
+"run_rel": -0.104,
+"run_lo": -0.6,
+"run_hi": 0.392,
+"run_d": -11.66,
+"run_se": 2.615,
+"run_dwin": -0.1545,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -18.106,
+"se": 4.487
+},
+"act2": {
+"n": 63,
+"d": -6.851,
+"se": 2.995
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": -0.728,
+"run_a2": 0.361,
+"run_x": -0.359
+},
+"mod|TachibanaSherry|Surrender": {
+"run_rel": 0.647,
+"run_lo": 0.105,
+"run_hi": 1.188,
+"run_d": -4.524,
+"run_se": 2.856,
+"run_dwin": -0.0364,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -8.072,
+"se": 5.002
+},
+"act2": {
+"n": 63,
+"d": -1.877,
+"se": 3.305
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.303,
+"run_a2": 0.903,
+"run_x": 0.454
+},
+"mod|TachibanaSherry|WhatDoYouMean": {
+"run_rel": 1.43,
+"run_lo": 1.002,
+"run_hi": 1.858,
+"run_d": 3.57,
+"run_se": 2.258,
+"run_dwin": 0.0727,
+"run_by": {
+"act1": {
+"n": 47,
+"d": 5.515,
+"se": 4.113
+},
+"act2": {
+"n": 63,
+"d": 2.119,
+"se": 2.492
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 1.618,
+"run_a2": 1.29,
+"run_x": 1.377
+},
+"mod|TachibanaSherry|DateTime": {
+"run_rel": 0.662,
+"run_lo": 0.165,
+"run_hi": 1.159,
+"run_d": -3.743,
+"run_se": 2.621,
+"run_dwin": -0.0636,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -6.989,
+"se": 4.41
+},
+"act2": {
+"n": 63,
+"d": -1.322,
+"se": 3.178
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.348,
+"run_a2": 0.896,
+"run_x": 0.543
+},
+"mod|TachibanaSherry|GiveItATry": {
+"run_rel": 0.594,
+"run_lo": 0.098,
+"run_hi": 1.089,
+"run_d": -4.449,
+"run_se": 2.613,
+"run_dwin": -0.0636,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -7.544,
+"se": 4.818
+},
+"act2": {
+"n": 63,
+"d": -2.14,
+"se": 2.811
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.294,
+"run_a2": 0.817,
+"run_x": 0.463
+},
+"mod|TachibanaSherry|LittleFairy": {
+"run_rel": 0.737,
+"run_lo": 0.262,
+"run_hi": 1.211,
+"run_d": -3.595,
+"run_se": 2.503,
+"run_dwin": -0.0455,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -6.05,
+"se": 4.765
+},
+"act2": {
+"n": 63,
+"d": -1.764,
+"se": 2.558
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.499,
+"run_a2": 0.914,
+"run_x": 0.56
+},
+"mod|TachibanaSherry|PrisonBreak": {
+"run_rel": 0.951,
+"run_lo": 0.471,
+"run_hi": 1.43,
+"run_d": -1.179,
+"run_se": 2.529,
+"run_dwin": -0.0273,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -4.379,
+"se": 4.853
+},
+"act2": {
+"n": 63,
+"d": 1.209,
+"se": 2.525
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.641,
+"run_a2": 1.182,
+"run_x": 0.836
+},
+"mod|TachibanaSherry|TrustingLeap": {
+"run_rel": 0.851,
+"run_lo": 0.344,
+"run_hi": 1.359,
+"run_d": -2.206,
+"run_se": 2.675,
+"run_dwin": -0.0455,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -4.588,
+"se": 4.718
+},
+"act2": {
+"n": 63,
+"d": -0.43,
+"se": 3.085
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.621,
+"run_a2": 1.023,
+"run_x": 0.718
+},
+"mod|TachibanaSherry|GoodMorningSherry": {
+"run_rel": 0.578,
+"run_lo": 0.102,
+"run_hi": 1.055,
+"run_d": -5.229,
+"run_se": 2.513,
+"run_dwin": -0.1,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -5.484,
+"se": 4.216
+},
+"act2": {
+"n": 63,
+"d": -5.038,
+"se": 3.09
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.554,
+"run_a2": 0.597,
+"run_x": 0.374
+},
+"mod|TachibanaSherry|IceCube": {
+"run_rel": 1.215,
+"run_lo": 0.727,
+"run_hi": 1.703,
+"run_d": 1.347,
+"run_se": 2.572,
+"run_dwin": 0.0364,
+"run_by": {
+"act1": {
+"n": 47,
+"d": 4.069,
+"se": 4.596
+},
+"act2": {
+"n": 63,
+"d": -0.683,
+"se": 2.909
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 1.478,
+"run_a2": 1.018,
+"run_x": 1.124
+},
+"mod|TachibanaSherry|MasterKey": {
+"run_rel": 1.431,
+"run_lo": 0.982,
+"run_hi": 1.881,
+"run_d": 3.789,
+"run_se": 2.368,
+"run_dwin": 0.0818,
+"run_by": {
+"act1": {
+"n": 47,
+"d": 4.2,
+"se": 4.602
+},
+"act2": {
+"n": 63,
+"d": 3.482,
+"se": 2.344
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 1.471,
+"run_a2": 1.402,
+"run_x": 1.402
+},
+"mod|TachibanaSherry|QuickWit": {
+"run_rel": 1.198,
+"run_lo": 0.685,
+"run_hi": 1.711,
+"run_d": 1.793,
+"run_se": 2.703,
+"run_dwin": 0.0727,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -3.411,
+"se": 5.115
+},
+"act2": {
+"n": 63,
+"d": 5.676,
+"se": 2.716
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.694,
+"run_a2": 1.574,
+"run_x": 1.174
+},
+"mod|TachibanaSherry|SixSeven": {
+"run_rel": 1.106,
+"run_lo": 0.636,
+"run_hi": 1.576,
+"run_d": 0.223,
+"run_se": 2.478,
+"run_dwin": 0.0,
+"run_by": {
+"act1": {
+"n": 47,
+"d": -1.85,
+"se": 4.978
+},
+"act2": {
+"n": 63,
+"d": 1.77,
+"se": 2.244
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 0.905,
+"run_a2": 1.256,
+"run_x": 0.995
+},
+"mod|TachibanaSherry|TruthIsOnlyOne": {
+"run_rel": 1.396,
+"run_lo": 0.941,
+"run_hi": 1.851,
+"run_d": 3.222,
+"run_se": 2.4,
+"run_dwin": 0.0545,
+"run_by": {
+"act1": {
+"n": 47,
+"d": 5.302,
+"se": 4.425
+},
+"act2": {
+"n": 63,
+"d": 1.67,
+"se": 2.598
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 1.598,
+"run_a2": 1.246,
+"run_x": 1.337
+},
+"mod|TachibanaSherry|YouAreThis": {
+"run_rel": 1.485,
+"run_lo": 1.046,
+"run_hi": 1.924,
+"run_d": 4.139,
+"run_se": 2.313,
+"run_dwin": 0.0545,
+"run_by": {
+"act1": {
+"n": 47,
+"d": 5.831,
+"se": 4.127
+},
+"act2": {
+"n": 63,
+"d": 2.877,
+"se": 2.635
+}
+},
+"run_n": 110,
+"run_chars": 1,
+"run_a1": 1.649,
+"run_a2": 1.363,
+"run_x": 1.442
+},
 "mod|TonoHanna|AlisaPuppet": {
 "run_rel": 1.402,
 "run_lo": 0.81,
@@ -19402,1087 +19402,6 @@
 "run_a2": 0.26,
 "run_x": -0.029
 },
-"mod|Common|FortuneTelling": {
-"run_rel": 0.846,
-"run_lo": 0.675,
-"run_hi": 1.017,
-"run_d": -2.599,
-"run_se": 0.902,
-"run_dwin": -0.0369,
-"run_by": {
-"act1": {
-"n": 416,
-"d": -4.591,
-"se": null
-},
-"act2": {
-"n": 463,
-"d": -0.68,
-"se": null
-}
-},
-"run_n": 879,
-"run_chars": 9,
-"run_a1": 0.653,
-"run_a2": 1.031,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 0.674,
-"lo": 0.195,
-"hi": 1.152
-},
-"HasumiLeia": {
-"rel": 0.997,
-"lo": 0.525,
-"hi": 1.468
-},
-"HikamiMeruru": {
-"rel": 1.101,
-"lo": 0.513,
-"hi": 1.688
-},
-"JogasakiNoah": {
-"rel": 0.783,
-"lo": 0.308,
-"hi": 1.258
-},
-"KurobeNanoka": {
-"rel": 0.74,
-"lo": 0.224,
-"hi": 1.256
-},
-"NatsumeAnan": {
-"rel": 0.676,
-"lo": 0.135,
-"hi": 1.218
-},
-"NikaidoHiro": {
-"rel": 0.706,
-"lo": 0.183,
-"hi": 1.228
-},
-"SaekiMiria": {
-"rel": 0.766,
-"lo": 0.28,
-"hi": 1.253
-},
-"SakurabaEma": {
-"rel": 1.17,
-"lo": 0.641,
-"hi": 1.698
-}
-},
-"run_x": 0.793
-},
-"mod|Common|Guillotine": {
-"run_rel": 0.799,
-"run_lo": 0.646,
-"run_hi": 0.952,
-"run_d": -2.746,
-"run_se": 0.807,
-"run_dwin": -0.046,
-"run_by": {
-"act1": {
-"n": 554,
-"d": -3.412,
-"se": null
-},
-"act2": {
-"n": 599,
-"d": -2.029,
-"se": null
-}
-},
-"run_n": 1153,
-"run_chars": 12,
-"run_a1": 0.735,
-"run_a2": 0.868,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 0.945,
-"lo": 0.442,
-"hi": 1.447
-},
-"HasumiLeia": {
-"rel": 0.799,
-"lo": 0.318,
-"hi": 1.279
-},
-"HikamiMeruru": {
-"rel": 0.985,
-"lo": 0.385,
-"hi": 1.584
-},
-"JogasakiNoah": {
-"rel": 1.003,
-"lo": 0.552,
-"hi": 1.453
-},
-"KurobeNanoka": {
-"rel": 0.816,
-"lo": 0.295,
-"hi": 1.337
-},
-"NatsumeAnan": {
-"rel": 1.131,
-"lo": 0.563,
-"hi": 1.699
-},
-"NikaidoHiro": {
-"rel": 0.643,
-"lo": 0.159,
-"hi": 1.127
-},
-"SaekiMiria": {
-"rel": 0.844,
-"lo": 0.281,
-"hi": 1.408
-},
-"SakurabaEma": {
-"rel": 0.689,
-"lo": 0.243,
-"hi": 1.135
-},
-"SawatariCoco": {
-"rel": 0.973,
-"lo": 0.376,
-"hi": 1.571
-},
-"ShitoAlisa": {
-"rel": 0.329,
-"lo": -0.254,
-"hi": 0.911
-},
-"TonoHanna": {
-"rel": 0.432,
-"lo": -0.107,
-"hi": 0.971
-}
-},
-"run_x": 0.796
-},
-"mod|Common|OpeningStatement": {
-"run_rel": 1.236,
-"run_lo": 1.09,
-"run_hi": 1.382,
-"run_d": 1.673,
-"run_se": 0.77,
-"run_dwin": 0.0262,
-"run_by": {
-"act1": {
-"n": 554,
-"d": 2.596,
-"se": null
-},
-"act2": {
-"n": 600,
-"d": 0.977,
-"se": null
-}
-},
-"run_n": 1154,
-"run_chars": 12,
-"run_a1": 1.325,
-"run_a2": 1.169,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.183,
-"lo": 0.685,
-"hi": 1.681
-},
-"HasumiLeia": {
-"rel": 1.216,
-"lo": 0.743,
-"hi": 1.69
-},
-"HikamiMeruru": {
-"rel": 0.817,
-"lo": 0.419,
-"hi": 1.215
-},
-"JogasakiNoah": {
-"rel": 1.227,
-"lo": 0.803,
-"hi": 1.651
-},
-"KurobeNanoka": {
-"rel": 1.202,
-"lo": 0.696,
-"hi": 1.708
-},
-"NatsumeAnan": {
-"rel": 1.089,
-"lo": 0.593,
-"hi": 1.585
-},
-"NikaidoHiro": {
-"rel": 1.515,
-"lo": 0.971,
-"hi": 2.059
-},
-"SaekiMiria": {
-"rel": 1.541,
-"lo": 1.025,
-"hi": 2.056
-},
-"SakurabaEma": {
-"rel": 1.153,
-"lo": 0.671,
-"hi": 1.636
-},
-"SawatariCoco": {
-"rel": 1.181,
-"lo": 0.652,
-"hi": 1.71
-},
-"ShitoAlisa": {
-"rel": 1.781,
-"lo": 1.27,
-"hi": 2.293
-},
-"TonoHanna": {
-"rel": 0.923,
-"lo": 0.274,
-"hi": 1.573
-}
-},
-"run_x": 1.2
-},
-"mod|Common|RawTellOwk": {
-"run_rel": 1.401,
-"run_lo": 1.248,
-"run_hi": 1.554,
-"run_d": 3.382,
-"run_se": 0.807,
-"run_dwin": 0.0336,
-"run_by": {
-"act1": {
-"n": 554,
-"d": 3.956,
-"se": null
-},
-"act2": {
-"n": 599,
-"d": 3.047,
-"se": null
-}
-},
-"run_n": 1153,
-"run_chars": 12,
-"run_a1": 1.457,
-"run_a2": 1.369,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.51,
-"lo": 1.074,
-"hi": 1.945
-},
-"HasumiLeia": {
-"rel": 1.714,
-"lo": 1.19,
-"hi": 2.239
-},
-"HikamiMeruru": {
-"rel": 1.502,
-"lo": 0.9,
-"hi": 2.104
-},
-"JogasakiNoah": {
-"rel": 1.064,
-"lo": 0.651,
-"hi": 1.478
-},
-"KurobeNanoka": {
-"rel": 1.96,
-"lo": 1.456,
-"hi": 2.463
-},
-"NatsumeAnan": {
-"rel": 1.257,
-"lo": 0.663,
-"hi": 1.851
-},
-"NikaidoHiro": {
-"rel": 1.311,
-"lo": 0.769,
-"hi": 1.853
-},
-"SaekiMiria": {
-"rel": 1.494,
-"lo": 1.044,
-"hi": 1.943
-},
-"SakurabaEma": {
-"rel": 1.003,
-"lo": 0.504,
-"hi": 1.503
-},
-"SawatariCoco": {
-"rel": 1.693,
-"lo": 1.092,
-"hi": 2.294
-},
-"ShitoAlisa": {
-"rel": 0.959,
-"lo": 0.389,
-"hi": 1.528
-},
-"TonoHanna": {
-"rel": 1.348,
-"lo": 0.766,
-"hi": 1.93
-}
-},
-"run_x": 1.389
-},
-"mod|Common|SleepingPill": {
-"run_rel": 1.184,
-"run_lo": 1.033,
-"run_hi": 1.335,
-"run_d": 1.204,
-"run_se": 0.797,
-"run_dwin": 0.0142,
-"run_by": {
-"act1": {
-"n": 460,
-"d": 0.785,
-"se": null
-},
-"act2": {
-"n": 495,
-"d": 1.86,
-"se": null
-}
-},
-"run_n": 955,
-"run_chars": 10,
-"run_a1": 1.143,
-"run_a2": 1.248,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.367,
-"lo": 0.939,
-"hi": 1.795
-},
-"HasumiLeia": {
-"rel": 1.034,
-"lo": 0.614,
-"hi": 1.454
-},
-"HikamiMeruru": {
-"rel": 1.323,
-"lo": 0.823,
-"hi": 1.822
-},
-"JogasakiNoah": {
-"rel": 1.007,
-"lo": 0.542,
-"hi": 1.472
-},
-"KurobeNanoka": {
-"rel": 1.059,
-"lo": 0.5,
-"hi": 1.618
-},
-"NatsumeAnan": {
-"rel": 1.456,
-"lo": 0.978,
-"hi": 1.935
-},
-"NikaidoHiro": {
-"rel": 1.332,
-"lo": 0.828,
-"hi": 1.837
-},
-"SaekiMiria": {
-"rel": 1.017,
-"lo": 0.558,
-"hi": 1.475
-},
-"SakurabaEma": {
-"rel": 1.425,
-"lo": 0.936,
-"hi": 1.914
-},
-"TonoHanna": {
-"rel": 0.82,
-"lo": 0.358,
-"hi": 1.281
-}
-},
-"run_x": 1.171
-},
-"mod|Common|YukiBackflip": {
-"run_rel": 1.09,
-"run_lo": 0.945,
-"run_hi": 1.235,
-"run_d": 0.259,
-"run_se": 0.762,
-"run_dwin": 0.0026,
-"run_by": {
-"act1": {
-"n": 554,
-"d": 0.316,
-"se": null
-},
-"act2": {
-"n": 600,
-"d": 0.124,
-"se": null
-}
-},
-"run_n": 1154,
-"run_chars": 12,
-"run_a1": 1.095,
-"run_a2": 1.077,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.0,
-"lo": 0.581,
-"hi": 1.419
-},
-"HasumiLeia": {
-"rel": 1.05,
-"lo": 0.522,
-"hi": 1.578
-},
-"HikamiMeruru": {
-"rel": 1.015,
-"lo": 0.568,
-"hi": 1.462
-},
-"JogasakiNoah": {
-"rel": 0.86,
-"lo": 0.399,
-"hi": 1.321
-},
-"KurobeNanoka": {
-"rel": 1.176,
-"lo": 0.661,
-"hi": 1.69
-},
-"NatsumeAnan": {
-"rel": 1.21,
-"lo": 0.714,
-"hi": 1.706
-},
-"NikaidoHiro": {
-"rel": 0.902,
-"lo": 0.389,
-"hi": 1.415
-},
-"SaekiMiria": {
-"rel": 1.565,
-"lo": 1.03,
-"hi": 2.099
-},
-"SakurabaEma": {
-"rel": 1.063,
-"lo": 0.542,
-"hi": 1.583
-},
-"SawatariCoco": {
-"rel": 0.92,
-"lo": 0.388,
-"hi": 1.452
-},
-"ShitoAlisa": {
-"rel": 1.016,
-"lo": 0.547,
-"hi": 1.485
-},
-"TonoHanna": {
-"rel": 1.303,
-"lo": 0.747,
-"hi": 1.858
-}
-},
-"run_x": 1.065
-},
-"mod|Common|Alibi": {
-"run_rel": 0.876,
-"run_lo": 0.706,
-"run_hi": 1.046,
-"run_d": -2.287,
-"run_se": 0.898,
-"run_dwin": -0.0331,
-"run_by": {
-"act1": {
-"n": 416,
-"d": -2.339,
-"se": null
-},
-"act2": {
-"n": 463,
-"d": -2.102,
-"se": null
-}
-},
-"run_n": 879,
-"run_chars": 9,
-"run_a1": 0.871,
-"run_a2": 0.894,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 0.785,
-"lo": 0.306,
-"hi": 1.264
-},
-"HasumiLeia": {
-"rel": 1.057,
-"lo": 0.59,
-"hi": 1.524
-},
-"HikamiMeruru": {
-"rel": 0.891,
-"lo": 0.394,
-"hi": 1.388
-},
-"JogasakiNoah": {
-"rel": 0.848,
-"lo": 0.468,
-"hi": 1.227
-},
-"KurobeNanoka": {
-"rel": 1.07,
-"lo": 0.51,
-"hi": 1.631
-},
-"NatsumeAnan": {
-"rel": 0.704,
-"lo": 0.16,
-"hi": 1.248
-},
-"NikaidoHiro": {
-"rel": 0.874,
-"lo": 0.326,
-"hi": 1.423
-},
-"SaekiMiria": {
-"rel": 0.68,
-"lo": 0.113,
-"hi": 1.247
-},
-"SakurabaEma": {
-"rel": 0.975,
-"lo": 0.446,
-"hi": 1.504
-}
-},
-"run_x": 0.832
-},
-"mod|Common|ConcentratedFire": {
-"run_rel": 1.026,
-"run_lo": 0.876,
-"run_hi": 1.175,
-"run_d": -0.118,
-"run_se": 0.788,
-"run_dwin": -0.0017,
-"run_by": {
-"act1": {
-"n": 554,
-"d": -0.677,
-"se": null
-},
-"act2": {
-"n": 600,
-"d": 0.683,
-"se": null
-}
-},
-"run_n": 1154,
-"run_chars": 12,
-"run_a1": 0.972,
-"run_a2": 1.103,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.524,
-"lo": 1.046,
-"hi": 2.001
-},
-"HasumiLeia": {
-"rel": 0.82,
-"lo": 0.343,
-"hi": 1.297
-},
-"HikamiMeruru": {
-"rel": 0.975,
-"lo": 0.458,
-"hi": 1.491
-},
-"JogasakiNoah": {
-"rel": 1.0,
-"lo": 0.595,
-"hi": 1.405
-},
-"KurobeNanoka": {
-"rel": 1.113,
-"lo": 0.611,
-"hi": 1.615
-},
-"NatsumeAnan": {
-"rel": 0.688,
-"lo": 0.21,
-"hi": 1.166
-},
-"NikaidoHiro": {
-"rel": 1.0,
-"lo": 0.533,
-"hi": 1.467
-},
-"SaekiMiria": {
-"rel": 1.0,
-"lo": 0.44,
-"hi": 1.56
-},
-"SakurabaEma": {
-"rel": 1.37,
-"lo": 0.832,
-"hi": 1.907
-},
-"SawatariCoco": {
-"rel": 1.166,
-"lo": 0.556,
-"hi": 1.776
-},
-"ShitoAlisa": {
-"rel": 0.88,
-"lo": 0.327,
-"hi": 1.434
-},
-"TonoHanna": {
-"rel": 0.773,
-"lo": 0.182,
-"hi": 1.365
-}
-},
-"run_x": 1.053
-},
-"mod|Common|Dissolve": {
-"run_rel": 1.195,
-"run_lo": 1.046,
-"run_hi": 1.344,
-"run_d": 1.631,
-"run_se": 0.785,
-"run_dwin": 0.0162,
-"run_by": {
-"act1": {
-"n": 554,
-"d": 2.833,
-"se": null
-},
-"act2": {
-"n": 600,
-"d": 0.687,
-"se": null
-}
-},
-"run_n": 1154,
-"run_chars": 12,
-"run_a1": 1.311,
-"run_a2": 1.104,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.102,
-"lo": 0.653,
-"hi": 1.551
-},
-"HasumiLeia": {
-"rel": 1.04,
-"lo": 0.59,
-"hi": 1.49
-},
-"HikamiMeruru": {
-"rel": 0.969,
-"lo": 0.434,
-"hi": 1.504
-},
-"JogasakiNoah": {
-"rel": 1.136,
-"lo": 0.704,
-"hi": 1.569
-},
-"KurobeNanoka": {
-"rel": 1.231,
-"lo": 0.735,
-"hi": 1.728
-},
-"NatsumeAnan": {
-"rel": 1.21,
-"lo": 0.668,
-"hi": 1.751
-},
-"NikaidoHiro": {
-"rel": 1.646,
-"lo": 1.029,
-"hi": 2.263
-},
-"SaekiMiria": {
-"rel": 1.053,
-"lo": 0.472,
-"hi": 1.635
-},
-"SakurabaEma": {
-"rel": 1.477,
-"lo": 0.974,
-"hi": 1.981
-},
-"SawatariCoco": {
-"rel": 1.101,
-"lo": 0.515,
-"hi": 1.686
-},
-"ShitoAlisa": {
-"rel": 1.624,
-"lo": 1.186,
-"hi": 2.063
-},
-"TonoHanna": {
-"rel": 0.75,
-"lo": 0.23,
-"hi": 1.27
-}
-},
-"run_x": 1.206
-},
-"mod|Common|Immolation": {
-"run_rel": 1.625,
-"run_lo": 1.476,
-"run_hi": 1.775,
-"run_d": 6.077,
-"run_se": 0.789,
-"run_dwin": 0.0569,
-"run_by": {
-"act1": {
-"n": 554,
-"d": 8.086,
-"se": null
-},
-"act2": {
-"n": 600,
-"d": 4.151,
-"se": null
-}
-},
-"run_n": 1154,
-"run_chars": 12,
-"run_a1": 1.82,
-"run_a2": 1.439,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.26,
-"lo": 0.835,
-"hi": 1.684
-},
-"HasumiLeia": {
-"rel": 1.632,
-"lo": 1.201,
-"hi": 2.062
-},
-"HikamiMeruru": {
-"rel": 2.089,
-"lo": 1.391,
-"hi": 2.786
-},
-"JogasakiNoah": {
-"rel": 1.042,
-"lo": 0.612,
-"hi": 1.472
-},
-"KurobeNanoka": {
-"rel": 1.606,
-"lo": 1.15,
-"hi": 2.061
-},
-"NatsumeAnan": {
-"rel": 1.862,
-"lo": 1.372,
-"hi": 2.351
-},
-"NikaidoHiro": {
-"rel": 1.358,
-"lo": 0.853,
-"hi": 1.862
-},
-"SaekiMiria": {
-"rel": 1.587,
-"lo": 1.005,
-"hi": 2.169
-},
-"SakurabaEma": {
-"rel": 1.642,
-"lo": 1.163,
-"hi": 2.122
-},
-"SawatariCoco": {
-"rel": 1.816,
-"lo": 1.24,
-"hi": 2.392
-},
-"ShitoAlisa": {
-"rel": 2.133,
-"lo": 1.582,
-"hi": 2.684
-},
-"TonoHanna": {
-"rel": 1.477,
-"lo": 0.947,
-"hi": 2.007
-}
-},
-"run_x": 1.62
-},
-"mod|Common|PicnicTime": {
-"run_rel": 0.863,
-"run_lo": 0.711,
-"run_hi": 1.015,
-"run_d": -2.138,
-"run_se": 0.803,
-"run_dwin": -0.0313,
-"run_by": {
-"act1": {
-"n": 507,
-"d": -1.888,
-"se": null
-},
-"act2": {
-"n": 545,
-"d": -2.142,
-"se": null
-}
-},
-"run_n": 1052,
-"run_chars": 11,
-"run_a1": 0.887,
-"run_a2": 0.862,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.129,
-"lo": 0.641,
-"hi": 1.617
-},
-"HasumiLeia": {
-"rel": 1.112,
-"lo": 0.649,
-"hi": 1.575
-},
-"HikamiMeruru": {
-"rel": 1.051,
-"lo": 0.545,
-"hi": 1.557
-},
-"JogasakiNoah": {
-"rel": 0.654,
-"lo": 0.224,
-"hi": 1.084
-},
-"KurobeNanoka": {
-"rel": 0.838,
-"lo": 0.298,
-"hi": 1.379
-},
-"NatsumeAnan": {
-"rel": 0.726,
-"lo": 0.272,
-"hi": 1.181
-},
-"NikaidoHiro": {
-"rel": 0.981,
-"lo": 0.545,
-"hi": 1.417
-},
-"SaekiMiria": {
-"rel": 0.877,
-"lo": 0.215,
-"hi": 1.539
-},
-"SakurabaEma": {
-"rel": 0.706,
-"lo": 0.252,
-"hi": 1.161
-},
-"SawatariCoco": {
-"rel": 0.648,
-"lo": 0.106,
-"hi": 1.19
-},
-"TonoHanna": {
-"rel": 0.77,
-"lo": 0.238,
-"hi": 1.301
-}
-},
-"run_x": 0.828
-},
-"mod|Common|Suicide": {
-"run_rel": 0.76,
-"run_lo": 0.617,
-"run_hi": 0.903,
-"run_d": -3.148,
-"run_se": 0.753,
-"run_dwin": -0.0449,
-"run_by": {
-"act1": {
-"n": 554,
-"d": -4.484,
-"se": null
-},
-"act2": {
-"n": 600,
-"d": -1.654,
-"se": null
-}
-},
-"run_n": 1154,
-"run_chars": 12,
-"run_a1": 0.631,
-"run_a2": 0.905,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 0.859,
-"lo": 0.393,
-"hi": 1.325
-},
-"HasumiLeia": {
-"rel": 0.64,
-"lo": 0.215,
-"hi": 1.064
-},
-"HikamiMeruru": {
-"rel": 0.72,
-"lo": 0.228,
-"hi": 1.211
-},
-"JogasakiNoah": {
-"rel": 0.603,
-"lo": 0.169,
-"hi": 1.037
-},
-"KurobeNanoka": {
-"rel": 0.906,
-"lo": 0.388,
-"hi": 1.423
-},
-"NatsumeAnan": {
-"rel": 0.664,
-"lo": 0.205,
-"hi": 1.123
-},
-"NikaidoHiro": {
-"rel": 1.0,
-"lo": 0.477,
-"hi": 1.523
-},
-"SaekiMiria": {
-"rel": 0.935,
-"lo": 0.429,
-"hi": 1.442
-},
-"SakurabaEma": {
-"rel": 0.754,
-"lo": 0.236,
-"hi": 1.271
-},
-"SawatariCoco": {
-"rel": 0.831,
-"lo": 0.217,
-"hi": 1.444
-},
-"ShitoAlisa": {
-"rel": 0.624,
-"lo": 0.214,
-"hi": 1.034
-},
-"TonoHanna": {
-"rel": 0.586,
-"lo": 0.05,
-"hi": 1.122
-}
-},
-"run_x": 0.733
-},
-"mod|Common|Wall": {
-"run_rel": 0.83,
-"run_lo": 0.681,
-"run_hi": 0.979,
-"run_d": -2.797,
-"run_se": 0.787,
-"run_dwin": -0.0477,
-"run_by": {
-"act1": {
-"n": 510,
-"d": -4.304,
-"se": null
-},
-"act2": {
-"n": 568,
-"d": -1.454,
-"se": null
-}
-},
-"run_n": 1078,
-"run_chars": 11,
-"run_a1": 0.684,
-"run_a2": 0.96,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 0.605,
-"lo": 0.131,
-"hi": 1.078
-},
-"HasumiLeia": {
-"rel": 0.999,
-"lo": 0.554,
-"hi": 1.444
-},
-"HikamiMeruru": {
-"rel": 0.481,
-"lo": -0.064,
-"hi": 1.026
-},
-"JogasakiNoah": {
-"rel": 0.986,
-"lo": 0.578,
-"hi": 1.394
-},
-"KurobeNanoka": {
-"rel": 0.967,
-"lo": 0.471,
-"hi": 1.463
-},
-"NatsumeAnan": {
-"rel": 0.746,
-"lo": 0.208,
-"hi": 1.284
-},
-"NikaidoHiro": {
-"rel": 0.941,
-"lo": 0.46,
-"hi": 1.421
-},
-"SaekiMiria": {
-"rel": 1.079,
-"lo": 0.556,
-"hi": 1.601
-},
-"SakurabaEma": {
-"rel": 0.875,
-"lo": 0.398,
-"hi": 1.353
-},
-"SawatariCoco": {
-"rel": 0.826,
-"lo": 0.286,
-"hi": 1.366
-},
-"ShitoAlisa": {
-"rel": 0.624,
-"lo": 0.121,
-"hi": 1.128
-}
-},
-"run_x": 0.797
-},
 "mod|Common|FutureOfPotions": {
 "run_rel": 0.694,
 "run_lo": 0.524,
@@ -20507,416 +19426,80 @@
 "run_a1": 0.454,
 "run_a2": 0.878,
 "run_per_char": {
-"TachibanaSherry": {
-"rel": 0.309,
-"lo": -0.272,
-"hi": 0.889
-},
 "HasumiLeia": {
 "rel": 0.724,
 "lo": 0.196,
-"hi": 1.251
+"hi": 1.251,
+"x": 0.585
 },
 "HikamiMeruru": {
 "rel": 1.169,
 "lo": 0.565,
-"hi": 1.773
+"hi": 1.773,
+"x": 1.303
 },
 "JogasakiNoah": {
 "rel": 0.643,
 "lo": 0.108,
-"hi": 1.179
+"hi": 1.179,
+"x": 0.383
 },
 "KurobeNanoka": {
 "rel": 0.513,
 "lo": -0.06,
-"hi": 1.085
+"hi": 1.085,
+"x": 0.299
 },
 "NatsumeAnan": {
 "rel": 0.417,
 "lo": -0.22,
-"hi": 1.053
+"hi": 1.053,
+"x": 0.484
 },
 "NikaidoHiro": {
 "rel": 0.966,
 "lo": 0.461,
-"hi": 1.471
+"hi": 1.471,
+"x": 0.954
 },
 "SaekiMiria": {
 "rel": 0.734,
 "lo": 0.074,
-"hi": 1.394
+"hi": 1.394,
+"x": 0.73
 },
 "SakurabaEma": {
 "rel": 0.477,
 "lo": -0.065,
-"hi": 1.018
+"hi": 1.018,
+"x": 0.436
 },
 "SawatariCoco": {
 "rel": 1.024,
 "lo": 0.388,
-"hi": 1.66
+"hi": 1.66,
+"x": 1.0
 },
 "ShitoAlisa": {
 "rel": 0.547,
 "lo": -0.056,
-"hi": 1.151
+"hi": 1.151,
+"x": 0.656
+},
+"TachibanaSherry": {
+"rel": 0.309,
+"lo": -0.272,
+"hi": 0.889,
+"x": 0.056
 },
 "TonoHanna": {
 "rel": 0.805,
 "lo": 0.171,
-"hi": 1.439
+"hi": 1.439,
+"x": 0.879
 }
 },
 "run_x": 0.647
-},
-"mod|Common|IronMaiden": {
-"run_rel": 1.167,
-"run_lo": 1.019,
-"run_hi": 1.315,
-"run_d": 0.965,
-"run_se": 0.78,
-"run_dwin": 0.0134,
-"run_by": {
-"act1": {
-"n": 554,
-"d": -0.144,
-"se": null
-},
-"act2": {
-"n": 599,
-"d": 2.155,
-"se": null
-}
-},
-"run_n": 1153,
-"run_chars": 12,
-"run_a1": 1.06,
-"run_a2": 1.282,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 0.96,
-"lo": 0.511,
-"hi": 1.409
-},
-"HasumiLeia": {
-"rel": 1.112,
-"lo": 0.68,
-"hi": 1.543
-},
-"HikamiMeruru": {
-"rel": 1.0,
-"lo": 0.443,
-"hi": 1.557
-},
-"JogasakiNoah": {
-"rel": 1.422,
-"lo": 1.056,
-"hi": 1.789
-},
-"KurobeNanoka": {
-"rel": 1.236,
-"lo": 0.705,
-"hi": 1.768
-},
-"NatsumeAnan": {
-"rel": 1.678,
-"lo": 1.118,
-"hi": 2.237
-},
-"NikaidoHiro": {
-"rel": 1.227,
-"lo": 0.685,
-"hi": 1.769
-},
-"SaekiMiria": {
-"rel": 1.066,
-"lo": 0.467,
-"hi": 1.665
-},
-"SakurabaEma": {
-"rel": 1.0,
-"lo": 0.503,
-"hi": 1.497
-},
-"SawatariCoco": {
-"rel": 1.059,
-"lo": 0.55,
-"hi": 1.567
-},
-"ShitoAlisa": {
-"rel": 1.151,
-"lo": 0.653,
-"hi": 1.649
-},
-"TonoHanna": {
-"rel": 1.097,
-"lo": 0.535,
-"hi": 1.659
-}
-},
-"run_x": 1.151
-},
-"mod|Common|PiercingDeathSpear": {
-"run_rel": 1.14,
-"run_lo": 0.993,
-"run_hi": 1.288,
-"run_d": 0.688,
-"run_se": 0.779,
-"run_dwin": -0.002,
-"run_by": {
-"act1": {
-"n": 554,
-"d": 1.069,
-"se": null
-},
-"act2": {
-"n": 600,
-"d": 0.259,
-"se": null
-}
-},
-"run_n": 1154,
-"run_chars": 12,
-"run_a1": 1.177,
-"run_a2": 1.099,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.117,
-"lo": 0.685,
-"hi": 1.549
-},
-"HasumiLeia": {
-"rel": 1.001,
-"lo": 0.566,
-"hi": 1.435
-},
-"HikamiMeruru": {
-"rel": 1.026,
-"lo": 0.572,
-"hi": 1.48
-},
-"JogasakiNoah": {
-"rel": 1.014,
-"lo": 0.56,
-"hi": 1.467
-},
-"KurobeNanoka": {
-"rel": 1.229,
-"lo": 0.678,
-"hi": 1.78
-},
-"NatsumeAnan": {
-"rel": 1.195,
-"lo": 0.709,
-"hi": 1.682
-},
-"NikaidoHiro": {
-"rel": 1.019,
-"lo": 0.516,
-"hi": 1.523
-},
-"SaekiMiria": {
-"rel": 1.239,
-"lo": 0.677,
-"hi": 1.801
-},
-"SakurabaEma": {
-"rel": 1.062,
-"lo": 0.571,
-"hi": 1.554
-},
-"SawatariCoco": {
-"rel": 1.361,
-"lo": 0.79,
-"hi": 1.932
-},
-"ShitoAlisa": {
-"rel": 0.976,
-"lo": 0.44,
-"hi": 1.513
-},
-"TonoHanna": {
-"rel": 1.446,
-"lo": 0.822,
-"hi": 2.071
-}
-},
-"run_x": 1.109
-},
-"mod|Common|WardenCommand": {
-"run_rel": 1.322,
-"run_lo": 1.156,
-"run_hi": 1.487,
-"run_d": 2.941,
-"run_se": 0.874,
-"run_dwin": 0.0432,
-"run_by": {
-"act1": {
-"n": 554,
-"d": 2.034,
-"se": null
-},
-"act2": {
-"n": 599,
-"d": 3.701,
-"se": null
-}
-},
-"run_n": 1153,
-"run_chars": 12,
-"run_a1": 1.234,
-"run_a2": 1.395,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.0,
-"lo": 0.523,
-"hi": 1.477
-},
-"HasumiLeia": {
-"rel": 1.368,
-"lo": 0.797,
-"hi": 1.94
-},
-"HikamiMeruru": {
-"rel": 1.434,
-"lo": 0.662,
-"hi": 2.206
-},
-"JogasakiNoah": {
-"rel": 1.601,
-"lo": 1.12,
-"hi": 2.082
-},
-"KurobeNanoka": {
-"rel": 1.556,
-"lo": 0.972,
-"hi": 2.14
-},
-"NatsumeAnan": {
-"rel": 1.815,
-"lo": 1.245,
-"hi": 2.384
-},
-"NikaidoHiro": {
-"rel": 1.037,
-"lo": 0.575,
-"hi": 1.499
-},
-"SaekiMiria": {
-"rel": 1.854,
-"lo": 1.326,
-"hi": 2.382
-},
-"SakurabaEma": {
-"rel": 0.877,
-"lo": 0.336,
-"hi": 1.417
-},
-"SawatariCoco": {
-"rel": 1.422,
-"lo": 0.805,
-"hi": 2.039
-},
-"ShitoAlisa": {
-"rel": 0.59,
-"lo": -0.013,
-"hi": 1.194
-},
-"TonoHanna": {
-"rel": 1.306,
-"lo": 0.692,
-"hi": 1.921
-}
-},
-"run_x": 1.362
-},
-"mod|Common|Gallows": {
-"run_rel": 0.848,
-"run_lo": 0.697,
-"run_hi": 1.0,
-"run_d": -1.951,
-"run_se": 0.8,
-"run_dwin": -0.0279,
-"run_by": {
-"act1": {
-"n": 554,
-"d": -2.493,
-"se": null
-},
-"act2": {
-"n": 600,
-"d": -1.355,
-"se": null
-}
-},
-"run_n": 1154,
-"run_chars": 12,
-"run_a1": 0.796,
-"run_a2": 0.906,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 0.461,
-"lo": -0.045,
-"hi": 0.966
-},
-"HasumiLeia": {
-"rel": 0.58,
-"lo": 0.05,
-"hi": 1.109
-},
-"HikamiMeruru": {
-"rel": 1.189,
-"lo": 0.594,
-"hi": 1.783
-},
-"JogasakiNoah": {
-"rel": 1.0,
-"lo": 0.53,
-"hi": 1.471
-},
-"KurobeNanoka": {
-"rel": 0.94,
-"lo": 0.377,
-"hi": 1.503
-},
-"NatsumeAnan": {
-"rel": 1.142,
-"lo": 0.684,
-"hi": 1.6
-},
-"NikaidoHiro": {
-"rel": 0.581,
-"lo": 0.167,
-"hi": 0.995
-},
-"SaekiMiria": {
-"rel": 0.899,
-"lo": 0.34,
-"hi": 1.458
-},
-"SakurabaEma": {
-"rel": 0.601,
-"lo": 0.146,
-"hi": 1.057
-},
-"SawatariCoco": {
-"rel": 0.526,
-"lo": -0.124,
-"hi": 1.177
-},
-"ShitoAlisa": {
-"rel": 1.178,
-"lo": 0.649,
-"hi": 1.706
-},
-"TonoHanna": {
-"rel": 1.084,
-"lo": 0.55,
-"hi": 1.617
-}
-},
-"run_x": 0.849
 },
 "mod|Common|Hotpot": {
 "run_rel": 0.994,
@@ -20942,319 +19525,458 @@
 "run_a1": 0.94,
 "run_a2": 1.062,
 "run_per_char": {
-"TachibanaSherry": {
-"rel": 1.324,
-"lo": 0.877,
-"hi": 1.772
-},
 "HasumiLeia": {
 "rel": 1.044,
 "lo": 0.549,
-"hi": 1.54
+"hi": 1.54,
+"x": 1.103
 },
 "HikamiMeruru": {
 "rel": 1.109,
 "lo": 0.502,
-"hi": 1.717
+"hi": 1.717,
+"x": 1.024
 },
 "JogasakiNoah": {
 "rel": 1.054,
 "lo": 0.617,
-"hi": 1.49
+"hi": 1.49,
+"x": 1.068
 },
 "KurobeNanoka": {
 "rel": 0.779,
 "lo": 0.286,
-"hi": 1.272
+"hi": 1.272,
+"x": 0.741
 },
 "NatsumeAnan": {
 "rel": 1.017,
 "lo": 0.556,
-"hi": 1.478
+"hi": 1.478,
+"x": 0.958
 },
 "NikaidoHiro": {
 "rel": 1.074,
 "lo": 0.564,
-"hi": 1.585
+"hi": 1.585,
+"x": 0.999
 },
 "SaekiMiria": {
 "rel": 0.961,
 "lo": 0.426,
-"hi": 1.495
+"hi": 1.495,
+"x": 0.8
 },
 "SakurabaEma": {
 "rel": 1.0,
 "lo": 0.47,
-"hi": 1.53
+"hi": 1.53,
+"x": 1.055
 },
 "SawatariCoco": {
 "rel": 1.16,
 "lo": 0.541,
-"hi": 1.78
+"hi": 1.78,
+"x": 1.01
 },
 "ShitoAlisa": {
 "rel": 0.707,
 "lo": 0.153,
-"hi": 1.26
+"hi": 1.26,
+"x": 0.957
+},
+"TachibanaSherry": {
+"rel": 1.324,
+"lo": 0.877,
+"hi": 1.772,
+"x": 1.276
 },
 "TonoHanna": {
 "rel": 0.694,
 "lo": 0.113,
-"hi": 1.276
+"hi": 1.276,
+"x": 0.89
 }
 },
 "run_x": 0.99
 },
-"mod|Common|Prison": {
-"run_rel": 1.096,
-"run_lo": 0.94,
-"run_hi": 1.252,
-"run_d": -0.031,
-"run_se": 0.822,
-"run_dwin": -0.0055,
-"run_by": {
-"act1": {
-"n": 463,
-"d": -1.865,
-"se": null
-},
-"act2": {
-"n": 513,
-"d": 1.749,
-"se": null
-}
-},
-"run_n": 976,
-"run_chars": 10,
-"run_a1": 0.918,
-"run_a2": 1.268,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 0.943,
-"lo": 0.523,
-"hi": 1.364
-},
-"HasumiLeia": {
-"rel": 1.221,
-"lo": 0.784,
-"hi": 1.659
-},
-"HikamiMeruru": {
-"rel": 0.793,
-"lo": 0.347,
-"hi": 1.238
-},
-"JogasakiNoah": {
-"rel": 1.409,
-"lo": 1.035,
-"hi": 1.783
-},
-"KurobeNanoka": {
-"rel": 1.358,
-"lo": 0.955,
-"hi": 1.762
-},
-"NatsumeAnan": {
-"rel": 0.801,
-"lo": 0.219,
-"hi": 1.384
-},
-"NikaidoHiro": {
-"rel": 1.049,
-"lo": 0.45,
-"hi": 1.647
-},
-"SaekiMiria": {
-"rel": 1.261,
-"lo": 0.708,
-"hi": 1.815
-},
-"SakurabaEma": {
-"rel": 1.001,
-"lo": 0.544,
-"hi": 1.457
-},
-"SawatariCoco": {
-"rel": 1.121,
-"lo": 0.528,
-"hi": 1.713
-}
-},
-"run_x": 1.08
-},
-"mod|Common|Boulders": {
-"run_rel": 0.987,
-"run_lo": 0.836,
-"run_hi": 1.138,
-"run_d": -0.798,
-"run_se": 0.797,
-"run_dwin": -0.026,
+"mod|Common|WardenCommand": {
+"run_rel": 1.322,
+"run_lo": 1.156,
+"run_hi": 1.487,
+"run_d": 2.941,
+"run_se": 0.874,
+"run_dwin": 0.0432,
 "run_by": {
 "act1": {
 "n": 554,
-"d": -1.095,
-"se": null
-},
-"act2": {
-"n": 600,
-"d": -0.449,
-"se": null
-}
-},
-"run_n": 1154,
-"run_chars": 12,
-"run_a1": 0.959,
-"run_a2": 1.021,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.083,
-"lo": 0.629,
-"hi": 1.537
-},
-"HasumiLeia": {
-"rel": 0.847,
-"lo": 0.376,
-"hi": 1.318
-},
-"HikamiMeruru": {
-"rel": 1.071,
-"lo": 0.508,
-"hi": 1.635
-},
-"JogasakiNoah": {
-"rel": 1.1,
-"lo": 0.645,
-"hi": 1.556
-},
-"KurobeNanoka": {
-"rel": 0.682,
-"lo": 0.17,
-"hi": 1.195
-},
-"NatsumeAnan": {
-"rel": 0.983,
-"lo": 0.44,
-"hi": 1.526
-},
-"NikaidoHiro": {
-"rel": 0.917,
-"lo": 0.419,
-"hi": 1.416
-},
-"SaekiMiria": {
-"rel": 1.364,
-"lo": 0.832,
-"hi": 1.897
-},
-"SakurabaEma": {
-"rel": 0.894,
-"lo": 0.407,
-"hi": 1.381
-},
-"SawatariCoco": {
-"rel": 1.005,
-"lo": 0.475,
-"hi": 1.535
-},
-"ShitoAlisa": {
-"rel": 0.876,
-"lo": 0.233,
-"hi": 1.518
-},
-"TonoHanna": {
-"rel": 1.026,
-"lo": 0.465,
-"hi": 1.588
-}
-},
-"run_x": 0.971
-},
-"mod|Common|Electrocution": {
-"run_rel": 0.836,
-"run_lo": 0.682,
-"run_hi": 0.991,
-"run_d": -2.456,
-"run_se": 0.815,
-"run_dwin": -0.0364,
-"run_by": {
-"act1": {
-"n": 554,
-"d": -3.603,
+"d": 2.034,
 "se": null
 },
 "act2": {
 "n": 599,
-"d": -1.242,
+"d": 3.701,
 "se": null
 }
 },
 "run_n": 1153,
 "run_chars": 12,
-"run_a1": 0.725,
-"run_a2": 0.954,
+"run_a1": 1.234,
+"run_a2": 1.395,
 "run_per_char": {
-"TachibanaSherry": {
-"rel": 1.121,
-"lo": 0.685,
-"hi": 1.556
-},
 "HasumiLeia": {
-"rel": 0.589,
-"lo": 0.086,
-"hi": 1.092
+"rel": 1.368,
+"lo": 0.797,
+"hi": 1.94,
+"x": 1.484
 },
 "HikamiMeruru": {
-"rel": 0.599,
-"lo": 0.025,
-"hi": 1.173
+"rel": 1.434,
+"lo": 0.662,
+"hi": 2.206,
+"x": 1.419
 },
 "JogasakiNoah": {
-"rel": 0.653,
-"lo": 0.157,
-"hi": 1.149
+"rel": 1.601,
+"lo": 1.12,
+"hi": 2.082,
+"x": 1.886
 },
 "KurobeNanoka": {
-"rel": 1.237,
-"lo": 0.692,
-"hi": 1.781
+"rel": 1.556,
+"lo": 0.972,
+"hi": 2.14,
+"x": 1.633
 },
 "NatsumeAnan": {
-"rel": 1.048,
-"lo": 0.53,
-"hi": 1.566
+"rel": 1.815,
+"lo": 1.245,
+"hi": 2.384,
+"x": 1.879
 },
 "NikaidoHiro": {
-"rel": 0.853,
-"lo": 0.371,
-"hi": 1.335
+"rel": 1.037,
+"lo": 0.575,
+"hi": 1.499,
+"x": 1.036
 },
 "SaekiMiria": {
-"rel": 0.91,
-"lo": 0.362,
-"hi": 1.459
+"rel": 1.854,
+"lo": 1.326,
+"hi": 2.382,
+"x": 1.832
 },
 "SakurabaEma": {
-"rel": 0.84,
-"lo": 0.32,
-"hi": 1.36
+"rel": 0.877,
+"lo": 0.336,
+"hi": 1.417,
+"x": 0.917
 },
 "SawatariCoco": {
-"rel": 0.887,
-"lo": 0.321,
-"hi": 1.453
+"rel": 1.422,
+"lo": 0.805,
+"hi": 2.039,
+"x": 1.408
 },
 "ShitoAlisa": {
-"rel": 0.529,
-"lo": -0.03,
-"hi": 1.088
+"rel": 0.59,
+"lo": -0.013,
+"hi": 1.194,
+"x": 0.706
+},
+"TachibanaSherry": {
+"rel": 1.0,
+"lo": 0.523,
+"hi": 1.477,
+"x": 0.941
 },
 "TonoHanna": {
-"rel": 0.769,
-"lo": 0.122,
-"hi": 1.415
+"rel": 1.306,
+"lo": 0.692,
+"hi": 1.921,
+"x": 1.2
 }
 },
-"run_x": 0.806
+"run_x": 1.362
+},
+"mod|Common|Alibi": {
+"run_rel": 0.876,
+"run_lo": 0.706,
+"run_hi": 1.046,
+"run_d": -2.287,
+"run_se": 0.898,
+"run_dwin": -0.0331,
+"run_by": {
+"act1": {
+"n": 416,
+"d": -2.339,
+"se": null
+},
+"act2": {
+"n": 463,
+"d": -2.102,
+"se": null
+}
+},
+"run_n": 879,
+"run_chars": 9,
+"run_a1": 0.871,
+"run_a2": 0.894,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.057,
+"lo": 0.59,
+"hi": 1.524,
+"x": 0.969
+},
+"HikamiMeruru": {
+"rel": 0.891,
+"lo": 0.394,
+"hi": 1.388,
+"x": 1.015
+},
+"JogasakiNoah": {
+"rel": 0.848,
+"lo": 0.468,
+"hi": 1.227,
+"x": 0.683
+},
+"KurobeNanoka": {
+"rel": 1.07,
+"lo": 0.51,
+"hi": 1.631,
+"x": 0.919
+},
+"NatsumeAnan": {
+"rel": 0.704,
+"lo": 0.16,
+"hi": 1.248,
+"x": 0.757
+},
+"NikaidoHiro": {
+"rel": 0.874,
+"lo": 0.326,
+"hi": 1.423,
+"x": 0.865
+},
+"SaekiMiria": {
+"rel": 0.68,
+"lo": 0.113,
+"hi": 1.247,
+"x": 0.681
+},
+"SakurabaEma": {
+"rel": 0.975,
+"lo": 0.446,
+"hi": 1.504,
+"x": 0.978
+},
+"TachibanaSherry": {
+"rel": 0.785,
+"lo": 0.306,
+"hi": 1.264,
+"x": 0.617
+}
+},
+"run_x": 0.832
+},
+"mod|Common|Dissolve": {
+"run_rel": 1.195,
+"run_lo": 1.046,
+"run_hi": 1.344,
+"run_d": 1.631,
+"run_se": 0.785,
+"run_dwin": 0.0162,
+"run_by": {
+"act1": {
+"n": 554,
+"d": 2.833,
+"se": null
+},
+"act2": {
+"n": 600,
+"d": 0.687,
+"se": null
+}
+},
+"run_n": 1154,
+"run_chars": 12,
+"run_a1": 1.311,
+"run_a2": 1.104,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.04,
+"lo": 0.59,
+"hi": 1.49,
+"x": 1.106
+},
+"HikamiMeruru": {
+"rel": 0.969,
+"lo": 0.434,
+"hi": 1.504,
+"x": 0.937
+},
+"JogasakiNoah": {
+"rel": 1.136,
+"lo": 0.704,
+"hi": 1.569,
+"x": 1.204
+},
+"KurobeNanoka": {
+"rel": 1.231,
+"lo": 0.735,
+"hi": 1.728,
+"x": 1.272
+},
+"NatsumeAnan": {
+"rel": 1.21,
+"lo": 0.668,
+"hi": 1.751,
+"x": 1.304
+},
+"NikaidoHiro": {
+"rel": 1.646,
+"lo": 1.029,
+"hi": 2.263,
+"x": 1.63
+},
+"SaekiMiria": {
+"rel": 1.053,
+"lo": 0.472,
+"hi": 1.635,
+"x": 1.109
+},
+"SakurabaEma": {
+"rel": 1.477,
+"lo": 0.974,
+"hi": 1.981,
+"x": 1.57
+},
+"SawatariCoco": {
+"rel": 1.101,
+"lo": 0.515,
+"hi": 1.686,
+"x": 1.132
+},
+"ShitoAlisa": {
+"rel": 1.624,
+"lo": 1.186,
+"hi": 2.063,
+"x": 1.461
+},
+"TachibanaSherry": {
+"rel": 1.102,
+"lo": 0.653,
+"hi": 1.551,
+"x": 1.061
+},
+"TonoHanna": {
+"rel": 0.75,
+"lo": 0.23,
+"hi": 1.27,
+"x": 0.684
+}
+},
+"run_x": 1.206
+},
+"mod|Common|Gallows": {
+"run_rel": 0.848,
+"run_lo": 0.697,
+"run_hi": 1.0,
+"run_d": -1.951,
+"run_se": 0.8,
+"run_dwin": -0.0279,
+"run_by": {
+"act1": {
+"n": 554,
+"d": -2.493,
+"se": null
+},
+"act2": {
+"n": 600,
+"d": -1.355,
+"se": null
+}
+},
+"run_n": 1154,
+"run_chars": 12,
+"run_a1": 0.796,
+"run_a2": 0.906,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 0.58,
+"lo": 0.05,
+"hi": 1.109,
+"x": 0.576
+},
+"HikamiMeruru": {
+"rel": 1.189,
+"lo": 0.594,
+"hi": 1.783,
+"x": 1.164
+},
+"JogasakiNoah": {
+"rel": 1.0,
+"lo": 0.53,
+"hi": 1.471,
+"x": 1.004
+},
+"KurobeNanoka": {
+"rel": 0.94,
+"lo": 0.377,
+"hi": 1.503,
+"x": 0.948
+},
+"NatsumeAnan": {
+"rel": 1.142,
+"lo": 0.684,
+"hi": 1.6,
+"x": 1.24
+},
+"NikaidoHiro": {
+"rel": 0.581,
+"lo": 0.167,
+"hi": 0.995,
+"x": 0.593
+},
+"SaekiMiria": {
+"rel": 0.899,
+"lo": 0.34,
+"hi": 1.458,
+"x": 0.97
+},
+"SakurabaEma": {
+"rel": 0.601,
+"lo": 0.146,
+"hi": 1.057,
+"x": 0.617
+},
+"SawatariCoco": {
+"rel": 0.526,
+"lo": -0.124,
+"hi": 1.177,
+"x": 0.64
+},
+"ShitoAlisa": {
+"rel": 1.178,
+"lo": 0.649,
+"hi": 1.706,
+"x": 1.135
+},
+"TachibanaSherry": {
+"rel": 0.461,
+"lo": -0.045,
+"hi": 0.966,
+"x": 0.306
+},
+"TonoHanna": {
+"rel": 1.084,
+"lo": 0.55,
+"hi": 1.617,
+"x": 0.993
+}
+},
+"run_x": 0.849
 },
 "mod|Common|HouseKeeping": {
 "run_rel": 0.821,
@@ -21280,488 +20002,62 @@
 "run_a1": 0.697,
 "run_a2": 0.98,
 "run_per_char": {
-"TachibanaSherry": {
-"rel": 0.801,
-"lo": 0.298,
-"hi": 1.303
-},
 "HasumiLeia": {
 "rel": 0.785,
 "lo": 0.293,
-"hi": 1.277
+"hi": 1.277,
+"x": 0.804
 },
 "HikamiMeruru": {
 "rel": 0.803,
 "lo": 0.187,
-"hi": 1.419
+"hi": 1.419,
+"x": 0.707
 },
 "JogasakiNoah": {
 "rel": 1.17,
 "lo": 0.768,
-"hi": 1.573
+"hi": 1.573,
+"x": 1.239
 },
 "KurobeNanoka": {
 "rel": 0.838,
 "lo": 0.252,
-"hi": 1.424
+"hi": 1.424,
+"x": 0.806
 },
 "NatsumeAnan": {
 "rel": 0.903,
 "lo": 0.45,
-"hi": 1.356
+"hi": 1.356,
+"x": 0.85
 },
 "NikaidoHiro": {
 "rel": 0.656,
 "lo": 0.151,
-"hi": 1.16
+"hi": 1.16,
+"x": 0.591
 },
 "SaekiMiria": {
 "rel": 0.685,
 "lo": 0.102,
-"hi": 1.267
+"hi": 1.267,
+"x": 0.551
 },
 "SakurabaEma": {
 "rel": 0.745,
 "lo": 0.281,
-"hi": 1.21
+"hi": 1.21,
+"x": 0.778
+},
+"TachibanaSherry": {
+"rel": 0.801,
+"lo": 0.298,
+"hi": 1.303,
+"x": 0.659
 }
 },
 "run_x": 0.776
-},
-"mod|Common|SimpleSpear": {
-"run_rel": 2.212,
-"run_lo": 2.054,
-"run_hi": 2.371,
-"run_d": 11.804,
-"run_se": 0.834,
-"run_dwin": 0.1331,
-"run_by": {
-"act1": {
-"n": 554,
-"d": 14.905,
-"se": null
-},
-"act2": {
-"n": 600,
-"d": 8.688,
-"se": null
-}
-},
-"run_n": 1154,
-"run_chars": 12,
-"run_a1": 2.512,
-"run_a2": 1.911,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.951,
-"lo": 1.483,
-"hi": 2.419
-},
-"HasumiLeia": {
-"rel": 1.967,
-"lo": 1.523,
-"hi": 2.41
-},
-"HikamiMeruru": {
-"rel": 2.368,
-"lo": 1.738,
-"hi": 2.998
-},
-"JogasakiNoah": {
-"rel": 1.629,
-"lo": 1.238,
-"hi": 2.019
-},
-"KurobeNanoka": {
-"rel": 1.603,
-"lo": 1.144,
-"hi": 2.063
-},
-"NatsumeAnan": {
-"rel": 2.235,
-"lo": 1.705,
-"hi": 2.766
-},
-"NikaidoHiro": {
-"rel": 2.783,
-"lo": 2.104,
-"hi": 3.461
-},
-"SaekiMiria": {
-"rel": 2.284,
-"lo": 1.713,
-"hi": 2.856
-},
-"SakurabaEma": {
-"rel": 2.368,
-"lo": 1.895,
-"hi": 2.841
-},
-"SawatariCoco": {
-"rel": 2.336,
-"lo": 1.695,
-"hi": 2.978
-},
-"ShitoAlisa": {
-"rel": 2.624,
-"lo": 2.092,
-"hi": 3.155
-},
-"TonoHanna": {
-"rel": 2.401,
-"lo": 1.736,
-"hi": 3.066
-}
-},
-"run_x": 2.183
-},
-"mod|Common|WitchLanguageMastery": {
-"run_rel": 1.54,
-"run_lo": 1.386,
-"run_hi": 1.694,
-"run_d": 5.192,
-"run_se": 0.812,
-"run_dwin": 0.0609,
-"run_by": {
-"act1": {
-"n": 554,
-"d": 5.382,
-"se": null
-},
-"act2": {
-"n": 600,
-"d": 5.074,
-"se": null
-}
-},
-"run_n": 1154,
-"run_chars": 12,
-"run_a1": 1.558,
-"run_a2": 1.528,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.339,
-"lo": 0.871,
-"hi": 1.807
-},
-"HasumiLeia": {
-"rel": 1.723,
-"lo": 1.203,
-"hi": 2.243
-},
-"HikamiMeruru": {
-"rel": 1.73,
-"lo": 1.137,
-"hi": 2.323
-},
-"JogasakiNoah": {
-"rel": 1.374,
-"lo": 0.971,
-"hi": 1.777
-},
-"KurobeNanoka": {
-"rel": 1.725,
-"lo": 1.273,
-"hi": 2.178
-},
-"NatsumeAnan": {
-"rel": 1.181,
-"lo": 0.57,
-"hi": 1.793
-},
-"NikaidoHiro": {
-"rel": 1.202,
-"lo": 0.705,
-"hi": 1.699
-},
-"SaekiMiria": {
-"rel": 1.923,
-"lo": 1.395,
-"hi": 2.45
-},
-"SakurabaEma": {
-"rel": 1.266,
-"lo": 0.742,
-"hi": 1.791
-},
-"SawatariCoco": {
-"rel": 2.227,
-"lo": 1.636,
-"hi": 2.818
-},
-"ShitoAlisa": {
-"rel": 1.273,
-"lo": 0.758,
-"hi": 1.787
-},
-"TonoHanna": {
-"rel": 1.513,
-"lo": 0.869,
-"hi": 2.157
-}
-},
-"run_x": 1.561
-},
-"mod|Common|Bullseye": {
-"run_rel": 1.105,
-"run_lo": 0.954,
-"run_hi": 1.256,
-"run_d": 0.416,
-"run_se": 0.797,
-"run_dwin": -0.0042,
-"run_by": {
-"act1": {
-"n": 554,
-"d": 0.163,
-"se": null
-},
-"act2": {
-"n": 599,
-"d": 0.969,
-"se": null
-}
-},
-"run_n": 1153,
-"run_chars": 12,
-"run_a1": 1.081,
-"run_a2": 1.158,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.202,
-"lo": 0.719,
-"hi": 1.684
-},
-"HasumiLeia": {
-"rel": 1.218,
-"lo": 0.725,
-"hi": 1.711
-},
-"HikamiMeruru": {
-"rel": 1.227,
-"lo": 0.625,
-"hi": 1.83
-},
-"JogasakiNoah": {
-"rel": 1.284,
-"lo": 0.894,
-"hi": 1.674
-},
-"KurobeNanoka": {
-"rel": 1.078,
-"lo": 0.597,
-"hi": 1.558
-},
-"NatsumeAnan": {
-"rel": 1.104,
-"lo": 0.576,
-"hi": 1.633
-},
-"NikaidoHiro": {
-"rel": 1.367,
-"lo": 0.888,
-"hi": 1.845
-},
-"SaekiMiria": {
-"rel": 0.947,
-"lo": 0.375,
-"hi": 1.52
-},
-"SakurabaEma": {
-"rel": 0.753,
-"lo": 0.277,
-"hi": 1.23
-},
-"SawatariCoco": {
-"rel": 0.926,
-"lo": 0.4,
-"hi": 1.451
-},
-"ShitoAlisa": {
-"rel": 1.083,
-"lo": 0.494,
-"hi": 1.671
-},
-"TonoHanna": {
-"rel": 1.071,
-"lo": 0.452,
-"hi": 1.691
-}
-},
-"run_x": 1.103
-},
-"mod|Common|DeathPendulum": {
-"run_rel": 0.99,
-"run_lo": 0.835,
-"run_hi": 1.144,
-"run_d": -0.871,
-"run_se": 0.816,
-"run_dwin": -0.0159,
-"run_by": {
-"act1": {
-"n": 554,
-"d": -0.497,
-"se": null
-},
-"act2": {
-"n": 600,
-"d": -1.03,
-"se": null
-}
-},
-"run_n": 1154,
-"run_chars": 12,
-"run_a1": 1.026,
-"run_a2": 0.974,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 1.136,
-"lo": 0.718,
-"hi": 1.553
-},
-"HasumiLeia": {
-"rel": 1.013,
-"lo": 0.499,
-"hi": 1.527
-},
-"HikamiMeruru": {
-"rel": 0.75,
-"lo": 0.108,
-"hi": 1.391
-},
-"JogasakiNoah": {
-"rel": 1.032,
-"lo": 0.61,
-"hi": 1.455
-},
-"KurobeNanoka": {
-"rel": 0.919,
-"lo": 0.353,
-"hi": 1.485
-},
-"NatsumeAnan": {
-"rel": 0.994,
-"lo": 0.485,
-"hi": 1.502
-},
-"NikaidoHiro": {
-"rel": 1.147,
-"lo": 0.637,
-"hi": 1.657
-},
-"SaekiMiria": {
-"rel": 0.771,
-"lo": 0.271,
-"hi": 1.271
-},
-"SakurabaEma": {
-"rel": 0.991,
-"lo": 0.44,
-"hi": 1.541
-},
-"SawatariCoco": {
-"rel": 0.885,
-"lo": 0.306,
-"hi": 1.464
-},
-"ShitoAlisa": {
-"rel": 1.06,
-"lo": 0.457,
-"hi": 1.664
-},
-"TonoHanna": {
-"rel": 1.177,
-"lo": 0.607,
-"hi": 1.747
-}
-},
-"run_x": 0.965
-},
-"mod|Common|ForgeSpear": {
-"run_rel": 0.614,
-"run_lo": 0.462,
-"run_hi": 0.767,
-"run_d": -4.367,
-"run_se": 0.804,
-"run_dwin": -0.049,
-"run_by": {
-"act1": {
-"n": 554,
-"d": -6.169,
-"se": null
-},
-"act2": {
-"n": 600,
-"d": -2.678,
-"se": null
-}
-},
-"run_n": 1154,
-"run_chars": 12,
-"run_a1": 0.44,
-"run_a2": 0.778,
-"run_per_char": {
-"TachibanaSherry": {
-"rel": 0.924,
-"lo": 0.471,
-"hi": 1.377
-},
-"HasumiLeia": {
-"rel": 0.618,
-"lo": 0.153,
-"hi": 1.084
-},
-"HikamiMeruru": {
-"rel": 0.814,
-"lo": 0.212,
-"hi": 1.417
-},
-"JogasakiNoah": {
-"rel": 0.953,
-"lo": 0.523,
-"hi": 1.383
-},
-"KurobeNanoka": {
-"rel": 0.654,
-"lo": 0.133,
-"hi": 1.176
-},
-"NatsumeAnan": {
-"rel": 0.082,
-"lo": -0.454,
-"hi": 0.619
-},
-"NikaidoHiro": {
-"rel": 0.911,
-"lo": 0.358,
-"hi": 1.465
-},
-"SaekiMiria": {
-"rel": 0.511,
-"lo": -0.063,
-"hi": 1.085
-},
-"SakurabaEma": {
-"rel": 0.79,
-"lo": 0.292,
-"hi": 1.288
-},
-"SawatariCoco": {
-"rel": 0.684,
-"lo": 0.116,
-"hi": 1.252
-},
-"ShitoAlisa": {
-"rel": 0.258,
-"lo": -0.305,
-"hi": 0.821
-},
-"TonoHanna": {
-"rel": 0.174,
-"lo": -0.368,
-"hi": 0.717
-}
-},
-"run_x": 0.649
 },
 "mod|Common|Prepare": {
 "run_rel": 0.715,
@@ -21790,50 +20086,740 @@
 "HasumiLeia": {
 "rel": 0.562,
 "lo": 0.098,
-"hi": 1.027
+"hi": 1.027,
+"x": 0.548
 },
 "HikamiMeruru": {
 "rel": 0.948,
 "lo": 0.467,
-"hi": 1.43
+"hi": 1.43,
+"x": 0.857
 },
 "JogasakiNoah": {
 "rel": 0.921,
 "lo": 0.473,
-"hi": 1.369
+"hi": 1.369,
+"x": 0.874
 },
 "KurobeNanoka": {
 "rel": 0.425,
 "lo": -0.158,
-"hi": 1.007
+"hi": 1.007,
+"x": 0.347
 },
 "NatsumeAnan": {
 "rel": 0.562,
 "lo": 0.062,
-"hi": 1.063
+"hi": 1.063,
+"x": 0.526
 },
 "NikaidoHiro": {
 "rel": 0.789,
 "lo": 0.164,
-"hi": 1.415
+"hi": 1.415,
+"x": 0.722
 },
 "SaekiMiria": {
 "rel": 0.675,
 "lo": 0.128,
-"hi": 1.222
+"hi": 1.222,
+"x": 0.542
 },
 "SakurabaEma": {
 "rel": 0.56,
 "lo": 0.074,
-"hi": 1.047
+"hi": 1.047,
+"x": 0.577
 },
 "SawatariCoco": {
 "rel": 0.995,
 "lo": 0.45,
-"hi": 1.54
+"hi": 1.54,
+"x": 0.868
 }
 },
 "run_x": 0.651
+},
+"mod|Common|SimpleSpear": {
+"run_rel": 2.212,
+"run_lo": 2.054,
+"run_hi": 2.371,
+"run_d": 11.804,
+"run_se": 0.834,
+"run_dwin": 0.1331,
+"run_by": {
+"act1": {
+"n": 554,
+"d": 14.905,
+"se": null
+},
+"act2": {
+"n": 600,
+"d": 8.688,
+"se": null
+}
+},
+"run_n": 1154,
+"run_chars": 12,
+"run_a1": 2.512,
+"run_a2": 1.911,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.967,
+"lo": 1.523,
+"hi": 2.41,
+"x": 2.078
+},
+"HikamiMeruru": {
+"rel": 2.368,
+"lo": 1.738,
+"hi": 2.998,
+"x": 2.4
+},
+"JogasakiNoah": {
+"rel": 1.629,
+"lo": 1.238,
+"hi": 2.019,
+"x": 1.886
+},
+"KurobeNanoka": {
+"rel": 1.603,
+"lo": 1.144,
+"hi": 2.063,
+"x": 1.619
+},
+"NatsumeAnan": {
+"rel": 2.235,
+"lo": 1.705,
+"hi": 2.766,
+"x": 2.175
+},
+"NikaidoHiro": {
+"rel": 2.783,
+"lo": 2.104,
+"hi": 3.461,
+"x": 2.705
+},
+"SaekiMiria": {
+"rel": 2.284,
+"lo": 1.713,
+"hi": 2.856,
+"x": 2.145
+},
+"SakurabaEma": {
+"rel": 2.368,
+"lo": 1.895,
+"hi": 2.841,
+"x": 2.497
+},
+"SawatariCoco": {
+"rel": 2.336,
+"lo": 1.695,
+"hi": 2.978,
+"x": 2.129
+},
+"ShitoAlisa": {
+"rel": 2.624,
+"lo": 2.092,
+"hi": 3.155,
+"x": 2.193
+},
+"TachibanaSherry": {
+"rel": 1.951,
+"lo": 1.483,
+"hi": 2.419,
+"x": 2.061
+},
+"TonoHanna": {
+"rel": 2.401,
+"lo": 1.736,
+"hi": 3.066,
+"x": 2.308
+}
+},
+"run_x": 2.183
+},
+"mod|Common|WitchLanguageMastery": {
+"run_rel": 1.54,
+"run_lo": 1.386,
+"run_hi": 1.694,
+"run_d": 5.192,
+"run_se": 0.812,
+"run_dwin": 0.0609,
+"run_by": {
+"act1": {
+"n": 554,
+"d": 5.382,
+"se": null
+},
+"act2": {
+"n": 600,
+"d": 5.074,
+"se": null
+}
+},
+"run_n": 1154,
+"run_chars": 12,
+"run_a1": 1.558,
+"run_a2": 1.528,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.723,
+"lo": 1.203,
+"hi": 2.243,
+"x": 1.892
+},
+"HikamiMeruru": {
+"rel": 1.73,
+"lo": 1.137,
+"hi": 2.323,
+"x": 1.725
+},
+"JogasakiNoah": {
+"rel": 1.374,
+"lo": 0.971,
+"hi": 1.777,
+"x": 1.552
+},
+"KurobeNanoka": {
+"rel": 1.725,
+"lo": 1.273,
+"hi": 2.178,
+"x": 1.82
+},
+"NatsumeAnan": {
+"rel": 1.181,
+"lo": 0.57,
+"hi": 1.793,
+"x": 1.278
+},
+"NikaidoHiro": {
+"rel": 1.202,
+"lo": 0.705,
+"hi": 1.699,
+"x": 1.197
+},
+"SaekiMiria": {
+"rel": 1.923,
+"lo": 1.395,
+"hi": 2.45,
+"x": 1.895
+},
+"SakurabaEma": {
+"rel": 1.266,
+"lo": 0.742,
+"hi": 1.791,
+"x": 1.341
+},
+"SawatariCoco": {
+"rel": 2.227,
+"lo": 1.636,
+"hi": 2.818,
+"x": 2.098
+},
+"ShitoAlisa": {
+"rel": 1.273,
+"lo": 0.758,
+"hi": 1.787,
+"x": 1.204
+},
+"TachibanaSherry": {
+"rel": 1.339,
+"lo": 0.871,
+"hi": 1.807,
+"x": 1.34
+},
+"TonoHanna": {
+"rel": 1.513,
+"lo": 0.869,
+"hi": 2.157,
+"x": 1.392
+}
+},
+"run_x": 1.561
+},
+"mod|Common|ConcentratedFire": {
+"run_rel": 1.026,
+"run_lo": 0.876,
+"run_hi": 1.175,
+"run_d": -0.118,
+"run_se": 0.788,
+"run_dwin": -0.0017,
+"run_by": {
+"act1": {
+"n": 554,
+"d": -0.677,
+"se": null
+},
+"act2": {
+"n": 600,
+"d": 0.683,
+"se": null
+}
+},
+"run_n": 1154,
+"run_chars": 12,
+"run_a1": 0.972,
+"run_a2": 1.103,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 0.82,
+"lo": 0.343,
+"hi": 1.297,
+"x": 0.852
+},
+"HikamiMeruru": {
+"rel": 0.975,
+"lo": 0.458,
+"hi": 1.491,
+"x": 0.942
+},
+"JogasakiNoah": {
+"rel": 1.0,
+"lo": 0.595,
+"hi": 1.405,
+"x": 1.004
+},
+"KurobeNanoka": {
+"rel": 1.113,
+"lo": 0.611,
+"hi": 1.615,
+"x": 1.141
+},
+"NatsumeAnan": {
+"rel": 0.688,
+"lo": 0.21,
+"hi": 1.166,
+"x": 0.809
+},
+"NikaidoHiro": {
+"rel": 1.0,
+"lo": 0.533,
+"hi": 1.467,
+"x": 1.001
+},
+"SaekiMiria": {
+"rel": 1.0,
+"lo": 0.44,
+"hi": 1.56,
+"x": 1.061
+},
+"SakurabaEma": {
+"rel": 1.37,
+"lo": 0.832,
+"hi": 1.907,
+"x": 1.453
+},
+"SawatariCoco": {
+"rel": 1.166,
+"lo": 0.556,
+"hi": 1.776,
+"x": 1.189
+},
+"ShitoAlisa": {
+"rel": 0.88,
+"lo": 0.327,
+"hi": 1.434,
+"x": 0.918
+},
+"TachibanaSherry": {
+"rel": 1.524,
+"lo": 1.046,
+"hi": 2.001,
+"x": 1.558
+},
+"TonoHanna": {
+"rel": 0.773,
+"lo": 0.182,
+"hi": 1.365,
+"x": 0.705
+}
+},
+"run_x": 1.053
+},
+"mod|Common|Electrocution": {
+"run_rel": 0.836,
+"run_lo": 0.682,
+"run_hi": 0.991,
+"run_d": -2.456,
+"run_se": 0.815,
+"run_dwin": -0.0364,
+"run_by": {
+"act1": {
+"n": 554,
+"d": -3.603,
+"se": null
+},
+"act2": {
+"n": 599,
+"d": -1.242,
+"se": null
+}
+},
+"run_n": 1153,
+"run_chars": 12,
+"run_a1": 0.725,
+"run_a2": 0.954,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 0.589,
+"lo": 0.086,
+"hi": 1.092,
+"x": 0.43
+},
+"HikamiMeruru": {
+"rel": 0.599,
+"lo": 0.025,
+"hi": 1.173,
+"x": 0.713
+},
+"JogasakiNoah": {
+"rel": 0.653,
+"lo": 0.157,
+"hi": 1.149,
+"x": 0.398
+},
+"KurobeNanoka": {
+"rel": 1.237,
+"lo": 0.692,
+"hi": 1.781,
+"x": 1.103
+},
+"NatsumeAnan": {
+"rel": 1.048,
+"lo": 0.53,
+"hi": 1.566,
+"x": 1.085
+},
+"NikaidoHiro": {
+"rel": 0.853,
+"lo": 0.371,
+"hi": 1.335,
+"x": 0.844
+},
+"SaekiMiria": {
+"rel": 0.91,
+"lo": 0.362,
+"hi": 1.459,
+"x": 0.89
+},
+"SakurabaEma": {
+"rel": 0.84,
+"lo": 0.32,
+"hi": 1.36,
+"x": 0.831
+},
+"SawatariCoco": {
+"rel": 0.887,
+"lo": 0.321,
+"hi": 1.453,
+"x": 0.883
+},
+"ShitoAlisa": {
+"rel": 0.529,
+"lo": -0.03,
+"hi": 1.088,
+"x": 0.643
+},
+"TachibanaSherry": {
+"rel": 1.121,
+"lo": 0.685,
+"hi": 1.556,
+"x": 1.013
+},
+"TonoHanna": {
+"rel": 0.769,
+"lo": 0.122,
+"hi": 1.415,
+"x": 0.845
+}
+},
+"run_x": 0.806
+},
+"mod|Common|OpeningStatement": {
+"run_rel": 1.236,
+"run_lo": 1.09,
+"run_hi": 1.382,
+"run_d": 1.673,
+"run_se": 0.77,
+"run_dwin": 0.0262,
+"run_by": {
+"act1": {
+"n": 554,
+"d": 2.596,
+"se": null
+},
+"act2": {
+"n": 600,
+"d": 0.977,
+"se": null
+}
+},
+"run_n": 1154,
+"run_chars": 12,
+"run_a1": 1.325,
+"run_a2": 1.169,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.216,
+"lo": 0.743,
+"hi": 1.69,
+"x": 1.152
+},
+"HikamiMeruru": {
+"rel": 0.817,
+"lo": 0.419,
+"hi": 1.215,
+"x": 0.939
+},
+"JogasakiNoah": {
+"rel": 1.227,
+"lo": 0.803,
+"hi": 1.651,
+"x": 1.239
+},
+"KurobeNanoka": {
+"rel": 1.202,
+"lo": 0.696,
+"hi": 1.708,
+"x": 1.065
+},
+"NatsumeAnan": {
+"rel": 1.089,
+"lo": 0.593,
+"hi": 1.585,
+"x": 1.123
+},
+"NikaidoHiro": {
+"rel": 1.515,
+"lo": 0.971,
+"hi": 2.059,
+"x": 1.489
+},
+"SaekiMiria": {
+"rel": 1.541,
+"lo": 1.025,
+"hi": 2.056,
+"x": 1.459
+},
+"SakurabaEma": {
+"rel": 1.153,
+"lo": 0.671,
+"hi": 1.636,
+"x": 1.172
+},
+"SawatariCoco": {
+"rel": 1.181,
+"lo": 0.652,
+"hi": 1.71,
+"x": 1.135
+},
+"ShitoAlisa": {
+"rel": 1.781,
+"lo": 1.27,
+"hi": 2.293,
+"x": 1.558
+},
+"TachibanaSherry": {
+"rel": 1.183,
+"lo": 0.685,
+"hi": 1.681,
+"x": 1.086
+},
+"TonoHanna": {
+"rel": 0.923,
+"lo": 0.274,
+"hi": 1.573,
+"x": 0.989
+}
+},
+"run_x": 1.2
+},
+"mod|Common|RawTellOwk": {
+"run_rel": 1.401,
+"run_lo": 1.248,
+"run_hi": 1.554,
+"run_d": 3.382,
+"run_se": 0.807,
+"run_dwin": 0.0336,
+"run_by": {
+"act1": {
+"n": 554,
+"d": 3.956,
+"se": null
+},
+"act2": {
+"n": 599,
+"d": 3.047,
+"se": null
+}
+},
+"run_n": 1153,
+"run_chars": 12,
+"run_a1": 1.457,
+"run_a2": 1.369,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.714,
+"lo": 1.19,
+"hi": 2.239,
+"x": 1.725
+},
+"HikamiMeruru": {
+"rel": 1.502,
+"lo": 0.9,
+"hi": 2.104,
+"x": 1.648
+},
+"JogasakiNoah": {
+"rel": 1.064,
+"lo": 0.651,
+"hi": 1.478,
+"x": 1.0
+},
+"KurobeNanoka": {
+"rel": 1.96,
+"lo": 1.456,
+"hi": 2.463,
+"x": 1.907
+},
+"NatsumeAnan": {
+"rel": 1.257,
+"lo": 0.663,
+"hi": 1.851,
+"x": 1.283
+},
+"NikaidoHiro": {
+"rel": 1.311,
+"lo": 0.769,
+"hi": 1.853,
+"x": 1.29
+},
+"SaekiMiria": {
+"rel": 1.494,
+"lo": 1.044,
+"hi": 1.943,
+"x": 1.416
+},
+"SakurabaEma": {
+"rel": 1.003,
+"lo": 0.504,
+"hi": 1.503,
+"x": 1.009
+},
+"SawatariCoco": {
+"rel": 1.693,
+"lo": 1.092,
+"hi": 2.294,
+"x": 1.574
+},
+"ShitoAlisa": {
+"rel": 0.959,
+"lo": 0.389,
+"hi": 1.528,
+"x": 0.956
+},
+"TachibanaSherry": {
+"rel": 1.51,
+"lo": 1.074,
+"hi": 1.945,
+"x": 1.471
+},
+"TonoHanna": {
+"rel": 1.348,
+"lo": 0.766,
+"hi": 1.93,
+"x": 1.383
+}
+},
+"run_x": 1.389
+},
+"mod|Common|SleepingPill": {
+"run_rel": 1.184,
+"run_lo": 1.033,
+"run_hi": 1.335,
+"run_d": 1.204,
+"run_se": 0.797,
+"run_dwin": 0.0142,
+"run_by": {
+"act1": {
+"n": 460,
+"d": 0.785,
+"se": null
+},
+"act2": {
+"n": 495,
+"d": 1.86,
+"se": null
+}
+},
+"run_n": 955,
+"run_chars": 10,
+"run_a1": 1.143,
+"run_a2": 1.248,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.034,
+"lo": 0.614,
+"hi": 1.454,
+"x": 1.091
+},
+"HikamiMeruru": {
+"rel": 1.323,
+"lo": 0.823,
+"hi": 1.822,
+"x": 1.245
+},
+"JogasakiNoah": {
+"rel": 1.007,
+"lo": 0.542,
+"hi": 1.472,
+"x": 1.0
+},
+"KurobeNanoka": {
+"rel": 1.059,
+"lo": 0.5,
+"hi": 1.618,
+"x": 1.052
+},
+"NatsumeAnan": {
+"rel": 1.456,
+"lo": 0.978,
+"hi": 1.935,
+"x": 1.375
+},
+"NikaidoHiro": {
+"rel": 1.332,
+"lo": 0.828,
+"hi": 1.837,
+"x": 1.25
+},
+"SaekiMiria": {
+"rel": 1.017,
+"lo": 0.558,
+"hi": 1.475,
+"x": 0.851
+},
+"SakurabaEma": {
+"rel": 1.425,
+"lo": 0.936,
+"hi": 1.914,
+"x": 1.517
+},
+"TachibanaSherry": {
+"rel": 1.367,
+"lo": 0.939,
+"hi": 1.795,
+"x": 1.326
+},
+"TonoHanna": {
+"rel": 0.82,
+"lo": 0.358,
+"hi": 1.281,
+"x": 1.007
+}
+},
+"run_x": 1.171
 },
 "mod|Common|WorldVanquisher": {
 "run_rel": 1.003,
@@ -21862,1152 +20848,1407 @@
 "HasumiLeia": {
 "rel": 1.18,
 "lo": 0.735,
-"hi": 1.625
+"hi": 1.625,
+"x": 1.267
 },
 "HikamiMeruru": {
 "rel": 1.0,
 "lo": 0.605,
-"hi": 1.395
+"hi": 1.395,
+"x": 0.969
 },
 "JogasakiNoah": {
 "rel": 0.664,
 "lo": 0.271,
-"hi": 1.058
+"hi": 1.058,
+"x": 0.512
 },
 "KurobeNanoka": {
 "rel": 0.782,
 "lo": 0.233,
-"hi": 1.331
+"hi": 1.331,
+"x": 0.773
 },
 "NatsumeAnan": {
 "rel": 0.858,
 "lo": 0.371,
-"hi": 1.345
+"hi": 1.345,
+"x": 0.97
 },
 "NikaidoHiro": {
 "rel": 1.45,
 "lo": 0.92,
-"hi": 1.981
+"hi": 1.981,
+"x": 1.439
 },
 "SaekiMiria": {
 "rel": 1.025,
 "lo": 0.442,
-"hi": 1.607
+"hi": 1.607,
+"x": 1.083
 },
 "SakurabaEma": {
 "rel": 1.129,
 "lo": 0.595,
-"hi": 1.664
+"hi": 1.664,
+"x": 1.192
 },
 "TonoHanna": {
 "rel": 0.939,
 "lo": 0.438,
-"hi": 1.439
+"hi": 1.439,
+"x": 0.859
 }
 },
 "run_x": 1.007
+},
+"mod|Common|Boulders": {
+"run_rel": 0.987,
+"run_lo": 0.836,
+"run_hi": 1.138,
+"run_d": -0.798,
+"run_se": 0.797,
+"run_dwin": -0.026,
+"run_by": {
+"act1": {
+"n": 554,
+"d": -1.095,
+"se": null
+},
+"act2": {
+"n": 600,
+"d": -0.449,
+"se": null
+}
+},
+"run_n": 1154,
+"run_chars": 12,
+"run_a1": 0.959,
+"run_a2": 1.021,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 0.847,
+"lo": 0.376,
+"hi": 1.318,
+"x": 0.876
+},
+"HikamiMeruru": {
+"rel": 1.071,
+"lo": 0.508,
+"hi": 1.635,
+"x": 0.985
+},
+"JogasakiNoah": {
+"rel": 1.1,
+"lo": 0.645,
+"hi": 1.556,
+"x": 1.137
+},
+"KurobeNanoka": {
+"rel": 0.682,
+"lo": 0.17,
+"hi": 1.195,
+"x": 0.633
+},
+"NatsumeAnan": {
+"rel": 0.983,
+"lo": 0.44,
+"hi": 1.526,
+"x": 0.926
+},
+"NikaidoHiro": {
+"rel": 0.917,
+"lo": 0.419,
+"hi": 1.416,
+"x": 0.846
+},
+"SaekiMiria": {
+"rel": 1.364,
+"lo": 0.832,
+"hi": 1.897,
+"x": 1.165
+},
+"SakurabaEma": {
+"rel": 0.894,
+"lo": 0.407,
+"hi": 1.381,
+"x": 0.94
+},
+"SawatariCoco": {
+"rel": 1.005,
+"lo": 0.475,
+"hi": 1.535,
+"x": 0.877
+},
+"ShitoAlisa": {
+"rel": 0.876,
+"lo": 0.233,
+"hi": 1.518,
+"x": 1.081
+},
+"TachibanaSherry": {
+"rel": 1.083,
+"lo": 0.629,
+"hi": 1.537,
+"x": 0.992
+},
+"TonoHanna": {
+"rel": 1.026,
+"lo": 0.465,
+"hi": 1.588,
+"x": 1.198
+}
+},
+"run_x": 0.971
+},
+"mod|Common|Immolation": {
+"run_rel": 1.625,
+"run_lo": 1.476,
+"run_hi": 1.775,
+"run_d": 6.077,
+"run_se": 0.789,
+"run_dwin": 0.0569,
+"run_by": {
+"act1": {
+"n": 554,
+"d": 8.086,
+"se": null
+},
+"act2": {
+"n": 600,
+"d": 4.151,
+"se": null
+}
+},
+"run_n": 1154,
+"run_chars": 12,
+"run_a1": 1.82,
+"run_a2": 1.439,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.632,
+"lo": 1.201,
+"hi": 2.062,
+"x": 1.787
+},
+"HikamiMeruru": {
+"rel": 2.089,
+"lo": 1.391,
+"hi": 2.786,
+"x": 2.096
+},
+"JogasakiNoah": {
+"rel": 1.042,
+"lo": 0.612,
+"hi": 1.472,
+"x": 1.066
+},
+"KurobeNanoka": {
+"rel": 1.606,
+"lo": 1.15,
+"hi": 2.061,
+"x": 1.688
+},
+"NatsumeAnan": {
+"rel": 1.862,
+"lo": 1.372,
+"hi": 2.351,
+"x": 1.924
+},
+"NikaidoHiro": {
+"rel": 1.358,
+"lo": 0.853,
+"hi": 1.862,
+"x": 1.349
+},
+"SaekiMiria": {
+"rel": 1.587,
+"lo": 1.005,
+"hi": 2.169,
+"x": 1.591
+},
+"SakurabaEma": {
+"rel": 1.642,
+"lo": 1.163,
+"hi": 2.122,
+"x": 1.75
+},
+"SawatariCoco": {
+"rel": 1.816,
+"lo": 1.24,
+"hi": 2.392,
+"x": 1.745
+},
+"ShitoAlisa": {
+"rel": 2.133,
+"lo": 1.582,
+"hi": 2.684,
+"x": 1.833
+},
+"TachibanaSherry": {
+"rel": 1.26,
+"lo": 0.835,
+"hi": 1.684,
+"x": 1.247
+},
+"TonoHanna": {
+"rel": 1.477,
+"lo": 0.947,
+"hi": 2.007,
+"x": 1.359
+}
+},
+"run_x": 1.62
+},
+"mod|Common|Prison": {
+"run_rel": 1.096,
+"run_lo": 0.94,
+"run_hi": 1.252,
+"run_d": -0.031,
+"run_se": 0.822,
+"run_dwin": -0.0055,
+"run_by": {
+"act1": {
+"n": 463,
+"d": -1.865,
+"se": null
+},
+"act2": {
+"n": 513,
+"d": 1.749,
+"se": null
+}
+},
+"run_n": 976,
+"run_chars": 10,
+"run_a1": 0.918,
+"run_a2": 1.268,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.221,
+"lo": 0.784,
+"hi": 1.659,
+"x": 1.158
+},
+"HikamiMeruru": {
+"rel": 0.793,
+"lo": 0.347,
+"hi": 1.238,
+"x": 0.914
+},
+"JogasakiNoah": {
+"rel": 1.409,
+"lo": 1.035,
+"hi": 1.783,
+"x": 1.505
+},
+"KurobeNanoka": {
+"rel": 1.358,
+"lo": 0.955,
+"hi": 1.762,
+"x": 1.239
+},
+"NatsumeAnan": {
+"rel": 0.801,
+"lo": 0.219,
+"hi": 1.384,
+"x": 0.85
+},
+"NikaidoHiro": {
+"rel": 1.049,
+"lo": 0.45,
+"hi": 1.647,
+"x": 1.035
+},
+"SaekiMiria": {
+"rel": 1.261,
+"lo": 0.708,
+"hi": 1.815,
+"x": 1.206
+},
+"SakurabaEma": {
+"rel": 1.001,
+"lo": 0.544,
+"hi": 1.457,
+"x": 1.006
+},
+"SawatariCoco": {
+"rel": 1.121,
+"lo": 0.528,
+"hi": 1.713,
+"x": 1.083
+},
+"TachibanaSherry": {
+"rel": 0.943,
+"lo": 0.523,
+"hi": 1.364,
+"x": 0.804
+}
+},
+"run_x": 1.08
+},
+"mod|Common|YukiBackflip": {
+"run_rel": 1.09,
+"run_lo": 0.945,
+"run_hi": 1.235,
+"run_d": 0.259,
+"run_se": 0.762,
+"run_dwin": 0.0026,
+"run_by": {
+"act1": {
+"n": 554,
+"d": 0.316,
+"se": null
+},
+"act2": {
+"n": 600,
+"d": 0.124,
+"se": null
+}
+},
+"run_n": 1154,
+"run_chars": 12,
+"run_a1": 1.095,
+"run_a2": 1.077,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.05,
+"lo": 0.522,
+"hi": 1.578,
+"x": 1.109
+},
+"HikamiMeruru": {
+"rel": 1.015,
+"lo": 0.568,
+"hi": 1.462,
+"x": 0.926
+},
+"JogasakiNoah": {
+"rel": 0.86,
+"lo": 0.399,
+"hi": 1.321,
+"x": 0.784
+},
+"KurobeNanoka": {
+"rel": 1.176,
+"lo": 0.661,
+"hi": 1.69,
+"x": 1.181
+},
+"NatsumeAnan": {
+"rel": 1.21,
+"lo": 0.714,
+"hi": 1.706,
+"x": 1.141
+},
+"NikaidoHiro": {
+"rel": 0.902,
+"lo": 0.389,
+"hi": 1.415,
+"x": 0.831
+},
+"SaekiMiria": {
+"rel": 1.565,
+"lo": 1.03,
+"hi": 2.099,
+"x": 1.346
+},
+"SakurabaEma": {
+"rel": 1.063,
+"lo": 0.542,
+"hi": 1.583,
+"x": 1.123
+},
+"SawatariCoco": {
+"rel": 0.92,
+"lo": 0.388,
+"hi": 1.452,
+"x": 0.804
+},
+"ShitoAlisa": {
+"rel": 1.016,
+"lo": 0.547,
+"hi": 1.485,
+"x": 1.184
+},
+"TachibanaSherry": {
+"rel": 1.0,
+"lo": 0.581,
+"hi": 1.419,
+"x": 0.894
+},
+"TonoHanna": {
+"rel": 1.303,
+"lo": 0.747,
+"hi": 1.858,
+"x": 1.455
+}
+},
+"run_x": 1.065
+},
+"mod|Common|Bullseye": {
+"run_rel": 1.105,
+"run_lo": 0.954,
+"run_hi": 1.256,
+"run_d": 0.416,
+"run_se": 0.797,
+"run_dwin": -0.0042,
+"run_by": {
+"act1": {
+"n": 554,
+"d": 0.163,
+"se": null
+},
+"act2": {
+"n": 599,
+"d": 0.969,
+"se": null
+}
+},
+"run_n": 1153,
+"run_chars": 12,
+"run_a1": 1.081,
+"run_a2": 1.158,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.218,
+"lo": 0.725,
+"hi": 1.711,
+"x": 1.302
+},
+"HikamiMeruru": {
+"rel": 1.227,
+"lo": 0.625,
+"hi": 1.83,
+"x": 1.146
+},
+"JogasakiNoah": {
+"rel": 1.284,
+"lo": 0.894,
+"hi": 1.674,
+"x": 1.406
+},
+"KurobeNanoka": {
+"rel": 1.078,
+"lo": 0.597,
+"hi": 1.558,
+"x": 1.072
+},
+"NatsumeAnan": {
+"rel": 1.104,
+"lo": 0.576,
+"hi": 1.633,
+"x": 1.041
+},
+"NikaidoHiro": {
+"rel": 1.367,
+"lo": 0.888,
+"hi": 1.845,
+"x": 1.284
+},
+"SaekiMiria": {
+"rel": 0.947,
+"lo": 0.375,
+"hi": 1.52,
+"x": 0.788
+},
+"SakurabaEma": {
+"rel": 0.753,
+"lo": 0.277,
+"hi": 1.23,
+"x": 0.787
+},
+"SawatariCoco": {
+"rel": 0.926,
+"lo": 0.4,
+"hi": 1.451,
+"x": 0.809
+},
+"ShitoAlisa": {
+"rel": 1.083,
+"lo": 0.494,
+"hi": 1.671,
+"x": 1.232
+},
+"TachibanaSherry": {
+"rel": 1.202,
+"lo": 0.719,
+"hi": 1.684,
+"x": 1.131
+},
+"TonoHanna": {
+"rel": 1.071,
+"lo": 0.452,
+"hi": 1.691,
+"x": 1.24
+}
+},
+"run_x": 1.103
+},
+"mod|Common|ForgeSpear": {
+"run_rel": 0.614,
+"run_lo": 0.462,
+"run_hi": 0.767,
+"run_d": -4.367,
+"run_se": 0.804,
+"run_dwin": -0.049,
+"run_by": {
+"act1": {
+"n": 554,
+"d": -6.169,
+"se": null
+},
+"act2": {
+"n": 600,
+"d": -2.678,
+"se": null
+}
+},
+"run_n": 1154,
+"run_chars": 12,
+"run_a1": 0.44,
+"run_a2": 0.778,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 0.618,
+"lo": 0.153,
+"hi": 1.084,
+"x": 0.621
+},
+"HikamiMeruru": {
+"rel": 0.814,
+"lo": 0.212,
+"hi": 1.417,
+"x": 0.777
+},
+"JogasakiNoah": {
+"rel": 0.953,
+"lo": 0.523,
+"hi": 1.383,
+"x": 0.935
+},
+"KurobeNanoka": {
+"rel": 0.654,
+"lo": 0.133,
+"hi": 1.176,
+"x": 0.631
+},
+"NatsumeAnan": {
+"rel": 0.082,
+"lo": -0.454,
+"hi": 0.619,
+"x": 0.233
+},
+"NikaidoHiro": {
+"rel": 0.911,
+"lo": 0.358,
+"hi": 1.465,
+"x": 0.915
+},
+"SaekiMiria": {
+"rel": 0.511,
+"lo": -0.063,
+"hi": 1.085,
+"x": 0.619
+},
+"SakurabaEma": {
+"rel": 0.79,
+"lo": 0.292,
+"hi": 1.288,
+"x": 0.823
+},
+"SawatariCoco": {
+"rel": 0.684,
+"lo": 0.116,
+"hi": 1.252,
+"x": 0.775
+},
+"ShitoAlisa": {
+"rel": 0.258,
+"lo": -0.305,
+"hi": 0.821,
+"x": 0.463
+},
+"TachibanaSherry": {
+"rel": 0.924,
+"lo": 0.471,
+"hi": 1.377,
+"x": 0.852
+},
+"TonoHanna": {
+"rel": 0.174,
+"lo": -0.368,
+"hi": 0.717,
+"x": 0.149
+}
+},
+"run_x": 0.649
+},
+"mod|Common|IronMaiden": {
+"run_rel": 1.167,
+"run_lo": 1.019,
+"run_hi": 1.315,
+"run_d": 0.965,
+"run_se": 0.78,
+"run_dwin": 0.0134,
+"run_by": {
+"act1": {
+"n": 554,
+"d": -0.144,
+"se": null
+},
+"act2": {
+"n": 599,
+"d": 2.155,
+"se": null
+}
+},
+"run_n": 1153,
+"run_chars": 12,
+"run_a1": 1.06,
+"run_a2": 1.282,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.112,
+"lo": 0.68,
+"hi": 1.543,
+"x": 1.031
+},
+"HikamiMeruru": {
+"rel": 1.0,
+"lo": 0.443,
+"hi": 1.557,
+"x": 1.128
+},
+"JogasakiNoah": {
+"rel": 1.422,
+"lo": 1.056,
+"hi": 1.789,
+"x": 1.525
+},
+"KurobeNanoka": {
+"rel": 1.236,
+"lo": 0.705,
+"hi": 1.768,
+"x": 1.103
+},
+"NatsumeAnan": {
+"rel": 1.678,
+"lo": 1.118,
+"hi": 2.237,
+"x": 1.683
+},
+"NikaidoHiro": {
+"rel": 1.227,
+"lo": 0.685,
+"hi": 1.769,
+"x": 1.208
+},
+"SaekiMiria": {
+"rel": 1.066,
+"lo": 0.467,
+"hi": 1.665,
+"x": 1.03
+},
+"SakurabaEma": {
+"rel": 1.0,
+"lo": 0.503,
+"hi": 1.497,
+"x": 1.005
+},
+"SawatariCoco": {
+"rel": 1.059,
+"lo": 0.55,
+"hi": 1.567,
+"x": 1.03
+},
+"ShitoAlisa": {
+"rel": 1.151,
+"lo": 0.653,
+"hi": 1.649,
+"x": 1.097
+},
+"TachibanaSherry": {
+"rel": 0.96,
+"lo": 0.511,
+"hi": 1.409,
+"x": 0.824
+},
+"TonoHanna": {
+"rel": 1.097,
+"lo": 0.535,
+"hi": 1.659,
+"x": 1.15
+}
+},
+"run_x": 1.151
+},
+"mod|Common|PicnicTime": {
+"run_rel": 0.863,
+"run_lo": 0.711,
+"run_hi": 1.015,
+"run_d": -2.138,
+"run_se": 0.803,
+"run_dwin": -0.0313,
+"run_by": {
+"act1": {
+"n": 507,
+"d": -1.888,
+"se": null
+},
+"act2": {
+"n": 545,
+"d": -2.142,
+"se": null
+}
+},
+"run_n": 1052,
+"run_chars": 11,
+"run_a1": 0.887,
+"run_a2": 0.862,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.112,
+"lo": 0.649,
+"hi": 1.575,
+"x": 1.032
+},
+"HikamiMeruru": {
+"rel": 1.051,
+"lo": 0.545,
+"hi": 1.557,
+"x": 1.18
+},
+"JogasakiNoah": {
+"rel": 0.654,
+"lo": 0.224,
+"hi": 1.084,
+"x": 0.398
+},
+"KurobeNanoka": {
+"rel": 0.838,
+"lo": 0.298,
+"hi": 1.379,
+"x": 0.661
+},
+"NatsumeAnan": {
+"rel": 0.726,
+"lo": 0.272,
+"hi": 1.181,
+"x": 0.779
+},
+"NikaidoHiro": {
+"rel": 0.981,
+"lo": 0.545,
+"hi": 1.417,
+"x": 0.969
+},
+"SaekiMiria": {
+"rel": 0.877,
+"lo": 0.215,
+"hi": 1.539,
+"x": 0.859
+},
+"SakurabaEma": {
+"rel": 0.706,
+"lo": 0.252,
+"hi": 1.161,
+"x": 0.686
+},
+"SawatariCoco": {
+"rel": 0.648,
+"lo": 0.106,
+"hi": 1.19,
+"x": 0.678
+},
+"TachibanaSherry": {
+"rel": 1.129,
+"lo": 0.641,
+"hi": 1.617,
+"x": 1.022
+},
+"TonoHanna": {
+"rel": 0.77,
+"lo": 0.238,
+"hi": 1.301,
+"x": 0.846
+}
+},
+"run_x": 0.828
+},
+"mod|Common|DeathPendulum": {
+"run_rel": 0.99,
+"run_lo": 0.835,
+"run_hi": 1.144,
+"run_d": -0.871,
+"run_se": 0.816,
+"run_dwin": -0.0159,
+"run_by": {
+"act1": {
+"n": 554,
+"d": -0.497,
+"se": null
+},
+"act2": {
+"n": 600,
+"d": -1.03,
+"se": null
+}
+},
+"run_n": 1154,
+"run_chars": 12,
+"run_a1": 1.026,
+"run_a2": 0.974,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.013,
+"lo": 0.499,
+"hi": 1.527,
+"x": 0.918
+},
+"HikamiMeruru": {
+"rel": 0.75,
+"lo": 0.108,
+"hi": 1.391,
+"x": 0.869
+},
+"JogasakiNoah": {
+"rel": 1.032,
+"lo": 0.61,
+"hi": 1.455,
+"x": 0.953
+},
+"KurobeNanoka": {
+"rel": 0.919,
+"lo": 0.353,
+"hi": 1.485,
+"x": 0.751
+},
+"NatsumeAnan": {
+"rel": 0.994,
+"lo": 0.485,
+"hi": 1.502,
+"x": 1.033
+},
+"NikaidoHiro": {
+"rel": 1.147,
+"lo": 0.637,
+"hi": 1.657,
+"x": 1.13
+},
+"SaekiMiria": {
+"rel": 0.771,
+"lo": 0.271,
+"hi": 1.271,
+"x": 0.764
+},
+"SakurabaEma": {
+"rel": 0.991,
+"lo": 0.44,
+"hi": 1.541,
+"x": 0.995
+},
+"SawatariCoco": {
+"rel": 0.885,
+"lo": 0.306,
+"hi": 1.464,
+"x": 0.882
+},
+"ShitoAlisa": {
+"rel": 1.06,
+"lo": 0.457,
+"hi": 1.664,
+"x": 1.031
+},
+"TachibanaSherry": {
+"rel": 1.136,
+"lo": 0.718,
+"hi": 1.553,
+"x": 1.031
+},
+"TonoHanna": {
+"rel": 1.177,
+"lo": 0.607,
+"hi": 1.747,
+"x": 1.224
+}
+},
+"run_x": 0.965
+},
+"mod|Common|FortuneTelling": {
+"run_rel": 0.846,
+"run_lo": 0.675,
+"run_hi": 1.017,
+"run_d": -2.599,
+"run_se": 0.902,
+"run_dwin": -0.0369,
+"run_by": {
+"act1": {
+"n": 416,
+"d": -4.591,
+"se": null
+},
+"act2": {
+"n": 463,
+"d": -0.68,
+"se": null
+}
+},
+"run_n": 879,
+"run_chars": 9,
+"run_a1": 0.653,
+"run_a2": 1.031,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 0.997,
+"lo": 0.525,
+"hi": 1.468,
+"x": 0.899
+},
+"HikamiMeruru": {
+"rel": 1.101,
+"lo": 0.513,
+"hi": 1.688,
+"x": 1.232
+},
+"JogasakiNoah": {
+"rel": 0.783,
+"lo": 0.308,
+"hi": 1.258,
+"x": 0.588
+},
+"KurobeNanoka": {
+"rel": 0.74,
+"lo": 0.224,
+"hi": 1.256,
+"x": 0.552
+},
+"NatsumeAnan": {
+"rel": 0.676,
+"lo": 0.135,
+"hi": 1.218,
+"x": 0.731
+},
+"NikaidoHiro": {
+"rel": 0.706,
+"lo": 0.183,
+"hi": 1.228,
+"x": 0.701
+},
+"SaekiMiria": {
+"rel": 0.766,
+"lo": 0.28,
+"hi": 1.253,
+"x": 0.759
+},
+"SakurabaEma": {
+"rel": 1.17,
+"lo": 0.641,
+"hi": 1.698,
+"x": 1.19
+},
+"TachibanaSherry": {
+"rel": 0.674,
+"lo": 0.195,
+"hi": 1.152,
+"x": 0.486
+}
+},
+"run_x": 0.793
+},
+"mod|Common|Guillotine": {
+"run_rel": 0.799,
+"run_lo": 0.646,
+"run_hi": 0.952,
+"run_d": -2.746,
+"run_se": 0.807,
+"run_dwin": -0.046,
+"run_by": {
+"act1": {
+"n": 554,
+"d": -3.412,
+"se": null
+},
+"act2": {
+"n": 599,
+"d": -2.029,
+"se": null
+}
+},
+"run_n": 1153,
+"run_chars": 12,
+"run_a1": 0.735,
+"run_a2": 0.868,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 0.799,
+"lo": 0.318,
+"hi": 1.279,
+"x": 0.82
+},
+"HikamiMeruru": {
+"rel": 0.985,
+"lo": 0.385,
+"hi": 1.584,
+"x": 0.895
+},
+"JogasakiNoah": {
+"rel": 1.003,
+"lo": 0.552,
+"hi": 1.453,
+"x": 0.993
+},
+"KurobeNanoka": {
+"rel": 0.816,
+"lo": 0.295,
+"hi": 1.337,
+"x": 0.782
+},
+"NatsumeAnan": {
+"rel": 1.131,
+"lo": 0.563,
+"hi": 1.699,
+"x": 1.066
+},
+"NikaidoHiro": {
+"rel": 0.643,
+"lo": 0.159,
+"hi": 1.127,
+"x": 0.579
+},
+"SaekiMiria": {
+"rel": 0.844,
+"lo": 0.281,
+"hi": 1.408,
+"x": 0.695
+},
+"SakurabaEma": {
+"rel": 0.689,
+"lo": 0.243,
+"hi": 1.135,
+"x": 0.717
+},
+"SawatariCoco": {
+"rel": 0.973,
+"lo": 0.376,
+"hi": 1.571,
+"x": 0.85
+},
+"ShitoAlisa": {
+"rel": 0.329,
+"lo": -0.254,
+"hi": 0.911,
+"x": 0.681
+},
+"TachibanaSherry": {
+"rel": 0.945,
+"lo": 0.442,
+"hi": 1.447,
+"x": 0.829
+},
+"TonoHanna": {
+"rel": 0.432,
+"lo": -0.107,
+"hi": 0.971,
+"x": 0.646
+}
+},
+"run_x": 0.796
+},
+"mod|Common|PiercingDeathSpear": {
+"run_rel": 1.14,
+"run_lo": 0.993,
+"run_hi": 1.288,
+"run_d": 0.688,
+"run_se": 0.779,
+"run_dwin": -0.002,
+"run_by": {
+"act1": {
+"n": 554,
+"d": 1.069,
+"se": null
+},
+"act2": {
+"n": 600,
+"d": 0.259,
+"se": null
+}
+},
+"run_n": 1154,
+"run_chars": 12,
+"run_a1": 1.177,
+"run_a2": 1.099,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 1.001,
+"lo": 0.566,
+"hi": 1.435,
+"x": 0.904
+},
+"HikamiMeruru": {
+"rel": 1.026,
+"lo": 0.572,
+"hi": 1.48,
+"x": 1.155
+},
+"JogasakiNoah": {
+"rel": 1.014,
+"lo": 0.56,
+"hi": 1.467,
+"x": 0.926
+},
+"KurobeNanoka": {
+"rel": 1.229,
+"lo": 0.678,
+"hi": 1.78,
+"x": 1.095
+},
+"NatsumeAnan": {
+"rel": 1.195,
+"lo": 0.709,
+"hi": 1.682,
+"x": 1.224
+},
+"NikaidoHiro": {
+"rel": 1.019,
+"lo": 0.516,
+"hi": 1.523,
+"x": 1.006
+},
+"SaekiMiria": {
+"rel": 1.239,
+"lo": 0.677,
+"hi": 1.801,
+"x": 1.186
+},
+"SakurabaEma": {
+"rel": 1.062,
+"lo": 0.571,
+"hi": 1.554,
+"x": 1.073
+},
+"SawatariCoco": {
+"rel": 1.361,
+"lo": 0.79,
+"hi": 1.932,
+"x": 1.289
+},
+"ShitoAlisa": {
+"rel": 0.976,
+"lo": 0.44,
+"hi": 1.513,
+"x": 0.969
+},
+"TachibanaSherry": {
+"rel": 1.117,
+"lo": 0.685,
+"hi": 1.549,
+"x": 1.008
+},
+"TonoHanna": {
+"rel": 1.446,
+"lo": 0.822,
+"hi": 2.071,
+"x": 1.474
+}
+},
+"run_x": 1.109
+},
+"mod|Common|Suicide": {
+"run_rel": 0.76,
+"run_lo": 0.617,
+"run_hi": 0.903,
+"run_d": -3.148,
+"run_se": 0.753,
+"run_dwin": -0.0449,
+"run_by": {
+"act1": {
+"n": 554,
+"d": -4.484,
+"se": null
+},
+"act2": {
+"n": 600,
+"d": -1.654,
+"se": null
+}
+},
+"run_n": 1154,
+"run_chars": 12,
+"run_a1": 0.631,
+"run_a2": 0.905,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 0.64,
+"lo": 0.215,
+"hi": 1.064,
+"x": 0.637
+},
+"HikamiMeruru": {
+"rel": 0.72,
+"lo": 0.228,
+"hi": 1.211,
+"x": 0.62
+},
+"JogasakiNoah": {
+"rel": 0.603,
+"lo": 0.169,
+"hi": 1.037,
+"x": 0.408
+},
+"KurobeNanoka": {
+"rel": 0.906,
+"lo": 0.388,
+"hi": 1.423,
+"x": 0.881
+},
+"NatsumeAnan": {
+"rel": 0.664,
+"lo": 0.205,
+"hi": 1.123,
+"x": 0.623
+},
+"NikaidoHiro": {
+"rel": 1.0,
+"lo": 0.477,
+"hi": 1.523,
+"x": 0.927
+},
+"SaekiMiria": {
+"rel": 0.935,
+"lo": 0.429,
+"hi": 1.442,
+"x": 0.777
+},
+"SakurabaEma": {
+"rel": 0.754,
+"lo": 0.236,
+"hi": 1.271,
+"x": 0.787
+},
+"SawatariCoco": {
+"rel": 0.831,
+"lo": 0.217,
+"hi": 1.444,
+"x": 0.727
+},
+"ShitoAlisa": {
+"rel": 0.624,
+"lo": 0.214,
+"hi": 1.034,
+"x": 0.897
+},
+"TachibanaSherry": {
+"rel": 0.859,
+"lo": 0.393,
+"hi": 1.325,
+"x": 0.728
+},
+"TonoHanna": {
+"rel": 0.586,
+"lo": 0.05,
+"hi": 1.122,
+"x": 0.789
+}
+},
+"run_x": 0.733
+},
+"mod|Common|Wall": {
+"run_rel": 0.83,
+"run_lo": 0.681,
+"run_hi": 0.979,
+"run_d": -2.797,
+"run_se": 0.787,
+"run_dwin": -0.0477,
+"run_by": {
+"act1": {
+"n": 510,
+"d": -4.304,
+"se": null
+},
+"act2": {
+"n": 568,
+"d": -1.454,
+"se": null
+}
+},
+"run_n": 1078,
+"run_chars": 11,
+"run_a1": 0.684,
+"run_a2": 0.96,
+"run_per_char": {
+"HasumiLeia": {
+"rel": 0.999,
+"lo": 0.554,
+"hi": 1.444,
+"x": 0.902
+},
+"HikamiMeruru": {
+"rel": 0.481,
+"lo": -0.064,
+"hi": 1.026,
+"x": 0.591
+},
+"JogasakiNoah": {
+"rel": 0.986,
+"lo": 0.578,
+"hi": 1.394,
+"x": 0.886
+},
+"KurobeNanoka": {
+"rel": 0.967,
+"lo": 0.471,
+"hi": 1.463,
+"x": 0.804
+},
+"NatsumeAnan": {
+"rel": 0.746,
+"lo": 0.208,
+"hi": 1.284,
+"x": 0.797
+},
+"NikaidoHiro": {
+"rel": 0.941,
+"lo": 0.46,
+"hi": 1.421,
+"x": 0.93
+},
+"SaekiMiria": {
+"rel": 1.079,
+"lo": 0.556,
+"hi": 1.601,
+"x": 1.041
+},
+"SakurabaEma": {
+"rel": 0.875,
+"lo": 0.398,
+"hi": 1.353,
+"x": 0.87
+},
+"SawatariCoco": {
+"rel": 0.826,
+"lo": 0.286,
+"hi": 1.366,
+"x": 0.83
+},
+"ShitoAlisa": {
+"rel": 0.624,
+"lo": 0.121,
+"hi": 1.128,
+"x": 0.712
+},
+"TachibanaSherry": {
+"rel": 0.605,
+"lo": 0.131,
+"hi": 1.078,
+"x": 0.405
+}
+},
+"run_x": 0.797
 }
 },
 "raw": {
 "cards": {
-"TachibanaSherry|Achuba": [
--1.2313272727272726,
-2.489328247631322,
--0.02727272727272727,
-{
-"act1": {
-"n": 47,
-"d": -2.546,
-"se": 4.542
-},
-"act2": {
-"n": 63,
-"d": -0.251,
-"se": 2.75
-}
-},
-110
-],
-"TachibanaSherry|BurnTheHouseDown": [
--0.39783636363636365,
-2.329469774028267,
--0.00909090909090909,
-{
-"act1": {
-"n": 47,
-"d": -2.418,
-"se": 3.893
-},
-"act2": {
-"n": 63,
-"d": 1.109,
-"se": 2.86
-}
-},
-110
-],
-"TachibanaSherry|DirtyEhe": [
--6.83160909090909,
-2.6603120791205126,
--0.09090909090909091,
-{
-"act1": {
-"n": 47,
-"d": -10.452,
-"se": 4.832
-},
-"act2": {
-"n": 63,
-"d": -4.13,
-"se": 2.92
-}
-},
-110
-],
-"TachibanaSherry|FortuneTelling": [
--4.2465,
-2.5201922927861773,
--0.07272727272727272,
-{
-"act1": {
-"n": 47,
-"d": -8.162,
-"se": 4.833
-},
-"act2": {
-"n": 63,
-"d": -1.325,
-"se": 2.5
-}
-},
-110
-],
-"TachibanaSherry|Guillotine": [
--1.2396818181818183,
-2.648383953651787,
--0.01818181818181818,
-{
-"act1": {
-"n": 47,
-"d": -0.711,
-"se": 4.544
-},
-"act2": {
-"n": 63,
-"d": -1.634,
-"se": 3.177
-}
-},
-110
-],
-"TachibanaSherry|Ignite": [
-1.4463454545454544,
-2.494821129285358,
-0.02727272727272727,
-{
-"act1": {
-"n": 47,
-"d": 2.793,
-"se": 4.712
-},
-"act2": {
-"n": 63,
-"d": 0.442,
-"se": 2.603
-}
-},
-110
-],
-"TachibanaSherry|OpeningStatement": [
-1.0191545454545456,
-2.6242537475392798,
-0.0,
-{
-"act1": {
-"n": 47,
-"d": 2.386,
-"se": 4.897
-},
-"act2": {
-"n": 63,
-"d": -0.0,
-"se": 2.797
-}
-},
-110
-],
-"TachibanaSherry|RawTellOwk": [
-4.392472727272727,
-2.296311949320477,
-0.08181818181818182,
-{
-"act1": {
-"n": 47,
-"d": 6.843,
-"se": 3.971
-},
-"act2": {
-"n": 63,
-"d": 2.564,
-"se": 2.708
-}
-},
-110
-],
-"TachibanaSherry|SleepingPill": [
-3.120563636363637,
-2.255959108636002,
-0.05454545454545454,
-{
-"act1": {
-"n": 47,
-"d": 1.172,
-"se": 4.266
-},
-"act2": {
-"n": 63,
-"d": 4.574,
-"se": 2.338
-}
-},
-110
-],
-"TachibanaSherry|UnsteadyLegs": [
--0.21807272727272753,
-2.5358556833918358,
--0.00909090909090909,
-{
-"act1": {
-"n": 47,
-"d": -0.935,
-"se": 4.846
-},
-"act2": {
-"n": 63,
-"d": 0.317,
-"se": 2.594
-}
-},
-110
-],
-"TachibanaSherry|YukiBackflip": [
--0.6690999999999995,
-2.2098524842909626,
--0.00909090909090909,
-{
-"act1": {
-"n": 47,
-"d": -1.813,
-"se": 3.944
-},
-"act2": {
-"n": 63,
-"d": 0.185,
-"se": 2.52
-}
-},
-110
-],
-"TachibanaSherry|Alibi": [
--3.0985363636363634,
-2.5253111459645567,
--0.05454545454545454,
-{
-"act1": {
-"n": 47,
-"d": -5.867,
-"se": 4.792
-},
-"act2": {
-"n": 63,
-"d": -1.033,
-"se": 2.589
-}
-},
-110
-],
-"TachibanaSherry|ConcentratedFire": [
-5.158763636363637,
-2.5177078557741894,
-0.1,
-{
-"act1": {
-"n": 47,
-"d": 6.548,
-"se": 4.67
-},
-"act2": {
-"n": 63,
-"d": 4.123,
-"se": 2.71
-}
-},
-110
-],
-"TachibanaSherry|Dissolve": [
-0.8024727272727279,
-2.3688322861594644,
-0.00909090909090909,
-{
-"act1": {
-"n": 47,
-"d": -0.772,
-"se": 4.401
-},
-"act2": {
-"n": 63,
-"d": 1.977,
-"se": 2.54
-}
-},
-110
-],
-"TachibanaSherry|FryFryFry": [
--1.5117363636363637,
-2.331452709161985,
--0.00909090909090909,
-{
-"act1": {
-"n": 47,
-"d": -1.698,
-"se": 3.799
-},
-"act2": {
-"n": 63,
-"d": -1.373,
-"se": 2.949
-}
-},
-110
-],
-"TachibanaSherry|HangingKill": [
-2.4495181818181817,
-2.2715541401497923,
-0.045454545454545456,
-{
-"act1": {
-"n": 47,
-"d": 0.168,
-"se": 4.15
-},
-"act2": {
-"n": 63,
-"d": 4.152,
-"se": 2.489
-}
-},
-110
-],
-"TachibanaSherry|Immolation": [
-2.4326545454545454,
-2.238983325645033,
-0.03636363636363636,
-{
-"act1": {
-"n": 47,
-"d": 3.852,
-"se": 4.005
-},
-"act2": {
-"n": 63,
-"d": 1.374,
-"se": 2.543
-}
-},
-110
-],
-"TachibanaSherry|PicnicTime": [
-0.4601727272727275,
-2.5734202061538745,
-0.02727272727272727,
-{
-"act1": {
-"n": 47,
-"d": -0.431,
-"se": 4.838
-},
-"act2": {
-"n": 63,
-"d": 1.125,
-"se": 2.712
-}
-},
-110
-],
-"TachibanaSherry|RokuBraveFace": [
--2.186790909090909,
-2.230482815485111,
--0.05454545454545454,
-{
-"act1": {
-"n": 47,
-"d": -2.201,
-"se": 3.935
-},
-"act2": {
-"n": 63,
-"d": -2.177,
-"se": 2.589
-}
-},
-110
-],
-"TachibanaSherry|Suicide": [
--2.1263272727272726,
-2.4579936613460847,
--0.06363636363636363,
-{
-"act1": {
-"n": 47,
-"d": -4.11,
-"se": 4.57
-},
-"act2": {
-"n": 63,
-"d": -0.646,
-"se": 2.627
-}
-},
-110
-],
-"TachibanaSherry|Wall": [
--4.959299999999999,
-2.4949460752402977,
--0.07272727272727272,
-{
-"act1": {
-"n": 47,
-"d": -8.341,
-"se": 4.903
-},
-"act2": {
-"n": 63,
-"d": -2.436,
-"se": 2.358
-}
-},
-110
-],
-"TachibanaSherry|BerserkerSoul": [
--11.084463636363635,
-2.688466099827399,
--0.17272727272727273,
-{
-"act1": {
-"n": 47,
-"d": -15.379,
-"se": 5.131
-},
-"act2": {
-"n": 63,
-"d": -7.881,
-"se": 2.688
-}
-},
-110
-],
-"TachibanaSherry|Cotton": [
--0.006790909090908186,
-2.35555569439012,
-0.00909090909090909,
-{
-"act1": {
-"n": 47,
-"d": -0.59,
-"se": 4.033
-},
-"act2": {
-"n": 63,
-"d": 0.429,
-"se": 2.833
-}
-},
-110
-],
-"TachibanaSherry|DontRush": [
-1.0539909090909092,
-2.4000309829629063,
-0.03636363636363636,
-{
-"act1": {
-"n": 47,
-"d": -1.48,
-"se": 4.29
-},
-"act2": {
-"n": 63,
-"d": 2.944,
-"se": 2.713
-}
-},
-110
-],
-"TachibanaSherry|FutureOfPotions": [
--8.014918181818182,
-3.061182297125655,
--0.05454545454545454,
-{
-"act1": {
-"n": 47,
-"d": -15.902,
-"se": 5.367
-},
-"act2": {
-"n": 63,
-"d": -2.131,
-"se": 3.393
-}
-},
-110
-],
-"TachibanaSherry|HorsebackRiding": [
--1.7626090909090903,
-2.4888640742313033,
--0.03636363636363636,
-{
-"act1": {
-"n": 47,
-"d": -3.94,
-"se": 5.198
-},
-"act2": {
-"n": 63,
-"d": -0.138,
-"se": 1.989
-}
-},
-110
-],
-"TachibanaSherry|IronMaiden": [
--1.2841909090909087,
-2.367316891716037,
--0.02727272727272727,
-{
-"act1": {
-"n": 47,
-"d": -2.477,
-"se": 4.331
-},
-"act2": {
-"n": 63,
-"d": -0.394,
-"se": 2.606
-}
-},
-110
-],
-"TachibanaSherry|PiercingDeathSpear": [
-0.3364545454545458,
-2.27889041510178,
-0.01818181818181818,
-{
-"act1": {
-"n": 47,
-"d": -0.868,
-"se": 4.123
-},
-"act2": {
-"n": 63,
-"d": 1.235,
-"se": 2.55
-}
-},
-110
-],
-"TachibanaSherry|SanFindsClue": [
--0.9859272727272729,
-2.3360139926299635,
--0.02727272727272727,
-{
-"act1": {
-"n": 47,
-"d": 1.939,
-"se": 4.119
-},
-"act2": {
-"n": 63,
-"d": -3.168,
-"se": 2.68
-}
-},
-110
-],
-"TachibanaSherry|SuperPunch": [
-3.9152727272727272,
-2.3060488966873858,
-0.08181818181818182,
-{
-"act1": {
-"n": 47,
-"d": 4.073,
-"se": 4.125
-},
-"act2": {
-"n": 63,
-"d": 3.797,
-"se": 2.628
-}
-},
-110
-],
-"TachibanaSherry|WardenCommand": [
--0.25173636363636326,
-2.513055291279336,
-0.01818181818181818,
-{
-"act1": {
-"n": 47,
-"d": -4.007,
-"se": 4.332
-},
-"act2": {
-"n": 63,
-"d": 2.55,
-"se": 2.95
-}
-},
-110
-],
-"TachibanaSherry|BigInvestigation": [
--1.4405272727272727,
-2.5469479391267567,
--0.00909090909090909,
-{
-"act1": {
-"n": 47,
-"d": -0.396,
-"se": 4.369
-},
-"act2": {
-"n": 63,
-"d": -2.219,
-"se": 3.053
-}
-},
-110
-],
-"TachibanaSherry|Crossbow": [
--0.8728363636363636,
-2.775043763467917,
-0.0,
-{
-"act1": {
-"n": 47,
-"d": -0.075,
-"se": 5.242
-},
-"act2": {
-"n": 63,
-"d": -1.468,
-"se": 2.901
-}
-},
-110
-],
-"TachibanaSherry|DoublePunch": [
-5.054845454545455,
-2.6852995799772974,
-0.10909090909090909,
-{
-"act1": {
-"n": 47,
-"d": 6.164,
-"se": 4.726
-},
-"act2": {
-"n": 63,
-"d": 4.227,
-"se": 3.122
-}
-},
-110
-],
-"TachibanaSherry|Gallows": [
--5.8254,
-2.6630268310926324,
--0.1,
-{
-"act1": {
-"n": 47,
-"d": -8.82,
-"se": 4.841
-},
-"act2": {
-"n": 63,
-"d": -3.592,
-"se": 2.934
-}
-},
-110
-],
-"TachibanaSherry|Hotpot": [
-2.6818909090909093,
-2.3587269133158624,
-0.05454545454545454,
-{
-"act1": {
-"n": 47,
-"d": 2.618,
-"se": 4.005
-},
-"act2": {
-"n": 63,
-"d": 2.73,
-"se": 2.864
-}
-},
-110
-],
-"TachibanaSherry|KyuMiraclePartners": [
-0.8644636363636361,
-2.62430592737329,
-0.01818181818181818,
-{
-"act1": {
-"n": 47,
-"d": 0.153,
-"se": 4.958
-},
-"act2": {
-"n": 63,
-"d": 1.395,
-"se": 2.743
-}
-},
-110
-],
-"TachibanaSherry|Prison": [
--1.4579363636363636,
-2.2173678338603207,
--0.02727272727272727,
-{
-"act1": {
-"n": 47,
-"d": -3.681,
-"se": 4.114
-},
-"act2": {
-"n": 63,
-"d": 0.2,
-"se": 2.37
-}
-},
-110
-],
-"TachibanaSherry|SearchAnalyzeSolve": [
--11.660045454545454,
-2.6149632338702467,
--0.15454545454545454,
-{
-"act1": {
-"n": 47,
-"d": -18.106,
-"se": 4.487
-},
-"act2": {
-"n": 63,
-"d": -6.851,
-"se": 2.995
-}
-},
-110
-],
-"TachibanaSherry|Surrender": [
--4.523954545454545,
-2.855813815334304,
--0.03636363636363636,
-{
-"act1": {
-"n": 47,
-"d": -8.072,
-"se": 5.002
-},
-"act2": {
-"n": 63,
-"d": -1.877,
-"se": 3.305
-}
-},
-110
-],
-"TachibanaSherry|WhatDoYouMean": [
-3.5702000000000003,
-2.2581394044526166,
-0.07272727272727272,
-{
-"act1": {
-"n": 47,
-"d": 5.515,
-"se": 4.113
-},
-"act2": {
-"n": 63,
-"d": 2.119,
-"se": 2.492
-}
-},
-110
-],
-"TachibanaSherry|Boulders": [
-0.1908636363636364,
-2.3923420873623717,
-0.02727272727272727,
-{
-"act1": {
-"n": 47,
-"d": -1.257,
-"se": 4.091
-},
-"act2": {
-"n": 63,
-"d": 1.271,
-"se": 2.874
-}
-},
-110
-],
-"TachibanaSherry|DateTime": [
--3.742972727272727,
-2.621043660860427,
--0.06363636363636363,
-{
-"act1": {
-"n": 47,
-"d": -6.989,
-"se": 4.41
-},
-"act2": {
-"n": 63,
-"d": -1.322,
-"se": 3.178
-}
-},
-110
-],
-"TachibanaSherry|Electrocution": [
-0.37384545454545537,
-2.2964506859118665,
-0.00909090909090909,
-{
-"act1": {
-"n": 47,
-"d": 0.246,
-"se": 4.204
-},
-"act2": {
-"n": 63,
-"d": 0.469,
-"se": 2.531
-}
-},
-110
-],
-"TachibanaSherry|GiveItATry": [
--4.4489,
-2.6127285646016194,
--0.06363636363636363,
-{
-"act1": {
-"n": 47,
-"d": -7.544,
-"se": 4.818
-},
-"act2": {
-"n": 63,
-"d": -2.14,
-"se": 2.811
-}
-},
-110
-],
-"TachibanaSherry|HouseKeeping": [
--2.7301454545454544,
-2.648489608464514,
--0.045454545454545456,
-{
-"act1": {
-"n": 47,
-"d": -1.706,
-"se": 4.889
-},
-"act2": {
-"n": 63,
-"d": -3.494,
-"se": 2.877
-}
-},
-110
-],
-"TachibanaSherry|LittleFairy": [
--3.5951999999999997,
-2.5033772863536825,
--0.045454545454545456,
-{
-"act1": {
-"n": 47,
-"d": -6.05,
-"se": 4.765
-},
-"act2": {
-"n": 63,
-"d": -1.764,
-"se": 2.558
-}
-},
-110
-],
-"TachibanaSherry|PrisonBreak": [
--1.178645454545454,
-2.528730286523795,
--0.02727272727272727,
-{
-"act1": {
-"n": 47,
-"d": -4.379,
-"se": 4.853
-},
-"act2": {
-"n": 63,
-"d": 1.209,
-"se": 2.525
-}
-},
-110
-],
-"TachibanaSherry|SimpleSpear": [
-9.5738,
-2.46772640946952,
-0.14545454545454545,
-{
-"act1": {
-"n": 47,
-"d": 12.796,
-"se": 4.429
-},
-"act2": {
-"n": 63,
-"d": 7.17,
-"se": 2.76
-}
-},
-110
-],
-"TachibanaSherry|TrustingLeap": [
--2.2064818181818184,
-2.67457582705511,
--0.045454545454545456,
-{
-"act1": {
-"n": 47,
-"d": -4.588,
-"se": 4.718
-},
-"act2": {
-"n": 63,
-"d": -0.43,
-"se": 3.085
-}
-},
-110
-],
-"TachibanaSherry|WitchLanguageMastery": [
-3.2498454545454547,
-2.4681449726537723,
-0.09090909090909091,
-{
-"act1": {
-"n": 47,
-"d": 3.574,
-"se": 4.453
-},
-"act2": {
-"n": 63,
-"d": 3.008,
-"se": 2.779
-}
-},
-110
-],
-"TachibanaSherry|Bullseye": [
-1.4138727272727274,
-2.54171538127653,
-0.02727272727272727,
-{
-"act1": {
-"n": 47,
-"d": 1.268,
-"se": 4.653
-},
-"act2": {
-"n": 63,
-"d": 1.523,
-"se": 2.801
-}
-},
-110
-],
-"TachibanaSherry|DeathPendulum": [
-0.5315454545454543,
-2.2013522054371597,
-0.01818181818181818,
-{
-"act1": {
-"n": 47,
-"d": -0.85,
-"se": 3.88
-},
-"act2": {
-"n": 63,
-"d": 1.562,
-"se": 2.55
-}
-},
-110
-],
-"TachibanaSherry|ForgeSpear": [
--1.0331818181818182,
-2.388282987990027,
-0.0,
-{
-"act1": {
-"n": 47,
-"d": -5.948,
-"se": 4.282
-},
-"act2": {
-"n": 63,
-"d": 2.634,
-"se": 2.618
-}
-},
-110
-],
-"TachibanaSherry|GoodMorningSherry": [
--5.228854545454546,
-2.512979689214525,
--0.1,
-{
-"act1": {
-"n": 47,
-"d": -5.484,
-"se": 4.216
-},
-"act2": {
-"n": 63,
-"d": -5.038,
-"se": 3.09
-}
-},
-110
-],
-"TachibanaSherry|IceCube": [
-1.3473909090909095,
-2.572229991036617,
-0.03636363636363636,
-{
-"act1": {
-"n": 47,
-"d": 4.069,
-"se": 4.596
-},
-"act2": {
-"n": 63,
-"d": -0.683,
-"se": 2.909
-}
-},
-110
-],
-"TachibanaSherry|MasterKey": [
-3.789036363636364,
-2.368476805171432,
-0.08181818181818182,
-{
-"act1": {
-"n": 47,
-"d": 4.2,
-"se": 4.602
-},
-"act2": {
-"n": 63,
-"d": 3.482,
-"se": 2.344
-}
-},
-110
-],
-"TachibanaSherry|QuickWit": [
-1.7934818181818184,
-2.7028103425098635,
-0.07272727272727272,
-{
-"act1": {
-"n": 47,
-"d": -3.411,
-"se": 5.115
-},
-"act2": {
-"n": 63,
-"d": 5.676,
-"se": 2.716
-}
-},
-110
-],
-"TachibanaSherry|SixSeven": [
-0.22347272727272774,
-2.4776291298414796,
-0.0,
-{
-"act1": {
-"n": 47,
-"d": -1.85,
-"se": 4.978
-},
-"act2": {
-"n": 63,
-"d": 1.77,
-"se": 2.244
-}
-},
-110
-],
-"TachibanaSherry|TruthIsOnlyOne": [
-3.221781818181818,
-2.3997767516538806,
-0.05454545454545454,
-{
-"act1": {
-"n": 47,
-"d": 5.302,
-"se": 4.425
-},
-"act2": {
-"n": 63,
-"d": 1.67,
-"se": 2.598
-}
-},
-110
-],
-"TachibanaSherry|YouAreThis": [
-4.138972727272727,
-2.313317414117346,
-0.05454545454545454,
-{
-"act1": {
-"n": 47,
-"d": 5.831,
-"se": 4.127
-},
-"act2": {
-"n": 63,
-"d": 2.877,
-"se": 2.635
-}
-},
-110
-],
 "Defect|AdaptiveStrike": [
 2.0,
 1.250729516851795,
@@ -40792,6 +40033,1104 @@
 },
 55
 ],
+"TachibanaSherry|Achuba": [
+-1.2313272727272726,
+2.489328247631322,
+-0.02727272727272727,
+{
+"act1": {
+"n": 47,
+"d": -2.546,
+"se": 4.542
+},
+"act2": {
+"n": 63,
+"d": -0.251,
+"se": 2.75
+}
+},
+110
+],
+"TachibanaSherry|BurnTheHouseDown": [
+-0.39783636363636365,
+2.329469774028267,
+-0.00909090909090909,
+{
+"act1": {
+"n": 47,
+"d": -2.418,
+"se": 3.893
+},
+"act2": {
+"n": 63,
+"d": 1.109,
+"se": 2.86
+}
+},
+110
+],
+"TachibanaSherry|DirtyEhe": [
+-6.83160909090909,
+2.6603120791205126,
+-0.09090909090909091,
+{
+"act1": {
+"n": 47,
+"d": -10.452,
+"se": 4.832
+},
+"act2": {
+"n": 63,
+"d": -4.13,
+"se": 2.92
+}
+},
+110
+],
+"TachibanaSherry|FortuneTelling": [
+-4.2465,
+2.5201922927861773,
+-0.07272727272727272,
+{
+"act1": {
+"n": 47,
+"d": -8.162,
+"se": 4.833
+},
+"act2": {
+"n": 63,
+"d": -1.325,
+"se": 2.5
+}
+},
+110
+],
+"TachibanaSherry|Guillotine": [
+-1.2396818181818183,
+2.648383953651787,
+-0.01818181818181818,
+{
+"act1": {
+"n": 47,
+"d": -0.711,
+"se": 4.544
+},
+"act2": {
+"n": 63,
+"d": -1.634,
+"se": 3.177
+}
+},
+110
+],
+"TachibanaSherry|Ignite": [
+1.4463454545454544,
+2.494821129285358,
+0.02727272727272727,
+{
+"act1": {
+"n": 47,
+"d": 2.793,
+"se": 4.712
+},
+"act2": {
+"n": 63,
+"d": 0.442,
+"se": 2.603
+}
+},
+110
+],
+"TachibanaSherry|OpeningStatement": [
+1.0191545454545456,
+2.6242537475392798,
+0.0,
+{
+"act1": {
+"n": 47,
+"d": 2.386,
+"se": 4.897
+},
+"act2": {
+"n": 63,
+"d": -0.0,
+"se": 2.797
+}
+},
+110
+],
+"TachibanaSherry|RawTellOwk": [
+4.392472727272727,
+2.296311949320477,
+0.08181818181818182,
+{
+"act1": {
+"n": 47,
+"d": 6.843,
+"se": 3.971
+},
+"act2": {
+"n": 63,
+"d": 2.564,
+"se": 2.708
+}
+},
+110
+],
+"TachibanaSherry|SleepingPill": [
+3.120563636363637,
+2.255959108636002,
+0.05454545454545454,
+{
+"act1": {
+"n": 47,
+"d": 1.172,
+"se": 4.266
+},
+"act2": {
+"n": 63,
+"d": 4.574,
+"se": 2.338
+}
+},
+110
+],
+"TachibanaSherry|UnsteadyLegs": [
+-0.21807272727272753,
+2.5358556833918358,
+-0.00909090909090909,
+{
+"act1": {
+"n": 47,
+"d": -0.935,
+"se": 4.846
+},
+"act2": {
+"n": 63,
+"d": 0.317,
+"se": 2.594
+}
+},
+110
+],
+"TachibanaSherry|YukiBackflip": [
+-0.6690999999999995,
+2.2098524842909626,
+-0.00909090909090909,
+{
+"act1": {
+"n": 47,
+"d": -1.813,
+"se": 3.944
+},
+"act2": {
+"n": 63,
+"d": 0.185,
+"se": 2.52
+}
+},
+110
+],
+"TachibanaSherry|Alibi": [
+-3.0985363636363634,
+2.5253111459645567,
+-0.05454545454545454,
+{
+"act1": {
+"n": 47,
+"d": -5.867,
+"se": 4.792
+},
+"act2": {
+"n": 63,
+"d": -1.033,
+"se": 2.589
+}
+},
+110
+],
+"TachibanaSherry|ConcentratedFire": [
+5.158763636363637,
+2.5177078557741894,
+0.1,
+{
+"act1": {
+"n": 47,
+"d": 6.548,
+"se": 4.67
+},
+"act2": {
+"n": 63,
+"d": 4.123,
+"se": 2.71
+}
+},
+110
+],
+"TachibanaSherry|Dissolve": [
+0.8024727272727279,
+2.3688322861594644,
+0.00909090909090909,
+{
+"act1": {
+"n": 47,
+"d": -0.772,
+"se": 4.401
+},
+"act2": {
+"n": 63,
+"d": 1.977,
+"se": 2.54
+}
+},
+110
+],
+"TachibanaSherry|FryFryFry": [
+-1.5117363636363637,
+2.331452709161985,
+-0.00909090909090909,
+{
+"act1": {
+"n": 47,
+"d": -1.698,
+"se": 3.799
+},
+"act2": {
+"n": 63,
+"d": -1.373,
+"se": 2.949
+}
+},
+110
+],
+"TachibanaSherry|HangingKill": [
+2.4495181818181817,
+2.2715541401497923,
+0.045454545454545456,
+{
+"act1": {
+"n": 47,
+"d": 0.168,
+"se": 4.15
+},
+"act2": {
+"n": 63,
+"d": 4.152,
+"se": 2.489
+}
+},
+110
+],
+"TachibanaSherry|Immolation": [
+2.4326545454545454,
+2.238983325645033,
+0.03636363636363636,
+{
+"act1": {
+"n": 47,
+"d": 3.852,
+"se": 4.005
+},
+"act2": {
+"n": 63,
+"d": 1.374,
+"se": 2.543
+}
+},
+110
+],
+"TachibanaSherry|PicnicTime": [
+0.4601727272727275,
+2.5734202061538745,
+0.02727272727272727,
+{
+"act1": {
+"n": 47,
+"d": -0.431,
+"se": 4.838
+},
+"act2": {
+"n": 63,
+"d": 1.125,
+"se": 2.712
+}
+},
+110
+],
+"TachibanaSherry|RokuBraveFace": [
+-2.186790909090909,
+2.230482815485111,
+-0.05454545454545454,
+{
+"act1": {
+"n": 47,
+"d": -2.201,
+"se": 3.935
+},
+"act2": {
+"n": 63,
+"d": -2.177,
+"se": 2.589
+}
+},
+110
+],
+"TachibanaSherry|Suicide": [
+-2.1263272727272726,
+2.4579936613460847,
+-0.06363636363636363,
+{
+"act1": {
+"n": 47,
+"d": -4.11,
+"se": 4.57
+},
+"act2": {
+"n": 63,
+"d": -0.646,
+"se": 2.627
+}
+},
+110
+],
+"TachibanaSherry|Wall": [
+-4.959299999999999,
+2.4949460752402977,
+-0.07272727272727272,
+{
+"act1": {
+"n": 47,
+"d": -8.341,
+"se": 4.903
+},
+"act2": {
+"n": 63,
+"d": -2.436,
+"se": 2.358
+}
+},
+110
+],
+"TachibanaSherry|BerserkerSoul": [
+-11.084463636363635,
+2.688466099827399,
+-0.17272727272727273,
+{
+"act1": {
+"n": 47,
+"d": -15.379,
+"se": 5.131
+},
+"act2": {
+"n": 63,
+"d": -7.881,
+"se": 2.688
+}
+},
+110
+],
+"TachibanaSherry|Cotton": [
+-0.006790909090908186,
+2.35555569439012,
+0.00909090909090909,
+{
+"act1": {
+"n": 47,
+"d": -0.59,
+"se": 4.033
+},
+"act2": {
+"n": 63,
+"d": 0.429,
+"se": 2.833
+}
+},
+110
+],
+"TachibanaSherry|DontRush": [
+1.0539909090909092,
+2.4000309829629063,
+0.03636363636363636,
+{
+"act1": {
+"n": 47,
+"d": -1.48,
+"se": 4.29
+},
+"act2": {
+"n": 63,
+"d": 2.944,
+"se": 2.713
+}
+},
+110
+],
+"TachibanaSherry|FutureOfPotions": [
+-8.014918181818182,
+3.061182297125655,
+-0.05454545454545454,
+{
+"act1": {
+"n": 47,
+"d": -15.902,
+"se": 5.367
+},
+"act2": {
+"n": 63,
+"d": -2.131,
+"se": 3.393
+}
+},
+110
+],
+"TachibanaSherry|HorsebackRiding": [
+-1.7626090909090903,
+2.4888640742313033,
+-0.03636363636363636,
+{
+"act1": {
+"n": 47,
+"d": -3.94,
+"se": 5.198
+},
+"act2": {
+"n": 63,
+"d": -0.138,
+"se": 1.989
+}
+},
+110
+],
+"TachibanaSherry|IronMaiden": [
+-1.2841909090909087,
+2.367316891716037,
+-0.02727272727272727,
+{
+"act1": {
+"n": 47,
+"d": -2.477,
+"se": 4.331
+},
+"act2": {
+"n": 63,
+"d": -0.394,
+"se": 2.606
+}
+},
+110
+],
+"TachibanaSherry|PiercingDeathSpear": [
+0.3364545454545458,
+2.27889041510178,
+0.01818181818181818,
+{
+"act1": {
+"n": 47,
+"d": -0.868,
+"se": 4.123
+},
+"act2": {
+"n": 63,
+"d": 1.235,
+"se": 2.55
+}
+},
+110
+],
+"TachibanaSherry|SanFindsClue": [
+-0.9859272727272729,
+2.3360139926299635,
+-0.02727272727272727,
+{
+"act1": {
+"n": 47,
+"d": 1.939,
+"se": 4.119
+},
+"act2": {
+"n": 63,
+"d": -3.168,
+"se": 2.68
+}
+},
+110
+],
+"TachibanaSherry|SuperPunch": [
+3.9152727272727272,
+2.3060488966873858,
+0.08181818181818182,
+{
+"act1": {
+"n": 47,
+"d": 4.073,
+"se": 4.125
+},
+"act2": {
+"n": 63,
+"d": 3.797,
+"se": 2.628
+}
+},
+110
+],
+"TachibanaSherry|WardenCommand": [
+-0.25173636363636326,
+2.513055291279336,
+0.01818181818181818,
+{
+"act1": {
+"n": 47,
+"d": -4.007,
+"se": 4.332
+},
+"act2": {
+"n": 63,
+"d": 2.55,
+"se": 2.95
+}
+},
+110
+],
+"TachibanaSherry|BigInvestigation": [
+-1.4405272727272727,
+2.5469479391267567,
+-0.00909090909090909,
+{
+"act1": {
+"n": 47,
+"d": -0.396,
+"se": 4.369
+},
+"act2": {
+"n": 63,
+"d": -2.219,
+"se": 3.053
+}
+},
+110
+],
+"TachibanaSherry|Crossbow": [
+-0.8728363636363636,
+2.775043763467917,
+0.0,
+{
+"act1": {
+"n": 47,
+"d": -0.075,
+"se": 5.242
+},
+"act2": {
+"n": 63,
+"d": -1.468,
+"se": 2.901
+}
+},
+110
+],
+"TachibanaSherry|DoublePunch": [
+5.054845454545455,
+2.6852995799772974,
+0.10909090909090909,
+{
+"act1": {
+"n": 47,
+"d": 6.164,
+"se": 4.726
+},
+"act2": {
+"n": 63,
+"d": 4.227,
+"se": 3.122
+}
+},
+110
+],
+"TachibanaSherry|Gallows": [
+-5.8254,
+2.6630268310926324,
+-0.1,
+{
+"act1": {
+"n": 47,
+"d": -8.82,
+"se": 4.841
+},
+"act2": {
+"n": 63,
+"d": -3.592,
+"se": 2.934
+}
+},
+110
+],
+"TachibanaSherry|Hotpot": [
+2.6818909090909093,
+2.3587269133158624,
+0.05454545454545454,
+{
+"act1": {
+"n": 47,
+"d": 2.618,
+"se": 4.005
+},
+"act2": {
+"n": 63,
+"d": 2.73,
+"se": 2.864
+}
+},
+110
+],
+"TachibanaSherry|KyuMiraclePartners": [
+0.8644636363636361,
+2.62430592737329,
+0.01818181818181818,
+{
+"act1": {
+"n": 47,
+"d": 0.153,
+"se": 4.958
+},
+"act2": {
+"n": 63,
+"d": 1.395,
+"se": 2.743
+}
+},
+110
+],
+"TachibanaSherry|Prison": [
+-1.4579363636363636,
+2.2173678338603207,
+-0.02727272727272727,
+{
+"act1": {
+"n": 47,
+"d": -3.681,
+"se": 4.114
+},
+"act2": {
+"n": 63,
+"d": 0.2,
+"se": 2.37
+}
+},
+110
+],
+"TachibanaSherry|SearchAnalyzeSolve": [
+-11.660045454545454,
+2.6149632338702467,
+-0.15454545454545454,
+{
+"act1": {
+"n": 47,
+"d": -18.106,
+"se": 4.487
+},
+"act2": {
+"n": 63,
+"d": -6.851,
+"se": 2.995
+}
+},
+110
+],
+"TachibanaSherry|Surrender": [
+-4.523954545454545,
+2.855813815334304,
+-0.03636363636363636,
+{
+"act1": {
+"n": 47,
+"d": -8.072,
+"se": 5.002
+},
+"act2": {
+"n": 63,
+"d": -1.877,
+"se": 3.305
+}
+},
+110
+],
+"TachibanaSherry|WhatDoYouMean": [
+3.5702000000000003,
+2.2581394044526166,
+0.07272727272727272,
+{
+"act1": {
+"n": 47,
+"d": 5.515,
+"se": 4.113
+},
+"act2": {
+"n": 63,
+"d": 2.119,
+"se": 2.492
+}
+},
+110
+],
+"TachibanaSherry|Boulders": [
+0.1908636363636364,
+2.3923420873623717,
+0.02727272727272727,
+{
+"act1": {
+"n": 47,
+"d": -1.257,
+"se": 4.091
+},
+"act2": {
+"n": 63,
+"d": 1.271,
+"se": 2.874
+}
+},
+110
+],
+"TachibanaSherry|DateTime": [
+-3.742972727272727,
+2.621043660860427,
+-0.06363636363636363,
+{
+"act1": {
+"n": 47,
+"d": -6.989,
+"se": 4.41
+},
+"act2": {
+"n": 63,
+"d": -1.322,
+"se": 3.178
+}
+},
+110
+],
+"TachibanaSherry|Electrocution": [
+0.37384545454545537,
+2.2964506859118665,
+0.00909090909090909,
+{
+"act1": {
+"n": 47,
+"d": 0.246,
+"se": 4.204
+},
+"act2": {
+"n": 63,
+"d": 0.469,
+"se": 2.531
+}
+},
+110
+],
+"TachibanaSherry|GiveItATry": [
+-4.4489,
+2.6127285646016194,
+-0.06363636363636363,
+{
+"act1": {
+"n": 47,
+"d": -7.544,
+"se": 4.818
+},
+"act2": {
+"n": 63,
+"d": -2.14,
+"se": 2.811
+}
+},
+110
+],
+"TachibanaSherry|HouseKeeping": [
+-2.7301454545454544,
+2.648489608464514,
+-0.045454545454545456,
+{
+"act1": {
+"n": 47,
+"d": -1.706,
+"se": 4.889
+},
+"act2": {
+"n": 63,
+"d": -3.494,
+"se": 2.877
+}
+},
+110
+],
+"TachibanaSherry|LittleFairy": [
+-3.5951999999999997,
+2.5033772863536825,
+-0.045454545454545456,
+{
+"act1": {
+"n": 47,
+"d": -6.05,
+"se": 4.765
+},
+"act2": {
+"n": 63,
+"d": -1.764,
+"se": 2.558
+}
+},
+110
+],
+"TachibanaSherry|PrisonBreak": [
+-1.178645454545454,
+2.528730286523795,
+-0.02727272727272727,
+{
+"act1": {
+"n": 47,
+"d": -4.379,
+"se": 4.853
+},
+"act2": {
+"n": 63,
+"d": 1.209,
+"se": 2.525
+}
+},
+110
+],
+"TachibanaSherry|SimpleSpear": [
+9.5738,
+2.46772640946952,
+0.14545454545454545,
+{
+"act1": {
+"n": 47,
+"d": 12.796,
+"se": 4.429
+},
+"act2": {
+"n": 63,
+"d": 7.17,
+"se": 2.76
+}
+},
+110
+],
+"TachibanaSherry|TrustingLeap": [
+-2.2064818181818184,
+2.67457582705511,
+-0.045454545454545456,
+{
+"act1": {
+"n": 47,
+"d": -4.588,
+"se": 4.718
+},
+"act2": {
+"n": 63,
+"d": -0.43,
+"se": 3.085
+}
+},
+110
+],
+"TachibanaSherry|WitchLanguageMastery": [
+3.2498454545454547,
+2.4681449726537723,
+0.09090909090909091,
+{
+"act1": {
+"n": 47,
+"d": 3.574,
+"se": 4.453
+},
+"act2": {
+"n": 63,
+"d": 3.008,
+"se": 2.779
+}
+},
+110
+],
+"TachibanaSherry|Bullseye": [
+1.4138727272727274,
+2.54171538127653,
+0.02727272727272727,
+{
+"act1": {
+"n": 47,
+"d": 1.268,
+"se": 4.653
+},
+"act2": {
+"n": 63,
+"d": 1.523,
+"se": 2.801
+}
+},
+110
+],
+"TachibanaSherry|DeathPendulum": [
+0.5315454545454543,
+2.2013522054371597,
+0.01818181818181818,
+{
+"act1": {
+"n": 47,
+"d": -0.85,
+"se": 3.88
+},
+"act2": {
+"n": 63,
+"d": 1.562,
+"se": 2.55
+}
+},
+110
+],
+"TachibanaSherry|ForgeSpear": [
+-1.0331818181818182,
+2.388282987990027,
+0.0,
+{
+"act1": {
+"n": 47,
+"d": -5.948,
+"se": 4.282
+},
+"act2": {
+"n": 63,
+"d": 2.634,
+"se": 2.618
+}
+},
+110
+],
+"TachibanaSherry|GoodMorningSherry": [
+-5.228854545454546,
+2.512979689214525,
+-0.1,
+{
+"act1": {
+"n": 47,
+"d": -5.484,
+"se": 4.216
+},
+"act2": {
+"n": 63,
+"d": -5.038,
+"se": 3.09
+}
+},
+110
+],
+"TachibanaSherry|IceCube": [
+1.3473909090909095,
+2.572229991036617,
+0.03636363636363636,
+{
+"act1": {
+"n": 47,
+"d": 4.069,
+"se": 4.596
+},
+"act2": {
+"n": 63,
+"d": -0.683,
+"se": 2.909
+}
+},
+110
+],
+"TachibanaSherry|MasterKey": [
+3.789036363636364,
+2.368476805171432,
+0.08181818181818182,
+{
+"act1": {
+"n": 47,
+"d": 4.2,
+"se": 4.602
+},
+"act2": {
+"n": 63,
+"d": 3.482,
+"se": 2.344
+}
+},
+110
+],
+"TachibanaSherry|QuickWit": [
+1.7934818181818184,
+2.7028103425098635,
+0.07272727272727272,
+{
+"act1": {
+"n": 47,
+"d": -3.411,
+"se": 5.115
+},
+"act2": {
+"n": 63,
+"d": 5.676,
+"se": 2.716
+}
+},
+110
+],
+"TachibanaSherry|SixSeven": [
+0.22347272727272774,
+2.4776291298414796,
+0.0,
+{
+"act1": {
+"n": 47,
+"d": -1.85,
+"se": 4.978
+},
+"act2": {
+"n": 63,
+"d": 1.77,
+"se": 2.244
+}
+},
+110
+],
+"TachibanaSherry|TruthIsOnlyOne": [
+3.221781818181818,
+2.3997767516538806,
+0.05454545454545454,
+{
+"act1": {
+"n": 47,
+"d": 5.302,
+"se": 4.425
+},
+"act2": {
+"n": 63,
+"d": 1.67,
+"se": 2.598
+}
+},
+110
+],
+"TachibanaSherry|YouAreThis": [
+4.138972727272727,
+2.313317414117346,
+0.05454545454545454,
+{
+"act1": {
+"n": 47,
+"d": 5.831,
+"se": 4.127
+},
+"act2": {
+"n": 63,
+"d": 2.877,
+"se": 2.635
+}
+},
+110
+],
 "TonoHanna|AlisaPuppet": [
 6.420986842105263,
 3.1185185779268467,
@@ -41856,250 +42195,6 @@
 ]
 },
 "reach": {
-"TachibanaSherry|Achuba": [
-110,
-120
-],
-"TachibanaSherry|BurnTheHouseDown": [
-110,
-120
-],
-"TachibanaSherry|DirtyEhe": [
-110,
-120
-],
-"TachibanaSherry|FortuneTelling": [
-110,
-120
-],
-"TachibanaSherry|Guillotine": [
-110,
-120
-],
-"TachibanaSherry|Ignite": [
-110,
-120
-],
-"TachibanaSherry|OpeningStatement": [
-110,
-120
-],
-"TachibanaSherry|RawTellOwk": [
-110,
-120
-],
-"TachibanaSherry|SleepingPill": [
-110,
-120
-],
-"TachibanaSherry|UnsteadyLegs": [
-110,
-120
-],
-"TachibanaSherry|YukiBackflip": [
-110,
-120
-],
-"TachibanaSherry|Alibi": [
-110,
-120
-],
-"TachibanaSherry|ConcentratedFire": [
-110,
-120
-],
-"TachibanaSherry|Dissolve": [
-110,
-120
-],
-"TachibanaSherry|FryFryFry": [
-110,
-120
-],
-"TachibanaSherry|HangingKill": [
-110,
-120
-],
-"TachibanaSherry|Immolation": [
-110,
-120
-],
-"TachibanaSherry|PicnicTime": [
-110,
-120
-],
-"TachibanaSherry|RokuBraveFace": [
-110,
-120
-],
-"TachibanaSherry|Suicide": [
-110,
-120
-],
-"TachibanaSherry|Wall": [
-110,
-120
-],
-"TachibanaSherry|BerserkerSoul": [
-110,
-120
-],
-"TachibanaSherry|Cotton": [
-110,
-120
-],
-"TachibanaSherry|DontRush": [
-110,
-120
-],
-"TachibanaSherry|FutureOfPotions": [
-110,
-120
-],
-"TachibanaSherry|HorsebackRiding": [
-110,
-120
-],
-"TachibanaSherry|IronMaiden": [
-110,
-120
-],
-"TachibanaSherry|PiercingDeathSpear": [
-110,
-120
-],
-"TachibanaSherry|SanFindsClue": [
-110,
-120
-],
-"TachibanaSherry|SuperPunch": [
-110,
-120
-],
-"TachibanaSherry|WardenCommand": [
-110,
-120
-],
-"TachibanaSherry|BigInvestigation": [
-110,
-120
-],
-"TachibanaSherry|Crossbow": [
-110,
-120
-],
-"TachibanaSherry|DoublePunch": [
-110,
-120
-],
-"TachibanaSherry|Gallows": [
-110,
-120
-],
-"TachibanaSherry|Hotpot": [
-110,
-120
-],
-"TachibanaSherry|KyuMiraclePartners": [
-110,
-120
-],
-"TachibanaSherry|Prison": [
-110,
-120
-],
-"TachibanaSherry|SearchAnalyzeSolve": [
-110,
-120
-],
-"TachibanaSherry|Surrender": [
-110,
-120
-],
-"TachibanaSherry|WhatDoYouMean": [
-110,
-120
-],
-"TachibanaSherry|Boulders": [
-110,
-120
-],
-"TachibanaSherry|DateTime": [
-110,
-120
-],
-"TachibanaSherry|Electrocution": [
-110,
-120
-],
-"TachibanaSherry|GiveItATry": [
-110,
-120
-],
-"TachibanaSherry|HouseKeeping": [
-110,
-120
-],
-"TachibanaSherry|LittleFairy": [
-110,
-120
-],
-"TachibanaSherry|PrisonBreak": [
-110,
-120
-],
-"TachibanaSherry|SimpleSpear": [
-110,
-120
-],
-"TachibanaSherry|TrustingLeap": [
-110,
-120
-],
-"TachibanaSherry|WitchLanguageMastery": [
-110,
-120
-],
-"TachibanaSherry|Bullseye": [
-110,
-120
-],
-"TachibanaSherry|DeathPendulum": [
-110,
-120
-],
-"TachibanaSherry|ForgeSpear": [
-110,
-120
-],
-"TachibanaSherry|GoodMorningSherry": [
-110,
-120
-],
-"TachibanaSherry|IceCube": [
-110,
-120
-],
-"TachibanaSherry|MasterKey": [
-110,
-120
-],
-"TachibanaSherry|QuickWit": [
-110,
-120
-],
-"TachibanaSherry|SixSeven": [
-110,
-120
-],
-"TachibanaSherry|TruthIsOnlyOne": [
-110,
-120
-],
-"TachibanaSherry|YouAreThis": [
-110,
-120
-],
 "Defect|AdaptiveStrike": [
 75,
 120
@@ -46052,6 +46147,250 @@
 55,
 120
 ],
+"TachibanaSherry|Achuba": [
+110,
+120
+],
+"TachibanaSherry|BurnTheHouseDown": [
+110,
+120
+],
+"TachibanaSherry|DirtyEhe": [
+110,
+120
+],
+"TachibanaSherry|FortuneTelling": [
+110,
+120
+],
+"TachibanaSherry|Guillotine": [
+110,
+120
+],
+"TachibanaSherry|Ignite": [
+110,
+120
+],
+"TachibanaSherry|OpeningStatement": [
+110,
+120
+],
+"TachibanaSherry|RawTellOwk": [
+110,
+120
+],
+"TachibanaSherry|SleepingPill": [
+110,
+120
+],
+"TachibanaSherry|UnsteadyLegs": [
+110,
+120
+],
+"TachibanaSherry|YukiBackflip": [
+110,
+120
+],
+"TachibanaSherry|Alibi": [
+110,
+120
+],
+"TachibanaSherry|ConcentratedFire": [
+110,
+120
+],
+"TachibanaSherry|Dissolve": [
+110,
+120
+],
+"TachibanaSherry|FryFryFry": [
+110,
+120
+],
+"TachibanaSherry|HangingKill": [
+110,
+120
+],
+"TachibanaSherry|Immolation": [
+110,
+120
+],
+"TachibanaSherry|PicnicTime": [
+110,
+120
+],
+"TachibanaSherry|RokuBraveFace": [
+110,
+120
+],
+"TachibanaSherry|Suicide": [
+110,
+120
+],
+"TachibanaSherry|Wall": [
+110,
+120
+],
+"TachibanaSherry|BerserkerSoul": [
+110,
+120
+],
+"TachibanaSherry|Cotton": [
+110,
+120
+],
+"TachibanaSherry|DontRush": [
+110,
+120
+],
+"TachibanaSherry|FutureOfPotions": [
+110,
+120
+],
+"TachibanaSherry|HorsebackRiding": [
+110,
+120
+],
+"TachibanaSherry|IronMaiden": [
+110,
+120
+],
+"TachibanaSherry|PiercingDeathSpear": [
+110,
+120
+],
+"TachibanaSherry|SanFindsClue": [
+110,
+120
+],
+"TachibanaSherry|SuperPunch": [
+110,
+120
+],
+"TachibanaSherry|WardenCommand": [
+110,
+120
+],
+"TachibanaSherry|BigInvestigation": [
+110,
+120
+],
+"TachibanaSherry|Crossbow": [
+110,
+120
+],
+"TachibanaSherry|DoublePunch": [
+110,
+120
+],
+"TachibanaSherry|Gallows": [
+110,
+120
+],
+"TachibanaSherry|Hotpot": [
+110,
+120
+],
+"TachibanaSherry|KyuMiraclePartners": [
+110,
+120
+],
+"TachibanaSherry|Prison": [
+110,
+120
+],
+"TachibanaSherry|SearchAnalyzeSolve": [
+110,
+120
+],
+"TachibanaSherry|Surrender": [
+110,
+120
+],
+"TachibanaSherry|WhatDoYouMean": [
+110,
+120
+],
+"TachibanaSherry|Boulders": [
+110,
+120
+],
+"TachibanaSherry|DateTime": [
+110,
+120
+],
+"TachibanaSherry|Electrocution": [
+110,
+120
+],
+"TachibanaSherry|GiveItATry": [
+110,
+120
+],
+"TachibanaSherry|HouseKeeping": [
+110,
+120
+],
+"TachibanaSherry|LittleFairy": [
+110,
+120
+],
+"TachibanaSherry|PrisonBreak": [
+110,
+120
+],
+"TachibanaSherry|SimpleSpear": [
+110,
+120
+],
+"TachibanaSherry|TrustingLeap": [
+110,
+120
+],
+"TachibanaSherry|WitchLanguageMastery": [
+110,
+120
+],
+"TachibanaSherry|Bullseye": [
+110,
+120
+],
+"TachibanaSherry|DeathPendulum": [
+110,
+120
+],
+"TachibanaSherry|ForgeSpear": [
+110,
+120
+],
+"TachibanaSherry|GoodMorningSherry": [
+110,
+120
+],
+"TachibanaSherry|IceCube": [
+110,
+120
+],
+"TachibanaSherry|MasterKey": [
+110,
+120
+],
+"TachibanaSherry|QuickWit": [
+110,
+120
+],
+"TachibanaSherry|SixSeven": [
+110,
+120
+],
+"TachibanaSherry|TruthIsOnlyOne": [
+110,
+120
+],
+"TachibanaSherry|YouAreThis": [
+110,
+120
+],
 "TonoHanna|AlisaPuppet": [
 76,
 120
@@ -46290,17 +46629,41 @@
 ]
 },
 "base": {
+"JogasakiNoah": {
+"n": 120,
+"win": 0.6666666666666666,
+"score": 89.89744166666667,
+"floor": 44.4
+},
+"Silent": {
+"n": 120,
+"win": 0.0,
+"score": 19.625,
+"floor": 17.541666666666668
+},
 "TachibanaSherry": {
 "n": 120,
 "win": 0.4666666666666667,
 "score": 77.09555833333334,
 "floor": 41.43333333333333
 },
-"SakurabaEma": {
+"Defect": {
 "n": 120,
-"win": 0.21666666666666667,
-"score": 64.364625,
-"floor": 39.275
+"win": 0.0,
+"score": 29.433333333333334,
+"floor": 23.6
+},
+"Regent": {
+"n": 120,
+"win": 0.0,
+"score": 24.333333333333332,
+"floor": 20.166666666666668
+},
+"HasumiLeia": {
+"n": 120,
+"win": 0.20833333333333334,
+"score": 60.11901666666667,
+"floor": 37.30833333333333
 },
 "ShitoAlisa": {
 "n": 120,
@@ -46308,23 +46671,59 @@
 "score": 66.72504166666667,
 "floor": 38.166666666666664
 },
+"SakurabaEma": {
+"n": 120,
+"win": 0.21666666666666667,
+"score": 64.364625,
+"floor": 39.275
+},
+"TonoHanna": {
+"n": 120,
+"win": 0.11666666666666667,
+"score": 41.4415,
+"floor": 27.708333333333332
+},
 "Ironclad": {
 "n": 120,
 "win": 0.0,
 "score": 21.508333333333333,
 "floor": 18.425
 },
+"HikamiMeruru": {
+"n": 120,
+"win": 0.11666666666666667,
+"score": 37.34583333333333,
+"floor": 25.191666666666666
+},
+"SaekiMiria": {
+"n": 120,
+"win": 0.125,
+"score": 47.095816666666664,
+"floor": 30.875
+},
+"NikaidoHiro": {
+"n": 120,
+"win": 0.025,
+"score": 32.450075,
+"floor": 23.941666666666666
+},
+"NatsumeAnan": {
+"n": 120,
+"win": 0.2916666666666667,
+"score": 61.679425,
+"floor": 36.016666666666666
+},
+"Necrobinder": {
+"n": 120,
+"win": 0.0,
+"score": 18.1,
+"floor": 16.516666666666666
+},
 "HoshoMago": {
 "n": 120,
 "win": 0.0,
 "score": 19.166666666666668,
 "floor": 16.25
-},
-"JogasakiNoah": {
-"n": 120,
-"win": 0.6666666666666666,
-"score": 89.89744166666667,
-"floor": 44.4
 },
 "KurobeNanoka": {
 "n": 120,
@@ -46337,66 +46736,6 @@
 "win": 0.24166666666666667,
 "score": 57.98433333333333,
 "floor": 34.96666666666667
-},
-"Silent": {
-"n": 120,
-"win": 0.0,
-"score": 19.625,
-"floor": 17.541666666666668
-},
-"SaekiMiria": {
-"n": 120,
-"win": 0.125,
-"score": 47.095816666666664,
-"floor": 30.875
-},
-"TonoHanna": {
-"n": 120,
-"win": 0.11666666666666667,
-"score": 41.4415,
-"floor": 27.708333333333332
-},
-"Necrobinder": {
-"n": 120,
-"win": 0.0,
-"score": 18.1,
-"floor": 16.516666666666666
-},
-"HasumiLeia": {
-"n": 120,
-"win": 0.20833333333333334,
-"score": 60.11901666666667,
-"floor": 37.30833333333333
-},
-"NatsumeAnan": {
-"n": 120,
-"win": 0.2916666666666667,
-"score": 61.679425,
-"floor": 36.016666666666666
-},
-"HikamiMeruru": {
-"n": 120,
-"win": 0.11666666666666667,
-"score": 37.34583333333333,
-"floor": 25.191666666666666
-},
-"Defect": {
-"n": 120,
-"win": 0.0,
-"score": 29.433333333333334,
-"floor": 23.6
-},
-"NikaidoHiro": {
-"n": 120,
-"win": 0.025,
-"score": 32.450075,
-"floor": 23.941666666666666
-},
-"Regent": {
-"n": 120,
-"win": 0.0,
-"score": 24.333333333333332,
-"floor": 20.166666666666668
 }
 }
 }
