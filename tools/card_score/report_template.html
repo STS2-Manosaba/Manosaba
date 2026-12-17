@@ -144,6 +144,13 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     </div>
   </section>
 
+  <section aria-labelledby="cs-title">
+    <h2 id="cs-title">角色強度</h2>
+    <p class="note">角色本身強不強，看「不拿任何額外卡」的基準局：每位角色 A10 整局 <span class="num" id="csSeeds">–</span> 個種子，bot 照常選牌與戰鬥。卡池強度 = 該角色專屬卡「跨角色強度」的中位數（1.00 = 該角色身上的典型共用卡）。</p>
+    <div class="scroll"><table class="mini" id="charTable"></table></div>
+    <p class="note">卡牌的「強度」欄是同角色校正（1.00 = 同角色同稀有度中位數），用來判斷這張卡在該角色裡要不要調整；「跨角色」欄以每位角色身上的共用卡當共同量尺（1.00 = 該角色身上的典型共用卡），用來比較不同角色的卡。強角色加卡容易到頂、弱角色容易受益，共用卡也會一起被放大或壓縮，相除後大致抵消；幾乎不通關的角色仍較不準。沒有測到共用卡的角色（例如卡池不含共用卡）沒有跨角色分數。</p>
+  </section>
+
   <section aria-labelledby="fd-title" class="findings">
     <h2 id="fd-title">怎麼確認結果可信</h2>
     __FINDINGS__
@@ -377,7 +384,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
 
   const COLS = [
     ["pool", "角色"], ["title", "卡名"], ["rarity", "稀有度"], ["type", "類型"], ["cost", "費", "r"],
-    ["rel_sim", "強度", "r"], ["rel_lo", "95% 區間", "r"], ["sim_dwin", "Δ 通關率", "r"], ["run_a1", "第一幕拿到", "r"], ["run_a2", "第二幕拿到", "r"], ["snap_rel", "戰鬥試煉", "r"], ["upg_gap", "升級差距", "r"],
+    ["rel_sim", "強度", "r"], ["rel_lo", "95% 區間", "r"], ["run_x", "跨角色", "r"],["sim_dwin", "Δ 通關率", "r"], ["run_a1", "第一幕拿到", "r"], ["run_a2", "第二幕拿到", "r"], ["snap_rel", "戰鬥試煉", "r"], ["upg_gap", "升級差距", "r"],
     ["flag", "標記"]
   ];
   // 整局試驗的分期強度：與整體強度差 0.15 以上時上色（前期卡／後期卡）
@@ -562,6 +569,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
         <td class="namecell">${esc(c.title || c.name)}${c.title ? ` <span class="note">${esc(c.name)}</span>` : ""}${c.desc ? `<div class="desc">${esc(c.desc)}</div>` : ""}${c.desc_upg ? `<div class="desc upg">＋ ${esc(c.desc_upg)}</div>` : ""}</td>
         <td>${RARITY[c.bucket] || c.rarity}</td><td>${esc(TYPE_ZH[c.type] || c.type)}</td><td class="r num">${c.printed_cost != null ? `${esc(c.printed_cost)}<small class="note">→${esc(c.cost)}</small>` : esc(c.cost)}</td>
         <td class="r num">${c.rel_sim == null && c.mp_score != null ? `<span class="note">多人</span> <b>${c.mp_score >= 0 ? "+" : ""}${fmt(c.mp_score, 3)}</b>` : `<b>${fmt(c.rel_sim)}</b>`}</td><td class="r num">${c.rel_sim == null && c.mp_score != null ? `<span class="note">±${fmt(1.96 * c.mp_se, 3)}</span>` : ci}</td>
+        <td class="r num">${c.run_x == null ? "–" : fmt(c.run_x)}</td>
         <td class="r num">${c.sim_dwin == null ? "–" : `${c.sim_dwin >= 0 ? "+" : ""}${fmt(c.sim_dwin * 100, 1)}%`}</td>
         <td class="r num">${runPhase(c, "run_a1")}</td><td class="r num">${runPhase(c, "run_a2")}</td>
         <td class="r num">${c.snap_rel == null ? "–" : `<span class="note">${fmt(c.snap_rel)}</span>`}</td>
@@ -579,6 +587,15 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     }));
   }
 
+
+  // 角色強度：基準局（不拿額外卡）的通關率／平均層數／整局分數，加上卡池跨角色強度中位數
+  function renderChars(chs) {
+    const rows = Object.entries(chs).sort((a, b) => b[1].score - a[1].score);
+    if (!rows.length) { $("charTable").innerHTML = `<tbody><tr><td class="empty">沒有整局資料。</td></tr></tbody>`; return; }
+    $("csSeeds").textContent = Math.max(...rows.map(([, v]) => v.n));
+    $("charTable").innerHTML = `<thead><tr><th>角色</th><th class="r">通關率</th><th class="r">平均到達層數</th><th class="r">平均整局分數</th><th class="r">卡池強度（跨角色）</th><th class="r">專屬卡數</th></tr></thead><tbody>${rows.map(([ch, v]) =>
+      `<tr><td>${esc(NAMES[ch] || ch)}${v.vanilla ? ` <span class="note">原版</span>` : ""}</td><td class="r num">${fmt(v.win * 100, 1)}%</td><td class="r num">${fmt(v.floor, 1)}</td><td class="r num">${fmt(v.score, 1)}</td><td class="r num">${v.pool_x == null ? `<span class="note">無共用卡量尺</span>` : fmt(v.pool_x)}</td><td class="r num">${v.pool_n}</td></tr>`).join("")}</tbody>`;
+  }
 
   function renderAll() {
     document.querySelectorAll("#mode button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
@@ -615,6 +632,7 @@ table.mini th, table.mini td { padding: 3px 10px; font-size: 12.5px }
     const sm = data.sim_meta || {};
     $("mSnaps").textContent = sm.snaps ?? "–"; $("mEncs").textContent = sm.encounters ?? "–";
     $("mRunSeeds").textContent = data.run_meta?.seeds ?? "–";
+    renderChars(data.run_meta?.chars || {});
     renderPerf(); renderAll();
   }
 

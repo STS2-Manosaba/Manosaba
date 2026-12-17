@@ -33,11 +33,13 @@ for c in data["cards"]:
 
 rows = defaultdict(list)   # (char, card) -> [(delta, dwin, add_floor)]
 reach = defaultdict(lambda: [0, 0])
+basef = {}   # (char, seed) -> 不拿卡的基準局 (score, won, floor)
 for f in glob.glob(str(OUT / tag / "midscan_*.csv")):
     for r in csv.DictReader(open(f, encoding="utf-8")):
         k = (r["char"], r["card"])
         af, bf, bw = int(r["add_floor"]), int(r["base_floor"]), r["base_won"] == "1"
         reach[k][1] += 1
+        basef[(r["char"], r["seed"])] = (float(r["base_score"]), bw, bf)
         if bf < af and not bw:
             continue
         reach[k][0] += 1
@@ -118,7 +120,36 @@ for card, lst in shared.items():
         it["run_per_char"] = {ch: {"rel": i["run_rel"], "lo": i["run_lo"], "hi": i["run_hi"]} for ch, _, i in per}
         out[f"{src}|{pool}|{card}"] = it
 
-meta = {"tag": tag, "anchor": anchor, "median": {ch: {b: round(v, 3) for b, v in m.items()} for ch, m in med.items()}, "sd": round(sd, 3),
+# ---- 跨角色強度：以「同一角色身上的共用卡」當共同量尺 ----
+# 共用卡每位角色都測過；強角色加卡容易到頂，共用卡的 Δ 也會一起被壓縮。
+# run_x = 1 + 0.4 × (Δ − 該角色共用卡 Δ 中位數) ÷ 該角色共用卡 Δ 標準差：1.00 = 該角色身上的典型共用卡，
+# 位置與幅度都用同角色的共用卡校正，所以不同角色的專屬卡可以互相比較。
+yard = defaultdict(list)
+for card, lst in shared.items():
+    for ch, s in lst:
+        yard[ch].append(s[0])
+ystat = {ch: (st.median(v), st.pstdev(v) or 1.0) for ch, v in yard.items() if len(v) >= 10}
+xrel = lambda du, ch: 1 + 0.4 * (du - ystat[ch][0]) / ystat[ch][1] if ch in ystat else None
+for key, it in out.items():
+    src, ch, card = key.split("|")
+    if it.get("run_per_char"):
+        xs = [xrel(s[0], c) for c, s in shared.get(card, []) if c in it["run_per_char"] and c in ystat]
+        it["run_x"] = round(st.fmean(xs), 3) if xs else None
+    else:
+        x = xrel(it["run_d"], ch)
+        it["run_x"] = round(x, 3) if x is not None else None
+
+# ---- 角色強度：不拿任何卡的基準局 ----
+chars = {}
+for ch in sorted({k[0] for k in basef}):
+    bs = [v for k, v in basef.items() if k[0] == ch]
+    own = [it["run_x"] for key, it in out.items() if key.split("|")[1] == ch and it.get("run_x") is not None]
+    chars[ch] = {"vanilla": ch in VANILLA, "n": len(bs), "win": round(st.fmean(v[1] for v in bs), 4),
+                 "score": round(st.fmean(v[0] for v in bs), 2), "floor": round(st.fmean(v[2] for v in bs), 2),
+                 "pool_x": round(st.median(own), 3) if own else None, "pool_n": len(own),
+                 "yard_med": round(ystat[ch][0], 3) if ch in ystat else None, "yard_sd": round(ystat[ch][1], 3) if ch in ystat else None}
+
+meta = {"tag": tag, "chars": chars, "anchor": anchor, "median": {ch: {b: round(v, 3) for b, v in m.items()} for ch, m in med.items()}, "sd": round(sd, 3),
         "n_cards": len(out), "seeds": max((reach[k][1] for k in reach), default=0),
         "reach": {ch: round(sum(v[0] for k, v in reach.items() if k[0] == ch) / max(1, sum(v[1] for k, v in reach.items() if k[0] == ch)), 3)
                   for ch in sorted({k[0] for k in reach})}}

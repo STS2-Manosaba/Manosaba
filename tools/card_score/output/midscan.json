@@ -1,6 +1,206 @@
 {
 "meta": {
 "tag": "midscan_a1",
+"chars": {
+"Defect": {
+"vanilla": true,
+"n": 120,
+"win": 0.0,
+"score": 29.43,
+"floor": 23.6,
+"pool_x": null,
+"pool_n": 0,
+"yard_med": null,
+"yard_sd": null
+},
+"HasumiLeia": {
+"vanilla": false,
+"n": 120,
+"win": 0.2083,
+"score": 60.12,
+"floor": 37.31,
+"pool_x": 0.946,
+"pool_n": 40,
+"yard_med": -2.538,
+"yard_sd": 3.592
+},
+"HikamiMeruru": {
+"vanilla": false,
+"n": 120,
+"win": 0.1167,
+"score": 37.35,
+"floor": 25.19,
+"pool_x": 0.915,
+"pool_n": 14,
+"yard_med": 3.144,
+"yard_sd": 3.992
+},
+"HoshoMago": {
+"vanilla": false,
+"n": 120,
+"win": 0.0,
+"score": 19.17,
+"floor": 16.25,
+"pool_x": null,
+"pool_n": 0,
+"yard_med": null,
+"yard_sd": null
+},
+"Ironclad": {
+"vanilla": true,
+"n": 120,
+"win": 0.0,
+"score": 21.51,
+"floor": 18.43,
+"pool_x": null,
+"pool_n": 0,
+"yard_med": null,
+"yard_sd": null
+},
+"JogasakiNoah": {
+"vanilla": false,
+"n": 120,
+"win": 0.6667,
+"score": 89.9,
+"floor": 44.4,
+"pool_x": 0.882,
+"pool_n": 17,
+"yard_med": -1.418,
+"yard_sd": 2.82
+},
+"KurobeNanoka": {
+"vanilla": false,
+"n": 120,
+"win": 0.5917,
+"score": 85.3,
+"floor": 43.56,
+"pool_x": 0.94,
+"pool_n": 35,
+"yard_med": -2.733,
+"yard_sd": 3.722
+},
+"NatsumeAnan": {
+"vanilla": false,
+"n": 120,
+"win": 0.2917,
+"score": 61.68,
+"floor": 36.02,
+"pool_x": 0.946,
+"pool_n": 14,
+"yard_med": -1.781,
+"yard_sd": 4.35
+},
+"Necrobinder": {
+"vanilla": true,
+"n": 120,
+"win": 0.0,
+"score": 18.1,
+"floor": 16.52,
+"pool_x": null,
+"pool_n": 0,
+"yard_med": null,
+"yard_sd": null
+},
+"NikaidoHiro": {
+"vanilla": false,
+"n": 120,
+"win": 0.025,
+"score": 32.45,
+"floor": 23.94,
+"pool_x": 0.945,
+"pool_n": 19,
+"yard_med": 0.175,
+"yard_sd": 4.245
+},
+"Regent": {
+"vanilla": true,
+"n": 120,
+"win": 0.0,
+"score": 24.33,
+"floor": 20.17,
+"pool_x": null,
+"pool_n": 0,
+"yard_med": null,
+"yard_sd": null
+},
+"SaekiMiria": {
+"vanilla": false,
+"n": 120,
+"win": 0.125,
+"score": 47.1,
+"floor": 30.88,
+"pool_x": 0.984,
+"pool_n": 31,
+"yard_med": -1.759,
+"yard_sd": 4.575
+},
+"SakurabaEma": {
+"vanilla": false,
+"n": 120,
+"win": 0.2167,
+"score": 64.36,
+"floor": 39.27,
+"pool_x": 1.116,
+"pool_n": 35,
+"yard_med": 0.473,
+"yard_sd": 3.799
+},
+"SawatariCoco": {
+"vanilla": false,
+"n": 120,
+"win": 0.2417,
+"score": 57.98,
+"floor": 34.97,
+"pool_x": 0.982,
+"pool_n": 37,
+"yard_med": -0.909,
+"yard_sd": 4.821
+},
+"ShitoAlisa": {
+"vanilla": false,
+"n": 120,
+"win": 0.3333,
+"score": 66.73,
+"floor": 38.17,
+"pool_x": 1.006,
+"pool_n": 19,
+"yard_med": -1.042,
+"yard_sd": 5.658
+},
+"Silent": {
+"vanilla": true,
+"n": 120,
+"win": 0.0,
+"score": 19.62,
+"floor": 17.54,
+"pool_x": null,
+"pool_n": 0,
+"yard_med": null,
+"yard_sd": null
+},
+"TachibanaSherry": {
+"vanilla": false,
+"n": 120,
+"win": 0.4667,
+"score": 77.1,
+"floor": 41.43,
+"pool_x": 0.87,
+"pool_n": 33,
+"yard_med": 0.264,
+"yard_sd": 3.508
+},
+"TonoHanna": {
+"vanilla": false,
+"n": 120,
+"win": 0.1167,
+"score": 41.44,
+"floor": 27.71,
+"pool_x": 1.021,
+"pool_n": 35,
+"yard_med": 1.603,
+"yard_sd": 4.452
+}
+},
 "anchor": "per_char",
 "median": {
 "Defect": {
@@ -174,7 +374,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.239,
-"run_a2": 1.019
+"run_a2": 1.019,
+"run_x": null
 },
 "original|Defect|BoostAway": {
 "run_rel": 0.992,
@@ -198,7 +399,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.988,
-"run_a2": 0.997
+"run_a2": 0.997,
+"run_x": null
 },
 "original|Defect|ChargeBattery": {
 "run_rel": 0.921,
@@ -222,7 +424,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.01,
-"run_a2": 0.787
+"run_a2": 0.787,
+"run_x": null
 },
 "original|Defect|ConsumingShadow": {
 "run_rel": 1.062,
@@ -246,7 +449,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.125,
-"run_a2": 0.967
+"run_a2": 0.967,
+"run_x": null
 },
 "original|Defect|DoubleEnergy": {
 "run_rel": 0.822,
@@ -270,7 +474,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.89,
-"run_a2": 0.72
+"run_a2": 0.72,
+"run_x": null
 },
 "original|Defect|Ftl": {
 "run_rel": 1.303,
@@ -294,7 +499,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.417,
-"run_a2": 1.133
+"run_a2": 1.133,
+"run_x": null
 },
 "original|Defect|GunkUp": {
 "run_rel": 0.993,
@@ -318,7 +524,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.07,
-"run_a2": 0.877
+"run_a2": 0.877,
+"run_x": null
 },
 "original|Defect|IceLance": {
 "run_rel": 1.276,
@@ -342,7 +549,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.538,
-"run_a2": 0.883
+"run_a2": 0.883,
+"run_x": null
 },
 "original|Defect|MeteorStrike": {
 "run_rel": 0.867,
@@ -366,7 +574,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.85,
-"run_a2": 0.893
+"run_a2": 0.893,
+"run_x": null
 },
 "original|Defect|Quadcast": {
 "run_rel": 1.068,
@@ -390,7 +599,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.039,
-"run_a2": 1.11
+"run_a2": 1.11,
+"run_x": null
 },
 "original|Defect|Scrape": {
 "run_rel": 0.716,
@@ -414,7 +624,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.55,
-"run_a2": 0.965
+"run_a2": 0.965,
+"run_x": null
 },
 "original|Defect|Spinner": {
 "run_rel": 1.435,
@@ -438,7 +649,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.499,
-"run_a2": 1.338
+"run_a2": 1.338,
+"run_x": null
 },
 "original|Defect|Synchronize": {
 "run_rel": 0.955,
@@ -462,7 +674,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.982,
-"run_a2": 0.914
+"run_a2": 0.914,
+"run_x": null
 },
 "original|Defect|Turbo": {
 "run_rel": 0.988,
@@ -486,7 +699,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.014,
-"run_a2": 0.948
+"run_a2": 0.948,
+"run_x": null
 },
 "original|Defect|AllForOne": {
 "run_rel": 0.914,
@@ -510,7 +724,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.96,
-"run_a2": 0.844
+"run_a2": 0.844,
+"run_x": null
 },
 "original|Defect|BootSequence": {
 "run_rel": 1.003,
@@ -534,7 +749,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.066,
-"run_a2": 0.907
+"run_a2": 0.907,
+"run_x": null
 },
 "original|Defect|Chill": {
 "run_rel": 1.29,
@@ -558,7 +774,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.477,
-"run_a2": 1.01
+"run_a2": 1.01,
+"run_x": null
 },
 "original|Defect|Coolant": {
 "run_rel": 1.121,
@@ -582,7 +799,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.267,
-"run_a2": 0.903
+"run_a2": 0.903,
+"run_x": null
 },
 "original|Defect|EchoForm": {
 "run_rel": 0.932,
@@ -606,7 +824,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.947,
-"run_a2": 0.909
+"run_a2": 0.909,
+"run_x": null
 },
 "original|Defect|Fusion": {
 "run_rel": 0.877,
@@ -630,7 +849,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.836,
-"run_a2": 0.939
+"run_a2": 0.939,
+"run_x": null
 },
 "original|Defect|Hailstorm": {
 "run_rel": 1.0,
@@ -654,7 +874,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.028,
-"run_a2": 0.959
+"run_a2": 0.959,
+"run_x": null
 },
 "original|Defect|Iteration": {
 "run_rel": 0.832,
@@ -678,7 +899,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.776,
-"run_a2": 0.917
+"run_a2": 0.917,
+"run_x": null
 },
 "original|Defect|Modded": {
 "run_rel": 1.032,
@@ -702,7 +924,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.945,
-"run_a2": 1.164
+"run_a2": 1.164,
+"run_x": null
 },
 "original|Defect|Rainbow": {
 "run_rel": 1.068,
@@ -726,7 +949,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.117,
-"run_a2": 0.996
+"run_a2": 0.996,
+"run_x": null
 },
 "original|Defect|ShadowShield": {
 "run_rel": 1.195,
@@ -750,7 +974,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.341,
-"run_a2": 0.975
+"run_a2": 0.975,
+"run_x": null
 },
 "original|Defect|Storm": {
 "run_rel": 0.705,
@@ -774,7 +999,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.649,
-"run_a2": 0.788
+"run_a2": 0.788,
+"run_x": null
 },
 "original|Defect|Synthesis": {
 "run_rel": 1.001,
@@ -798,7 +1024,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.004,
-"run_a2": 0.997
+"run_a2": 0.997,
+"run_x": null
 },
 "original|Defect|Uproar": {
 "run_rel": 0.923,
@@ -822,7 +1049,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.939,
-"run_a2": 0.9
+"run_a2": 0.9,
+"run_x": null
 },
 "original|Defect|BallLightning": {
 "run_rel": 1.179,
@@ -846,7 +1074,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.255,
-"run_a2": 1.065
+"run_a2": 1.065,
+"run_x": null
 },
 "original|Defect|Buffer": {
 "run_rel": 1.001,
@@ -870,7 +1099,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.979,
-"run_a2": 1.035
+"run_a2": 1.035,
+"run_x": null
 },
 "original|Defect|Claw": {
 "run_rel": 1.057,
@@ -894,7 +1124,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.119,
-"run_a2": 0.964
+"run_a2": 0.964,
+"run_x": null
 },
 "original|Defect|Coolheaded": {
 "run_rel": 0.967,
@@ -918,7 +1149,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.917,
-"run_a2": 1.042
+"run_a2": 1.042,
+"run_x": null
 },
 "original|Defect|Feral": {
 "run_rel": 0.622,
@@ -942,7 +1174,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.498,
-"run_a2": 0.807
+"run_a2": 0.807,
+"run_x": null
 },
 "original|Defect|GeneticAlgorithm": {
 "run_rel": 0.804,
@@ -966,7 +1199,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.82,
-"run_a2": 0.78
+"run_a2": 0.78,
+"run_x": null
 },
 "original|Defect|HelixDrill": {
 "run_rel": 1.222,
@@ -990,7 +1224,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.319,
-"run_a2": 1.077
+"run_a2": 1.077,
+"run_x": null
 },
 "original|Defect|Leap": {
 "run_rel": 1.007,
@@ -1014,7 +1249,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.003,
-"run_a2": 1.013
+"run_a2": 1.013,
+"run_x": null
 },
 "original|Defect|MomentumStrike": {
 "run_rel": 1.021,
@@ -1038,7 +1274,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.982,
-"run_a2": 1.081
+"run_a2": 1.081,
+"run_x": null
 },
 "original|Defect|Reboot": {
 "run_rel": 0.883,
@@ -1062,7 +1299,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.947,
-"run_a2": 0.786
+"run_a2": 0.786,
+"run_x": null
 },
 "original|Defect|Shatter": {
 "run_rel": 1.086,
@@ -1086,7 +1324,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.151,
-"run_a2": 0.99
+"run_a2": 0.99,
+"run_x": null
 },
 "original|Defect|Subroutine": {
 "run_rel": 0.657,
@@ -1110,7 +1349,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.572,
-"run_a2": 0.785
+"run_a2": 0.785,
+"run_x": null
 },
 "original|Defect|Tempest": {
 "run_rel": 1.072,
@@ -1134,7 +1374,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.204,
-"run_a2": 0.875
+"run_a2": 0.875,
+"run_x": null
 },
 "original|Defect|Voltaic": {
 "run_rel": 1.0,
@@ -1158,7 +1399,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.048,
-"run_a2": 0.928
+"run_a2": 0.928,
+"run_x": null
 },
 "original|Defect|Barrage": {
 "run_rel": 0.993,
@@ -1182,7 +1424,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.027,
-"run_a2": 0.942
+"run_a2": 0.942,
+"run_x": null
 },
 "original|Defect|BulkUp": {
 "run_rel": 1.129,
@@ -1206,7 +1449,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.247,
-"run_a2": 0.952
+"run_a2": 0.952,
+"run_x": null
 },
 "original|Defect|ColdSnap": {
 "run_rel": 1.117,
@@ -1230,7 +1474,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.218,
-"run_a2": 0.964
+"run_a2": 0.964,
+"run_x": null
 },
 "original|Defect|CreativeAi": {
 "run_rel": 0.81,
@@ -1254,7 +1499,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.667,
-"run_a2": 1.025
+"run_a2": 1.025,
+"run_x": null
 },
 "original|Defect|FightThrough": {
 "run_rel": 1.146,
@@ -1278,7 +1524,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.307,
-"run_a2": 0.904
+"run_a2": 0.904,
+"run_x": null
 },
 "original|Defect|Glacier": {
 "run_rel": 1.05,
@@ -1302,7 +1549,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.154,
-"run_a2": 0.894
+"run_a2": 0.894,
+"run_x": null
 },
 "original|Defect|Hologram": {
 "run_rel": 0.847,
@@ -1326,7 +1574,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.831,
-"run_a2": 0.871
+"run_a2": 0.871,
+"run_x": null
 },
 "original|Defect|LightningRod": {
 "run_rel": 1.199,
@@ -1350,7 +1599,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.347,
-"run_a2": 0.977
+"run_a2": 0.977,
+"run_x": null
 },
 "original|Defect|MultiCast": {
 "run_rel": 0.792,
@@ -1374,7 +1624,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.732,
-"run_a2": 0.883
+"run_a2": 0.883,
+"run_x": null
 },
 "original|Defect|Refract": {
 "run_rel": 1.148,
@@ -1398,7 +1649,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.157,
-"run_a2": 1.136
+"run_a2": 1.136,
+"run_x": null
 },
 "original|Defect|SignalBoost": {
 "run_rel": 0.888,
@@ -1422,7 +1674,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.846,
-"run_a2": 0.951
+"run_a2": 0.951,
+"run_x": null
 },
 "original|Defect|Sunder": {
 "run_rel": 0.71,
@@ -1446,7 +1699,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.658,
-"run_a2": 0.788
+"run_a2": 0.788,
+"run_x": null
 },
 "original|Defect|TeslaCoil": {
 "run_rel": 1.201,
@@ -1470,7 +1724,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.335,
-"run_a2": 1.001
+"run_a2": 1.001,
+"run_x": null
 },
 "original|Defect|WhiteNoise": {
 "run_rel": 0.983,
@@ -1494,7 +1749,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.023,
-"run_a2": 0.923
+"run_a2": 0.923,
+"run_x": null
 },
 "original|Defect|BeamCell": {
 "run_rel": 1.056,
@@ -1518,7 +1774,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.126,
-"run_a2": 0.952
+"run_a2": 0.952,
+"run_x": null
 },
 "original|Defect|Capacitor": {
 "run_rel": 0.845,
@@ -1542,7 +1799,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.832,
-"run_a2": 0.865
+"run_a2": 0.865,
+"run_x": null
 },
 "original|Defect|Compact": {
 "run_rel": 0.932,
@@ -1566,7 +1824,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.984,
-"run_a2": 0.852
+"run_a2": 0.852,
+"run_x": null
 },
 "original|Defect|Darkness": {
 "run_rel": 1.053,
@@ -1590,7 +1849,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.107,
-"run_a2": 0.972
+"run_a2": 0.972,
+"run_x": null
 },
 "original|Defect|FlakCannon": {
 "run_rel": 0.861,
@@ -1614,7 +1874,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.88,
-"run_a2": 0.832
+"run_a2": 0.832,
+"run_x": null
 },
 "original|Defect|Glasswork": {
 "run_rel": 1.283,
@@ -1638,7 +1899,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.488,
-"run_a2": 0.975
+"run_a2": 0.975,
+"run_x": null
 },
 "original|Defect|Hotfix": {
 "run_rel": 0.948,
@@ -1662,7 +1924,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.919,
-"run_a2": 0.99
+"run_a2": 0.99,
+"run_x": null
 },
 "original|Defect|Loop": {
 "run_rel": 0.87,
@@ -1686,7 +1949,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.765,
-"run_a2": 1.026
+"run_a2": 1.026,
+"run_x": null
 },
 "original|Defect|Null": {
 "run_rel": 1.277,
@@ -1710,7 +1974,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.432,
-"run_a2": 1.046
+"run_a2": 1.046,
+"run_x": null
 },
 "original|Defect|RocketPunch": {
 "run_rel": 1.017,
@@ -1734,7 +1999,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.036,
-"run_a2": 0.988
+"run_a2": 0.988,
+"run_x": null
 },
 "original|Defect|Skim": {
 "run_rel": 0.91,
@@ -1758,7 +2024,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.894,
-"run_a2": 0.933
+"run_a2": 0.933,
+"run_x": null
 },
 "original|Defect|Supercritical": {
 "run_rel": 0.968,
@@ -1782,7 +2049,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.015,
-"run_a2": 0.896
+"run_a2": 0.896,
+"run_x": null
 },
 "original|Defect|Thunder": {
 "run_rel": 1.057,
@@ -1806,7 +2074,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.98,
-"run_a2": 1.172
+"run_a2": 1.172,
+"run_x": null
 },
 "original|Defect|BiasedCognition": {
 "run_rel": 1.038,
@@ -1830,7 +2099,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.035,
-"run_a2": 1.043
+"run_a2": 1.043,
+"run_x": null
 },
 "original|Defect|Chaos": {
 "run_rel": 1.114,
@@ -1854,7 +2124,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.258,
-"run_a2": 0.897
+"run_a2": 0.897,
+"run_x": null
 },
 "original|Defect|CompileDriver": {
 "run_rel": 0.835,
@@ -1878,7 +2149,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.762,
-"run_a2": 0.945
+"run_a2": 0.945,
+"run_x": null
 },
 "original|Defect|Defragment": {
 "run_rel": 1.175,
@@ -1902,7 +2174,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.224,
-"run_a2": 1.103
+"run_a2": 1.103,
+"run_x": null
 },
 "original|Defect|FocusedStrike": {
 "run_rel": 1.095,
@@ -1926,7 +2199,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.229,
-"run_a2": 0.894
+"run_a2": 0.894,
+"run_x": null
 },
 "original|Defect|GoForTheEyes": {
 "run_rel": 1.27,
@@ -1950,7 +2224,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.472,
-"run_a2": 0.968
+"run_a2": 0.968,
+"run_x": null
 },
 "original|Defect|Hyperbeam": {
 "run_rel": 1.355,
@@ -1974,7 +2249,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.497,
-"run_a2": 1.141
+"run_a2": 1.141,
+"run_x": null
 },
 "original|Defect|MachineLearning": {
 "run_rel": 0.914,
@@ -1998,7 +2274,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.921,
-"run_a2": 0.903
+"run_a2": 0.903,
+"run_x": null
 },
 "original|Defect|Overclock": {
 "run_rel": 0.987,
@@ -2022,7 +2299,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.995,
-"run_a2": 0.975
+"run_a2": 0.975,
+"run_x": null
 },
 "original|Defect|Scavenge": {
 "run_rel": 0.898,
@@ -2046,7 +2324,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.903,
-"run_a2": 0.891
+"run_a2": 0.891,
+"run_x": null
 },
 "original|Defect|Smokestack": {
 "run_rel": 0.905,
@@ -2070,7 +2349,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.903,
-"run_a2": 0.907
+"run_a2": 0.907,
+"run_x": null
 },
 "original|Defect|SweepingBeam": {
 "run_rel": 1.063,
@@ -2094,7 +2374,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 1.134,
-"run_a2": 0.955
+"run_a2": 0.955,
+"run_x": null
 },
 "original|Defect|TrashToTreasure": {
 "run_rel": 0.938,
@@ -2118,7 +2399,8 @@
 "run_n": 75,
 "run_chars": 1,
 "run_a1": 0.906,
-"run_a2": 0.986
+"run_a2": 0.986,
+"run_x": null
 },
 "mod|HasumiLeia|AdvancedProjection": {
 "run_rel": 0.969,
@@ -2142,7 +2424,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.643,
-"run_a2": 1.228
+"run_a2": 1.228,
+"run_x": 0.868
 },
 "mod|HasumiLeia|Clusterphobia": {
 "run_rel": 0.858,
@@ -2166,7 +2449,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.221,
-"run_a2": 1.363
+"run_a2": 1.363,
+"run_x": 0.739
 },
 "mod|HasumiLeia|DefensiveStance": {
 "run_rel": 0.802,
@@ -2190,7 +2474,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.435,
-"run_a2": 1.093
+"run_a2": 1.093,
+"run_x": 0.832
 },
 "mod|HasumiLeia|Linear": {
 "run_rel": 0.97,
@@ -2214,7 +2499,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.696,
-"run_a2": 1.187
+"run_a2": 1.187,
+"run_x": 1.017
 },
 "mod|HasumiLeia|PortableFletchingStation": {
 "run_rel": 0.829,
@@ -2238,7 +2524,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.624,
-"run_a2": 0.992
+"run_a2": 0.992,
+"run_x": 0.707
 },
 "mod|HasumiLeia|RapierMastery": {
 "run_rel": 1.531,
@@ -2262,7 +2549,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 1.415,
-"run_a2": 1.622
+"run_a2": 1.622,
+"run_x": 1.67
 },
 "mod|HasumiLeia|Shrug": {
 "run_rel": 1.252,
@@ -2286,7 +2574,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 1.152,
-"run_a2": 1.33
+"run_a2": 1.33,
+"run_x": 1.341
 },
 "mod|HasumiLeia|SpearMastery": {
 "run_rel": 0.744,
@@ -2310,7 +2599,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.326,
-"run_a2": 1.074
+"run_a2": 1.074,
+"run_x": 0.608
 },
 "mod|HasumiLeia|SweepingEdge": {
 "run_rel": 1.321,
@@ -2334,7 +2624,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 1.597,
-"run_a2": 1.102
+"run_a2": 1.102,
+"run_x": 1.421
 },
 "mod|HasumiLeia|Comedian": {
 "run_rel": 1.331,
@@ -2358,7 +2649,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 1.308,
-"run_a2": 1.35
+"run_a2": 1.35,
+"run_x": 1.284
 },
 "mod|HasumiLeia|LookUfo": {
 "run_rel": 0.96,
@@ -2382,7 +2674,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.898,
-"run_a2": 1.009
+"run_a2": 1.009,
+"run_x": 1.014
 },
 "mod|HasumiLeia|RapierTrick": {
 "run_rel": 1.185,
@@ -2406,7 +2699,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 1.089,
-"run_a2": 1.262
+"run_a2": 1.262,
+"run_x": 1.265
 },
 "mod|HasumiLeia|StarburstStream": {
 "run_rel": 0.746,
@@ -2430,7 +2724,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.542,
-"run_a2": 0.909
+"run_a2": 0.909,
+"run_x": 0.768
 },
 "mod|HasumiLeia|TheCenterOfTheWorldIs": {
 "run_rel": 1.143,
@@ -2454,7 +2749,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 1.14,
-"run_a2": 1.145
+"run_a2": 1.145,
+"run_x": 1.224
 },
 "mod|HasumiLeia|AttractAttention": {
 "run_rel": 0.659,
@@ -2478,7 +2774,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.557,
-"run_a2": 0.74
+"run_a2": 0.74,
+"run_x": 0.667
 },
 "mod|HasumiLeia|GateOfBabylon": {
 "run_rel": 0.664,
@@ -2502,7 +2799,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.652,
-"run_a2": 0.674
+"run_a2": 0.674,
+"run_x": 0.673
 },
 "mod|HasumiLeia|IAmReborn": {
 "run_rel": 0.873,
@@ -2526,7 +2824,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.976,
-"run_a2": 0.792
+"run_a2": 0.792,
+"run_x": 0.914
 },
 "mod|HasumiLeia|Pride": {
 "run_rel": 1.111,
@@ -2550,7 +2849,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.731,
-"run_a2": 1.413
+"run_a2": 1.413,
+"run_x": 1.188
 },
 "mod|HasumiLeia|StardustMirage": {
 "run_rel": 0.741,
@@ -2574,7 +2874,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.751,
-"run_a2": 0.733
+"run_a2": 0.733,
+"run_x": 0.605
 },
 "mod|HasumiLeia|TourLive": {
 "run_rel": 1.0,
@@ -2598,7 +2899,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.819,
-"run_a2": 1.143
+"run_a2": 1.143,
+"run_x": 1.052
 },
 "mod|HasumiLeia|Crowning": {
 "run_rel": 0.859,
@@ -2622,7 +2924,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.707,
-"run_a2": 0.98
+"run_a2": 0.98,
+"run_x": 0.804
 },
 "mod|HasumiLeia|FinalAttack": {
 "run_rel": 1.034,
@@ -2646,7 +2949,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 1.215,
-"run_a2": 0.891
+"run_a2": 0.891,
+"run_x": 1.091
 },
 "mod|HasumiLeia|GazeGuiding": {
 "run_rel": 1.108,
@@ -2670,7 +2974,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.621,
-"run_a2": 1.494
+"run_a2": 1.494,
+"run_x": 1.09
 },
 "mod|HasumiLeia|ParallelSting": {
 "run_rel": 0.683,
@@ -2694,7 +2999,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.674,
-"run_a2": 0.691
+"run_a2": 0.691,
+"run_x": 0.687
 },
 "mod|HasumiLeia|RealisticActing": {
 "run_rel": 1.472,
@@ -2718,7 +3024,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 1.348,
-"run_a2": 1.57
+"run_a2": 1.57,
+"run_x": 1.446
 },
 "mod|HasumiLeia|SlidingStep": {
 "run_rel": 1.456,
@@ -2742,7 +3049,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 1.486,
-"run_a2": 1.432
+"run_a2": 1.432,
+"run_x": 1.428
 },
 "mod|HasumiLeia|StarSplash": {
 "run_rel": 1.197,
@@ -2766,7 +3074,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.973,
-"run_a2": 1.374
+"run_a2": 1.374,
+"run_x": 1.286
 },
 "mod|HasumiLeia|TreeBranch": {
 "run_rel": 0.835,
@@ -2790,7 +3099,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.748,
-"run_a2": 0.904
+"run_a2": 0.904,
+"run_x": 0.862
 },
 "mod|HasumiLeia|Dancing": {
 "run_rel": 1.262,
@@ -2814,7 +3124,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 1.056,
-"run_a2": 1.424
+"run_a2": 1.424,
+"run_x": 1.353
 },
 "mod|HasumiLeia|GuardBreak": {
 "run_rel": 0.946,
@@ -2838,7 +3149,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.64,
-"run_a2": 1.188
+"run_a2": 1.188,
+"run_x": 0.841
 },
 "mod|HasumiLeia|Projection": {
 "run_rel": 0.535,
@@ -2862,7 +3174,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.108,
-"run_a2": 0.873
+"run_a2": 0.873,
+"run_x": 0.516
 },
 "mod|HasumiLeia|ShowOff": {
 "run_rel": 1.236,
@@ -2886,7 +3199,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 1.153,
-"run_a2": 1.302
+"run_a2": 1.302,
+"run_x": 1.332
 },
 "mod|HasumiLeia|SmartSpear": {
 "run_rel": 0.939,
@@ -2910,7 +3224,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.525,
-"run_a2": 1.268
+"run_a2": 1.268,
+"run_x": 0.833
 },
 "mod|HasumiLeia|StrongSake": {
 "run_rel": 0.816,
@@ -2934,7 +3249,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.868,
-"run_a2": 0.774
+"run_a2": 0.774,
+"run_x": 0.691
 },
 "mod|HasumiLeia|UnlimitedSpearWork": {
 "run_rel": 0.065,
@@ -2958,7 +3274,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": -0.256,
-"run_a2": 0.32
+"run_a2": 0.32,
+"run_x": -0.016
 },
 "mod|HasumiLeia|CeremonialSword": {
 "run_rel": 1.545,
@@ -2982,7 +3299,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 1.227,
-"run_a2": 1.797
+"run_a2": 1.797,
+"run_x": 1.686
 },
 "mod|HasumiLeia|Juggling": {
 "run_rel": 1.052,
@@ -3006,7 +3324,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.862,
-"run_a2": 1.203
+"run_a2": 1.203,
+"run_x": 0.963
 },
 "mod|HasumiLeia|QuadruplePain": {
 "run_rel": 0.81,
@@ -3030,7 +3349,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.437,
-"run_a2": 1.105
+"run_a2": 1.105,
+"run_x": 0.684
 },
 "mod|HasumiLeia|ShowYouTheUnseen": {
 "run_rel": 0.886,
@@ -3054,7 +3374,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.779,
-"run_a2": 0.97
+"run_a2": 0.97,
+"run_x": 0.928
 },
 "mod|HasumiLeia|SmoothMove": {
 "run_rel": 1.24,
@@ -3078,7 +3399,8 @@
 "run_n": 104,
 "run_chars": 1,
 "run_a1": 0.762,
-"run_a2": 1.619
+"run_a2": 1.619,
+"run_x": 1.179
 },
 "mod|HikamiMeruru|PrimalPotionPower": {
 "run_rel": 0.668,
@@ -3102,7 +3424,8 @@
 "run_n": 70,
 "run_chars": 1,
 "run_a1": 0.309,
-"run_a2": 1.095
+"run_a2": 1.095,
+"run_x": 0.625
 },
 "mod|HikamiMeruru|AutomatedPotionMix": {
 "run_rel": 2.121,
@@ -3126,7 +3449,8 @@
 "run_n": 70,
 "run_chars": 1,
 "run_a1": 1.881,
-"run_a2": 2.406
+"run_a2": 2.406,
+"run_x": 2.289
 },
 "mod|HikamiMeruru|GrandHeal": {
 "run_rel": 1.031,
@@ -3150,7 +3474,8 @@
 "run_n": 70,
 "run_chars": 1,
 "run_a1": 0.812,
-"run_a2": 1.291
+"run_a2": 1.291,
+"run_x": 1.015
 },
 "mod|HikamiMeruru|Incitement": {
 "run_rel": 0.687,
@@ -3174,7 +3499,8 @@
 "run_n": 70,
 "run_chars": 1,
 "run_a1": 0.094,
-"run_a2": 1.39
+"run_a2": 1.39,
+"run_x": 0.586
 },
 "mod|HikamiMeruru|QuickHeal": {
 "run_rel": 1.602,
@@ -3198,7 +3524,8 @@
 "run_n": 70,
 "run_chars": 1,
 "run_a1": 1.312,
-"run_a2": 1.947
+"run_a2": 1.947,
+"run_x": 1.752
 },
 "mod|HikamiMeruru|PotionFactory": {
 "run_rel": 4.37,
@@ -3222,7 +3549,8 @@
 "run_n": 69,
 "run_chars": 1,
 "run_a1": 5.037,
-"run_a2": 3.553
+"run_a2": 3.553,
+"run_x": 4.458
 },
 "mod|HikamiMeruru|CollectData": {
 "run_rel": 0.729,
@@ -3246,7 +3574,8 @@
 "run_n": 70,
 "run_chars": 1,
 "run_a1": 0.567,
-"run_a2": 0.922
+"run_a2": 0.922,
+"run_x": 0.848
 },
 "mod|HikamiMeruru|HikamiMeruruExaid": {
 "run_rel": 0.41,
@@ -3270,7 +3599,8 @@
 "run_n": 70,
 "run_chars": 1,
 "run_a1": 0.266,
-"run_a2": 0.581
+"run_a2": 0.581,
+"run_x": 0.358
 },
 "mod|HikamiMeruru|MeruruInfirmary": {
 "run_rel": 1.7,
@@ -3294,7 +3624,8 @@
 "run_n": 70,
 "run_chars": 1,
 "run_a1": 1.861,
-"run_a2": 1.509
+"run_a2": 1.509,
+"run_x": 1.853
 },
 "mod|HikamiMeruru|PotionThrow": {
 "run_rel": 0.317,
@@ -3318,7 +3649,8 @@
 "run_n": 70,
 "run_chars": 1,
 "run_a1": -0.019,
-"run_a2": 0.717
+"run_a2": 0.717,
+"run_x": 0.421
 },
 "mod|HikamiMeruru|ShotsFired": {
 "run_rel": 0.852,
@@ -3342,7 +3674,8 @@
 "run_n": 70,
 "run_chars": 1,
 "run_a1": 0.76,
-"run_a2": 0.962
+"run_a2": 0.962,
+"run_x": 0.758
 },
 "mod|HikamiMeruru|WitchesCauldron": {
 "run_rel": 1.013,
@@ -3366,7 +3699,8 @@
 "run_n": 70,
 "run_chars": 1,
 "run_a1": 0.773,
-"run_a2": 1.297
+"run_a2": 1.297,
+"run_x": 0.982
 },
 "mod|HikamiMeruru|CollectPotions": {
 "run_rel": 1.19,
@@ -3390,7 +3724,8 @@
 "run_n": 70,
 "run_chars": 1,
 "run_a1": 0.809,
-"run_a2": 1.643
+"run_a2": 1.643,
+"run_x": 1.108
 },
 "mod|HikamiMeruru|NanokaPuzzle": {
 "run_rel": -0.495,
@@ -3414,7 +3749,8 @@
 "run_n": 70,
 "run_chars": 1,
 "run_a1": -0.913,
-"run_a2": 0.002
+"run_a2": 0.002,
+"run_x": -0.579
 },
 "mod|HoshoMago|Death": {
 "run_rel": 1.181,
@@ -3438,7 +3774,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 1.084,
-"run_a2": 1.501
+"run_a2": 1.501,
+"run_x": null
 },
 "mod|HoshoMago|TheChariot": {
 "run_rel": 0.957,
@@ -3462,7 +3799,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 0.942,
-"run_a2": 1.007
+"run_a2": 1.007,
+"run_x": null
 },
 "mod|HoshoMago|TheHermit": {
 "run_rel": 0.995,
@@ -3486,7 +3824,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 0.974,
-"run_a2": 1.065
+"run_a2": 1.065,
+"run_x": null
 },
 "mod|HoshoMago|TheStar": {
 "run_rel": 1.497,
@@ -3510,7 +3849,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 1.473,
-"run_a2": 1.578
+"run_a2": 1.578,
+"run_x": null
 },
 "mod|HoshoMago|Echoes": {
 "run_rel": 0.741,
@@ -3534,7 +3874,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 0.749,
-"run_a2": 0.717
+"run_a2": 0.717,
+"run_x": null
 },
 "mod|HoshoMago|TheDevil": {
 "run_rel": 0.653,
@@ -3558,7 +3899,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 0.57,
-"run_a2": 0.93
+"run_a2": 0.93,
+"run_x": null
 },
 "mod|HoshoMago|TheHierophant": {
 "run_rel": 1.369,
@@ -3582,7 +3924,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 1.461,
-"run_a2": 1.065
+"run_a2": 1.065,
+"run_x": null
 },
 "mod|HoshoMago|TheSun": {
 "run_rel": 1.198,
@@ -3606,7 +3949,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 1.317,
-"run_a2": 0.804
+"run_a2": 0.804,
+"run_x": null
 },
 "mod|HoshoMago|Judgement": {
 "run_rel": 0.658,
@@ -3630,7 +3974,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 0.549,
-"run_a2": 1.017
+"run_a2": 1.017,
+"run_x": null
 },
 "mod|HoshoMago|TheEmperor": {
 "run_rel": 1.351,
@@ -3654,7 +3999,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 1.247,
-"run_a2": 1.695
+"run_a2": 1.695,
+"run_x": null
 },
 "mod|HoshoMago|TheHighPriestess": {
 "run_rel": 1.305,
@@ -3678,7 +4024,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 1.222,
-"run_a2": 1.578
+"run_a2": 1.578,
+"run_x": null
 },
 "mod|HoshoMago|TheTower": {
 "run_rel": 0.768,
@@ -3702,7 +4049,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 0.737,
-"run_a2": 0.872
+"run_a2": 0.872,
+"run_x": null
 },
 "mod|HoshoMago|Justice": {
 "run_rel": 0.588,
@@ -3726,7 +4074,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 0.561,
-"run_a2": 0.678
+"run_a2": 0.678,
+"run_x": null
 },
 "mod|HoshoMago|TheEmpress": {
 "run_rel": 1.203,
@@ -3750,7 +4099,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 1.291,
-"run_a2": 0.91
+"run_a2": 0.91,
+"run_x": null
 },
 "mod|HoshoMago|TheLovers": {
 "run_rel": 0.852,
@@ -3774,7 +4124,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 0.896,
-"run_a2": 0.707
+"run_a2": 0.707,
+"run_x": null
 },
 "mod|HoshoMago|TheWorld": {
 "run_rel": 2.294,
@@ -3798,7 +4149,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 2.166,
-"run_a2": 2.715
+"run_a2": 2.715,
+"run_x": null
 },
 "mod|HoshoMago|Strength": {
 "run_rel": 1.295,
@@ -3822,7 +4174,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 1.356,
-"run_a2": 1.094
+"run_a2": 1.094,
+"run_x": null
 },
 "mod|HoshoMago|TheFool": {
 "run_rel": 1.0,
@@ -3846,7 +4199,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 1.036,
-"run_a2": 0.881
+"run_a2": 0.881,
+"run_x": null
 },
 "mod|HoshoMago|TheMagician": {
 "run_rel": 1.025,
@@ -3870,7 +4224,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 1.045,
-"run_a2": 0.959
+"run_a2": 0.959,
+"run_x": null
 },
 "mod|HoshoMago|WheelOfFortune": {
 "run_rel": 0.772,
@@ -3894,7 +4249,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 0.83,
-"run_a2": 0.581
+"run_a2": 0.581,
+"run_x": null
 },
 "mod|HoshoMago|Temperance": {
 "run_rel": 0.773,
@@ -3918,7 +4274,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 0.801,
-"run_a2": 0.678
+"run_a2": 0.678,
+"run_x": null
 },
 "mod|HoshoMago|TheHangedMan": {
 "run_rel": 1.115,
@@ -3942,7 +4299,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 1.174,
-"run_a2": 0.92
+"run_a2": 0.92,
+"run_x": null
 },
 "mod|HoshoMago|TheMoon": {
 "run_rel": 0.752,
@@ -3966,7 +4324,8 @@
 "run_n": 43,
 "run_chars": 1,
 "run_a1": 0.617,
-"run_a2": 1.201
+"run_a2": 1.201,
+"run_x": null
 },
 "original|Ironclad|Aggression": {
 "run_rel": 1.36,
@@ -3990,7 +4349,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.422,
-"run_a2": 1.09
+"run_a2": 1.09,
+"run_x": null
 },
 "original|Ironclad|Bloodletting": {
 "run_rel": 0.772,
@@ -4014,7 +4374,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.739,
-"run_a2": 0.919
+"run_a2": 0.919,
+"run_x": null
 },
 "original|Ironclad|Breakthrough": {
 "run_rel": 0.99,
@@ -4038,7 +4399,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.006,
-"run_a2": 0.919
+"run_a2": 0.919,
+"run_x": null
 },
 "original|Ironclad|Conflagration": {
 "run_rel": 1.097,
@@ -4062,7 +4424,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.158,
-"run_a2": 0.829
+"run_a2": 0.829,
+"run_x": null
 },
 "original|Ironclad|Dismantle": {
 "run_rel": 1.12,
@@ -4086,7 +4449,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.111,
-"run_a2": 1.161
+"run_a2": 1.161,
+"run_x": null
 },
 "original|Ironclad|FeelNoPain": {
 "run_rel": 0.892,
@@ -4110,7 +4474,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.845,
-"run_a2": 1.103
+"run_a2": 1.103,
+"run_x": null
 },
 "original|Ironclad|Headbutt": {
 "run_rel": 1.033,
@@ -4134,7 +4499,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.947,
-"run_a2": 1.412
+"run_a2": 1.412,
+"run_x": null
 },
 "original|Ironclad|Inferno": {
 "run_rel": 1.254,
@@ -4158,7 +4524,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.28,
-"run_a2": 1.142
+"run_a2": 1.142,
+"run_x": null
 },
 "original|Ironclad|MoltenFist": {
 "run_rel": 1.078,
@@ -4182,7 +4549,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.033,
-"run_a2": 1.277
+"run_a2": 1.277,
+"run_x": null
 },
 "original|Ironclad|Pillage": {
 "run_rel": 1.151,
@@ -4206,7 +4574,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.135,
-"run_a2": 1.219
+"run_a2": 1.219,
+"run_x": null
 },
 "original|Ironclad|Rupture": {
 "run_rel": 1.004,
@@ -4230,7 +4599,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.963,
-"run_a2": 1.18
+"run_a2": 1.18,
+"run_x": null
 },
 "original|Ironclad|Stoke": {
 "run_rel": 0.563,
@@ -4254,7 +4624,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.447,
-"run_a2": 1.071
+"run_a2": 1.071,
+"run_x": null
 },
 "original|Ironclad|Thrash": {
 "run_rel": 0.921,
@@ -4278,7 +4649,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.931,
-"run_a2": 0.877
+"run_a2": 0.877,
+"run_x": null
 },
 "original|Ironclad|Unrelenting": {
 "run_rel": 0.973,
@@ -4302,7 +4674,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.963,
-"run_a2": 1.016
+"run_a2": 1.016,
+"run_x": null
 },
 "original|Ironclad|Anger": {
 "run_rel": 1.196,
@@ -4326,7 +4699,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.2,
-"run_a2": 1.18
+"run_a2": 1.18,
+"run_x": null
 },
 "original|Ironclad|BloodWall": {
 "run_rel": 0.861,
@@ -4350,7 +4724,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.859,
-"run_a2": 0.87
+"run_a2": 0.87,
+"run_x": null
 },
 "original|Ironclad|Bully": {
 "run_rel": 1.312,
@@ -4374,7 +4749,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.381,
-"run_a2": 1.006
+"run_a2": 1.006,
+"run_x": null
 },
 "original|Ironclad|Corruption": {
 "run_rel": 0.809,
@@ -4398,7 +4774,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.783,
-"run_a2": 0.925
+"run_a2": 0.925,
+"run_x": null
 },
 "original|Ironclad|Dominate": {
 "run_rel": 0.966,
@@ -4422,7 +4799,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.96,
-"run_a2": 0.993
+"run_a2": 0.993,
+"run_x": null
 },
 "original|Ironclad|FiendFire": {
 "run_rel": 0.645,
@@ -4446,7 +4824,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.544,
-"run_a2": 1.09
+"run_a2": 1.09,
+"run_x": null
 },
 "original|Ironclad|Hellraiser": {
 "run_rel": 0.765,
@@ -4470,7 +4849,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.755,
-"run_a2": 0.809
+"run_a2": 0.809,
+"run_x": null
 },
 "original|Ironclad|Inflame": {
 "run_rel": 1.104,
@@ -4494,7 +4874,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.1,
-"run_a2": 1.122
+"run_a2": 1.122,
+"run_x": null
 },
 "original|Ironclad|NotYet": {
 "run_rel": 0.677,
@@ -4518,7 +4899,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.588,
-"run_a2": 1.071
+"run_a2": 1.071,
+"run_x": null
 },
 "original|Ironclad|PommelStrike": {
 "run_rel": 1.03,
@@ -4542,7 +4924,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.035,
-"run_a2": 1.006
+"run_a2": 1.006,
+"run_x": null
 },
 "original|Ironclad|SecondWind": {
 "run_rel": 0.74,
@@ -4566,7 +4949,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.658,
-"run_a2": 1.103
+"run_a2": 1.103,
+"run_x": null
 },
 "original|Ironclad|Stomp": {
 "run_rel": 0.928,
@@ -4590,7 +4974,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.908,
-"run_a2": 1.016
+"run_a2": 1.016,
+"run_x": null
 },
 "original|Ironclad|Thunderclap": {
 "run_rel": 1.116,
@@ -4614,7 +4999,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.11,
-"run_a2": 1.141
+"run_a2": 1.141,
+"run_x": null
 },
 "original|Ironclad|Uppercut": {
 "run_rel": 0.891,
@@ -4638,7 +5024,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.849,
-"run_a2": 1.074
+"run_a2": 1.074,
+"run_x": null
 },
 "original|Ironclad|Armaments": {
 "run_rel": 0.893,
@@ -4662,7 +5049,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.89,
-"run_a2": 0.909
+"run_a2": 0.909,
+"run_x": null
 },
 "original|Ironclad|Bludgeon": {
 "run_rel": 0.989,
@@ -4686,7 +5074,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.985,
-"run_a2": 1.006
+"run_a2": 1.006,
+"run_x": null
 },
 "original|Ironclad|BurningPact": {
 "run_rel": 0.878,
@@ -4710,7 +5099,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.867,
-"run_a2": 0.929
+"run_a2": 0.929,
+"run_x": null
 },
 "original|Ironclad|CrimsonMantle": {
 "run_rel": 1.602,
@@ -4734,7 +5124,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.694,
-"run_a2": 1.196
+"run_a2": 1.196,
+"run_x": null
 },
 "original|Ironclad|DrumOfBattle": {
 "run_rel": 0.728,
@@ -4758,7 +5149,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.704,
-"run_a2": 0.832
+"run_a2": 0.832,
+"run_x": null
 },
 "original|Ironclad|FightMe": {
 "run_rel": 1.527,
@@ -4782,7 +5174,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.599,
-"run_a2": 1.209
+"run_a2": 1.209,
+"run_x": null
 },
 "original|Ironclad|Hemokinesis": {
 "run_rel": 1.066,
@@ -4806,7 +5199,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.067,
-"run_a2": 1.064
+"run_a2": 1.064,
+"run_x": null
 },
 "original|Ironclad|IronWave": {
 "run_rel": 1.062,
@@ -4830,7 +5224,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.017,
-"run_a2": 1.258
+"run_a2": 1.258,
+"run_x": null
 },
 "original|Ironclad|Offering": {
 "run_rel": 1.047,
@@ -4854,7 +5249,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.068,
-"run_a2": 0.954
+"run_a2": 0.954,
+"run_x": null
 },
 "original|Ironclad|PrimalForce": {
 "run_rel": 1.034,
@@ -4878,7 +5274,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.993,
-"run_a2": 1.216
+"run_a2": 1.216,
+"run_x": null
 },
 "original|Ironclad|SetupStrike": {
 "run_rel": 0.961,
@@ -4902,7 +5299,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.951,
-"run_a2": 1.006
+"run_a2": 1.006,
+"run_x": null
 },
 "original|Ironclad|StoneArmor": {
 "run_rel": 1.061,
@@ -4926,7 +5324,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.001,
-"run_a2": 1.325
+"run_a2": 1.325,
+"run_x": null
 },
 "original|Ironclad|Tremble": {
 "run_rel": 1.01,
@@ -4950,7 +5349,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.033,
-"run_a2": 0.909
+"run_a2": 0.909,
+"run_x": null
 },
 "original|Ironclad|Vicious": {
 "run_rel": 0.855,
@@ -4974,7 +5374,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.805,
-"run_a2": 1.074
+"run_a2": 1.074,
+"run_x": null
 },
 "original|Ironclad|AshenStrike": {
 "run_rel": 0.887,
@@ -4998,7 +5399,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.818,
-"run_a2": 1.19
+"run_a2": 1.19,
+"run_x": null
 },
 "original|Ironclad|BodySlam": {
 "run_rel": 0.711,
@@ -5022,7 +5424,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.657,
-"run_a2": 0.948
+"run_a2": 0.948,
+"run_x": null
 },
 "original|Ironclad|Cascade": {
 "run_rel": 0.683,
@@ -5046,7 +5449,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.669,
-"run_a2": 0.742
+"run_a2": 0.742,
+"run_x": null
 },
 "original|Ironclad|Cruelty": {
 "run_rel": 0.606,
@@ -5070,7 +5474,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.552,
-"run_a2": 0.842
+"run_a2": 0.842,
+"run_x": null
 },
 "original|Ironclad|EvilEye": {
 "run_rel": 1.004,
@@ -5094,7 +5499,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.97,
-"run_a2": 1.151
+"run_a2": 1.151,
+"run_x": null
 },
 "original|Ironclad|FlameBarrier": {
 "run_rel": 1.104,
@@ -5118,7 +5524,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.117,
-"run_a2": 1.045
+"run_a2": 1.045,
+"run_x": null
 },
 "original|Ironclad|HowlFromBeyond": {
 "run_rel": 1.0,
@@ -5142,7 +5549,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.996,
-"run_a2": 1.016
+"run_a2": 1.016,
+"run_x": null
 },
 "original|Ironclad|Juggernaut": {
 "run_rel": 1.204,
@@ -5166,7 +5574,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.263,
-"run_a2": 0.945
+"run_a2": 0.945,
+"run_x": null
 },
 "original|Ironclad|OneTwoPunch": {
 "run_rel": 0.525,
@@ -5190,7 +5599,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.48,
-"run_a2": 0.722
+"run_a2": 0.722,
+"run_x": null
 },
 "original|Ironclad|Pyre": {
 "run_rel": 0.821,
@@ -5214,7 +5624,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.79,
-"run_a2": 0.954
+"run_a2": 0.954,
+"run_x": null
 },
 "original|Ironclad|ShrugItOff": {
 "run_rel": 0.947,
@@ -5238,7 +5649,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.921,
-"run_a2": 1.064
+"run_a2": 1.064,
+"run_x": null
 },
 "original|Ironclad|SwordBoomerang": {
 "run_rel": 1.098,
@@ -5262,7 +5674,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.127,
-"run_a2": 0.967
+"run_a2": 0.967,
+"run_x": null
 },
 "original|Ironclad|TrueGrit": {
 "run_rel": 1.035,
@@ -5286,7 +5699,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.063,
-"run_a2": 0.909
+"run_a2": 0.909,
+"run_x": null
 },
 "original|Ironclad|Whirlwind": {
 "run_rel": 1.023,
@@ -5310,7 +5724,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.027,
-"run_a2": 1.006
+"run_a2": 1.006,
+"run_x": null
 },
 "original|Ironclad|Barricade": {
 "run_rel": 0.652,
@@ -5334,7 +5749,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.632,
-"run_a2": 0.742
+"run_a2": 0.742,
+"run_x": null
 },
 "original|Ironclad|Brand": {
 "run_rel": 1.034,
@@ -5358,7 +5774,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.068,
-"run_a2": 0.887
+"run_a2": 0.887,
+"run_x": null
 },
 "original|Ironclad|Cinder": {
 "run_rel": 1.076,
@@ -5382,7 +5799,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.105,
-"run_a2": 0.948
+"run_a2": 0.948,
+"run_x": null
 },
 "original|Ironclad|DarkEmbrace": {
 "run_rel": 0.561,
@@ -5406,7 +5824,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.496,
-"run_a2": 0.848
+"run_a2": 0.848,
+"run_x": null
 },
 "original|Ironclad|ExpectAFight": {
 "run_rel": 0.817,
@@ -5430,7 +5849,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.702,
-"run_a2": 1.325
+"run_a2": 1.325,
+"run_x": null
 },
 "original|Ironclad|ForgottenRitual": {
 "run_rel": 1.203,
@@ -5454,7 +5874,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.214,
-"run_a2": 1.151
+"run_a2": 1.151,
+"run_x": null
 },
 "original|Ironclad|Impervious": {
 "run_rel": 1.009,
@@ -5478,7 +5899,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.971,
-"run_a2": 1.177
+"run_a2": 1.177,
+"run_x": null
 },
 "original|Ironclad|Juggling": {
 "run_rel": 0.686,
@@ -5502,7 +5924,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.614,
-"run_a2": 1.006
+"run_a2": 1.006,
+"run_x": null
 },
 "original|Ironclad|PactsEnd": {
 "run_rel": 0.43,
@@ -5526,7 +5949,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.351,
-"run_a2": 0.78
+"run_a2": 0.78,
+"run_x": null
 },
 "original|Ironclad|Rage": {
 "run_rel": 0.975,
@@ -5550,7 +5974,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.988,
-"run_a2": 0.919
+"run_a2": 0.919,
+"run_x": null
 },
 "original|Ironclad|Spite": {
 "run_rel": 1.095,
@@ -5574,7 +5999,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.115,
-"run_a2": 1.006
+"run_a2": 1.006,
+"run_x": null
 },
 "original|Ironclad|Taunt": {
 "run_rel": 0.978,
@@ -5598,7 +6024,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.938,
-"run_a2": 1.151
+"run_a2": 1.151,
+"run_x": null
 },
 "original|Ironclad|TwinStrike": {
 "run_rel": 0.915,
@@ -5622,7 +6049,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.894,
-"run_a2": 1.006
+"run_a2": 1.006,
+"run_x": null
 },
 "original|Ironclad|BattleTrance": {
 "run_rel": 1.45,
@@ -5646,7 +6074,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.518,
-"run_a2": 1.151
+"run_a2": 1.151,
+"run_x": null
 },
 "original|Ironclad|Break": {
 "run_rel": 1.94,
@@ -5670,7 +6099,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 2.058,
-"run_a2": 1.419
+"run_a2": 1.419,
+"run_x": null
 },
 "original|Ironclad|Colossus": {
 "run_rel": 0.955,
@@ -5694,7 +6124,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.966,
-"run_a2": 0.909
+"run_a2": 0.909,
+"run_x": null
 },
 "original|Ironclad|DemonForm": {
 "run_rel": 1.247,
@@ -5718,7 +6149,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.283,
-"run_a2": 1.09
+"run_a2": 1.09,
+"run_x": null
 },
 "original|Ironclad|Feed": {
 "run_rel": 1.0,
@@ -5742,7 +6174,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.927,
-"run_a2": 1.322
+"run_a2": 1.322,
+"run_x": null
 },
 "original|Ironclad|Havoc": {
 "run_rel": 0.967,
@@ -5766,7 +6199,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.892,
-"run_a2": 1.296
+"run_a2": 1.296,
+"run_x": null
 },
 "original|Ironclad|InfernalBlade": {
 "run_rel": 0.837,
@@ -5790,7 +6224,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.818,
-"run_a2": 0.919
+"run_a2": 0.919,
+"run_x": null
 },
 "original|Ironclad|Mangle": {
 "run_rel": 1.004,
@@ -5814,7 +6249,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.008,
-"run_a2": 0.984
+"run_a2": 0.984,
+"run_x": null
 },
 "original|Ironclad|PerfectedStrike": {
 "run_rel": 0.728,
@@ -5838,7 +6274,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 0.676,
-"run_a2": 0.958
+"run_a2": 0.958,
+"run_x": null
 },
 "original|Ironclad|Rampage": {
 "run_rel": 1.09,
@@ -5862,7 +6299,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.098,
-"run_a2": 1.054
+"run_a2": 1.054,
+"run_x": null
 },
 "original|Ironclad|Stampede": {
 "run_rel": 1.38,
@@ -5886,7 +6324,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.454,
-"run_a2": 1.054
+"run_a2": 1.054,
+"run_x": null
 },
 "original|Ironclad|TearAsunder": {
 "run_rel": 1.156,
@@ -5910,7 +6349,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.173,
-"run_a2": 1.08
+"run_a2": 1.08,
+"run_x": null
 },
 "original|Ironclad|Unmovable": {
 "run_rel": 1.53,
@@ -5934,7 +6374,8 @@
 "run_n": 54,
 "run_chars": 1,
 "run_a1": 1.556,
-"run_a2": 1.419
+"run_a2": 1.419,
+"run_x": null
 },
 "mod|JogasakiNoah|Hyakuren": {
 "run_rel": 0.96,
@@ -5958,7 +6399,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.602,
-"run_a2": 1.227
+"run_a2": 1.227,
+"run_x": 0.946
 },
 "mod|JogasakiNoah|Ketsujin": {
 "run_rel": 0.782,
@@ -5982,7 +6424,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.414,
-"run_a2": 1.055
+"run_a2": 1.055,
+"run_x": 0.67
 },
 "mod|JogasakiNoah|BloodDraw": {
 "run_rel": 0.783,
@@ -6006,7 +6449,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.573,
-"run_a2": 0.939
+"run_a2": 0.939,
+"run_x": 0.671
 },
 "mod|JogasakiNoah|Confusion": {
 "run_rel": 0.719,
@@ -6030,7 +6474,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.313,
-"run_a2": 1.021
+"run_a2": 1.021,
+"run_x": 0.495
 },
 "mod|JogasakiNoah|LiquidManipulation": {
 "run_rel": 1.234,
@@ -6054,7 +6499,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.994,
-"run_a2": 1.413
+"run_a2": 1.413,
+"run_x": 1.308
 },
 "mod|JogasakiNoah|InkPainting": {
 "run_rel": 1.04,
@@ -6078,7 +6524,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.674,
-"run_a2": 1.311
+"run_a2": 1.311,
+"run_x": 0.965
 },
 "mod|JogasakiNoah|SpaceOut": {
 "run_rel": 0.835,
@@ -6102,7 +6549,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.743,
-"run_a2": 0.904
+"run_a2": 0.904,
+"run_x": 0.763
 },
 "mod|JogasakiNoah|PaintRefill": {
 "run_rel": 1.133,
@@ -6126,7 +6574,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 1.009,
-"run_a2": 1.224
+"run_a2": 1.224,
+"run_x": 1.101
 },
 "mod|JogasakiNoah|Sekibaku": {
 "run_rel": 0.868,
@@ -6150,7 +6599,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.716,
-"run_a2": 0.98
+"run_a2": 0.98,
+"run_x": 0.712
 },
 "mod|JogasakiNoah|Still": {
 "run_rel": 0.828,
@@ -6174,7 +6624,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.538,
-"run_a2": 1.044
+"run_a2": 1.044,
+"run_x": 0.752
 },
 "mod|JogasakiNoah|ColorBlast": {
 "run_rel": 1.017,
@@ -6198,7 +6649,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.615,
-"run_a2": 1.316
+"run_a2": 1.316,
+"run_x": 1.029
 },
 "mod|JogasakiNoah|Karibarai": {
 "run_rel": 1.0,
@@ -6222,7 +6674,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.762,
-"run_a2": 1.176
+"run_a2": 1.176,
+"run_x": 0.99
 },
 "mod|JogasakiNoah|Sekirinyakudou": {
 "run_rel": 0.632,
@@ -6246,7 +6699,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.186,
-"run_a2": 0.963
+"run_a2": 0.963,
+"run_x": 0.464
 },
 "mod|JogasakiNoah|Zuma": {
 "run_rel": 1.075,
@@ -6270,7 +6724,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.859,
-"run_a2": 1.236
+"run_a2": 1.236,
+"run_x": 1.114
 },
 "mod|JogasakiNoah|ComplementaryColor": {
 "run_rel": 0.792,
@@ -6294,7 +6749,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.371,
-"run_a2": 1.105
+"run_a2": 1.105,
+"run_x": 0.601
 },
 "mod|JogasakiNoah|Kesseiseki": {
 "run_rel": 0.926,
@@ -6318,7 +6774,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.565,
-"run_a2": 1.195
+"run_a2": 1.195,
+"run_x": 0.882
 },
 "mod|JogasakiNoah|Shiou": {
 "run_rel": 1.129,
@@ -6342,7 +6799,8 @@
 "run_n": 115,
 "run_chars": 1,
 "run_a1": 0.655,
-"run_a2": 1.481
+"run_a2": 1.481,
+"run_x": 1.095
 },
 "mod|KurobeNanoka|ActingCool": {
 "run_rel": 0.462,
@@ -6366,7 +6824,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.717,
-"run_a2": 0.257
+"run_a2": 0.257,
+"run_x": 0.418
 },
 "mod|KurobeNanoka|DarkSight": {
 "run_rel": 1.522,
@@ -6390,7 +6849,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.564,
-"run_a2": 1.488
+"run_a2": 1.488,
+"run_x": 1.595
 },
 "mod|KurobeNanoka|EnvironmentExplore": {
 "run_rel": 0.861,
@@ -6414,7 +6874,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.344,
-"run_a2": 0.472
+"run_a2": 0.472,
+"run_x": 0.686
 },
 "mod|KurobeNanoka|NanokaSearch": {
 "run_rel": 1.341,
@@ -6438,7 +6899,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.59,
-"run_a2": 1.14
+"run_a2": 1.14,
+"run_x": 1.393
 },
 "mod|KurobeNanoka|Snipe": {
 "run_rel": 1.06,
@@ -6462,7 +6924,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.115,
-"run_a2": 1.016
+"run_a2": 1.016,
+"run_x": 1.082
 },
 "mod|KurobeNanoka|ThreeSixtyNoScope": {
 "run_rel": 1.654,
@@ -6486,7 +6949,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 2.148,
-"run_a2": 1.257
+"run_a2": 1.257,
+"run_x": 1.567
 },
 "mod|KurobeNanoka|WeakeningShot": {
 "run_rel": 1.429,
@@ -6510,7 +6974,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.746,
-"run_a2": 1.175
+"run_a2": 1.175,
+"run_x": 1.463
 },
 "mod|KurobeNanoka|Aim": {
 "run_rel": 0.464,
@@ -6534,7 +6999,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.026,
-"run_a2": 0.013
+"run_a2": 0.013,
+"run_x": 0.391
 },
 "mod|KurobeNanoka|BurningWound": {
 "run_rel": 0.641,
@@ -6558,7 +7024,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.76,
-"run_a2": 0.545
+"run_a2": 0.545,
+"run_x": 0.616
 },
 "mod|KurobeNanoka|EscapeRoute": {
 "run_rel": 1.177,
@@ -6582,7 +7049,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.576,
-"run_a2": 0.856
+"run_a2": 0.856,
+"run_x": 1.182
 },
 "mod|KurobeNanoka|GushaGusha1": {
 "run_rel": 1.469,
@@ -6606,7 +7074,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.967,
-"run_a2": 1.069
+"run_a2": 1.069,
+"run_x": 1.536
 },
 "mod|KurobeNanoka|RecoilShot": {
 "run_rel": 1.025,
@@ -6630,7 +7099,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.239,
-"run_a2": 0.854
+"run_a2": 0.854,
+"run_x": 1.014
 },
 "mod|KurobeNanoka|SorryIMissed": {
 "run_rel": 0.61,
@@ -6654,7 +7124,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.396,
-"run_a2": 0.781
+"run_a2": 0.781,
+"run_x": 0.581
 },
 "mod|KurobeNanoka|TrapSetting": {
 "run_rel": 0.674,
@@ -6678,7 +7149,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.877,
-"run_a2": 0.512
+"run_a2": 0.512,
+"run_x": 0.479
 },
 "mod|KurobeNanoka|Buttstroke": {
 "run_rel": 1.261,
@@ -6702,7 +7174,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.474,
-"run_a2": 1.09
+"run_a2": 1.09,
+"run_x": 1.276
 },
 "mod|KurobeNanoka|DeckShot": {
 "run_rel": 0.313,
@@ -6726,7 +7199,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.757,
-"run_a2": -0.044
+"run_a2": -0.044,
+"run_x": 0.078
 },
 "mod|KurobeNanoka|GushaGusha2": {
 "run_rel": 2.034,
@@ -6750,7 +7224,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 2.341,
-"run_a2": 1.787
+"run_a2": 1.787,
+"run_x": 2.097
 },
 "mod|KurobeNanoka|RelicSearch": {
 "run_rel": 1.235,
@@ -6774,7 +7249,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.599,
-"run_a2": 0.942
+"run_a2": 0.942,
+"run_x": 1.101
 },
 "mod|KurobeNanoka|SteadyShot": {
 "run_rel": 0.863,
@@ -6798,7 +7274,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.275,
-"run_a2": 0.532
+"run_a2": 0.532,
+"run_x": 0.863
 },
 "mod|KurobeNanoka|BestInfoMagic": {
 "run_rel": 0.959,
@@ -6822,7 +7299,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.117,
-"run_a2": 0.832
+"run_a2": 0.832,
+"run_x": 0.795
 },
 "mod|KurobeNanoka|Camping": {
 "run_rel": 0.803,
@@ -6846,7 +7324,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.328,
-"run_a2": 0.381
+"run_a2": 0.381,
+"run_x": 0.796
 },
 "mod|KurobeNanoka|GushaGusha3": {
 "run_rel": 1.736,
@@ -6870,7 +7349,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 2.194,
-"run_a2": 1.369
+"run_a2": 1.369,
+"run_x": 1.766
 },
 "mod|KurobeNanoka|JailerRegeneration": {
 "run_rel": 0.932,
@@ -6894,7 +7374,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.57,
-"run_a2": 0.42
+"run_a2": 0.42,
+"run_x": 0.94
 },
 "mod|KurobeNanoka|Reload": {
 "run_rel": 0.467,
@@ -6918,7 +7399,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.613,
-"run_a2": 0.35
+"run_a2": 0.35,
+"run_x": 0.249
 },
 "mod|KurobeNanoka|WardenAttack": {
 "run_rel": 0.788,
@@ -6942,7 +7424,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.018,
-"run_a2": 0.604
+"run_a2": 0.604,
+"run_x": 0.605
 },
 "mod|KurobeNanoka|WoundShot": {
 "run_rel": 1.405,
@@ -6966,7 +7449,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.732,
-"run_a2": 1.142
+"run_a2": 1.142,
+"run_x": 1.436
 },
 "mod|KurobeNanoka|HallucinationMagic": {
 "run_rel": 0.864,
@@ -6990,7 +7474,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.168,
-"run_a2": 0.62
+"run_a2": 0.62,
+"run_x": 0.797
 },
 "mod|KurobeNanoka|MysteriousJungler": {
 "run_rel": 1.165,
@@ -7014,7 +7499,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.152,
-"run_a2": 1.176
+"run_a2": 1.176,
+"run_x": 1.024
 },
 "mod|KurobeNanoka|SurppressiveShooting": {
 "run_rel": 0.759,
@@ -7038,7 +7524,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.812,
-"run_a2": 0.717
+"run_a2": 0.717,
+"run_x": 0.573
 },
 "mod|KurobeNanoka|BouncingShot": {
 "run_rel": 1.0,
@@ -7062,7 +7549,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.411,
-"run_a2": 0.67
+"run_a2": 0.67,
+"run_x": 0.841
 },
 "mod|KurobeNanoka|Cooking": {
 "run_rel": 0.91,
@@ -7086,7 +7574,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.004,
-"run_a2": 0.834
+"run_a2": 0.834,
+"run_x": 0.741
 },
 "mod|KurobeNanoka|EmergencyBlock": {
 "run_rel": 1.334,
@@ -7110,7 +7599,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.679,
-"run_a2": 1.056
+"run_a2": 1.056,
+"run_x": 1.211
 },
 "mod|KurobeNanoka|MyTurnToProtect": {
 "run_rel": 1.017,
@@ -7134,7 +7624,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.167,
-"run_a2": 0.897
+"run_a2": 0.897,
+"run_x": 0.86
 },
 "mod|KurobeNanoka|TakeCover": {
 "run_rel": 0.975,
@@ -7158,7 +7649,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.317,
-"run_a2": 0.699
+"run_a2": 0.699,
+"run_x": 0.958
 },
 "mod|KurobeNanoka|WarningShot": {
 "run_rel": 1.474,
@@ -7182,7 +7674,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.946,
-"run_a2": 1.095
+"run_a2": 1.095,
+"run_x": 1.367
 },
 "mod|NatsumeAnan|Nanigaiitai": {
 "run_rel": 2.284,
@@ -7206,7 +7699,8 @@
 "run_n": 101,
 "run_chars": 1,
 "run_a1": 2.555,
-"run_a2": 2.038
+"run_a2": 2.038,
+"run_x": 2.258
 },
 "mod|NatsumeAnan|Bocchan": {
 "run_rel": 0.89,
@@ -7230,7 +7724,8 @@
 "run_n": 101,
 "run_chars": 1,
 "run_a1": 0.912,
-"run_a2": 0.87
+"run_a2": 0.87,
+"run_x": 0.934
 },
 "mod|NatsumeAnan|NovelCreation": {
 "run_rel": 1.122,
@@ -7254,7 +7749,8 @@
 "run_n": 101,
 "run_chars": 1,
 "run_a1": 0.796,
-"run_a2": 1.417
+"run_a2": 1.417,
+"run_x": 1.155
 },
 "mod|NatsumeAnan|BookOfGreatOldOnes": {
 "run_rel": 0.029,
@@ -7278,7 +7774,8 @@
 "run_n": 101,
 "run_chars": 1,
 "run_a1": -0.088,
-"run_a2": 0.135
+"run_a2": 0.135,
+"run_x": 0.182
 },
 "mod|NatsumeAnan|Urusai": {
 "run_rel": 1.424,
@@ -7302,7 +7799,8 @@
 "run_n": 101,
 "run_chars": 1,
 "run_a1": 1.517,
-"run_a2": 1.34
+"run_a2": 1.34,
+"run_x": 1.442
 },
 "mod|NatsumeAnan|GeniusIdea": {
 "run_rel": 1.006,
@@ -7326,7 +7824,8 @@
 "run_n": 101,
 "run_chars": 1,
 "run_a1": 0.908,
-"run_a2": 1.095
+"run_a2": 1.095,
+"run_x": 1.045
 },
 "mod|NatsumeAnan|Kokoro": {
 "run_rel": -0.36,
@@ -7350,7 +7849,8 @@
 "run_n": 101,
 "run_chars": 1,
 "run_a1": -0.942,
-"run_a2": 0.168
+"run_a2": 0.168,
+"run_x": -0.187
 },
 "mod|NatsumeAnan|Wagahaiwanekodearu": {
 "run_rel": 1.551,
@@ -7374,7 +7874,8 @@
 "run_n": 101,
 "run_chars": 1,
 "run_a1": 1.578,
-"run_a2": 1.526
+"run_a2": 1.526,
+"run_x": 1.628
 },
 "mod|NatsumeAnan|Brainwash": {
 "run_rel": 0.398,
@@ -7398,7 +7899,8 @@
 "run_n": 101,
 "run_chars": 1,
 "run_a1": 0.284,
-"run_a2": 0.502
+"run_a2": 0.502,
+"run_x": 0.43
 },
 "mod|NatsumeAnan|Endurance": {
 "run_rel": 0.915,
@@ -7422,7 +7924,8 @@
 "run_n": 101,
 "run_chars": 1,
 "run_a1": 0.986,
-"run_a2": 0.852
+"run_a2": 0.852,
+"run_x": 0.958
 },
 "mod|NatsumeAnan|MovableTypePrinting": {
 "run_rel": 0.418,
@@ -7446,7 +7949,8 @@
 "run_n": 101,
 "run_chars": 1,
 "run_a1": 0.021,
-"run_a2": 0.777
+"run_a2": 0.777,
+"run_x": 0.552
 },
 "mod|NatsumeAnan|PaperMaking": {
 "run_rel": 0.463,
@@ -7470,7 +7974,8 @@
 "run_n": 101,
 "run_chars": 1,
 "run_a1": -0.011,
-"run_a2": 0.893
+"run_a2": 0.893,
+"run_x": 0.529
 },
 "mod|NatsumeAnan|Reading": {
 "run_rel": 0.87,
@@ -7494,7 +7999,8 @@
 "run_n": 101,
 "run_chars": 1,
 "run_a1": 0.381,
-"run_a2": 1.313
+"run_a2": 1.313,
+"run_x": 0.818
 },
 "mod|NatsumeAnan|Nandato": {
 "run_rel": 1.259,
@@ -7518,7 +8024,8 @@
 "run_n": 101,
 "run_chars": 1,
 "run_a1": 1.122,
-"run_a2": 1.383
+"run_a2": 1.383,
+"run_x": 1.285
 },
 "original|Necrobinder|Afterlife": {
 "run_rel": 0.994,
@@ -7542,7 +8049,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.071,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Calcify": {
 "run_rel": 0.887,
@@ -7566,7 +8074,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.904,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Deathbringer": {
 "run_rel": 1.367,
@@ -7590,7 +8099,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.477,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Delay": {
 "run_rel": 1.077,
@@ -7614,7 +8124,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.165,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Eidolon": {
 "run_rel": 0.857,
@@ -7638,7 +8149,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.917,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Flatten": {
 "run_rel": 1.111,
@@ -7662,7 +8174,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.172,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Haunt": {
 "run_rel": 0.903,
@@ -7686,7 +8199,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.962,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|NecroMastery": {
 "run_rel": 1.137,
@@ -7710,7 +8224,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.2,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Parse": {
 "run_rel": 0.843,
@@ -7734,7 +8249,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.89,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Rattle": {
 "run_rel": 0.853,
@@ -7758,7 +8274,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.899,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Sacrifice": {
 "run_rel": 0.819,
@@ -7782,7 +8299,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.878,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|SharedFate": {
 "run_rel": 0.821,
@@ -7806,7 +8324,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.871,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Sow": {
 "run_rel": 0.952,
@@ -7830,7 +8349,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.976,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Transfigure": {
 "run_rel": 0.829,
@@ -7854,7 +8374,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.878,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|BansheesCry": {
 "run_rel": 0.938,
@@ -7878,7 +8399,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.014,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|CallOfTheVoid": {
 "run_rel": 1.01,
@@ -7902,7 +8424,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.057,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|DeathMarch": {
 "run_rel": 0.986,
@@ -7926,7 +8449,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.059,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Demesne": {
 "run_rel": 1.387,
@@ -7950,7 +8474,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.408,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|EndOfDays": {
 "run_rel": 1.133,
@@ -7974,7 +8499,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.212,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|ForbiddenGrimoire": {
 "run_rel": 0.518,
@@ -7998,7 +8524,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.496,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|HighFive": {
 "run_rel": 1.069,
@@ -8022,7 +8549,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.122,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|NegativePulse": {
 "run_rel": 1.139,
@@ -8046,7 +8574,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.247,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Poke": {
 "run_rel": 1.155,
@@ -8070,7 +8599,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.264,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Reanimate": {
 "run_rel": 0.762,
@@ -8094,7 +8624,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.803,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Scourge": {
 "run_rel": 0.861,
@@ -8118,7 +8649,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.921,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Shroud": {
 "run_rel": 0.933,
@@ -8142,7 +8674,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.998,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|SpiritOfAsh": {
 "run_rel": 0.933,
@@ -8166,7 +8699,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.006,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Undeath": {
 "run_rel": 1.5,
@@ -8190,7 +8724,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.643,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|BlightStrike": {
 "run_rel": 1.006,
@@ -8214,7 +8749,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.085,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|CaptureSpirit": {
 "run_rel": 0.879,
@@ -8238,7 +8774,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.931,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|DeathsDoor": {
 "run_rel": 0.984,
@@ -8262,7 +8799,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.02,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|DevourLife": {
 "run_rel": 0.78,
@@ -8286,7 +8824,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.825,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|EnfeeblingTouch": {
 "run_rel": 1.022,
@@ -8310,7 +8849,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.098,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Friendship": {
 "run_rel": 1.111,
@@ -8334,7 +8874,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.173,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Invoke": {
 "run_rel": 1.062,
@@ -8358,7 +8899,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.155,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Neurosurge": {
 "run_rel": 0.877,
@@ -8382,7 +8924,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.915,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Protector": {
 "run_rel": 1.046,
@@ -8406,7 +8949,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.137,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Reap": {
 "run_rel": 0.817,
@@ -8430,7 +8974,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.855,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|SculptingStrike": {
 "run_rel": 0.966,
@@ -8454,7 +8999,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.042,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|SicEm": {
 "run_rel": 0.806,
@@ -8478,7 +9024,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.844,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Spur": {
 "run_rel": 1.006,
@@ -8502,7 +9049,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.083,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Veilpiercer": {
 "run_rel": 1.19,
@@ -8526,7 +9074,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.298,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|BoneShards": {
 "run_rel": 1.329,
@@ -8550,7 +9099,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.417,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Cleanse": {
 "run_rel": 0.851,
@@ -8574,7 +9124,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.897,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Debilitate": {
 "run_rel": 1.069,
@@ -8598,7 +9149,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.158,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Dirge": {
 "run_rel": 0.883,
@@ -8622,7 +9174,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.935,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Eradicate": {
 "run_rel": 1.048,
@@ -8646,7 +9199,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.144,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Graveblast": {
 "run_rel": 0.952,
@@ -8670,7 +9224,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.022,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Lethality": {
 "run_rel": 1.0,
@@ -8694,7 +9249,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.035,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|NoEscape": {
 "run_rel": 0.869,
@@ -8718,7 +9274,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.921,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|PullAggro": {
 "run_rel": 0.756,
@@ -8742,7 +9299,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.79,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|ReaperForm": {
 "run_rel": 1.042,
@@ -8766,7 +9324,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.14,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Seance": {
 "run_rel": 0.786,
@@ -8790,7 +9349,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.832,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|SleightOfFlesh": {
 "run_rel": 1.163,
@@ -8814,7 +9374,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.235,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Squeeze": {
 "run_rel": 1.089,
@@ -8838,7 +9399,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.195,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Wisp": {
 "run_rel": 0.881,
@@ -8862,7 +9424,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.935,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|BorrowedTime": {
 "run_rel": 0.768,
@@ -8886,7 +9449,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.795,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Countdown": {
 "run_rel": 1.04,
@@ -8910,7 +9474,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.088,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Defile": {
 "run_rel": 1.052,
@@ -8934,7 +9499,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.102,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|DrainPower": {
 "run_rel": 1.157,
@@ -8958,7 +9524,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.267,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Fear": {
 "run_rel": 0.958,
@@ -8982,7 +9549,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.971,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|GraveWarden": {
 "run_rel": 1.01,
@@ -9006,7 +9574,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.092,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Melancholy": {
 "run_rel": 1.06,
@@ -9030,7 +9599,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.105,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Oblivion": {
 "run_rel": 0.871,
@@ -9054,7 +9624,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.931,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|PullFromBelow": {
 "run_rel": 0.984,
@@ -9078,7 +9649,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.056,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Reave": {
 "run_rel": 1.026,
@@ -9102,7 +9674,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.104,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|SentryMode": {
 "run_rel": 1.308,
@@ -9126,7 +9699,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.413,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Snap": {
 "run_rel": 0.938,
@@ -9150,7 +9724,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.008,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|TheScythe": {
 "run_rel": 1.058,
@@ -9174,7 +9749,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.159,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Bury": {
 "run_rel": 1.0,
@@ -9198,7 +9774,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.015,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|DanseMacabre": {
 "run_rel": 0.879,
@@ -9222,7 +9799,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.931,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Defy": {
 "run_rel": 1.208,
@@ -9246,7 +9824,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.325,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Dredge": {
 "run_rel": 0.921,
@@ -9270,7 +9849,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.979,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Fetch": {
 "run_rel": 1.272,
@@ -9294,7 +9874,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.402,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Hang": {
 "run_rel": 1.258,
@@ -9318,7 +9899,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.338,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Misery": {
 "run_rel": 1.183,
@@ -9342,7 +9924,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.251,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Pagestorm": {
 "run_rel": 0.968,
@@ -9366,7 +9949,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.035,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Putrefy": {
 "run_rel": 1.125,
@@ -9390,7 +9974,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.228,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|RightHandHand": {
 "run_rel": 1.145,
@@ -9414,7 +9999,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.248,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|Severance": {
 "run_rel": 1.03,
@@ -9438,7 +10024,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.115,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|SoulStorm": {
 "run_rel": 1.0,
@@ -9462,7 +10049,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 1.091,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "original|Necrobinder|TimesUp": {
 "run_rel": 0.871,
@@ -9486,7 +10074,8 @@
 "run_n": 48,
 "run_chars": 1,
 "run_a1": 0.939,
-"run_a2": null
+"run_a2": null,
+"run_x": null
 },
 "mod|NikaidoHiro|Accomplice": {
 "run_rel": 0.893,
@@ -9510,7 +10099,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 0.584,
-"run_a2": 1.407
+"run_a2": 1.407,
+"run_x": 0.896
 },
 "mod|NikaidoHiro|DeathLoop": {
 "run_rel": 2.118,
@@ -9534,7 +10124,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 2.302,
-"run_a2": 1.813
+"run_a2": 1.813,
+"run_x": 2.058
 },
 "mod|NikaidoHiro|EmaDogRush": {
 "run_rel": 0.864,
@@ -9558,7 +10149,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 0.882,
-"run_a2": 0.835
+"run_a2": 0.835,
+"run_x": 0.795
 },
 "mod|NikaidoHiro|GoodSleep": {
 "run_rel": 1.192,
@@ -9582,7 +10174,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 1.116,
-"run_a2": 1.317
+"run_a2": 1.317,
+"run_x": 1.113
 },
 "mod|NikaidoHiro|LaboursOfHiro": {
 "run_rel": 1.187,
@@ -9606,7 +10199,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 1.222,
-"run_a2": 1.129
+"run_a2": 1.129,
+"run_x": 1.183
 },
 "mod|NikaidoHiro|Flux": {
 "run_rel": 0.488,
@@ -9630,7 +10224,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 0.467,
-"run_a2": 0.524
+"run_a2": 0.524,
+"run_x": 0.489
 },
 "mod|NikaidoHiro|LifeSentence": {
 "run_rel": 0.577,
@@ -9654,7 +10249,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 0.298,
-"run_a2": 1.042
+"run_a2": 1.042,
+"run_x": 0.589
 },
 "mod|NikaidoHiro|BathroomTalk": {
 "run_rel": 1.39,
@@ -9678,7 +10274,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 1.368,
-"run_a2": 1.427
+"run_a2": 1.427,
+"run_x": 1.367
 },
 "mod|NikaidoHiro|MusouKen": {
 "run_rel": 0.674,
@@ -9702,7 +10299,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 0.624,
-"run_a2": 0.758
+"run_a2": 0.758,
+"run_x": 0.683
 },
 "mod|NikaidoHiro|StrikeChi": {
 "run_rel": 0.833,
@@ -9726,7 +10324,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 0.84,
-"run_a2": 0.82
+"run_a2": 0.82,
+"run_x": 0.764
 },
 "mod|NikaidoHiro|WellSleep": {
 "run_rel": 1.026,
@@ -9750,7 +10349,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 0.88,
-"run_a2": 1.268
+"run_a2": 1.268,
+"run_x": 0.952
 },
 "mod|NikaidoHiro|StrikeJin": {
 "run_rel": 1.019,
@@ -9774,7 +10374,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 0.994,
-"run_a2": 1.059
+"run_a2": 1.059,
+"run_x": 0.945
 },
 "mod|NikaidoHiro|WitchesSabbath": {
 "run_rel": 0.78,
@@ -9798,7 +10399,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 0.339,
-"run_a2": 1.514
+"run_a2": 1.514,
+"run_x": 0.786
 },
 "mod|NikaidoHiro|EmaDogAttack": {
 "run_rel": 0.745,
@@ -9822,7 +10424,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 0.446,
-"run_a2": 1.245
+"run_a2": 1.245,
+"run_x": 0.739
 },
 "mod|NikaidoHiro|Perjury": {
 "run_rel": 0.788,
@@ -9846,7 +10449,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 0.706,
-"run_a2": 0.926
+"run_a2": 0.926,
+"run_x": 0.781
 },
 "mod|NikaidoHiro|RonpaNikaidoHiro": {
 "run_rel": 1.281,
@@ -9870,7 +10474,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 1.233,
-"run_a2": 1.361
+"run_a2": 1.361,
+"run_x": 1.261
 },
 "mod|NikaidoHiro|StrikeTen": {
 "run_rel": 1.177,
@@ -9894,7 +10499,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 0.895,
-"run_a2": 1.647
+"run_a2": 1.647,
+"run_x": 1.099
 },
 "mod|NikaidoHiro|EmaDogBite": {
 "run_rel": 1.0,
@@ -9918,7 +10524,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 0.727,
-"run_a2": 1.455
+"run_a2": 1.455,
+"run_x": 0.987
 },
 "mod|NikaidoHiro|SeveringSpin": {
 "run_rel": 1.384,
@@ -9942,7 +10549,8 @@
 "run_n": 72,
 "run_chars": 1,
 "run_a1": 1.233,
-"run_a2": 1.635
+"run_a2": 1.635,
+"run_x": 1.361
 },
 "original|Regent|Alignment": {
 "run_rel": 0.949,
@@ -9966,7 +10574,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.007,
-"run_a2": 0.778
+"run_a2": 0.778,
+"run_x": null
 },
 "original|Regent|BlackHole": {
 "run_rel": 1.149,
@@ -9990,7 +10599,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.227,
-"run_a2": 0.92
+"run_a2": 0.92,
+"run_x": null
 },
 "original|Regent|ChildOfTheStars": {
 "run_rel": 1.01,
@@ -10014,7 +10624,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.016,
-"run_a2": 0.991
+"run_a2": 0.991,
+"run_x": null
 },
 "original|Regent|CosmicIndifference": {
 "run_rel": 1.092,
@@ -10038,7 +10649,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.118,
-"run_a2": 1.016
+"run_a2": 1.016,
+"run_x": null
 },
 "original|Regent|DyingStar": {
 "run_rel": 1.085,
@@ -10062,7 +10674,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.08,
-"run_a2": 1.102
+"run_a2": 1.102,
+"run_x": null
 },
 "original|Regent|Glimmer": {
 "run_rel": 0.928,
@@ -10086,7 +10699,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.919,
-"run_a2": 0.952
+"run_a2": 0.952,
+"run_x": null
 },
 "original|Regent|Hegemony": {
 "run_rel": 1.0,
@@ -10110,7 +10724,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.99,
-"run_a2": 1.03
+"run_a2": 1.03,
+"run_x": null
 },
 "original|Regent|KnockoutBlow": {
 "run_rel": 1.133,
@@ -10134,7 +10749,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.164,
-"run_a2": 1.043
+"run_a2": 1.043,
+"run_x": null
 },
 "original|Regent|MonarchsGaze": {
 "run_rel": 0.949,
@@ -10158,7 +10774,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.974,
-"run_a2": 0.876
+"run_a2": 0.876,
+"run_x": null
 },
 "original|Regent|ParticleWall": {
 "run_rel": 0.957,
@@ -10182,7 +10799,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.003,
-"run_a2": 0.823
+"run_a2": 0.823,
+"run_x": null
 },
 "original|Regent|Radiate": {
 "run_rel": 1.187,
@@ -10206,7 +10824,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.258,
-"run_a2": 0.978
+"run_a2": 0.978,
+"run_x": null
 },
 "original|Regent|SeekingEdge": {
 "run_rel": 1.082,
@@ -10230,7 +10849,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.117,
-"run_a2": 0.979
+"run_a2": 0.979,
+"run_x": null
 },
 "original|Regent|Stardust": {
 "run_rel": 0.957,
@@ -10254,7 +10874,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.012,
-"run_a2": 0.798
+"run_a2": 0.798,
+"run_x": null
 },
 "original|Regent|TheSmith": {
 "run_rel": 0.954,
@@ -10278,7 +10899,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.968,
-"run_a2": 0.914
+"run_a2": 0.914,
+"run_x": null
 },
 "original|Regent|Arsenal": {
 "run_rel": 0.967,
@@ -10302,7 +10924,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.968,
-"run_a2": 0.966
+"run_a2": 0.966,
+"run_x": null
 },
 "original|Regent|Bombardment": {
 "run_rel": 1.269,
@@ -10326,7 +10949,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.317,
-"run_a2": 1.127
+"run_a2": 1.127,
+"run_x": null
 },
 "original|Regent|CloakOfStars": {
 "run_rel": 0.887,
@@ -10350,7 +10974,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.953,
-"run_a2": 0.694
+"run_a2": 0.694,
+"run_x": null
 },
 "original|Regent|CrashLanding": {
 "run_rel": 1.0,
@@ -10374,7 +10999,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.983,
-"run_a2": 1.05
+"run_a2": 1.05,
+"run_x": null
 },
 "original|Regent|ForegoneConclusion": {
 "run_rel": 0.687,
@@ -10398,7 +11024,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.662,
-"run_a2": 0.76
+"run_a2": 0.76,
+"run_x": null
 },
 "original|Regent|Glitterstream": {
 "run_rel": 1.116,
@@ -10422,7 +11049,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.263,
-"run_a2": 0.687
+"run_a2": 0.687,
+"run_x": null
 },
 "original|Regent|HeirloomHammer": {
 "run_rel": 0.939,
@@ -10446,7 +11074,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.884,
-"run_a2": 1.102
+"run_a2": 1.102,
+"run_x": null
 },
 "original|Regent|KnowThyPlace": {
 "run_rel": 0.949,
@@ -10470,7 +11099,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.025,
-"run_a2": 0.726
+"run_a2": 0.726,
+"run_x": null
 },
 "original|Regent|Monologue": {
 "run_rel": 0.862,
@@ -10494,7 +11124,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.785,
-"run_a2": 1.088
+"run_a2": 1.088,
+"run_x": null
 },
 "original|Regent|Patter": {
 "run_rel": 1.062,
@@ -10518,7 +11149,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.155,
-"run_a2": 0.79
+"run_a2": 0.79,
+"run_x": null
 },
 "original|Regent|RefineBlade": {
 "run_rel": 1.048,
@@ -10542,7 +11174,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.99,
-"run_a2": 1.216
+"run_a2": 1.216,
+"run_x": null
 },
 "original|Regent|SevenStars": {
 "run_rel": 0.87,
@@ -10566,7 +11199,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.895,
-"run_a2": 0.798
+"run_a2": 0.798,
+"run_x": null
 },
 "original|Regent|SummonForth": {
 "run_rel": 1.103,
@@ -10590,7 +11224,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.098,
-"run_a2": 1.12
+"run_a2": 1.12,
+"run_x": null
 },
 "original|Regent|Tyranny": {
 "run_rel": 1.031,
@@ -10614,7 +11249,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.073,
-"run_a2": 0.908
+"run_a2": 0.908,
+"run_x": null
 },
 "original|Regent|AstralPulse": {
 "run_rel": 0.859,
@@ -10638,7 +11274,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.867,
-"run_a2": 0.835
+"run_a2": 0.835,
+"run_x": null
 },
 "original|Regent|Bulwark": {
 "run_rel": 1.189,
@@ -10662,7 +11299,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.188,
-"run_a2": 1.191
+"run_a2": 1.191,
+"run_x": null
 },
 "original|Regent|CollisionCourse": {
 "run_rel": 1.149,
@@ -10686,7 +11324,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.283,
-"run_a2": 0.758
+"run_a2": 0.758,
+"run_x": null
 },
 "original|Regent|CrescentSpear": {
 "run_rel": 0.749,
@@ -10710,7 +11349,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.764,
-"run_a2": 0.706
+"run_a2": 0.706,
+"run_x": null
 },
 "original|Regent|Furnace": {
 "run_rel": 1.141,
@@ -10734,7 +11374,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.128,
-"run_a2": 1.178
+"run_a2": 1.178,
+"run_x": null
 },
 "original|Regent|Glow": {
 "run_rel": 0.893,
@@ -10758,7 +11399,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.88,
-"run_a2": 0.932
+"run_a2": 0.932,
+"run_x": null
 },
 "original|Regent|HiddenCache": {
 "run_rel": 0.818,
@@ -10782,7 +11424,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.832,
-"run_a2": 0.777
+"run_a2": 0.777,
+"run_x": null
 },
 "original|Regent|LunarBlast": {
 "run_rel": 0.989,
@@ -10806,7 +11449,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.01,
-"run_a2": 0.927
+"run_a2": 0.927,
+"run_x": null
 },
 "original|Regent|NeutronAegis": {
 "run_rel": 1.02,
@@ -10830,7 +11474,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.078,
-"run_a2": 0.85
+"run_a2": 0.85,
+"run_x": null
 },
 "original|Regent|PhotonCut": {
 "run_rel": 0.828,
@@ -10854,7 +11499,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.843,
-"run_a2": 0.784
+"run_a2": 0.784,
+"run_x": null
 },
 "original|Regent|Reflect": {
 "run_rel": 1.102,
@@ -10878,7 +11524,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.133,
-"run_a2": 1.01
+"run_a2": 1.01,
+"run_x": null
 },
 "original|Regent|ShiningStrike": {
 "run_rel": 0.974,
@@ -10902,7 +11549,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.018,
-"run_a2": 0.843
+"run_a2": 0.843,
+"run_x": null
 },
 "original|Regent|Supermassive": {
 "run_rel": 1.084,
@@ -10926,7 +11574,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.124,
-"run_a2": 0.965
+"run_a2": 0.965,
+"run_x": null
 },
 "original|Regent|VoidForm": {
 "run_rel": 1.056,
@@ -10950,7 +11599,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.056,
-"run_a2": 1.056
+"run_a2": 1.056,
+"run_x": null
 },
 "original|Regent|BeatIntoShape": {
 "run_rel": 1.207,
@@ -10974,7 +11624,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.282,
-"run_a2": 0.985
+"run_a2": 0.985,
+"run_x": null
 },
 "original|Regent|BundleOfJoy": {
 "run_rel": 0.915,
@@ -10998,7 +11649,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.935,
-"run_a2": 0.856
+"run_a2": 0.856,
+"run_x": null
 },
 "original|Regent|Comet": {
 "run_rel": 1.325,
@@ -11022,7 +11674,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.46,
-"run_a2": 0.927
+"run_a2": 0.927,
+"run_x": null
 },
 "original|Regent|CrushUnder": {
 "run_rel": 1.015,
@@ -11046,7 +11699,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.078,
-"run_a2": 0.829
+"run_a2": 0.829,
+"run_x": null
 },
 "original|Regent|GammaBlast": {
 "run_rel": 1.256,
@@ -11070,7 +11724,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.168,
-"run_a2": 1.514
+"run_a2": 1.514,
+"run_x": null
 },
 "original|Regent|Guards": {
 "run_rel": 0.697,
@@ -11094,7 +11749,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.616,
-"run_a2": 0.934
+"run_a2": 0.934,
+"run_x": null
 },
 "original|Regent|IAmInvincible": {
 "run_rel": 1.107,
@@ -11118,7 +11774,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.22,
-"run_a2": 0.773
+"run_a2": 0.773,
+"run_x": null
 },
 "original|Regent|MakeItSo": {
 "run_rel": 1.315,
@@ -11142,7 +11799,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.381,
-"run_a2": 1.121
+"run_a2": 1.121,
+"run_x": null
 },
 "original|Regent|Orbit": {
 "run_rel": 0.895,
@@ -11166,7 +11824,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.884,
-"run_a2": 0.927
+"run_a2": 0.927,
+"run_x": null
 },
 "original|Regent|PillarOfCreation": {
 "run_rel": 0.952,
@@ -11190,7 +11849,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.939,
-"run_a2": 0.991
+"run_a2": 0.991,
+"run_x": null
 },
 "original|Regent|Resonance": {
 "run_rel": 0.852,
@@ -11214,7 +11874,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.864,
-"run_a2": 0.817
+"run_a2": 0.817,
+"run_x": null
 },
 "original|Regent|SolarStrike": {
 "run_rel": 1.03,
@@ -11238,7 +11899,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.078,
-"run_a2": 0.887
+"run_a2": 0.887,
+"run_x": null
 },
 "original|Regent|SwordSage": {
 "run_rel": 0.854,
@@ -11262,7 +11924,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.836,
-"run_a2": 0.908
+"run_a2": 0.908,
+"run_x": null
 },
 "original|Regent|WroughtInWar": {
 "run_rel": 1.151,
@@ -11286,7 +11949,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.241,
-"run_a2": 0.887
+"run_a2": 0.887,
+"run_x": null
 },
 "original|Regent|Begone": {
 "run_rel": 0.882,
@@ -11310,7 +11974,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.909,
-"run_a2": 0.803
+"run_a2": 0.803,
+"run_x": null
 },
 "original|Regent|CelestialMight": {
 "run_rel": 0.985,
@@ -11334,7 +11999,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.076,
-"run_a2": 0.719
+"run_a2": 0.719,
+"run_x": null
 },
 "original|Regent|Conqueror": {
 "run_rel": 0.79,
@@ -11358,7 +12024,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.788,
-"run_a2": 0.798
+"run_a2": 0.798,
+"run_x": null
 },
 "original|Regent|DecisionsDecisions": {
 "run_rel": 0.893,
@@ -11382,7 +12049,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.928,
-"run_a2": 0.792
+"run_a2": 0.792,
+"run_x": null
 },
 "original|Regent|GatherLight": {
 "run_rel": 1.159,
@@ -11406,7 +12074,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.221,
-"run_a2": 0.977
+"run_a2": 0.977,
+"run_x": null
 },
 "original|Regent|GuidingStar": {
 "run_rel": 1.087,
@@ -11430,7 +12099,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.159,
-"run_a2": 0.874
+"run_a2": 0.874,
+"run_x": null
 },
 "original|Regent|KinglyKick": {
 "run_rel": 1.443,
@@ -11454,7 +12124,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.542,
-"run_a2": 1.152
+"run_a2": 1.152,
+"run_x": null
 },
 "original|Regent|ManifestAuthority": {
 "run_rel": 1.116,
@@ -11478,7 +12149,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.225,
-"run_a2": 0.798
+"run_a2": 0.798,
+"run_x": null
 },
 "original|Regent|PaleBlueDot": {
 "run_rel": 0.872,
@@ -11502,7 +12174,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.884,
-"run_a2": 0.836
+"run_a2": 0.836,
+"run_x": null
 },
 "original|Regent|Prophesize": {
 "run_rel": 0.782,
@@ -11526,7 +12199,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.768,
-"run_a2": 0.823
+"run_a2": 0.823,
+"run_x": null
 },
 "original|Regent|RoyalGamble": {
 "run_rel": 1.011,
@@ -11550,7 +12224,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.007,
-"run_a2": 1.023
+"run_a2": 1.023,
+"run_x": null
 },
 "original|Regent|SpectrumShift": {
 "run_rel": 0.893,
@@ -11574,7 +12249,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.913,
-"run_a2": 0.836
+"run_a2": 0.836,
+"run_x": null
 },
 "original|Regent|Terraforming": {
 "run_rel": 0.933,
@@ -11598,7 +12274,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.917,
-"run_a2": 0.978
+"run_a2": 0.978,
+"run_x": null
 },
 "original|Regent|BigBang": {
 "run_rel": 1.423,
@@ -11622,7 +12299,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.526,
-"run_a2": 1.121
+"run_a2": 1.121,
+"run_x": null
 },
 "original|Regent|Charge": {
 "run_rel": 1.269,
@@ -11646,7 +12324,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.34,
-"run_a2": 1.062
+"run_a2": 1.062,
+"run_x": null
 },
 "original|Regent|Convergence": {
 "run_rel": 1.067,
@@ -11670,7 +12349,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.091,
-"run_a2": 0.997
+"run_a2": 0.997,
+"run_x": null
 },
 "original|Regent|Devastate": {
 "run_rel": 1.071,
@@ -11694,7 +12374,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.045,
-"run_a2": 1.146
+"run_a2": 1.146,
+"run_x": null
 },
 "original|Regent|Genesis": {
 "run_rel": 0.997,
@@ -11718,7 +12399,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.025,
-"run_a2": 0.914
+"run_a2": 0.914,
+"run_x": null
 },
 "original|Regent|HeavenlyDrill": {
 "run_rel": 1.051,
@@ -11742,7 +12424,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.097,
-"run_a2": 0.914
+"run_a2": 0.914,
+"run_x": null
 },
 "original|Regent|KinglyPunch": {
 "run_rel": 1.259,
@@ -11766,7 +12449,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.333,
-"run_a2": 1.043
+"run_a2": 1.043,
+"run_x": null
 },
 "original|Regent|MeteorShower": {
 "run_rel": 1.948,
@@ -11790,7 +12474,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 2.156,
-"run_a2": 1.337
+"run_a2": 1.337,
+"run_x": null
 },
 "original|Regent|Parry": {
 "run_rel": 0.956,
@@ -11814,7 +12499,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.933,
-"run_a2": 1.023
+"run_a2": 1.023,
+"run_x": null
 },
 "original|Regent|Quasar": {
 "run_rel": 0.826,
@@ -11838,7 +12524,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.739,
-"run_a2": 1.081
+"run_a2": 1.081,
+"run_x": null
 },
 "original|Regent|Royalties": {
 "run_rel": 0.718,
@@ -11862,7 +12549,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.695,
-"run_a2": 0.785
+"run_a2": 0.785,
+"run_x": null
 },
 "original|Regent|SpoilsOfBattle": {
 "run_rel": 0.838,
@@ -11886,7 +12574,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 0.893,
-"run_a2": 0.674
+"run_a2": 0.674,
+"run_x": null
 },
 "original|Regent|TheSealedThrone": {
 "run_rel": 1.051,
@@ -11910,7 +12599,8 @@
 "run_n": 59,
 "run_chars": 1,
 "run_a1": 1.145,
-"run_a2": 0.776
+"run_a2": 0.776,
+"run_x": null
 },
 "mod|SaekiMiria|AbsoluteCinema": {
 "run_rel": 0.715,
@@ -11934,7 +12624,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.225,
-"run_a2": 1.205
+"run_a2": 1.205,
+"run_x": 0.804
 },
 "mod|SaekiMiria|Friendly": {
 "run_rel": 2.503,
@@ -11958,7 +12649,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 2.618,
-"run_a2": 2.387
+"run_a2": 2.387,
+"run_x": 2.419
 },
 "mod|SaekiMiria|MemorySharing": {
 "run_rel": 0.967,
@@ -11982,7 +12674,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.955,
-"run_a2": 0.979
+"run_a2": 0.979,
+"run_x": 0.955
 },
 "mod|SaekiMiria|Objection": {
 "run_rel": 1.451,
@@ -12006,7 +12699,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 1.486,
-"run_a2": 1.416
+"run_a2": 1.416,
+"run_x": 1.378
 },
 "mod|SaekiMiria|UncleWriting": {
 "run_rel": 1.449,
@@ -12030,7 +12724,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 1.45,
-"run_a2": 1.448
+"run_a2": 1.448,
+"run_x": 1.467
 },
 "mod|SaekiMiria|CabinetExpansion": {
 "run_rel": 1.062,
@@ -12054,7 +12749,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 1.337,
-"run_a2": 0.788
+"run_a2": 0.788,
+"run_x": 1.117
 },
 "mod|SaekiMiria|MindExpansion": {
 "run_rel": 0.355,
@@ -12078,7 +12774,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.143,
-"run_a2": 0.568
+"run_a2": 0.568,
+"run_x": 0.479
 },
 "mod|SaekiMiria|Slimification": {
 "run_rel": 1.219,
@@ -12102,7 +12799,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 1.144,
-"run_a2": 1.294
+"run_a2": 1.294,
+"run_x": 1.259
 },
 "mod|SaekiMiria|WalkingMisfortune": {
 "run_rel": 0.635,
@@ -12126,7 +12824,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.475,
-"run_a2": 0.794
+"run_a2": 0.794,
+"run_x": 0.64
 },
 "mod|SaekiMiria|BalancedNutrition": {
 "run_rel": 0.775,
@@ -12150,7 +12849,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.91,
-"run_a2": 0.639
+"run_a2": 0.639,
+"run_x": 0.857
 },
 "mod|SaekiMiria|CleanUp": {
 "run_rel": 0.934,
@@ -12174,7 +12874,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.925,
-"run_a2": 0.943
+"run_a2": 0.943,
+"run_x": 0.911
 },
 "mod|SaekiMiria|MindOverload": {
 "run_rel": 0.54,
@@ -12198,7 +12899,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.371,
-"run_a2": 0.709
+"run_a2": 0.709,
+"run_x": 0.646
 },
 "mod|SaekiMiria|Peacemaker": {
 "run_rel": 0.826,
@@ -12222,7 +12924,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.557,
-"run_a2": 1.096
+"run_a2": 1.096,
+"run_x": 0.813
 },
 "mod|SaekiMiria|PrisonMeal": {
 "run_rel": 1.334,
@@ -12246,7 +12949,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 1.587,
-"run_a2": 1.08
+"run_a2": 1.08,
+"run_x": 1.137
 },
 "mod|SaekiMiria|SnsExchange": {
 "run_rel": 0.517,
@@ -12270,7 +12974,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.408,
-"run_a2": 0.626
+"run_a2": 0.626,
+"run_x": 0.534
 },
 "mod|SaekiMiria|BodySlam": {
 "run_rel": 0.665,
@@ -12294,7 +12999,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.446,
-"run_a2": 0.885
+"run_a2": 0.885,
+"run_x": 0.533
 },
 "mod|SaekiMiria|Clumsy": {
 "run_rel": 1.165,
@@ -12318,7 +13024,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 1.19,
-"run_a2": 1.14
+"run_a2": 1.14,
+"run_x": 0.984
 },
 "mod|SaekiMiria|EvidenceLooting": {
 "run_rel": 1.078,
@@ -12342,7 +13049,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.915,
-"run_a2": 1.24
+"run_a2": 1.24,
+"run_x": 1.041
 },
 "mod|SaekiMiria|MovieNoise": {
 "run_rel": 1.218,
@@ -12366,7 +13074,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 1.106,
-"run_a2": 1.331
+"run_a2": 1.331,
+"run_x": 1.167
 },
 "mod|SaekiMiria|PepperRamen": {
 "run_rel": 1.231,
@@ -12390,7 +13099,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 1.324,
-"run_a2": 1.139
+"run_a2": 1.139,
+"run_x": 1.179
 },
 "mod|SaekiMiria|BombDefusalMaster": {
 "run_rel": 0.892,
@@ -12414,7 +13124,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.471,
-"run_a2": 1.314
+"run_a2": 1.314,
+"run_x": 0.873
 },
 "mod|SaekiMiria|HeartStopper": {
 "run_rel": 0.243,
@@ -12438,7 +13149,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": -0.24,
-"run_a2": 0.726
+"run_a2": 0.726,
+"run_x": 0.286
 },
 "mod|SaekiMiria|LuckTransfer": {
 "run_rel": 0.552,
@@ -12462,7 +13174,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.482,
-"run_a2": 0.621
+"run_a2": 0.621,
+"run_x": 0.656
 },
 "mod|SaekiMiria|MovieViewing": {
 "run_rel": 1.367,
@@ -12486,7 +13199,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 1.726,
-"run_a2": 1.009
+"run_a2": 1.009,
+"run_x": 1.302
 },
 "mod|SaekiMiria|Sabotage": {
 "run_rel": 1.697,
@@ -12510,7 +13224,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 2.094,
-"run_a2": 1.299
+"run_a2": 1.299,
+"run_x": 1.465
 },
 "mod|SaekiMiria|TheWayOut": {
 "run_rel": 6.352,
@@ -12534,7 +13249,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 6.978,
-"run_a2": 5.725
+"run_a2": 5.725,
+"run_x": 5.819
 },
 "mod|SaekiMiria|CutterKnife": {
 "run_rel": 1.0,
@@ -12558,7 +13274,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.855,
-"run_a2": 1.145
+"run_a2": 1.145,
+"run_x": 0.836
 },
 "mod|SaekiMiria|HitTweet": {
 "run_rel": 0.961,
@@ -12582,7 +13299,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.562,
-"run_a2": 1.36
+"run_a2": 1.36,
+"run_x": 1.026
 },
 "mod|SaekiMiria|Makeup": {
 "run_rel": 1.706,
@@ -12606,7 +13324,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 1.777,
-"run_a2": 1.636
+"run_a2": 1.636,
+"run_x": 1.609
 },
 "mod|SaekiMiria|NarehateFeeding": {
 "run_rel": 1.53,
@@ -12630,7 +13349,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 1.73,
-"run_a2": 1.329
+"run_a2": 1.329,
+"run_x": 1.314
 },
 "mod|SaekiMiria|TraumaSharing": {
 "run_rel": 0.653,
@@ -12654,7 +13374,8 @@
 "run_n": 92,
 "run_chars": 1,
 "run_a1": 0.429,
-"run_a2": 0.877
+"run_a2": 0.877,
+"run_x": 0.748
 },
 "mod|SakurabaEma|AccUhEartsIndictment": {
 "run_rel": 1.264,
@@ -12678,7 +13399,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.367,
-"run_a2": 1.178
+"run_a2": 1.178,
+"run_x": 1.338
 },
 "mod|SakurabaEma|Flop": {
 "run_rel": 1.058,
@@ -12702,7 +13424,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.208,
-"run_a2": 0.931
+"run_a2": 0.931,
+"run_x": 1.118
 },
 "mod|SakurabaEma|JointInvestigation": {
 "run_rel": 1.064,
@@ -12726,7 +13449,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.159,
-"run_a2": 0.984
+"run_a2": 0.984,
+"run_x": 1.121
 },
 "mod|SakurabaEma|Question": {
 "run_rel": 1.519,
@@ -12750,7 +13474,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.943,
-"run_a2": 1.161
+"run_a2": 1.161,
+"run_x": 1.62
 },
 "mod|SakurabaEma|SuspiciousIWasntInvited": {
 "run_rel": 1.282,
@@ -12774,7 +13499,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.557,
-"run_a2": 1.05
+"run_a2": 1.05,
+"run_x": 1.312
 },
 "mod|SakurabaEma|WitchHammer": {
 "run_rel": 1.304,
@@ -12798,7 +13524,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.541,
-"run_a2": 1.104
+"run_a2": 1.104,
+"run_x": 1.382
 },
 "mod|SakurabaEma|DArime": {
 "run_rel": 0.76,
@@ -12822,7 +13549,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 0.676,
-"run_a2": 0.831
+"run_a2": 0.831,
+"run_x": 0.79
 },
 "mod|SakurabaEma|EndlessEvidence": {
 "run_rel": 0.534,
@@ -12846,7 +13574,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 0.209,
-"run_a2": 0.807
+"run_a2": 0.807,
+"run_x": 0.498
 },
 "mod|SakurabaEma|JudgmentHour": {
 "run_rel": 0.643,
@@ -12870,7 +13599,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 0.451,
-"run_a2": 0.805
+"run_a2": 0.805,
+"run_x": 0.663
 },
 "mod|SakurabaEma|TurnADeafEar": {
 "run_rel": 1.581,
@@ -12894,7 +13624,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.662,
-"run_a2": 1.513
+"run_a2": 1.513,
+"run_x": 1.688
 },
 "mod|SakurabaEma|WitchIslandTreasureMap": {
 "run_rel": 0.64,
@@ -12918,7 +13649,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 0.268,
-"run_a2": 0.954
+"run_a2": 0.954,
+"run_x": 0.66
 },
 "mod|SakurabaEma|BestFriendsGroup": {
 "run_rel": 1.701,
@@ -12942,7 +13674,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 2.08,
-"run_a2": 1.382
+"run_a2": 1.382,
+"run_x": 1.768
 },
 "mod|SakurabaEma|EnoughRedTape": {
 "run_rel": 1.521,
@@ -12966,7 +13699,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.472,
-"run_a2": 1.562
+"run_a2": 1.562,
+"run_x": 1.572
 },
 "mod|SakurabaEma|LaVIBavellabion": {
 "run_rel": 1.0,
@@ -12990,7 +13724,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 0.585,
-"run_a2": 1.35
+"run_a2": 1.35,
+"run_x": 1.051
 },
 "mod|SakurabaEma|Rebuttal": {
 "run_rel": 0.99,
@@ -13014,7 +13749,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.272,
-"run_a2": 0.752
+"run_a2": 0.752,
+"run_x": 1.044
 },
 "mod|SakurabaEma|SmokeOutEvidence": {
 "run_rel": 0.965,
@@ -13038,7 +13774,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.013,
-"run_a2": 0.924
+"run_a2": 0.924,
+"run_x": 0.967
 },
 "mod|SakurabaEma|ValentineGift": {
 "run_rel": 1.278,
@@ -13062,7 +13799,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 0.89,
-"run_a2": 1.605
+"run_a2": 1.605,
+"run_x": 1.353
 },
 "mod|SakurabaEma|BookBite": {
 "run_rel": 1.206,
@@ -13086,7 +13824,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.307,
-"run_a2": 1.12
+"run_a2": 1.12,
+"run_x": 1.279
 },
 "mod|SakurabaEma|DeductionAfterDinner": {
 "run_rel": 0.818,
@@ -13110,7 +13849,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 0.59,
-"run_a2": 1.009
+"run_a2": 1.009,
+"run_x": 0.807
 },
 "mod|SakurabaEma|EvidenceStrike": {
 "run_rel": 1.182,
@@ -13134,7 +13874,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.192,
-"run_a2": 1.173
+"run_a2": 1.173,
+"run_x": 1.253
 },
 "mod|SakurabaEma|MagicToKillTheWitch": {
 "run_rel": 0.728,
@@ -13158,7 +13899,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 0.897,
-"run_a2": 0.585
+"run_a2": 0.585,
+"run_x": 0.713
 },
 "mod|SakurabaEma|RequestRetrial": {
 "run_rel": 0.493,
@@ -13182,7 +13924,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 0.579,
-"run_a2": 0.422
+"run_a2": 0.422,
+"run_x": 0.5
 },
 "mod|SakurabaEma|Sophistry": {
 "run_rel": 0.895,
@@ -13206,7 +13949,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.086,
-"run_a2": 0.735
+"run_a2": 0.735,
+"run_x": 0.941
 },
 "mod|SakurabaEma|Deliberation": {
 "run_rel": 0.777,
@@ -13230,7 +13974,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 0.653,
-"run_a2": 0.881
+"run_a2": 0.881,
+"run_x": 0.763
 },
 "mod|SakurabaEma|ExhaustiveMethod": {
 "run_rel": 0.987,
@@ -13254,7 +13999,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.17,
-"run_a2": 0.834
+"run_a2": 0.834,
+"run_x": 0.991
 },
 "mod|SakurabaEma|InformationNetwork": {
 "run_rel": 0.716,
@@ -13278,7 +14024,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 0.638,
-"run_a2": 0.782
+"run_a2": 0.782,
+"run_x": 0.742
 },
 "mod|SakurabaEma|NanokaIsARobot": {
 "run_rel": 1.167,
@@ -13302,7 +14049,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.375,
-"run_a2": 0.993
+"run_a2": 0.993,
+"run_x": 1.187
 },
 "mod|SakurabaEma|ScorchingMedicineBottle": {
 "run_rel": 0.763,
@@ -13326,7 +14074,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 0.608,
-"run_a2": 0.894
+"run_a2": 0.894,
+"run_x": 0.748
 },
 "mod|SakurabaEma|Strangle": {
 "run_rel": 1.102,
@@ -13350,7 +14099,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.596,
-"run_a2": 0.686
+"run_a2": 0.686,
+"run_x": 1.116
 },
 "mod|SakurabaEma|Fever": {
 "run_rel": 1.487,
@@ -13374,7 +14124,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.888,
-"run_a2": 1.15
+"run_a2": 1.15,
+"run_x": 1.585
 },
 "mod|SakurabaEma|Gluttony": {
 "run_rel": 0.509,
@@ -13398,7 +14149,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 0.57,
-"run_a2": 0.457
+"run_a2": 0.457,
+"run_x": 0.517
 },
 "mod|SakurabaEma|Omurice": {
 "run_rel": 1.774,
@@ -13422,7 +14174,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 2.104,
-"run_a2": 1.496
+"run_a2": 1.496,
+"run_x": 1.894
 },
 "mod|SakurabaEma|PsychicPhotograph": {
 "run_rel": -0.762,
@@ -13446,7 +14199,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": -1.276,
-"run_a2": -0.328
+"run_a2": -0.328,
+"run_x": -0.865
 },
 "mod|SakurabaEma|SillyLittleDog": {
 "run_rel": 1.35,
@@ -13470,7 +14224,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.599,
-"run_a2": 1.14
+"run_a2": 1.14,
+"run_x": 1.386
 },
 "mod|SakurabaEma|WhatIsEmasMagic": {
 "run_rel": 1.123,
@@ -13494,7 +14249,8 @@
 "run_n": 105,
 "run_chars": 1,
 "run_a1": 1.107,
-"run_a2": 1.136
+"run_a2": 1.136,
+"run_x": 1.139
 },
 "mod|SawatariCoco|CutieCatsShoes": {
 "run_rel": 0.5,
@@ -13518,7 +14274,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.636,
-"run_a2": 0.373
+"run_a2": 0.373,
+"run_x": 0.618
 },
 "mod|SawatariCoco|LucidDream": {
 "run_rel": 1.19,
@@ -13542,7 +14299,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 1.461,
-"run_a2": 0.936
+"run_a2": 0.936,
+"run_x": 1.143
 },
 "mod|SawatariCoco|OnlineShopping": {
 "run_rel": 0.757,
@@ -13566,7 +14324,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.807,
-"run_a2": 0.711
+"run_a2": 0.711,
+"run_x": 0.772
 },
 "mod|SawatariCoco|PunkCatHeadwear": {
 "run_rel": 0.066,
@@ -13590,7 +14349,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": -0.475,
-"run_a2": 0.574
+"run_a2": 0.574,
+"run_x": 0.179
 },
 "mod|SawatariCoco|ShowerStream": {
 "run_rel": 1.471,
@@ -13614,7 +14374,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 2.009,
-"run_a2": 0.965
+"run_a2": 0.965,
+"run_x": 1.384
 },
 "mod|SawatariCoco|ThanksForTheTip": {
 "run_rel": 0.583,
@@ -13638,7 +14399,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.593,
-"run_a2": 0.573
+"run_a2": 0.573,
+"run_x": 0.622
 },
 "mod|SawatariCoco|WithoutThinking": {
 "run_rel": 0.892,
@@ -13662,7 +14424,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 1.001,
-"run_a2": 0.79
+"run_a2": 0.79,
+"run_x": 0.78
 },
 "mod|SawatariCoco|CutieCatsTop": {
 "run_rel": 1.394,
@@ -13686,7 +14449,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 1.599,
-"run_a2": 1.201
+"run_a2": 1.201,
+"run_x": 1.21
 },
 "mod|SawatariCoco|InfiniteMirror": {
 "run_rel": 0.524,
@@ -13710,7 +14474,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.324,
-"run_a2": 0.712
+"run_a2": 0.712,
+"run_x": 0.572
 },
 "mod|SawatariCoco|MysteriousCatHeadwear": {
 "run_rel": 0.978,
@@ -13734,7 +14499,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 1.107,
-"run_a2": 0.857
+"run_a2": 0.857,
+"run_x": 0.854
 },
 "mod|SawatariCoco|PunkCatShoes": {
 "run_rel": 1.129,
@@ -13758,7 +14524,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.805,
-"run_a2": 1.434
+"run_a2": 1.434,
+"run_x": 0.983
 },
 "mod|SawatariCoco|TreeHollow": {
 "run_rel": 1.467,
@@ -13782,7 +14549,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 1.817,
-"run_a2": 1.138
+"run_a2": 1.138,
+"run_x": 1.447
 },
 "mod|SawatariCoco|Clairvoyance": {
 "run_rel": 0.854,
@@ -13806,7 +14574,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.912,
-"run_a2": 0.8
+"run_a2": 0.8,
+"run_x": 0.858
 },
 "mod|SawatariCoco|CybercatHeadwear": {
 "run_rel": 1.0,
@@ -13830,7 +14599,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.827,
-"run_a2": 1.163
+"run_a2": 1.163,
+"run_x": 1.046
 },
 "mod|SawatariCoco|InmuKing": {
 "run_rel": 2.304,
@@ -13854,7 +14624,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 2.817,
-"run_a2": 1.822
+"run_a2": 1.822,
+"run_x": 2.164
 },
 "mod|SawatariCoco|MysteriousCatPants": {
 "run_rel": 0.926,
@@ -13878,7 +14649,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.671,
-"run_a2": 1.165
+"run_a2": 1.165,
+"run_x": 0.982
 },
 "mod|SawatariCoco|PunkCatSkirt": {
 "run_rel": 1.182,
@@ -13902,7 +14674,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 1.347,
-"run_a2": 1.027
+"run_a2": 1.027,
+"run_x": 1.136
 },
 "mod|SawatariCoco|SimultaneousViewing": {
 "run_rel": 0.719,
@@ -13926,7 +14699,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.915,
-"run_a2": 0.534
+"run_a2": 0.534,
+"run_x": 0.805
 },
 "mod|SawatariCoco|TurnDefenseToOffense": {
 "run_rel": 0.554,
@@ -13950,7 +14724,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.457,
-"run_a2": 0.646
+"run_a2": 0.646,
+"run_x": 0.598
 },
 "mod|SawatariCoco|CybercatShoes": {
 "run_rel": 1.0,
@@ -13974,7 +14749,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 1.382,
-"run_a2": 0.641
+"run_a2": 0.641,
+"run_x": 0.98
 },
 "mod|SawatariCoco|EscapeWitchIsland": {
 "run_rel": 0.615,
@@ -13998,7 +14774,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.812,
-"run_a2": 0.43
+"run_a2": 0.43,
+"run_x": 0.716
 },
 "mod|SawatariCoco|MysteriousCatShoes": {
 "run_rel": 1.228,
@@ -14022,7 +14799,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 2.024,
-"run_a2": 0.48
+"run_a2": 0.48,
+"run_x": 1.175
 },
 "mod|SawatariCoco|PunkCatTop": {
 "run_rel": 1.311,
@@ -14046,7 +14824,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 1.849,
-"run_a2": 0.804
+"run_a2": 0.804,
+"run_x": 1.312
 },
 "mod|SawatariCoco|SlayTheSpireIi": {
 "run_rel": -0.108,
@@ -14070,7 +14849,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": -0.084,
-"run_a2": -0.13
+"run_a2": -0.13,
+"run_x": 0.096
 },
 "mod|SawatariCoco|CutieCatsHeadwear": {
 "run_rel": 0.868,
@@ -14094,7 +14874,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.842,
-"run_a2": 0.892
+"run_a2": 0.892,
+"run_x": 0.866
 },
 "mod|SawatariCoco|CybercatSkirt": {
 "run_rel": 1.146,
@@ -14118,7 +14899,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 1.197,
-"run_a2": 1.098
+"run_a2": 1.098,
+"run_x": 0.998
 },
 "mod|SawatariCoco|FanService": {
 "run_rel": 1.117,
@@ -14142,7 +14924,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 1.309,
-"run_a2": 0.937
+"run_a2": 0.937,
+"run_x": 1.147
 },
 "mod|SawatariCoco|IWantToPlayAGame": {
 "run_rel": 0.964,
@@ -14166,7 +14949,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.853,
-"run_a2": 1.069
+"run_a2": 1.069,
+"run_x": 1.015
 },
 "mod|SawatariCoco|MysteriousCatTop": {
 "run_rel": 0.711,
@@ -14190,7 +14974,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.867,
-"run_a2": 0.564
+"run_a2": 0.564,
+"run_x": 0.732
 },
 "mod|SawatariCoco|CutieCatsPants": {
 "run_rel": 0.601,
@@ -14214,7 +14999,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.738,
-"run_a2": 0.472
+"run_a2": 0.472,
+"run_x": 0.638
 },
 "mod|SawatariCoco|CybercatTop": {
 "run_rel": 2.398,
@@ -14238,7 +15024,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 2.575,
-"run_a2": 2.232
+"run_a2": 2.232,
+"run_x": 2.178
 },
 "mod|SawatariCoco|FlameBait": {
 "run_rel": 1.293,
@@ -14262,7 +15049,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 1.89,
-"run_a2": 0.732
+"run_a2": 0.732,
+"run_x": 1.124
 },
 "mod|SawatariCoco|IGuessIHaveNoChoice": {
 "run_rel": 0.583,
@@ -14286,7 +15074,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.616,
-"run_a2": 0.552
+"run_a2": 0.552,
+"run_x": 0.622
 },
 "mod|SawatariCoco|LetsPlayHideAndSeek": {
 "run_rel": 0.418,
@@ -14310,7 +15099,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 0.468,
-"run_a2": 0.371
+"run_a2": 0.371,
+"run_x": 0.547
 },
 "mod|SawatariCoco|OnAir": {
 "run_rel": 1.33,
@@ -14334,7 +15124,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 1.424,
-"run_a2": 1.242
+"run_a2": 1.242,
+"run_x": 1.156
 },
 "mod|SawatariCoco|SharpTongue": {
 "run_rel": 1.593,
@@ -14358,7 +15149,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 1.663,
-"run_a2": 1.526
+"run_a2": 1.526,
+"run_x": 1.488
 },
 "mod|SawatariCoco|TalkTrash": {
 "run_rel": 1.327,
@@ -14382,7 +15174,8 @@
 "run_n": 97,
 "run_chars": 1,
 "run_a1": 1.914,
-"run_a2": 0.774
+"run_a2": 0.774,
+"run_x": 1.26
 },
 "mod|ShitoAlisa|DisasterGirl": {
 "run_rel": 1.148,
@@ -14406,7 +15199,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 1.26,
-"run_a2": 1.053
+"run_a2": 1.053,
+"run_x": 1.095
 },
 "mod|ShitoAlisa|FireSword": {
 "run_rel": 1.28,
@@ -14430,7 +15224,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 1.659,
-"run_a2": 0.956
+"run_a2": 0.956,
+"run_x": 1.376
 },
 "mod|ShitoAlisa|FireTornado": {
 "run_rel": 0.983,
@@ -14454,7 +15249,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 1.415,
-"run_a2": 0.614
+"run_a2": 0.614,
+"run_x": 0.974
 },
 "mod|ShitoAlisa|SnakeFire": {
 "run_rel": 1.136,
@@ -14478,7 +15274,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 1.485,
-"run_a2": 0.837
+"run_a2": 0.837,
+"run_x": 1.271
 },
 "mod|ShitoAlisa|BurnCap": {
 "run_rel": 0.984,
@@ -14502,7 +15299,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 1.161,
-"run_a2": 0.832
+"run_a2": 0.832,
+"run_x": 1.16
 },
 "mod|ShitoAlisa|Flaming": {
 "run_rel": 1.698,
@@ -14526,7 +15324,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 2.287,
-"run_a2": 1.195
+"run_a2": 1.195,
+"run_x": 1.497
 },
 "mod|ShitoAlisa|SpreadBurn": {
 "run_rel": 1.027,
@@ -14550,7 +15349,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 1.049,
-"run_a2": 1.008
+"run_a2": 1.008,
+"run_x": 1.006
 },
 "mod|ShitoAlisa|FinalCountdown": {
 "run_rel": 0.937,
@@ -14574,7 +15374,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 0.577,
-"run_a2": 1.244
+"run_a2": 1.244,
+"run_x": 0.959
 },
 "mod|ShitoAlisa|RestrictionRelease": {
 "run_rel": 1.0,
@@ -14598,7 +15399,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 1.013,
-"run_a2": 0.989
+"run_a2": 0.989,
+"run_x": 1.005
 },
 "mod|ShitoAlisa|YouAreWeakEma": {
 "run_rel": 1.017,
@@ -14622,7 +15424,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 1.126,
-"run_a2": 0.923
+"run_a2": 0.923,
+"run_x": 0.999
 },
 "mod|ShitoAlisa|CounterViolence": {
 "run_rel": 1.38,
@@ -14646,7 +15449,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 1.533,
-"run_a2": 1.249
+"run_a2": 1.249,
+"run_x": 1.449
 },
 "mod|ShitoAlisa|FireJudgementCourt": {
 "run_rel": 0.882,
@@ -14670,7 +15474,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 1.009,
-"run_a2": 0.774
+"run_a2": 0.774,
+"run_x": 0.92
 },
 "mod|ShitoAlisa|LoveFlame": {
 "run_rel": 0.204,
@@ -14694,7 +15499,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": -0.344,
-"run_a2": 0.673
+"run_a2": 0.673,
+"run_x": 0.405
 },
 "mod|ShitoAlisa|ScaldingTouch": {
 "run_rel": 0.059,
@@ -14718,7 +15524,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": -0.349,
-"run_a2": 0.409
+"run_a2": 0.409,
+"run_x": 0.318
 },
 "mod|ShitoAlisa|SweepUp": {
 "run_rel": 1.261,
@@ -14742,7 +15549,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 1.297,
-"run_a2": 1.231
+"run_a2": 1.231,
+"run_x": 1.178
 },
 "mod|ShitoAlisa|FireOnFire": {
 "run_rel": 0.899,
@@ -14766,7 +15574,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 1.075,
-"run_a2": 0.748
+"run_a2": 0.748,
+"run_x": 0.913
 },
 "mod|ShitoAlisa|MagicianRed": {
 "run_rel": 0.965,
@@ -14790,7 +15599,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 0.7,
-"run_a2": 1.193
+"run_a2": 1.193,
+"run_x": 0.961
 },
 "mod|ShitoAlisa|Scorching": {
 "run_rel": 2.33,
@@ -14814,7 +15624,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 2.705,
-"run_a2": 2.011
+"run_a2": 2.011,
+"run_x": 1.959
 },
 "mod|ShitoAlisa|ThisIsFine": {
 "run_rel": 1.753,
@@ -14838,7 +15649,8 @@
 "run_n": 102,
 "run_chars": 1,
 "run_a1": 1.898,
-"run_a2": 1.63
+"run_a2": 1.63,
+"run_x": 1.556
 },
 "original|Silent|Abrasive": {
 "run_rel": 1.04,
@@ -14862,7 +15674,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.95,
-"run_a2": 1.365
+"run_a2": 1.365,
+"run_x": null
 },
 "original|Silent|Anticipate": {
 "run_rel": 0.959,
@@ -14886,7 +15699,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.906,
-"run_a2": 1.149
+"run_a2": 1.149,
+"run_x": null
 },
 "original|Silent|Blur": {
 "run_rel": 0.995,
@@ -14910,7 +15724,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.945,
-"run_a2": 1.174
+"run_a2": 1.174,
+"run_x": null
 },
 "original|Silent|CloakAndDagger": {
 "run_rel": 0.99,
@@ -14934,7 +15749,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.025,
-"run_a2": 0.867
+"run_a2": 0.867,
+"run_x": null
 },
 "original|Silent|Deflect": {
 "run_rel": 1.15,
@@ -14958,7 +15774,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.162,
-"run_a2": 1.109
+"run_a2": 1.109,
+"run_x": null
 },
 "original|Silent|Expose": {
 "run_rel": 1.083,
@@ -14982,7 +15799,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.075,
-"run_a2": 1.109
+"run_a2": 1.109,
+"run_x": null
 },
 "original|Silent|GrandFinale": {
 "run_rel": 1.137,
@@ -15006,7 +15824,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.148,
-"run_a2": 1.098
+"run_a2": 1.098,
+"run_x": null
 },
 "original|Silent|LeadingStrike": {
 "run_rel": 1.013,
@@ -15030,7 +15849,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.993,
-"run_a2": 1.085
+"run_a2": 1.085,
+"run_x": null
 },
 "original|Silent|Murder": {
 "run_rel": 0.896,
@@ -15054,7 +15874,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.878,
-"run_a2": 0.961
+"run_a2": 0.961,
+"run_x": null
 },
 "original|Silent|Pinpoint": {
 "run_rel": 0.916,
@@ -15078,7 +15899,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.875,
-"run_a2": 1.061
+"run_a2": 1.061,
+"run_x": null
 },
 "original|Silent|Reflex": {
 "run_rel": 0.868,
@@ -15102,7 +15924,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.821,
-"run_a2": 1.037
+"run_a2": 1.037,
+"run_x": null
 },
 "original|Silent|Skewer": {
 "run_rel": 1.0,
@@ -15126,7 +15949,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.976,
-"run_a2": 1.085
+"run_a2": 1.085,
+"run_x": null
 },
 "original|Silent|SuckerPunch": {
 "run_rel": 0.966,
@@ -15150,7 +15974,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.937,
-"run_a2": 1.069
+"run_a2": 1.069,
+"run_x": null
 },
 "original|Silent|Untouchable": {
 "run_rel": 0.916,
@@ -15174,7 +15999,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.935,
-"run_a2": 0.851
+"run_a2": 0.851,
+"run_x": null
 },
 "original|Silent|Accelerant": {
 "run_rel": 0.923,
@@ -15198,7 +16024,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.852,
-"run_a2": 1.174
+"run_a2": 1.174,
+"run_x": null
 },
 "original|Silent|Assassinate": {
 "run_rel": 1.164,
@@ -15222,7 +16049,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.105,
-"run_a2": 1.373
+"run_a2": 1.373,
+"run_x": null
 },
 "original|Silent|BouncingFlask": {
 "run_rel": 0.896,
@@ -15246,7 +16074,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.834,
-"run_a2": 1.117
+"run_a2": 1.117,
+"run_x": null
 },
 "original|Silent|CorrosiveWave": {
 "run_rel": 0.879,
@@ -15270,7 +16099,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.793,
-"run_a2": 1.187
+"run_a2": 1.187,
+"run_x": null
 },
 "original|Silent|DodgeAndRoll": {
 "run_rel": 1.008,
@@ -15294,7 +16124,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.027,
-"run_a2": 0.939
+"run_a2": 0.939,
+"run_x": null
 },
 "original|Silent|FanOfKnives": {
 "run_rel": 1.222,
@@ -15318,7 +16149,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.249,
-"run_a2": 1.123
+"run_a2": 1.123,
+"run_x": null
 },
 "original|Silent|HandTrick": {
 "run_rel": 1.004,
@@ -15342,7 +16174,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.992,
-"run_a2": 1.045
+"run_a2": 1.045,
+"run_x": null
 },
 "original|Silent|LegSweep": {
 "run_rel": 1.19,
@@ -15366,7 +16199,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.138,
-"run_a2": 1.376
+"run_a2": 1.376,
+"run_x": null
 },
 "original|Silent|Nightmare": {
 "run_rel": 0.974,
@@ -15390,7 +16224,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.973,
-"run_a2": 0.977
+"run_a2": 0.977,
+"run_x": null
 },
 "original|Silent|PoisonedStab": {
 "run_rel": 1.034,
@@ -15414,7 +16249,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.032,
-"run_a2": 1.044
+"run_a2": 1.044,
+"run_x": null
 },
 "original|Silent|Ricochet": {
 "run_rel": 0.904,
@@ -15438,7 +16274,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.838,
-"run_a2": 1.141
+"run_a2": 1.141,
+"run_x": null
 },
 "original|Silent|Slice": {
 "run_rel": 1.017,
@@ -15462,7 +16299,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.0,
-"run_a2": 1.077
+"run_a2": 1.077,
+"run_x": null
 },
 "original|Silent|Suppress": {
 "run_rel": 1.822,
@@ -15486,7 +16324,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.987,
-"run_a2": 1.229
+"run_a2": 1.229,
+"run_x": null
 },
 "original|Silent|UpMySleeve": {
 "run_rel": 0.916,
@@ -15510,7 +16349,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.877,
-"run_a2": 1.053
+"run_a2": 1.053,
+"run_x": null
 },
 "original|Silent|Accuracy": {
 "run_rel": 0.715,
@@ -15534,7 +16374,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.625,
-"run_a2": 1.037
+"run_a2": 1.037,
+"run_x": null
 },
 "original|Silent|Backflip": {
 "run_rel": 1.041,
@@ -15558,7 +16399,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.032,
-"run_a2": 1.077
+"run_a2": 1.077,
+"run_x": null
 },
 "original|Silent|BubbleBubble": {
 "run_rel": 1.007,
@@ -15582,7 +16424,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.929,
-"run_a2": 1.287
+"run_a2": 1.287,
+"run_x": null
 },
 "original|Silent|DaggerSpray": {
 "run_rel": 0.976,
@@ -15606,7 +16449,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.933,
-"run_a2": 1.133
+"run_a2": 1.133,
+"run_x": null
 },
 "original|Silent|EchoingSlash": {
 "run_rel": 1.076,
@@ -15630,7 +16474,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.066,
-"run_a2": 1.109
+"run_a2": 1.109,
+"run_x": null
 },
 "original|Silent|Finisher": {
 "run_rel": 1.037,
@@ -15654,7 +16499,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.019,
-"run_a2": 1.101
+"run_a2": 1.101,
+"run_x": null
 },
 "original|Silent|Haze": {
 "run_rel": 1.088,
@@ -15678,7 +16524,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.064,
-"run_a2": 1.174
+"run_a2": 1.174,
+"run_x": null
 },
 "original|Silent|Malaise": {
 "run_rel": 1.0,
@@ -15702,7 +16549,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.968,
-"run_a2": 1.114
+"run_a2": 1.114,
+"run_x": null
 },
 "original|Silent|NoxiousFumes": {
 "run_rel": 1.579,
@@ -15726,7 +16574,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.577,
-"run_a2": 1.585
+"run_a2": 1.585,
+"run_x": null
 },
 "original|Silent|Pounce": {
 "run_rel": 1.053,
@@ -15750,7 +16599,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.044,
-"run_a2": 1.085
+"run_a2": 1.085,
+"run_x": null
 },
 "original|Silent|SerpentForm": {
 "run_rel": 1.385,
@@ -15774,7 +16624,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.378,
-"run_a2": 1.413
+"run_a2": 1.413,
+"run_x": null
 },
 "original|Silent|Snakebite": {
 "run_rel": 0.98,
@@ -15798,7 +16649,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.975,
-"run_a2": 0.996
+"run_a2": 0.996,
+"run_x": null
 },
 "original|Silent|Tactician": {
 "run_rel": 0.868,
@@ -15822,7 +16674,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.832,
-"run_a2": 0.996
+"run_a2": 0.996,
+"run_x": null
 },
 "original|Silent|WellLaidPlans": {
 "run_rel": 1.201,
@@ -15846,7 +16699,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.191,
-"run_a2": 1.235
+"run_a2": 1.235,
+"run_x": null
 },
 "original|Silent|Acrobatics": {
 "run_rel": 0.859,
@@ -15870,7 +16724,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.794,
-"run_a2": 1.093
+"run_a2": 1.093,
+"run_x": null
 },
 "original|Silent|Backstab": {
 "run_rel": 1.118,
@@ -15894,7 +16749,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.064,
-"run_a2": 1.311
+"run_a2": 1.311,
+"run_x": null
 },
 "original|Silent|BulletTime": {
 "run_rel": 0.958,
@@ -15918,7 +16774,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.894,
-"run_a2": 1.187
+"run_a2": 1.187,
+"run_x": null
 },
 "original|Silent|DaggerThrow": {
 "run_rel": 0.987,
@@ -15942,7 +16799,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.955,
-"run_a2": 1.101
+"run_a2": 1.101,
+"run_x": null
 },
 "original|Silent|Envenom": {
 "run_rel": 1.141,
@@ -15966,7 +16824,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.135,
-"run_a2": 1.163
+"run_a2": 1.163,
+"run_x": null
 },
 "original|Silent|Flechettes": {
 "run_rel": 1.007,
@@ -15990,7 +16849,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.985,
-"run_a2": 1.085
+"run_a2": 1.085,
+"run_x": null
 },
 "original|Silent|HiddenDaggers": {
 "run_rel": 0.891,
@@ -16014,7 +16874,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.852,
-"run_a2": 1.029
+"run_a2": 1.029,
+"run_x": null
 },
 "original|Silent|MasterPlanner": {
 "run_rel": 0.734,
@@ -16038,7 +16899,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.651,
-"run_a2": 1.034
+"run_a2": 1.034,
+"run_x": null
 },
 "original|Silent|Outbreak": {
 "run_rel": 1.297,
@@ -16062,7 +16924,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.324,
-"run_a2": 1.203
+"run_a2": 1.203,
+"run_x": null
 },
 "original|Silent|PreciseCut": {
 "run_rel": 1.208,
@@ -16086,7 +16949,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.206,
-"run_a2": 1.214
+"run_a2": 1.214,
+"run_x": null
 },
 "original|Silent|Shadowmeld": {
 "run_rel": 0.974,
@@ -16110,7 +16974,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.943,
-"run_a2": 1.082
+"run_a2": 1.082,
+"run_x": null
 },
 "original|Silent|Speedster": {
 "run_rel": 0.62,
@@ -16134,7 +16999,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.522,
-"run_a2": 0.972
+"run_a2": 0.972,
+"run_x": null
 },
 "original|Silent|TheHunt": {
 "run_rel": 0.94,
@@ -16158,7 +17024,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.829,
-"run_a2": 1.34
+"run_a2": 1.34,
+"run_x": null
 },
 "original|Silent|WraithForm": {
 "run_rel": 0.606,
@@ -16182,7 +17049,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.551,
-"run_a2": 0.801
+"run_a2": 0.801,
+"run_x": null
 },
 "original|Silent|Adrenaline": {
 "run_rel": 1.465,
@@ -16206,7 +17074,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.504,
-"run_a2": 1.324
+"run_a2": 1.324,
+"run_x": null
 },
 "original|Silent|BladeDance": {
 "run_rel": 1.034,
@@ -16230,7 +17099,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.966,
-"run_a2": 1.278
+"run_a2": 1.278,
+"run_x": null
 },
 "original|Silent|Burst": {
 "run_rel": 0.889,
@@ -16254,7 +17124,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.806,
-"run_a2": 1.187
+"run_a2": 1.187,
+"run_x": null
 },
 "original|Silent|Dash": {
 "run_rel": 1.259,
@@ -16278,7 +17149,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.314,
-"run_a2": 1.061
+"run_a2": 1.061,
+"run_x": null
 },
 "original|Silent|EscapePlan": {
 "run_rel": 0.988,
@@ -16302,7 +17174,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.942,
-"run_a2": 1.15
+"run_a2": 1.15,
+"run_x": null
 },
 "original|Silent|FlickFlack": {
 "run_rel": 1.073,
@@ -16326,7 +17199,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.068,
-"run_a2": 1.093
+"run_a2": 1.093,
+"run_x": null
 },
 "original|Silent|InfiniteBlades": {
 "run_rel": 1.197,
@@ -16350,7 +17224,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.249,
-"run_a2": 1.013
+"run_a2": 1.013,
+"run_x": null
 },
 "original|Silent|MementoMori": {
 "run_rel": 0.924,
@@ -16374,7 +17249,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.933,
-"run_a2": 0.892
+"run_a2": 0.892,
+"run_x": null
 },
 "original|Silent|PhantomBlades": {
 "run_rel": 0.852,
@@ -16398,7 +17274,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.771,
-"run_a2": 1.142
+"run_a2": 1.142,
+"run_x": null
 },
 "original|Silent|Predator": {
 "run_rel": 1.006,
@@ -16422,7 +17299,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.897,
-"run_a2": 1.399
+"run_a2": 1.399,
+"run_x": null
 },
 "original|Silent|ShadowStep": {
 "run_rel": 0.535,
@@ -16446,7 +17324,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.417,
-"run_a2": 0.961
+"run_a2": 0.961,
+"run_x": null
 },
 "original|Silent|StormOfSteel": {
 "run_rel": 0.859,
@@ -16470,7 +17349,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.797,
-"run_a2": 1.082
+"run_a2": 1.082,
+"run_x": null
 },
 "original|Silent|ToolsOfTheTrade": {
 "run_rel": 1.033,
@@ -16494,7 +17374,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.024,
-"run_a2": 1.066
+"run_a2": 1.066,
+"run_x": null
 },
 "original|Silent|Afterimage": {
 "run_rel": 1.41,
@@ -16518,7 +17399,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.459,
-"run_a2": 1.235
+"run_a2": 1.235,
+"run_x": null
 },
 "original|Silent|BladeOfInk": {
 "run_rel": 1.239,
@@ -16542,7 +17424,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.236,
-"run_a2": 1.252
+"run_a2": 1.252,
+"run_x": null
 },
 "original|Silent|CalculatedGamble": {
 "run_rel": 1.046,
@@ -16566,7 +17449,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.095,
-"run_a2": 0.867
+"run_a2": 0.867,
+"run_x": null
 },
 "original|Silent|DeadlyPoison": {
 "run_rel": 1.057,
@@ -16590,7 +17474,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.059,
-"run_a2": 1.052
+"run_a2": 1.052,
+"run_x": null
 },
 "original|Silent|Expertise": {
 "run_rel": 0.979,
@@ -16614,7 +17499,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.99,
-"run_a2": 0.94
+"run_a2": 0.94,
+"run_x": null
 },
 "original|Silent|Footwork": {
 "run_rel": 1.236,
@@ -16638,7 +17524,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.262,
-"run_a2": 1.142
+"run_a2": 1.142,
+"run_x": null
 },
 "original|Silent|KnifeTrap": {
 "run_rel": 0.873,
@@ -16662,7 +17549,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.849,
-"run_a2": 0.961
+"run_a2": 0.961,
+"run_x": null
 },
 "original|Silent|Mirage": {
 "run_rel": 0.887,
@@ -16686,7 +17574,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.839,
-"run_a2": 1.061
+"run_a2": 1.061,
+"run_x": null
 },
 "original|Silent|PiercingWail": {
 "run_rel": 0.994,
@@ -16710,7 +17599,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.991,
-"run_a2": 1.004
+"run_a2": 1.004,
+"run_x": null
 },
 "original|Silent|Prepared": {
 "run_rel": 0.959,
@@ -16734,7 +17624,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.912,
-"run_a2": 1.125
+"run_a2": 1.125,
+"run_x": null
 },
 "original|Silent|Sidestep": {
 "run_rel": 0.917,
@@ -16758,7 +17649,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.884,
-"run_a2": 1.037
+"run_a2": 1.037,
+"run_x": null
 },
 "original|Silent|Strangle": {
 "run_rel": 1.04,
@@ -16782,7 +17674,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 1.028,
-"run_a2": 1.085
+"run_a2": 1.085,
+"run_x": null
 },
 "original|Silent|Tracking": {
 "run_rel": 0.748,
@@ -16806,7 +17699,8 @@
 "run_n": 55,
 "run_chars": 1,
 "run_a1": 0.651,
-"run_a2": 1.098
+"run_a2": 1.098,
+"run_x": null
 },
 "mod|TachibanaSherry|Achuba": {
 "run_rel": 0.965,
@@ -16830,7 +17724,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.838,
-"run_a2": 1.06
+"run_a2": 1.06,
+"run_x": 0.83
 },
 "mod|TachibanaSherry|BurnTheHouseDown": {
 "run_rel": 0.986,
@@ -16854,7 +17749,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.79,
-"run_a2": 1.132
+"run_a2": 1.132,
+"run_x": 0.925
 },
 "mod|TachibanaSherry|DirtyEhe": {
 "run_rel": 0.363,
@@ -16878,7 +17774,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.013,
-"run_a2": 0.625
+"run_a2": 0.625,
+"run_x": 0.191
 },
 "mod|TachibanaSherry|Ignite": {
 "run_rel": 1.224,
@@ -16902,7 +17799,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.355,
-"run_a2": 1.127
+"run_a2": 1.127,
+"run_x": 1.135
 },
 "mod|TachibanaSherry|UnsteadyLegs": {
 "run_rel": 1.063,
@@ -16926,7 +17824,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.994,
-"run_a2": 1.115
+"run_a2": 1.115,
+"run_x": 0.945
 },
 "mod|TachibanaSherry|FryFryFry": {
 "run_rel": 0.938,
@@ -16950,7 +17849,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.92,
-"run_a2": 0.952
+"run_a2": 0.952,
+"run_x": 0.798
 },
 "mod|TachibanaSherry|HangingKill": {
 "run_rel": 1.261,
@@ -16974,7 +17874,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.041,
-"run_a2": 1.426
+"run_a2": 1.426,
+"run_x": 1.249
 },
 "mod|TachibanaSherry|RokuBraveFace": {
 "run_rel": 0.873,
@@ -16998,7 +17899,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.871,
-"run_a2": 0.874
+"run_a2": 0.874,
+"run_x": 0.721
 },
 "mod|TachibanaSherry|BerserkerSoul": {
 "run_rel": 0.012,
@@ -17022,7 +17924,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": -0.404,
-"run_a2": 0.322
+"run_a2": 0.322,
+"run_x": -0.294
 },
 "mod|TachibanaSherry|Cotton": {
 "run_rel": 1.064,
@@ -17046,7 +17949,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.008,
-"run_a2": 1.106
+"run_a2": 1.106,
+"run_x": 0.969
 },
 "mod|TachibanaSherry|DontRush": {
 "run_rel": 1.186,
@@ -17070,7 +17974,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.941,
-"run_a2": 1.369
+"run_a2": 1.369,
+"run_x": 1.09
 },
 "mod|TachibanaSherry|HorsebackRiding": {
 "run_rel": 0.914,
@@ -17094,7 +17999,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.703,
-"run_a2": 1.071
+"run_a2": 1.071,
+"run_x": 0.769
 },
 "mod|TachibanaSherry|SanFindsClue": {
 "run_rel": 0.989,
@@ -17118,7 +18024,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.272,
-"run_a2": 0.778
+"run_a2": 0.778,
+"run_x": 0.858
 },
 "mod|TachibanaSherry|SuperPunch": {
 "run_rel": 1.403,
@@ -17142,7 +18049,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.419,
-"run_a2": 1.392
+"run_a2": 1.392,
+"run_x": 1.416
 },
 "mod|TachibanaSherry|BigInvestigation": {
 "run_rel": 0.925,
@@ -17166,7 +18074,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.026,
-"run_a2": 0.85
+"run_a2": 0.85,
+"run_x": 0.806
 },
 "mod|TachibanaSherry|Crossbow": {
 "run_rel": 1.0,
@@ -17190,7 +18099,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.077,
-"run_a2": 0.942
+"run_a2": 0.942,
+"run_x": 0.87
 },
 "mod|TachibanaSherry|DoublePunch": {
 "run_rel": 1.514,
@@ -17214,7 +18124,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.621,
-"run_a2": 1.433
+"run_a2": 1.433,
+"run_x": 1.546
 },
 "mod|TachibanaSherry|KyuMiraclePartners": {
 "run_rel": 1.168,
@@ -17238,7 +18149,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.099,
-"run_a2": 1.219
+"run_a2": 1.219,
+"run_x": 1.068
 },
 "mod|TachibanaSherry|SearchAnalyzeSolve": {
 "run_rel": -0.104,
@@ -17262,7 +18174,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": -0.728,
-"run_a2": 0.361
+"run_a2": 0.361,
+"run_x": -0.359
 },
 "mod|TachibanaSherry|Surrender": {
 "run_rel": 0.647,
@@ -17286,7 +18199,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.303,
-"run_a2": 0.903
+"run_a2": 0.903,
+"run_x": 0.454
 },
 "mod|TachibanaSherry|WhatDoYouMean": {
 "run_rel": 1.43,
@@ -17310,7 +18224,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.618,
-"run_a2": 1.29
+"run_a2": 1.29,
+"run_x": 1.377
 },
 "mod|TachibanaSherry|DateTime": {
 "run_rel": 0.662,
@@ -17334,7 +18249,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.348,
-"run_a2": 0.896
+"run_a2": 0.896,
+"run_x": 0.543
 },
 "mod|TachibanaSherry|GiveItATry": {
 "run_rel": 0.594,
@@ -17358,7 +18274,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.294,
-"run_a2": 0.817
+"run_a2": 0.817,
+"run_x": 0.463
 },
 "mod|TachibanaSherry|LittleFairy": {
 "run_rel": 0.737,
@@ -17382,7 +18299,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.499,
-"run_a2": 0.914
+"run_a2": 0.914,
+"run_x": 0.56
 },
 "mod|TachibanaSherry|PrisonBreak": {
 "run_rel": 0.951,
@@ -17406,7 +18324,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.641,
-"run_a2": 1.182
+"run_a2": 1.182,
+"run_x": 0.836
 },
 "mod|TachibanaSherry|TrustingLeap": {
 "run_rel": 0.851,
@@ -17430,7 +18349,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.621,
-"run_a2": 1.023
+"run_a2": 1.023,
+"run_x": 0.718
 },
 "mod|TachibanaSherry|GoodMorningSherry": {
 "run_rel": 0.578,
@@ -17454,7 +18374,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.554,
-"run_a2": 0.597
+"run_a2": 0.597,
+"run_x": 0.374
 },
 "mod|TachibanaSherry|IceCube": {
 "run_rel": 1.215,
@@ -17478,7 +18399,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.478,
-"run_a2": 1.018
+"run_a2": 1.018,
+"run_x": 1.124
 },
 "mod|TachibanaSherry|MasterKey": {
 "run_rel": 1.431,
@@ -17502,7 +18424,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.471,
-"run_a2": 1.402
+"run_a2": 1.402,
+"run_x": 1.402
 },
 "mod|TachibanaSherry|QuickWit": {
 "run_rel": 1.198,
@@ -17526,7 +18449,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.694,
-"run_a2": 1.574
+"run_a2": 1.574,
+"run_x": 1.174
 },
 "mod|TachibanaSherry|SixSeven": {
 "run_rel": 1.106,
@@ -17550,7 +18474,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 0.905,
-"run_a2": 1.256
+"run_a2": 1.256,
+"run_x": 0.995
 },
 "mod|TachibanaSherry|TruthIsOnlyOne": {
 "run_rel": 1.396,
@@ -17574,7 +18499,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.598,
-"run_a2": 1.246
+"run_a2": 1.246,
+"run_x": 1.337
 },
 "mod|TachibanaSherry|YouAreThis": {
 "run_rel": 1.485,
@@ -17598,7 +18524,8 @@
 "run_n": 110,
 "run_chars": 1,
 "run_a1": 1.649,
-"run_a2": 1.363
+"run_a2": 1.363,
+"run_x": 1.442
 },
 "mod|TonoHanna|AlisaPuppet": {
 "run_rel": 1.402,
@@ -17622,7 +18549,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 1.63,
-"run_a2": 1.088
+"run_a2": 1.088,
+"run_x": 1.433
 },
 "mod|TonoHanna|CocoPuppet": {
 "run_rel": 1.235,
@@ -17646,7 +18574,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 1.862,
-"run_a2": 0.374
+"run_a2": 0.374,
+"run_x": 1.279
 },
 "mod|TonoHanna|HighSense": {
 "run_rel": 1.04,
@@ -17670,7 +18599,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.678,
-"run_a2": 1.537
+"run_a2": 1.537,
+"run_x": 0.953
 },
 "mod|TonoHanna|LeiaPuppet": {
 "run_rel": 0.542,
@@ -17694,7 +18624,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.333,
-"run_a2": 0.829
+"run_a2": 0.829,
+"run_x": 0.635
 },
 "mod|TonoHanna|NanokaPuppet": {
 "run_rel": 1.207,
@@ -17718,7 +18649,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 1.178,
-"run_a2": 1.248
+"run_a2": 1.248,
+"run_x": 1.366
 },
 "mod|TonoHanna|RefuseMajo": {
 "run_rel": 0.744,
@@ -17742,7 +18674,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.612,
-"run_a2": 0.926
+"run_a2": 0.926,
+"run_x": 0.678
 },
 "mod|TonoHanna|WaterWalk": {
 "run_rel": 0.981,
@@ -17766,7 +18699,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 1.211,
-"run_a2": 0.664
+"run_a2": 0.664,
+"run_x": 1.042
 },
 "mod|TonoHanna|AnAnPuppet": {
 "run_rel": 1.038,
@@ -17790,7 +18724,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 1.033,
-"run_a2": 1.044
+"run_a2": 1.044,
+"run_x": 1.209
 },
 "mod|TonoHanna|EmaPuppet": {
 "run_rel": 2.768,
@@ -17814,7 +18749,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 3.265,
-"run_a2": 2.086
+"run_a2": 2.086,
+"run_x": 2.558
 },
 "mod|TonoHanna|HiroPuppet": {
 "run_rel": 1.2,
@@ -17838,7 +18774,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 1.506,
-"run_a2": 0.78
+"run_a2": 0.78,
+"run_x": 1.36
 },
 "mod|TonoHanna|LittleMatchGirl": {
 "run_rel": 0.502,
@@ -17862,7 +18799,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.585,
-"run_a2": 0.389
+"run_a2": 0.389,
+"run_x": 0.598
 },
 "mod|TonoHanna|NoahPuppet": {
 "run_rel": 1.169,
@@ -17886,7 +18824,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 1.554,
-"run_a2": 0.641
+"run_a2": 0.641,
+"run_x": 1.331
 },
 "mod|TonoHanna|RiskDice": {
 "run_rel": 0.842,
@@ -17910,7 +18849,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.817,
-"run_a2": 0.875
+"run_a2": 0.875,
+"run_x": 0.913
 },
 "mod|TonoHanna|SlipFall": {
 "run_rel": 0.934,
@@ -17934,7 +18874,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.779,
-"run_a2": 1.148
+"run_a2": 1.148,
+"run_x": 1.113
 },
 "mod|TonoHanna|WitchIslandCanFly": {
 "run_rel": 0.974,
@@ -17958,7 +18899,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.868,
-"run_a2": 1.118
+"run_a2": 1.118,
+"run_x": 1.149
 },
 "mod|TonoHanna|AngelsDice": {
 "run_rel": 0.711,
@@ -17982,7 +18924,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.601,
-"run_a2": 0.863
+"run_a2": 0.863,
+"run_x": 0.906
 },
 "mod|TonoHanna|EmergencySuture": {
 "run_rel": 1.044,
@@ -18006,7 +18949,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.948,
-"run_a2": 1.176
+"run_a2": 1.176,
+"run_x": 0.957
 },
 "mod|TonoHanna|GiveHannaABeer": {
 "run_rel": 0.921,
@@ -18030,7 +18974,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.94,
-"run_a2": 0.896
+"run_a2": 0.896,
+"run_x": 0.987
 },
 "mod|TonoHanna|MargoPuppet": {
 "run_rel": 1.355,
@@ -18054,7 +18999,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 1.378,
-"run_a2": 1.324
+"run_a2": 1.324,
+"run_x": 1.39
 },
 "mod|TonoHanna|Sewing": {
 "run_rel": 1.184,
@@ -18078,7 +19024,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.754,
-"run_a2": 1.776
+"run_a2": 1.776,
+"run_x": 1.345
 },
 "mod|TonoHanna|SteelBallRun": {
 "run_rel": 0.586,
@@ -18102,7 +19049,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.31,
-"run_a2": 0.965
+"run_a2": 0.965,
+"run_x": 0.532
 },
 "mod|TonoHanna|AscensionElevator": {
 "run_rel": 0.68,
@@ -18126,7 +19074,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.875,
-"run_a2": 0.412
+"run_a2": 0.412,
+"run_x": 0.877
 },
 "mod|TonoHanna|DevilsDice": {
 "run_rel": 0.772,
@@ -18150,7 +19099,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.89,
-"run_a2": 0.611
+"run_a2": 0.611,
+"run_x": 0.962
 },
 "mod|TonoHanna|EnergyInFridge": {
 "run_rel": 0.571,
@@ -18174,7 +19124,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.238,
-"run_a2": 1.03
+"run_a2": 1.03,
+"run_x": 0.518
 },
 "mod|TonoHanna|GoodnightYoungLady": {
 "run_rel": 0.555,
@@ -18198,7 +19149,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.364,
-"run_a2": 0.818
+"run_a2": 0.818,
+"run_x": 0.503
 },
 "mod|TonoHanna|IceStrike": {
 "run_rel": 1.113,
@@ -18222,7 +19174,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 1.256,
-"run_a2": 0.917
+"run_a2": 0.917,
+"run_x": 1.021
 },
 "mod|TonoHanna|MealWithReward": {
 "run_rel": 1.222,
@@ -18246,7 +19199,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 1.414,
-"run_a2": 0.959
+"run_a2": 0.959,
+"run_x": 1.266
 },
 "mod|TonoHanna|SherryPuppet": {
 "run_rel": 1.0,
@@ -18270,7 +19224,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.888,
-"run_a2": 1.154
+"run_a2": 1.154,
+"run_x": 0.916
 },
 "mod|TonoHanna|FingerSupportLine": {
 "run_rel": 0.723,
@@ -18294,7 +19249,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.744,
-"run_a2": 0.693
+"run_a2": 0.693,
+"run_x": 0.803
 },
 "mod|TonoHanna|MeruruPuppet": {
 "run_rel": 0.627,
@@ -18318,7 +19274,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.228,
-"run_a2": 1.175
+"run_a2": 1.175,
+"run_x": 0.569
 },
 "mod|TonoHanna|ToughItOut": {
 "run_rel": 1.019,
@@ -18342,7 +19299,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 0.903,
-"run_a2": 1.18
+"run_a2": 1.18,
+"run_x": 1.078
 },
 "mod|TonoHanna|DreamsInjuredWings": {
 "run_rel": 1.378,
@@ -18366,7 +19324,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 1.369,
-"run_a2": 1.391
+"run_a2": 1.391,
+"run_x": 1.525
 },
 "mod|TonoHanna|HannaPuppet": {
 "run_rel": 1.825,
@@ -18390,7 +19349,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 1.985,
-"run_a2": 1.605
+"run_a2": 1.605,
+"run_x": 1.682
 },
 "mod|TonoHanna|MiriaPuppet": {
 "run_rel": 1.474,
@@ -18414,7 +19374,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": 1.441,
-"run_a2": 1.518
+"run_a2": 1.518,
+"run_x": 1.5
 },
 "mod|TonoHanna|SkyIsland": {
 "run_rel": -0.115,
@@ -18438,7 +19399,8 @@
 "run_n": 76,
 "run_chars": 1,
 "run_a1": -0.388,
-"run_a2": 0.26
+"run_a2": 0.26,
+"run_x": -0.029
 },
 "mod|Common|FutureOfPotions": {
 "run_rel": 0.694,
@@ -18524,7 +19486,8 @@
 "lo": 0.171,
 "hi": 1.439
 }
-}
+},
+"run_x": 0.647
 },
 "mod|Common|Hotpot": {
 "run_rel": 0.994,
@@ -18610,7 +19573,8 @@
 "lo": 0.113,
 "hi": 1.276
 }
-}
+},
+"run_x": 0.99
 },
 "mod|Common|WardenCommand": {
 "run_rel": 1.322,
@@ -18696,7 +19660,8 @@
 "lo": 0.692,
 "hi": 1.921
 }
-}
+},
+"run_x": 1.362
 },
 "mod|Common|Alibi": {
 "run_rel": 0.876,
@@ -18767,7 +19732,8 @@
 "lo": 0.306,
 "hi": 1.264
 }
-}
+},
+"run_x": 0.832
 },
 "mod|Common|Dissolve": {
 "run_rel": 1.195,
@@ -18853,7 +19819,8 @@
 "lo": 0.23,
 "hi": 1.27
 }
-}
+},
+"run_x": 1.206
 },
 "mod|Common|Gallows": {
 "run_rel": 0.848,
@@ -18939,7 +19906,8 @@
 "lo": 0.55,
 "hi": 1.617
 }
-}
+},
+"run_x": 0.849
 },
 "mod|Common|HouseKeeping": {
 "run_rel": 0.821,
@@ -19010,7 +19978,8 @@
 "lo": 0.298,
 "hi": 1.303
 }
-}
+},
+"run_x": 0.776
 },
 "mod|Common|Prepare": {
 "run_rel": 0.715,
@@ -19081,7 +20050,8 @@
 "lo": 0.45,
 "hi": 1.54
 }
-}
+},
+"run_x": 0.651
 },
 "mod|Common|SimpleSpear": {
 "run_rel": 2.212,
@@ -19167,7 +20137,8 @@
 "lo": 1.736,
 "hi": 3.066
 }
-}
+},
+"run_x": 2.183
 },
 "mod|Common|WitchLanguageMastery": {
 "run_rel": 1.54,
@@ -19253,7 +20224,8 @@
 "lo": 0.869,
 "hi": 2.157
 }
-}
+},
+"run_x": 1.561
 },
 "mod|Common|ConcentratedFire": {
 "run_rel": 1.026,
@@ -19339,7 +20311,8 @@
 "lo": 0.182,
 "hi": 1.365
 }
-}
+},
+"run_x": 1.053
 },
 "mod|Common|Electrocution": {
 "run_rel": 0.836,
@@ -19425,7 +20398,8 @@
 "lo": 0.122,
 "hi": 1.415
 }
-}
+},
+"run_x": 0.806
 },
 "mod|Common|OpeningStatement": {
 "run_rel": 1.236,
@@ -19511,7 +20485,8 @@
 "lo": 0.274,
 "hi": 1.573
 }
-}
+},
+"run_x": 1.2
 },
 "mod|Common|RawTellOwk": {
 "run_rel": 1.401,
@@ -19597,7 +20572,8 @@
 "lo": 0.766,
 "hi": 1.93
 }
-}
+},
+"run_x": 1.389
 },
 "mod|Common|SleepingPill": {
 "run_rel": 1.184,
@@ -19673,7 +20649,8 @@
 "lo": 0.358,
 "hi": 1.281
 }
-}
+},
+"run_x": 1.171
 },
 "mod|Common|WorldVanquisher": {
 "run_rel": 1.003,
@@ -19744,7 +20721,8 @@
 "lo": 0.438,
 "hi": 1.439
 }
-}
+},
+"run_x": 1.007
 },
 "mod|Common|Boulders": {
 "run_rel": 0.987,
@@ -19830,7 +20808,8 @@
 "lo": 0.465,
 "hi": 1.588
 }
-}
+},
+"run_x": 0.971
 },
 "mod|Common|Immolation": {
 "run_rel": 1.625,
@@ -19916,7 +20895,8 @@
 "lo": 0.947,
 "hi": 2.007
 }
-}
+},
+"run_x": 1.62
 },
 "mod|Common|Prison": {
 "run_rel": 1.096,
@@ -19992,7 +20972,8 @@
 "lo": 0.523,
 "hi": 1.364
 }
-}
+},
+"run_x": 1.08
 },
 "mod|Common|YukiBackflip": {
 "run_rel": 1.09,
@@ -20078,7 +21059,8 @@
 "lo": 0.747,
 "hi": 1.858
 }
-}
+},
+"run_x": 1.065
 },
 "mod|Common|Bullseye": {
 "run_rel": 1.105,
@@ -20164,7 +21146,8 @@
 "lo": 0.452,
 "hi": 1.691
 }
-}
+},
+"run_x": 1.103
 },
 "mod|Common|ForgeSpear": {
 "run_rel": 0.614,
@@ -20250,7 +21233,8 @@
 "lo": -0.368,
 "hi": 0.717
 }
-}
+},
+"run_x": 0.649
 },
 "mod|Common|IronMaiden": {
 "run_rel": 1.167,
@@ -20336,7 +21320,8 @@
 "lo": 0.535,
 "hi": 1.659
 }
-}
+},
+"run_x": 1.151
 },
 "mod|Common|PicnicTime": {
 "run_rel": 0.863,
@@ -20417,7 +21402,8 @@
 "lo": 0.238,
 "hi": 1.301
 }
-}
+},
+"run_x": 0.828
 },
 "mod|Common|DeathPendulum": {
 "run_rel": 0.99,
@@ -20503,7 +21489,8 @@
 "lo": 0.607,
 "hi": 1.747
 }
-}
+},
+"run_x": 0.965
 },
 "mod|Common|FortuneTelling": {
 "run_rel": 0.846,
@@ -20574,7 +21561,8 @@
 "lo": 0.195,
 "hi": 1.152
 }
-}
+},
+"run_x": 0.793
 },
 "mod|Common|Guillotine": {
 "run_rel": 0.799,
@@ -20660,7 +21648,8 @@
 "lo": -0.107,
 "hi": 0.971
 }
-}
+},
+"run_x": 0.796
 },
 "mod|Common|PiercingDeathSpear": {
 "run_rel": 1.14,
@@ -20746,7 +21735,8 @@
 "lo": 0.822,
 "hi": 2.071
 }
-}
+},
+"run_x": 1.109
 },
 "mod|Common|Suicide": {
 "run_rel": 0.76,
@@ -20832,7 +21822,8 @@
 "lo": 0.05,
 "hi": 1.122
 }
-}
+},
+"run_x": 0.733
 },
 "mod|Common|Wall": {
 "run_rel": 0.83,
@@ -20913,7 +21904,8 @@
 "lo": 0.131,
 "hi": 1.078
 }
-}
+},
+"run_x": 0.797
 }
 }
 }
