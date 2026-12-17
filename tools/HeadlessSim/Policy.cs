@@ -293,7 +293,14 @@ sealed class Policy
         ["skittish_rule"] = (0, 0, 1),        // Phantasmal Gardener Skittish: later attack cards in the turn meet its Block
         ["suck_rule"] = (0, 0, 3),            // Fossil Stalker Suck: unblocked hits give it Strength -> cost of letting damage through
         ["meruru_mp"] = (0, 0, 1),            // also apply meruru_select / meruru_v2 / meruru_pot_free / pot_seq in multiplayer (MP A/B 12/11: wins 16->12, kept solo-only)
-        ["pick_nudge"] = (0, 0, 3),          // scale of the PickNudge table (per character / card pick corrections)
+        ["loop_stall"] = (0, 0, 1),          // Hiro DeathLoop: keep one weak attacker alive, take the lethal hit, revive near full HP
+        ["loop_gain"] = (0.3, 0, 1),         //   ...only when the revive heal beats current HP by this x max HP
+        ["loop_kill"] = (3, 1, 10),          //   ...and that enemy dies within this many turns of our damage afterwards
+        ["loop_turns"] = (5, 1, 20),         //   ...at most this many turns of stalling
+        ["loop_boss"] = (0, 0, 1),           //   ...also in boss fights
+        ["dog_rule"] = (0, 0, 2),            // Hiro Ema dog: guard HP in the plan, dog cards deal dog HP, summon = lasting value
+        ["dog_cost"] = (0.5, 0, 4),          //   dog HP lost to hits, charged as this x lost damage
+        ["pick_nudge"] = (0, 0, 3),         // scale of the PickNudge table (per character / card pick corrections)
         ["fop_pick"] = (0, 0, 3),            // FutureOfPotions without Meruru: lower its pick value by this
         ["fop_risk"] = (0, 0, 2),             // FutureOfPotions 5% self-kill without Meruru: play after block, cost 5% of a lost combat
         ["sloth_draw"] = (0, 0, 1),           // Sloth: draw worth 0 when the card slots left <= playable cards in hand
@@ -587,6 +594,44 @@ sealed class Policy
         return ok;
     }
 
+    /// <summary>
+    /// loop_stall (Hiro, user idea 12/17): with DeathLoopPower up, dying revives at min(Majoka,100)% max HP. When that heal beats
+    /// the current HP by loop_gain x max HP, pick one attacker to keep alive (killable later: HP <= loop_kill x our per-turn
+    /// damage, not scaling; the lowest-HP one), the "loop target". Other enemies are still fought; the target is not hit and
+    /// nothing is blocked, so a hit lands the lethal blow, Hiro revives near full and then finishes the target. Stops once
+    /// revived (power gone), after loop_turns turns, or when no enemy qualifies.
+    /// </summary>
+    sealed class LoopState { public int Turn = -1, StartTurn = -1; public bool Aborted; public Creature? Target; }
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ICombatState, LoopState> LoopStates = new();
+    public Creature? LoopTarget(Player player, ICombatState combat, int turn)
+    {
+        if (this["loop_stall"] <= 0 || player.RunState.Players.Count > 1) return null;
+        var st = LoopStates.GetOrCreateValue(combat);
+        if (st.Turn == turn) return st.Target;
+        st.Turn = turn;
+        var c = player.Creature;
+        var pcs = player.PlayerCombatState;
+        double heal = c.MaxHp * Math.Min(100, MajokaOf(player)) / 100.0;
+        Creature? tgt = null;
+        if (!st.Aborted && pcs != null && c.Powers.Any(pw => pw.GetType().Name == "DeathLoopPower" && pw.Amount >= 1)
+            && heal >= c.CurrentHp + this["loop_gain"] * c.MaxHp
+            && (this["loop_boss"] > 0 || combat.Encounter?.RoomType != MegaCrit.Sts2.Core.Rooms.RoomType.Boss)
+            && IncomingDamage(player, combat) > 0)
+        {
+            double kill = this["loop_kill"] * Math.Max(1, PerTurnDamage(pcs));
+            // keep tracking the same enemy while it still qualifies (its HP may have changed)
+            bool Ok(Creature e) => e.IsAlive && ThreatOf(e, player) > 0 && Growth(e).growth <= 0
+                && !e.Powers.Any(pw => NoStallPowers.Contains(pw.GetType().Name)) && e.CurrentHp + e.Block <= kill;
+            tgt = st.Target != null && Ok(st.Target) ? st.Target
+                : combat.Enemies.Where(Ok).OrderBy(e => e.CurrentHp + e.Block).FirstOrDefault();
+        }
+        if (tgt != null && st.StartTurn >= 0 && turn - st.StartTurn >= this["loop_turns"]) { st.Aborted = true; tgt = null; }
+        if (tgt != null && st.StartTurn < 0) st.StartTurn = turn;
+        st.Target = tgt;
+        if (Trace && tgt != null) Console.WriteLine($"      [loopstall] T{turn} HP {c.CurrentHp}/{c.MaxHp} heal {heal:F0} keep {tgt.Monster?.GetType().Name} {tgt.CurrentHp}");
+        return tgt;
+    }
+
     /// <summary>Meruru potion rules (and pot_seq) run solo only unless meruru_mp is on.</summary>
     public bool MeruruOn(Player p) => p.RunState.Players.Count <= 1 || this["meruru_mp"] > 0;
     public bool PotSeq(Player p) => this["pot_seq"] > 0 && MeruruOn(p);
@@ -696,6 +741,13 @@ sealed class Policy
         ffMult = m;
         return m;
     }
+
+    /// <summary>HP of Hiro's summoned Ema dog (0 when none / dead).</summary>
+    static double DogHp(PlayerCombatState pcs) =>
+        pcs.Pets.FirstOrDefault(pt => pt.IsAlive && pt.Monster?.GetType().Name == "SakurabaEmaDog")?.CurrentHp ?? 0;
+    static bool DogAttacking(PlayerCombatState pcs) =>
+        pcs.Pets.Any(pt => pt.IsAlive && pt.Monster?.GetType().Name == "SakurabaEmaDog" && pt.Powers.Any(pw => pw.GetType().Name == "EmaDogAttackPower"));
+    static bool IsDogCard(CardModel k) => k.GetType().Name is "EmaDogBite" or "EmaDogRush" or "EmaDogAttack";
 
     static int PowerAmt(Creature c, string name) => c.Powers.FirstOrDefault(pw => pw.GetType().Name == name)?.Amount ?? 0;
 
@@ -1975,6 +2027,25 @@ sealed class Policy
                 other += this["w_puppet_future"];
             if (block <= 0) block = rule.block;
             if (dmg <= 0) dmg = rule.dmg;
+            // dog_rule (Hiro): the summoned Ema dog's HP is the damage of DogBite (x Repeat) / DogRush / the EmaDogAttack power
+            // (each turn), and it takes the unblocked powered hits meant for Hiro. Summon = dog HP that lasts the fight: worth
+            // damage later while the deck has dog cards (or the dog already attacks each turn), else only a small shield value.
+            if (this["dog_rule"] > 0)
+            {
+                double dogHp = DogHp(pcs);
+                double summon = Var(c, "Summon");
+                if (c.GetType().Name == "Accomplice") summon *= PowerAmt(player.Creature, "SusPower");
+                string dn = c.GetType().Name;
+                if (dn == "EmaDogBite") dmg = dogHp * Hits(c);
+                else if (dn == "EmaDogRush") dmg = dogHp + summon;
+                else if (dn == "EmaDogAttack" && dogHp > 0 && !DogAttacking(pcs))
+                    other += this["w_damage"] * dogHp * Math.Min(4, RemainingTurns(player, pcs, enemies)) / 10.0;
+                if (summon > 0)
+                {
+                    bool ammo = DogAttacking(pcs) || pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => k != c && IsDogCard(k));
+                    other += this["dog_rule"] * this["w_damage"] * summon * (ammo ? 1.0 : 0.3) / 10.0;
+                }
+            }
             // 無實體（瑪格「隱者」等）：本回合每次受傷變 1 → 換算成擋下本回合來襲傷害的格擋（已無實體則不重複）
             if (this["intangible_block"] > 0 && c.TargetType == TargetType.Self && Var(c, "IntangiblePower") > 0
                 && !player.Creature.Powers.Any(pw => pw.GetType().Name == "IntangiblePower"))
@@ -2282,6 +2353,9 @@ sealed class Policy
         LastPlanValue = double.NaN;
         // stall (user play 12/12): with a potion engine and one harmless enemy left, keep it alive and heal up first
         if (Stalling(player, combat, turn) || CatDelay(player, combat, turn)) cands = cands.Where(k => k.Single + k.Aoe <= 0).ToList();
+        else if (LoopTarget(player, combat, turn) is { } keep)
+            // do not hit the kept enemy (no AoE, no single hit on it), do not block; other enemies are still attacked
+            cands = cands.Where(k => k.Block <= 0 && k.Aoe <= 0 && !(k.Single > 0 && (k.Target == keep || k.Target == null))).ToList();
         else if (MajokaStall(player, combat, turn))
             cands = cands.Where(k => k.Single + k.Aoe <= 0 || k.Card.TargetType == TargetType.Self || Var(k.Card, "MajokaPower") > 0).ToList();
         // enc_smog_hand (Living Fog): Smoggy is on the player; the first skill played smogs every other skill this turn, but the
@@ -2318,6 +2392,9 @@ sealed class Policy
                      && ribbon.DynamicVars.TryGetValue("Summon", out var sv)) guardHp = (double)sv.BaseValue;
         }
         double guardMajoka = majoka < 100 ? this["w_majoka"] * 10 : 0;
+        // dog_rule (Hiro): the Ema dog takes unblocked powered hits meant for Hiro (IkiteyoHirochanPower); summons in the set add to it
+        double dogGuard = this["dog_rule"] > 0 ? DogHp(pcs) : 0;
+        bool dogAmmo = this["dog_rule"] > 0 && (DogAttacking(pcs) || pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(IsDogCard));
         // Alisa 火球環繞：格擋之後每消耗 1 層少受最多 3 點傷害（只算整層）→ 隱藏的格擋；消耗層數有代價（LegIrons Lv4 回合結束依層數回血）
         double rapier = 0;
         if (this["rapier_rule"] > 0 && player.Relics.FirstOrDefault(r => r.GetType().Name == "Rapier") is { } rap)
@@ -2673,6 +2750,13 @@ sealed class Policy
             }
             double toGuard = Math.Min(taken, guardHp);
             if (toGuard > 0) { taken -= toGuard; v += -this["guard_cost"] * hpW * toGuard + guardMajoka; }
+            if (this["dog_rule"] > 0 && taken > 0 && !noAttack)
+            {
+                double dg = dogGuard + set.Sum(k => Var(k.Card, "Summon") * (k.Card.GetType().Name == "Accomplice" ? PowerAmt(player.Creature, "SusPower") : 1));
+                double toDog = Math.Min(taken, dg);
+                // dog HP lost = dog damage lost later (while it is ammunition), else a cheap shield
+                if (toDog > 0) { taken -= toDog; v -= this["dog_cost"] * (dogAmmo ? 1.0 : 0.3) * this["w_damage"] * toDog / 10.0; }
+            }
             v += this["w_damage"] * dealt / 10.0 - hpW * taken + this["w_block_excess"] * wasted / 10.0;
             if (raceK > 0) v += raceK * hpW * dealt;
             // deathloop_rule (Hiro): playing DeathLoop now (+50 Majoka) means a lethal hit revives at min(Majoka,100)% max HP

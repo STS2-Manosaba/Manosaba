@@ -27,13 +27,14 @@ param(
     [int]$BSeeds = 20,
     [int]$Seed = 15000,
     [string]$GExtra = "",
-    [int]$Shards = 0
+    [int]$Shards = 0,
+    [string]$CandPolicy = ""
 )
 $ErrorActionPreference = "Stop"
 $sim = Resolve-Path (Join-Path $PSScriptRoot "..\HeadlessSim")
 Set-Location $sim
 if ($Quick) { $Iters = 1; $Runs = 120; $GSeeds = 6 }
-if (-not $Baseline -and -not $Variant -and -not $Override) { throw "Need -Baseline (pre-change snapshot) or a sim-only -Variant/-Override to compare." }
+if (-not $Baseline -and -not $Variant -and -not $Override -and -not $CandPolicy) { throw "Need -Baseline (pre-change snapshot) or a sim-only -Variant/-Override to compare." }
 if (-not $Tag) { $Tag = "$Character-$(Get-Date -Format MMdd-HHmm)" }
 $run = Join-Path $PSScriptRoot "runs\$Tag"
 New-Item -ItemType Directory -Force $run | Out-Null
@@ -57,6 +58,8 @@ if ($Override) { $candArgs += " --var-override `"$Override`"" }
 $sides = [ordered]@{ "cand" = $candArgs; "base" = "" }
 # -GExtra: extra gauntlet-only args for the candidate side (e.g. --loss-depth A/B of the scoring method)
 $gx = @{ "cand" = $GExtra; "base" = "" }
+# -CandPolicy: bot policy file (relative to HeadlessSim) for the candidate side only, to A/B a play-rule change with re-valued picks
+$pol = @{ "cand" = $(if ($CandPolicy) { $CandPolicy } else { "output/policy.json" }); "base" = "output/policy.json" }
 $baseBin = ""
 if ($Baseline) {
     $baseBin = Join-Path $PSScriptRoot "baselines\$Baseline"
@@ -78,10 +81,10 @@ for ($it = 1; $it -le $Iters; $it++) {
     foreach ($side in $sides.Keys) {
         $sv = if ($it -eq 1) { "" } else { "--sim-values `"$run\values_${side}_$($it - 1).json`"" }
         for ($s = 0; $s -lt $Shards; $s++) {
-            $p += Start-Sim $side "gauntlet $Character --runs $GSeeds --shard $s/$Shards --base-filter zzz --base-count 0 --ctx-tag cb_$Tag-$side-$it --asc 10 --search 0 --policy output/policy.json $gArgs $($sides[$side]) $($gx[$side]) $sv" "$run\g_${side}_${it}_$s.log"
+            $p += Start-Sim $side "gauntlet $Character --runs $GSeeds --shard $s/$Shards --base-filter zzz --base-count 0 --ctx-tag cb_$Tag-$side-$it --asc 10 --search 0 --policy $($pol[$side]) $gArgs $($sides[$side]) $($gx[$side]) $sv" "$run\g_${side}_${it}_$s.log"
         }
         if ($it -eq 1) {
-            $p += Start-Sim $side "gauntlet $Character --runs $BSeeds --basic --ctx-tag cb_$Tag-$side --asc 10 --search 0 --policy output/policy.json $gArgs $($sides[$side]) $($gx[$side])" "$run\b_$side.log"
+            $p += Start-Sim $side "gauntlet $Character --runs $BSeeds --basic --ctx-tag cb_$Tag-$side --asc 10 --search 0 --policy $($pol[$side]) $gArgs $($sides[$side]) $($gx[$side])" "$run\b_$side.log"
         }
     }
     $p | ForEach-Object { $_.WaitForExit() }
@@ -100,7 +103,7 @@ for ($it = 1; $it -le $Iters; $it++) {
         for ($s = 0; $s -lt $Shards; $s++) {
             $n = [Math]::Min($per, $Runs - $s * $per)
             if ($n -le 0) { break }
-            $p += Start-Sim $side "run $Character --runs $n --seed $($Seed + $s * $per) --asc 10 --search 0 --policy output/policy.json $($sides[$side]) --sim-values `"$run\values_${side}_$it.json`" --json `"$run\it$it\${side}_$s.json`"" "$run\r_${side}_${it}_$s.log"
+            $p += Start-Sim $side "run $Character --runs $n --seed $($Seed + $s * $per) --asc 10 --search 0 --policy $($pol[$side]) $($sides[$side]) --sim-values `"$run\values_${side}_$it.json`" --json `"$run\it$it\${side}_$s.json`"" "$run\r_${side}_${it}_$s.log"
         }
     }
     $p | ForEach-Object { $_.WaitForExit() }
@@ -114,7 +117,7 @@ if ($Cards) {
     $cl = $Cards.Split(",")
     foreach ($side in $sides.Keys) {
         for ($s = 0; $s -lt $cl.Count; $s++) {
-            $p += Start-Sim $side "midscan $Character --cards $($cl[$s]) --runs 120 --seed 1 --asc 10 --policy output/policy.json --add-floor 2-35 --csv-prefix cb_$Tag-ms-$side-$s $($sides[$side]) --sim-values `"$run\values_${side}_$Iters.json`"" "$run\ms_${side}_$s.log"
+            $p += Start-Sim $side "midscan $Character --cards $($cl[$s]) --runs 120 --seed 1 --asc 10 --policy $($pol[$side]) --add-floor 2-35 --csv-prefix cb_$Tag-ms-$side-$s $($sides[$side]) --sim-values `"$run\values_${side}_$Iters.json`"" "$run\ms_${side}_$s.log"
         }
     }
     $p | ForEach-Object { $_.WaitForExit() }
