@@ -70,6 +70,8 @@ sealed class Policy
         ["w_mahou_hold"] = (2.0, 0, 6),    // 魔法卡在魔女化 < 100 且牌組仍有魔女化來源時延後：扣 此值 ×（1 − 層數/100）（0 關閉）
 
         // 整回合規劃
+        ["meruru_style"] = (1, 0, 2),        // Meruru one-pass style: 1 = setup (old), 0 = neutral, 2 = aggressive
+        ["miria_def"] = (0, 0, 1),           // Miria: w_hp_taken x(1+v), w_block x(1+v/2)
         ["w_hp_taken"] = (0.25, 0, 1.5),    // 每承受 1 點傷害的代價（低血量時加倍）
 
         ["plan_lethal_penalty"] = (50, 0, 200), // 計畫結果會被打死
@@ -738,6 +740,12 @@ sealed class Policy
         var q = p.Clone();
         switch (character)
         {
+            case "HikamiMeruru" when p.P.TryGetValue("meruru_style", out var mst) && mst != 1:
+                // 0 = neutral, 2 = aggressive (Sherry-like)
+                if (mst >= 2) { q.P["w_hp_taken"] = p["w_hp_taken"] * (1 - 0.3 * s); q.P["w_damage"] = p["w_damage"] * (1 + 0.25 * s); }
+                break;
+            case "SaekiMiria" when p.P.TryGetValue("miria_def", out var mdf) && mdf > 0:
+                q.P["w_hp_taken"] = p["w_hp_taken"] * (1 + mdf); q.P["w_block"] = p["w_block"] * (1 + 0.5 * mdf); break;
             case "NikaidoHiro" or "NatsumeAnan" or "HikamiMeruru":
                 q.P["w_power"] = p["w_power"] * (1 + 0.5 * s); q.P["w_majoka"] = p["w_majoka"] * (1 + 0.5 * s); q.DelayedBonus = Math.Max(q.DelayedBonus, 0.5 * s); break;
             case "TachibanaSherry":
