@@ -592,7 +592,12 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                 var seeds = Enumerable.Range(seedBase, runs).Select(i => $"M{i}").ToList();
                 foreach (var c in chars)
                 {
-                    var pool = Boot.Character(c).CardPool.AllCards
+                    // --any-pool: with --cards, also take named cards from other characters' pools (cards excluded for c)
+                    var src = Boot.Character(c).CardPool.AllCards;
+                    if (only != null && args.Contains("--any-pool"))
+                        src = src.Concat(Boot.ModCharacters
+                            .SelectMany(o => Boot.Character(o).CardPool.AllCards)).ToList();
+                    var pool = src
                         .Where(k => k.Rarity is MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Common
                                     or MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Uncommon
                                     or MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Rare
