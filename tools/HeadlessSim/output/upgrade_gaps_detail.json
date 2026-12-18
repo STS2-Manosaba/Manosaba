@@ -1,448 +1,4 @@
 {
- "HasumiLeia|AdvancedProjection": {
-  "gap": -0.098,
-  "se": 0.113,
-  "n": 126,
-  "used": -0.042
- },
- "HasumiLeia|Alibi": {
-  "gap": 0.121,
-  "se": 0.071,
-  "n": 126,
-  "used": 0.09
- },
- "HasumiLeia|BisqueDollHolic": {
-  "gap": 0.172,
-  "se": 0.117,
-  "n": 180,
-  "used": 0.117
- },
- "HasumiLeia|Boulders": {
-  "gap": 0.046,
-  "se": 0.092,
-  "n": 126,
-  "used": 0.009
- },
- "HasumiLeia|Bullseye": {
-  "gap": 0.088,
-  "se": 0.081,
-  "n": 126,
-  "used": 0.048
- },
- "HasumiLeia|CeremonialSword": {
-  "gap": 0.158,
-  "se": 0.103,
-  "n": 126,
-  "used": 0.111
- },
- "HasumiLeia|Clusterphobia": {
-  "gap": 0.215,
-  "se": 0.094,
-  "n": 126,
-  "used": 0.181
- },
- "HasumiLeia|Comedian": {
-  "gap": 0.073,
-  "se": 0.057,
-  "n": 126,
-  "used": 0.045
- },
- "HasumiLeia|ConcentratedFire": {
-  "gap": 0.231,
-  "se": 0.116,
-  "n": 126,
-  "used": 0.185
- },
- "HasumiLeia|Crowning": {
-  "gap": 0.0,
-  "se": 0.0,
-  "n": 180,
-  "used": 0.0
- },
- "HasumiLeia|Dancing": {
-  "gap": 0.126,
-  "se": 0.052,
-  "n": 126,
-  "used": 0.108
- },
- "HasumiLeia|DeathPendulum": {
-  "gap": 0.093,
-  "se": 0.056,
-  "n": 126,
-  "used": 0.068
- },
- "HasumiLeia|DefensiveStance": {
-  "gap": 0.253,
-  "se": 0.1,
-  "n": 126,
-  "used": 0.219
- },
- "HasumiLeia|Dissolve": {
-  "gap": 0.117,
-  "se": 0.067,
-  "n": 126,
-  "used": 0.088
- },
- "HasumiLeia|EgoSearch": {
-  "gap": 0.015,
-  "se": 0.013,
-  "n": 180,
-  "used": 0.009
- },
- "HasumiLeia|Electrocution": {
-  "gap": 0.176,
-  "se": 0.106,
-  "n": 126,
-  "used": 0.129
- },
- "HasumiLeia|EnergySword": {
-  "gap": -0.045,
-  "se": 0.072,
-  "n": 180,
-  "used": -0.013
- },
- "HasumiLeia|FastForge": {
-  "gap": 0.048,
-  "se": 0.135,
-  "n": 180,
-  "used": 0.005
- },
- "HasumiLeia|FinalAttack": {
-  "gap": -0.012,
-  "se": 0.048,
-  "n": 126,
-  "used": -0.001
- },
- "HasumiLeia|ForgeSpear": {
-  "gap": -0.083,
-  "se": 0.103,
-  "n": 126,
-  "used": -0.033
- },
- "HasumiLeia|FortuneTelling": {
-  "gap": 0.006,
-  "se": 0.016,
-  "n": 126,
-  "used": 0.001
- },
- "HasumiLeia|FutureOfPotions": {
-  "gap": 0.172,
-  "se": 0.116,
-  "n": 126,
-  "used": 0.119
- },
- "HasumiLeia|Gallows": {
-  "gap": 0.097,
-  "se": 0.057,
-  "n": 126,
-  "used": 0.072
- },
- "HasumiLeia|GameOfSurvival": {
-  "gap": 0.06,
-  "se": 0.079,
-  "n": 180,
-  "used": 0.022
- },
- "HasumiLeia|GateOfBabylon": {
-  "gap": 0.053,
-  "se": 0.05,
-  "n": 126,
-  "used": 0.028
- },
- "HasumiLeia|GazeGuiding": {
-  "gap": 0.213,
-  "se": 0.098,
-  "n": 126,
-  "used": 0.175
- },
- "HasumiLeia|GuardBreak": {
-  "gap": -0.03,
-  "se": 0.055,
-  "n": 126,
-  "used": -0.007
- },
- "HasumiLeia|Guillotine": {
-  "gap": 0.064,
-  "se": 0.051,
-  "n": 126,
-  "used": 0.039
- },
- "HasumiLeia|Hotpot": {
-  "gap": 0.198,
-  "se": 0.088,
-  "n": 126,
-  "used": 0.166
- },
- "HasumiLeia|HouseKeeping": {
-  "gap": 0.015,
-  "se": 0.012,
-  "n": 126,
-  "used": 0.009
- },
- "HasumiLeia|IAmReborn": {
-  "gap": -0.015,
-  "se": 0.025,
-  "n": 126,
-  "used": -0.004
- },
- "HasumiLeia|Immolation": {
-  "gap": 0.17,
-  "se": 0.07,
-  "n": 126,
-  "used": 0.146
- },
- "HasumiLeia|IronMaiden": {
-  "gap": 0.05,
-  "se": 0.066,
-  "n": 126,
-  "used": 0.018
- },
- "HasumiLeia|Juggling": {
-  "gap": -0.396,
-  "se": 0.13,
-  "n": 126,
-  "used": -0.357
- },
- "HasumiLeia|Linear": {
-  "gap": 0.041,
-  "se": 0.064,
-  "n": 126,
-  "used": 0.012
- },
- "HasumiLeia|LookUfo": {
-  "gap": 0.047,
-  "se": 0.024,
-  "n": 126,
-  "used": 0.037
- },
- "HasumiLeia|OpeningStatement": {
-  "gap": 0.088,
-  "se": 0.046,
-  "n": 126,
-  "used": 0.069
- },
- "HasumiLeia|ParallelSting": {
-  "gap": 0.138,
-  "se": 0.068,
-  "n": 126,
-  "used": 0.111
- },
- "HasumiLeia|PicnicTime": {
-  "gap": 0.104,
-  "se": 0.084,
-  "n": 126,
-  "used": 0.063
- },
- "HasumiLeia|PiercingDeathSpear": {
-  "gap": 0.016,
-  "se": 0.042,
-  "n": 126,
-  "used": 0.002
- },
- "HasumiLeia|PortableFletchingStation": {
-  "gap": 0.31,
-  "se": 0.108,
-  "n": 126,
-  "used": 0.276
- },
- "HasumiLeia|Prepare": {
-  "gap": 0.005,
-  "se": 0.054,
-  "n": 126,
-  "used": 0.0
- },
- "HasumiLeia|Pride": {
-  "gap": 0.066,
-  "se": 0.046,
-  "n": 126,
-  "used": 0.044
- },
- "HasumiLeia|Prison": {
-  "gap": 0.044,
-  "se": 0.03,
-  "n": 126,
-  "used": 0.03
- },
- "HasumiLeia|Projection": {
-  "gap": -0.137,
-  "se": 0.09,
-  "n": 126,
-  "used": -0.095
- },
- "HasumiLeia|QuadruplePain": {
-  "gap": 0.057,
-  "se": 0.093,
-  "n": 126,
-  "used": 0.015
- },
- "HasumiLeia|RapierMastery": {
-  "gap": 0.135,
-  "se": 0.061,
-  "n": 126,
-  "used": 0.113
- },
- "HasumiLeia|RapierTrick": {
-  "gap": 0.049,
-  "se": 0.15,
-  "n": 126,
-  "used": 0.005
- },
- "HasumiLeia|RawTellOwk": {
-  "gap": 0.061,
-  "se": 0.115,
-  "n": 126,
-  "used": 0.013
- },
- "HasumiLeia|RealisticActing": {
-  "gap": 0.324,
-  "se": 0.095,
-  "n": 126,
-  "used": 0.298
- },
- "HasumiLeia|ShowOff": {
-  "gap": 0.312,
-  "se": 0.1,
-  "n": 126,
-  "used": 0.282
- },
- "HasumiLeia|ShowYouTheUnseen": {
-  "gap": 0.066,
-  "se": 0.044,
-  "n": 126,
-  "used": 0.046
- },
- "HasumiLeia|Shrug": {
-  "gap": 0.171,
-  "se": 0.08,
-  "n": 126,
-  "used": 0.14
- },
- "HasumiLeia|SimpleSpear": {
-  "gap": 0.16,
-  "se": 0.063,
-  "n": 126,
-  "used": 0.139
- },
- "HasumiLeia|SleepingPill": {
-  "gap": 0.091,
-  "se": 0.064,
-  "n": 126,
-  "used": 0.061
- },
- "HasumiLeia|SlidingStep": {
-  "gap": 0.046,
-  "se": 0.074,
-  "n": 126,
-  "used": 0.013
- },
- "HasumiLeia|SmartSpear": {
-  "gap": 0.099,
-  "se": 0.071,
-  "n": 126,
-  "used": 0.066
- },
- "HasumiLeia|SmoothMove": {
-  "gap": 0.14,
-  "se": 0.142,
-  "n": 126,
-  "used": 0.069
- },
- "HasumiLeia|SpearMastery": {
-  "gap": 0.138,
-  "se": 0.075,
-  "n": 126,
-  "used": 0.106
- },
- "HasumiLeia|StarSplash": {
-  "gap": 0.134,
-  "se": 0.112,
-  "n": 126,
-  "used": 0.079
- },
- "HasumiLeia|StarburstStream": {
-  "gap": 0.028,
-  "se": 0.018,
-  "n": 126,
-  "used": 0.02
- },
- "HasumiLeia|StardustMirage": {
-  "gap": 0.03,
-  "se": 0.019,
-  "n": 126,
-  "used": 0.021
- },
- "HasumiLeia|StrongSake": {
-  "gap": 0.118,
-  "se": 0.083,
-  "n": 126,
-  "used": 0.079
- },
- "HasumiLeia|Suicide": {
-  "gap": 0.015,
-  "se": 0.012,
-  "n": 126,
-  "used": 0.009
- },
- "HasumiLeia|SweepingEdge": {
-  "gap": 0.094,
-  "se": 0.1,
-  "n": 126,
-  "used": 0.044
- },
- "HasumiLeia|TheCenterOfTheWorldIs": {
-  "gap": 0.168,
-  "se": 0.063,
-  "n": 126,
-  "used": 0.147
- },
- "HasumiLeia|TourLive": {
-  "gap": 0.02,
-  "se": 0.016,
-  "n": 126,
-  "used": 0.013
- },
- "HasumiLeia|TreeBranch": {
-  "gap": -0.188,
-  "se": 0.104,
-  "n": 126,
-  "used": -0.144
- },
- "HasumiLeia|UnlimitedSpearWork": {
-  "gap": -0.616,
-  "se": 0.196,
-  "n": 126,
-  "used": -0.559
- },
- "HasumiLeia|Wall": {
-  "gap": 0.156,
-  "se": 0.132,
-  "n": 126,
-  "used": 0.091
- },
- "HasumiLeia|WardenCommand": {
-  "gap": 0.251,
-  "se": 0.168,
-  "n": 126,
-  "used": 0.174
- },
- "HasumiLeia|WitchLanguageMastery": {
-  "gap": 0.201,
-  "se": 0.12,
-  "n": 126,
-  "used": 0.148
- },
- "HasumiLeia|WorldVanquisher": {
-  "gap": -0.001,
-  "se": 0.153,
-  "n": 126,
-  "used": -0.0
- },
- "HasumiLeia|YukiBackflip": {
-  "gap": 0.099,
-  "se": 0.024,
-  "n": 126,
-  "used": 0.094
- },
  "NikaidoHiro|Accomplice": {
   "gap": 0.002,
   "se": 0.041,
@@ -2099,12 +1655,6 @@
   "n": 132,
   "used": 0.185
  },
- "HasumiLeia|AttractAttention": {
-  "gap": 0.078,
-  "se": 0.064,
-  "n": 126,
-  "used": 0.046
- },
  "HikamiMeruru|Alibi": {
   "gap": -0.061,
   "se": 0.149,
@@ -2650,396 +2200,6 @@
   "se": 0.102,
   "n": 126,
   "used": 0.001
- },
- "KurobeNanoka|ActingCool": {
-  "gap": -0.015,
-  "se": 0.165,
-  "n": 126,
-  "used": -0.0
- },
- "KurobeNanoka|Aim": {
-  "gap": -0.169,
-  "se": 0.142,
-  "n": 126,
-  "used": -0.099
- },
- "KurobeNanoka|Alibi": {
-  "gap": -0.163,
-  "se": 0.187,
-  "n": 126,
-  "used": -0.07
- },
- "KurobeNanoka|BestInfoMagic": {
-  "gap": 0.04,
-  "se": 0.022,
-  "n": 126,
-  "used": 0.031
- },
- "KurobeNanoka|Boulders": {
-  "gap": 0.082,
-  "se": 0.091,
-  "n": 126,
-  "used": 0.037
- },
- "KurobeNanoka|BouncingShot": {
-  "gap": -0.071,
-  "se": 0.119,
-  "n": 126,
-  "used": -0.019
- },
- "KurobeNanoka|Bullseye": {
-  "gap": 0.014,
-  "se": 0.108,
-  "n": 126,
-  "used": 0.0
- },
- "KurobeNanoka|BurningWound": {
-  "gap": -0.005,
-  "se": 0.163,
-  "n": 126,
-  "used": -0.0
- },
- "KurobeNanoka|Buttstroke": {
-  "gap": 0.076,
-  "se": 0.061,
-  "n": 126,
-  "used": 0.046
- },
- "KurobeNanoka|Camping": {
-  "gap": -0.159,
-  "se": 0.104,
-  "n": 126,
-  "used": -0.111
- },
- "KurobeNanoka|ConcentratedFire": {
-  "gap": -0.019,
-  "se": 0.168,
-  "n": 126,
-  "used": -0.0
- },
- "KurobeNanoka|Cooking": {
-  "gap": 0.153,
-  "se": 0.145,
-  "n": 126,
-  "used": 0.08
- },
- "KurobeNanoka|DarkSight": {
-  "gap": -0.068,
-  "se": 0.192,
-  "n": 126,
-  "used": -0.008
- },
- "KurobeNanoka|DeathPendulum": {
-  "gap": -0.033,
-  "se": 0.157,
-  "n": 126,
-  "used": -0.001
- },
- "KurobeNanoka|DeckShot": {
-  "gap": 0.044,
-  "se": 0.172,
-  "n": 126,
-  "used": 0.003
- },
- "KurobeNanoka|Dissolve": {
-  "gap": -0.017,
-  "se": 0.085,
-  "n": 126,
-  "used": -0.001
- },
- "KurobeNanoka|Electrocution": {
-  "gap": -0.085,
-  "se": 0.126,
-  "n": 126,
-  "used": -0.027
- },
- "KurobeNanoka|EmergencyBlock": {
-  "gap": -0.045,
-  "se": 0.156,
-  "n": 126,
-  "used": -0.003
- },
- "KurobeNanoka|EnvironmentExplore": {
-  "gap": 0.483,
-  "se": 0.236,
-  "n": 126,
-  "used": 0.389
- },
- "KurobeNanoka|EscapeRoute": {
-  "gap": 0.275,
-  "se": 0.155,
-  "n": 126,
-  "used": 0.209
- },
- "KurobeNanoka|ForgeSpear": {
-  "gap": -0.2,
-  "se": 0.138,
-  "n": 126,
-  "used": -0.135
- },
- "KurobeNanoka|FortuneTelling": {
-  "gap": 0.065,
-  "se": 0.193,
-  "n": 126,
-  "used": 0.007
- },
- "KurobeNanoka|FutureOfPotions": {
-  "gap": -0.013,
-  "se": 0.189,
-  "n": 126,
-  "used": -0.0
- },
- "KurobeNanoka|Gallows": {
-  "gap": -0.042,
-  "se": 0.148,
-  "n": 126,
-  "used": -0.003
- },
- "KurobeNanoka|Guillotine": {
-  "gap": 0.059,
-  "se": 0.074,
-  "n": 126,
-  "used": 0.023
- },
- "KurobeNanoka|GushaGusha1": {
-  "gap": 0.464,
-  "se": 0.201,
-  "n": 126,
-  "used": 0.391
- },
- "KurobeNanoka|GushaGusha2": {
-  "gap": 0.0,
-  "se": 0.0,
-  "n": 126,
-  "used": 0.0
- },
- "KurobeNanoka|GushaGusha3": {
-  "gap": 0.0,
-  "se": 0.0,
-  "n": 126,
-  "used": 0.0
- },
- "KurobeNanoka|HallucinationMagic": {
-  "gap": 0.133,
-  "se": 0.149,
-  "n": 126,
-  "used": 0.059
- },
- "KurobeNanoka|Hotpot": {
-  "gap": -0.104,
-  "se": 0.19,
-  "n": 126,
-  "used": -0.024
- },
- "KurobeNanoka|HouseKeeping": {
-  "gap": 0.032,
-  "se": 0.144,
-  "n": 126,
-  "used": 0.002
- },
- "KurobeNanoka|Immolation": {
-  "gap": 0.044,
-  "se": 0.04,
-  "n": 126,
-  "used": 0.025
- },
- "KurobeNanoka|IronMaiden": {
-  "gap": 0.073,
-  "se": 0.141,
-  "n": 126,
-  "used": 0.016
- },
- "KurobeNanoka|JailerRegeneration": {
-  "gap": 0.273,
-  "se": 0.188,
-  "n": 126,
-  "used": 0.185
- },
- "KurobeNanoka|MyTurnToProtect": {
-  "gap": 0.017,
-  "se": 0.131,
-  "n": 126,
-  "used": 0.0
- },
- "KurobeNanoka|MysteriousJungler": {
-  "gap": -0.025,
-  "se": 0.097,
-  "n": 126,
-  "used": -0.002
- },
- "KurobeNanoka|NanokaSearch": {
-  "gap": 0.069,
-  "se": 0.052,
-  "n": 126,
-  "used": 0.044
- },
- "KurobeNanoka|OpeningStatement": {
-  "gap": -0.045,
-  "se": 0.083,
-  "n": 126,
-  "used": -0.01
- },
- "KurobeNanoka|PicnicTime": {
-  "gap": 0.112,
-  "se": 0.132,
-  "n": 126,
-  "used": 0.047
- },
- "KurobeNanoka|PiercingDeathSpear": {
-  "gap": 0.067,
-  "se": 0.121,
-  "n": 126,
-  "used": 0.016
- },
- "KurobeNanoka|Prepare": {
-  "gap": -0.164,
-  "se": 0.207,
-  "n": 126,
-  "used": -0.063
- },
- "KurobeNanoka|Prison": {
-  "gap": -0.059,
-  "se": 0.107,
-  "n": 126,
-  "used": -0.014
- },
- "KurobeNanoka|RawTellOwk": {
-  "gap": 0.25,
-  "se": 0.195,
-  "n": 126,
-  "used": 0.155
- },
- "KurobeNanoka|RecoilShot": {
-  "gap": 0.176,
-  "se": 0.166,
-  "n": 126,
-  "used": 0.093
- },
- "KurobeNanoka|RelicSearch": {
-  "gap": -0.2,
-  "se": 0.144,
-  "n": 126,
-  "used": -0.132
- },
- "KurobeNanoka|Reload": {
-  "gap": 0.163,
-  "se": 0.154,
-  "n": 126,
-  "used": 0.086
- },
- "KurobeNanoka|SimpleSpear": {
-  "gap": 0.221,
-  "se": 0.101,
-  "n": 126,
-  "used": 0.183
- },
- "KurobeNanoka|SleepingPill": {
-  "gap": -0.118,
-  "se": 0.155,
-  "n": 126,
-  "used": -0.043
- },
- "KurobeNanoka|Snipe": {
-  "gap": 0.126,
-  "se": 0.055,
-  "n": 126,
-  "used": 0.105
- },
- "KurobeNanoka|SorryIMissed": {
-  "gap": 0.177,
-  "se": 0.134,
-  "n": 126,
-  "used": 0.113
- },
- "KurobeNanoka|SteadyShot": {
-  "gap": 0.093,
-  "se": 0.166,
-  "n": 126,
-  "used": 0.023
- },
- "KurobeNanoka|Suicide": {
-  "gap": -0.123,
-  "se": 0.173,
-  "n": 126,
-  "used": -0.041
- },
- "KurobeNanoka|SurppressiveShooting": {
-  "gap": 0.175,
-  "se": 0.15,
-  "n": 126,
-  "used": 0.101
- },
- "KurobeNanoka|TakeCover": {
-  "gap": 0.046,
-  "se": 0.102,
-  "n": 126,
-  "used": 0.008
- },
- "KurobeNanoka|ThreeSixtyNoScope": {
-  "gap": -0.009,
-  "se": 0.151,
-  "n": 126,
-  "used": -0.0
- },
- "KurobeNanoka|TrapSetting": {
-  "gap": -0.106,
-  "se": 0.165,
-  "n": 126,
-  "used": -0.031
- },
- "KurobeNanoka|Wall": {
-  "gap": 0.163,
-  "se": 0.143,
-  "n": 126,
-  "used": 0.092
- },
- "KurobeNanoka|WardenAttack": {
-  "gap": 0.05,
-  "se": 0.151,
-  "n": 126,
-  "used": 0.005
- },
- "KurobeNanoka|WardenCommand": {
-  "gap": 0.906,
-  "se": 0.228,
-  "n": 126,
-  "used": 0.852
- },
- "KurobeNanoka|WarningShot": {
-  "gap": -0.126,
-  "se": 0.109,
-  "n": 126,
-  "used": -0.073
- },
- "KurobeNanoka|WeakeningShot": {
-  "gap": -0.129,
-  "se": 0.1,
-  "n": 126,
-  "used": -0.081
- },
- "KurobeNanoka|WitchLanguageMastery": {
-  "gap": -0.017,
-  "se": 0.188,
-  "n": 126,
-  "used": -0.0
- },
- "KurobeNanoka|WorldVanquisher": {
-  "gap": -0.109,
-  "se": 0.182,
-  "n": 126,
-  "used": -0.029
- },
- "KurobeNanoka|WoundShot": {
-  "gap": -0.202,
-  "se": 0.114,
-  "n": 126,
-  "used": -0.153
- },
- "KurobeNanoka|YukiBackflip": {
-  "gap": 0.111,
-  "se": 0.105,
-  "n": 126,
-  "used": 0.059
  },
  "NatsumeAnan|Alibi": {
   "gap": 0.153,
@@ -4240,5 +3400,845 @@
   "se": 0.208,
   "n": 132,
   "used": 0.006
+ },
+ "HasumiLeia|AdvancedProjection": {
+  "gap": -0.128,
+  "se": 0.081,
+  "n": 126,
+  "used": -0.091
+ },
+ "HasumiLeia|Alibi": {
+  "gap": 0.036,
+  "se": 0.154,
+  "n": 126,
+  "used": 0.002
+ },
+ "HasumiLeia|BisqueDollHolic": {
+  "gap": 0.519,
+  "se": 0.16,
+  "n": 126,
+  "used": 0.474
+ },
+ "HasumiLeia|Boulders": {
+  "gap": 0.056,
+  "se": 0.087,
+  "n": 126,
+  "used": 0.017
+ },
+ "HasumiLeia|Bullseye": {
+  "gap": 0.386,
+  "se": 0.12,
+  "n": 126,
+  "used": 0.351
+ },
+ "HasumiLeia|CeremonialSword": {
+  "gap": 0.457,
+  "se": 0.13,
+  "n": 126,
+  "used": 0.423
+ },
+ "HasumiLeia|Clusterphobia": {
+  "gap": 0.109,
+  "se": 0.105,
+  "n": 126,
+  "used": 0.057
+ },
+ "HasumiLeia|Comedian": {
+  "gap": 0.081,
+  "se": 0.046,
+  "n": 126,
+  "used": 0.061
+ },
+ "HasumiLeia|ConcentratedFire": {
+  "gap": 0.124,
+  "se": 0.065,
+  "n": 126,
+  "used": 0.097
+ },
+ "HasumiLeia|Crowning": {
+  "gap": 0.0,
+  "se": 0.0,
+  "n": 126,
+  "used": 0.0
+ },
+ "HasumiLeia|Dancing": {
+  "gap": 0.148,
+  "se": 0.077,
+  "n": 126,
+  "used": 0.116
+ },
+ "HasumiLeia|DeathPendulum": {
+  "gap": -0.164,
+  "se": 0.084,
+  "n": 126,
+  "used": -0.13
+ },
+ "HasumiLeia|DefensiveStance": {
+  "gap": 0.213,
+  "se": 0.118,
+  "n": 126,
+  "used": 0.163
+ },
+ "HasumiLeia|Dissolve": {
+  "gap": 0.0,
+  "se": 0.082,
+  "n": 126,
+  "used": 0.0
+ },
+ "HasumiLeia|EgoSearch": {
+  "gap": 0.017,
+  "se": 0.015,
+  "n": 126,
+  "used": 0.009
+ },
+ "HasumiLeia|Electrocution": {
+  "gap": 0.407,
+  "se": 0.131,
+  "n": 126,
+  "used": 0.369
+ },
+ "HasumiLeia|EnergySword": {
+  "gap": 0.033,
+  "se": 0.018,
+  "n": 126,
+  "used": 0.025
+ },
+ "HasumiLeia|FastForge": {
+  "gap": 0.097,
+  "se": 0.159,
+  "n": 126,
+  "used": 0.026
+ },
+ "HasumiLeia|FinalAttack": {
+  "gap": 0.058,
+  "se": 0.079,
+  "n": 126,
+  "used": 0.02
+ },
+ "HasumiLeia|ForgeSpear": {
+  "gap": 0.015,
+  "se": 0.091,
+  "n": 126,
+  "used": 0.0
+ },
+ "HasumiLeia|FortuneTelling": {
+  "gap": 0.016,
+  "se": 0.021,
+  "n": 126,
+  "used": 0.006
+ },
+ "HasumiLeia|FutureOfPotions": {
+  "gap": 0.043,
+  "se": 0.086,
+  "n": 126,
+  "used": 0.008
+ },
+ "HasumiLeia|Gallows": {
+  "gap": 0.116,
+  "se": 0.09,
+  "n": 126,
+  "used": 0.073
+ },
+ "HasumiLeia|GameOfSurvival": {
+  "gap": 0.111,
+  "se": 0.101,
+  "n": 126,
+  "used": 0.061
+ },
+ "HasumiLeia|GateOfBabylon": {
+  "gap": -0.099,
+  "se": 0.181,
+  "n": 126,
+  "used": -0.023
+ },
+ "HasumiLeia|GazeGuiding": {
+  "gap": 0.135,
+  "se": 0.133,
+  "n": 126,
+  "used": 0.068
+ },
+ "HasumiLeia|GuardBreak": {
+  "gap": 0.058,
+  "se": 0.024,
+  "n": 126,
+  "used": 0.05
+ },
+ "HasumiLeia|Guillotine": {
+  "gap": 0.149,
+  "se": 0.098,
+  "n": 126,
+  "used": 0.104
+ },
+ "HasumiLeia|Hotpot": {
+  "gap": -0.086,
+  "se": 0.092,
+  "n": 126,
+  "used": -0.04
+ },
+ "HasumiLeia|HouseKeeping": {
+  "gap": 0.024,
+  "se": 0.012,
+  "n": 126,
+  "used": 0.019
+ },
+ "HasumiLeia|IAmReborn": {
+  "gap": 0.176,
+  "se": 0.121,
+  "n": 126,
+  "used": 0.12
+ },
+ "HasumiLeia|Immolation": {
+  "gap": 0.088,
+  "se": 0.092,
+  "n": 126,
+  "used": 0.042
+ },
+ "HasumiLeia|IronMaiden": {
+  "gap": 0.115,
+  "se": 0.072,
+  "n": 126,
+  "used": 0.082
+ },
+ "HasumiLeia|Juggling": {
+  "gap": 0.026,
+  "se": 0.116,
+  "n": 126,
+  "used": 0.001
+ },
+ "HasumiLeia|Linear": {
+  "gap": 0.044,
+  "se": 0.021,
+  "n": 126,
+  "used": 0.036
+ },
+ "HasumiLeia|LookUfo": {
+  "gap": 0.475,
+  "se": 0.155,
+  "n": 126,
+  "used": 0.43
+ },
+ "HasumiLeia|OpeningStatement": {
+  "gap": 0.042,
+  "se": 0.015,
+  "n": 126,
+  "used": 0.038
+ },
+ "HasumiLeia|ParallelSting": {
+  "gap": 0.044,
+  "se": 0.047,
+  "n": 126,
+  "used": 0.021
+ },
+ "HasumiLeia|PicnicTime": {
+  "gap": 0.08,
+  "se": 0.087,
+  "n": 126,
+  "used": 0.037
+ },
+ "HasumiLeia|PiercingDeathSpear": {
+  "gap": 0.171,
+  "se": 0.113,
+  "n": 126,
+  "used": 0.119
+ },
+ "HasumiLeia|PortableFletchingStation": {
+  "gap": 0.193,
+  "se": 0.128,
+  "n": 126,
+  "used": 0.134
+ },
+ "HasumiLeia|Prepare": {
+  "gap": -0.029,
+  "se": 0.072,
+  "n": 126,
+  "used": -0.004
+ },
+ "HasumiLeia|Pride": {
+  "gap": 0.082,
+  "se": 0.048,
+  "n": 126,
+  "used": 0.061
+ },
+ "HasumiLeia|Prison": {
+  "gap": 0.359,
+  "se": 0.115,
+  "n": 126,
+  "used": 0.326
+ },
+ "HasumiLeia|Projection": {
+  "gap": 0.039,
+  "se": 0.092,
+  "n": 126,
+  "used": 0.006
+ },
+ "HasumiLeia|QuadruplePain": {
+  "gap": 0.089,
+  "se": 0.071,
+  "n": 126,
+  "used": 0.054
+ },
+ "HasumiLeia|RapierMastery": {
+  "gap": 0.514,
+  "se": 0.142,
+  "n": 126,
+  "used": 0.477
+ },
+ "HasumiLeia|RapierTrick": {
+  "gap": 0.292,
+  "se": 0.156,
+  "n": 126,
+  "used": 0.227
+ },
+ "HasumiLeia|RawTellOwk": {
+  "gap": 0.311,
+  "se": 0.162,
+  "n": 126,
+  "used": 0.245
+ },
+ "HasumiLeia|RealisticActing": {
+  "gap": 0.187,
+  "se": 0.078,
+  "n": 126,
+  "used": 0.159
+ },
+ "HasumiLeia|ShowOff": {
+  "gap": 0.256,
+  "se": 0.117,
+  "n": 126,
+  "used": 0.211
+ },
+ "HasumiLeia|ShowYouTheUnseen": {
+  "gap": -0.02,
+  "se": 0.102,
+  "n": 126,
+  "used": -0.001
+ },
+ "HasumiLeia|Shrug": {
+  "gap": 0.009,
+  "se": 0.047,
+  "n": 126,
+  "used": 0.0
+ },
+ "HasumiLeia|SimpleSpear": {
+  "gap": 0.478,
+  "se": 0.116,
+  "n": 126,
+  "used": 0.452
+ },
+ "HasumiLeia|SleepingPill": {
+  "gap": -0.01,
+  "se": 0.126,
+  "n": 126,
+  "used": -0.0
+ },
+ "HasumiLeia|SlidingStep": {
+  "gap": 0.041,
+  "se": 0.023,
+  "n": 126,
+  "used": 0.031
+ },
+ "HasumiLeia|SmartSpear": {
+  "gap": 0.049,
+  "se": 0.046,
+  "n": 126,
+  "used": 0.026
+ },
+ "HasumiLeia|SmoothMove": {
+  "gap": 0.553,
+  "se": 0.172,
+  "n": 126,
+  "used": 0.505
+ },
+ "HasumiLeia|SpearMastery": {
+  "gap": 0.015,
+  "se": 0.011,
+  "n": 126,
+  "used": 0.01
+ },
+ "HasumiLeia|StarSplash": {
+  "gap": 0.233,
+  "se": 0.094,
+  "n": 126,
+  "used": 0.2
+ },
+ "HasumiLeia|StarburstStream": {
+  "gap": 0.006,
+  "se": 0.006,
+  "n": 126,
+  "used": 0.003
+ },
+ "HasumiLeia|StardustMirage": {
+  "gap": -0.009,
+  "se": 0.07,
+  "n": 126,
+  "used": -0.0
+ },
+ "HasumiLeia|StrongSake": {
+  "gap": 0.11,
+  "se": 0.125,
+  "n": 126,
+  "used": 0.048
+ },
+ "HasumiLeia|Suicide": {
+  "gap": 0.013,
+  "se": 0.009,
+  "n": 126,
+  "used": 0.008
+ },
+ "HasumiLeia|SweepingEdge": {
+  "gap": 0.058,
+  "se": 0.064,
+  "n": 126,
+  "used": 0.026
+ },
+ "HasumiLeia|TheCenterOfTheWorldIs": {
+  "gap": 0.301,
+  "se": 0.146,
+  "n": 126,
+  "used": 0.243
+ },
+ "HasumiLeia|TourLive": {
+  "gap": -0.008,
+  "se": 0.008,
+  "n": 126,
+  "used": -0.004
+ },
+ "HasumiLeia|TreeBranch": {
+  "gap": 0.065,
+  "se": 0.12,
+  "n": 126,
+  "used": 0.015
+ },
+ "HasumiLeia|UnlimitedSpearWork": {
+  "gap": -0.175,
+  "se": 0.191,
+  "n": 126,
+  "used": -0.08
+ },
+ "HasumiLeia|Wall": {
+  "gap": 0.03,
+  "se": 0.11,
+  "n": 126,
+  "used": 0.002
+ },
+ "HasumiLeia|WardenCommand": {
+  "gap": 0.194,
+  "se": 0.183,
+  "n": 126,
+  "used": 0.103
+ },
+ "HasumiLeia|WitchLanguageMastery": {
+  "gap": 0.3,
+  "se": 0.114,
+  "n": 126,
+  "used": 0.262
+ },
+ "HasumiLeia|WorldVanquisher": {
+  "gap": -0.049,
+  "se": 0.171,
+  "n": 126,
+  "used": -0.004
+ },
+ "HasumiLeia|YukiBackflip": {
+  "gap": 0.137,
+  "se": 0.054,
+  "n": 126,
+  "used": 0.118
+ },
+ "KurobeNanoka|ActingCool": {
+  "gap": 0.171,
+  "se": 0.099,
+  "n": 126,
+  "used": 0.128
+ },
+ "KurobeNanoka|Aim": {
+  "gap": 0.138,
+  "se": 0.07,
+  "n": 126,
+  "used": 0.109
+ },
+ "KurobeNanoka|Alibi": {
+  "gap": -0.017,
+  "se": 0.114,
+  "n": 126,
+  "used": -0.0
+ },
+ "KurobeNanoka|BestInfoMagic": {
+  "gap": 0.221,
+  "se": 0.106,
+  "n": 126,
+  "used": 0.18
+ },
+ "KurobeNanoka|Boulders": {
+  "gap": 0.082,
+  "se": 0.081,
+  "n": 126,
+  "used": 0.042
+ },
+ "KurobeNanoka|BouncingShot": {
+  "gap": 0.058,
+  "se": 0.049,
+  "n": 126,
+  "used": 0.034
+ },
+ "KurobeNanoka|Bullseye": {
+  "gap": 0.093,
+  "se": 0.077,
+  "n": 126,
+  "used": 0.055
+ },
+ "KurobeNanoka|BurningWound": {
+  "gap": 0.05,
+  "se": 0.05,
+  "n": 126,
+  "used": 0.025
+ },
+ "KurobeNanoka|Buttstroke": {
+  "gap": 0.125,
+  "se": 0.059,
+  "n": 126,
+  "used": 0.102
+ },
+ "KurobeNanoka|Camping": {
+  "gap": -0.003,
+  "se": 0.01,
+  "n": 126,
+  "used": -0.0
+ },
+ "KurobeNanoka|ConcentratedFire": {
+  "gap": 0.057,
+  "se": 0.134,
+  "n": 126,
+  "used": 0.009
+ },
+ "KurobeNanoka|Cooking": {
+  "gap": 0.124,
+  "se": 0.082,
+  "n": 126,
+  "used": 0.086
+ },
+ "KurobeNanoka|DarkSight": {
+  "gap": 0.136,
+  "se": 0.068,
+  "n": 126,
+  "used": 0.108
+ },
+ "KurobeNanoka|DeathPendulum": {
+  "gap": -0.068,
+  "se": 0.065,
+  "n": 126,
+  "used": -0.035
+ },
+ "KurobeNanoka|DeckShot": {
+  "gap": -0.19,
+  "se": 0.153,
+  "n": 126,
+  "used": -0.115
+ },
+ "KurobeNanoka|Dissolve": {
+  "gap": 0.056,
+  "se": 0.03,
+  "n": 126,
+  "used": 0.044
+ },
+ "KurobeNanoka|Electrocution": {
+  "gap": 0.172,
+  "se": 0.107,
+  "n": 126,
+  "used": 0.124
+ },
+ "KurobeNanoka|EmergencyBlock": {
+  "gap": 0.163,
+  "se": 0.088,
+  "n": 126,
+  "used": 0.126
+ },
+ "KurobeNanoka|EnvironmentExplore": {
+  "gap": 0.048,
+  "se": 0.049,
+  "n": 126,
+  "used": 0.024
+ },
+ "KurobeNanoka|EscapeRoute": {
+  "gap": 0.083,
+  "se": 0.052,
+  "n": 126,
+  "used": 0.059
+ },
+ "KurobeNanoka|ForgeSpear": {
+  "gap": -0.286,
+  "se": 0.115,
+  "n": 126,
+  "used": -0.246
+ },
+ "KurobeNanoka|FortuneTelling": {
+  "gap": 0.151,
+  "se": 0.108,
+  "n": 126,
+  "used": 0.1
+ },
+ "KurobeNanoka|FutureOfPotions": {
+  "gap": -0.054,
+  "se": 0.124,
+  "n": 126,
+  "used": -0.009
+ },
+ "KurobeNanoka|Gallows": {
+  "gap": 0.12,
+  "se": 0.122,
+  "n": 126,
+  "used": 0.059
+ },
+ "KurobeNanoka|Guillotine": {
+  "gap": 0.054,
+  "se": 0.09,
+  "n": 126,
+  "used": 0.014
+ },
+ "KurobeNanoka|GushaGusha1": {
+  "gap": 0.184,
+  "se": 0.105,
+  "n": 126,
+  "used": 0.139
+ },
+ "KurobeNanoka|GushaGusha2": {
+  "gap": 0.0,
+  "se": 0.0,
+  "n": 126,
+  "used": 0.0
+ },
+ "KurobeNanoka|GushaGusha3": {
+  "gap": 0.0,
+  "se": 0.0,
+  "n": 126,
+  "used": 0.0
+ },
+ "KurobeNanoka|HallucinationMagic": {
+  "gap": 0.106,
+  "se": 0.087,
+  "n": 126,
+  "used": 0.063
+ },
+ "KurobeNanoka|Hotpot": {
+  "gap": 0.155,
+  "se": 0.112,
+  "n": 126,
+  "used": 0.102
+ },
+ "KurobeNanoka|HouseKeeping": {
+  "gap": 0.014,
+  "se": 0.098,
+  "n": 126,
+  "used": 0.0
+ },
+ "KurobeNanoka|Immolation": {
+  "gap": 0.093,
+  "se": 0.068,
+  "n": 126,
+  "used": 0.06
+ },
+ "KurobeNanoka|IronMaiden": {
+  "gap": 0.08,
+  "se": 0.06,
+  "n": 126,
+  "used": 0.051
+ },
+ "KurobeNanoka|JailerRegeneration": {
+  "gap": 0.235,
+  "se": 0.087,
+  "n": 126,
+  "used": 0.206
+ },
+ "KurobeNanoka|MyTurnToProtect": {
+  "gap": 0.055,
+  "se": 0.096,
+  "n": 126,
+  "used": 0.014
+ },
+ "KurobeNanoka|MysteriousJungler": {
+  "gap": 0.05,
+  "se": 0.079,
+  "n": 126,
+  "used": 0.014
+ },
+ "KurobeNanoka|NanokaSearch": {
+  "gap": 0.089,
+  "se": 0.051,
+  "n": 126,
+  "used": 0.068
+ },
+ "KurobeNanoka|OpeningStatement": {
+  "gap": 0.015,
+  "se": 0.005,
+  "n": 126,
+  "used": 0.013
+ },
+ "KurobeNanoka|PicnicTime": {
+  "gap": 0.147,
+  "se": 0.1,
+  "n": 126,
+  "used": 0.1
+ },
+ "KurobeNanoka|PiercingDeathSpear": {
+  "gap": 0.019,
+  "se": 0.125,
+  "n": 126,
+  "used": 0.0
+ },
+ "KurobeNanoka|Prepare": {
+  "gap": -0.118,
+  "se": 0.095,
+  "n": 126,
+  "used": -0.072
+ },
+ "KurobeNanoka|Prison": {
+  "gap": 0.258,
+  "se": 0.104,
+  "n": 126,
+  "used": 0.222
+ },
+ "KurobeNanoka|RawTellOwk": {
+  "gap": 0.031,
+  "se": 0.088,
+  "n": 126,
+  "used": 0.003
+ },
+ "KurobeNanoka|RecoilShot": {
+  "gap": 0.102,
+  "se": 0.082,
+  "n": 126,
+  "used": 0.062
+ },
+ "KurobeNanoka|RelicSearch": {
+  "gap": 0.056,
+  "se": 0.091,
+  "n": 126,
+  "used": 0.016
+ },
+ "KurobeNanoka|Reload": {
+  "gap": -0.161,
+  "se": 0.096,
+  "n": 126,
+  "used": -0.119
+ },
+ "KurobeNanoka|ShowThem": {
+  "gap": -0.071,
+  "se": 0.072,
+  "n": 126,
+  "used": -0.035
+ },
+ "KurobeNanoka|SimpleSpear": {
+  "gap": 0.114,
+  "se": 0.065,
+  "n": 126,
+  "used": 0.087
+ },
+ "KurobeNanoka|SleepingPill": {
+  "gap": -0.036,
+  "se": 0.097,
+  "n": 126,
+  "used": -0.004
+ },
+ "KurobeNanoka|Snipe": {
+  "gap": 0.131,
+  "se": 0.063,
+  "n": 126,
+  "used": 0.107
+ },
+ "KurobeNanoka|SorryIMissed": {
+  "gap": 0.071,
+  "se": 0.056,
+  "n": 126,
+  "used": 0.044
+ },
+ "KurobeNanoka|SteadyShot": {
+  "gap": 0.097,
+  "se": 0.065,
+  "n": 126,
+  "used": 0.068
+ },
+ "KurobeNanoka|Suicide": {
+  "gap": 0.052,
+  "se": 0.078,
+  "n": 126,
+  "used": 0.016
+ },
+ "KurobeNanoka|SurppressiveShooting": {
+  "gap": -0.222,
+  "se": 0.124,
+  "n": 126,
+  "used": -0.169
+ },
+ "KurobeNanoka|TakeCover": {
+  "gap": 0.117,
+  "se": 0.052,
+  "n": 126,
+  "used": 0.098
+ },
+ "KurobeNanoka|ThreeSixtyNoScope": {
+  "gap": 0.11,
+  "se": 0.063,
+  "n": 126,
+  "used": 0.082
+ },
+ "KurobeNanoka|TrapSetting": {
+  "gap": 0.02,
+  "se": 0.069,
+  "n": 126,
+  "used": 0.002
+ },
+ "KurobeNanoka|Wall": {
+  "gap": 0.188,
+  "se": 0.084,
+  "n": 126,
+  "used": 0.157
+ },
+ "KurobeNanoka|WardenAttack": {
+  "gap": 0.132,
+  "se": 0.083,
+  "n": 126,
+  "used": 0.095
+ },
+ "KurobeNanoka|WardenCommand": {
+  "gap": 0.434,
+  "se": 0.153,
+  "n": 126,
+  "used": 0.386
+ },
+ "KurobeNanoka|WarningShot": {
+  "gap": -0.036,
+  "se": 0.054,
+  "n": 126,
+  "used": -0.011
+ },
+ "KurobeNanoka|WeakeningShot": {
+  "gap": 0.119,
+  "se": 0.037,
+  "n": 126,
+  "used": 0.108
+ },
+ "KurobeNanoka|WitchLanguageMastery": {
+  "gap": 0.226,
+  "se": 0.089,
+  "n": 126,
+  "used": 0.195
+ },
+ "KurobeNanoka|WorldVanquisher": {
+  "gap": 0.069,
+  "se": 0.113,
+  "n": 126,
+  "used": 0.019
+ },
+ "KurobeNanoka|WoundShot": {
+  "gap": 0.034,
+  "se": 0.02,
+  "n": 126,
+  "used": 0.025
+ },
+ "KurobeNanoka|YukiBackflip": {
+  "gap": 0.133,
+  "se": 0.053,
+  "n": 126,
+  "used": 0.115
  }
 }

@@ -105,7 +105,8 @@ sealed class Policy
         ["w_clue"] = (0.2, 0, 1),               // Sherry 疑點每層
         ["rapier_rule"] = (1.0, 0, 1),          // Leia Rapier：被格擋的攻擊傷害有 60%（每級 +10%）反擊攻擊者（+2.08±2.07）
         ["sword_rule"] = (0.0, 0, 1),           // Leia 劍技連動（二刀、SmoothMove、StrongSake）：A10 −3.19±1.77 → 關
-        ["w_hiding"] = (0.05, 0, 2),             // Coco Hiding per stack
+        ["sword_cycle"] = (1.0, 0, 1),          // Leia SmoothMove/StrongSake sword-cycle value (7f6de153, not gated by sword_rule)
+        ["w_hiding"] = (0.05, 0, 2),            // Coco Hiding per stack
         ["w_livestream"] = (0.05, 0, 2),        // Coco Live Stream Mode per stack
         ["fireball_rule"] = (1.0, 0, 1),        // Alisa 火球環繞吸收格擋後的傷害（每層 3 點）
         ["fireball_cost"] = (1.0, 0, 2),        // 每消耗 1 層火球的代價
@@ -1841,6 +1842,7 @@ sealed class Policy
 
     double SwordCycleValue(Player player, double turns, int cost)
     {
+        if (this["sword_cycle"] <= 0) return 0;
         int Stacks(string name) => player.Creature.Powers.FirstOrDefault(p => p.GetType().Name == name)?.Amount ?? 0;
         var pcs = player.PlayerCombatState!;
         int count = Stacks("SmoothMovePower");
