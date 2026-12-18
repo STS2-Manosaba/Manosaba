@@ -321,7 +321,8 @@ sealed class Policy
         ["dog_cost"] = (0.5, 0, 4),          //   dog HP lost to hits, charged as this x lost damage
         ["mid_nudge"] = (0, 0, 3),          // scale of MidNudge (pick rate vs midscan run value, CI clear of 1.00, 12/17)
         ["weak_nudge"] = (0, 0, 3),         // scale of WeakNudge (Meruru / Miria / Hanna pick rate vs midscan run value, 12/17)
-        ["mago_combo"] = (0, 0, 3),         // Mago: pick bonus for tarot cards that switch on an "if your deck has X" bonus (pairs / triples)
+        ["dream_upg"] = (0, 0, 5),          // Mago: upgrade priority added to DreamInterpretation (upgrade removes the tarot's Exhaust)
+        ["mago_combo"] = (0, 0, 3),        // Mago: pick bonus for tarot cards that switch on an "if your deck has X" bonus (pairs / triples)
         ["mago_nudge"] = (0, 0, 3),        // scale of MagoNudge (tarot pick rate vs midscan run value, 12/17)
         ["hiro_nudge"] = (0, 0, 3),         // scale of HiroNudge (Hiro pick rate vs midscan run value, 12/17)
         ["pick_nudge"] = (0, 0, 3),         // scale of the PickNudge table (per character / card pick corrections)
@@ -3122,6 +3123,8 @@ sealed class Policy
     public double UpgradeValue(CardModel c, Player? player)
     {
         double v = CardValues.UpgradePriority(c);
+        // dream_upg: DreamInterpretation+ keeps the chosen tarot (no Exhaust); no var changes, so the measured gap misses it
+        if (this["dream_upg"] > 0 && c.IsUpgradable && c.GetType().Name == "DreamInterpretation") v += this["dream_upg"];
         if (player == null || this["upg_fit"] <= 0 || !c.IsUpgradable) return v;
         var deck = player.Deck.Cards.ToList();
         int n = Math.Max(1, deck.Count);
@@ -3712,7 +3715,8 @@ sealed class BotSelector : ICardSelector
             double Score(CardModel c)
             {
                 double v = 0.5 * CardValues.Quality(c);
-                try { v += Policy.PlayValue(c, Player, cs, pcs.TurnNumber, unmet, out _); } catch { }
+                try { v += Policy.PlayValue(c, Player, cs, pcs.TurnNumber, unmet, out _); }
+                catch (Exception ex) { if (Policy.Trace) Console.WriteLine($"      [select-err] {c.GetType().Name}: {ex.GetType().Name} {ex.Message}"); }
                 // Alisa 的 Ignite：自燃倒數越小越好（歸零即免費自動打出）
 
                 if (CombustLeft(c) is int left) v += 3.0 / Math.Max(1, left);
