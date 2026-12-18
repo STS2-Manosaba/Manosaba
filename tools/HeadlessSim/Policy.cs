@@ -321,7 +321,8 @@ sealed class Policy
         ["dog_cost"] = (0.5, 0, 4),          //   dog HP lost to hits, charged as this x lost damage
         ["mid_nudge"] = (0, 0, 3),          // scale of MidNudge (pick rate vs midscan run value, CI clear of 1.00, 12/17)
         ["weak_nudge"] = (0, 0, 3),         // scale of WeakNudge (Meruru / Miria / Hanna pick rate vs midscan run value, 12/17)
-        ["mago_nudge"] = (0, 0, 3),         // scale of MagoNudge (tarot pick rate vs midscan run value, 12/17)
+        ["mago_combo"] = (0, 0, 3),         // Mago: pick bonus for tarot cards that switch on an "if your deck has X" bonus (pairs / triples)
+        ["mago_nudge"] = (0, 0, 3),        // scale of MagoNudge (tarot pick rate vs midscan run value, 12/17)
         ["hiro_nudge"] = (0, 0, 3),         // scale of HiroNudge (Hiro pick rate vs midscan run value, 12/17)
         ["pick_nudge"] = (0, 0, 3),         // scale of the PickNudge table (per character / card pick corrections)
         ["fop_pick"] = (0, 0, 3),            // FutureOfPotions without Meruru: lower its pick value by this
@@ -948,6 +949,12 @@ sealed class Policy
     public static bool CalcFix;
     static bool DeckHas(CardModel c, string name) => c.Owner?.Deck?.Cards.Any(k => k.GetType().Name == name) == true;
     /// <summary>calc_fix: Mago tarot "if your deck has X" bonuses (deck = Owner.Deck, as the cards check). null = no change.</summary>
+    static readonly string[][] MagoCombos =
+    {
+        new[] { "TheChariot", "Strength" }, new[] { "WheelOfFortune", "TheHangedMan" }, new[] { "TheTower", "Death" },
+        new[] { "TheLovers", "TheDevil" }, new[] { "Justice", "Temperance" },
+        new[] { "TheSun", "TheMoon", "TheStar" }, new[] { "Judgement", "TheHierophant", "TheHighPriestess", "Justice" },
+    };
     static double? MagoVar(CardModel c, string key)
     {
         double Base(string k) => c.DynamicVars.TryGetValue(k, out var d) ? (double)d.BaseValue : 0;
@@ -965,6 +972,7 @@ sealed class Policy
             }
             case ("TheTower", "DoomPower"): return DeckHas(c, "Death") ? Base("DeathDoom") : 0;
             case ("TheLovers", "TheLoversPower"): return Base("TheLoversPower") + (DeckHas(c, "TheDevil") ? Base("DevilBonus") : 0);
+            case ("Temperance", "JusticeBlock"): return DeckHas(c, "Justice") ? Base("JusticeBlock") : 0;
         }
         return null;
     }
@@ -3233,6 +3241,25 @@ sealed class Policy
             var owned = deck.Where(IsTarot).Select(k => k.GetType().Name).ToHashSet();
             if (!owned.Contains(c.GetType().Name) && !owned.Contains("TheWorld"))
                 q += this["w_tarot_collect"] * (0.5 + owned.Count / 21.0);
+        }
+        // mago_combo: the card's own or a deck card's bonus switches on (MajorArcana.cs deck checks). Pair = 1, triple = 1 when this card
+        // completes the set, 0.4 when it is the second piece. Counted once per set; owning the card already gives nothing.
+        if (this["mago_combo"] > 0 && IsTarot(c))
+        {
+            var own = deck.Where(IsTarot).Select(k => k.GetType().Name).ToHashSet();
+            var nm = c.GetType().Name;
+            if (!own.Contains(nm))
+            {
+                double mcb = 0;
+                foreach (var set in MagoCombos)
+                {
+                    if (!set.Contains(nm)) continue;
+                    int have = set.Count(s => own.Contains(s));
+                    if (have == set.Length - 1) mcb += 1;
+                    else if (set.Length >= 3 && have >= 1) mcb += 0.4;
+                }
+                q += this["mago_combo"] * mcb;
+            }
         }   // 可可：補齊同系列套裝的部位（也影響拿不拿）   // 只影響「選哪張」，不影響「拿不拿」（門檻判斷傳 synergy: false）
 
         // mahou_chase_pick: Majoka sources are how the Mahou card is first earned (Majoka 100 in one fight)
