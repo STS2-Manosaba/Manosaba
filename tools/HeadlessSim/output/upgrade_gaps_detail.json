@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
  "NikaidoHiro|Accomplice": {
   "gap": 0.002,
   "se": 0.041,
@@ -1708,14 +1709,70 @@
   "se": 0.116,
   "n": 126,
   "used": 0.185
+=======
+ "HasumiLeia|AdvancedProjection": {
+  "gap": -0.001,
+  "se": 0.025,
+  "n": 180,
+  "used": -0.0
+ },
+ "HasumiLeia|Alibi": {
+  "gap": -0.011,
+  "se": 0.084,
+  "n": 180,
+  "used": -0.0
+ },
+ "HasumiLeia|BisqueDollHolic": {
+  "gap": 0.172,
+  "se": 0.117,
+  "n": 180,
+  "used": 0.117
+ },
+ "HasumiLeia|Boulders": {
+  "gap": 0.001,
+  "se": 0.092,
+  "n": 180,
+  "used": 0.0
+ },
+ "HasumiLeia|Bullseye": {
+  "gap": -0.038,
+  "se": 0.061,
+  "n": 180,
+  "used": -0.011
+ },
+ "HasumiLeia|CeremonialSword": {
+  "gap": 0.054,
+  "se": 0.035,
+  "n": 180,
+  "used": 0.038
+ },
+ "HasumiLeia|Clusterphobia": {
+  "gap": 0.058,
+  "se": 0.09,
+  "n": 180,
+  "used": 0.017
+ },
+ "HasumiLeia|Comedian": {
+  "gap": 0.012,
+  "se": 0.003,
+  "n": 180,
+  "used": 0.011
+ },
+ "HasumiLeia|ConcentratedFire": {
+  "gap": 0.05,
+  "se": 0.111,
+  "n": 180,
+  "used": 0.009
+>>>>>>> e2c95ec8 (Leia: finalize gameplay and localization updates)
  },
  "HasumiLeia|Crowning": {
   "gap": 0.0,
   "se": 0.0,
-  "n": 126,
+  "n": 180,
   "used": 0.0
  },
  "HasumiLeia|Dancing": {
+<<<<<<< HEAD
   "gap": 0.126,
   "se": 0.052,
   "n": 126,
@@ -4210,5 +4267,389 @@
   "se": 0.208,
   "n": 132,
   "used": 0.006
+=======
+  "gap": 0.034,
+  "se": 0.007,
+  "n": 180,
+  "used": 0.033
+ },
+ "HasumiLeia|DeathPendulum": {
+  "gap": 0.109,
+  "se": 0.085,
+  "n": 180,
+  "used": 0.068
+ },
+ "HasumiLeia|DefensiveStance": {
+  "gap": 0.097,
+  "se": 0.052,
+  "n": 180,
+  "used": 0.075
+ },
+ "HasumiLeia|Dissolve": {
+  "gap": 0.054,
+  "se": 0.058,
+  "n": 180,
+  "used": 0.025
+ },
+ "HasumiLeia|EgoSearch": {
+  "gap": 0.015,
+  "se": 0.013,
+  "n": 180,
+  "used": 0.009
+ },
+ "HasumiLeia|Electrocution": {
+  "gap": -0.008,
+  "se": 0.096,
+  "n": 180,
+  "used": -0.0
+ },
+ "HasumiLeia|EnergySword": {
+  "gap": -0.045,
+  "se": 0.072,
+  "n": 180,
+  "used": -0.013
+ },
+ "HasumiLeia|FastForge": {
+  "gap": 0.048,
+  "se": 0.135,
+  "n": 180,
+  "used": 0.005
+ },
+ "HasumiLeia|FinalAttack": {
+  "gap": 0.102,
+  "se": 0.079,
+  "n": 180,
+  "used": 0.063
+ },
+ "HasumiLeia|ForgeSpear": {
+  "gap": -0.11,
+  "se": 0.091,
+  "n": 180,
+  "used": -0.066
+ },
+ "HasumiLeia|FortuneTelling": {
+  "gap": 0.166,
+  "se": 0.098,
+  "n": 180,
+  "used": 0.123
+ },
+ "HasumiLeia|FutureOfPotions": {
+  "gap": 0.055,
+  "se": 0.096,
+  "n": 180,
+  "used": 0.014
+ },
+ "HasumiLeia|Gallows": {
+  "gap": 0.077,
+  "se": 0.08,
+  "n": 180,
+  "used": 0.038
+ },
+ "HasumiLeia|GameOfSurvival": {
+  "gap": 0.06,
+  "se": 0.079,
+  "n": 180,
+  "used": 0.022
+ },
+ "HasumiLeia|GateOfBabylon": {
+  "gap": 0.055,
+  "se": 0.107,
+  "n": 180,
+  "used": 0.011
+ },
+ "HasumiLeia|GazeGuiding": {
+  "gap": 0.004,
+  "se": 0.09,
+  "n": 180,
+  "used": 0.0
+ },
+ "HasumiLeia|GuardBreak": {
+  "gap": -0.024,
+  "se": 0.067,
+  "n": 180,
+  "used": -0.003
+ },
+ "HasumiLeia|Guillotine": {
+  "gap": 0.011,
+  "se": 0.075,
+  "n": 180,
+  "used": 0.0
+ },
+ "HasumiLeia|Hotpot": {
+  "gap": -0.045,
+  "se": 0.068,
+  "n": 180,
+  "used": -0.014
+ },
+ "HasumiLeia|HouseKeeping": {
+  "gap": 0.031,
+  "se": 0.037,
+  "n": 180,
+  "used": 0.013
+ },
+ "HasumiLeia|IAmReborn": {
+  "gap": 0.075,
+  "se": 0.045,
+  "n": 180,
+  "used": 0.055
+ },
+ "HasumiLeia|Immolation": {
+  "gap": 0.073,
+  "se": 0.061,
+  "n": 180,
+  "used": 0.043
+ },
+ "HasumiLeia|IronMaiden": {
+  "gap": 0.104,
+  "se": 0.062,
+  "n": 180,
+  "used": 0.077
+ },
+ "HasumiLeia|Juggling": {
+  "gap": 0.261,
+  "se": 0.148,
+  "n": 180,
+  "used": 0.198
+ },
+ "HasumiLeia|Linear": {
+  "gap": 0.079,
+  "se": 0.055,
+  "n": 180,
+  "used": 0.053
+ },
+ "HasumiLeia|LookUfo": {
+  "gap": 0.122,
+  "se": 0.101,
+  "n": 180,
+  "used": 0.072
+ },
+ "HasumiLeia|OpeningStatement": {
+  "gap": 0.058,
+  "se": 0.068,
+  "n": 180,
+  "used": 0.024
+ },
+ "HasumiLeia|ParallelSting": {
+  "gap": -0.079,
+  "se": 0.055,
+  "n": 180,
+  "used": -0.054
+ },
+ "HasumiLeia|PicnicTime": {
+  "gap": -0.002,
+  "se": 0.034,
+  "n": 180,
+  "used": -0.0
+ },
+ "HasumiLeia|PiercingDeathSpear": {
+  "gap": 0.011,
+  "se": 0.008,
+  "n": 180,
+  "used": 0.007
+ },
+ "HasumiLeia|PortableFletchingStation": {
+  "gap": 0.026,
+  "se": 0.082,
+  "n": 180,
+  "used": 0.002
+ },
+ "HasumiLeia|Prepare": {
+  "gap": -0.046,
+  "se": 0.08,
+  "n": 180,
+  "used": -0.011
+ },
+ "HasumiLeia|Pride": {
+  "gap": -0.029,
+  "se": 0.031,
+  "n": 180,
+  "used": -0.013
+ },
+ "HasumiLeia|Prison": {
+  "gap": 0.155,
+  "se": 0.065,
+  "n": 180,
+  "used": 0.132
+ },
+ "HasumiLeia|Projection": {
+  "gap": -0.091,
+  "se": 0.085,
+  "n": 180,
+  "used": -0.049
+ },
+ "HasumiLeia|QuadruplePain": {
+  "gap": 0.002,
+  "se": 0.056,
+  "n": 180,
+  "used": 0.0
+ },
+ "HasumiLeia|RapierMastery": {
+  "gap": 0.276,
+  "se": 0.107,
+  "n": 180,
+  "used": 0.24
+ },
+ "HasumiLeia|RapierTrick": {
+  "gap": -0.051,
+  "se": 0.101,
+  "n": 180,
+  "used": -0.01
+ },
+ "HasumiLeia|RawTellOwk": {
+  "gap": 0.064,
+  "se": 0.112,
+  "n": 180,
+  "used": 0.015
+ },
+ "HasumiLeia|RealisticActing": {
+  "gap": 0.147,
+  "se": 0.091,
+  "n": 180,
+  "used": 0.106
+ },
+ "HasumiLeia|ShowOff": {
+  "gap": 0.029,
+  "se": 0.068,
+  "n": 180,
+  "used": 0.004
+ },
+ "HasumiLeia|ShowYouTheUnseen": {
+  "gap": 0.113,
+  "se": 0.081,
+  "n": 180,
+  "used": 0.075
+ },
+ "HasumiLeia|Shrug": {
+  "gap": 0.051,
+  "se": 0.065,
+  "n": 180,
+  "used": 0.019
+ },
+ "HasumiLeia|SimpleSpear": {
+  "gap": 0.442,
+  "se": 0.133,
+  "n": 180,
+  "used": 0.405
+ },
+ "HasumiLeia|SleepingPill": {
+  "gap": -0.091,
+  "se": 0.083,
+  "n": 180,
+  "used": -0.049
+ },
+ "HasumiLeia|SlidingStep": {
+  "gap": 0.042,
+  "se": 0.021,
+  "n": 180,
+  "used": 0.034
+ },
+ "HasumiLeia|SmartSpear": {
+  "gap": 0.06,
+  "se": 0.057,
+  "n": 180,
+  "used": 0.031
+ },
+ "HasumiLeia|SmoothMove": {
+  "gap": 0.188,
+  "se": 0.14,
+  "n": 180,
+  "used": 0.121
+ },
+ "HasumiLeia|SpearMastery": {
+  "gap": 0.007,
+  "se": 0.083,
+  "n": 180,
+  "used": 0.0
+ },
+ "HasumiLeia|StarSplash": {
+  "gap": 0.0,
+  "se": 0.101,
+  "n": 180,
+  "used": 0.0
+ },
+ "HasumiLeia|StarburstStream": {
+  "gap": 0.025,
+  "se": 0.016,
+  "n": 180,
+  "used": 0.018
+ },
+ "HasumiLeia|StardustMirage": {
+  "gap": 0.03,
+  "se": 0.1,
+  "n": 180,
+  "used": 0.002
+ },
+ "HasumiLeia|StrongSake": {
+  "gap": -0.048,
+  "se": 0.094,
+  "n": 180,
+  "used": -0.01
+ },
+ "HasumiLeia|Suicide": {
+  "gap": -0.01,
+  "se": 0.052,
+  "n": 180,
+  "used": -0.0
+ },
+ "HasumiLeia|SweepingEdge": {
+  "gap": 0.116,
+  "se": 0.106,
+  "n": 180,
+  "used": 0.064
+ },
+ "HasumiLeia|TheCenterOfTheWorldIs": {
+  "gap": 0.357,
+  "se": 0.117,
+  "n": 180,
+  "used": 0.323
+ },
+ "HasumiLeia|TourLive": {
+  "gap": -0.007,
+  "se": 0.006,
+  "n": 180,
+  "used": -0.004
+ },
+ "HasumiLeia|TreeBranch": {
+  "gap": 0.175,
+  "se": 0.097,
+  "n": 180,
+  "used": 0.134
+ },
+ "HasumiLeia|UnlimitedSpearWork": {
+  "gap": 0.097,
+  "se": 0.199,
+  "n": 180,
+  "used": 0.019
+ },
+ "HasumiLeia|Wall": {
+  "gap": 0.048,
+  "se": 0.1,
+  "n": 180,
+  "used": 0.009
+ },
+ "HasumiLeia|WardenCommand": {
+  "gap": 0.317,
+  "se": 0.153,
+  "n": 180,
+  "used": 0.257
+ },
+ "HasumiLeia|WitchLanguageMastery": {
+  "gap": -0.034,
+  "se": 0.116,
+  "n": 180,
+  "used": -0.003
+ },
+ "HasumiLeia|WorldVanquisher": {
+  "gap": 0.256,
+  "se": 0.106,
+  "n": 180,
+  "used": 0.218
+ },
+ "HasumiLeia|YukiBackflip": {
+  "gap": 0.114,
+  "se": 0.047,
+  "n": 180,
+  "used": 0.097
+>>>>>>> e2c95ec8 (Leia: finalize gameplay and localization updates)
  }
 }

@@ -38,7 +38,7 @@ internal static class GenCards
         ["NanokaPuzzleQuestTokenBase"] = (1, false, "Hand"),
         ["NovelCreation"] = (1, false, "Hand"),
         ["Pride"] = (1, false, "Discard"),
-        ["Projection"] = (1, false, "Hand"),
+        ["Projection"] = (1, false, "Draw"),
         ["RestrictionRelease"] = (1, false, "Hand"),
         ["SSArrow"] = (2, false, "Hand"),
         ["Sewing"] = (1, false, "Hand"),

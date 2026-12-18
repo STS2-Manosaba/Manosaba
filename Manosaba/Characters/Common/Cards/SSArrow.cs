@@ -41,7 +41,7 @@ namespace Manosaba.Characters.Common.Cards
         {
             if (card.Owner != Owner)
                 return;
-            await TryCraftSpear();
+            await TryCraftSpear(choiceContext);
         }
 
         // Parts can reach the hand without being "drawn" (e.g. Smart Spear moves them via
@@ -52,10 +52,10 @@ namespace Manosaba.Characters.Common.Cards
                 || card is not (SSArrow or SSBroom or SSRibbon or SSRapier)
                 || card.Pile?.Type != PileType.Hand)
                 return;
-            await TryCraftSpear();
+            await TryCraftSpear(new ThrowingPlayerChoiceContext());
         }
 
-        private async Task TryCraftSpear()
+        private async Task TryCraftSpear(PlayerChoiceContext choiceContext)
         {
             if (Owner?.Creature?.CombatState is not { } combatState)
             {
@@ -74,11 +74,18 @@ namespace Manosaba.Characters.Common.Cards
             if (requiresRapier && (token4 = PileType.Hand.GetPile(Owner).Cards.FirstOrDefault(c => c is SSRapier)) == null)
                 return;
             await CardPileCmd.RemoveFromCombat(token1);
+            await GameOfSurvivalPower.TriggerForExhaust(choiceContext, Owner, token1);
             await CardPileCmd.RemoveFromCombat(token2);
+            await GameOfSurvivalPower.TriggerForExhaust(choiceContext, Owner, token2);
             await CardPileCmd.RemoveFromCombat(token3);
+            await GameOfSurvivalPower.TriggerForExhaust(choiceContext, Owner, token3);
             if (token4 is not null)
+            {
                 await CardPileCmd.RemoveFromCombat(token4);
+                await GameOfSurvivalPower.TriggerForExhaust(choiceContext, Owner, token4);
+            }
             CardModel craftedSpear = SimpleSpear.Create(Owner, combatState);
+            Owner.Creature.GetPower<PortableFletchingStationPower>()?.UpgradeSpear(craftedSpear);
             CardPileAddResult result = await CardPileCmd.AddGeneratedCardToCombat(craftedSpear, PileType.Hand, Owner);
             CardCmd.PreviewCardPileAdd(result, 1.2f, CardPreviewStyle.HorizontalLayout);
             await CheckForAdditionalEffect();
@@ -115,6 +122,7 @@ namespace Manosaba.Characters.Common.Cards
 
                 await portableFletchingStation.TriggerFlash();
                 CardModel bonusSpear = SimpleSpear.Create(Owner, combatState);
+                portableFletchingStation.UpgradeSpear(bonusSpear);
                 await CardPileCmd.AddGeneratedCardToCombat(bonusSpear, PileType.Hand, Owner);
             }
         }

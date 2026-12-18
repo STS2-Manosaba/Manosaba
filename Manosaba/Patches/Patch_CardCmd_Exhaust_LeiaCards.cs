@@ -26,10 +26,13 @@ public static class Patch_CardCmd_Exhaust_LeiaCards
         CardModel card)
     {
         CardPileAddResult? result = await originalTask;
+        if (result is null || !result.Value.success || result.Value.oldPile?.Type == PileType.Exhaust)
+            return result;
+
         if (card.Owner is not { } owner || !PileType.Exhaust.GetPile(owner).Cards.Contains(card))
             return result;
 
-        if (BisqueDollHolicState.RecordExhaust(owner, card))
+        if (BisqueDollHolicState.RecordExhaust(owner))
         {
             BisqueDollHolic.RefreshProgress(owner);
             await BisqueDollHolic.TryGrantFinalForm(owner);
@@ -37,6 +40,8 @@ public static class Patch_CardCmd_Exhaust_LeiaCards
 
         if (owner.Creature.GetPower<TheIdolOfTheStagePower>() is { } idol)
             await idol.OnCardExhausted(choiceContext);
+
+        await GameOfSurvivalPower.TriggerForExhaust(choiceContext, owner, card);
 
         return result;
     }

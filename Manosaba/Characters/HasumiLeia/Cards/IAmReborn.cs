@@ -1,13 +1,13 @@
 using BaseLib.Utils;
 using manosaba.Characters.HasumiLeia;
 using Manosaba.Config;
-using Manosaba.Characters.HasumiLeia.Powers;
+using Manosaba.Characters.Common.Overrides;
 using Manosaba.Extensions;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Models;
 
 namespace Manosaba.Characters.HasumiLeia.Cards;
 
@@ -26,9 +26,6 @@ public sealed class IAmReborn : PathCustomCardModel
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
-        HoverTipFactory.FromPower<IAmRebornPower>(),
-        HoverTipFactory.FromPower<DoubleDamagePower>(),
-        HoverTipFactory.FromPower<DrawCardsNextTurnPower>(),
     ];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
@@ -63,9 +60,37 @@ public sealed class IAmReborn : PathCustomCardModel
             }
         }
 
-        await CardCmd.Discard(choiceContext, PileType.Hand.GetPile(Owner).Cards);
-        await CommonActions.Apply<IAmRebornPower>(choiceContext, ownerCreature, this, 1m, silent: true);
-        await CommonActions.Apply<DrawCardsNextTurnPower>(choiceContext, ownerCreature, this, 5m, silent: true);
+        List<CardModel> hand = PileType.Hand.GetPile(Owner).Cards
+            .Where(card => card != this)
+            .ToList();
+        int exhausted = 0;
+        foreach (CardModel card in hand)
+        {
+            await CardCmd.Exhaust(choiceContext, card);
+            if (PileType.Exhaust.GetPile(Owner).Cards.Contains(card))
+                exhausted++;
+        }
+
+        if (exhausted == 0 || Owner.Creature.CombatState is not { } combatState)
+            return;
+
+        CardModel[] options = Owner.Character!.CardPool
+            .GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint)
+            .Where(card => card.Rarity is CardRarity.Common or CardRarity.Uncommon
+                && card.CanBeGeneratedInCombat
+                && card.CanBeGeneratedByModifiers
+                && card.CanonicalKeywords.Contains(ManosabaKeywords.SwordTechnique))
+            .OrderBy(card => card.Id.Entry, StringComparer.Ordinal)
+            .ToArray();
+
+        for (int i = 0; i < exhausted && options.Length > 0; i++)
+        {
+            CardModel generated = combatState.CreateCard(Owner.RunState.Rng.CombatCardGeneration.NextItem(options)!, Owner);
+            if (IsUpgraded)
+                CardCmd.Upgrade(generated);
+            generated.EnergyCost.SetThisTurnOrUntilPlayed(0);
+            await CardPileCmd.AddGeneratedCardToCombat(generated, PileType.Hand, Owner);
+        }
     }
 
     protected override void OnUpgrade()

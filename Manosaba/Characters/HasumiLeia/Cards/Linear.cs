@@ -56,7 +56,12 @@ public sealed class Linear : PathCustomCardModel
 
         CardModel? canonical = Owner.RunState.Rng.CombatCardGeneration.NextItem(options);
         if (canonical != null)
-            await CardPileCmd.AddGeneratedCardToCombat(combatState.CreateCard(canonical, Owner), PileType.Hand, Owner);
+        {
+            CardModel generated = combatState.CreateCard(canonical, Owner);
+            if (!generated.EnergyCost.CostsX)
+                generated.EnergyCost.SetThisTurnOrUntilPlayed(Math.Max(0, generated.EnergyCost.GetResolved() - 1));
+            await CardPileCmd.AddGeneratedCardToCombat(generated, PileType.Hand, Owner);
+        }
     }
 
     protected override void OnUpgrade()

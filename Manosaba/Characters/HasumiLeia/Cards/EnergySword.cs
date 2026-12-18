@@ -1,16 +1,10 @@
-using System;
-using System.Collections.Generic;
 using BaseLib.Utils;
 using manosaba.Characters.HasumiLeia;
-using Manosaba.Combat;
 using Manosaba.Characters.Common.Overrides;
 using Manosaba.Extensions;
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -26,77 +20,10 @@ public sealed class EnergySword : PathCustomCardModel
     private const TargetType targetType = TargetType.AnyEnemy;
     private const bool shouldShowInCardLibrary = true;
 
-    private sealed class EnergySwordCalculatedDamageVar : CalculatedDamageVar
-    {
-        public EnergySwordCalculatedDamageVar()
-            : base(ValueProp.Move)
-        {
-            WithMultiplier(static (card, _) => EnergySwordHistory.GetPowerCardsPlayed(card));
-        }
-
-        public override void UpdateCardPreview(CardModel card, CardPreviewMode previewMode, Creature? target, bool runGlobalHooks)
-        {
-            EnchantmentModel? enchantment = card.Enchantment;
-            if (enchantment != null)
-            {
-                decimal baseValue = GetBaseVar().BaseValue;
-                baseValue += enchantment.EnchantDamageAdditive(baseValue, Props);
-                baseValue *= enchantment.EnchantDamageMultiplicative(baseValue, Props);
-                baseValue = Math.Max(baseValue, 0m);
-                if (card.IsEnchantmentPreview)
-                {
-                    PreviewValue = baseValue;
-                }
-                else
-                {
-                    EnchantedValue = baseValue;
-                }
-            }
-
-            decimal damage = GetBaseVar().BaseValue + GetExtraVar().BaseValue * EnergySwordHistory.GetPowerCardsPlayed(card);
-            if (runGlobalHooks)
-            {
-                ICombatState? combatState = card.CombatState;
-                if (combatState == null || card.Owner == null)
-                {
-                    PreviewValue = Math.Max(damage, 0m);
-                }
-                else
-                {
-                    PreviewValue = Hook.ModifyDamage(
-                        card.Owner.RunState,
-                        combatState,
-                        target,
-                        IsFromOsty ? card.Owner.Osty : card.Owner.Creature,
-                        damage,
-                        Props,
-                        card,
-                        null,
-                        ModifyDamageHookType.All,
-                        previewMode,
-                        out IEnumerable<AbstractModel> _);
-                }
-            }
-            else if (!card.IsEnchantmentPreview)
-            {
-                if (enchantment != null)
-                {
-                    damage += enchantment.EnchantDamageAdditive(damage, Props);
-                    damage *= enchantment.EnchantDamageMultiplicative(damage, Props);
-                }
-
-                PreviewValue = damage;
-            }
-
-            PreviewValue = Math.Max(PreviewValue, 0m);
-        }
-    }
-
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CalculationBaseVar(6m),
+        new DamageVar(6m, ValueProp.Move),
         new ExtraDamageVar(2m),
-        new EnergySwordCalculatedDamageVar(),
     ];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [ManosabaKeywords.SwordTechnique];
@@ -113,12 +40,19 @@ public sealed class EnergySword : PathCustomCardModel
             return;
         }
 
-        decimal damage = DynamicVars.CalculationBase.BaseValue +
-            DynamicVars.ExtraDamage.BaseValue * EnergySwordHistory.GetPowerCardsPlayed(this);
-        await DamageCmd.Attack(damage)
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
             .Targeting(target)
             .Execute(choiceContext);
+
+        int powerCardsPlayed = Manosaba.Combat.EnergySwordHistory.GetPowerCardsPlayed(this);
+        for (int i = 0; i < powerCardsPlayed; i++)
+        {
+            await DamageCmd.Attack(DynamicVars.ExtraDamage.BaseValue)
+                .FromCard(this, cardPlay)
+                .Targeting(target)
+                .Execute(choiceContext);
+        }
     }
 
     protected override void OnUpgrade()

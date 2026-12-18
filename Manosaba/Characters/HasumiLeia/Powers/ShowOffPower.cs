@@ -59,6 +59,16 @@ public class ShowOffPower : PathCustomPowerModel
         return new Data();
     }
 
+    public override Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        if (cardSource?.IsUpgraded == true)
+        {
+            DynamicVars.Strength.BaseValue = 2m;
+        }
+
+        return Task.CompletedTask;
+    }
+
 
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
     {

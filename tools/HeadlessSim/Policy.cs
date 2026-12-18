@@ -861,7 +861,7 @@ sealed class Policy
                 int cost = Math.Max(0, k.EnergyCost.GetResolved());
                 if (cost > energy) break;
                 energy -= cost;
-                dmg += (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k);
+                dmg += AttackDamage(k) * Hits(k);
             }
             int targets = allies.Count(a => a != m);
             if (targets > 0) total += dmg * per / targets;
@@ -1089,7 +1089,9 @@ sealed class Policy
         target = null;
         var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
         int hits = Hits(c);
-        double dmg = (Var(c, "Damage") + Var(c, "CalculatedDamage") + Var(c, "ExtraDamage")) * hits;
+        double dmg = c.GetType().Name == "EnergySword"
+            ? Var(c, "Damage") + EnergySwordPowerHits(c) * Var(c, "ExtraDamage")
+            : AttackDamage(c, includeExtra: true) * hits;
         double block = Var(c, "Block") + Var(c, "CalculatedBlock");
         double v = this["w_quality"] * CardValues.Quality(c) + Features(c, enemies.Count);
         if (this["self_damage"] > 0 && IsSelfDamage(c) && dmg > 0) { v -= this["self_damage"] * this["w_block"] * dmg / 10.0; dmg = 0; }
@@ -1141,7 +1143,15 @@ sealed class Policy
             double useful = Math.Min(block, unmetIncoming);
             v += this["w_block"] * useful / 10.0 + this["w_block_excess"] * (block - useful) / 10.0;
         }
-        if (c.Type == CardType.Power) v += this["w_power"] * Math.Max(0, 1 - this["power_decay"] * (turn - 1));
+        if (SwordCards.Contains(c.GetType().Name) && player.PlayerCombatState is { } swordState)
+            v += SwordCycleValue(player, RemainingTurns(player, swordState, enemies), c.EnergyCost.GetResolved());
+        if (ModeledEffect(c.GetType().Name) && player.PlayerCombatState is { } engineState)
+        {
+            v += EngineValue(c, player, engineState, RemainingTurns(player, engineState, enemies), enemies, out var dash);
+            v += dash.Score(engineState.Energy);
+            if (c.GetType().Name == "TheIdolOfTheStage") v += this["w_energy"] * (c.IsUpgraded ? 3 : 2);
+        }
+        else if (c.Type == CardType.Power) v += this["w_power"] * Math.Max(0, 1 - this["power_decay"] * (turn - 1));
         // 安安 書頁（book_rule）：猶格索托斯 全體暈眩 ≈ 擋下本回合全部來襲；克蘇魯 每回合受傷上限 15 ≈ 擋下超過 15 的部分（並每回合 +1 力量）
         if (this["book_rule"] > 0)
         {
@@ -1331,6 +1341,9 @@ sealed class Policy
     /// <summary>卡牌其他變數（抽牌、能量、施加能力…）換算的價值；權重由 bench 調參學習。</summary>
     double Features(CardModel c, int enemyCount)
     {
+        // These variables describe triggers, not immediate stats or draw.
+        if (c.GetType().Name is "SmoothMove" or "StrongSake" or "GameOfSurvival" or "BisqueDollHolic") return 0;
+        if (c.GetType().Name == "NanokaExtremeDash") return DrawWeight * Var(c, "Cards");
         double v = 0;
         // calc_fix: tarot amounts that exist only through a deck condition / combat state (no var of their own)
         if (CalcFix && IsTarot(c))
@@ -1408,7 +1421,7 @@ sealed class Policy
     /// <summary>產生衍生卡的牌（w_gen）：提示中引用的卡的品質平均 × 張數（X 費 = 能量）。</summary>
     double GenValue(CardModel c, Player player)
     {
-        if (this["w_gen"] <= 0 || c.GetType().Name == "BookOfGreatOldOnes") return 0;
+        if (this["w_gen"] <= 0 || c.GetType().Name == "BookOfGreatOldOnes" || ModeledEffect(c.GetType().Name)) return 0;
         try
         {
             var gens = c.HoverTips.OfType<MegaCrit.Sts2.Core.HoverTips.CardHoverTip>().Select(t => t.Card)
@@ -1480,7 +1493,7 @@ sealed class Policy
         {
             double avgCost = Math.Max(0.5, all.Average(k => k.EnergyCost.CostsX ? 2 : Math.Max(0, k.EnergyCost.GetResolved())));
             double played = Math.Min(5, pcs.MaxEnergy / avgCost);
-            perTurn = Math.Max(6, played * all.Where(k => k.Type == CardType.Attack).Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k)) / all.Count);
+            perTurn = Math.Max(6, played * all.Where(k => k.Type == CardType.Attack).Sum(k => AttackDamage(k) * Hits(k)) / all.Count);
         }
         return perTurn;
     }
@@ -1779,14 +1792,521 @@ sealed class Policy
     public static int MajokaOf(Player player) =>
         player.Creature.Powers.FirstOrDefault(p => p.GetType().Name == "MajokaPower")?.Amount ?? 0;
 
+    // Energy Sword deals its base hit and its Power-card scaling as separate hits.
+    // Use the same combat-scoped history used by the card implementation.
+    static double AttackDamage(CardModel c, bool includeExtra = false)
+    {
+        if (c.GetType().Name == "EnergySword")
+            return Var(c, "Damage") + (includeExtra ? Var(c, "ExtraDamage") : 0);
+        return Var(c, "Damage") + Var(c, "CalculatedDamage") + (includeExtra ? Var(c, "ExtraDamage") : 0);
+    }
+
+    static int EnergySwordPowerHits(CardModel c)
+    {
+        // HeadlessSim deliberately does not reference the gameplay assembly at
+        // compile time. Resolve the same combat-scoped history API after the
+        // Manosaba assembly has been loaded.
+        try
+        {
+            Type? history = Type.GetType("Manosaba.Combat.EnergySwordHistory, Manosaba");
+            return history?.GetMethod("GetPowerCardsPlayed")?.Invoke(null, [c]) as int? ?? 0;
+        }
+        catch
+        {
+            return 0;
+        }
+    }
+
+    static double OwnerStrength(CardModel c) =>
+        c.Owner?.Creature.Powers.FirstOrDefault(p => p.GetType().Name == "StrengthPower")?.Amount ?? 0;
+
+    static bool ModeledEffect(string name) => name is "GameOfSurvival" or "BisqueDollHolic" or
+        "TheIdolOfTheStage" or "EgoSearch" or "ShowThem" or "NanokaExtremeDash" or
+        "SmoothMove" or "StrongSake" or "ShowYouTheUnseen" or "ExtremeDash" or "FastForge"
+        or "DefensiveStance" or "Clusterphobia" or "SpearMastery" or "PortableFletchingStation"
+        or "GateOfBabylon" or "GuardBreak" or "IAmReborn" or "Linear" or "StardustMirage"
+        or "ForgeSpear" or "Projection" or "AdvancedProjection" or "UnlimitedSpearWork" or "SmartSpear"
+        or "TreeBranch" or "RapierTrick" or "LookUfo" or "TourLive";
+
+    // A cantrip with energy available gets the same follow-up credit as
+    // an explicit Cards variable. The learned base draw weight can be negative.
+    double DrawFollowUp(PlayerCombatState pcs, double count, int left)
+    {
+        if (count <= 0 || this["w_draw_energy"] <= 0) return 0;
+        var pile = pcs.DrawPile.Cards.Count > 0 ? pcs.DrawPile.Cards : pcs.DiscardPile.Cards;
+        double zero = pile.Count == 0 ? 0 : pile.Count(k => !k.EnergyCost.CostsX && k.EnergyCost.GetResolved() == 0
+            && k.Type is not (CardType.Status or CardType.Curse)) / (double)pile.Count;
+        return this["w_draw_energy"] * Math.Min(count, Math.Max(0, left) + count * zero);
+    }
+
+    double SwordCycleValue(Player player, double turns, int cost)
+    {
+        int Stacks(string name) => player.Creature.Powers.FirstOrDefault(p => p.GetType().Name == name)?.Amount ?? 0;
+        var pcs = player.PlayerCombatState!;
+        int count = Stacks("SmoothMovePower");
+        return DrawWeight * count + DrawFollowUp(pcs, count, pcs.Energy - cost)
+            + this["w_energy"] * Math.Clamp(turns - 1, 0, 1) * Stacks("StrongSakePower");
+    }
+
+    // Each generated Dash is shuffled into the draw pile. Only expected draws
+    // contribute. Two Nanoka Dashes both reaching play add one scaling increment.
+    readonly record struct DashPlan(double DrawSlots, int Pile, double Value, double Increment)
+    {
+        public double Score(int x)
+        {
+            if (x <= 0 || DrawSlots <= 0) return 0;
+            double total = Pile + x;
+            double seen = Math.Min(total, DrawSlots);
+            double singles = x * seen / total;
+            double pairs = x < 2 ? 0 : x * (x - 1.0) / 2 * seen * Math.Max(0, seen - 1) / (total * (total - 1));
+            return singles * Value + pairs * Increment;
+        }
+    }
+
+    // Estimates are marginal play value, never immediate attack damage, block
+    // or spendable energy. The planner already accounts for the cost of a play.
+    readonly record struct ExhaustForecast(double Now, double Later, double CraftNow, double CraftLater)
+    {
+        public double ForSurvival(int parts) => Now + Later + parts * (CraftNow + CraftLater);
+    }
+
+    static int SpearPartIndex(CardModel c) => c.GetType().Name switch
+    {
+        "SSArrow" => 0, "SSBroom" => 1, "SSRibbon" => 2, "SSRapier" => 3, _ => -1
+    };
+
+    static double Combinations(int n, int k)
+    {
+        if (k < 0 || k > n) return 0;
+        k = Math.Min(k, n - k);
+        double result = 1;
+        for (int i = 1; i <= k; i++) result *= (n - k + i) / (double)i;
+        return result;
+    }
+
+    // Expected complete sets in a hand-sized draw without replacement.
+    // Smart Spear retrieves missing types after each drawn component.
+    static double CraftWindow(int[] available, int[] held, int other, int draw, int smart)
+    {
+        int n = available.Sum() + other;
+        draw = Math.Min(Math.Clamp(draw, 0, 10), n);
+        if (draw == 0) return 0;
+        double denominator = Combinations(n, draw), result = 0;
+        int types = available.Length;
+        var drawn = new int[types];
+        void Visit(int index, int left, double ways)
+        {
+            if (index == types)
+            {
+                if (left > other) return;
+                int partDraws = drawn.Sum();
+                if (partDraws == 0) return;
+                int[] inHand = held.Zip(drawn, (a, b) => a + b).ToArray();
+                int[] remaining = available.Zip(drawn, (a, b) => a - b).ToArray();
+                int retrieves = Math.Min(smart * partDraws, remaining.Sum());
+                while (retrieves-- > 0)
+                {
+                    int best = Enumerable.Range(0, types).Where(i => remaining[i] > 0)
+                        .OrderBy(i => inHand[i]).First();
+                    inHand[best]++;
+                    remaining[best]--;
+                }
+                result += ways * Combinations(other, left) / denominator * inHand.Min();
+                return;
+            }
+            for (int i = 0; i <= Math.Min(available[index], left); i++)
+            {
+                drawn[index] = i;
+                Visit(index + 1, left - i, ways * Combinations(available[index], i));
+            }
+        }
+        Visit(0, draw, 1);
+        return result;
+    }
+
+    ExhaustForecast ForecastExhausts(CardModel candidate, Player player, PlayerCombatState pcs,
+        List<CardModel> cards, double future, double cost, int extraBisque = 0)
+    {
+        double energyLeft = Math.Max(0, pcs.Energy - cost);
+        bool Ready(CardModel k) => pcs.Hand.Cards.Contains(k) && !k.EnergyCost.CostsX
+            && k.EnergyCost.GetResolved() <= energyLeft && k.CanPlay(out _, out _);
+        double reach = Math.Min(1, 5 * future / Math.Max(1, cards.Count));
+        double directNow = 0, directLater = 0;
+        foreach (var k in cards)
+        {
+            bool exhaust = k.Keywords.Contains(CardKeyword.Exhaust);
+            bool ethereal = k.Keywords.Contains(CardKeyword.Ethereal);
+            if (!exhaust && !ethereal) continue;
+            // A card with both keywords can exhaust only once.
+            double now = Ready(k) ? (exhaust ? 1 : 0.5) :
+                ethereal && pcs.Hand.Cards.Contains(k) ? 1 : 0;
+            directNow += now;
+            directLater += (1 - now) * reach * (exhaust ? 1 : 0.5);
+        }
+        double ordinaryNow = directNow, ordinaryLater = directLater;
+        // These effects exhaust selected cards or the whole hand. Reserve
+        // only cards not already counted as exhausting through their keyword.
+        int handNonParts = pcs.Hand.Cards.Count(k => k != candidate && SpearPartIndex(k) < 0);
+        double roomNow = Math.Max(0, handNonParts - directNow);
+        double roomLater = Math.Max(0, cards.Count(k => SpearPartIndex(k) < 0) - directNow - directLater - roomNow);
+        double rapierNow = cards.Count(k => k.GetType().Name == "RapierTrick" && Ready(k));
+        bool twoSwords = player.Creature.Powers.Any(p => p.Amount > 0 && p.GetType().Name is "SecondSwordPower" or "TreeBranchSecondSwordPower");
+        bool canAcquireSwords = twoSwords || cards.Any(k => k.GetType().Name is "CeremonialSword" or "TreeBranch")
+            || player.Relics.Any(r => r.GetType().Name == "Rapier");
+        double burstNow = twoSwords ? cards.Count(k => k.GetType().Name == "StarburstStream" && Ready(k)) : 0;
+        double chosenNow = Math.Min(roomNow, rapierNow + burstNow * Math.Max(0, handNonParts - 1));
+        int bisque = player.Creature.Powers.FirstOrDefault(p => p.GetType().Name == "BisqueDollHolicPower")?.Amount ?? 0;
+        double chosenLater = Math.Min(roomLater,
+            cards.Count(k => k.GetType().Name == "RapierTrick") * reach +
+            (canAcquireSwords ? cards.Count(k => k.GetType().Name == "StarburstStream") * reach * 3 : 0) +
+            (bisque + extraBisque) * future);
+        ordinaryNow += chosenNow;
+        ordinaryLater += chosenLater;
+
+        int types = player.Character.GetType().Name == "HasumiLeia" ? 3 : 4;
+        int[] Counts(IEnumerable<CardModel> source)
+        {
+            int[] counts = new int[types];
+            foreach (var k in source)
+            {
+                int index = SpearPartIndex(k);
+                if (index >= 0 && index < types) counts[index]++;
+            }
+            return counts;
+        }
+        var hand = pcs.Hand.Cards.Where(k => k != candidate).ToList();
+        var drawPile = pcs.DrawPile.Cards.Where(k => k != candidate).ToList();
+        int[] held = Counts(hand), drawParts = Counts(drawPile);
+        int smart = player.Creature.Powers.FirstOrDefault(p => p.GetType().Name == "SmartSpearPower")?.Amount ?? 0;
+        // Count only affordable draw effects that can occur after setup.
+        double spare = energyLeft;
+        int extraDraw = 0;
+        foreach (var k in hand.Where(k => Ready(k) && k.Type == CardType.Skill && !k.EnergyCost.CostsX)
+            .OrderBy(k => k.EnergyCost.GetResolved()))
+        {
+            if (GenCards.Table.ContainsKey(k.GetType().Name)) continue;
+            int count = (int)Math.Max(0, Var(k, "Cards"));
+            int price = Math.Max(0, k.EnergyCost.GetResolved());
+            if (count == 0 || price > spare) continue;
+            extraDraw += count;
+            spare -= price;
+        }
+        int smooth = player.Creature.Powers.FirstOrDefault(p => p.GetType().Name == "SmoothMovePower")?.Amount ?? 0;
+        if (smooth > 0) extraDraw += Math.Min(2, hand.Count(k => SwordCards.Contains(k.GetType().Name) && Ready(k))) * smooth;
+        double craftNow = CraftWindow(drawParts, held, drawPile.Count - drawParts.Sum(), Math.Min(3, extraDraw), smart);
+
+        // Forge shuffles parts into the draw pile. Estimate use from accessible
+        // copies and energy, then average adjacent whole-batch scenarios.
+        double forges = 0;
+        bool forgeReady = false;
+        foreach (var k in cards)
+        {
+            string name = k.GetType().Name;
+            if (name is not ("ForgeSpear" or "Projection" or "AdvancedProjection" or "UnlimitedSpearWork")) continue;
+            double required = k.EnergyCost.CostsX ? 1 : Math.Max(0, k.EnergyCost.GetResolved());
+            if (name is "Projection" or "AdvancedProjection" or "UnlimitedSpearWork") required += 1;
+            if (required > pcs.MaxEnergy) continue;
+            double access = Math.Min(1, (Ready(k) ? 1 : 0) + reach);
+            forgeReady |= Ready(k);
+            double repeat = name == "ForgeSpear" && !k.Keywords.Contains(CardKeyword.Exhaust)
+                ? Math.Max(1, 5 * future / Math.Max(1, cards.Count)) : 1;
+            forges += access * repeat * 0.75;
+        }
+        int unlimited = player.Creature.Powers.FirstOrDefault(p => p.GetType().Name == "UnlimitedSpearWorkPower")?.Amount ?? 0;
+        forges += unlimited * future * 0.75;
+        forges = Math.Clamp(forges, 0, 8);
+        var allParts = Counts(cards);
+        double baseWindow = CraftWindow(allParts, new int[types], Math.Max(0, cards.Count - allParts.Sum()), 5, smart);
+        double CraftLater(int batches)
+        {
+            int[] supply = allParts.Select(x => x + batches).ToArray();
+            int total = cards.Count + types * batches;
+            double perWindow = CraftWindow(supply, new int[types], Math.Max(0, total - supply.Sum()), 5, smart);
+            // Parts cannot be drawn before a Forge is played. A Forge
+            // drawn later contributes only to the remaining draw windows.
+            double afterForge = Math.Max(0, future - (forgeReady ? 0.5 : 1));
+            double expected = baseWindow * future + (perWindow - baseWindow) * afterForge;
+            return Math.Min(Math.Max(0, supply.Min() - craftNow), Math.Max(0, expected));
+        }
+        int low = (int)Math.Floor(forges);
+        double craftLater = CraftLater(low) * (1 - (forges - low)) + CraftLater(low + 1) * (forges - low);
+        // Removing parts for a craft triggers Game of Survival directly.
+        // Only the subsequently played Simple Spear reaches the Exhaust pile.
+        double spearNow = craftNow * 0.8;
+        double spearLater = craftLater * 0.8;
+        return new ExhaustForecast(ordinaryNow + spearNow, ordinaryLater + spearLater, craftNow, craftLater);
+    }
+
+
+    double EngineValue(CardModel c, Player player, PlayerCombatState pcs, double turns, IEnumerable<Creature> enemies, out DashPlan dash)
+    {
+        dash = default;
+        string name = c.GetType().Name;
+        // Bound uncertain future value to four turns, using the same five-card
+        // draw estimate as the permanent-stat heuristic.
+        double future = Math.Clamp(turns - 1, 0, 4);
+        int Power(string key) => player.Creature.Powers.FirstOrDefault(p => p.GetType().Name == key)?.Amount ?? 0;
+        double damage = this["w_damage"] / 10, energy = this["w_energy"];
+        double slots = 5 * future;
+        double draw = Math.Max(0, DrawWeight + DrawFollowUp(pcs, 1, pcs.MaxEnergy));
+        var pile = pcs.DrawPile.Cards;
+        var cards = pcs.Hand.Cards.Concat(pile).Concat(pcs.DiscardPile.Cards).Where(k => k != c).ToList();
+        double n = Math.Max(1, cards.Count);
+        double cost = c.EnergyCost.CostsX ? pcs.Energy : Math.Max(0, c.EnergyCost.GetResolved());
+        bool Affordable(CardModel k) => pcs.Hand.Cards.Contains(k) && !k.EnergyCost.CostsX
+            && k.EnergyCost.GetResolved() <= pcs.Energy - cost;
+        // Short fights leave little time to earn back a setup turn.
+        double setup = energy * cost / (1 + future);
+
+        if (name == "EgoSearch")
+        {
+            // Features already values this play's Majoka. Copies enter discard,
+            // so value their next cycle only after the current draw pile runs out.
+            double cycle = Math.Clamp((slots - pile.Count) / (n + 3), 0, 1);
+            double copies = cards.Count(k => k.GetType().Name == name) + 3;
+            double room = Math.Max(0, 100 - MajokaOf(player) - Var(c, "MajokaPower"));
+            double next = this["w_majoka"] * Math.Min(room, 2 * cycle * Var(c, "MajokaPower"));
+            return DrawWeight + DrawFollowUp(pcs, 1, pcs.Energy) + next - draw * 2 * cycle * copies / (n + 3);
+        }
+
+        if (name == "FastForge")
+        {
+            int selectable = Math.Max(0, pcs.Hand.Cards.Count(k => k != c));
+            if (selectable < 3) return -setup;
+            double qualityLoss = pcs.Hand.Cards.Where(k => k != c).OrderBy(CardValues.Quality).Take(3)
+                .Sum(k => Math.Max(0, CardValues.Quality(k))) * this["w_quality"];
+            double spear = damage * 50;
+            return spear + draw * Var(c, "Cards") - qualityLoss - setup;
+        }
+
+        if (name == "EnergySword")
+        {
+            int powersPlayed = EnergySwordPowerHits(c);
+            double baseHit = Var(c, "Damage") + OwnerStrength(c);
+            double extraHit = Var(c, "ExtraDamage") + OwnerStrength(c);
+            return damage * (baseHit + extraHit * powersPlayed) + SwordCycleValue(player, future, (int)cost) - setup;
+        }
+
+        if (name == "DefensiveStance")
+        {
+            int techniques = cards.Count(k => SwordCards.Contains(k.GetType().Name) && k.Type == CardType.Attack && Affordable(k));
+            double threatened = player.Creature.CombatState is { } stanceCombat
+                ? IncomingDamage(player, stanceCombat)
+                : enemies.Sum(e => ThreatOf(e, player));
+            int activeStacks = Power("DefensiveStancePower") + 1;
+            return this["w_block"] * threatened * (1 - Math.Pow(0.8, techniques * activeStacks)) / 10.0 - setup;
+        }
+
+        if (name == "Clusterphobia")
+        {
+            int unplayable = pcs.Hand.Cards.Count(k => k != c && k.Keywords.Contains(CardKeyword.Unplayable));
+            int stacks = Math.Max(1, (int)Var(c, "ClusterphobiaPower"));
+            double futureHits = cards.Where(k => k.Type == CardType.Attack).Sum(Hits) * Math.Max(1, future) / Math.Max(1, cards.Count);
+            return damage * unplayable * stacks * futureHits - setup;
+        }
+
+        if (name == "SpearMastery")
+        {
+            double forgePlays = cards.Count(k => k.GetType().Name == "ForgeSpear" && Affordable(k));
+            double futureShare = Math.Clamp(future / Math.Max(1, cards.Count), 0, 1);
+            forgePlays += cards.Count(k => k.GetType().Name == "ForgeSpear") * futureShare;
+            forgePlays += cards.Count(k => k.GetType().Name is "Projection" or "AdvancedProjection") * futureShare;
+            forgePlays += Math.Max(0, future) * Power("UnlimitedSpearWorkPower");
+            return this["w_energy"] * forgePlays
+                + DrawWeight * Var(c, "SpearDraw") * forgePlays - setup;
+        }
+
+        if (name == "PortableFletchingStation")
+        {
+            var spearForecast = ForecastExhausts(c, player, pcs, cards, future, cost);
+            double expectedSpears = spearForecast.CraftNow + spearForecast.CraftLater;
+            double ordinaryUpgrade = expectedSpears * damage * 25;
+            double bonusGeneration = expectedSpears * 0.5 * damage * 75;
+            return ordinaryUpgrade + bonusGeneration - setup;
+        }
+
+        if (name is "ForgeSpear" or "Projection" or "AdvancedProjection" or "UnlimitedSpearWork" or "SmartSpear")
+        {
+            var spearForecast = ForecastExhausts(c, player, pcs, cards, future, cost);
+            double expectedCrafts = spearForecast.CraftNow + spearForecast.CraftLater;
+            if (name == "ForgeSpear")
+                expectedCrafts += Math.Clamp(future, 0, 1);
+            if (name is "Projection" or "AdvancedProjection")
+                expectedCrafts += Math.Clamp(future - 0.5, 0, 1);
+            if (name == "UnlimitedSpearWork")
+                expectedCrafts += Math.Max(0, future) * Math.Max(1, Power("UnlimitedSpearWorkPower"));
+            return damage * 75 * expectedCrafts + DrawWeight * spearForecast.CraftLater - setup;
+        }
+
+        if (name == "GateOfBabylon")
+        {
+            int spears = pcs.ExhaustPile.Cards.Count(k => k.GetType().Name == "SimpleSpear");
+            double spearDamage = pcs.ExhaustPile.Cards.Where(k => k.GetType().Name == "SimpleSpear")
+                .Sum(k => AttackDamage(k) + OwnerStrength(c) + (c.IsUpgraded && !k.IsUpgraded ? 25 : 0));
+            double freeForge = damage * 50 * Math.Clamp(future / 2, 0, 1);
+            return damage * spearDamage + freeForge - setup;
+        }
+
+        if (name == "GuardBreak")
+        {
+            double targetBlock = enemies.Where(e => e.IsAlive).Select(e => (double)e.Block).DefaultIfEmpty(0).Max();
+            return this["w_energy"] * (targetBlock > 0 ? 1 : 0)
+                + this["w_block"] * targetBlock / 10.0 - setup;
+        }
+
+        if (name == "IAmReborn")
+        {
+            int exhaustable = pcs.Hand.Cards.Count(k => k != c);
+            var swordRewards = cards.Where(k => SwordCards.Contains(k.GetType().Name)
+                && k.Rarity is CardRarity.Common or CardRarity.Uncommon).ToList();
+            double rewardDamage = swordRewards.Count == 0
+                ? damage * 6
+                : swordRewards.Average(k => AttackDamage(k) * Hits(k));
+            double exhaustedQuality = pcs.Hand.Cards.Where(k => k != c)
+                .Sum(k => Math.Max(0, CardValues.Quality(k))) * this["w_quality"] / Math.Max(1, pcs.Hand.Cards.Count);
+            return damage * exhaustable * rewardDamage * Math.Min(1, future + 1) * 0.75
+                - exhaustedQuality - setup;
+        }
+
+        if (name == "Linear")
+        {
+            double techniques = cards.Count(k => SwordCards.Contains(k.GetType().Name));
+            return damage * Var(c, "Damage") + this["w_quality"] * techniques / Math.Max(1, cards.Count) - setup;
+        }
+
+        if (name == "StardustMirage")
+        {
+            double density = pile.Count == 0 ? 0 : pile.Count(k => SwordCards.Contains(k.GetType().Name)) / (double)pile.Count;
+            double expectedTechniques = Math.Min(5, pile.Count) * density;
+            double perHit = Var(c, "Damage") + OwnerStrength(c);
+            return damage * perHit * 3 * expectedTechniques - setup;
+        }
+
+        if (name == "TreeBranch")
+        {
+            double techniques = cards.Count(k => SwordCards.Contains(k.GetType().Name));
+            return damage * techniques * 0.3 * Math.Max(1, future) - setup;
+        }
+
+        if (name == "RapierTrick")
+        {
+            double worst = pcs.Hand.Cards.Where(k => k != c).Select(CardValues.Quality).DefaultIfEmpty(0).Min();
+            return draw * Var(c, "Cards") - this["w_quality"] * Math.Min(0, worst) - setup;
+        }
+
+        if (name == "LookUfo")
+        {
+            double attacks = cards.Where(k => k.Type == CardType.Attack && Affordable(k))
+                .Sum(k => AttackDamage(k) * Hits(k));
+            return attacks * 0.5 - setup;
+        }
+
+        if (name == "TourLive")
+        {
+            return this["w_quality"] * Var(c, "Gold") / 10 + damage * Var(c, "StrengthPower") * Math.Max(1, future) - setup;
+        }
+
+        // A Leia Dash exhausts after its attack. Strength gained from it
+        // benefits subsequent attacks, including later generated Dashes.
+        double survival = Power("GameOfSurvivalPower");
+        double dashReadyHits = cards.Where(k => k.Type == CardType.Attack && Affordable(k)).Sum(Hits);
+        if (name == "ExtremeDash")
+            return DrawWeight + DrawFollowUp(pcs, 1, pcs.Energy) + damage * dashReadyHits;
+
+        if (name is "ShowThem" or "NanokaExtremeDash")
+        {
+            var guns = cards.Where(k => k.Type == CardType.Attack && IsGun(k)).ToList();
+            double Shot(CardModel k) => AttackDamage(k) * Hits(k);
+            double ready = guns.Where(k => pcs.Hand.Cards.Contains(k) && k.EnergyCost.GetResolved() <= pcs.Energy
+                && k.CanPlay(out _, out _)).Select(Shot).DefaultIfEmpty().Max();
+            double later = guns.Select(Shot).DefaultIfEmpty().Average() * Math.Min(1, guns.Count * slots / n);
+            double bonus = Power("NanokaExtremeDashScalingPower");
+            if (name == "NanokaExtremeDash")
+                return damage * Math.Max(ready, later * 0.5) * (Var(c, "BaseAccurate") + bonus) / 100;
+            double step = c.IsUpgraded ? 70 : 50;
+            double payoff = damage * later / 100;
+            dash = new(slots, pile.Count, (step + bonus) * payoff, step * payoff);
+            return 0;
+        }
+
+        if (name == "ShowYouTheUnseen")
+        {
+            double smooth = Power("SmoothMovePower"), sake = Power("StrongSakePower");
+            // The Dash replaces its draw slot, deals damage, then triggers both powers.
+            dash = new(slots, pile.Count, damage * (c.IsUpgraded ? 12 : 8) +
+                smooth * draw + sake * energy * Math.Clamp(future - 1, 0, 1)
+                + damage * survival * dashReadyHits / 2, damage * survival);
+            return 0;
+        }
+        if (name is "SmoothMove" or "StrongSake")
+        {
+            var swords = cards.Where(k => SwordCards.Contains(k.GetType().Name)).ToList();
+            double now = swords.Count(Affordable);
+            double generated = cards.Any(k => k.GetType().Name == "ShowYouTheUnseen")
+                ? Math.Min(2, pcs.MaxEnergy) * Math.Clamp(future - 1, 0, 1) : 0;
+            double perTurn = Math.Min(3, 5 * swords.Count / n);
+            // Complementary powers improve the chance of drawing and paying
+            // for another technique. Do not count unplayed powers as active.
+            if (name == "SmoothMove") perTurn += Math.Min(1, Power("StrongSakePower")) * swords.Count / n;
+            else perTurn += Math.Min(1, Power("SmoothMovePower")) * swords.Count / n;
+            if (name == "SmoothMove")
+                return draw * Var(c, "Cards") * (now + perTurn * future + generated) - setup;
+            // Strong Sake pays on the next turn, never during this set of plays.
+            double triggers = now * Math.Min(1, future) + perTurn * Math.Max(0, future - 1) +
+                generated * Math.Clamp(future - 2, 0, 1);
+            return energy * Var(c, "StrongSakePower") * triggers - setup;
+        }
+
+        var forecast = ForecastExhausts(c, player, pcs, cards, future, cost,
+            name == "BisqueDollHolic" ? (int)Var(c, "Stacks") : 0);
+        int parts = player.Character.GetType().Name == "HasumiLeia" ? 3 : 4;
+        double immediate = forecast.Now + parts * forecast.CraftNow;
+        double exhausts = forecast.ForSurvival(parts);
+        if (name == "GameOfSurvival")
+        {
+            var attacks = cards.Where(k => k.Type == CardType.Attack).ToList();
+            double laterHits = attacks.Sum(Hits) * slots / n;
+            double readyHits = attacks.Where(k => Affordable(k) && !k.Keywords.Contains(CardKeyword.Exhaust)).Sum(Hits);
+            // Exhaust triggers after the attack itself. Later triggers on
+            // average affect half the remaining hits.
+            double boostedHits = immediate * (readyHits * 0.5 + laterHits) + (exhausts - immediate) * laterHits / 2;
+            return damage * Var(c, "StrengthPower") * boostedHits - setup;
+        }
+        if (name == "TheIdolOfTheStage")
+        {
+            double block = c.IsUpgraded ? 7 : 5;
+            double idolExhausts = forecast.Now + forecast.Later;
+            double refunds = Math.Min(1, forecast.Now) + Math.Min(future, forecast.Later);
+            return this["w_block"] * block * idolExhausts / 10 + energy * refunds;
+        }
+        if (name != "BisqueDollHolic") return 0;
+        // Bisque replaces the least valuable available card with a zero-cost
+        // choice. Exhausting upgraded cards also upgrades their replacement.
+        double fodder = cards.Count(k => k.Type is CardType.Curse or CardType.Status) / n;
+        double reward = energy + draw * cards.Count(k => k.IsUpgraded) / n;
+        double loss = draw * (1 - fodder) + this["w_quality"] * Math.Max(0, PileQuality(pcs)) / 2;
+        double progress = pcs.ExhaustPile.Cards.Count;
+        var active = player.Creature.Powers.FirstOrDefault(p => p.GetType().Name == "BisqueDollHolicPower");
+        if (active != null) progress = (double)active.DynamicVars["Progress"].BaseValue;
+        bool granted = Power("TheIdolOfTheStagePower") > 0 || cards.Any(k => k.GetType().Name == "TheIdolOfTheStage");
+        // The seventh distinct Exhaust grants one Final Form. Discount
+        // projected progress and never credit an already granted copy.
+        double final = granted ? 0 : progress >= 7 ? 1 :
+            Math.Min(1, (exhausts + future) / (7 - progress));
+        double marginalExhausts = survival > 0 && future > 0
+            ? Math.Max(0, forecast.Later - ForecastExhausts(c, player, pcs, cards, future, cost).Later) : 0;
+        double bisqueStrength = damage * survival * marginalExhausts * forecast.Later / 2;
+        return future * (reward - loss) + bisqueStrength + final * this["w_power"] - setup;
+    }
+
     /// <summary>Leia 劍技牌（ManosabaKeywords.SwordTechnique）。</summary>
     static readonly HashSet<string> SwordCards = new() { "ExtremeDash", "FinalAttack", "GuardBreak", "Linear", "Lunge", "ParallelSting", "QuadruplePain",
-        "SmoothMove", "StarburstStream", "StardustMirage", "StarSplash", "StrikeHasumiLeia", "StrongSake", "SweepingEdge" };
+        "EnergySword", "StarburstStream", "StardustMirage", "StarSplash", "StrikeHasumiLeia", "SweepingEdge" };
 
     /// <summary>Cards that end the turn (DarkSight: discard hand, end turn, no attack damage this turn) are played last.</summary>
     static bool EndsTurn(CardModel c) => c.GetType().Name == "DarkSight";
 
-    sealed record Cand(CardModel Card, int Cost, bool X, double Single, double Aoe, double Block, double Other, Creature? Target, int Priority, int Vuln = 0, double Gain = 0);
+    sealed record Cand(CardModel Card, int Cost, bool X, double Single, double Aoe, double Block, double Other, Creature? Target, int Priority, int Vuln = 0, double Gain = 0, DashPlan Dash = default);
 
     /// <summary>
     /// 整回合規劃：列舉手牌在能量內的所有組合，模擬「傷害分配 → 擊殺 → 剩餘敵人意圖 − 格擋 = 承受傷害」，
@@ -1920,7 +2440,7 @@ sealed class Policy
         if (alive.Count == 0 || energy < 0) return false;
         double need = alive.Sum(e => e.CurrentHp + e.Block), dmg = 0;
         var hand = player.PlayerCombatState?.Hand.Cards.Where(k => k.Type == CardType.Attack && !k.EnergyCost.CostsX && k.CanPlay(out _, out _)).ToList() ?? new();
-        double D(CardModel k) => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k)
+        double D(CardModel k) => AttackDamage(k) * Hits(k)
                                  * (k.TargetType == TargetType.AllEnemies ? alive.Count : 1);
         foreach (var k in hand.OrderByDescending(k => D(k) / Math.Max(0.5, k.EnergyCost.GetResolved())))
         {
@@ -2055,7 +2575,7 @@ sealed class Policy
         double selfDebuff = player.Creature.Powers.Where(pw => pw.TypeForCurrentAmount == MegaCrit.Sts2.Core.Entities.Powers.PowerType.Debuff).Sum(pw => (double)Math.Max(0, pw.Amount));
         var cands = new List<Cand>();
         double handAtk = RelicRules.Enabled ? pcs.Hand.Cards.Where(k => k.Type == CardType.Attack)
-            .Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k)) : 0;
+            .Sum(k => AttackDamage(k) * Hits(k)) : 0;
         // 狀態牌擋住其他牌（例如 Enthralled：手上有它時其他牌都不能打）：其他非狀態牌全都不能打、但手上有非狀態牌時，打掉可打的狀態牌解鎖
         bool othersBlocked = this["unlock_status"] > 0
             && pcs.Hand.Cards.Any(k => k.Type is not (CardType.Status or CardType.Curse))
@@ -2143,7 +2663,17 @@ sealed class Policy
             // X 費攻擊（電刑：X 次傷害）：段數 = 可用能量（沒有 Repeat／CalculatedHits 時）
             if (x && this["x_hits"] > 0 && c.Type == CardType.Attack && Var(c, "Repeat") <= 0 && !c.DynamicVars.ContainsKey("CalculatedHits"))
                 hits = Math.Max(0, energy);
-            double dmg = (Var(c, "Damage") + Var(c, "CalculatedDamage") + Var(c, "ExtraDamage")) * hits;
+            double dmg = AttackDamage(c, includeExtra: true) * hits;
+            if (c.GetType().Name == "EnergySword")
+            {
+                // The game resolves these as independent attacks. Keep the
+                // combat-history count and per-hit values separate from the
+                // generic multi-hit calculation.
+                int powersPlayed = EnergySwordPowerHits(c);
+                double strength = OwnerStrength(c);
+                dmg = Var(c, "Damage") + strength
+                    + (Var(c, "ExtraDamage") + strength) * powersPlayed;
+            }
             // 斷頭台：打完目標生命 < 門檻% 即處死 → 對低血敵人等同多 門檻%×最大生命 的傷害
             if (this["guillotine_rule"] > 0 && Var(c, "BeheadedThreshold") is var bt && bt > 0 && enemies.Count > 0)
             {
@@ -2263,7 +2793,7 @@ sealed class Policy
             if (this["lovers_rule"] > 0 && c.GetType().Name == "TheLovers")
             {
                 double pct = (Var(c, "TheLoversPower") + (player.Deck.Cards.Any(k => k.GetType().Name == "TheDevil") ? Var(c, "DevilBonus") : 0)) / 100.0;
-                double perTurn = pcs.Hand.Cards.Where(k => k != c && k.Type == CardType.Attack).Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k));
+                double perTurn = pcs.Hand.Cards.Where(k => k != c && k.Type == CardType.Attack).Sum(k => AttackDamage(k) * Hits(k));
                 double turnsL = Math.Min(4, RemainingTurns(player, pcs, enemies));
                 double heal = Math.Min(player.Creature.MaxHp - player.Creature.CurrentHp + 10, pct * perTurn * turnsL);
                 other += this["lovers_rule"] * this["w_heal"] * heal;
@@ -2317,12 +2847,10 @@ sealed class Policy
             if (c.GetType().Name == "TheWorld") other += glow ? 100 : -5;
             other += CocoRules.PlayBonus(c, player, this["w_equip_set"]);
             // 小牌組：抽到的牌要有能量才能打。打出後還剩能量（或抽牌堆有 0 費牌）時，每張抽牌額外加分，上限為可用能量張數
-            if (this["w_draw_energy"] > 0 && (Var(c, "Cards") is var nd && nd > 0))
+            if (c.GetType().Name != "SmoothMove" && this["w_draw_energy"] > 0 && (Var(c, "Cards") is var nd && nd > 0))
             {
                 int left = energy - cost + (int)Var(c, "Energy");
-                var pile = pcs.DrawPile.Cards.Count > 0 ? pcs.DrawPile.Cards : pcs.DiscardPile.Cards;
-                double zero = pile.Count == 0 ? 0 : pile.Count(k => !k.EnergyCost.CostsX && k.EnergyCost.GetResolved() == 0 && k.Type is not (CardType.Status or CardType.Curse)) / (double)pile.Count;
-                other += this["w_draw_energy"] * Math.Min(nd, Math.Max(0, left) + nd * zero);
+                other += DrawFollowUp(pcs, nd, left);
             }
             if (this["w_self_debuff"] > 0 && DebuffTransfer.Contains(c.GetType().Name))
                 other += this["w_vuln"] * Math.Max(1, Var(c, "Multiplier")) * selfDebuff;
@@ -2359,7 +2887,7 @@ sealed class Policy
                 && !player.Creature.Powers.Any(pw => pw.GetType().Name == "IntangiblePower"))
                 block += this["intangible_block"] * Math.Max(0, IncomingDamage(player, combat) - player.Creature.Block);
             // 奈葉香 精準（AccuratePower）：下一次槍擊（GunBase 攻擊）傷害 ×(1+層數/100)，用後消耗（已有精準則不疊加估值）
-            if (this["accurate_rule"] > 0 && Var(c, "AccuratePower") is var acc && acc > 0
+            if (c.GetType().Name != "NanokaExtremeDash" && this["accurate_rule"] > 0 && Var(c, "AccuratePower") is var acc && acc > 0
                 && !player.Creature.Powers.Any(pw => pw.GetType().Name == "AccuratePower"))
             {
                 static bool Gun(CardModel k) => k.Type == CardType.Attack && IsGun(k);
@@ -2376,13 +2904,22 @@ sealed class Policy
                 block += this["kotodama_block"] * kc * (double)cb.BaseValue;
             if (grantsReflect)
                 other += this["w_damage"] * Math.Min(IncomingDamage(player, combat), player.Creature.Block + block) / 10.0;
-            if (CardEffects.Get(c) is { } fx)
+            DashPlan dashPlan = default;
+            bool modeled = ModeledEffect(c.GetType().Name);
+            if (modeled)
+            {
+                remTurns ??= RemainingTurns(player, pcs, enemies);
+                other += EngineValue(c, player, pcs, remTurns.Value, enemies, out dashPlan);
+                if (x && this["x_per_energy"] <= 0) other += dashPlan.Score(energy);
+            }
+            else if (CardEffects.Get(c) is { } fx)
             {
                 // 變數讀不到的效果改用實測平均
 
                 if (dmg <= 0 && fx.dmg > 0) { dmg = fx.dmg; if (fx.hits > 1.3) { aoeFx = true; dmg = fx.dmg / fx.hits; } }
                 if (block <= 0) block = fx.block;
-                if (Var(c, "Cards") <= 0) other += DrawWeight * fx.draw;
+                if (Var(c, "Cards") <= 0 && !(SwordCards.Contains(c.GetType().Name) && HasPw(player.Creature, "SmoothMovePower")))
+                    other += DrawWeight * fx.draw;
                 if (Var(c, "Energy") <= 0) other += this["w_energy"] * fx.energy;
                 if (Var(c, "HpLoss") <= 0) other += this["w_hploss"] * fx.hpLoss;
                 if (fx.dmg + fx.block + fx.draw + fx.energy < 0.5 && dmg <= 0 && block <= 0) other += DelayedBonus;
@@ -2418,7 +2955,7 @@ sealed class Policy
             // 給予技能按鈕的能力牌：之後每隔數回合可免費發動技能，前期打出價值高（後期回合少，隨回合遞減）
             if (this["use_skills"] > 0 && CharacterSkills.GrantsNewSkill(c, player))
                 other += this["w_skill_card"] * Math.Max(0.3, 1 - 0.1 * (turn - 1));
-            if (c.Type == CardType.Power)
+            if (!modeled && c.Type == CardType.Power)
             {
                 if (this["power_turns"] > 0)
                 {
@@ -2565,6 +3102,8 @@ sealed class Policy
                 other += this["w_float"] * 0.2 * Math.Max(thr, 8) * this["w_hp_taken"] * (fl - (floating ? 0 : 1));
             }
             int prio = Var(c, "Cards") > 0 || Var(c, "Energy") > 0 ? 0 : c.Type == CardType.Power ? 1 : dmg == 0 && block == 0 ? 2 : dmg > 0 ? 3 : 4;
+            if (c.GetType().Name is "EgoSearch" or "ExtremeDash" or "TheIdolOfTheStage") prio = 0;
+            if (c.GetType().Name == "SmoothMove") prio = 1;
             if (enabler) prio = Math.Min(prio, 1);
             // hits counted from the hand (DeathPendulum: one hit per Skill in hand): play it before the Skills that feed it
             if (this["hand_hits_first"] > 0 && HandHitCards.Contains(c.GetType().Name) && hits > 0) prio = -1;
@@ -2587,11 +3126,15 @@ sealed class Policy
             }
             // Leia 劍技連動：二刀（SecondSword／TreeBranchSecondSword）劍技攻擊再打一次 30%；
             // SmoothMove 打出劍技牌抽層數張；StrongSake 打出劍技牌下回合獲得層數能量
-            if (this["sword_rule"] > 0 && c.Type != CardType.Power && SwordCards.Contains(c.GetType().Name))
+            if (c.Type != CardType.Power && SwordCards.Contains(c.GetType().Name))
             {
                 int Pw(string n) => player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == n)?.Amount ?? 0;
-                if (c.Type == CardType.Attack && (Pw("SecondSwordPower") > 0 || Pw("TreeBranchSecondSwordPower") > 0)) dmg *= 1.3;
-                other += DrawWeight * Pw("SmoothMovePower") + this["w_energy"] * 0.7 * Pw("StrongSakePower");
+                if (this["sword_rule"] > 0 && c.Type == CardType.Attack && (Pw("SecondSwordPower") > 0 || Pw("TreeBranchSecondSwordPower") > 0)) dmg *= 1.3;
+                if (Pw("SmoothMovePower") > 0 || Pw("StrongSakePower") > 0)
+                {
+                    remTurns ??= RemainingTurns(player, pcs, enemies);
+                    other += SwordCycleValue(player, remTurns.Value, cost);
+                }
             }
             if (othersBlocked && c.Type is CardType.Status or CardType.Curse) other += this["unlock_status"];
             // Ema 搜查時間：每打一張牌推進 1，滿了得到 Raw Tell Owk（開始審問）→ 搜查中每張牌額外加分（越接近完成越高）
@@ -2649,6 +3192,12 @@ sealed class Policy
             }
             // energy gain counts only when the rest of the chosen set needs it (energy_need=1): no flat bonus, budget grows instead
             double gain = 0;
+            if (c.GetType().Name == "TheIdolOfTheStage")
+            {
+                int refund = c.IsUpgraded ? 3 : 2;
+                if (this["energy_need"] > 0) gain = refund;
+                else other += this["w_energy"] * refund;
+            }
             // 下回合才給能量的牌（EnergyNextTurnPower）不能拿來付本回合的其他牌 → 保留原本的固定價值，不增加本回合預算
             bool nextTurnEnergy = this["next_energy"] > 0 && (NextTurnEnergyCards.Contains(c.GetType().Name) || CalcFix3 && c.GetType().Name is "TheFool" or "Relax");
             if (this["energy_need"] > 0 && !x && !nextTurnEnergy && Var(c, "Energy") is var eg && eg > 0) { gain = eg; other -= this["w_energy"] * eg; }
@@ -2664,12 +3213,12 @@ sealed class Policy
                 double cat = this["w_catalyst"];
                 other = fire >= 100 ? cat : this["firewood_rule"] * Math.Min(1.0, Var(c, "Firepower") / 100.0) * potsAhead * cat;
             }
-            cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, aoe ? dmg : 0, block, other, tgt, prio, vuln, gain));
+            cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, aoe ? dmg : 0, block, other, tgt, prio, vuln, gain, dashPlan));
             // 被包圍：指定目標的牌另提供「打向另一側」的版本，讓組合評估能安排回合結束的朝向（同一張牌只會選一個版本）
             if (this["facing_rule"] > 0 && c.TargetType == TargetType.AnyEnemy && tgt != null && FacingSide(player) != 0 && Side(tgt) != 0)
             {
                 var alt = enemies.Where(e => Side(e) == -Side(tgt)).OrderByDescending(e => ThreatOf(e, player)).FirstOrDefault();
-                if (alt != null) cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, aoe ? dmg : 0, block, other, alt, prio, vuln, gain));
+                if (alt != null) cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, aoe ? dmg : 0, block, other, alt, prio, vuln, gain, dashPlan));
             }
         }
         LastPlanValue = double.NaN;
@@ -2777,7 +3326,7 @@ sealed class Policy
                 double avgCost = Math.Max(0.5, all.Average(k => k.EnergyCost.CostsX ? 2 : Math.Max(0, k.EnergyCost.GetResolved())));
                 double played = Math.Min(5, pcs.MaxEnergy / avgCost);
                 var atk = all.Where(k => k.Type == CardType.Attack).ToList();
-                nextDmg = look * played * atk.Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k)) / all.Count;
+                nextDmg = look * played * atk.Sum(k => AttackDamage(k) * Hits(k)) / all.Count;
                 nextAttacks = played * atk.Count / (double)all.Count;
                 nextBlock = played * all.Sum(k => Var(k, "Block") + Var(k, "CalculatedBlock")) / all.Count;
             }
@@ -2831,7 +3380,8 @@ sealed class Policy
                 int rem = energy + gains - cost;
                 if (rem <= 0) continue;   // X 費牌在 0 能量時打出沒有效果
                 for (int i = 0; i < set.Count; i++)
-                    if (set[i].X) set[i] = set[i] with { Single = set[i].Single * rem, Aoe = set[i].Aoe * rem, Block = set[i].Block * rem };
+                    if (set[i].X) set[i] = set[i] with { Single = set[i].Single * rem, Aoe = set[i].Aoe * rem, Block = set[i].Block * rem,
+                        Other = set[i].Other + set[i].Dash.Score(rem) };
             }
             double v = Evaluate(set);
             if (v > bestV) { bestV = v; bestSet = set; }
@@ -3435,7 +3985,7 @@ sealed class Policy
                 e -= cost; affHits += Hits(k);
             }
         }
-        double handDmg = hand.Where(k => k.Type == CardType.Attack).Sum(k => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Hits(k));
+        double handDmg = hand.Where(k => k.Type == CardType.Attack).Sum(k => AttackDamage(k) * Hits(k));
         bool finishing = enemies.Count > 0 && enemies.Sum(e => e.CurrentHp + e.Block) <= handDmg;
         int missing = c.MaxHp - c.CurrentHp;
         int incoming = IncomingDamage(player, combat);

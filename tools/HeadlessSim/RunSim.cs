@@ -71,6 +71,7 @@ static partial class RunSim
         CardValues.Character = character;
         policy = policy.ForCharacter(character);
         var player = Player.CreateForNewRun(Boot.Character(character), UnlockState.all, 1uL);
+        if (AuditPath != null) AuditContext.Value = new { character, seed };
         // --add-floor A-B: extra cards join the deck before a floor drawn per seed from A..B (like picking them up mid-run)
         int addAt = AddFloorFor(seed);
         var deferred = addAt > 0 ? extraDeck?.ToList() : null;
@@ -86,6 +87,7 @@ static partial class RunSim
             RunManager.Instance.GenerateRooms();
             // 真遊戲建立新局時會對起始遺物呼叫 AfterObtained（例如 Miria 的 CabinetKey 單人時移除 Social／Exchange）
             if (FinalizeRelics) await RunManager.Instance.FinalizeStartingRelics();
+            if (AuditPath != null) Audit(new { seed, start = AuditPlayer(player) });
             int floor = 0;
             for (int act = 0; act < Math.Min(run.Acts.Count, MaxActs); act++)
             {
@@ -219,7 +221,14 @@ static partial class RunSim
             (string, bool, double, int)? best = null;
             for (int v = 0; v < Math.Max(1, Math.Min(SearchVariants, VariantNames.Length)); v++)
             {
-                var r1 = await GauntletOne(character, seed, Variant(policy, v), extra, encId);
+                (string, bool, double, int) r1;
+                if (AuditPath != null) AuditContext.Value = new { character, seed, encId, extra, attempt = v };
+                try { r1 = await GauntletOne(character, seed, Variant(policy, v), extra, encId, v); }
+                catch (Exception e) when (AuditPath != null)
+                {
+                    Audit(new { character, seed, encId, extra, attempt = v, outcome = Outcome(Inner(e), false, false, false), error = e.ToString() });
+                    throw;
+                }
                 if (best == null || (r1.Item2 && !best.Value.Item2) || (r1.Item2 == best.Value.Item2 && r1.Item3 < best.Value.Item3 - 1e-9)) best = r1;
             }
             outList.Add(best!.Value);
@@ -227,7 +236,30 @@ static partial class RunSim
         return outList;
     }
 
-    static async Task<(string, bool, double, int)> GauntletOne(string character, string seed, Policy policy, List<string> extra, string encId)
+    // Optional JSONL diagnostics. Each search attempt is independent of the legacy CSV score.
+    static readonly string? AuditPath = Environment.GetEnvironmentVariable("HEADLESS_AUDIT");
+    static readonly AsyncLocal<object?> AuditContext = new();
+    static readonly object AuditLock = new();
+    static void Audit(object row)
+    {
+        lock (AuditLock)
+            File.AppendAllText(AuditPath!, System.Text.Json.JsonSerializer.Serialize(row) + Environment.NewLine);
+    }
+    // A failed task can report after the next fight has started. Keep its originating context.
+    internal static void AuditError(string text)
+    {
+        if (AuditPath != null) Audit(new { context = AuditContext.Value, engineError = text });
+    }
+    static object AuditPlayer(Player p) => new {
+        character = p.Character.GetType().Name, p.NetId, p.Creature.CurrentHp, p.Creature.MaxHp,
+        deck = p.Deck.Cards.Select(k => k.GetType().Name + (k.IsUpgraded ? "+" : "")).ToArray(),
+        relics = p.Relics.Select(r => r.GetType().Name).ToArray()
+    };
+    internal static string Outcome(Exception? error, bool limit, bool invalid, bool dead) =>
+        error is TimeoutException ? "timeout" : error != null ? "exception" :
+        limit ? "turn_limit" : invalid ? "invalid" : dead ? "defeat" : "victory";
+
+    static async Task<(string, bool, double, int)> GauntletOne(string character, string seed, Policy policy, List<string> extra, string encId, int attempt)
     {
         {
             var player = Player.CreateForNewRun(Boot.Character(character), UnlockState.all, 1uL);
@@ -301,8 +333,10 @@ static partial class RunSim
                 var log = new RoomLog { Type = room.RoomType.ToString() };
                 run.PushRoom(room);
                 int max = player.Creature.MaxHp;
+                var start = AuditPath == null ? null : AuditPlayer(player);
+                Exception? failure = null;
                 try { await Combat(run, player, room, policy, selector, res, log, giveRewards: false); }
-                catch (Exception e) { res.Errors++; res.ErrorMessages.Add(encId + ": " + Inner(e).Message); }
+                catch (Exception e) { failure = Inner(e); res.Errors++; res.ErrorMessages.Add(encId + ": " + Inner(e).Message); }
                 finally
                 {
                     try { await room.Exit(run); } catch { }
@@ -313,6 +347,10 @@ static partial class RunSim
                 // replay: heal still held in potions (carried to the next fight), so keeping a heal is not scored as lost HP
                 LastLeftHeal = player.Potions.Sum(p => (int)Policy.PVar(p, "Heal"));
                 // --loss-depth: a loss scores 1 + enemy HP left (1..2), so fights the deck never wins still rank cards by damage dealt
+                if (AuditPath != null)
+                    Audit(new { character, seed, encId, extra, attempt, start, log.Turns, hp = player.Creature.CurrentHp,
+                        outcome = Outcome(failure, log.Detail.Contains("(stalemate)"), res.Errors != 0 || res.ErrorMessages.Count != 0 || max <= 0 || log.Turns == 0, player.Creature.IsDead),
+                        error = failure?.ToString(), res.ErrorMessages });
                 return (encId, win, win ? 1.0 - (double)player.Creature.CurrentHp / max : LossDepth ? 1.0 + log.EnemyLeft : 1.0, log.Turns);
             }
             finally
@@ -776,6 +814,7 @@ static partial class RunSim
                 EnsureCardId(pick.Value.card);
                 if (policy["zuma_gap"] > 0) NoahRules.BeforePlay(pick.Value.card, player);
                 pick.Value.card.TryManualPlay(pick.Value.target);
+                if (AuditPath != null && !giveRewards) Audit(new { context = AuditContext.Value, play = pick.Value.card.GetType().Name, upgraded = pick.Value.card.IsUpgraded });
                 playedN++;
                 await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
                 if (Trace) Console.WriteLine($"        -> [{string.Join(", ", combat.Enemies.Where(e => e.IsAlive).Select(e => $"{e.Monster?.GetType().Name} {e.CurrentHp} {string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))}"))}]");

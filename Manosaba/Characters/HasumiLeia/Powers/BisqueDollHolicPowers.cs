@@ -20,7 +20,6 @@ internal sealed class BisqueProgress
     public int Exhausted;
     public bool FinalFormGranted;
     public int LastRound = -1;
-    public HashSet<CardModel> CountedExhaustions { get; } = [];
 }
 
 internal static class BisqueDollHolicState
@@ -33,13 +32,11 @@ internal static class BisqueDollHolicState
         return states.TryGetValue(playerId, out BisqueProgress? state) ? state : states[playerId] = new();
     }
 
-    internal static bool RecordExhaust(Player owner, CardModel card)
+    internal static bool RecordExhaust(Player owner)
     {
-        if (owner.Creature.CombatState is not { } combatState)
+        if (owner.Creature.CombatState is not { } combatState || owner.Creature.GetPower<BisqueDollHolicPower>() is null)
             return false;
         BisqueProgress progress = Get(combatState, owner.NetId);
-        if (!progress.CountedExhaustions.Add(card))
-            return false;
         progress.Exhausted++;
         return true;
     }

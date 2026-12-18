@@ -47,6 +47,8 @@ public sealed class NanokaExtremeDash : PathCustomCardModel
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
+        new CalculationBaseVar(NormalBaseAccurate),
+        new CalculationExtraVar(0m),
         new DynamicVar(BaseAccurateVar, NormalBaseAccurate),
         new NanokaExtremeDashAccurateVar(),
         new CardsVar(1),
@@ -81,11 +83,12 @@ public sealed class NanokaExtremeDash : PathCustomCardModel
     protected override void OnUpgrade()
     {
         DynamicVars[BaseAccurateVar].BaseValue = UpgradedBaseAccurate;
+        DynamicVars.CalculationBase.BaseValue = UpgradedBaseAccurate;
     }
 
     private static decimal GetCurrentAccurateAmount(CardModel card)
     {
-        decimal baseAmount = card.DynamicVars[BaseAccurateVar].BaseValue;
+        decimal baseAmount = card.DynamicVars.CalculationBase.BaseValue;
         decimal accumulatedBonus = card.Owner?.Creature?.GetPower<NanokaExtremeDashScalingPower>()?.Amount ?? 0m;
         return baseAmount + accumulatedBonus;
     }

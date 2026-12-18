@@ -34,13 +34,17 @@ public sealed class GuardBreak : PathCustomCardModel
             return;
         }
 
+        bool hadBlock = target.Block > 0;
+        await CreatureCmd.LoseBlock(choiceContext, target, target.Block, null);
+        if (hadBlock)
+            await PlayerCmd.GainEnergy(1, Owner);
+
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
             .Targeting(target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
 
-        await CreatureCmd.LoseBlock(choiceContext, target, target.Block, null);
     }
 
     protected override void OnUpgrade()

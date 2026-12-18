@@ -94,7 +94,6 @@ namespace Manosaba.Characters.SaekiMiria.Helper
                 typeof(PeacemakerPower),
                 typeof(TheCenterOfTheWorldIsPendingPower),
 
-                typeof(IAmRebornPower),
                 typeof(SecondSwordPower),
                 typeof(TheCenterPower),
 

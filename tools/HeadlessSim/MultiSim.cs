@@ -196,13 +196,19 @@ static partial class RunSim
         var sel = new BotSelector(policy) { Player = players[0] };
         using var selScope = CardSelectCmd.UseSelector(sel);
         var sb = new System.Text.StringBuilder();
+        if (AuditPath != null) AuditContext.Value = new { characters, seed, encId };
+        Party = players;
+        PartyInfo = players.Select((p, i) => (p, i)).ToDictionary(x => x.p, x => (policy.ForCharacter(characters[x.i]), characters[x.i]));
+        CardValues.Multiplayer = true;
         try
         {
             RunManager.Instance.GenerateRooms();
+            if (FinalizeRelics) await RunManager.Instance.FinalizeStartingRelics();
             await RunManager.Instance.SetActInternal(EncAct.TryGetValue(encId, out var ea) ? ea : 0);
             var enc = ModelDb.AllEncounters.First(e => e.Id.Entry == encId).ToMutable();
             var room = new CombatRoom(enc, run);
             run.PushRoom(room);
+            if (AuditPath != null) Audit(new { seed, encId, party = players.Select(AuditPlayer) });
             var combat = room.CombatState;
             foreach (var p in players) if (!combat.Players.Contains(p)) combat.AddPlayer(p);
             if (!enc.HaveMonstersBeenGenerated) enc.GenerateMonstersWithSlots(run);
@@ -229,10 +235,12 @@ static partial class RunSim
                     for (int g = 0; g < 40 && CombatManager.Instance.IsInProgress && !p.Creature.IsDead; g++)
                     {
                         if (p.PlayerCombatState?.Phase != PlayerTurnPhase.Play) break;
-                        var pick = policy.ChooseCard(p, combat, turns, tried);
+                        var pick = SwitchTo(p, sel)!.ChooseCard(p, combat, turns, tried);
                         if (pick == null) break;
                         tried.Add(pick.Value.card);
                         EnsureCardId(pick.Value.card);
+                        if (AuditPath != null) Audit(new { actor = p.NetId, play = pick.Value.card.GetType().Name,
+                            target = players.FirstOrDefault(q => q.Creature == pick.Value.target)?.NetId });
                         pick.Value.card.TryManualPlay(pick.Value.target);
                         await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
                         played++;
@@ -244,6 +252,8 @@ static partial class RunSim
                     if (CombatManager.Instance.IsInProgress && p.PlayerCombatState?.Phase == PlayerTurnPhase.Play) { LocalContext.NetId = p.NetId; PlayerCmd.EndTurn(p, canBackOut: false); }
                 sb.AppendLine("   enemies " + string.Join(", ", combat.Enemies.Select(e => $"{e.Monster?.GetType().Name} {e.CurrentHp}")));
             }
+            if (AuditPath != null) Audit(new { turns, end = players.Select(AuditPlayer),
+                outcome = Outcome(null, turns >= 40 && CombatManager.Instance.IsInProgress, !AllDead() && combat.Enemies.Any(e => e.IsAlive), AllDead()) });
             sb.AppendLine($"end turns {turns} inProgress {CombatManager.Instance.IsInProgress} players " + string.Join(", ", players.Select(p => $"{p.Character.GetType().Name} {p.Creature.CurrentHp}/{p.Creature.MaxHp}")));
             try { await room.Exit(run); } catch { }
         }
@@ -252,6 +262,9 @@ static partial class RunSim
         {
             try { CombatManager.Instance.Reset(graceful: true); } catch { }
             try { RunManager.Instance.CleanUp(graceful: true); } catch { }
+            Party = null;
+            PartyInfo = new();
+            CardValues.Multiplayer = false;
         }
         return sb.ToString();
     }

@@ -2,12 +2,16 @@ using BaseLib.Utils;
 using manosaba.Characters.Common;
 using Manosaba.Characters.Common.Overrides;
 using Manosaba.Extensions;
+using Manosaba.Characters.Common.Powers;
+using manosaba.Characters.HasumiLeia;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using HasumiLeiaCharacter = manosaba.Characters.HasumiLeia.HasumiLeia;
 
 namespace Manosaba.Characters.Common.Cards;
 
@@ -40,6 +44,9 @@ public sealed class ExtremeDash : PathCustomCardModel
             .FromCard(this, cardPlay)
             .Targeting(target)
             .Execute(choiceContext);
+
+        if (Owner.Character is HasumiLeiaCharacter)
+            await CommonActions.Apply<Manosaba.Characters.Common.Powers.TemporaryStrengthPower>(choiceContext, Owner.Creature, this, 1m);
 
         await CardPileCmd.Draw(choiceContext, 1, Owner);
     }

@@ -25,7 +25,8 @@ static class ModLoader
         Assembly Add(string dir, string id)
         {
             var asm = System.Runtime.Loader.AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(dir, id + ".dll"));
-            var mod = new Mod { path = dir, state = ModLoadState.Loaded };
+            var mod = new Mod { path = dir, state = ModLoadState.Loaded,
+                manifest = new ModManifest { id = id, affectsGameplay = id == "Manosaba" } };
             mod.assemblies.Add(asm);
             mods.Add(mod);
             return asm;

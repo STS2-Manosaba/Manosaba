@@ -24,7 +24,7 @@ public sealed class BisqueDollHolic : PathCustomCardModel
     private static readonly LocString SelectionPrompt = new("cards", "MANOSABA-BISQUE_DOLL_HOLIC.selectionScreenPrompt");
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Innate];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Stacks", 1m), new DynamicVar("Progress", 0m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Stacks", 1m)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<BisqueDollHolicPower>(), HoverTipFactory.FromPower<TheIdolOfTheStagePower>()];
 
@@ -154,7 +154,7 @@ public sealed class LeiaSimpleSpearForm : PathCustomCardModel
 {
     public override bool CanBeGeneratedInCombat => false;
     public override bool CanBeGeneratedByModifiers => false;
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<SimpleSpear>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<ForgeSpear>()];
     public override string PortraitPath => "leia_simple_spear_form.png".CardsImagePath();
     public LeiaSimpleSpearForm() : base(0, CardType.Skill, CardRarity.Token, TargetType.None, false) { }
     protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) => Task.CompletedTask;

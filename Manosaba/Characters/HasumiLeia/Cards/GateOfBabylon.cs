@@ -19,7 +19,7 @@ namespace Manosaba.Characters.HasumiLeia.Cards
     {
         private const string _calculatedShivsKey = "CalculatedShivs";
 
-        protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<SimpleSpear>(base.IsUpgraded)];
+        protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<SimpleSpear>(base.IsUpgraded), HoverTipFactory.FromCard<ForgeSpear>()];
         public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
 
         protected override IEnumerable<DynamicVar> CanonicalVars =>
@@ -53,6 +53,13 @@ namespace Manosaba.Characters.HasumiLeia.Cards
 
                 await CardCmd.AutoPlay(choiceContext, item, target, AutoPlayType.Default, skipXCapture: false, !flag);
                 flag = false;
+            }
+
+            if (CombatState is { } combatState)
+            {
+                ForgeSpear forgeSpear = combatState.CreateCard<ForgeSpear>(Owner);
+                forgeSpear.EnergyCost.UpgradeBy(-1);
+                await CardPileCmd.AddGeneratedCardToCombat(forgeSpear, PileType.Hand, Owner);
             }
         }
 

@@ -1,7 +1,6 @@
 using BaseLib.Utils;
 using manosaba.Characters.HasumiLeia;
-using manosaba.Characters.HikamiMeruru;
-using manosaba.Characters.SaekiMiria;
+using Manosaba.Characters.HasumiLeia.Powers;
 using Manosaba.Extensions;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -21,16 +20,20 @@ namespace Manosaba.Characters.HasumiLeia.Cards
 
         protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Power", 1m)];
 
-        protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block)];
+        protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [
+            HoverTipFactory.FromPower<DefensiveStancePower>(),
+            HoverTipFactory.FromPower<DefensiveStanceReductionPower>()
+        ];
 
         public DefensiveStance()
-            : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self,true)
+            : base(2, CardType.Power, CardRarity.Rare, TargetType.Self,true)
         {
         }
 
         protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
         {
-            await CommonActions.Apply<ShadowmeldPower>(choiceContext, base.Owner.Creature, this, base.DynamicVars["Power"].BaseValue);
+            await CommonActions.Apply<DefensiveStancePower>(choiceContext, base.Owner.Creature, this, 1m);
         }
 
         protected override void OnUpgrade()

@@ -6,8 +6,10 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Manosaba.Characters.HasumiLeia.Cards;
 
@@ -16,6 +18,7 @@ public sealed class TheIdolOfTheStage : PathCustomCardModel
 {
     public override bool CanBeGeneratedInCombat => false;
     public override bool CanBeGeneratedByModifiers => false;
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5m, ValueProp.Move), new EnergyVar(2)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<TheIdolOfTheStagePower>()];
 
     public TheIdolOfTheStage() : base(3, CardType.Power, CardRarity.Ancient, TargetType.Self, false) { }
@@ -25,6 +28,12 @@ public sealed class TheIdolOfTheStage : PathCustomCardModel
         TheIdolOfTheStagePower? power = await CommonActions.Apply<TheIdolOfTheStagePower>(choiceContext, Owner.Creature, this, 1m, silent: true);
         if (IsUpgraded)
             power?.Upgrade();
-        await PlayerCmd.GainEnergy(IsUpgraded ? 3m : 2m, Owner);
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
+    }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Block.UpgradeValueBy(2m);
+        DynamicVars.Energy.UpgradeValueBy(1m);
     }
 }

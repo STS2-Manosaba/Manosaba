@@ -24,12 +24,16 @@ public sealed class SpearMastery : PathCustomCardModel
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromPower<SpearMasteryPower>(),
-        HoverTipFactory.FromCard<SimpleSpear>(true),
+        HoverTipFactory.FromCard<ForgeSpear>(),
     ];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<SpearMasteryPower>(1m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new PowerVar<SpearMasteryPower>(1m),
+        new DynamicVar("SpearDraw", 1m),
+    ];
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [ManosabaKeywords.Unique];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [];
 
     public SpearMastery()
         : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)

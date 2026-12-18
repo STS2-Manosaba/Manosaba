@@ -1,0 +1,21 @@
+{
+  "generatedFrom": "validated gameplay build",
+  "date": "2026-12-17",
+  "scope": "Leia comprehensive balance update",
+  "cards": [
+    {"id":"PROJECTION","baseCost":0,"upgradedCost":0,"effect":"Shuffle Forge Spear into Draw Pile; upgraded version removes Exhaust"},
+    {"id":"GATE_OF_BABYLON","effect":"Play exhausted Simple Spears; add temporary 0-cost Forge Spear"},
+    {"id":"PORTABLE_FLETCHING_STATION","effect":"No Unique restriction; all obtained Simple Spears are upgraded; each successful craft makes one independent 50% roll per active stack for an additional upgraded Simple Spear"},
+    {"id":"SPEAR_MASTERY","baseCost":1,"upgradedCost":0,"effect":"Forge Spears cost 0; draw 1 per stack after components"},
+    {"id":"TOUR_LIVE","baseCost":0,"upgradedCost":0,"effect":"Gain Strength; preserve Gold and Exhaust"},
+    {"id":"ENERGY_SWORD","baseDamage":6,"powerDamageNormal":2,"powerDamageUpgraded":3,"effect":"Separate hit per previously played Power"},
+    {"id":"I_AM_REBORN","baseCost":3,"upgradedCost":2,"effect":"Exhaust the hand; generate one random Common/Uncommon Sword Technique per successful Exhaust, upgraded with the card, at 0 cost this turn"},
+    {"id":"EXTREME_DASH","effect":"Leia version gains 1 temporary Strength after damage"},
+    {"id":"GUARD_BREAK","effect":"Remove Block; gain Energy if Block was removed; then attack"},
+    {"id":"LINEAR","effect":"Generated Sword Technique costs 1 less this turn, minimum 0"},
+    {"id":"DEFENSIVE_STANCE","baseCost":2,"upgradedCost":1,"type":"Power","effect":"Power persists for combat; each Sword Technique adds temporary multiplicative 0.8 incoming-attack reduction until the next turn"},
+    {"id":"CLUSTERPHOBIA","baseCost":1,"upgradedCost":0,"effect":"After start-of-turn draw and spear assembly, gain temporary Strength per Unplayable card per stack; expires at turn end"},
+    {"id":"FAST_FORGE","baseCost":1,"upgradedDraw":3,"effect":"With at least four cards in hand, remove three selected other cards before adding Arrow, Ribbon, and Broom for this combat, then draw 2 (3 upgraded)"},
+    {"id":"RAPIER","effect":"At level 3+, remove only Leia's maximum hand-size limit"}
+  ]
+}

@@ -1,6 +1,5 @@
 using BaseLib.Utils;
 using manosaba.Characters.Common;
-using Manosaba.Characters.HasumiLeia.Powers;
 using Manosaba.Extensions;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -31,13 +30,7 @@ namespace Manosaba.Characters.Common.Cards
 
         public static SimpleSpear Create(Player owner, ICombatState combatState)
         {
-            SimpleSpear card = combatState.CreateCard<SimpleSpear>(owner);
-            if (owner.Creature.GetPowerAmount<SpearMasteryPower>() > 0m && !card.IsUpgraded)
-            {
-                CardCmd.Upgrade(card);
-            }
-
-            return card;
+            return combatState.CreateCard<SimpleSpear>(owner);
         }
 
         protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

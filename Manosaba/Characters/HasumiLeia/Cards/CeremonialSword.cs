@@ -30,7 +30,7 @@ public sealed class CeremonialSword : PathCustomCardModel
         HoverTipFactory.FromPower<SecondSwordPower>(),
     ];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(2m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(3m)];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [];
 

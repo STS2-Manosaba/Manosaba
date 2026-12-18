@@ -25,7 +25,7 @@ public abstract class ManosabaTemporaryStrengthPower : ManosabaTemporaryStatPowe
                         return orbModel.Title;
                     }
 
-                    throw new InvalidOperationException();
+                    return InternallyAppliedPower.Title;
                 }
 
                 return potionModel.Title;
@@ -64,12 +64,7 @@ public abstract class ManosabaTemporaryStrengthPower : ManosabaTemporaryStatPowe
                 {
                     if (!(originModel is RelicModel relic))
                     {
-                        if (!(originModel is OrbModel orbModel))
-                        {
-                            throw new InvalidOperationException();
-                        }
-
-                        collection = [orbModel.DumbHoverTip];
+                        collection = originModel is OrbModel orbModel ? [orbModel.DumbHoverTip] : [];
                     }
                     else
                     {

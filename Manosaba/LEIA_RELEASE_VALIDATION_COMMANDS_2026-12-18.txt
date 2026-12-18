@@ -1,0 +1,15 @@
+Runtime: Z:\SteamLibrary\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64
+BaseLib: Z:\SteamLibrary\steamapps\workshop\content\2868840\3737335127\BaseLib
+Branch: dev/zac2
+HEAD: e48f9a7a1d3e329624fa09d3613d2127e824ce86
+pre: 6f8a559179cc9b3088660251c0ad36e3187c7fe0
+
+Build current gameplay assembly and isolated HeadlessSim, then run:
+dotnet <isolated HeadlessSim.dll> run HasumiLeia --runs 500 --seed 12000 --asc 10 --search 0 --policy <isolated output>\policy.json --json tools\HeadlessSim\output\release_candidate_restart_20261218\HasumiLeia_500_A10.json
+
+Focused paired runs:
+dotnet <isolated HeadlessSim.dll> card HasumiLeia --card IAmReborn --runs 30 --seed 13000 --asc 10 --policy <isolated output>\policy.json
+dotnet <isolated HeadlessSim.dll> card HasumiLeia --card DefensiveStance --runs 30 --seed 13000 --asc 10 --policy <isolated output>\policy.json
+dotnet <isolated HeadlessSim.dll> card HasumiLeia --card PortableFletchingStation --runs 30 --seed 13000 --asc 10 --policy <isolated output>\policy.json
+
+No Nanoka or Miria commands were run. No ratings were regenerated.

@@ -41,6 +41,7 @@ namespace Manosaba.Characters.HasumiLeia.Cards
         protected override void OnUpgrade()
         {
             DynamicVars.Block.UpgradeValueBy(3);
+            DynamicVars.Strength.UpgradeValueBy(1);
         }
     }
 }

@@ -2,7 +2,8 @@ using BaseLib.Utils;
 using manosaba.Characters.JogasakiNoah;
 using manosaba.Characters.SaekiMiria;
 using manosaba.Characters.HasumiLeia;
-using Manosaba.Characters.Common.Powers;
+using MegaCrit.Sts2.Core.Models.Powers;
+using Manosaba.Characters.HasumiLeia.Powers;
 using Manosaba.Extensions;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -16,24 +17,24 @@ namespace Manosaba.Characters.HasumiLeia.Cards
     public class Clusterphobia : PathCustomCardModel
     {
         private const int energyCost = 1;
-        private const CardType type = CardType.Skill;
+        private const CardType type = CardType.Power;
         private const CardRarity rarity = CardRarity.Uncommon;
         private const TargetType targetType = TargetType.Self;
         private const bool shouldShowInCardLibrary = true;
-        protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<MajokaPower>(20m)];
-        protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<MajokaPower>()];
+        protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ClusterphobiaPower>(1m)];
+        protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ClusterphobiaPower>(), HoverTipFactory.FromPower<StrengthPower>()];
         public Clusterphobia() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
         {
         }
 
         protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
         {
-            await CommonActions.Apply<MajokaPower>(choiceContext, Owner.Creature, this, DynamicVars["MajokaPower"].BaseValue);
+            await CommonActions.Apply<ClusterphobiaPower>(choiceContext, Owner.Creature, this, DynamicVars["ClusterphobiaPower"].BaseValue);
         }
 
         protected override void OnUpgrade()
         {
-            DynamicVars["MajokaPower"].UpgradeValueBy(10m);
+            EnergyCost.UpgradeBy(-1);
         }
     }
 }

@@ -13,7 +13,7 @@ namespace Manosaba.Characters.HasumiLeia.Cards;
 [Pool(typeof(HasumiLeiaCardPool))]
 public sealed class Projection : PathCustomCardModel
 {
-    private const int energyCost = 1;
+    private const int energyCost = 0;
     private const CardType type = CardType.Skill;
     private const CardRarity rarity = CardRarity.Common;
     private const TargetType targetType = TargetType.Self;
@@ -36,7 +36,7 @@ public sealed class Projection : PathCustomCardModel
             return;
 
         var forgeSpear = combatState.CreateCard<ForgeSpear>(Owner);
-        await CardPileCmd.AddGeneratedCardToCombat(forgeSpear, PileType.Hand, Owner);
+        await CardPileCmd.AddGeneratedCardToCombat(forgeSpear, PileType.Draw, Owner, CardPilePosition.Random);
     }
 
     protected override void OnUpgrade()

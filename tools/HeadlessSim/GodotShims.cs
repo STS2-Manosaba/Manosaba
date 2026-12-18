@@ -79,6 +79,9 @@ static class GodotShims
         var save = new MegaCrit.Sts2.Core.Saves.SaveManager(new MegaCrit.Sts2.Core.Saves.Test.MockGodotFileIo(dir), forceSynchronous: true);
         save.InitSettingsDataForTest();
         save.InitPrefsDataForTest();
+        // Headless runs have no profile. InitProfileId requires native Godot directory access.
+        Skip(h, AccessTools.Method(typeof(MegaCrit.Sts2.Core.Saves.Managers.ProgressSaveManager),
+            "SaveProgress", Type.EmptyTypes), nameof(SkipVoid));
         save.PrefsSave.FastMode = MegaCrit.Sts2.Core.Settings.FastModeType.Instant;
         MegaCrit.Sts2.Core.Saves.SaveManager.MockInstanceForTesting(save);
     }
@@ -150,6 +153,7 @@ static class GodotShims
 
     static bool LogPrint(LogLevel logLevel, string text)
     {
+        if (logLevel >= LogLevel.Error) RunSim.AuditError(text);
         if (Verbose || logLevel >= LogLevel.Warn) Console.WriteLine($"    [game {logLevel}] {text}");
         return false;
     }

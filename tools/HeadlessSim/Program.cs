@@ -1,7 +1,7 @@
 using System.Runtime.Loader;
 using System.Text.Json;
 
-const string GameData = @"F:\SteamLibrary\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64";
+string GameData = Environment.GetEnvironmentVariable("STS2_GAME_DATA") ?? @"F:\SteamLibrary\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64";
 AssemblyLoadContext.Default.Resolving += (ctx, name) =>
 {
     foreach (var dir in new[] { GameData, ModLoader.BaseLibDir, ModLoader.ModBin })
