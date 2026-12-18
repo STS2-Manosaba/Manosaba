@@ -73,16 +73,12 @@ namespace Manosaba.Characters.Common.Cards
                 return;
             if (requiresRapier && (token4 = PileType.Hand.GetPile(Owner).Cards.FirstOrDefault(c => c is SSRapier)) == null)
                 return;
-            await CardPileCmd.RemoveFromCombat(token1);
-            await GameOfSurvivalPower.TriggerForExhaust(choiceContext, Owner, token1);
-            await CardPileCmd.RemoveFromCombat(token2);
-            await GameOfSurvivalPower.TriggerForExhaust(choiceContext, Owner, token2);
-            await CardPileCmd.RemoveFromCombat(token3);
-            await GameOfSurvivalPower.TriggerForExhaust(choiceContext, Owner, token3);
+            await CardCmd.Exhaust(choiceContext, token1);
+            await CardCmd.Exhaust(choiceContext, token2);
+            await CardCmd.Exhaust(choiceContext, token3);
             if (token4 is not null)
             {
-                await CardPileCmd.RemoveFromCombat(token4);
-                await GameOfSurvivalPower.TriggerForExhaust(choiceContext, Owner, token4);
+                await CardCmd.Exhaust(choiceContext, token4);
             }
             CardModel craftedSpear = SimpleSpear.Create(Owner, combatState);
             Owner.Creature.GetPower<PortableFletchingStationPower>()?.UpgradeSpear(craftedSpear);
