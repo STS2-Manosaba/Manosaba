@@ -63,7 +63,7 @@ TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G4,INKLETS_NORMAL,1,0.0909,5,1,0.1061,
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G4,MAWLER_NORMAL,1,0.3939,11,1,0.3636,7
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G4,NIBBITS_NORMAL,1,0.8182,11,1,0.5455,11
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G4,OVERGROWTH_CRAWLERS,0,1.0000,12,1,0.9545,11
-TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G4,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,10
+TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G4,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G4,RUBY_RAIDERS_NORMAL,1,0.1818,8,1,0.2121,6
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G4,SLIMES_NORMAL,1,0.2424,10,1,0.4848,10
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G4,SLITHERING_STRANGLER_NORMAL,1,0.6970,11,1,0.8030,10
@@ -153,7 +153,7 @@ TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G9,INKLETS_NORMAL,1,0.1970,5,1,0.2121,
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G9,MAWLER_NORMAL,1,0.3788,9,1,0.3182,9
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G9,NIBBITS_NORMAL,0,1.0000,9,1,0.6212,11
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G9,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.9091,12
-TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G9,PHROG_PARASITE_ELITE,0,1.0000,13,0,1.0000,9
+TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G9,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G9,RUBY_RAIDERS_NORMAL,1,0.3636,7,1,0.5758,8
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G9,SLIMES_NORMAL,1,0.3182,10,1,0.3333,10
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G9,SLITHERING_STRANGLER_NORMAL,1,0.5455,10,1,0.6515,9
@@ -189,7 +189,7 @@ TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G11,INKLETS_NORMAL,1,0.3939,7,1,0.2424
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G11,MAWLER_NORMAL,1,0.3485,9,1,0.1212,10
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G11,NIBBITS_NORMAL,1,0.7273,11,1,0.7879,11
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G11,OVERGROWTH_CRAWLERS,0,1.0000,10,0,1.0000,10
-TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G11,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,8
+TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G11,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,8
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G11,RUBY_RAIDERS_NORMAL,1,0.5152,9,1,0.3333,7
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G11,SLIMES_NORMAL,1,0.0909,11,1,0.3030,8
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G11,SLITHERING_STRANGLER_NORMAL,1,0.9848,10,1,0.5303,7
@@ -261,7 +261,7 @@ TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G15,INKLETS_NORMAL,1,0.1970,7,1,0.2424
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G15,MAWLER_NORMAL,1,0.1667,10,1,0.3333,8
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G15,NIBBITS_NORMAL,1,0.6970,12,1,0.8788,11
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G15,OVERGROWTH_CRAWLERS,0,1.0000,12,1,0.8636,11
-TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G15,PHROG_PARASITE_ELITE,0,1.0000,13,0,1.0000,10
+TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G15,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G15,RUBY_RAIDERS_NORMAL,1,0.3485,10,1,0.5000,8
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G15,SLIMES_NORMAL,1,0.3788,11,1,0.3182,10
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G15,SLITHERING_STRANGLER_NORMAL,1,0.6061,9,1,0.4091,8
@@ -459,7 +459,7 @@ TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G26,INKLETS_NORMAL,1,0.2727,5,1,0.2273
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G26,MAWLER_NORMAL,1,0.3485,9,1,0.2727,8
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G26,NIBBITS_NORMAL,1,0.8182,14,1,0.6515,11
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G26,OVERGROWTH_CRAWLERS,0,1.0000,12,1,0.9545,10
-TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G26,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,9
+TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G26,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,11
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G26,RUBY_RAIDERS_NORMAL,1,0.5000,9,1,0.6061,9
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G26,SLIMES_NORMAL,1,0.5758,14,1,0.3636,10
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G26,SLITHERING_STRANGLER_NORMAL,1,0.4394,9,1,0.6061,10
@@ -585,7 +585,7 @@ TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G33,INKLETS_NORMAL,1,0.1364,6,1,0.3636
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G33,MAWLER_NORMAL,1,0.3788,8,1,0.4091,9
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G33,NIBBITS_NORMAL,0,1.0000,11,1,0.5000,10
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G33,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.8939,10
-TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G33,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,10
+TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G33,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G33,RUBY_RAIDERS_NORMAL,1,0.4545,9,1,0.8485,11
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G33,SLIMES_NORMAL,1,0.3636,9,1,0.2879,10
 TonoHanna,DefendTonoHanna+1,Basic,Skill,1,G33,SLITHERING_STRANGLER_NORMAL,1,0.9394,10,1,0.6212,8
@@ -783,7 +783,7 @@ TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G4,INKLETS_NORMAL,1,0.1515,4,1,0.1061,
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G4,MAWLER_NORMAL,1,0.2576,6,1,0.3636,7
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G4,NIBBITS_NORMAL,1,0.3788,9,1,0.5455,11
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G4,OVERGROWTH_CRAWLERS,1,0.6970,9,1,0.9545,11
-TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G4,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,10
+TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G4,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G4,RUBY_RAIDERS_NORMAL,1,0.2879,5,1,0.2121,6
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G4,SLIMES_NORMAL,1,0.3030,8,1,0.4848,10
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G4,SLITHERING_STRANGLER_NORMAL,1,0.6515,9,1,0.8030,10
@@ -801,7 +801,7 @@ TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G5,INKLETS_NORMAL,1,0.0909,4,1,0.1667,
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G5,MAWLER_NORMAL,1,0.2576,8,1,0.2121,8
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G5,NIBBITS_NORMAL,1,0.4697,9,1,0.5909,11
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G5,OVERGROWTH_CRAWLERS,1,0.5455,10,1,0.9242,12
-TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G5,PHROG_PARASITE_ELITE,0,1.0000,7,0,1.0000,8
+TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G5,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,8
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G5,RUBY_RAIDERS_NORMAL,1,0.3939,6,1,0.4848,7
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G5,SLIMES_NORMAL,1,0.3485,8,1,0.3182,7
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G5,SLITHERING_STRANGLER_NORMAL,1,0.2727,7,1,0.8182,10
@@ -873,7 +873,7 @@ TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G9,INKLETS_NORMAL,1,0.2121,5,1,0.2121,
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G9,MAWLER_NORMAL,1,0.3030,8,1,0.3182,9
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G9,NIBBITS_NORMAL,1,0.6364,9,1,0.6212,11
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G9,OVERGROWTH_CRAWLERS,1,0.6212,10,1,0.9091,12
-TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G9,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
+TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G9,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,8
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G9,RUBY_RAIDERS_NORMAL,1,0.2121,7,1,0.5758,8
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G9,SLIMES_NORMAL,1,0.3030,9,1,0.3333,10
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G9,SLITHERING_STRANGLER_NORMAL,1,0.3333,7,1,0.6515,9
@@ -891,7 +891,7 @@ TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G10,INKLETS_NORMAL,1,0.1667,5,1,0.0606
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G10,MAWLER_NORMAL,1,0.3636,8,1,0.3030,8
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G10,NIBBITS_NORMAL,1,0.3636,8,1,0.6970,10
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G10,OVERGROWTH_CRAWLERS,1,0.6970,9,0,1.0000,10
-TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G10,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,12
+TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G10,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,12
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G10,RUBY_RAIDERS_NORMAL,1,0.0909,6,1,0.2727,7
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G10,SLIMES_NORMAL,1,0.3030,8,1,0.2879,8
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G10,SLITHERING_STRANGLER_NORMAL,1,0.6970,8,1,0.6364,10
@@ -1053,7 +1053,7 @@ TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G19,INKLETS_NORMAL,1,0.1364,4,1,0.1364
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G19,MAWLER_NORMAL,1,0.3182,6,1,0.3788,7
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G19,NIBBITS_NORMAL,1,0.3485,9,1,0.4848,12
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G19,OVERGROWTH_CRAWLERS,1,0.5455,10,1,0.6667,10
-TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G19,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
+TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G19,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G19,RUBY_RAIDERS_NORMAL,1,0.5000,7,1,0.5455,8
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G19,SLIMES_NORMAL,1,0.3030,8,1,0.4091,10
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G19,SLITHERING_STRANGLER_NORMAL,1,0.3182,7,1,0.7121,9
@@ -1071,7 +1071,7 @@ TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G20,INKLETS_NORMAL,1,0.1212,5,1,0.1364
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G20,MAWLER_NORMAL,1,0.0303,7,1,0.4697,10
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G20,NIBBITS_NORMAL,1,0.3030,8,1,0.4394,11
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G20,OVERGROWTH_CRAWLERS,1,0.7121,8,1,0.7727,10
-TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G20,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
+TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G20,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G20,RUBY_RAIDERS_NORMAL,1,0.2424,6,1,0.3182,7
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G20,SLIMES_NORMAL,1,0.4242,9,1,0.3485,11
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G20,SLITHERING_STRANGLER_NORMAL,1,0.4697,8,1,0.4697,8
@@ -1179,7 +1179,7 @@ TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G26,INKLETS_NORMAL,1,0.1667,4,1,0.2273
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G26,MAWLER_NORMAL,1,0.1061,8,1,0.2727,8
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G26,NIBBITS_NORMAL,1,0.4242,9,1,0.6515,11
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G26,OVERGROWTH_CRAWLERS,1,0.7273,11,1,0.9545,10
-TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G26,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
+TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G26,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,11
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G26,RUBY_RAIDERS_NORMAL,1,0.1061,6,1,0.6061,9
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G26,SLIMES_NORMAL,1,0.3939,9,1,0.3636,10
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G26,SLITHERING_STRANGLER_NORMAL,1,0.8030,9,1,0.6061,10
@@ -1251,7 +1251,7 @@ TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G30,INKLETS_NORMAL,1,0.2424,6,1,0.1667
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G30,MAWLER_NORMAL,1,0.3788,6,1,0.5000,8
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G30,NIBBITS_NORMAL,1,0.7424,9,0,1.0000,11
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G30,OVERGROWTH_CRAWLERS,1,0.7121,9,1,0.7273,11
-TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G30,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
+TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G30,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,9
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G30,RUBY_RAIDERS_NORMAL,1,0.5303,7,1,0.6212,7
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G30,SLIMES_NORMAL,1,0.3333,9,1,0.2727,9
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G30,SLITHERING_STRANGLER_NORMAL,1,0.3182,7,1,0.3182,8
@@ -1269,7 +1269,7 @@ TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G31,INKLETS_NORMAL,1,0.1515,6,1,0.2273
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G31,MAWLER_NORMAL,1,0.2424,6,1,0.2879,9
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G31,NIBBITS_NORMAL,1,0.5455,8,1,0.7879,10
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G31,OVERGROWTH_CRAWLERS,0,1.0000,10,0,1.0000,9
-TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G31,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
+TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G31,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G31,RUBY_RAIDERS_NORMAL,1,0.4091,7,1,0.6061,11
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G31,SLIMES_NORMAL,1,0.3182,7,1,0.3939,10
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G31,SLITHERING_STRANGLER_NORMAL,1,0.4848,8,1,0.6667,10
@@ -1305,7 +1305,7 @@ TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G33,INKLETS_NORMAL,1,0.2576,5,1,0.3636
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G33,MAWLER_NORMAL,1,0.3788,7,1,0.4091,9
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G33,NIBBITS_NORMAL,1,0.5606,9,1,0.5000,10
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G33,OVERGROWTH_CRAWLERS,1,0.7727,11,1,0.8939,10
-TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G33,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
+TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G33,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,8
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G33,RUBY_RAIDERS_NORMAL,1,0.5152,8,1,0.8485,11
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G33,SLIMES_NORMAL,1,0.1667,7,1,0.2879,10
 TonoHanna,DefendTonoHanna-1,Basic,Skill,1,G33,SLITHERING_STRANGLER_NORMAL,1,0.5909,8,1,0.6212,8
@@ -1503,7 +1503,7 @@ TonoHanna,ShyGlance+1,Basic,Attack,1,G4,INKLETS_NORMAL,1,0.1061,4,1,0.1061,5
 TonoHanna,ShyGlance+1,Basic,Attack,1,G4,MAWLER_NORMAL,1,0.2879,10,1,0.3636,7
 TonoHanna,ShyGlance+1,Basic,Attack,1,G4,NIBBITS_NORMAL,1,0.5758,9,1,0.5455,11
 TonoHanna,ShyGlance+1,Basic,Attack,1,G4,OVERGROWTH_CRAWLERS,1,0.8333,12,1,0.9545,11
-TonoHanna,ShyGlance+1,Basic,Attack,1,G4,PHROG_PARASITE_ELITE,0,1.0000,14,0,1.0000,10
+TonoHanna,ShyGlance+1,Basic,Attack,1,G4,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,8
 TonoHanna,ShyGlance+1,Basic,Attack,1,G4,RUBY_RAIDERS_NORMAL,1,0.0909,5,1,0.2121,6
 TonoHanna,ShyGlance+1,Basic,Attack,1,G4,SLIMES_NORMAL,1,0.1515,6,1,0.4848,10
 TonoHanna,ShyGlance+1,Basic,Attack,1,G4,SLITHERING_STRANGLER_NORMAL,1,0.5909,9,1,0.8030,10
@@ -1593,7 +1593,7 @@ TonoHanna,ShyGlance+1,Basic,Attack,1,G9,INKLETS_NORMAL,1,0.2273,3,1,0.2121,5
 TonoHanna,ShyGlance+1,Basic,Attack,1,G9,MAWLER_NORMAL,1,0.3030,8,1,0.3182,9
 TonoHanna,ShyGlance+1,Basic,Attack,1,G9,NIBBITS_NORMAL,1,0.6818,10,1,0.6212,11
 TonoHanna,ShyGlance+1,Basic,Attack,1,G9,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.9091,12
-TonoHanna,ShyGlance+1,Basic,Attack,1,G9,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,9
+TonoHanna,ShyGlance+1,Basic,Attack,1,G9,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,ShyGlance+1,Basic,Attack,1,G9,RUBY_RAIDERS_NORMAL,1,0.0152,7,1,0.5758,8
 TonoHanna,ShyGlance+1,Basic,Attack,1,G9,SLIMES_NORMAL,1,0.0606,6,1,0.3333,10
 TonoHanna,ShyGlance+1,Basic,Attack,1,G9,SLITHERING_STRANGLER_NORMAL,1,0.3182,8,1,0.6515,9
@@ -1701,7 +1701,7 @@ TonoHanna,ShyGlance+1,Basic,Attack,1,G15,INKLETS_NORMAL,1,0.1667,4,1,0.2424,5
 TonoHanna,ShyGlance+1,Basic,Attack,1,G15,MAWLER_NORMAL,1,0.1818,9,1,0.3333,8
 TonoHanna,ShyGlance+1,Basic,Attack,1,G15,NIBBITS_NORMAL,1,0.5303,9,1,0.8788,11
 TonoHanna,ShyGlance+1,Basic,Attack,1,G15,OVERGROWTH_CRAWLERS,1,0.6667,10,1,0.8636,11
-TonoHanna,ShyGlance+1,Basic,Attack,1,G15,PHROG_PARASITE_ELITE,0,1.0000,13,0,1.0000,10
+TonoHanna,ShyGlance+1,Basic,Attack,1,G15,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,10
 TonoHanna,ShyGlance+1,Basic,Attack,1,G15,RUBY_RAIDERS_NORMAL,1,0.3333,6,1,0.5000,8
 TonoHanna,ShyGlance+1,Basic,Attack,1,G15,SLIMES_NORMAL,1,0.1515,8,1,0.3182,10
 TonoHanna,ShyGlance+1,Basic,Attack,1,G15,SLITHERING_STRANGLER_NORMAL,1,0.5152,8,1,0.4091,8
@@ -1755,7 +1755,7 @@ TonoHanna,ShyGlance+1,Basic,Attack,1,G18,INKLETS_NORMAL,1,0.1212,4,1,0.1061,4
 TonoHanna,ShyGlance+1,Basic,Attack,1,G18,MAWLER_NORMAL,1,0.3030,9,1,0.2879,8
 TonoHanna,ShyGlance+1,Basic,Attack,1,G18,NIBBITS_NORMAL,1,0.5152,9,1,0.5455,11
 TonoHanna,ShyGlance+1,Basic,Attack,1,G18,OVERGROWTH_CRAWLERS,1,0.3939,9,1,0.9242,11
-TonoHanna,ShyGlance+1,Basic,Attack,1,G18,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,11
+TonoHanna,ShyGlance+1,Basic,Attack,1,G18,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,11
 TonoHanna,ShyGlance+1,Basic,Attack,1,G18,RUBY_RAIDERS_NORMAL,1,0.1364,6,1,0.3788,7
 TonoHanna,ShyGlance+1,Basic,Attack,1,G18,SLIMES_NORMAL,1,0.2424,9,1,0.6061,12
 TonoHanna,ShyGlance+1,Basic,Attack,1,G18,SLITHERING_STRANGLER_NORMAL,1,0.4091,8,1,0.5455,8
@@ -1791,7 +1791,7 @@ TonoHanna,ShyGlance+1,Basic,Attack,1,G20,INKLETS_NORMAL,1,0.1212,4,1,0.1364,5
 TonoHanna,ShyGlance+1,Basic,Attack,1,G20,MAWLER_NORMAL,1,0.1364,7,1,0.4697,10
 TonoHanna,ShyGlance+1,Basic,Attack,1,G20,NIBBITS_NORMAL,1,0.4242,9,1,0.4394,11
 TonoHanna,ShyGlance+1,Basic,Attack,1,G20,OVERGROWTH_CRAWLERS,1,0.6818,10,1,0.7727,10
-TonoHanna,ShyGlance+1,Basic,Attack,1,G20,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
+TonoHanna,ShyGlance+1,Basic,Attack,1,G20,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
 TonoHanna,ShyGlance+1,Basic,Attack,1,G20,RUBY_RAIDERS_NORMAL,1,0.2727,6,1,0.3182,7
 TonoHanna,ShyGlance+1,Basic,Attack,1,G20,SLIMES_NORMAL,1,0.2727,9,1,0.3485,11
 TonoHanna,ShyGlance+1,Basic,Attack,1,G20,SLITHERING_STRANGLER_NORMAL,1,0.3636,8,1,0.4697,8
@@ -1827,7 +1827,7 @@ TonoHanna,ShyGlance+1,Basic,Attack,1,G22,INKLETS_NORMAL,1,0.1515,4,1,0.2727,5
 TonoHanna,ShyGlance+1,Basic,Attack,1,G22,MAWLER_NORMAL,1,0.3788,8,1,0.3788,8
 TonoHanna,ShyGlance+1,Basic,Attack,1,G22,NIBBITS_NORMAL,1,0.4697,9,1,0.5152,11
 TonoHanna,ShyGlance+1,Basic,Attack,1,G22,OVERGROWTH_CRAWLERS,1,0.9697,12,0,1.0000,9
-TonoHanna,ShyGlance+1,Basic,Attack,1,G22,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,9
+TonoHanna,ShyGlance+1,Basic,Attack,1,G22,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,9
 TonoHanna,ShyGlance+1,Basic,Attack,1,G22,RUBY_RAIDERS_NORMAL,1,0.1515,6,1,0.3182,8
 TonoHanna,ShyGlance+1,Basic,Attack,1,G22,SLIMES_NORMAL,1,0.1667,7,1,0.5758,10
 TonoHanna,ShyGlance+1,Basic,Attack,1,G22,SLITHERING_STRANGLER_NORMAL,1,0.6970,9,1,0.6515,8
@@ -1899,7 +1899,7 @@ TonoHanna,ShyGlance+1,Basic,Attack,1,G26,INKLETS_NORMAL,1,0.1061,5,1,0.2273,5
 TonoHanna,ShyGlance+1,Basic,Attack,1,G26,MAWLER_NORMAL,1,0.3030,8,1,0.2727,8
 TonoHanna,ShyGlance+1,Basic,Attack,1,G26,NIBBITS_NORMAL,1,0.5152,11,1,0.6515,11
 TonoHanna,ShyGlance+1,Basic,Attack,1,G26,OVERGROWTH_CRAWLERS,1,0.4697,10,1,0.9545,10
-TonoHanna,ShyGlance+1,Basic,Attack,1,G26,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,9
+TonoHanna,ShyGlance+1,Basic,Attack,1,G26,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,11
 TonoHanna,ShyGlance+1,Basic,Attack,1,G26,RUBY_RAIDERS_NORMAL,1,0.3939,7,1,0.6061,9
 TonoHanna,ShyGlance+1,Basic,Attack,1,G26,SLIMES_NORMAL,1,0.3030,9,1,0.3636,10
 TonoHanna,ShyGlance+1,Basic,Attack,1,G26,SLITHERING_STRANGLER_NORMAL,1,0.3636,8,1,0.6061,10
@@ -2025,7 +2025,7 @@ TonoHanna,ShyGlance+1,Basic,Attack,1,G33,INKLETS_NORMAL,1,0.0606,4,1,0.3636,6
 TonoHanna,ShyGlance+1,Basic,Attack,1,G33,MAWLER_NORMAL,1,0.3636,7,1,0.4091,9
 TonoHanna,ShyGlance+1,Basic,Attack,1,G33,NIBBITS_NORMAL,1,0.5000,9,1,0.5000,10
 TonoHanna,ShyGlance+1,Basic,Attack,1,G33,OVERGROWTH_CRAWLERS,1,0.9394,11,1,0.8939,10
-TonoHanna,ShyGlance+1,Basic,Attack,1,G33,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
+TonoHanna,ShyGlance+1,Basic,Attack,1,G33,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,8
 TonoHanna,ShyGlance+1,Basic,Attack,1,G33,RUBY_RAIDERS_NORMAL,1,0.4394,7,1,0.8485,11
 TonoHanna,ShyGlance+1,Basic,Attack,1,G33,SLIMES_NORMAL,1,0.1061,9,1,0.2879,10
 TonoHanna,ShyGlance+1,Basic,Attack,1,G33,SLITHERING_STRANGLER_NORMAL,1,0.6818,7,1,0.6212,8
@@ -2205,7 +2205,7 @@ TonoHanna,ShyGlance-1,Basic,Attack,1,G3,INKLETS_NORMAL,1,0.3788,7,1,0.3333,5
 TonoHanna,ShyGlance-1,Basic,Attack,1,G3,MAWLER_NORMAL,1,0.5303,8,1,0.5455,8
 TonoHanna,ShyGlance-1,Basic,Attack,1,G3,NIBBITS_NORMAL,1,0.8333,13,1,0.8030,11
 TonoHanna,ShyGlance-1,Basic,Attack,1,G3,OVERGROWTH_CRAWLERS,0,1.0000,9,0,1.0000,9
-TonoHanna,ShyGlance-1,Basic,Attack,1,G3,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,11
+TonoHanna,ShyGlance-1,Basic,Attack,1,G3,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,11
 TonoHanna,ShyGlance-1,Basic,Attack,1,G3,RUBY_RAIDERS_NORMAL,0,1.0000,9,1,0.4394,7
 TonoHanna,ShyGlance-1,Basic,Attack,1,G3,SLIMES_NORMAL,0,1.0000,10,1,0.1515,9
 TonoHanna,ShyGlance-1,Basic,Attack,1,G3,SLITHERING_STRANGLER_NORMAL,1,0.8939,10,0,1.0000,9
@@ -2223,7 +2223,7 @@ TonoHanna,ShyGlance-1,Basic,Attack,1,G4,INKLETS_NORMAL,1,0.2879,8,1,0.1061,5
 TonoHanna,ShyGlance-1,Basic,Attack,1,G4,MAWLER_NORMAL,1,0.3939,8,1,0.3636,7
 TonoHanna,ShyGlance-1,Basic,Attack,1,G4,NIBBITS_NORMAL,0,1.0000,12,1,0.5455,11
 TonoHanna,ShyGlance-1,Basic,Attack,1,G4,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.9545,11
-TonoHanna,ShyGlance-1,Basic,Attack,1,G4,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,10
+TonoHanna,ShyGlance-1,Basic,Attack,1,G4,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,ShyGlance-1,Basic,Attack,1,G4,RUBY_RAIDERS_NORMAL,1,0.4545,9,1,0.2121,6
 TonoHanna,ShyGlance-1,Basic,Attack,1,G4,SLIMES_NORMAL,1,0.4848,12,1,0.4848,10
 TonoHanna,ShyGlance-1,Basic,Attack,1,G4,SLITHERING_STRANGLER_NORMAL,1,0.8788,10,1,0.8030,10
@@ -2313,7 +2313,7 @@ TonoHanna,ShyGlance-1,Basic,Attack,1,G9,INKLETS_NORMAL,1,0.3182,9,1,0.2121,5
 TonoHanna,ShyGlance-1,Basic,Attack,1,G9,MAWLER_NORMAL,1,0.3182,10,1,0.3182,9
 TonoHanna,ShyGlance-1,Basic,Attack,1,G9,NIBBITS_NORMAL,0,1.0000,12,1,0.6212,11
 TonoHanna,ShyGlance-1,Basic,Attack,1,G9,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.9091,12
-TonoHanna,ShyGlance-1,Basic,Attack,1,G9,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
+TonoHanna,ShyGlance-1,Basic,Attack,1,G9,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,8
 TonoHanna,ShyGlance-1,Basic,Attack,1,G9,RUBY_RAIDERS_NORMAL,0,1.0000,6,1,0.5758,8
 TonoHanna,ShyGlance-1,Basic,Attack,1,G9,SLIMES_NORMAL,1,0.3333,13,1,0.3333,10
 TonoHanna,ShyGlance-1,Basic,Attack,1,G9,SLITHERING_STRANGLER_NORMAL,1,0.5000,9,1,0.6515,9
@@ -2439,7 +2439,7 @@ TonoHanna,ShyGlance-1,Basic,Attack,1,G16,INKLETS_NORMAL,1,0.7273,10,1,0.3182,7
 TonoHanna,ShyGlance-1,Basic,Attack,1,G16,MAWLER_NORMAL,1,0.2424,9,1,0.4394,8
 TonoHanna,ShyGlance-1,Basic,Attack,1,G16,NIBBITS_NORMAL,1,0.9242,12,1,0.5909,10
 TonoHanna,ShyGlance-1,Basic,Attack,1,G16,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.7576,9
-TonoHanna,ShyGlance-1,Basic,Attack,1,G16,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,12
+TonoHanna,ShyGlance-1,Basic,Attack,1,G16,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,12
 TonoHanna,ShyGlance-1,Basic,Attack,1,G16,RUBY_RAIDERS_NORMAL,1,0.8030,9,1,0.2879,8
 TonoHanna,ShyGlance-1,Basic,Attack,1,G16,SLIMES_NORMAL,1,0.5606,12,1,0.3636,9
 TonoHanna,ShyGlance-1,Basic,Attack,1,G16,SLITHERING_STRANGLER_NORMAL,1,0.6212,9,1,0.9545,9
@@ -2493,7 +2493,7 @@ TonoHanna,ShyGlance-1,Basic,Attack,1,G19,INKLETS_NORMAL,1,0.4091,10,1,0.1364,5
 TonoHanna,ShyGlance-1,Basic,Attack,1,G19,MAWLER_NORMAL,1,0.5758,8,1,0.3788,7
 TonoHanna,ShyGlance-1,Basic,Attack,1,G19,NIBBITS_NORMAL,1,0.6818,13,1,0.4848,12
 TonoHanna,ShyGlance-1,Basic,Attack,1,G19,OVERGROWTH_CRAWLERS,1,0.9697,11,1,0.6667,10
-TonoHanna,ShyGlance-1,Basic,Attack,1,G19,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,9
+TonoHanna,ShyGlance-1,Basic,Attack,1,G19,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 TonoHanna,ShyGlance-1,Basic,Attack,1,G19,RUBY_RAIDERS_NORMAL,1,0.9545,10,1,0.5455,8
 TonoHanna,ShyGlance-1,Basic,Attack,1,G19,SLIMES_NORMAL,1,0.4242,13,1,0.4091,10
 TonoHanna,ShyGlance-1,Basic,Attack,1,G19,SLITHERING_STRANGLER_NORMAL,1,0.6061,10,1,0.7121,9
@@ -2619,7 +2619,7 @@ TonoHanna,ShyGlance-1,Basic,Attack,1,G26,INKLETS_NORMAL,1,0.4545,7,1,0.2273,5
 TonoHanna,ShyGlance-1,Basic,Attack,1,G26,MAWLER_NORMAL,1,0.1818,9,1,0.2727,8
 TonoHanna,ShyGlance-1,Basic,Attack,1,G26,NIBBITS_NORMAL,0,1.0000,9,1,0.6515,11
 TonoHanna,ShyGlance-1,Basic,Attack,1,G26,OVERGROWTH_CRAWLERS,0,1.0000,12,1,0.9545,10
-TonoHanna,ShyGlance-1,Basic,Attack,1,G26,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,9
+TonoHanna,ShyGlance-1,Basic,Attack,1,G26,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,11
 TonoHanna,ShyGlance-1,Basic,Attack,1,G26,RUBY_RAIDERS_NORMAL,1,0.4091,9,1,0.6061,9
 TonoHanna,ShyGlance-1,Basic,Attack,1,G26,SLIMES_NORMAL,1,0.4848,11,1,0.3636,10
 TonoHanna,ShyGlance-1,Basic,Attack,1,G26,SLITHERING_STRANGLER_NORMAL,0,1.0000,10,1,0.6061,10
@@ -2745,7 +2745,7 @@ TonoHanna,ShyGlance-1,Basic,Attack,1,G33,INKLETS_NORMAL,1,0.3333,8,1,0.3636,6
 TonoHanna,ShyGlance-1,Basic,Attack,1,G33,MAWLER_NORMAL,1,0.3636,8,1,0.4091,9
 TonoHanna,ShyGlance-1,Basic,Attack,1,G33,NIBBITS_NORMAL,0,1.0000,10,1,0.5000,10
 TonoHanna,ShyGlance-1,Basic,Attack,1,G33,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.8939,10
-TonoHanna,ShyGlance-1,Basic,Attack,1,G33,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,10
+TonoHanna,ShyGlance-1,Basic,Attack,1,G33,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,ShyGlance-1,Basic,Attack,1,G33,RUBY_RAIDERS_NORMAL,0,1.0000,11,1,0.8485,11
 TonoHanna,ShyGlance-1,Basic,Attack,1,G33,SLIMES_NORMAL,1,0.3788,11,1,0.2879,10
 TonoHanna,ShyGlance-1,Basic,Attack,1,G33,SLITHERING_STRANGLER_NORMAL,0,1.0000,10,1,0.6212,8
@@ -2943,7 +2943,7 @@ TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G4,INKLETS_NORMAL,1,0.1667,5,1,0.1061
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G4,MAWLER_NORMAL,1,0.5000,9,1,0.3636,7
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G4,NIBBITS_NORMAL,1,0.7273,9,1,0.5455,11
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G4,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.9545,11
-TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G4,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,10
+TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G4,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,8
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G4,RUBY_RAIDERS_NORMAL,1,0.3030,6,1,0.2121,6
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G4,SLIMES_NORMAL,1,0.2576,8,1,0.4848,10
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G4,SLITHERING_STRANGLER_NORMAL,1,0.6061,9,1,0.8030,10
@@ -3033,7 +3033,7 @@ TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G9,INKLETS_NORMAL,1,0.2424,5,1,0.2121
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G9,MAWLER_NORMAL,1,0.3485,7,1,0.3182,9
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G9,NIBBITS_NORMAL,1,0.5909,9,1,0.6212,11
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G9,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.9091,12
-TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G9,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,9
+TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G9,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G9,RUBY_RAIDERS_NORMAL,1,0.2121,7,1,0.5758,8
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G9,SLIMES_NORMAL,1,0.1364,7,1,0.3333,10
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G9,SLITHERING_STRANGLER_NORMAL,1,0.3182,8,1,0.6515,9
@@ -3141,7 +3141,7 @@ TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G15,INKLETS_NORMAL,1,0.2727,6,1,0.242
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G15,MAWLER_NORMAL,1,0.1970,8,1,0.3333,8
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G15,NIBBITS_NORMAL,1,0.5152,9,1,0.8788,11
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G15,OVERGROWTH_CRAWLERS,1,0.8788,11,1,0.8636,11
-TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G15,PHROG_PARASITE_ELITE,0,1.0000,13,0,1.0000,10
+TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G15,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G15,RUBY_RAIDERS_NORMAL,1,0.3939,8,1,0.5000,8
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G15,SLIMES_NORMAL,1,0.3636,8,1,0.3182,10
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G15,SLITHERING_STRANGLER_NORMAL,1,0.5152,8,1,0.4091,8
@@ -3195,7 +3195,7 @@ TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G18,INKLETS_NORMAL,1,0.1818,4,1,0.106
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G18,MAWLER_NORMAL,1,0.3788,7,1,0.2879,8
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G18,NIBBITS_NORMAL,1,0.6212,11,1,0.5455,11
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G18,OVERGROWTH_CRAWLERS,1,0.5152,9,1,0.9242,11
-TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G18,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,11
+TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G18,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,11
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G18,RUBY_RAIDERS_NORMAL,1,0.3182,7,1,0.3788,7
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G18,SLIMES_NORMAL,1,0.5152,10,1,0.6061,12
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G18,SLITHERING_STRANGLER_NORMAL,1,0.4242,7,1,0.5455,8
@@ -3213,7 +3213,7 @@ TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G19,INKLETS_NORMAL,1,0.2273,6,1,0.136
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G19,MAWLER_NORMAL,1,0.2576,6,1,0.3788,7
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G19,NIBBITS_NORMAL,1,0.4697,10,1,0.4848,12
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G19,OVERGROWTH_CRAWLERS,1,0.9394,10,1,0.6667,10
-TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G19,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
+TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G19,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G19,RUBY_RAIDERS_NORMAL,1,0.3939,7,1,0.5455,8
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G19,SLIMES_NORMAL,1,0.2879,9,1,0.4091,10
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G19,SLITHERING_STRANGLER_NORMAL,1,0.4545,7,1,0.7121,9
@@ -3231,7 +3231,7 @@ TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G20,INKLETS_NORMAL,1,0.2121,6,1,0.136
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G20,MAWLER_NORMAL,1,0.2576,7,1,0.4697,10
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G20,NIBBITS_NORMAL,1,0.6212,11,1,0.4394,11
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G20,OVERGROWTH_CRAWLERS,1,0.6515,9,1,0.7727,10
-TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G20,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
+TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G20,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G20,RUBY_RAIDERS_NORMAL,1,0.3788,7,1,0.3182,7
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G20,SLIMES_NORMAL,1,0.3636,10,1,0.3485,11
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G20,SLITHERING_STRANGLER_NORMAL,1,0.5455,8,1,0.4697,8
@@ -3267,7 +3267,7 @@ TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G22,INKLETS_NORMAL,1,0.2879,4,1,0.272
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G22,MAWLER_NORMAL,1,0.4242,7,1,0.3788,8
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G22,NIBBITS_NORMAL,1,0.6212,12,1,0.5152,11
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G22,OVERGROWTH_CRAWLERS,0,1.0000,10,0,1.0000,9
-TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G22,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,9
+TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G22,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G22,RUBY_RAIDERS_NORMAL,1,0.0455,6,1,0.3182,8
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G22,SLIMES_NORMAL,1,0.2576,8,1,0.5758,10
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G22,SLITHERING_STRANGLER_NORMAL,1,0.6970,9,1,0.6515,8
@@ -3339,7 +3339,7 @@ TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G26,INKLETS_NORMAL,1,0.2727,5,1,0.227
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G26,MAWLER_NORMAL,1,0.3939,8,1,0.2727,8
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G26,NIBBITS_NORMAL,1,0.6818,11,1,0.6515,11
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G26,OVERGROWTH_CRAWLERS,1,0.5606,10,1,0.9545,10
-TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G26,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
+TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G26,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,11
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G26,RUBY_RAIDERS_NORMAL,1,0.4545,7,1,0.6061,9
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G26,SLIMES_NORMAL,1,0.4091,10,1,0.3636,10
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G26,SLITHERING_STRANGLER_NORMAL,1,0.3788,8,1,0.6061,10
@@ -3411,7 +3411,7 @@ TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G30,INKLETS_NORMAL,1,0.2879,5,1,0.166
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G30,MAWLER_NORMAL,1,0.5152,8,1,0.5000,8
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G30,NIBBITS_NORMAL,1,0.5606,9,0,1.0000,11
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G30,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.7273,11
-TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G30,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,9
+TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G30,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,9
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G30,RUBY_RAIDERS_NORMAL,1,0.3939,8,1,0.6212,7
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G30,SLIMES_NORMAL,1,0.2424,7,1,0.2727,9
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G30,SLITHERING_STRANGLER_NORMAL,1,0.3182,8,1,0.3182,8
@@ -3465,7 +3465,7 @@ TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G33,INKLETS_NORMAL,1,0.2273,5,1,0.363
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G33,MAWLER_NORMAL,1,0.3636,7,1,0.4091,9
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G33,NIBBITS_NORMAL,1,0.6818,9,1,0.5000,10
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G33,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.8939,10
-TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G33,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,10
+TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G33,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G33,RUBY_RAIDERS_NORMAL,1,0.3333,7,1,0.8485,11
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G33,SLIMES_NORMAL,1,0.1667,9,1,0.2879,10
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G33,SLITHERING_STRANGLER_NORMAL,1,0.7273,8,1,0.6212,8
@@ -3483,7 +3483,7 @@ TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G34,INKLETS_NORMAL,1,0.1364,5,1,0.166
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G34,MAWLER_NORMAL,1,0.3636,7,1,0.4545,8
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G34,NIBBITS_NORMAL,1,0.4848,8,1,0.6061,10
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G34,OVERGROWTH_CRAWLERS,1,0.8636,11,1,0.9091,11
-TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G34,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,11
+TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G34,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,11
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G34,RUBY_RAIDERS_NORMAL,1,0.4545,9,1,0.5000,9
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G34,SLIMES_NORMAL,1,0.2727,8,1,0.3333,9
 TonoHanna,StrikeTonoHanna+1,Basic,Attack,1,G34,SLITHERING_STRANGLER_NORMAL,1,0.9394,10,1,0.7273,10
@@ -3645,7 +3645,7 @@ TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G3,INKLETS_NORMAL,1,0.1970,6,1,0.3333
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G3,MAWLER_NORMAL,1,0.4545,8,1,0.5455,8
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G3,NIBBITS_NORMAL,1,0.4697,11,1,0.8030,11
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G3,OVERGROWTH_CRAWLERS,0,1.0000,12,0,1.0000,9
-TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G3,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,11
+TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G3,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,11
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G3,RUBY_RAIDERS_NORMAL,1,0.3182,11,1,0.4394,7
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G3,SLIMES_NORMAL,1,0.6515,13,1,0.1515,9
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G3,SLITHERING_STRANGLER_NORMAL,1,0.7273,10,0,1.0000,9
@@ -3663,7 +3663,7 @@ TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G4,INKLETS_NORMAL,1,0.1970,5,1,0.1061
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G4,MAWLER_NORMAL,1,0.2273,8,1,0.3636,7
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G4,NIBBITS_NORMAL,1,0.4242,11,1,0.5455,11
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G4,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.9545,11
-TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G4,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,10
+TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G4,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G4,RUBY_RAIDERS_NORMAL,1,0.3939,8,1,0.2121,6
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G4,SLIMES_NORMAL,1,0.2879,10,1,0.4848,10
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G4,SLITHERING_STRANGLER_NORMAL,1,0.8939,11,1,0.8030,10
@@ -3681,7 +3681,7 @@ TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G5,INKLETS_NORMAL,1,0.1818,5,1,0.1667
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G5,MAWLER_NORMAL,1,0.1970,9,1,0.2121,8
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G5,NIBBITS_NORMAL,1,0.5455,10,1,0.5909,11
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G5,OVERGROWTH_CRAWLERS,1,0.5303,12,1,0.9242,12
-TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G5,PHROG_PARASITE_ELITE,0,1.0000,6,0,1.0000,8
+TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G5,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,8
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G5,RUBY_RAIDERS_NORMAL,1,0.3788,8,1,0.4848,7
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G5,SLIMES_NORMAL,1,0.1970,11,1,0.3182,7
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G5,SLITHERING_STRANGLER_NORMAL,1,0.7121,10,1,0.8182,10
@@ -3753,7 +3753,7 @@ TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G9,INKLETS_NORMAL,1,0.3333,7,1,0.2121
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G9,MAWLER_NORMAL,1,0.1515,10,1,0.3182,9
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G9,NIBBITS_NORMAL,1,0.5303,10,1,0.6212,11
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G9,OVERGROWTH_CRAWLERS,1,0.9394,12,1,0.9091,12
-TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G9,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,9
+TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G9,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,8
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G9,RUBY_RAIDERS_NORMAL,1,0.3788,8,1,0.5758,8
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G9,SLIMES_NORMAL,1,0.1515,10,1,0.3333,10
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G9,SLITHERING_STRANGLER_NORMAL,1,0.6970,9,1,0.6515,9
@@ -3933,7 +3933,7 @@ TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G19,INKLETS_NORMAL,1,0.1061,4,1,0.136
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G19,MAWLER_NORMAL,1,0.3333,9,1,0.3788,7
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G19,NIBBITS_NORMAL,1,0.5000,13,1,0.4848,12
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G19,OVERGROWTH_CRAWLERS,1,0.8030,12,1,0.6667,10
-TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G19,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
+TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G19,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G19,RUBY_RAIDERS_NORMAL,1,0.4697,10,1,0.5455,8
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G19,SLIMES_NORMAL,1,0.2879,10,1,0.4091,10
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G19,SLITHERING_STRANGLER_NORMAL,1,0.4848,9,1,0.7121,9
@@ -4059,7 +4059,7 @@ TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G26,INKLETS_NORMAL,1,0.2273,5,1,0.227
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G26,MAWLER_NORMAL,1,0.1515,9,1,0.2727,8
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G26,NIBBITS_NORMAL,1,0.7121,10,1,0.6515,11
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G26,OVERGROWTH_CRAWLERS,0,1.0000,12,1,0.9545,10
-TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G26,PHROG_PARASITE_ELITE,0,1.0000,13,0,1.0000,9
+TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G26,PHROG_PARASITE_ELITE,0,1.0000,13,0,1.0000,11
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G26,RUBY_RAIDERS_NORMAL,1,0.1970,8,1,0.6061,9
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G26,SLIMES_NORMAL,1,0.3939,10,1,0.3636,10
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G26,SLITHERING_STRANGLER_NORMAL,1,0.7727,10,1,0.6061,10
@@ -4131,7 +4131,7 @@ TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G30,INKLETS_NORMAL,1,0.3485,6,1,0.166
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G30,MAWLER_NORMAL,1,0.4394,8,1,0.5000,8
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G30,NIBBITS_NORMAL,1,0.7424,11,0,1.0000,11
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G30,OVERGROWTH_CRAWLERS,0,1.0000,12,1,0.7273,11
-TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G30,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
+TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G30,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,9
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G30,RUBY_RAIDERS_NORMAL,1,0.5455,9,1,0.6212,7
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G30,SLIMES_NORMAL,1,0.2727,12,1,0.2727,9
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G30,SLITHERING_STRANGLER_NORMAL,1,0.2879,8,1,0.3182,8
@@ -4185,7 +4185,7 @@ TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G33,INKLETS_NORMAL,1,0.1364,5,1,0.363
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G33,MAWLER_NORMAL,1,0.2424,9,1,0.4091,9
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G33,NIBBITS_NORMAL,1,0.5000,10,1,0.5000,10
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G33,OVERGROWTH_CRAWLERS,1,0.9545,12,1,0.8939,10
-TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G33,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,10
+TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G33,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G33,RUBY_RAIDERS_NORMAL,1,0.4545,11,1,0.8485,11
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G33,SLIMES_NORMAL,1,0.2424,9,1,0.2879,10
 TonoHanna,StrikeTonoHanna-1,Basic,Attack,1,G33,SLITHERING_STRANGLER_NORMAL,1,0.6515,8,1,0.6212,8
@@ -4383,7 +4383,7 @@ TonoHanna,Suspicion+1,Basic,Skill,0,G4,INKLETS_NORMAL,1,0.1667,5,1,0.1061,5
 TonoHanna,Suspicion+1,Basic,Skill,0,G4,MAWLER_NORMAL,1,0.3788,7,1,0.3636,7
 TonoHanna,Suspicion+1,Basic,Skill,0,G4,NIBBITS_NORMAL,1,0.4697,11,1,0.5455,11
 TonoHanna,Suspicion+1,Basic,Skill,0,G4,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.9545,11
-TonoHanna,Suspicion+1,Basic,Skill,0,G4,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,10
+TonoHanna,Suspicion+1,Basic,Skill,0,G4,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,8
 TonoHanna,Suspicion+1,Basic,Skill,0,G4,RUBY_RAIDERS_NORMAL,1,0.1667,8,1,0.2121,6
 TonoHanna,Suspicion+1,Basic,Skill,0,G4,SLIMES_NORMAL,1,0.3788,8,1,0.4848,10
 TonoHanna,Suspicion+1,Basic,Skill,0,G4,SLITHERING_STRANGLER_NORMAL,1,0.9545,10,1,0.8030,10
@@ -4473,7 +4473,7 @@ TonoHanna,Suspicion+1,Basic,Skill,0,G9,INKLETS_NORMAL,1,0.2576,5,1,0.2121,5
 TonoHanna,Suspicion+1,Basic,Skill,0,G9,MAWLER_NORMAL,1,0.2424,8,1,0.3182,9
 TonoHanna,Suspicion+1,Basic,Skill,0,G9,NIBBITS_NORMAL,1,0.7576,13,1,0.6212,11
 TonoHanna,Suspicion+1,Basic,Skill,0,G9,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.9091,12
-TonoHanna,Suspicion+1,Basic,Skill,0,G9,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
+TonoHanna,Suspicion+1,Basic,Skill,0,G9,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,Suspicion+1,Basic,Skill,0,G9,RUBY_RAIDERS_NORMAL,1,0.2424,7,1,0.5758,8
 TonoHanna,Suspicion+1,Basic,Skill,0,G9,SLIMES_NORMAL,1,0.3636,9,1,0.3333,10
 TonoHanna,Suspicion+1,Basic,Skill,0,G9,SLITHERING_STRANGLER_NORMAL,1,0.2424,8,1,0.6515,9
@@ -4779,7 +4779,7 @@ TonoHanna,Suspicion+1,Basic,Skill,0,G26,INKLETS_NORMAL,1,0.2879,5,1,0.2273,5
 TonoHanna,Suspicion+1,Basic,Skill,0,G26,MAWLER_NORMAL,1,0.3333,8,1,0.2727,8
 TonoHanna,Suspicion+1,Basic,Skill,0,G26,NIBBITS_NORMAL,1,0.6818,10,1,0.6515,11
 TonoHanna,Suspicion+1,Basic,Skill,0,G26,OVERGROWTH_CRAWLERS,1,0.8788,10,1,0.9545,10
-TonoHanna,Suspicion+1,Basic,Skill,0,G26,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,9
+TonoHanna,Suspicion+1,Basic,Skill,0,G26,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,11
 TonoHanna,Suspicion+1,Basic,Skill,0,G26,RUBY_RAIDERS_NORMAL,1,0.5455,9,1,0.6061,9
 TonoHanna,Suspicion+1,Basic,Skill,0,G26,SLIMES_NORMAL,1,0.3030,10,1,0.3636,10
 TonoHanna,Suspicion+1,Basic,Skill,0,G26,SLITHERING_STRANGLER_NORMAL,1,0.1667,8,1,0.6061,10
@@ -4905,7 +4905,7 @@ TonoHanna,Suspicion+1,Basic,Skill,0,G33,INKLETS_NORMAL,1,0.2424,6,1,0.3636,6
 TonoHanna,Suspicion+1,Basic,Skill,0,G33,MAWLER_NORMAL,1,0.3939,9,1,0.4091,9
 TonoHanna,Suspicion+1,Basic,Skill,0,G33,NIBBITS_NORMAL,1,0.5606,11,1,0.5000,10
 TonoHanna,Suspicion+1,Basic,Skill,0,G33,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.8939,10
-TonoHanna,Suspicion+1,Basic,Skill,0,G33,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
+TonoHanna,Suspicion+1,Basic,Skill,0,G33,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,8
 TonoHanna,Suspicion+1,Basic,Skill,0,G33,RUBY_RAIDERS_NORMAL,1,0.2424,6,1,0.8485,11
 TonoHanna,Suspicion+1,Basic,Skill,0,G33,SLIMES_NORMAL,1,0.3485,9,1,0.2879,10
 TonoHanna,Suspicion+1,Basic,Skill,0,G33,SLITHERING_STRANGLER_NORMAL,1,0.7727,9,1,0.6212,8
@@ -5103,7 +5103,7 @@ TonoHanna,Suspicion-1,Basic,Skill,0,G4,INKLETS_NORMAL,1,0.3333,6,1,0.1061,5
 TonoHanna,Suspicion-1,Basic,Skill,0,G4,MAWLER_NORMAL,1,0.3788,10,1,0.3636,7
 TonoHanna,Suspicion-1,Basic,Skill,0,G4,NIBBITS_NORMAL,0,1.0000,11,1,0.5455,11
 TonoHanna,Suspicion-1,Basic,Skill,0,G4,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.9545,11
-TonoHanna,Suspicion-1,Basic,Skill,0,G4,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,10
+TonoHanna,Suspicion-1,Basic,Skill,0,G4,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,8
 TonoHanna,Suspicion-1,Basic,Skill,0,G4,RUBY_RAIDERS_NORMAL,1,0.3939,8,1,0.2121,6
 TonoHanna,Suspicion-1,Basic,Skill,0,G4,SLIMES_NORMAL,1,0.2879,8,1,0.4848,10
 TonoHanna,Suspicion-1,Basic,Skill,0,G4,SLITHERING_STRANGLER_NORMAL,1,0.7879,10,1,0.8030,10
@@ -5193,7 +5193,7 @@ TonoHanna,Suspicion-1,Basic,Skill,0,G9,INKLETS_NORMAL,1,0.2576,5,1,0.2121,5
 TonoHanna,Suspicion-1,Basic,Skill,0,G9,MAWLER_NORMAL,1,0.2273,12,1,0.3182,9
 TonoHanna,Suspicion-1,Basic,Skill,0,G9,NIBBITS_NORMAL,1,0.9697,14,1,0.6212,11
 TonoHanna,Suspicion-1,Basic,Skill,0,G9,OVERGROWTH_CRAWLERS,0,1.0000,12,1,0.9091,12
-TonoHanna,Suspicion-1,Basic,Skill,0,G9,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,9
+TonoHanna,Suspicion-1,Basic,Skill,0,G9,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,8
 TonoHanna,Suspicion-1,Basic,Skill,0,G9,RUBY_RAIDERS_NORMAL,1,0.3182,8,1,0.5758,8
 TonoHanna,Suspicion-1,Basic,Skill,0,G9,SLIMES_NORMAL,1,0.8182,14,1,0.3333,10
 TonoHanna,Suspicion-1,Basic,Skill,0,G9,SLITHERING_STRANGLER_NORMAL,1,0.7879,9,1,0.6515,9
@@ -5499,7 +5499,7 @@ TonoHanna,Suspicion-1,Basic,Skill,0,G26,INKLETS_NORMAL,1,0.2424,5,1,0.2273,5
 TonoHanna,Suspicion-1,Basic,Skill,0,G26,MAWLER_NORMAL,1,0.2727,12,1,0.2727,8
 TonoHanna,Suspicion-1,Basic,Skill,0,G26,NIBBITS_NORMAL,0,1.0000,9,1,0.6515,11
 TonoHanna,Suspicion-1,Basic,Skill,0,G26,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.9545,10
-TonoHanna,Suspicion-1,Basic,Skill,0,G26,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
+TonoHanna,Suspicion-1,Basic,Skill,0,G26,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,11
 TonoHanna,Suspicion-1,Basic,Skill,0,G26,RUBY_RAIDERS_NORMAL,1,0.1515,7,1,0.6061,9
 TonoHanna,Suspicion-1,Basic,Skill,0,G26,SLIMES_NORMAL,1,0.2121,10,1,0.3636,10
 TonoHanna,Suspicion-1,Basic,Skill,0,G26,SLITHERING_STRANGLER_NORMAL,1,0.9545,10,1,0.6061,10
@@ -5571,7 +5571,7 @@ TonoHanna,Suspicion-1,Basic,Skill,0,G30,INKLETS_NORMAL,1,0.2273,5,1,0.1667,5
 TonoHanna,Suspicion-1,Basic,Skill,0,G30,MAWLER_NORMAL,1,0.4848,9,1,0.5000,8
 TonoHanna,Suspicion-1,Basic,Skill,0,G30,NIBBITS_NORMAL,1,0.9545,13,0,1.0000,11
 TonoHanna,Suspicion-1,Basic,Skill,0,G30,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.7273,11
-TonoHanna,Suspicion-1,Basic,Skill,0,G30,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
+TonoHanna,Suspicion-1,Basic,Skill,0,G30,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 TonoHanna,Suspicion-1,Basic,Skill,0,G30,RUBY_RAIDERS_NORMAL,1,0.7121,9,1,0.6212,7
 TonoHanna,Suspicion-1,Basic,Skill,0,G30,SLIMES_NORMAL,1,0.6667,10,1,0.2727,9
 TonoHanna,Suspicion-1,Basic,Skill,0,G30,SLITHERING_STRANGLER_NORMAL,1,0.4848,8,1,0.3182,8
@@ -5625,7 +5625,7 @@ TonoHanna,Suspicion-1,Basic,Skill,0,G33,INKLETS_NORMAL,1,0.1667,4,1,0.3636,6
 TonoHanna,Suspicion-1,Basic,Skill,0,G33,MAWLER_NORMAL,1,0.2121,12,1,0.4091,9
 TonoHanna,Suspicion-1,Basic,Skill,0,G33,NIBBITS_NORMAL,0,1.0000,11,1,0.5000,10
 TonoHanna,Suspicion-1,Basic,Skill,0,G33,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.8939,10
-TonoHanna,Suspicion-1,Basic,Skill,0,G33,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
+TonoHanna,Suspicion-1,Basic,Skill,0,G33,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,8
 TonoHanna,Suspicion-1,Basic,Skill,0,G33,RUBY_RAIDERS_NORMAL,1,0.5455,8,1,0.8485,11
 TonoHanna,Suspicion-1,Basic,Skill,0,G33,SLIMES_NORMAL,1,0.2576,9,1,0.2879,10
 TonoHanna,Suspicion-1,Basic,Skill,0,G33,SLITHERING_STRANGLER_NORMAL,1,0.6364,8,1,0.6212,8
@@ -5823,7 +5823,7 @@ TonoHanna,Thrifty+1,Basic,Skill,1,G4,INKLETS_NORMAL,1,0.1212,6,1,0.1061,5
 TonoHanna,Thrifty+1,Basic,Skill,1,G4,MAWLER_NORMAL,1,0.1818,11,1,0.3636,7
 TonoHanna,Thrifty+1,Basic,Skill,1,G4,NIBBITS_NORMAL,1,0.9091,10,1,0.5455,11
 TonoHanna,Thrifty+1,Basic,Skill,1,G4,OVERGROWTH_CRAWLERS,0,1.0000,12,1,0.9545,11
-TonoHanna,Thrifty+1,Basic,Skill,1,G4,PHROG_PARASITE_ELITE,0,1.0000,13,0,1.0000,10
+TonoHanna,Thrifty+1,Basic,Skill,1,G4,PHROG_PARASITE_ELITE,0,1.0000,13,0,1.0000,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G4,RUBY_RAIDERS_NORMAL,1,0.1515,8,1,0.2121,6
 TonoHanna,Thrifty+1,Basic,Skill,1,G4,SLIMES_NORMAL,1,0.3333,9,1,0.4848,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G4,SLITHERING_STRANGLER_NORMAL,1,0.7273,11,1,0.8030,10
@@ -5913,7 +5913,7 @@ TonoHanna,Thrifty+1,Basic,Skill,1,G9,INKLETS_NORMAL,1,0.1818,7,1,0.2121,5
 TonoHanna,Thrifty+1,Basic,Skill,1,G9,MAWLER_NORMAL,1,0.1061,9,1,0.3182,9
 TonoHanna,Thrifty+1,Basic,Skill,1,G9,NIBBITS_NORMAL,1,0.5455,12,1,0.6212,11
 TonoHanna,Thrifty+1,Basic,Skill,1,G9,OVERGROWTH_CRAWLERS,0,1.0000,12,1,0.9091,12
-TonoHanna,Thrifty+1,Basic,Skill,1,G9,PHROG_PARASITE_ELITE,0,1.0000,14,0,1.0000,9
+TonoHanna,Thrifty+1,Basic,Skill,1,G9,PHROG_PARASITE_ELITE,0,1.0000,14,0,1.0000,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G9,RUBY_RAIDERS_NORMAL,1,0.2424,8,1,0.5758,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G9,SLIMES_NORMAL,1,0.0758,10,1,0.3333,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G9,SLITHERING_STRANGLER_NORMAL,1,0.4545,9,1,0.6515,9
@@ -5931,7 +5931,7 @@ TonoHanna,Thrifty+1,Basic,Skill,1,G10,INKLETS_NORMAL,1,0.1364,5,1,0.0606,4
 TonoHanna,Thrifty+1,Basic,Skill,1,G10,MAWLER_NORMAL,1,0.2879,9,1,0.3030,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G10,NIBBITS_NORMAL,1,0.6061,14,1,0.6970,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G10,OVERGROWTH_CRAWLERS,1,0.7879,12,0,1.0000,10
-TonoHanna,Thrifty+1,Basic,Skill,1,G10,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,12
+TonoHanna,Thrifty+1,Basic,Skill,1,G10,PHROG_PARASITE_ELITE,0,1.0000,14,0,1.0000,12
 TonoHanna,Thrifty+1,Basic,Skill,1,G10,RUBY_RAIDERS_NORMAL,1,0.2424,9,1,0.2727,7
 TonoHanna,Thrifty+1,Basic,Skill,1,G10,SLIMES_NORMAL,1,0.2121,9,1,0.2879,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G10,SLITHERING_STRANGLER_NORMAL,1,0.5152,10,1,0.6364,10
@@ -5967,7 +5967,7 @@ TonoHanna,Thrifty+1,Basic,Skill,1,G12,INKLETS_NORMAL,1,0.0758,4,1,0.2424,5
 TonoHanna,Thrifty+1,Basic,Skill,1,G12,MAWLER_NORMAL,1,0.2273,10,1,0.3030,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G12,NIBBITS_NORMAL,1,0.8788,13,1,0.7121,12
 TonoHanna,Thrifty+1,Basic,Skill,1,G12,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.5606,12
-TonoHanna,Thrifty+1,Basic,Skill,1,G12,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,10
+TonoHanna,Thrifty+1,Basic,Skill,1,G12,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G12,RUBY_RAIDERS_NORMAL,1,0.5000,8,1,0.4697,9
 TonoHanna,Thrifty+1,Basic,Skill,1,G12,SLIMES_NORMAL,1,0.0758,10,1,0.3788,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G12,SLITHERING_STRANGLER_NORMAL,1,0.4848,9,1,0.4394,8
@@ -5985,7 +5985,7 @@ TonoHanna,Thrifty+1,Basic,Skill,1,G13,INKLETS_NORMAL,1,0.2576,4,1,0.1212,5
 TonoHanna,Thrifty+1,Basic,Skill,1,G13,MAWLER_NORMAL,1,0.1212,9,1,0.3333,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G13,NIBBITS_NORMAL,1,0.3788,11,0,1.0000,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G13,OVERGROWTH_CRAWLERS,1,0.9394,13,0,1.0000,12
-TonoHanna,Thrifty+1,Basic,Skill,1,G13,PHROG_PARASITE_ELITE,0,1.0000,18,0,1.0000,10
+TonoHanna,Thrifty+1,Basic,Skill,1,G13,PHROG_PARASITE_ELITE,0,1.0000,13,0,1.0000,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G13,RUBY_RAIDERS_NORMAL,1,0.3182,5,1,0.2727,6
 TonoHanna,Thrifty+1,Basic,Skill,1,G13,SLIMES_NORMAL,1,0.3030,9,1,0.5303,11
 TonoHanna,Thrifty+1,Basic,Skill,1,G13,SLITHERING_STRANGLER_NORMAL,1,0.6515,12,1,0.5303,8
@@ -6003,7 +6003,7 @@ TonoHanna,Thrifty+1,Basic,Skill,1,G14,INKLETS_NORMAL,1,0.0909,5,1,0.1515,5
 TonoHanna,Thrifty+1,Basic,Skill,1,G14,MAWLER_NORMAL,1,0.0909,10,1,0.3636,9
 TonoHanna,Thrifty+1,Basic,Skill,1,G14,NIBBITS_NORMAL,1,0.6364,10,1,0.6364,11
 TonoHanna,Thrifty+1,Basic,Skill,1,G14,OVERGROWTH_CRAWLERS,0,1.0000,12,1,0.6818,12
-TonoHanna,Thrifty+1,Basic,Skill,1,G14,PHROG_PARASITE_ELITE,0,1.0000,14,0,1.0000,11
+TonoHanna,Thrifty+1,Basic,Skill,1,G14,PHROG_PARASITE_ELITE,1,0.8485,17,0,1.0000,11
 TonoHanna,Thrifty+1,Basic,Skill,1,G14,RUBY_RAIDERS_NORMAL,1,0.9242,11,1,0.5000,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G14,SLIMES_NORMAL,1,0.3030,10,1,0.3182,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G14,SLITHERING_STRANGLER_NORMAL,1,0.7576,11,1,0.5606,10
@@ -6039,7 +6039,7 @@ TonoHanna,Thrifty+1,Basic,Skill,1,G16,INKLETS_NORMAL,1,0.2121,7,1,0.3182,7
 TonoHanna,Thrifty+1,Basic,Skill,1,G16,MAWLER_NORMAL,1,0.3030,11,1,0.4394,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G16,NIBBITS_NORMAL,1,0.6212,13,1,0.5909,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G16,OVERGROWTH_CRAWLERS,1,0.6970,12,1,0.7576,9
-TonoHanna,Thrifty+1,Basic,Skill,1,G16,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,12
+TonoHanna,Thrifty+1,Basic,Skill,1,G16,PHROG_PARASITE_ELITE,0,1.0000,14,0,1.0000,12
 TonoHanna,Thrifty+1,Basic,Skill,1,G16,RUBY_RAIDERS_NORMAL,1,0.1364,7,1,0.2879,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G16,SLIMES_NORMAL,1,0.1212,7,1,0.3636,9
 TonoHanna,Thrifty+1,Basic,Skill,1,G16,SLITHERING_STRANGLER_NORMAL,1,0.9242,12,1,0.9545,9
@@ -6129,7 +6129,7 @@ TonoHanna,Thrifty+1,Basic,Skill,1,G21,INKLETS_NORMAL,1,0.1061,4,1,0.2576,5
 TonoHanna,Thrifty+1,Basic,Skill,1,G21,MAWLER_NORMAL,1,0.3636,8,1,0.2273,9
 TonoHanna,Thrifty+1,Basic,Skill,1,G21,NIBBITS_NORMAL,1,0.6212,10,1,0.6515,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G21,OVERGROWTH_CRAWLERS,1,0.7273,11,1,0.8182,12
-TonoHanna,Thrifty+1,Basic,Skill,1,G21,PHROG_PARASITE_ELITE,0,1.0000,13,0,1.0000,10
+TonoHanna,Thrifty+1,Basic,Skill,1,G21,PHROG_PARASITE_ELITE,0,1.0000,14,0,1.0000,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G21,RUBY_RAIDERS_NORMAL,1,0.4848,8,1,0.4848,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G21,SLIMES_NORMAL,1,0.1061,11,1,0.3030,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G21,SLITHERING_STRANGLER_NORMAL,1,0.5606,10,1,0.6970,8
@@ -6147,7 +6147,7 @@ TonoHanna,Thrifty+1,Basic,Skill,1,G22,INKLETS_NORMAL,1,0.2273,5,1,0.2727,5
 TonoHanna,Thrifty+1,Basic,Skill,1,G22,MAWLER_NORMAL,1,0.4091,10,1,0.3788,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G22,NIBBITS_NORMAL,1,0.5909,14,1,0.5152,11
 TonoHanna,Thrifty+1,Basic,Skill,1,G22,OVERGROWTH_CRAWLERS,0,1.0000,13,0,1.0000,9
-TonoHanna,Thrifty+1,Basic,Skill,1,G22,PHROG_PARASITE_ELITE,0,1.0000,14,0,1.0000,9
+TonoHanna,Thrifty+1,Basic,Skill,1,G22,PHROG_PARASITE_ELITE,0,1.0000,15,0,1.0000,9
 TonoHanna,Thrifty+1,Basic,Skill,1,G22,RUBY_RAIDERS_NORMAL,1,0.3333,9,1,0.3182,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G22,SLIMES_NORMAL,1,0.3333,11,1,0.5758,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G22,SLITHERING_STRANGLER_NORMAL,1,0.6818,10,1,0.6515,8
@@ -6219,7 +6219,7 @@ TonoHanna,Thrifty+1,Basic,Skill,1,G26,INKLETS_NORMAL,1,0.1667,4,1,0.2273,5
 TonoHanna,Thrifty+1,Basic,Skill,1,G26,MAWLER_NORMAL,1,0.2879,9,1,0.2727,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G26,NIBBITS_NORMAL,1,0.6061,11,1,0.6515,11
 TonoHanna,Thrifty+1,Basic,Skill,1,G26,OVERGROWTH_CRAWLERS,1,0.5455,11,1,0.9545,10
-TonoHanna,Thrifty+1,Basic,Skill,1,G26,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,9
+TonoHanna,Thrifty+1,Basic,Skill,1,G26,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,11
 TonoHanna,Thrifty+1,Basic,Skill,1,G26,RUBY_RAIDERS_NORMAL,1,0.5455,8,1,0.6061,9
 TonoHanna,Thrifty+1,Basic,Skill,1,G26,SLIMES_NORMAL,1,0.4545,10,1,0.3636,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G26,SLITHERING_STRANGLER_NORMAL,1,0.4848,10,1,0.6061,10
@@ -6345,7 +6345,7 @@ TonoHanna,Thrifty+1,Basic,Skill,1,G33,INKLETS_NORMAL,1,0.1818,6,1,0.3636,6
 TonoHanna,Thrifty+1,Basic,Skill,1,G33,MAWLER_NORMAL,1,0.2727,9,1,0.4091,9
 TonoHanna,Thrifty+1,Basic,Skill,1,G33,NIBBITS_NORMAL,1,0.8636,13,1,0.5000,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G33,OVERGROWTH_CRAWLERS,0,1.0000,12,1,0.8939,10
-TonoHanna,Thrifty+1,Basic,Skill,1,G33,PHROG_PARASITE_ELITE,0,1.0000,15,0,1.0000,10
+TonoHanna,Thrifty+1,Basic,Skill,1,G33,PHROG_PARASITE_ELITE,0,1.0000,13,0,1.0000,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G33,RUBY_RAIDERS_NORMAL,1,0.6364,11,1,0.8485,11
 TonoHanna,Thrifty+1,Basic,Skill,1,G33,SLIMES_NORMAL,1,0.1667,10,1,0.2879,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G33,SLITHERING_STRANGLER_NORMAL,1,0.6061,10,1,0.6212,8
@@ -6399,7 +6399,7 @@ TonoHanna,Thrifty+1,Basic,Skill,1,G36,INKLETS_NORMAL,1,0.0909,5,1,0.1667,5
 TonoHanna,Thrifty+1,Basic,Skill,1,G36,MAWLER_NORMAL,1,0.1364,10,1,0.1818,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G36,NIBBITS_NORMAL,1,0.7576,12,1,0.6970,12
 TonoHanna,Thrifty+1,Basic,Skill,1,G36,OVERGROWTH_CRAWLERS,1,0.9697,12,0,1.0000,9
-TonoHanna,Thrifty+1,Basic,Skill,1,G36,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,10
+TonoHanna,Thrifty+1,Basic,Skill,1,G36,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G36,RUBY_RAIDERS_NORMAL,1,0.2879,8,1,0.2424,6
 TonoHanna,Thrifty+1,Basic,Skill,1,G36,SLIMES_NORMAL,1,0.4091,10,1,0.3182,10
 TonoHanna,Thrifty+1,Basic,Skill,1,G36,SLITHERING_STRANGLER_NORMAL,1,0.5758,9,1,0.7121,9
@@ -6435,7 +6435,7 @@ TonoHanna,Thrifty+1,Basic,Skill,1,G38,INKLETS_NORMAL,1,0.1212,6,1,0.3182,5
 TonoHanna,Thrifty+1,Basic,Skill,1,G38,MAWLER_NORMAL,1,0.3030,12,1,0.3939,8
 TonoHanna,Thrifty+1,Basic,Skill,1,G38,NIBBITS_NORMAL,1,0.7273,12,0,1.0000,11
 TonoHanna,Thrifty+1,Basic,Skill,1,G38,OVERGROWTH_CRAWLERS,1,0.8485,12,1,0.8485,10
-TonoHanna,Thrifty+1,Basic,Skill,1,G38,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,12
+TonoHanna,Thrifty+1,Basic,Skill,1,G38,PHROG_PARASITE_ELITE,0,1.0000,13,0,1.0000,12
 TonoHanna,Thrifty+1,Basic,Skill,1,G38,RUBY_RAIDERS_NORMAL,1,0.1667,8,1,0.4545,7
 TonoHanna,Thrifty+1,Basic,Skill,1,G38,SLIMES_NORMAL,1,0.2879,10,1,0.5000,11
 TonoHanna,Thrifty+1,Basic,Skill,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.9242,12,1,0.8485,10
@@ -6543,7 +6543,7 @@ TonoHanna,Thrifty-1,Basic,Skill,1,G4,INKLETS_NORMAL,1,0.1970,4,1,0.1061,5
 TonoHanna,Thrifty-1,Basic,Skill,1,G4,MAWLER_NORMAL,1,0.4545,7,1,0.3636,7
 TonoHanna,Thrifty-1,Basic,Skill,1,G4,NIBBITS_NORMAL,1,0.9242,10,1,0.5455,11
 TonoHanna,Thrifty-1,Basic,Skill,1,G4,OVERGROWTH_CRAWLERS,1,0.7576,10,1,0.9545,11
-TonoHanna,Thrifty-1,Basic,Skill,1,G4,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,10
+TonoHanna,Thrifty-1,Basic,Skill,1,G4,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,8
 TonoHanna,Thrifty-1,Basic,Skill,1,G4,RUBY_RAIDERS_NORMAL,1,0.2727,8,1,0.2121,6
 TonoHanna,Thrifty-1,Basic,Skill,1,G4,SLIMES_NORMAL,1,0.3333,9,1,0.4848,10
 TonoHanna,Thrifty-1,Basic,Skill,1,G4,SLITHERING_STRANGLER_NORMAL,1,0.6818,8,1,0.8030,10
@@ -6633,7 +6633,7 @@ TonoHanna,Thrifty-1,Basic,Skill,1,G9,INKLETS_NORMAL,1,0.2273,5,1,0.2121,5
 TonoHanna,Thrifty-1,Basic,Skill,1,G9,MAWLER_NORMAL,1,0.3939,8,1,0.3182,9
 TonoHanna,Thrifty-1,Basic,Skill,1,G9,NIBBITS_NORMAL,1,0.8333,10,1,0.6212,11
 TonoHanna,Thrifty-1,Basic,Skill,1,G9,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.9091,12
-TonoHanna,Thrifty-1,Basic,Skill,1,G9,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
+TonoHanna,Thrifty-1,Basic,Skill,1,G9,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,Thrifty-1,Basic,Skill,1,G9,RUBY_RAIDERS_NORMAL,1,0.2727,7,1,0.5758,8
 TonoHanna,Thrifty-1,Basic,Skill,1,G9,SLIMES_NORMAL,1,0.6970,10,1,0.3333,10
 TonoHanna,Thrifty-1,Basic,Skill,1,G9,SLITHERING_STRANGLER_NORMAL,1,0.3182,8,1,0.6515,9
@@ -6939,7 +6939,7 @@ TonoHanna,Thrifty-1,Basic,Skill,1,G26,INKLETS_NORMAL,1,0.2424,5,1,0.2273,5
 TonoHanna,Thrifty-1,Basic,Skill,1,G26,MAWLER_NORMAL,1,0.3485,8,1,0.2727,8
 TonoHanna,Thrifty-1,Basic,Skill,1,G26,NIBBITS_NORMAL,1,0.7273,8,1,0.6515,11
 TonoHanna,Thrifty-1,Basic,Skill,1,G26,OVERGROWTH_CRAWLERS,1,0.8182,9,1,0.9545,10
-TonoHanna,Thrifty-1,Basic,Skill,1,G26,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
+TonoHanna,Thrifty-1,Basic,Skill,1,G26,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,11
 TonoHanna,Thrifty-1,Basic,Skill,1,G26,RUBY_RAIDERS_NORMAL,1,0.3788,6,1,0.6061,9
 TonoHanna,Thrifty-1,Basic,Skill,1,G26,SLIMES_NORMAL,1,0.4545,9,1,0.3636,10
 TonoHanna,Thrifty-1,Basic,Skill,1,G26,SLITHERING_STRANGLER_NORMAL,1,0.6970,9,1,0.6061,10
@@ -7065,7 +7065,7 @@ TonoHanna,Thrifty-1,Basic,Skill,1,G33,INKLETS_NORMAL,1,0.1061,4,1,0.3636,6
 TonoHanna,Thrifty-1,Basic,Skill,1,G33,MAWLER_NORMAL,1,0.3636,8,1,0.4091,9
 TonoHanna,Thrifty-1,Basic,Skill,1,G33,NIBBITS_NORMAL,1,0.7727,11,1,0.5000,10
 TonoHanna,Thrifty-1,Basic,Skill,1,G33,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.8939,10
-TonoHanna,Thrifty-1,Basic,Skill,1,G33,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,10
+TonoHanna,Thrifty-1,Basic,Skill,1,G33,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,8
 TonoHanna,Thrifty-1,Basic,Skill,1,G33,RUBY_RAIDERS_NORMAL,1,0.5758,6,1,0.8485,11
 TonoHanna,Thrifty-1,Basic,Skill,1,G33,SLIMES_NORMAL,1,0.3636,9,1,0.2879,10
 TonoHanna,Thrifty-1,Basic,Skill,1,G33,SLITHERING_STRANGLER_NORMAL,1,0.6061,8,1,0.6212,8
@@ -7263,7 +7263,7 @@ TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G4,INKLETS_NORMAL,1,0.2121,5,1,0.1061,
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G4,MAWLER_NORMAL,1,0.4545,8,1,0.3636,7
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G4,NIBBITS_NORMAL,1,0.6212,8,1,0.5455,11
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G4,OVERGROWTH_CRAWLERS,1,0.8182,10,1,0.9545,11
-TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G4,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
+TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G4,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,8
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G4,RUBY_RAIDERS_NORMAL,1,0.3333,5,1,0.2121,6
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G4,SLIMES_NORMAL,1,0.2273,8,1,0.4848,10
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G4,SLITHERING_STRANGLER_NORMAL,1,0.6818,10,1,0.8030,10
@@ -7353,7 +7353,7 @@ TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G9,INKLETS_NORMAL,1,0.2727,5,1,0.2121,
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G9,MAWLER_NORMAL,1,0.4394,7,1,0.3182,9
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G9,NIBBITS_NORMAL,1,0.7576,10,1,0.6212,11
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G9,OVERGROWTH_CRAWLERS,1,0.8485,12,1,0.9091,12
-TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G9,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
+TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G9,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,8
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G9,RUBY_RAIDERS_NORMAL,1,0.2576,7,1,0.5758,8
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G9,SLIMES_NORMAL,1,0.2727,8,1,0.3333,10
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G9,SLITHERING_STRANGLER_NORMAL,1,0.4394,8,1,0.6515,9
@@ -7407,7 +7407,7 @@ TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G12,INKLETS_NORMAL,1,0.4242,5,1,0.2424
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G12,MAWLER_NORMAL,1,0.2424,8,1,0.3030,8
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G12,NIBBITS_NORMAL,1,0.3788,9,1,0.7121,12
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G12,OVERGROWTH_CRAWLERS,1,0.8939,10,1,0.5606,12
-TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G12,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,10
+TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G12,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,10
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G12,RUBY_RAIDERS_NORMAL,1,0.6515,8,1,0.4697,9
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G12,SLIMES_NORMAL,1,0.2121,9,1,0.3788,10
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G12,SLITHERING_STRANGLER_NORMAL,1,0.4848,8,1,0.4394,8
@@ -7443,7 +7443,7 @@ TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G14,INKLETS_NORMAL,1,0.1667,5,1,0.1515
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G14,MAWLER_NORMAL,1,0.2424,8,1,0.3636,9
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G14,NIBBITS_NORMAL,1,0.8030,9,1,0.6364,11
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G14,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.6818,12
-TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G14,PHROG_PARASITE_ELITE,0,1.0000,12,0,1.0000,11
+TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G14,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,11
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G14,RUBY_RAIDERS_NORMAL,1,0.7273,8,1,0.5000,8
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G14,SLIMES_NORMAL,1,0.4697,9,1,0.3182,10
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G14,SLITHERING_STRANGLER_NORMAL,1,0.5455,8,1,0.5606,10
@@ -7541,7 +7541,7 @@ TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G19,SNAPPING_JAXFRUIT_NORMAL,1,0.6364,
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G19,THE_KIN_BOSS,0,1.0000,7,0,1.0000,8
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G19,VANTOM_BOSS,0,1.0000,11,0,1.0000,11
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G19,VINE_SHAMBLER_NORMAL,1,0.2424,8,1,0.1667,9
-TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G20,BYGONE_EFFIGY_ELITE,0,1.0000,9,0,1.0000,11
+TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G20,BYGONE_EFFIGY_ELITE,1,0.9848,11,0,1.0000,11
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G20,BYRDONIS_ELITE,0,1.0000,8,0,1.0000,8
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G20,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,8
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G20,CUBEX_CONSTRUCT_NORMAL,1,0.4242,7,1,0.9091,11
@@ -7569,7 +7569,7 @@ TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G21,INKLETS_NORMAL,1,0.2576,5,1,0.2576
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G21,MAWLER_NORMAL,1,0.5152,9,1,0.2273,9
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G21,NIBBITS_NORMAL,1,0.5909,10,1,0.6515,10
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G21,OVERGROWTH_CRAWLERS,1,0.7576,9,1,0.8182,12
-TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G21,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,10
+TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G21,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,10
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G21,RUBY_RAIDERS_NORMAL,1,0.7576,8,1,0.4848,10
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G21,SLIMES_NORMAL,1,0.4697,10,1,0.3030,10
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G21,SLITHERING_STRANGLER_NORMAL,1,0.6667,9,1,0.6970,8
@@ -7659,7 +7659,7 @@ TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G26,INKLETS_NORMAL,1,0.2273,5,1,0.2273
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G26,MAWLER_NORMAL,1,0.3182,8,1,0.2727,8
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G26,NIBBITS_NORMAL,1,0.5152,10,1,0.6515,11
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G26,OVERGROWTH_CRAWLERS,1,0.8636,11,1,0.9545,10
-TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G26,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
+TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G26,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,11
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G26,RUBY_RAIDERS_NORMAL,1,0.4545,7,1,0.6061,9
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G26,SLIMES_NORMAL,1,0.2424,8,1,0.3636,10
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G26,SLITHERING_STRANGLER_NORMAL,1,0.5606,8,1,0.6061,10
@@ -7785,7 +7785,7 @@ TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G33,INKLETS_NORMAL,1,0.2273,6,1,0.3636
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G33,MAWLER_NORMAL,1,0.3636,7,1,0.4091,9
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G33,NIBBITS_NORMAL,1,0.7121,9,1,0.5000,10
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G33,OVERGROWTH_CRAWLERS,1,0.9242,12,1,0.8939,10
-TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G33,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
+TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G33,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,8
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G33,RUBY_RAIDERS_NORMAL,1,0.3788,8,1,0.8485,11
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G33,SLIMES_NORMAL,1,0.2273,9,1,0.2879,10
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G33,SLITHERING_STRANGLER_NORMAL,1,0.8788,9,1,0.6212,8
@@ -7839,7 +7839,7 @@ TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G36,INKLETS_NORMAL,1,0.2576,5,1,0.1667
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G36,MAWLER_NORMAL,1,0.4394,8,1,0.1818,8
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G36,NIBBITS_NORMAL,1,0.6515,10,1,0.6970,12
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G36,OVERGROWTH_CRAWLERS,1,0.9394,11,0,1.0000,9
-TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G36,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
+TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G36,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,10
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G36,RUBY_RAIDERS_NORMAL,1,0.3030,7,1,0.2424,6
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G36,SLIMES_NORMAL,1,0.6061,8,1,0.3182,10
 TonoHanna,TraumaTonoHanna+1,Basic,Skill,0,G36,SLITHERING_STRANGLER_NORMAL,1,0.8030,10,1,0.7121,9
@@ -7983,7 +7983,7 @@ TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G4,INKLETS_NORMAL,1,0.1515,4,1,0.1061,
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G4,MAWLER_NORMAL,1,0.1970,9,1,0.3636,7
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G4,NIBBITS_NORMAL,1,0.5000,11,1,0.5455,11
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G4,OVERGROWTH_CRAWLERS,1,0.5606,12,1,0.9545,11
-TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G4,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,10
+TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G4,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G4,RUBY_RAIDERS_NORMAL,1,0.1061,7,1,0.2121,6
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G4,SLIMES_NORMAL,1,0.1667,10,1,0.4848,10
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G4,SLITHERING_STRANGLER_NORMAL,1,0.9697,11,1,0.8030,10
@@ -8073,7 +8073,7 @@ TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G9,INKLETS_NORMAL,1,0.1818,5,1,0.2121,
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G9,MAWLER_NORMAL,1,0.1364,10,1,0.3182,9
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G9,NIBBITS_NORMAL,1,0.6667,10,1,0.6212,11
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G9,OVERGROWTH_CRAWLERS,1,0.6212,10,1,0.9091,12
-TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G9,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
+TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G9,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G9,RUBY_RAIDERS_NORMAL,1,0.1667,6,1,0.5758,8
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G9,SLIMES_NORMAL,1,0.5000,10,1,0.3333,10
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G9,SLITHERING_STRANGLER_NORMAL,1,0.3333,7,1,0.6515,9
@@ -8181,7 +8181,7 @@ TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G15,INKLETS_NORMAL,1,0.2424,6,1,0.2424
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G15,MAWLER_NORMAL,1,0.2121,8,1,0.3333,8
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G15,NIBBITS_NORMAL,1,0.3939,9,1,0.8788,11
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G15,OVERGROWTH_CRAWLERS,1,0.9848,12,1,0.8636,11
-TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G15,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,10
+TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G15,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,10
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G15,RUBY_RAIDERS_NORMAL,1,0.5455,8,1,0.5000,8
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G15,SLIMES_NORMAL,1,0.1515,8,1,0.3182,10
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G15,SLITHERING_STRANGLER_NORMAL,1,0.4697,8,1,0.4091,8
@@ -8361,7 +8361,7 @@ TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G25,INKLETS_NORMAL,1,0.1515,5,1,0.1515
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G25,MAWLER_NORMAL,1,0.2727,7,1,0.3485,9
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G25,NIBBITS_NORMAL,1,0.3333,11,1,0.5455,9
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G25,OVERGROWTH_CRAWLERS,1,0.8636,12,1,0.8788,11
-TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G25,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
+TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G25,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,10
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G25,RUBY_RAIDERS_NORMAL,1,0.3636,10,1,0.5303,9
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G25,SLIMES_NORMAL,1,0.2576,9,1,0.3788,11
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G25,SLITHERING_STRANGLER_NORMAL,1,0.6212,9,1,0.4697,8
@@ -8379,7 +8379,7 @@ TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G26,INKLETS_NORMAL,1,0.0909,4,1,0.2273
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G26,MAWLER_NORMAL,1,0.2121,10,1,0.2727,8
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G26,NIBBITS_NORMAL,1,0.5455,11,1,0.6515,11
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G26,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.9545,10
-TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G26,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,9
+TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G26,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,11
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G26,RUBY_RAIDERS_NORMAL,1,0.0909,7,1,0.6061,9
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G26,SLIMES_NORMAL,1,0.3788,10,1,0.3636,10
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G26,SLITHERING_STRANGLER_NORMAL,1,0.7727,9,1,0.6061,10
@@ -8505,7 +8505,7 @@ TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G33,INKLETS_NORMAL,1,0.1212,3,1,0.3636
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G33,MAWLER_NORMAL,1,0.2121,8,1,0.4091,9
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G33,NIBBITS_NORMAL,1,0.5606,11,1,0.5000,10
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G33,OVERGROWTH_CRAWLERS,1,0.9697,12,1,0.8939,10
-TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G33,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
+TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G33,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,8
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G33,RUBY_RAIDERS_NORMAL,1,0.1667,7,1,0.8485,11
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G33,SLIMES_NORMAL,1,0.1818,9,1,0.2879,10
 TonoHanna,TraumaTonoHanna-1,Basic,Skill,0,G33,SLITHERING_STRANGLER_NORMAL,1,0.5455,8,1,0.6212,8

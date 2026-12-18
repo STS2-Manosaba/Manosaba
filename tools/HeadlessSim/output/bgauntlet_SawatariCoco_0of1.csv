@@ -167,7 +167,7 @@ SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G10,CEREMONIAL_BEAST_BOSS,0,1.00
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G10,CUBEX_CONSTRUCT_NORMAL,1,0.6167,8,1,0.3667,7
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G10,FLYCONID_NORMAL,1,0.5500,7,1,0.5500,7
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G10,FOGMOG_NORMAL,1,0.6167,13,1,0.3667,8
-SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G10,INKLETS_NORMAL,1,0.3667,5,1,0.3667,6
+SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G10,INKLETS_NORMAL,1,0.2833,5,1,0.3667,6
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G10,MAWLER_NORMAL,1,0.5000,7,1,0.5833,7
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G10,NIBBITS_NORMAL,1,0.7333,9,0,1.0000,8
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G10,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.9167,9
@@ -218,7 +218,7 @@ SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G12,VINE_SHAMBLER_NORMAL,1,0.416
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G13,BYGONE_EFFIGY_ELITE,0,1.0000,8,0,1.0000,7
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G13,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G13,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,7
-SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.4833,8,1,0.4667,6
+SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.4833,8,1,0.3833,7
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G13,FLYCONID_NORMAL,1,0.5333,9,1,0.4667,8
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G13,FOGMOG_NORMAL,1,0.7667,12,1,0.7333,12
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G13,INKLETS_NORMAL,1,0.6667,7,1,0.4500,6
@@ -671,7 +671,7 @@ SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G38,CEREMONIAL_BEAST_BOSS,0,1.00
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G38,CUBEX_CONSTRUCT_NORMAL,1,0.3500,7,1,0.4333,6
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G38,FLYCONID_NORMAL,1,0.4833,7,1,0.7833,9
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G38,FOGMOG_NORMAL,1,0.7167,11,1,0.8667,12
-SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G38,INKLETS_NORMAL,1,0.4667,6,1,0.4333,5
+SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G38,INKLETS_NORMAL,1,0.4667,6,1,0.3667,5
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G38,MAWLER_NORMAL,1,0.3333,7,1,0.3833,6
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G38,NIBBITS_NORMAL,1,0.9500,10,1,0.7667,9
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G38,OVERGROWTH_CRAWLERS,0,1.0000,10,1,0.8333,8
@@ -688,7 +688,7 @@ SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G39,BYRDONIS_ELITE,0,1.0000,8,0,
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G39,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,6
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G39,CUBEX_CONSTRUCT_NORMAL,1,0.2667,6,1,0.3333,6
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G39,FLYCONID_NORMAL,1,0.6000,9,1,0.6167,8
-SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G39,FOGMOG_NORMAL,1,0.8500,13,1,0.5000,9
+SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G39,FOGMOG_NORMAL,1,0.8500,13,1,0.4167,9
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G39,INKLETS_NORMAL,1,0.5500,6,1,0.4500,5
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G39,MAWLER_NORMAL,1,0.4667,7,1,0.4333,7
 SawatariCoco,DefendSawatariCoco+1,Basic,Skill,1,G39,NIBBITS_NORMAL,0,1.0000,9,1,0.6000,8
@@ -938,7 +938,7 @@ SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G12,VINE_SHAMBLER_NORMAL,1,0.450
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G13,BYGONE_EFFIGY_ELITE,0,1.0000,6,0,1.0000,7
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G13,BYRDONIS_ELITE,0,1.0000,6,0,1.0000,7
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G13,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,7
-SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3333,6,1,0.4667,6
+SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3333,6,1,0.3833,7
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G13,FLYCONID_NORMAL,1,0.5333,7,1,0.4667,8
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G13,FOGMOG_NORMAL,1,0.5000,9,1,0.7333,12
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G13,INKLETS_NORMAL,1,0.3333,4,1,0.4500,6
@@ -1252,7 +1252,7 @@ SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G30,MAWLER_NORMAL,1,0.4667,6,1,0
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G30,NIBBITS_NORMAL,1,0.7333,7,1,0.7333,8
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G30,OVERGROWTH_CRAWLERS,1,0.8667,8,1,0.7833,9
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G30,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
-SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G30,RUBY_RAIDERS_NORMAL,1,0.8500,6,1,0.9333,8
+SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G30,RUBY_RAIDERS_NORMAL,1,0.8500,7,1,0.9333,8
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G30,SLIMES_NORMAL,1,0.4000,8,1,0.5167,10
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G30,SLITHERING_STRANGLER_NORMAL,1,0.2667,6,1,0.2000,6
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G30,SNAPPING_JAXFRUIT_NORMAL,1,0.5667,8,1,0.5833,7
@@ -1352,7 +1352,7 @@ SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G35,VINE_SHAMBLER_NORMAL,1,0.183
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G36,BYGONE_EFFIGY_ELITE,0,1.0000,6,0,1.0000,6
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G36,BYRDONIS_ELITE,0,1.0000,6,0,1.0000,7
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G36,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,7
-SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G36,CUBEX_CONSTRUCT_NORMAL,1,0.3500,6,1,0.3667,6
+SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G36,CUBEX_CONSTRUCT_NORMAL,1,0.2667,6,1,0.3667,6
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G36,FLYCONID_NORMAL,1,0.4667,8,1,0.8500,8
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G36,FOGMOG_NORMAL,1,0.5833,8,1,0.4833,9
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G36,INKLETS_NORMAL,1,0.6167,6,1,0.5667,6
@@ -1391,7 +1391,7 @@ SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G38,CEREMONIAL_BEAST_BOSS,0,1.00
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G38,CUBEX_CONSTRUCT_NORMAL,1,0.3000,7,1,0.4333,6
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G38,FLYCONID_NORMAL,1,0.5000,7,1,0.7833,9
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G38,FOGMOG_NORMAL,1,0.7000,11,1,0.8667,12
-SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G38,INKLETS_NORMAL,1,0.3500,5,1,0.4333,5
+SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G38,INKLETS_NORMAL,1,0.3500,5,1,0.3667,5
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G38,MAWLER_NORMAL,1,0.3000,6,1,0.3833,6
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G38,NIBBITS_NORMAL,1,0.8500,8,1,0.7667,9
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G38,OVERGROWTH_CRAWLERS,1,0.8167,8,1,0.8333,8
@@ -1408,7 +1408,7 @@ SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G39,BYRDONIS_ELITE,0,1.0000,7,0,
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G39,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G39,CUBEX_CONSTRUCT_NORMAL,1,0.3833,6,1,0.3333,6
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G39,FLYCONID_NORMAL,1,0.6667,6,1,0.6167,8
-SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G39,FOGMOG_NORMAL,1,0.4833,8,1,0.5000,9
+SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G39,FOGMOG_NORMAL,1,0.4833,8,1,0.4167,9
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G39,INKLETS_NORMAL,1,0.3667,6,1,0.4500,5
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G39,MAWLER_NORMAL,1,0.5167,6,1,0.4333,7
 SawatariCoco,DefendSawatariCoco-1,Basic,Skill,1,G39,NIBBITS_NORMAL,1,0.7167,7,1,0.6000,8
@@ -1578,7 +1578,7 @@ SawatariCoco,ForMyOshi+1,Basic,Attack,1,G8,OVERGROWTH_CRAWLERS,1,0.5500,7,0,1.00
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G8,PHROG_PARASITE_ELITE,1,0.7833,11,0,1.0000,10
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G8,RUBY_RAIDERS_NORMAL,1,0.7000,5,1,0.7167,7
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G8,SLIMES_NORMAL,1,0.6000,9,1,0.6333,10
-SawatariCoco,ForMyOshi+1,Basic,Attack,1,G8,SLITHERING_STRANGLER_NORMAL,1,0.7167,7,1,0.5167,7
+SawatariCoco,ForMyOshi+1,Basic,Attack,1,G8,SLITHERING_STRANGLER_NORMAL,1,0.6333,8,1,0.5167,7
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G8,SNAPPING_JAXFRUIT_NORMAL,1,0.7333,6,1,0.7167,7
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G8,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G8,VANTOM_BOSS,0,1.0000,9,0,1.0000,10
@@ -1593,7 +1593,7 @@ SawatariCoco,ForMyOshi+1,Basic,Attack,1,G9,INKLETS_NORMAL,1,0.3667,5,1,0.4833,7
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G9,MAWLER_NORMAL,1,0.4500,6,1,0.3667,6
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G9,NIBBITS_NORMAL,1,0.9167,8,1,0.8333,9
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G9,OVERGROWTH_CRAWLERS,1,0.7333,8,1,0.9500,9
-SawatariCoco,ForMyOshi+1,Basic,Attack,1,G9,PHROG_PARASITE_ELITE,1,0.8833,10,0,1.0000,11
+SawatariCoco,ForMyOshi+1,Basic,Attack,1,G9,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,11
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G9,RUBY_RAIDERS_NORMAL,1,0.5000,7,1,0.3833,7
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G9,SLIMES_NORMAL,1,0.5000,7,1,0.7000,11
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G9,SLITHERING_STRANGLER_NORMAL,1,0.6667,5,1,0.5833,7
@@ -1658,7 +1658,7 @@ SawatariCoco,ForMyOshi+1,Basic,Attack,1,G12,VINE_SHAMBLER_NORMAL,1,0.6333,7,1,0.
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G13,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G13,BYRDONIS_ELITE,1,0.9333,6,0,1.0000,7
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G13,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,7
-SawatariCoco,ForMyOshi+1,Basic,Attack,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3333,5,1,0.4667,6
+SawatariCoco,ForMyOshi+1,Basic,Attack,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3333,5,1,0.3833,7
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G13,FLYCONID_NORMAL,1,0.7333,8,1,0.4667,8
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G13,FOGMOG_NORMAL,1,0.5833,8,1,0.7333,12
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G13,INKLETS_NORMAL,1,0.3333,4,1,0.4500,6
@@ -1679,7 +1679,7 @@ SawatariCoco,ForMyOshi+1,Basic,Attack,1,G14,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G14,CUBEX_CONSTRUCT_NORMAL,1,0.3500,5,1,0.2833,6
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G14,FLYCONID_NORMAL,1,0.4167,7,1,0.4667,7
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G14,FOGMOG_NORMAL,1,0.5500,8,1,0.7667,11
-SawatariCoco,ForMyOshi+1,Basic,Attack,1,G14,INKLETS_NORMAL,1,0.3833,5,1,0.5000,5
+SawatariCoco,ForMyOshi+1,Basic,Attack,1,G14,INKLETS_NORMAL,1,0.4167,5,1,0.5000,5
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G14,MAWLER_NORMAL,1,0.2667,5,1,0.4667,7
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G14,NIBBITS_NORMAL,1,0.6167,7,1,0.9500,10
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G14,OVERGROWTH_CRAWLERS,1,0.6833,7,0,1.0000,9
@@ -2111,7 +2111,7 @@ SawatariCoco,ForMyOshi+1,Basic,Attack,1,G38,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G38,CUBEX_CONSTRUCT_NORMAL,1,0.3500,5,1,0.4333,6
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G38,FLYCONID_NORMAL,1,0.7000,6,1,0.7833,9
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G38,FOGMOG_NORMAL,1,0.7167,10,1,0.8667,12
-SawatariCoco,ForMyOshi+1,Basic,Attack,1,G38,INKLETS_NORMAL,1,0.3333,5,1,0.4333,5
+SawatariCoco,ForMyOshi+1,Basic,Attack,1,G38,INKLETS_NORMAL,1,0.3333,5,1,0.3667,5
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G38,MAWLER_NORMAL,1,0.2833,5,1,0.3833,6
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G38,NIBBITS_NORMAL,1,0.8500,7,1,0.7667,9
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G38,OVERGROWTH_CRAWLERS,1,0.6667,7,1,0.8333,8
@@ -2128,7 +2128,7 @@ SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,BYRDONIS_ELITE,1,0.9500,6,0,1.0000,8
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,CUBEX_CONSTRUCT_NORMAL,1,0.4333,5,1,0.3333,6
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,FLYCONID_NORMAL,1,0.3667,6,1,0.6167,8
-SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,FOGMOG_NORMAL,1,0.5333,8,1,0.5000,9
+SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,FOGMOG_NORMAL,1,0.5333,8,1,0.4167,9
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,INKLETS_NORMAL,1,0.4000,5,1,0.4500,5
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,MAWLER_NORMAL,1,0.4667,6,1,0.4333,7
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,NIBBITS_NORMAL,1,0.8333,6,1,0.6000,8
@@ -2140,7 +2140,7 @@ SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,SLITHERING_STRANGLER_NORMAL,1,0.8000
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,SNAPPING_JAXFRUIT_NORMAL,1,0.5167,6,1,0.4833,8
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,THE_KIN_BOSS,0,1.0000,5,0,1.0000,6
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,VANTOM_BOSS,0,1.0000,9,0,1.0000,10
-SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,VINE_SHAMBLER_NORMAL,1,0.3500,5,1,0.2667,8
+SawatariCoco,ForMyOshi+1,Basic,Attack,1,G39,VINE_SHAMBLER_NORMAL,1,0.2833,5,1,0.2667,8
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G40,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G40,BYRDONIS_ELITE,0,1.0000,6,0,1.0000,7
 SawatariCoco,ForMyOshi+1,Basic,Attack,1,G40,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,5
@@ -2162,7 +2162,7 @@ SawatariCoco,ForMyOshi+1,Basic,Attack,1,G40,VINE_SHAMBLER_NORMAL,1,0.3500,5,1,0.
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G1,BYGONE_EFFIGY_ELITE,0,1.0000,9,0,1.0000,7
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G1,BYRDONIS_ELITE,0,1.0000,8,0,1.0000,7
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G1,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,7
-SawatariCoco,ForMyOshi-1,Basic,Attack,1,G1,CUBEX_CONSTRUCT_NORMAL,0,1.0000,13,1,0.4167,7
+SawatariCoco,ForMyOshi-1,Basic,Attack,1,G1,CUBEX_CONSTRUCT_NORMAL,1,0.9167,13,1,0.4167,7
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G1,FLYCONID_NORMAL,1,0.7833,11,1,0.7000,9
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G1,FOGMOG_NORMAL,1,0.6333,15,1,0.4000,9
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G1,INKLETS_NORMAL,1,0.3667,8,1,0.5500,6
@@ -2344,7 +2344,7 @@ SawatariCoco,ForMyOshi-1,Basic,Attack,1,G11,BYRDONIS_ELITE,0,1.0000,8,0,1.0000,7
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G11,CEREMONIAL_BEAST_BOSS,0,1.0000,8,0,1.0000,6
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G11,CUBEX_CONSTRUCT_NORMAL,1,0.5833,8,1,0.3167,6
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G11,FLYCONID_NORMAL,1,0.9333,11,1,0.4833,7
-SawatariCoco,ForMyOshi-1,Basic,Attack,1,G11,FOGMOG_NORMAL,0,1.0000,16,1,0.9167,13
+SawatariCoco,ForMyOshi-1,Basic,Attack,1,G11,FOGMOG_NORMAL,0,1.0000,17,1,0.9167,13
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G11,INKLETS_NORMAL,1,0.4167,10,1,0.4500,5
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G11,MAWLER_NORMAL,1,0.2833,10,1,0.5000,6
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G11,NIBBITS_NORMAL,0,1.0000,11,1,0.7000,8
@@ -2378,7 +2378,7 @@ SawatariCoco,ForMyOshi-1,Basic,Attack,1,G12,VINE_SHAMBLER_NORMAL,1,0.2000,9,1,0.
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G13,BYGONE_EFFIGY_ELITE,0,1.0000,8,0,1.0000,7
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G13,BYRDONIS_ELITE,0,1.0000,8,0,1.0000,7
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G13,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,7
-SawatariCoco,ForMyOshi-1,Basic,Attack,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.5500,9,1,0.4667,6
+SawatariCoco,ForMyOshi-1,Basic,Attack,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.5500,9,1,0.3833,7
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G13,FLYCONID_NORMAL,1,0.5833,12,1,0.4667,8
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G13,FOGMOG_NORMAL,1,0.9667,18,1,0.7333,12
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G13,INKLETS_NORMAL,1,0.5167,8,1,0.4500,6
@@ -2760,7 +2760,7 @@ SawatariCoco,ForMyOshi-1,Basic,Attack,1,G34,CUBEX_CONSTRUCT_NORMAL,0,1.0000,12,1
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G34,FLYCONID_NORMAL,1,0.7833,12,1,0.5500,8
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G34,FOGMOG_NORMAL,0,1.0000,17,1,0.8167,11
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G34,INKLETS_NORMAL,1,0.2333,7,1,0.5833,7
-SawatariCoco,ForMyOshi-1,Basic,Attack,1,G34,MAWLER_NORMAL,1,0.2500,10,1,0.4167,8
+SawatariCoco,ForMyOshi-1,Basic,Attack,1,G34,MAWLER_NORMAL,1,0.2500,11,1,0.4167,8
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G34,NIBBITS_NORMAL,0,1.0000,9,1,0.9167,11
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G34,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.7167,10
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G34,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
@@ -2831,7 +2831,7 @@ SawatariCoco,ForMyOshi-1,Basic,Attack,1,G38,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G38,CUBEX_CONSTRUCT_NORMAL,0,1.0000,10,1,0.4333,6
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G38,FLYCONID_NORMAL,1,0.7833,11,1,0.7833,9
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G38,FOGMOG_NORMAL,0,1.0000,17,1,0.8667,12
-SawatariCoco,ForMyOshi-1,Basic,Attack,1,G38,INKLETS_NORMAL,1,0.4333,9,1,0.4333,5
+SawatariCoco,ForMyOshi-1,Basic,Attack,1,G38,INKLETS_NORMAL,1,0.4333,9,1,0.3667,5
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G38,MAWLER_NORMAL,1,0.4333,10,1,0.3833,6
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G38,NIBBITS_NORMAL,0,1.0000,9,1,0.7667,9
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G38,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.8333,8
@@ -2848,7 +2848,7 @@ SawatariCoco,ForMyOshi-1,Basic,Attack,1,G39,BYRDONIS_ELITE,0,1.0000,8,0,1.0000,8
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G39,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,6
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G39,CUBEX_CONSTRUCT_NORMAL,1,0.9667,11,1,0.3333,6
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G39,FLYCONID_NORMAL,1,0.6667,11,1,0.6167,8
-SawatariCoco,ForMyOshi-1,Basic,Attack,1,G39,FOGMOG_NORMAL,1,0.7000,17,1,0.5000,9
+SawatariCoco,ForMyOshi-1,Basic,Attack,1,G39,FOGMOG_NORMAL,1,0.7000,17,1,0.4167,9
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G39,INKLETS_NORMAL,1,0.3500,7,1,0.4500,5
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G39,MAWLER_NORMAL,1,0.2500,11,1,0.4333,7
 SawatariCoco,ForMyOshi-1,Basic,Attack,1,G39,NIBBITS_NORMAL,0,1.0000,10,1,0.6000,8
@@ -3047,7 +3047,7 @@ SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G10,CEREMONIAL_BEAST_BOSS,0,1.0000,
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G10,CUBEX_CONSTRUCT_NORMAL,1,0.3500,6,1,0.3667,7
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G10,FLYCONID_NORMAL,1,0.6833,6,1,0.5500,7
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G10,FOGMOG_NORMAL,1,0.6000,9,1,0.3667,8
-SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G10,INKLETS_NORMAL,1,0.3667,5,1,0.3667,6
+SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G10,INKLETS_NORMAL,1,0.3000,6,1,0.3667,6
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G10,MAWLER_NORMAL,1,0.3833,7,1,0.5833,7
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G10,NIBBITS_NORMAL,1,0.6000,8,0,1.0000,8
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G10,OVERGROWTH_CRAWLERS,1,0.9833,9,1,0.9167,9
@@ -3098,7 +3098,7 @@ SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G12,VINE_SHAMBLER_NORMAL,1,0.4667,8
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,BYGONE_EFFIGY_ELITE,0,1.0000,8,0,1.0000,7
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,BYRDONIS_ELITE,0,1.0000,6,0,1.0000,7
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,7
-SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.4000,7,1,0.4667,6
+SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.4000,7,1,0.3833,7
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,FLYCONID_NORMAL,1,0.6833,8,1,0.4667,8
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,FOGMOG_NORMAL,1,0.3333,9,1,0.7333,12
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,INKLETS_NORMAL,1,0.3333,5,1,0.4500,6
@@ -3109,7 +3109,7 @@ SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,PHROG_PARASITE_ELITE,1,0.6833,1
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,RUBY_RAIDERS_NORMAL,1,0.5833,6,1,0.5167,7
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,SLIMES_NORMAL,1,0.4333,8,1,0.3667,10
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,SLITHERING_STRANGLER_NORMAL,1,0.4667,7,1,0.9167,9
-SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,SNAPPING_JAXFRUIT_NORMAL,1,0.7167,8,1,0.7167,8
+SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,SNAPPING_JAXFRUIT_NORMAL,1,0.7167,9,1,0.7167,8
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,VANTOM_BOSS,0,1.0000,7,0,1.0000,9
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G13,VINE_SHAMBLER_NORMAL,1,0.3500,7,1,0.3667,5
@@ -3551,7 +3551,7 @@ SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G38,CEREMONIAL_BEAST_BOSS,0,1.0000,
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G38,CUBEX_CONSTRUCT_NORMAL,1,0.3167,5,1,0.4333,6
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G38,FLYCONID_NORMAL,1,0.5000,8,1,0.7833,9
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G38,FOGMOG_NORMAL,1,0.7333,8,1,0.8667,12
-SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G38,INKLETS_NORMAL,1,0.3833,7,1,0.4333,5
+SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G38,INKLETS_NORMAL,1,0.3833,7,1,0.3667,5
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G38,MAWLER_NORMAL,1,0.4667,7,1,0.3833,6
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G38,NIBBITS_NORMAL,1,0.6167,10,1,0.7667,9
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G38,OVERGROWTH_CRAWLERS,1,0.5167,7,1,0.8333,8
@@ -3568,7 +3568,7 @@ SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G39,BYRDONIS_ELITE,0,1.0000,7,0,1.0
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G39,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,6
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G39,CUBEX_CONSTRUCT_NORMAL,1,0.3333,5,1,0.3333,6
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G39,FLYCONID_NORMAL,1,0.7167,7,1,0.6167,8
-SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G39,FOGMOG_NORMAL,1,0.3833,8,1,0.5000,9
+SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G39,FOGMOG_NORMAL,1,0.3833,8,1,0.4167,9
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G39,INKLETS_NORMAL,1,0.5500,6,1,0.4500,5
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G39,MAWLER_NORMAL,1,0.4167,7,1,0.4333,7
 SawatariCoco,PhoneLiveStream+1,Basic,Skill,1,G39,NIBBITS_NORMAL,1,0.8833,9,1,0.6000,8
@@ -3696,7 +3696,7 @@ SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G6,CUBEX_CONSTRUCT_NORMAL,1,0.3667,
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G6,FLYCONID_NORMAL,1,0.5000,9,1,0.4333,9
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G6,FOGMOG_NORMAL,0,1.0000,11,1,0.4667,8
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G6,INKLETS_NORMAL,1,0.3167,5,1,0.4833,6
-SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G6,MAWLER_NORMAL,1,0.4500,6,1,0.4667,7
+SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G6,MAWLER_NORMAL,1,0.4333,7,1,0.4667,7
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G6,NIBBITS_NORMAL,1,0.7167,10,1,0.7833,8
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G6,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.7667,10
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G6,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,10
@@ -3818,7 +3818,7 @@ SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G12,VINE_SHAMBLER_NORMAL,1,0.4333,7
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G13,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G13,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G13,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,7
-SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3000,7,1,0.4667,6
+SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3000,7,1,0.3833,7
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G13,FLYCONID_NORMAL,1,0.6167,7,1,0.4667,8
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G13,FOGMOG_NORMAL,0,1.0000,14,1,0.7333,12
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G13,INKLETS_NORMAL,1,0.3333,4,1,0.4500,6
@@ -3840,7 +3840,7 @@ SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G14,CUBEX_CONSTRUCT_NORMAL,1,0.6833
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G14,FLYCONID_NORMAL,1,0.6667,9,1,0.4667,7
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G14,FOGMOG_NORMAL,0,1.0000,12,1,0.7667,11
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G14,INKLETS_NORMAL,1,0.3500,7,1,0.5000,5
-SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G14,MAWLER_NORMAL,1,0.4500,8,1,0.4667,7
+SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G14,MAWLER_NORMAL,1,0.4000,9,1,0.4667,7
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G14,NIBBITS_NORMAL,1,0.9000,9,1,0.9500,10
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G14,OVERGROWTH_CRAWLERS,1,0.7000,8,0,1.0000,9
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G14,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,11
@@ -4271,7 +4271,7 @@ SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G38,CEREMONIAL_BEAST_BOSS,0,1.0000,
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G38,CUBEX_CONSTRUCT_NORMAL,1,0.7167,8,1,0.4333,6
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G38,FLYCONID_NORMAL,1,0.6667,9,1,0.7833,9
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G38,FOGMOG_NORMAL,0,1.0000,12,1,0.8667,12
-SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G38,INKLETS_NORMAL,1,0.3667,6,1,0.4333,5
+SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G38,INKLETS_NORMAL,1,0.3667,6,1,0.3667,5
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G38,MAWLER_NORMAL,1,0.3500,7,1,0.3833,6
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G38,NIBBITS_NORMAL,1,0.9500,12,1,0.7667,9
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G38,OVERGROWTH_CRAWLERS,1,0.6667,9,1,0.8333,8
@@ -4288,7 +4288,7 @@ SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G39,BYRDONIS_ELITE,0,1.0000,7,0,1.0
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G39,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G39,CUBEX_CONSTRUCT_NORMAL,1,0.6167,8,1,0.3333,6
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G39,FLYCONID_NORMAL,1,0.4667,7,1,0.6167,8
-SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G39,FOGMOG_NORMAL,1,0.9833,13,1,0.5000,9
+SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G39,FOGMOG_NORMAL,1,0.9833,13,1,0.4167,9
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G39,INKLETS_NORMAL,1,0.4833,6,1,0.4500,5
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G39,MAWLER_NORMAL,1,0.4500,7,1,0.4333,7
 SawatariCoco,PhoneLiveStream-1,Basic,Skill,1,G39,NIBBITS_NORMAL,1,0.9833,11,1,0.6000,8
@@ -4538,7 +4538,7 @@ SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G12,VINE_SHAMBLER_NORMAL,1,0.40
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G13,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G13,BYRDONIS_ELITE,0,1.0000,6,0,1.0000,7
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G13,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,7
-SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3333,6,1,0.4667,6
+SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3333,6,1,0.3833,7
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G13,FLYCONID_NORMAL,1,0.7000,8,1,0.4667,8
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G13,FOGMOG_NORMAL,1,0.6833,11,1,0.7333,12
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G13,INKLETS_NORMAL,1,0.3000,5,1,0.4500,6
@@ -4862,7 +4862,7 @@ SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G30,VINE_SHAMBLER_NORMAL,1,0.33
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G31,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G31,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G31,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
-SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G31,CUBEX_CONSTRUCT_NORMAL,1,0.5500,7,1,0.7167,8
+SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G31,CUBEX_CONSTRUCT_NORMAL,1,0.4667,7,1,0.7167,8
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G31,FLYCONID_NORMAL,1,0.3667,7,1,0.8500,9
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G31,FOGMOG_NORMAL,0,1.0000,11,1,0.5667,9
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G31,INKLETS_NORMAL,1,0.2667,5,1,0.3667,7
@@ -4954,7 +4954,7 @@ SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G36,BYRDONIS_ELITE,0,1.0000,7,0
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G36,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,7
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G36,CUBEX_CONSTRUCT_NORMAL,1,0.1833,6,1,0.3667,6
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G36,FLYCONID_NORMAL,1,0.5667,6,1,0.8500,8
-SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G36,FOGMOG_NORMAL,1,0.5833,9,1,0.4833,9
+SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G36,FOGMOG_NORMAL,1,0.5000,9,1,0.4833,9
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G36,INKLETS_NORMAL,1,0.5000,6,1,0.5667,6
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G36,MAWLER_NORMAL,1,0.4333,7,1,0.4167,7
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G36,NIBBITS_NORMAL,0,1.0000,8,1,0.6000,8
@@ -4991,7 +4991,7 @@ SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G38,CEREMONIAL_BEAST_BOSS,0,1.0
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G38,CUBEX_CONSTRUCT_NORMAL,1,0.3500,6,1,0.4333,6
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G38,FLYCONID_NORMAL,1,0.5000,8,1,0.7833,9
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G38,FOGMOG_NORMAL,1,0.7667,8,1,0.8667,12
-SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G38,INKLETS_NORMAL,1,0.3833,7,1,0.4333,5
+SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G38,INKLETS_NORMAL,1,0.3833,7,1,0.3667,5
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G38,MAWLER_NORMAL,1,0.4667,8,1,0.3833,6
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G38,NIBBITS_NORMAL,1,0.7833,10,1,0.7667,9
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G38,OVERGROWTH_CRAWLERS,1,0.7333,8,1,0.8333,8
@@ -5008,7 +5008,7 @@ SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G39,BYRDONIS_ELITE,0,1.0000,6,0
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G39,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,6
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G39,CUBEX_CONSTRUCT_NORMAL,1,0.4000,7,1,0.3333,6
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G39,FLYCONID_NORMAL,1,0.6333,7,1,0.6167,8
-SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G39,FOGMOG_NORMAL,1,0.6833,10,1,0.5000,9
+SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G39,FOGMOG_NORMAL,1,0.6833,10,1,0.4167,9
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G39,INKLETS_NORMAL,1,0.5333,5,1,0.4500,5
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G39,MAWLER_NORMAL,1,0.4833,7,1,0.4333,7
 SawatariCoco,StrikeSawatariCoco+1,Basic,Attack,1,G39,NIBBITS_NORMAL,0,1.0000,8,1,0.6000,8
@@ -5258,7 +5258,7 @@ SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G12,VINE_SHAMBLER_NORMAL,1,0.41
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G13,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G13,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G13,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,7
-SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3000,7,1,0.4667,6
+SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3000,7,1,0.3833,7
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G13,FLYCONID_NORMAL,1,0.7667,8,1,0.4667,8
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G13,FOGMOG_NORMAL,1,0.8000,13,1,0.7333,12
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G13,INKLETS_NORMAL,1,0.4500,5,1,0.4500,6
@@ -5460,7 +5460,7 @@ SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G24,CUBEX_CONSTRUCT_NORMAL,1,0.
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G24,FLYCONID_NORMAL,1,0.6333,8,1,0.5333,8
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G24,FOGMOG_NORMAL,0,1.0000,13,1,0.6333,9
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G24,INKLETS_NORMAL,1,0.2667,5,1,0.4000,6
-SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G24,MAWLER_NORMAL,1,0.3167,6,1,0.4000,6
+SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G24,MAWLER_NORMAL,1,0.2500,6,1,0.4000,6
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G24,NIBBITS_NORMAL,1,0.7000,8,1,0.7333,8
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G24,OVERGROWTH_CRAWLERS,1,0.9167,8,1,0.9000,8
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G24,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,10
@@ -5474,7 +5474,7 @@ SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G24,VINE_SHAMBLER_NORMAL,1,0.20
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G25,BYGONE_EFFIGY_ELITE,0,1.0000,9,0,1.0000,7
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G25,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G25,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
-SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G25,CUBEX_CONSTRUCT_NORMAL,1,0.3333,6,1,0.2500,6
+SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G25,CUBEX_CONSTRUCT_NORMAL,1,0.2500,7,1,0.2500,6
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G25,FLYCONID_NORMAL,1,0.5833,8,1,0.6000,8
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G25,FOGMOG_NORMAL,1,0.7500,12,1,0.5167,9
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G25,INKLETS_NORMAL,1,0.3500,6,1,0.5333,6
@@ -5711,7 +5711,7 @@ SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G38,CEREMONIAL_BEAST_BOSS,0,1.0
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G38,CUBEX_CONSTRUCT_NORMAL,1,0.3667,7,1,0.4333,6
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G38,FLYCONID_NORMAL,1,0.4833,8,1,0.7833,9
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G38,FOGMOG_NORMAL,1,0.6500,10,1,0.8667,12
-SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G38,INKLETS_NORMAL,1,0.3667,7,1,0.4333,5
+SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G38,INKLETS_NORMAL,1,0.3667,7,1,0.3667,5
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G38,MAWLER_NORMAL,1,0.3333,7,1,0.3833,6
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G38,NIBBITS_NORMAL,0,1.0000,9,1,0.7667,9
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G38,OVERGROWTH_CRAWLERS,1,0.5667,9,1,0.8333,8
@@ -5728,7 +5728,7 @@ SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G39,BYRDONIS_ELITE,0,1.0000,7,0
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G39,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G39,CUBEX_CONSTRUCT_NORMAL,1,0.3833,6,1,0.3333,6
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G39,FLYCONID_NORMAL,1,0.6667,8,1,0.6167,8
-SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G39,FOGMOG_NORMAL,1,0.5000,8,1,0.5000,9
+SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G39,FOGMOG_NORMAL,1,0.5000,8,1,0.4167,9
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G39,INKLETS_NORMAL,1,0.5333,6,1,0.4500,5
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G39,MAWLER_NORMAL,1,0.3333,7,1,0.4333,7
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G39,NIBBITS_NORMAL,1,0.9000,11,1,0.6000,8
@@ -5745,7 +5745,7 @@ SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G40,BYGONE_EFFIGY_ELITE,0,1.000
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G40,BYRDONIS_ELITE,0,1.0000,8,0,1.0000,7
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G40,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,5
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G40,CUBEX_CONSTRUCT_NORMAL,1,0.3333,6,1,0.3667,6
-SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G40,FLYCONID_NORMAL,1,0.4000,9,1,0.4833,6
+SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G40,FLYCONID_NORMAL,1,0.3500,9,1,0.4833,6
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G40,FOGMOG_NORMAL,1,0.6500,8,1,0.7333,10
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G40,INKLETS_NORMAL,1,0.3833,5,1,0.3833,5
 SawatariCoco,StrikeSawatariCoco-1,Basic,Attack,1,G40,MAWLER_NORMAL,1,0.4667,6,1,0.3833,8
@@ -5911,7 +5911,7 @@ SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G9,FLYCONID_NORMAL,1,0.4500,7,1,
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G9,FOGMOG_NORMAL,1,0.7500,12,1,0.5333,8
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G9,INKLETS_NORMAL,1,0.3500,5,1,0.4833,7
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G9,MAWLER_NORMAL,1,0.4000,7,1,0.3667,6
-SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G9,NIBBITS_NORMAL,1,0.9667,9,1,0.8333,9
+SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G9,NIBBITS_NORMAL,1,0.9833,10,1,0.8333,9
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G9,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.9500,9
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G9,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,11
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G9,RUBY_RAIDERS_NORMAL,1,0.4333,7,1,0.3833,7
@@ -5978,7 +5978,7 @@ SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G12,VINE_SHAMBLER_NORMAL,1,0.316
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G13,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G13,BYRDONIS_ELITE,0,1.0000,6,0,1.0000,7
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G13,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,7
-SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3333,6,1,0.4667,6
+SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3333,6,1,0.3833,7
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G13,FLYCONID_NORMAL,1,0.7833,8,1,0.4667,8
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G13,FOGMOG_NORMAL,0,1.0000,11,1,0.7333,12
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G13,INKLETS_NORMAL,1,0.3333,5,1,0.4500,6
@@ -6074,7 +6074,7 @@ SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G18,FOGMOG_NORMAL,1,0.6167,11,1,
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G18,INKLETS_NORMAL,1,0.3000,5,1,0.4000,6
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G18,MAWLER_NORMAL,1,0.4000,7,1,0.5167,7
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G18,NIBBITS_NORMAL,1,0.7333,8,1,0.6500,9
-SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G18,OVERGROWTH_CRAWLERS,1,0.6667,8,1,0.4333,9
+SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G18,OVERGROWTH_CRAWLERS,1,0.6667,9,1,0.4333,9
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G18,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,11
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G18,RUBY_RAIDERS_NORMAL,1,0.2833,6,1,0.6167,7
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G18,SLIMES_NORMAL,1,0.4500,11,1,0.4667,8
@@ -6198,7 +6198,7 @@ SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G25,CUBEX_CONSTRUCT_NORMAL,1,0.3
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G25,FLYCONID_NORMAL,1,0.6667,8,1,0.6000,8
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G25,FOGMOG_NORMAL,1,0.5167,11,1,0.5167,9
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G25,INKLETS_NORMAL,1,0.3000,7,1,0.5333,6
-SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G25,MAWLER_NORMAL,1,0.4000,6,1,0.4333,6
+SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G25,MAWLER_NORMAL,1,0.3167,7,1,0.4333,6
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G25,NIBBITS_NORMAL,1,0.9833,10,1,0.9167,10
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G25,OVERGROWTH_CRAWLERS,1,0.7667,9,0,1.0000,9
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G25,PHROG_PARASITE_ELITE,0,1.0000,9,1,0.8167,12
@@ -6212,7 +6212,7 @@ SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G25,VINE_SHAMBLER_NORMAL,1,0.583
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G26,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G26,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G26,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,7
-SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G26,CUBEX_CONSTRUCT_NORMAL,1,0.3500,6,1,0.3333,6
+SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G26,CUBEX_CONSTRUCT_NORMAL,1,0.3000,7,1,0.3333,6
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G26,FLYCONID_NORMAL,1,0.5667,8,1,0.5333,8
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G26,FOGMOG_NORMAL,1,0.6833,9,1,0.5167,9
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G26,INKLETS_NORMAL,1,0.4000,5,1,0.6833,7
@@ -6340,7 +6340,7 @@ SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G33,BYRDONIS_ELITE,0,1.0000,6,0,
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G33,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G33,CUBEX_CONSTRUCT_NORMAL,1,0.3333,6,1,0.4333,6
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G33,FLYCONID_NORMAL,1,0.7667,10,1,0.7333,9
-SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G33,FOGMOG_NORMAL,1,0.6500,10,0,1.0000,11
+SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G33,FOGMOG_NORMAL,1,0.7333,11,0,1.0000,11
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G33,INKLETS_NORMAL,1,0.4167,6,1,0.4500,6
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G33,MAWLER_NORMAL,1,0.3333,7,1,0.3833,7
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G33,NIBBITS_NORMAL,1,0.7167,7,1,0.6667,9
@@ -6428,10 +6428,10 @@ SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G37,VINE_SHAMBLER_NORMAL,1,0.433
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G38,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G38,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G38,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
-SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G38,CUBEX_CONSTRUCT_NORMAL,1,0.4333,6,1,0.4333,6
+SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G38,CUBEX_CONSTRUCT_NORMAL,1,0.3500,6,1,0.4333,6
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G38,FLYCONID_NORMAL,1,0.4500,7,1,0.7833,9
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G38,FOGMOG_NORMAL,1,0.7667,8,1,0.8667,12
-SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G38,INKLETS_NORMAL,1,0.3833,7,1,0.4333,5
+SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G38,INKLETS_NORMAL,1,0.3833,7,1,0.3667,5
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G38,MAWLER_NORMAL,1,0.5000,7,1,0.3833,6
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G38,NIBBITS_NORMAL,0,1.0000,9,1,0.7667,9
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G38,OVERGROWTH_CRAWLERS,1,0.6833,8,1,0.8333,8
@@ -6448,7 +6448,7 @@ SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G39,BYRDONIS_ELITE,0,1.0000,6,0,
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G39,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,6
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G39,CUBEX_CONSTRUCT_NORMAL,1,0.3667,6,1,0.3333,6
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G39,FLYCONID_NORMAL,1,0.6333,7,1,0.6167,8
-SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G39,FOGMOG_NORMAL,1,0.6833,10,1,0.5000,9
+SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G39,FOGMOG_NORMAL,1,0.6833,10,1,0.4167,9
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G39,INKLETS_NORMAL,1,0.5333,5,1,0.4500,5
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G39,MAWLER_NORMAL,1,0.4833,7,1,0.4333,7
 SawatariCoco,TraumaSawatariCoco+1,Basic,Skill,0,G39,NIBBITS_NORMAL,0,1.0000,8,1,0.6000,8
@@ -6698,7 +6698,7 @@ SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G12,VINE_SHAMBLER_NORMAL,1,0.383
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G13,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G13,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G13,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,7
-SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3000,7,1,0.4667,6
+SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3000,7,1,0.3833,7
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G13,FLYCONID_NORMAL,1,0.5833,7,1,0.4667,8
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G13,FOGMOG_NORMAL,1,0.6167,12,1,0.7333,12
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G13,INKLETS_NORMAL,1,0.3333,4,1,0.4500,6
@@ -6760,7 +6760,7 @@ SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G16,MAWLER_NORMAL,1,0.3500,7,1,0
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G16,NIBBITS_NORMAL,0,1.0000,9,1,0.8667,10
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G16,OVERGROWTH_CRAWLERS,1,0.7500,8,1,0.8500,9
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G16,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,10
-SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G16,RUBY_RAIDERS_NORMAL,1,0.3500,8,1,0.3667,7
+SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G16,RUBY_RAIDERS_NORMAL,1,0.2667,8,1,0.3667,7
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G16,SLIMES_NORMAL,1,0.5833,9,1,0.6000,10
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G16,SLITHERING_STRANGLER_NORMAL,1,0.5667,7,1,0.6833,7
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G16,SNAPPING_JAXFRUIT_NORMAL,1,0.8500,10,1,0.8333,9
@@ -7058,7 +7058,7 @@ SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G32,VINE_SHAMBLER_NORMAL,1,0.266
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G33,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G33,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,7
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G33,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
-SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G33,CUBEX_CONSTRUCT_NORMAL,1,0.4500,6,1,0.4333,6
+SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G33,CUBEX_CONSTRUCT_NORMAL,1,0.4000,7,1,0.4333,6
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G33,FLYCONID_NORMAL,1,0.6333,10,1,0.7333,9
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G33,FOGMOG_NORMAL,1,0.7333,11,0,1.0000,11
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G33,INKLETS_NORMAL,1,0.4500,5,1,0.4500,6
@@ -7086,7 +7086,7 @@ SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G34,OVERGROWTH_CRAWLERS,1,0.6167
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G34,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,10
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G34,RUBY_RAIDERS_NORMAL,1,0.8500,10,1,0.7333,9
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G34,SLIMES_NORMAL,1,0.6167,8,1,0.5833,8
-SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G34,SLITHERING_STRANGLER_NORMAL,1,0.8000,7,1,0.7167,7
+SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G34,SLITHERING_STRANGLER_NORMAL,1,0.8167,7,1,0.7167,7
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G34,SNAPPING_JAXFRUIT_NORMAL,1,0.7667,8,1,0.6167,7
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G34,THE_KIN_BOSS,0,1.0000,7,0,1.0000,6
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G34,VANTOM_BOSS,0,1.0000,9,0,1.0000,10
@@ -7151,7 +7151,7 @@ SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G38,CEREMONIAL_BEAST_BOSS,0,1.00
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G38,CUBEX_CONSTRUCT_NORMAL,1,0.3667,7,1,0.4333,6
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G38,FLYCONID_NORMAL,1,0.8000,9,1,0.7833,9
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G38,FOGMOG_NORMAL,1,0.6500,10,1,0.8667,12
-SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G38,INKLETS_NORMAL,1,0.4333,6,1,0.4333,5
+SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G38,INKLETS_NORMAL,1,0.3667,6,1,0.3667,5
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G38,MAWLER_NORMAL,1,0.3500,7,1,0.3833,6
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G38,NIBBITS_NORMAL,0,1.0000,9,1,0.7667,9
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G38,OVERGROWTH_CRAWLERS,1,0.6500,8,1,0.8333,8
@@ -7168,7 +7168,7 @@ SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G39,BYRDONIS_ELITE,0,1.0000,8,0,
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G39,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G39,CUBEX_CONSTRUCT_NORMAL,1,0.3000,6,1,0.3333,6
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G39,FLYCONID_NORMAL,1,0.6000,7,1,0.6167,8
-SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G39,FOGMOG_NORMAL,1,0.5000,8,1,0.5000,9
+SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G39,FOGMOG_NORMAL,1,0.5000,8,1,0.4167,9
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G39,INKLETS_NORMAL,1,0.4833,6,1,0.4500,5
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G39,MAWLER_NORMAL,1,0.3333,7,1,0.4333,7
 SawatariCoco,TraumaSawatariCoco-1,Basic,Skill,0,G39,NIBBITS_NORMAL,0,1.0000,9,1,0.6000,8

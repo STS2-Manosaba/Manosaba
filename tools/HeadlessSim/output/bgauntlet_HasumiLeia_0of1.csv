@@ -4370,7 +4370,7 @@ HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G3,RUBY_RAIDERS_NORMAL,1,0.3125,6,1,
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G3,SLIMES_NORMAL,1,0.2500,8,1,0.2750,8
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G3,SLITHERING_STRANGLER_NORMAL,1,0.3500,8,1,0.5875,9
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G3,SNAPPING_JAXFRUIT_NORMAL,1,0.1750,5,1,0.1375,7
-HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G3,THE_KIN_BOSS,0,1.0000,14,0,1.0000,9
+HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G3,THE_KIN_BOSS,0,1.0000,11,0,1.0000,9
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G3,VANTOM_BOSS,0,1.0000,11,0,1.0000,13
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G3,VINE_SHAMBLER_NORMAL,1,0.1750,6,1,0.1000,4
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G4,BYGONE_EFFIGY_ELITE,1,0.7500,9,1,0.5625,8
@@ -4378,7 +4378,7 @@ HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G4,BYRDONIS_ELITE,1,0.4500,6,1,0.487
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G4,CEREMONIAL_BEAST_BOSS,0,1.0000,11,0,1.0000,13
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G4,CUBEX_CONSTRUCT_NORMAL,1,0.1500,5,1,0.1500,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G4,FLYCONID_NORMAL,1,0.3500,8,1,0.1750,6
-HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G4,FOGMOG_NORMAL,1,0.3500,12,1,0.5375,12
+HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G4,FOGMOG_NORMAL,1,0.4000,11,1,0.5375,12
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G4,INKLETS_NORMAL,1,0.1875,4,1,0.1250,4
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G4,MAWLER_NORMAL,1,0.3500,6,1,0.2125,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G4,NIBBITS_NORMAL,1,0.5125,7,1,0.3000,6
@@ -4393,7 +4393,7 @@ HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G4,VANTOM_BOSS,0,1.0000,11,0,1.0000,
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G4,VINE_SHAMBLER_NORMAL,1,0.1750,5,1,0.1750,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G5,BYGONE_EFFIGY_ELITE,1,0.7750,8,1,0.6875,9
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G5,BYRDONIS_ELITE,1,0.5000,7,1,0.4125,6
-HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G5,CEREMONIAL_BEAST_BOSS,0,1.0000,15,0,1.0000,15
+HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G5,CEREMONIAL_BEAST_BOSS,0,1.0000,12,0,1.0000,15
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G5,CUBEX_CONSTRUCT_NORMAL,1,0.1000,5,1,0.0875,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G5,FLYCONID_NORMAL,1,0.3375,8,1,0.2125,7
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G5,FOGMOG_NORMAL,1,0.4625,10,1,0.3625,10
@@ -4432,7 +4432,7 @@ HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G7,BYRDONIS_ELITE,1,0.2875,6,1,0.437
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G7,CEREMONIAL_BEAST_BOSS,0,1.0000,15,0,1.0000,13
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G7,CUBEX_CONSTRUCT_NORMAL,1,0.1875,5,1,0.1000,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G7,FLYCONID_NORMAL,1,0.2375,6,1,0.2625,6
-HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G7,FOGMOG_NORMAL,1,0.3875,12,1,0.4125,10
+HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G7,FOGMOG_NORMAL,1,0.5375,12,1,0.4125,10
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G7,INKLETS_NORMAL,1,0.2250,4,1,0.1250,4
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G7,MAWLER_NORMAL,1,0.1875,7,1,0.1375,6
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G7,NIBBITS_NORMAL,1,0.3250,6,1,0.3125,8
@@ -4504,7 +4504,7 @@ HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G11,BYRDONIS_ELITE,1,0.3625,5,1,0.37
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G11,CEREMONIAL_BEAST_BOSS,0,1.0000,11,0,1.0000,13
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G11,CUBEX_CONSTRUCT_NORMAL,1,0.1750,5,1,0.2375,6
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G11,FLYCONID_NORMAL,1,0.2375,6,1,0.1750,6
-HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G11,FOGMOG_NORMAL,1,0.3625,11,1,0.4375,11
+HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G11,FOGMOG_NORMAL,1,0.3625,10,1,0.4375,11
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G11,INKLETS_NORMAL,1,0.1625,5,1,0.1125,4
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G11,MAWLER_NORMAL,1,0.2500,5,1,0.2375,6
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G11,NIBBITS_NORMAL,1,0.2375,7,1,0.2000,7
@@ -4519,7 +4519,7 @@ HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G11,VANTOM_BOSS,0,1.0000,11,0,1.0000
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G11,VINE_SHAMBLER_NORMAL,1,0.1125,4,1,0.1625,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G12,BYGONE_EFFIGY_ELITE,1,0.7875,8,1,0.6875,9
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G12,BYRDONIS_ELITE,1,0.4375,6,1,0.3875,6
-HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G12,CEREMONIAL_BEAST_BOSS,0,1.0000,15,0,1.0000,12
+HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G12,CEREMONIAL_BEAST_BOSS,0,1.0000,13,0,1.0000,12
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G12,CUBEX_CONSTRUCT_NORMAL,1,0.1000,5,1,0.1250,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G12,FLYCONID_NORMAL,1,0.4250,8,1,0.2375,6
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G12,FOGMOG_NORMAL,1,0.3125,9,1,0.4125,10
@@ -4558,7 +4558,7 @@ HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G14,BYRDONIS_ELITE,1,0.4625,6,1,0.40
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G14,CEREMONIAL_BEAST_BOSS,0,1.0000,12,0,1.0000,13
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G14,CUBEX_CONSTRUCT_NORMAL,1,0.1000,5,1,0.1375,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G14,FLYCONID_NORMAL,1,0.3125,7,1,0.1375,5
-HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G14,FOGMOG_NORMAL,1,0.3750,11,1,0.4625,11
+HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G14,FOGMOG_NORMAL,1,0.3750,10,1,0.4625,11
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G14,INKLETS_NORMAL,1,0.2125,4,1,0.1625,4
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G14,MAWLER_NORMAL,1,0.0125,5,1,0.0000,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G14,NIBBITS_NORMAL,1,0.2750,7,1,0.2750,6
@@ -4681,7 +4681,7 @@ HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G20,VANTOM_BOSS,0,1.0000,11,0,1.0000
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G20,VINE_SHAMBLER_NORMAL,1,0.0000,5,1,0.0500,4
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G21,BYGONE_EFFIGY_ELITE,1,0.7125,8,1,0.7500,10
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G21,BYRDONIS_ELITE,1,0.4625,6,1,0.3625,5
-HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G21,CEREMONIAL_BEAST_BOSS,0,1.0000,13,0,1.0000,13
+HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G21,CEREMONIAL_BEAST_BOSS,0,1.0000,11,0,1.0000,13
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G21,CUBEX_CONSTRUCT_NORMAL,1,0.1125,5,1,0.0875,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G21,FLYCONID_NORMAL,1,0.2625,6,1,0.1875,6
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G21,FOGMOG_NORMAL,1,0.5250,11,1,0.5125,11
@@ -4702,7 +4702,7 @@ HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G22,BYRDONIS_ELITE,1,0.3000,6,1,0.42
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G22,CEREMONIAL_BEAST_BOSS,0,1.0000,13,0,1.0000,13
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G22,CUBEX_CONSTRUCT_NORMAL,1,0.0875,5,1,0.1250,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G22,FLYCONID_NORMAL,1,0.3125,8,1,0.3750,7
-HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G22,FOGMOG_NORMAL,1,0.8125,14,1,0.3750,11
+HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G22,FOGMOG_NORMAL,1,0.8375,12,1,0.3750,11
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G22,INKLETS_NORMAL,1,0.1250,4,1,0.1750,4
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G22,MAWLER_NORMAL,1,0.1625,6,1,0.1875,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G22,NIBBITS_NORMAL,1,0.2875,8,1,0.1875,8
@@ -4735,7 +4735,7 @@ HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G23,VANTOM_BOSS,0,1.0000,11,0,1.0000
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G23,VINE_SHAMBLER_NORMAL,1,0.1625,5,1,0.1375,4
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G24,BYGONE_EFFIGY_ELITE,1,0.7500,8,1,0.6250,9
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G24,BYRDONIS_ELITE,1,0.3125,6,1,0.4500,6
-HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G24,CEREMONIAL_BEAST_BOSS,0,1.0000,15,0,1.0000,14
+HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G24,CEREMONIAL_BEAST_BOSS,0,1.0000,13,0,1.0000,14
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G24,CUBEX_CONSTRUCT_NORMAL,1,0.2375,6,1,0.1875,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G24,FLYCONID_NORMAL,1,0.2875,9,1,0.3000,7
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G24,FOGMOG_NORMAL,1,0.4000,10,1,0.4750,11
@@ -4810,7 +4810,7 @@ HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G28,BYRDONIS_ELITE,1,0.3875,6,1,0.27
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G28,CEREMONIAL_BEAST_BOSS,0,1.0000,13,0,1.0000,13
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G28,CUBEX_CONSTRUCT_NORMAL,1,0.1500,5,1,0.1875,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G28,FLYCONID_NORMAL,1,0.2500,6,1,0.1250,6
-HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G28,FOGMOG_NORMAL,1,0.5375,11,1,0.4875,11
+HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G28,FOGMOG_NORMAL,1,0.5375,10,1,0.4875,11
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G28,INKLETS_NORMAL,1,0.1500,4,1,0.1375,3
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G28,MAWLER_NORMAL,1,0.0250,5,1,0.2625,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G28,NIBBITS_NORMAL,1,0.2875,7,1,0.1375,6
@@ -4882,7 +4882,7 @@ HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G32,BYRDONIS_ELITE,1,0.2375,6,1,0.33
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G32,CEREMONIAL_BEAST_BOSS,0,1.0000,13,0,1.0000,15
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G32,CUBEX_CONSTRUCT_NORMAL,1,0.1375,5,1,0.1000,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G32,FLYCONID_NORMAL,1,0.3375,7,1,0.2500,7
-HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G32,FOGMOG_NORMAL,1,0.4750,12,1,0.3250,9
+HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G32,FOGMOG_NORMAL,1,0.4625,12,1,0.3250,9
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G32,INKLETS_NORMAL,1,0.2125,5,1,0.1625,4
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G32,MAWLER_NORMAL,1,0.1375,5,1,0.2375,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G32,NIBBITS_NORMAL,1,0.3750,7,1,0.2250,7
@@ -5026,7 +5026,7 @@ HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G40,BYRDONIS_ELITE,1,0.4000,6,1,0.16
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G40,CEREMONIAL_BEAST_BOSS,0,1.0000,11,0,1.0000,10
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G40,CUBEX_CONSTRUCT_NORMAL,1,0.1250,5,1,0.1750,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G40,FLYCONID_NORMAL,1,0.1875,6,1,0.1250,5
-HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G40,FOGMOG_NORMAL,1,0.5250,11,1,0.3625,10
+HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G40,FOGMOG_NORMAL,1,0.6750,12,1,0.3625,10
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G40,INKLETS_NORMAL,1,0.1875,4,1,0.1125,4
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G40,MAWLER_NORMAL,1,0.2125,6,1,0.0750,5
 HasumiLeia,TraumaHasumiLeia+1,Basic,Skill,0,G40,NIBBITS_NORMAL,1,0.2875,7,1,0.2750,8

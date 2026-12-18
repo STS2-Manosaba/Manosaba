@@ -349,7 +349,7 @@ ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G20,FLYCONID_NORMAL,1,0.4500,8,1,0.5
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G20,FOGMOG_NORMAL,1,0.1667,6,1,0.3667,6
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G20,INKLETS_NORMAL,1,0.3833,7,1,0.4333,7
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G20,MAWLER_NORMAL,1,0.0500,6,1,0.2167,6
-ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G20,NIBBITS_NORMAL,1,0.4500,8,1,0.6833,8
+ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G20,NIBBITS_NORMAL,1,0.4500,8,1,0.6000,8
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G20,OVERGROWTH_CRAWLERS,1,0.4833,9,1,0.6833,9
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G20,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,9
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G20,RUBY_RAIDERS_NORMAL,1,0.7667,8,1,0.4333,8
@@ -362,7 +362,7 @@ ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G20,VINE_SHAMBLER_NORMAL,1,0.0833,7,
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G21,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,8
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G21,BYRDONIS_ELITE,1,0.8167,7,0,1.0000,5
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G21,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,7
-ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G21,CUBEX_CONSTRUCT_NORMAL,1,0.7167,8,1,0.3000,6
+ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G21,CUBEX_CONSTRUCT_NORMAL,1,0.6667,8,1,0.3000,6
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G21,FLYCONID_NORMAL,1,0.4333,7,1,0.5167,8
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G21,FOGMOG_NORMAL,1,0.3000,7,1,0.4333,6
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G21,INKLETS_NORMAL,1,0.2667,4,1,0.5500,7
@@ -511,7 +511,7 @@ ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G29,FLYCONID_NORMAL,1,0.7833,9,1,0.6
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G29,FOGMOG_NORMAL,1,0.3167,7,1,0.1833,6
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G29,INKLETS_NORMAL,1,0.6667,8,1,0.4667,6
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G29,MAWLER_NORMAL,1,0.1333,7,1,0.0500,6
-ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G29,NIBBITS_NORMAL,1,0.7667,9,1,0.3667,8
+ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G29,NIBBITS_NORMAL,1,0.7667,9,1,0.6000,9
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G29,OVERGROWTH_CRAWLERS,1,0.7167,9,1,0.6833,8
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G29,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,8
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G29,RUBY_RAIDERS_NORMAL,1,0.7000,7,1,0.7833,7
@@ -602,7 +602,7 @@ ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G34,FOGMOG_NORMAL,1,0.6167,8,1,0.183
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G34,INKLETS_NORMAL,1,0.4833,9,1,0.5833,7
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G34,MAWLER_NORMAL,1,0.3833,6,1,0.4333,8
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G34,NIBBITS_NORMAL,1,0.5500,9,1,0.9333,9
-ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G34,OVERGROWTH_CRAWLERS,1,0.5667,10,1,0.6500,9
+ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G34,OVERGROWTH_CRAWLERS,1,0.5667,10,1,0.5667,9
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G34,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G34,RUBY_RAIDERS_NORMAL,1,0.4667,7,1,0.7833,9
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G34,SLIMES_NORMAL,1,0.6833,11,1,0.8000,8
@@ -648,7 +648,7 @@ ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G36,THE_KIN_BOSS,0,1.0000,6,0,1.0000
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G36,VANTOM_BOSS,0,1.0000,10,0,1.0000,10
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G36,VINE_SHAMBLER_NORMAL,1,0.2000,6,1,0.3000,7
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G37,BYGONE_EFFIGY_ELITE,1,0.8000,7,0,1.0000,7
-ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G37,BYRDONIS_ELITE,1,0.9500,7,0,1.0000,6
+ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G37,BYRDONIS_ELITE,1,0.9500,7,0,1.0000,7
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G37,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,6
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G37,CUBEX_CONSTRUCT_NORMAL,1,0.5333,9,1,0.3500,7
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G37,FLYCONID_NORMAL,1,0.6167,10,1,0.5833,9
@@ -666,7 +666,7 @@ ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G37,THE_KIN_BOSS,0,1.0000,6,0,1.0000
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G37,VANTOM_BOSS,0,1.0000,10,0,1.0000,10
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G37,VINE_SHAMBLER_NORMAL,1,0.4333,8,1,0.2667,6
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
-ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,BYRDONIS_ELITE,1,0.9500,7,1,0.9833,7
+ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,BYRDONIS_ELITE,1,0.8167,7,1,0.9833,7
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,7
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,CUBEX_CONSTRUCT_NORMAL,1,0.1833,7,1,0.3833,6
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,FLYCONID_NORMAL,1,0.3333,8,1,0.4667,7
@@ -678,7 +678,7 @@ ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,OVERGROWTH_CRAWLERS,1,0.6167,9,1
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,RUBY_RAIDERS_NORMAL,1,0.9667,8,1,0.9667,8
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,SLIMES_NORMAL,1,0.3500,9,1,0.2500,8
-ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.6500,8,0,1.0000,8
+ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.6500,8,0,1.0000,9
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,SNAPPING_JAXFRUIT_NORMAL,1,0.3833,7,1,0.4167,7
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,DefendShitoAlisa+1,Basic,Skill,1,G38,VANTOM_BOSS,0,1.0000,10,0,1.0000,9
@@ -1069,7 +1069,7 @@ ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G20,FLYCONID_NORMAL,1,0.5500,7,1,0.5
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G20,FOGMOG_NORMAL,1,0.2500,6,1,0.3667,6
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G20,INKLETS_NORMAL,1,0.4500,6,1,0.4333,7
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G20,MAWLER_NORMAL,1,0.1667,6,1,0.2167,6
-ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G20,NIBBITS_NORMAL,1,0.6000,7,1,0.6833,8
+ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G20,NIBBITS_NORMAL,1,0.6000,7,1,0.6000,8
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G20,OVERGROWTH_CRAWLERS,1,0.6667,9,1,0.6833,9
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G20,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G20,RUBY_RAIDERS_NORMAL,1,0.6833,8,1,0.4333,8
@@ -1103,7 +1103,7 @@ ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G22,CEREMONIAL_BEAST_BOSS,0,1.0000,6
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G22,CUBEX_CONSTRUCT_NORMAL,1,0.4667,6,1,0.5500,8
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G22,FLYCONID_NORMAL,1,0.7333,7,1,0.5833,8
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G22,FOGMOG_NORMAL,1,0.3000,6,1,0.2667,6
-ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G22,INKLETS_NORMAL,1,0.4167,6,1,0.4167,6
+ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G22,INKLETS_NORMAL,1,0.3167,6,1,0.4167,6
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G22,MAWLER_NORMAL,1,0.4500,6,1,0.2667,6
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G22,NIBBITS_NORMAL,1,0.5667,8,1,0.6167,8
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G22,OVERGROWTH_CRAWLERS,1,0.8167,8,1,0.3833,9
@@ -1127,7 +1127,7 @@ ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G23,NIBBITS_NORMAL,1,0.3833,7,1,0.38
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G23,OVERGROWTH_CRAWLERS,1,0.5833,8,1,0.8000,10
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G23,PHROG_PARASITE_ELITE,0,1.0000,7,0,1.0000,8
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G23,RUBY_RAIDERS_NORMAL,1,0.9500,8,1,0.9667,8
-ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G23,SLIMES_NORMAL,1,0.5833,10,1,0.3000,9
+ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G23,SLIMES_NORMAL,1,0.4500,9,1,0.3000,9
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G23,SLITHERING_STRANGLER_NORMAL,1,0.8500,7,1,0.5333,7
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G23,SNAPPING_JAXFRUIT_NORMAL,1,0.6667,7,1,0.7167,9
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G23,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
@@ -1231,7 +1231,7 @@ ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G29,FLYCONID_NORMAL,1,0.3667,7,1,0.6
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G29,FOGMOG_NORMAL,1,0.1333,6,1,0.1833,6
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G29,INKLETS_NORMAL,1,0.5000,6,1,0.4667,6
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G29,MAWLER_NORMAL,1,0.1167,5,1,0.0500,6
-ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G29,NIBBITS_NORMAL,1,0.4333,7,1,0.3667,8
+ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G29,NIBBITS_NORMAL,1,0.4333,7,1,0.6000,9
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G29,OVERGROWTH_CRAWLERS,1,0.5500,8,1,0.6833,8
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G29,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,8
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G29,RUBY_RAIDERS_NORMAL,1,0.7333,7,1,0.7833,7
@@ -1322,7 +1322,7 @@ ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G34,FOGMOG_NORMAL,1,0.3500,6,1,0.183
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G34,INKLETS_NORMAL,1,0.4333,6,1,0.5833,7
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G34,MAWLER_NORMAL,1,0.2500,5,1,0.4333,8
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G34,NIBBITS_NORMAL,1,0.6500,7,1,0.9333,9
-ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G34,OVERGROWTH_CRAWLERS,1,0.5167,7,1,0.6500,9
+ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G34,OVERGROWTH_CRAWLERS,1,0.5167,7,1,0.5667,9
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G34,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G34,RUBY_RAIDERS_NORMAL,1,0.9167,9,1,0.7833,9
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G34,SLIMES_NORMAL,1,0.5667,8,1,0.8000,8
@@ -1368,7 +1368,7 @@ ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G36,THE_KIN_BOSS,0,1.0000,6,0,1.0000
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G36,VANTOM_BOSS,0,1.0000,10,0,1.0000,10
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G36,VINE_SHAMBLER_NORMAL,1,0.3667,7,1,0.3000,7
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G37,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
-ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G37,BYRDONIS_ELITE,0,1.0000,6,0,1.0000,6
+ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G37,BYRDONIS_ELITE,0,1.0000,6,0,1.0000,7
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G37,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G37,CUBEX_CONSTRUCT_NORMAL,1,0.2667,6,1,0.3500,7
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G37,FLYCONID_NORMAL,1,0.5167,8,1,0.5833,9
@@ -1398,7 +1398,7 @@ ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G38,OVERGROWTH_CRAWLERS,1,0.8167,8,1
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G38,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G38,RUBY_RAIDERS_NORMAL,1,0.8667,7,1,0.9667,8
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G38,SLIMES_NORMAL,1,0.5333,7,1,0.2500,8
-ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.6333,7,0,1.0000,8
+ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.6333,7,0,1.0000,9
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G38,SNAPPING_JAXFRUIT_NORMAL,1,0.4500,7,1,0.4167,7
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G38,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,DefendShitoAlisa-1,Basic,Skill,1,G38,VANTOM_BOSS,0,1.0000,9,0,1.0000,9
@@ -1728,7 +1728,7 @@ ShitoAlisa,EmberSpark+1,Basic,Skill,1,G16,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G16,VANTOM_BOSS,0,1.0000,10,0,1.0000,9
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G16,VINE_SHAMBLER_NORMAL,1,0.1000,4,1,0.2167,5
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G17,BYGONE_EFFIGY_ELITE,1,0.9000,8,0,1.0000,7
-ShitoAlisa,EmberSpark+1,Basic,Skill,1,G17,BYRDONIS_ELITE,1,0.5667,6,0,1.0000,7
+ShitoAlisa,EmberSpark+1,Basic,Skill,1,G17,BYRDONIS_ELITE,1,0.6500,6,0,1.0000,7
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G17,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,6
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G17,CUBEX_CONSTRUCT_NORMAL,1,0.2500,7,1,0.3667,6
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G17,FLYCONID_NORMAL,1,0.2333,7,1,0.4833,7
@@ -1782,14 +1782,14 @@ ShitoAlisa,EmberSpark+1,Basic,Skill,1,G19,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G19,VANTOM_BOSS,1,0.9167,11,0,1.0000,10
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G19,VINE_SHAMBLER_NORMAL,1,0.0833,7,1,0.1167,5
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G20,BYGONE_EFFIGY_ELITE,1,0.8167,8,0,1.0000,7
-ShitoAlisa,EmberSpark+1,Basic,Skill,1,G20,BYRDONIS_ELITE,1,0.9333,7,0,1.0000,7
+ShitoAlisa,EmberSpark+1,Basic,Skill,1,G20,BYRDONIS_ELITE,1,0.8000,7,0,1.0000,7
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G20,CEREMONIAL_BEAST_BOSS,0,1.0000,10,0,1.0000,6
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G20,CUBEX_CONSTRUCT_NORMAL,1,0.1833,7,1,0.1167,6
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G20,FLYCONID_NORMAL,1,0.4500,8,1,0.5833,7
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G20,FOGMOG_NORMAL,1,0.1000,6,1,0.3667,6
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G20,INKLETS_NORMAL,1,0.2000,6,1,0.4333,7
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G20,MAWLER_NORMAL,1,0.0000,6,1,0.2167,6
-ShitoAlisa,EmberSpark+1,Basic,Skill,1,G20,NIBBITS_NORMAL,1,0.3500,7,1,0.6833,8
+ShitoAlisa,EmberSpark+1,Basic,Skill,1,G20,NIBBITS_NORMAL,1,0.3500,7,1,0.6000,8
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G20,OVERGROWTH_CRAWLERS,1,0.3333,8,1,0.6833,9
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G20,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,9
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G20,RUBY_RAIDERS_NORMAL,1,0.6667,8,1,0.4333,8
@@ -1951,7 +1951,7 @@ ShitoAlisa,EmberSpark+1,Basic,Skill,1,G29,FLYCONID_NORMAL,1,0.3833,7,1,0.6500,8
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G29,FOGMOG_NORMAL,1,0.0167,6,1,0.1833,6
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G29,INKLETS_NORMAL,1,0.6167,8,1,0.4667,6
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G29,MAWLER_NORMAL,1,0.0500,6,1,0.0500,6
-ShitoAlisa,EmberSpark+1,Basic,Skill,1,G29,NIBBITS_NORMAL,1,0.4333,7,1,0.3667,8
+ShitoAlisa,EmberSpark+1,Basic,Skill,1,G29,NIBBITS_NORMAL,1,0.4333,7,1,0.6000,9
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G29,OVERGROWTH_CRAWLERS,1,0.5667,8,1,0.6833,8
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G29,PHROG_PARASITE_ELITE,1,0.9500,12,0,1.0000,8
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G29,RUBY_RAIDERS_NORMAL,1,0.5333,7,1,0.7833,7
@@ -2003,7 +2003,7 @@ ShitoAlisa,EmberSpark+1,Basic,Skill,1,G32,CEREMONIAL_BEAST_BOSS,0,1.0000,10,0,1.
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G32,CUBEX_CONSTRUCT_NORMAL,1,0.2000,6,1,0.3500,7
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G32,FLYCONID_NORMAL,1,0.2667,8,1,0.6000,7
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G32,FOGMOG_NORMAL,1,0.1167,6,1,0.0833,5
-ShitoAlisa,EmberSpark+1,Basic,Skill,1,G32,INKLETS_NORMAL,1,0.3667,7,1,0.5167,9
+ShitoAlisa,EmberSpark+1,Basic,Skill,1,G32,INKLETS_NORMAL,1,0.3000,7,1,0.5167,9
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G32,MAWLER_NORMAL,1,0.1667,6,1,0.2833,6
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G32,NIBBITS_NORMAL,1,0.5500,10,1,0.5333,7
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G32,OVERGROWTH_CRAWLERS,1,0.3333,8,1,0.5333,8
@@ -2042,7 +2042,7 @@ ShitoAlisa,EmberSpark+1,Basic,Skill,1,G34,FOGMOG_NORMAL,1,0.2333,7,1,0.1833,6
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G34,INKLETS_NORMAL,1,0.3333,7,1,0.5833,7
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G34,MAWLER_NORMAL,1,0.3333,6,1,0.4333,8
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G34,NIBBITS_NORMAL,1,0.4500,7,1,0.9333,9
-ShitoAlisa,EmberSpark+1,Basic,Skill,1,G34,OVERGROWTH_CRAWLERS,1,0.5167,10,1,0.6500,9
+ShitoAlisa,EmberSpark+1,Basic,Skill,1,G34,OVERGROWTH_CRAWLERS,1,0.5167,10,1,0.5667,9
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G34,PHROG_PARASITE_ELITE,1,0.9667,11,0,1.0000,9
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G34,RUBY_RAIDERS_NORMAL,1,0.4167,7,1,0.7833,9
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G34,SLIMES_NORMAL,1,0.6167,11,1,0.8000,8
@@ -2088,7 +2088,7 @@ ShitoAlisa,EmberSpark+1,Basic,Skill,1,G36,THE_KIN_BOSS,0,1.0000,7,0,1.0000,6
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G36,VANTOM_BOSS,0,1.0000,11,0,1.0000,10
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G36,VINE_SHAMBLER_NORMAL,1,0.1167,6,1,0.3000,7
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G37,BYGONE_EFFIGY_ELITE,1,0.6500,7,0,1.0000,7
-ShitoAlisa,EmberSpark+1,Basic,Skill,1,G37,BYRDONIS_ELITE,1,0.8167,7,0,1.0000,6
+ShitoAlisa,EmberSpark+1,Basic,Skill,1,G37,BYRDONIS_ELITE,1,0.8167,7,0,1.0000,7
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G37,CEREMONIAL_BEAST_BOSS,0,1.0000,10,0,1.0000,6
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G37,CUBEX_CONSTRUCT_NORMAL,1,0.2833,8,1,0.3500,7
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G37,FLYCONID_NORMAL,1,0.5167,10,1,0.5833,9
@@ -2118,7 +2118,7 @@ ShitoAlisa,EmberSpark+1,Basic,Skill,1,G38,OVERGROWTH_CRAWLERS,1,0.3667,7,1,0.766
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G38,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G38,RUBY_RAIDERS_NORMAL,1,0.7000,7,1,0.9667,8
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G38,SLIMES_NORMAL,1,0.3000,9,1,0.2500,8
-ShitoAlisa,EmberSpark+1,Basic,Skill,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.4167,7,0,1.0000,8
+ShitoAlisa,EmberSpark+1,Basic,Skill,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.4167,7,0,1.0000,9
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G38,SNAPPING_JAXFRUIT_NORMAL,1,0.3000,7,1,0.4167,7
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G38,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,EmberSpark+1,Basic,Skill,1,G38,VANTOM_BOSS,0,1.0000,10,0,1.0000,9
@@ -2271,7 +2271,7 @@ ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,BYGONE_EFFIGY_ELITE,0,1.0000,6,0,1.0000
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,BYRDONIS_ELITE,0,1.0000,6,0,1.0000,6
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,CUBEX_CONSTRUCT_NORMAL,1,0.4833,7,1,0.3000,7
-ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,FLYCONID_NORMAL,1,0.9333,8,1,0.4000,7
+ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,FLYCONID_NORMAL,0,1.0000,8,1,0.4000,7
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,FOGMOG_NORMAL,1,0.4167,6,1,0.2833,7
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,INKLETS_NORMAL,1,0.4500,6,1,0.3833,6
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,MAWLER_NORMAL,1,0.4000,6,1,0.3333,6
@@ -2281,7 +2281,7 @@ ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.000
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,RUBY_RAIDERS_NORMAL,1,0.7167,8,1,0.7000,7
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,SLIMES_NORMAL,1,0.7833,8,1,0.6000,10
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,SLITHERING_STRANGLER_NORMAL,1,0.8333,8,1,0.9167,8
-ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,SNAPPING_JAXFRUIT_NORMAL,1,0.6500,7,1,0.5500,7
+ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,SNAPPING_JAXFRUIT_NORMAL,1,0.8500,9,1,0.5500,7
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,VANTOM_BOSS,0,1.0000,7,0,1.0000,9
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G7,VINE_SHAMBLER_NORMAL,1,0.4000,6,1,0.2667,6
@@ -2504,12 +2504,12 @@ ShitoAlisa,EmberSpark-1,Basic,Skill,1,G19,VINE_SHAMBLER_NORMAL,1,0.3833,6,1,0.11
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G20,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G20,BYRDONIS_ELITE,0,1.0000,6,0,1.0000,7
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G20,CEREMONIAL_BEAST_BOSS,0,1.0000,5,0,1.0000,6
-ShitoAlisa,EmberSpark-1,Basic,Skill,1,G20,CUBEX_CONSTRUCT_NORMAL,1,0.5333,6,1,0.1167,6
+ShitoAlisa,EmberSpark-1,Basic,Skill,1,G20,CUBEX_CONSTRUCT_NORMAL,1,0.4667,6,1,0.1167,6
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G20,FLYCONID_NORMAL,1,0.6000,7,1,0.5833,7
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G20,FOGMOG_NORMAL,1,0.3500,6,1,0.3667,6
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G20,INKLETS_NORMAL,1,0.5167,6,1,0.4333,7
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G20,MAWLER_NORMAL,1,0.3167,6,1,0.2167,6
-ShitoAlisa,EmberSpark-1,Basic,Skill,1,G20,NIBBITS_NORMAL,1,0.8500,9,1,0.6833,8
+ShitoAlisa,EmberSpark-1,Basic,Skill,1,G20,NIBBITS_NORMAL,1,0.8500,9,1,0.6000,8
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G20,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.6833,9
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G20,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G20,RUBY_RAIDERS_NORMAL,1,0.9167,8,1,0.4333,8
@@ -2671,7 +2671,7 @@ ShitoAlisa,EmberSpark-1,Basic,Skill,1,G29,FLYCONID_NORMAL,1,0.6500,8,1,0.6500,8
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G29,FOGMOG_NORMAL,1,0.4833,7,1,0.1833,6
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G29,INKLETS_NORMAL,1,0.6667,7,1,0.4667,6
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G29,MAWLER_NORMAL,1,0.4000,6,1,0.0500,6
-ShitoAlisa,EmberSpark-1,Basic,Skill,1,G29,NIBBITS_NORMAL,1,0.9167,9,1,0.3667,8
+ShitoAlisa,EmberSpark-1,Basic,Skill,1,G29,NIBBITS_NORMAL,1,0.9167,9,1,0.6000,9
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G29,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.6833,8
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G29,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,8
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G29,RUBY_RAIDERS_NORMAL,1,0.9167,7,1,0.7833,7
@@ -2762,7 +2762,7 @@ ShitoAlisa,EmberSpark-1,Basic,Skill,1,G34,FOGMOG_NORMAL,1,0.6167,7,1,0.1833,6
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G34,INKLETS_NORMAL,1,0.6167,7,1,0.5833,7
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G34,MAWLER_NORMAL,1,0.5667,6,1,0.4333,8
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G34,NIBBITS_NORMAL,0,1.0000,9,1,0.9333,9
-ShitoAlisa,EmberSpark-1,Basic,Skill,1,G34,OVERGROWTH_CRAWLERS,1,0.9667,9,1,0.6500,9
+ShitoAlisa,EmberSpark-1,Basic,Skill,1,G34,OVERGROWTH_CRAWLERS,1,0.9667,9,1,0.5667,9
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G34,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G34,RUBY_RAIDERS_NORMAL,1,0.9000,8,1,0.7833,9
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G34,SLIMES_NORMAL,1,0.7833,9,1,0.8000,8
@@ -2808,7 +2808,7 @@ ShitoAlisa,EmberSpark-1,Basic,Skill,1,G36,THE_KIN_BOSS,0,1.0000,5,0,1.0000,6
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G36,VANTOM_BOSS,0,1.0000,9,0,1.0000,10
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G36,VINE_SHAMBLER_NORMAL,1,0.5167,7,1,0.3000,7
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G37,BYGONE_EFFIGY_ELITE,0,1.0000,6,0,1.0000,7
-ShitoAlisa,EmberSpark-1,Basic,Skill,1,G37,BYRDONIS_ELITE,0,1.0000,6,0,1.0000,6
+ShitoAlisa,EmberSpark-1,Basic,Skill,1,G37,BYRDONIS_ELITE,0,1.0000,6,0,1.0000,7
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G37,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G37,CUBEX_CONSTRUCT_NORMAL,1,0.6500,7,1,0.3500,7
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G37,FLYCONID_NORMAL,1,0.6667,9,1,0.5833,9
@@ -2838,7 +2838,7 @@ ShitoAlisa,EmberSpark-1,Basic,Skill,1,G38,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.766
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G38,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G38,RUBY_RAIDERS_NORMAL,0,1.0000,7,1,0.9667,8
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G38,SLIMES_NORMAL,1,0.6333,8,1,0.2500,8
-ShitoAlisa,EmberSpark-1,Basic,Skill,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.9000,8,0,1.0000,8
+ShitoAlisa,EmberSpark-1,Basic,Skill,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.9000,8,0,1.0000,9
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G38,SNAPPING_JAXFRUIT_NORMAL,1,0.6167,7,1,0.4167,7
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G38,THE_KIN_BOSS,0,1.0000,5,0,1.0000,6
 ShitoAlisa,EmberSpark-1,Basic,Skill,1,G38,VANTOM_BOSS,0,1.0000,7,0,1.0000,9
@@ -3011,7 +3011,7 @@ ShitoAlisa,Lighter+1,Basic,Skill,1,G8,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,
 ShitoAlisa,Lighter+1,Basic,Skill,1,G8,CUBEX_CONSTRUCT_NORMAL,1,0.2167,6,1,0.2667,7
 ShitoAlisa,Lighter+1,Basic,Skill,1,G8,FLYCONID_NORMAL,1,0.5167,7,1,0.7000,9
 ShitoAlisa,Lighter+1,Basic,Skill,1,G8,FOGMOG_NORMAL,1,0.1500,5,1,0.3833,7
-ShitoAlisa,Lighter+1,Basic,Skill,1,G8,INKLETS_NORMAL,1,0.5833,6,1,0.6000,6
+ShitoAlisa,Lighter+1,Basic,Skill,1,G8,INKLETS_NORMAL,1,0.5000,6,1,0.6000,6
 ShitoAlisa,Lighter+1,Basic,Skill,1,G8,MAWLER_NORMAL,1,0.2500,6,1,0.3500,5
 ShitoAlisa,Lighter+1,Basic,Skill,1,G8,NIBBITS_NORMAL,1,0.6500,7,1,0.6833,9
 ShitoAlisa,Lighter+1,Basic,Skill,1,G8,OVERGROWTH_CRAWLERS,1,0.8167,8,1,0.7167,8
@@ -3160,7 +3160,7 @@ ShitoAlisa,Lighter+1,Basic,Skill,1,G16,MAWLER_NORMAL,1,0.1667,5,1,0.3500,5
 ShitoAlisa,Lighter+1,Basic,Skill,1,G16,NIBBITS_NORMAL,1,0.3833,6,1,0.5333,7
 ShitoAlisa,Lighter+1,Basic,Skill,1,G16,OVERGROWTH_CRAWLERS,1,0.3667,6,1,0.5000,9
 ShitoAlisa,Lighter+1,Basic,Skill,1,G16,PHROG_PARASITE_ELITE,1,0.6667,9,0,1.0000,10
-ShitoAlisa,Lighter+1,Basic,Skill,1,G16,RUBY_RAIDERS_NORMAL,1,0.8667,8,1,0.6167,7
+ShitoAlisa,Lighter+1,Basic,Skill,1,G16,RUBY_RAIDERS_NORMAL,1,0.6167,7,1,0.6167,7
 ShitoAlisa,Lighter+1,Basic,Skill,1,G16,SLIMES_NORMAL,1,0.5333,8,1,0.4833,9
 ShitoAlisa,Lighter+1,Basic,Skill,1,G16,SLITHERING_STRANGLER_NORMAL,1,0.6667,8,1,0.6167,7
 ShitoAlisa,Lighter+1,Basic,Skill,1,G16,SNAPPING_JAXFRUIT_NORMAL,1,0.6000,8,1,0.4667,8
@@ -3229,7 +3229,7 @@ ShitoAlisa,Lighter+1,Basic,Skill,1,G20,FLYCONID_NORMAL,1,0.6000,8,1,0.5833,7
 ShitoAlisa,Lighter+1,Basic,Skill,1,G20,FOGMOG_NORMAL,1,0.1500,5,1,0.3667,6
 ShitoAlisa,Lighter+1,Basic,Skill,1,G20,INKLETS_NORMAL,1,0.4000,6,1,0.4333,7
 ShitoAlisa,Lighter+1,Basic,Skill,1,G20,MAWLER_NORMAL,1,0.1333,5,1,0.2167,6
-ShitoAlisa,Lighter+1,Basic,Skill,1,G20,NIBBITS_NORMAL,1,0.5000,7,1,0.6833,8
+ShitoAlisa,Lighter+1,Basic,Skill,1,G20,NIBBITS_NORMAL,1,0.5000,7,1,0.6000,8
 ShitoAlisa,Lighter+1,Basic,Skill,1,G20,OVERGROWTH_CRAWLERS,1,0.7000,7,1,0.6833,9
 ShitoAlisa,Lighter+1,Basic,Skill,1,G20,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
 ShitoAlisa,Lighter+1,Basic,Skill,1,G20,RUBY_RAIDERS_NORMAL,1,0.4833,7,1,0.4333,8
@@ -3338,7 +3338,7 @@ ShitoAlisa,Lighter+1,Basic,Skill,1,G26,FOGMOG_NORMAL,1,0.0000,5,1,0.1667,6
 ShitoAlisa,Lighter+1,Basic,Skill,1,G26,INKLETS_NORMAL,1,0.4667,5,1,0.5000,5
 ShitoAlisa,Lighter+1,Basic,Skill,1,G26,MAWLER_NORMAL,1,0.4167,5,1,0.2000,6
 ShitoAlisa,Lighter+1,Basic,Skill,1,G26,NIBBITS_NORMAL,1,0.5333,7,1,0.4000,9
-ShitoAlisa,Lighter+1,Basic,Skill,1,G26,OVERGROWTH_CRAWLERS,1,0.6333,8,1,0.5667,8
+ShitoAlisa,Lighter+1,Basic,Skill,1,G26,OVERGROWTH_CRAWLERS,1,0.5500,8,1,0.5667,8
 ShitoAlisa,Lighter+1,Basic,Skill,1,G26,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
 ShitoAlisa,Lighter+1,Basic,Skill,1,G26,RUBY_RAIDERS_NORMAL,1,0.5167,7,1,0.3833,7
 ShitoAlisa,Lighter+1,Basic,Skill,1,G26,SLIMES_NORMAL,1,0.6000,9,1,0.7333,10
@@ -3391,7 +3391,7 @@ ShitoAlisa,Lighter+1,Basic,Skill,1,G29,FLYCONID_NORMAL,1,0.4000,6,1,0.6500,8
 ShitoAlisa,Lighter+1,Basic,Skill,1,G29,FOGMOG_NORMAL,1,0.2333,5,1,0.1833,6
 ShitoAlisa,Lighter+1,Basic,Skill,1,G29,INKLETS_NORMAL,1,0.6667,8,1,0.4667,6
 ShitoAlisa,Lighter+1,Basic,Skill,1,G29,MAWLER_NORMAL,1,0.3000,5,1,0.0500,6
-ShitoAlisa,Lighter+1,Basic,Skill,1,G29,NIBBITS_NORMAL,1,0.5000,6,1,0.3667,8
+ShitoAlisa,Lighter+1,Basic,Skill,1,G29,NIBBITS_NORMAL,1,0.5000,6,1,0.6000,9
 ShitoAlisa,Lighter+1,Basic,Skill,1,G29,OVERGROWTH_CRAWLERS,1,0.7667,8,1,0.6833,8
 ShitoAlisa,Lighter+1,Basic,Skill,1,G29,PHROG_PARASITE_ELITE,1,0.7000,9,0,1.0000,8
 ShitoAlisa,Lighter+1,Basic,Skill,1,G29,RUBY_RAIDERS_NORMAL,1,0.7667,7,1,0.7833,7
@@ -3482,7 +3482,7 @@ ShitoAlisa,Lighter+1,Basic,Skill,1,G34,FOGMOG_NORMAL,1,0.2833,6,1,0.1833,6
 ShitoAlisa,Lighter+1,Basic,Skill,1,G34,INKLETS_NORMAL,1,0.4667,7,1,0.5833,7
 ShitoAlisa,Lighter+1,Basic,Skill,1,G34,MAWLER_NORMAL,1,0.2333,5,1,0.4333,8
 ShitoAlisa,Lighter+1,Basic,Skill,1,G34,NIBBITS_NORMAL,1,0.5667,7,1,0.9333,9
-ShitoAlisa,Lighter+1,Basic,Skill,1,G34,OVERGROWTH_CRAWLERS,1,0.7000,9,1,0.6500,9
+ShitoAlisa,Lighter+1,Basic,Skill,1,G34,OVERGROWTH_CRAWLERS,1,0.7000,9,1,0.5667,9
 ShitoAlisa,Lighter+1,Basic,Skill,1,G34,PHROG_PARASITE_ELITE,1,0.5667,9,0,1.0000,9
 ShitoAlisa,Lighter+1,Basic,Skill,1,G34,RUBY_RAIDERS_NORMAL,1,0.5833,6,1,0.7833,9
 ShitoAlisa,Lighter+1,Basic,Skill,1,G34,SLIMES_NORMAL,1,0.4333,8,1,0.8000,8
@@ -3528,7 +3528,7 @@ ShitoAlisa,Lighter+1,Basic,Skill,1,G36,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,Lighter+1,Basic,Skill,1,G36,VANTOM_BOSS,0,1.0000,9,0,1.0000,10
 ShitoAlisa,Lighter+1,Basic,Skill,1,G36,VINE_SHAMBLER_NORMAL,1,0.2167,5,1,0.3000,7
 ShitoAlisa,Lighter+1,Basic,Skill,1,G37,BYGONE_EFFIGY_ELITE,1,0.7667,6,0,1.0000,7
-ShitoAlisa,Lighter+1,Basic,Skill,1,G37,BYRDONIS_ELITE,1,0.8333,6,0,1.0000,6
+ShitoAlisa,Lighter+1,Basic,Skill,1,G37,BYRDONIS_ELITE,1,0.8333,6,0,1.0000,7
 ShitoAlisa,Lighter+1,Basic,Skill,1,G37,CEREMONIAL_BEAST_BOSS,0,1.0000,9,0,1.0000,6
 ShitoAlisa,Lighter+1,Basic,Skill,1,G37,CUBEX_CONSTRUCT_NORMAL,1,0.2667,6,1,0.3500,7
 ShitoAlisa,Lighter+1,Basic,Skill,1,G37,FLYCONID_NORMAL,1,0.2667,7,1,0.5833,9
@@ -3558,7 +3558,7 @@ ShitoAlisa,Lighter+1,Basic,Skill,1,G38,OVERGROWTH_CRAWLERS,1,0.8333,8,1,0.7667,8
 ShitoAlisa,Lighter+1,Basic,Skill,1,G38,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
 ShitoAlisa,Lighter+1,Basic,Skill,1,G38,RUBY_RAIDERS_NORMAL,1,0.8000,7,1,0.9667,8
 ShitoAlisa,Lighter+1,Basic,Skill,1,G38,SLIMES_NORMAL,1,0.5167,9,1,0.2500,8
-ShitoAlisa,Lighter+1,Basic,Skill,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.6500,7,0,1.0000,8
+ShitoAlisa,Lighter+1,Basic,Skill,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.6500,7,0,1.0000,9
 ShitoAlisa,Lighter+1,Basic,Skill,1,G38,SNAPPING_JAXFRUIT_NORMAL,1,0.3667,5,1,0.4167,7
 ShitoAlisa,Lighter+1,Basic,Skill,1,G38,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,Lighter+1,Basic,Skill,1,G38,VANTOM_BOSS,0,1.0000,9,0,1.0000,9
@@ -3949,7 +3949,7 @@ ShitoAlisa,Lighter-1,Basic,Skill,1,G20,FLYCONID_NORMAL,1,0.5333,9,1,0.5833,7
 ShitoAlisa,Lighter-1,Basic,Skill,1,G20,FOGMOG_NORMAL,1,0.8333,9,1,0.3667,6
 ShitoAlisa,Lighter-1,Basic,Skill,1,G20,INKLETS_NORMAL,1,0.4667,6,1,0.4333,7
 ShitoAlisa,Lighter-1,Basic,Skill,1,G20,MAWLER_NORMAL,1,0.4167,10,1,0.2167,6
-ShitoAlisa,Lighter-1,Basic,Skill,1,G20,NIBBITS_NORMAL,0,1.0000,9,1,0.6833,8
+ShitoAlisa,Lighter-1,Basic,Skill,1,G20,NIBBITS_NORMAL,0,1.0000,9,1,0.6000,8
 ShitoAlisa,Lighter-1,Basic,Skill,1,G20,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.6833,9
 ShitoAlisa,Lighter-1,Basic,Skill,1,G20,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
 ShitoAlisa,Lighter-1,Basic,Skill,1,G20,RUBY_RAIDERS_NORMAL,1,0.7833,11,1,0.4333,8
@@ -4111,7 +4111,7 @@ ShitoAlisa,Lighter-1,Basic,Skill,1,G29,FLYCONID_NORMAL,1,0.4500,11,1,0.6500,8
 ShitoAlisa,Lighter-1,Basic,Skill,1,G29,FOGMOG_NORMAL,1,0.7167,10,1,0.1833,6
 ShitoAlisa,Lighter-1,Basic,Skill,1,G29,INKLETS_NORMAL,1,0.4333,7,1,0.4667,6
 ShitoAlisa,Lighter-1,Basic,Skill,1,G29,MAWLER_NORMAL,1,0.4167,12,1,0.0500,6
-ShitoAlisa,Lighter-1,Basic,Skill,1,G29,NIBBITS_NORMAL,0,1.0000,9,1,0.3667,8
+ShitoAlisa,Lighter-1,Basic,Skill,1,G29,NIBBITS_NORMAL,0,1.0000,9,1,0.6000,9
 ShitoAlisa,Lighter-1,Basic,Skill,1,G29,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.6833,8
 ShitoAlisa,Lighter-1,Basic,Skill,1,G29,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,8
 ShitoAlisa,Lighter-1,Basic,Skill,1,G29,RUBY_RAIDERS_NORMAL,1,0.6000,9,1,0.7833,7
@@ -4202,7 +4202,7 @@ ShitoAlisa,Lighter-1,Basic,Skill,1,G34,FOGMOG_NORMAL,1,0.8667,11,1,0.1833,6
 ShitoAlisa,Lighter-1,Basic,Skill,1,G34,INKLETS_NORMAL,1,0.3167,10,1,0.5833,7
 ShitoAlisa,Lighter-1,Basic,Skill,1,G34,MAWLER_NORMAL,1,0.3000,12,1,0.4333,8
 ShitoAlisa,Lighter-1,Basic,Skill,1,G34,NIBBITS_NORMAL,0,1.0000,9,1,0.9333,9
-ShitoAlisa,Lighter-1,Basic,Skill,1,G34,OVERGROWTH_CRAWLERS,0,1.0000,7,1,0.6500,9
+ShitoAlisa,Lighter-1,Basic,Skill,1,G34,OVERGROWTH_CRAWLERS,0,1.0000,7,1,0.5667,9
 ShitoAlisa,Lighter-1,Basic,Skill,1,G34,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
 ShitoAlisa,Lighter-1,Basic,Skill,1,G34,RUBY_RAIDERS_NORMAL,0,1.0000,8,1,0.7833,9
 ShitoAlisa,Lighter-1,Basic,Skill,1,G34,SLIMES_NORMAL,1,0.5667,12,1,0.8000,8
@@ -4248,7 +4248,7 @@ ShitoAlisa,Lighter-1,Basic,Skill,1,G36,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,Lighter-1,Basic,Skill,1,G36,VANTOM_BOSS,0,1.0000,11,0,1.0000,10
 ShitoAlisa,Lighter-1,Basic,Skill,1,G36,VINE_SHAMBLER_NORMAL,1,0.4000,11,1,0.3000,7
 ShitoAlisa,Lighter-1,Basic,Skill,1,G37,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
-ShitoAlisa,Lighter-1,Basic,Skill,1,G37,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,6
+ShitoAlisa,Lighter-1,Basic,Skill,1,G37,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,7
 ShitoAlisa,Lighter-1,Basic,Skill,1,G37,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,6
 ShitoAlisa,Lighter-1,Basic,Skill,1,G37,CUBEX_CONSTRUCT_NORMAL,1,0.8167,9,1,0.3500,7
 ShitoAlisa,Lighter-1,Basic,Skill,1,G37,FLYCONID_NORMAL,1,0.6000,12,1,0.5833,9
@@ -4278,7 +4278,7 @@ ShitoAlisa,Lighter-1,Basic,Skill,1,G38,OVERGROWTH_CRAWLERS,0,1.0000,7,1,0.7667,8
 ShitoAlisa,Lighter-1,Basic,Skill,1,G38,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 ShitoAlisa,Lighter-1,Basic,Skill,1,G38,RUBY_RAIDERS_NORMAL,0,1.0000,7,1,0.9667,8
 ShitoAlisa,Lighter-1,Basic,Skill,1,G38,SLIMES_NORMAL,1,0.4333,15,1,0.2500,8
-ShitoAlisa,Lighter-1,Basic,Skill,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.7667,9,0,1.0000,8
+ShitoAlisa,Lighter-1,Basic,Skill,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.7667,9,0,1.0000,9
 ShitoAlisa,Lighter-1,Basic,Skill,1,G38,SNAPPING_JAXFRUIT_NORMAL,0,1.0000,8,1,0.4167,7
 ShitoAlisa,Lighter-1,Basic,Skill,1,G38,THE_KIN_BOSS,0,1.0000,7,0,1.0000,6
 ShitoAlisa,Lighter-1,Basic,Skill,1,G38,VANTOM_BOSS,0,1.0000,10,0,1.0000,9
@@ -4373,7 +4373,7 @@ ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G3,SNAPPING_JAXFRUIT_NORMAL,1,0.450
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G3,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G3,VANTOM_BOSS,0,1.0000,10,0,1.0000,10
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G3,VINE_SHAMBLER_NORMAL,1,0.2167,5,1,0.3167,6
-ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G4,BYGONE_EFFIGY_ELITE,1,0.9667,7,0,1.0000,7
+ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G4,BYGONE_EFFIGY_ELITE,1,0.8833,7,0,1.0000,7
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G4,BYRDONIS_ELITE,0,1.0000,6,1,0.9833,7
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G4,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G4,CUBEX_CONSTRUCT_NORMAL,1,0.2833,6,1,0.3333,7
@@ -4535,7 +4535,7 @@ ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G12,SNAPPING_JAXFRUIT_NORMAL,1,0.63
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G12,THE_KIN_BOSS,0,1.0000,6,0,1.0000,7
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G12,VANTOM_BOSS,0,1.0000,10,0,1.0000,10
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G12,VINE_SHAMBLER_NORMAL,1,0.3000,6,1,0.2167,5
-ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G13,BYGONE_EFFIGY_ELITE,1,0.9667,7,1,0.8833,7
+ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G13,BYGONE_EFFIGY_ELITE,1,0.8833,7,1,0.8833,7
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G13,BYRDONIS_ELITE,1,0.9833,7,1,0.7833,6
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G13,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,7
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.3333,7,1,0.3000,6
@@ -4669,7 +4669,7 @@ ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G20,FLYCONID_NORMAL,1,0.5500,8,1,0.
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G20,FOGMOG_NORMAL,1,0.2500,6,1,0.3667,6
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G20,INKLETS_NORMAL,1,0.4500,6,1,0.4333,7
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G20,MAWLER_NORMAL,1,0.0500,6,1,0.2167,6
-ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G20,NIBBITS_NORMAL,1,0.5000,8,1,0.6833,8
+ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G20,NIBBITS_NORMAL,1,0.5000,8,1,0.6000,8
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G20,OVERGROWTH_CRAWLERS,1,0.4667,9,1,0.6833,9
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G20,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G20,RUBY_RAIDERS_NORMAL,1,0.4833,7,1,0.4333,8
@@ -4741,7 +4741,7 @@ ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G24,FLYCONID_NORMAL,1,0.6667,8,1,0.
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G24,FOGMOG_NORMAL,1,0.2167,6,1,0.1667,6
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G24,INKLETS_NORMAL,1,0.4833,6,1,0.4500,6
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G24,MAWLER_NORMAL,1,0.2000,6,1,0.2667,6
-ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G24,NIBBITS_NORMAL,1,0.8500,9,1,0.6167,9
+ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G24,NIBBITS_NORMAL,1,0.7667,9,1,0.6167,9
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G24,OVERGROWTH_CRAWLERS,1,0.8167,8,1,0.7167,9
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G24,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,8
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G24,RUBY_RAIDERS_NORMAL,1,0.8500,8,1,0.6167,7
@@ -4787,7 +4787,7 @@ ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G26,SNAPPING_JAXFRUIT_NORMAL,1,0.41
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G26,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G26,VANTOM_BOSS,0,1.0000,7,0,1.0000,10
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G26,VINE_SHAMBLER_NORMAL,1,0.3500,6,1,0.3833,7
-ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G27,BYGONE_EFFIGY_ELITE,1,0.9667,7,0,1.0000,7
+ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G27,BYGONE_EFFIGY_ELITE,1,0.8833,7,0,1.0000,7
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G27,BYRDONIS_ELITE,0,1.0000,6,1,0.9833,7
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G27,CEREMONIAL_BEAST_BOSS,0,1.0000,9,0,1.0000,6
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G27,CUBEX_CONSTRUCT_NORMAL,1,0.7000,8,1,0.2833,6
@@ -4831,7 +4831,7 @@ ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G29,FLYCONID_NORMAL,1,0.3500,7,1,0.
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G29,FOGMOG_NORMAL,1,0.1833,6,1,0.1833,6
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G29,INKLETS_NORMAL,1,0.6667,7,1,0.4667,6
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G29,MAWLER_NORMAL,1,0.3000,6,1,0.0500,6
-ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G29,NIBBITS_NORMAL,1,0.5833,7,1,0.3667,8
+ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G29,NIBBITS_NORMAL,1,0.5833,7,1,0.6000,9
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G29,OVERGROWTH_CRAWLERS,1,0.9833,8,1,0.6833,8
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G29,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,8
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G29,RUBY_RAIDERS_NORMAL,1,0.6667,7,1,0.7833,7
@@ -4855,7 +4855,7 @@ ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G30,PHROG_PARASITE_ELITE,0,1.0000,8
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G30,RUBY_RAIDERS_NORMAL,0,1.0000,6,0,1.0000,6
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G30,SLIMES_NORMAL,1,0.6000,8,1,0.5500,8
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G30,SLITHERING_STRANGLER_NORMAL,1,0.2333,6,1,0.2500,6
-ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G30,SNAPPING_JAXFRUIT_NORMAL,1,0.5667,8,1,0.6000,8
+ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G30,SNAPPING_JAXFRUIT_NORMAL,1,0.7000,9,1,0.6000,8
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G30,THE_KIN_BOSS,0,1.0000,5,0,1.0000,6
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G30,VANTOM_BOSS,0,1.0000,7,0,1.0000,10
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G30,VINE_SHAMBLER_NORMAL,1,0.4167,5,1,0.2167,6
@@ -4922,9 +4922,9 @@ ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G34,FOGMOG_NORMAL,1,0.5667,7,1,0.18
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G34,INKLETS_NORMAL,1,0.3167,6,1,0.5833,7
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G34,MAWLER_NORMAL,1,0.4667,6,1,0.4333,8
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G34,NIBBITS_NORMAL,1,0.5667,7,1,0.9333,9
-ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G34,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.6500,9
+ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G34,OVERGROWTH_CRAWLERS,0,1.0000,9,1,0.5667,9
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G34,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
-ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G34,RUBY_RAIDERS_NORMAL,1,0.6667,8,1,0.7833,9
+ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G34,RUBY_RAIDERS_NORMAL,1,0.6000,8,1,0.7833,9
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G34,SLIMES_NORMAL,1,0.4333,10,1,0.8000,8
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G34,SLITHERING_STRANGLER_NORMAL,1,0.7667,8,1,0.9333,9
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G34,SNAPPING_JAXFRUIT_NORMAL,1,0.4500,7,1,0.3833,7
@@ -4968,7 +4968,7 @@ ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G36,THE_KIN_BOSS,0,1.0000,6,0,1.000
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G36,VANTOM_BOSS,0,1.0000,9,0,1.0000,10
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G36,VINE_SHAMBLER_NORMAL,1,0.2167,5,1,0.3000,7
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G37,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
-ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G37,BYRDONIS_ELITE,1,0.9833,7,0,1.0000,6
+ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G37,BYRDONIS_ELITE,1,0.9833,7,0,1.0000,7
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G37,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G37,CUBEX_CONSTRUCT_NORMAL,1,0.3167,7,1,0.3500,7
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G37,FLYCONID_NORMAL,1,0.7667,10,1,0.5833,9
@@ -4998,7 +4998,7 @@ ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G38,OVERGROWTH_CRAWLERS,1,0.8333,8,
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G38,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G38,RUBY_RAIDERS_NORMAL,1,0.8000,7,1,0.9667,8
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G38,SLIMES_NORMAL,1,0.2167,8,1,0.2500,8
-ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.7667,8,0,1.0000,8
+ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.7667,8,0,1.0000,9
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G38,SNAPPING_JAXFRUIT_NORMAL,1,0.5333,7,1,0.4167,7
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G38,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,StrikeShitoAlisa+1,Basic,Attack,1,G38,VANTOM_BOSS,0,1.0000,9,0,1.0000,9
@@ -5389,7 +5389,7 @@ ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G20,FLYCONID_NORMAL,1,0.4000,7,1,0.
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G20,FOGMOG_NORMAL,1,0.2000,6,1,0.3667,6
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G20,INKLETS_NORMAL,1,0.4500,6,1,0.4333,7
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G20,MAWLER_NORMAL,1,0.0500,6,1,0.2167,6
-ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G20,NIBBITS_NORMAL,1,0.4500,6,1,0.6833,8
+ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G20,NIBBITS_NORMAL,1,0.4500,6,1,0.6000,8
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G20,OVERGROWTH_CRAWLERS,1,0.5667,9,1,0.6833,9
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G20,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G20,RUBY_RAIDERS_NORMAL,1,0.6167,8,1,0.4333,8
@@ -5413,7 +5413,7 @@ ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G21,PHROG_PARASITE_ELITE,0,1.0000,1
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G21,RUBY_RAIDERS_NORMAL,1,0.8167,8,1,0.7333,8
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G21,SLIMES_NORMAL,1,0.6167,10,1,0.4833,9
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G21,SLITHERING_STRANGLER_NORMAL,1,0.5500,8,1,0.7000,8
-ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G21,SNAPPING_JAXFRUIT_NORMAL,1,0.7333,7,1,0.8000,9
+ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G21,SNAPPING_JAXFRUIT_NORMAL,1,0.7833,8,1,0.8000,9
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G21,THE_KIN_BOSS,0,1.0000,7,0,1.0000,6
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G21,VANTOM_BOSS,0,1.0000,10,0,1.0000,9
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G21,VINE_SHAMBLER_NORMAL,1,0.1667,5,1,0.3333,7
@@ -5444,7 +5444,7 @@ ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G23,FOGMOG_NORMAL,1,0.2833,6,1,0.18
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G23,INKLETS_NORMAL,1,0.4833,7,1,0.4333,6
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G23,MAWLER_NORMAL,1,0.1333,6,1,0.0833,6
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G23,NIBBITS_NORMAL,1,0.3667,7,1,0.3833,6
-ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G23,OVERGROWTH_CRAWLERS,1,0.7833,10,1,0.8000,10
+ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G23,OVERGROWTH_CRAWLERS,1,0.6167,10,1,0.8000,10
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G23,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,8
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G23,RUBY_RAIDERS_NORMAL,1,0.6167,8,1,0.9667,8
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G23,SLIMES_NORMAL,1,0.2167,10,1,0.3000,9
@@ -5551,7 +5551,7 @@ ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G29,FLYCONID_NORMAL,1,0.2667,7,1,0.
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G29,FOGMOG_NORMAL,1,0.3000,7,1,0.1833,6
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G29,INKLETS_NORMAL,1,0.4333,7,1,0.4667,6
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G29,MAWLER_NORMAL,1,0.0333,7,1,0.0500,6
-ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G29,NIBBITS_NORMAL,1,0.5500,8,1,0.3667,8
+ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G29,NIBBITS_NORMAL,1,0.5500,8,1,0.6000,9
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G29,OVERGROWTH_CRAWLERS,1,0.4333,9,1,0.6833,8
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G29,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,8
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G29,RUBY_RAIDERS_NORMAL,1,0.7333,7,1,0.7833,7
@@ -5634,7 +5634,7 @@ ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G33,THE_KIN_BOSS,0,1.0000,6,0,1.000
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G33,VANTOM_BOSS,0,1.0000,11,0,1.0000,7
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G33,VINE_SHAMBLER_NORMAL,1,0.2000,6,1,0.3000,5
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,BYGONE_EFFIGY_ELITE,0,1.0000,8,0,1.0000,7
-ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,BYRDONIS_ELITE,1,0.9833,7,1,0.9833,7
+ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,BYRDONIS_ELITE,1,0.9000,7,1,0.9833,7
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,7
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,CUBEX_CONSTRUCT_NORMAL,1,0.4000,7,1,0.3333,6
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,FLYCONID_NORMAL,1,0.5833,9,1,0.7667,8
@@ -5642,7 +5642,7 @@ ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,FOGMOG_NORMAL,1,0.2667,7,1,0.18
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,INKLETS_NORMAL,1,0.3667,7,1,0.5833,7
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,MAWLER_NORMAL,1,0.2500,7,1,0.4333,8
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,NIBBITS_NORMAL,1,0.6667,9,1,0.9333,9
-ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,OVERGROWTH_CRAWLERS,1,0.5500,8,1,0.6500,9
+ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,OVERGROWTH_CRAWLERS,1,0.5500,8,1,0.5667,9
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,RUBY_RAIDERS_NORMAL,1,0.7500,8,1,0.7833,9
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G34,SLIMES_NORMAL,1,0.6167,9,1,0.8000,8
@@ -5688,7 +5688,7 @@ ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G36,THE_KIN_BOSS,0,1.0000,6,0,1.000
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G36,VANTOM_BOSS,0,1.0000,11,0,1.0000,10
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G36,VINE_SHAMBLER_NORMAL,1,0.2500,7,1,0.3000,7
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G37,BYGONE_EFFIGY_ELITE,1,0.8833,7,0,1.0000,7
-ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G37,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,6
+ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G37,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,7
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G37,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,6
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G37,CUBEX_CONSTRUCT_NORMAL,1,0.2333,7,1,0.3500,7
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G37,FLYCONID_NORMAL,1,0.5667,9,1,0.5833,9
@@ -5718,7 +5718,7 @@ ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G38,OVERGROWTH_CRAWLERS,1,0.4667,9,
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G38,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G38,RUBY_RAIDERS_NORMAL,1,0.9500,8,1,0.9667,8
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G38,SLIMES_NORMAL,1,0.3500,9,1,0.2500,8
-ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.5000,7,0,1.0000,8
+ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G38,SLITHERING_STRANGLER_NORMAL,1,0.5000,7,0,1.0000,9
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G38,SNAPPING_JAXFRUIT_NORMAL,1,0.6333,8,1,0.4167,7
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G38,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,StrikeShitoAlisa-1,Basic,Attack,1,G38,VANTOM_BOSS,0,1.0000,10,0,1.0000,9
@@ -5881,7 +5881,7 @@ ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G7,PHROG_PARASITE_ELITE,0,1.0000,8,0
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G7,RUBY_RAIDERS_NORMAL,1,0.7667,8,1,0.7000,7
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G7,SLIMES_NORMAL,1,0.5167,9,1,0.6000,10
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G7,SLITHERING_STRANGLER_NORMAL,1,0.5667,7,1,0.9167,8
-ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G7,SNAPPING_JAXFRUIT_NORMAL,1,0.5667,7,1,0.5500,7
+ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G7,SNAPPING_JAXFRUIT_NORMAL,1,0.5167,7,1,0.5500,7
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G7,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G7,VANTOM_BOSS,0,1.0000,9,0,1.0000,9
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G7,VINE_SHAMBLER_NORMAL,1,0.2833,5,1,0.2667,6
@@ -6109,7 +6109,7 @@ ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G20,FLYCONID_NORMAL,1,0.5500,8,1,0.5
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G20,FOGMOG_NORMAL,1,0.2500,6,1,0.3667,6
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G20,INKLETS_NORMAL,1,0.2667,6,1,0.4333,7
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G20,MAWLER_NORMAL,1,0.0500,6,1,0.2167,6
-ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G20,NIBBITS_NORMAL,1,0.5000,8,1,0.6833,8
+ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G20,NIBBITS_NORMAL,1,0.5000,8,1,0.6000,8
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G20,OVERGROWTH_CRAWLERS,1,0.4667,9,1,0.6833,9
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G20,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G20,RUBY_RAIDERS_NORMAL,1,0.6833,7,1,0.4333,8
@@ -6173,7 +6173,7 @@ ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G23,SNAPPING_JAXFRUIT_NORMAL,1,0.533
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G23,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G23,VANTOM_BOSS,0,1.0000,7,0,1.0000,9
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G23,VINE_SHAMBLER_NORMAL,1,0.2667,8,1,0.3167,7
-ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G24,BYGONE_EFFIGY_ELITE,1,0.9667,7,1,0.8000,7
+ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G24,BYGONE_EFFIGY_ELITE,1,0.8833,7,1,0.8000,7
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G24,BYRDONIS_ELITE,0,1.0000,6,0,1.0000,6
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G24,CEREMONIAL_BEAST_BOSS,0,1.0000,9,0,1.0000,7
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G24,CUBEX_CONSTRUCT_NORMAL,1,0.3667,6,1,0.3667,6
@@ -6221,7 +6221,7 @@ ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G26,NIBBITS_NORMAL,1,0.5333,7,1,0.40
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G26,OVERGROWTH_CRAWLERS,1,0.6333,8,1,0.5667,8
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G26,PHROG_PARASITE_ELITE,0,1.0000,11,0,1.0000,9
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G26,RUBY_RAIDERS_NORMAL,1,0.6833,8,1,0.3833,7
-ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G26,SLIMES_NORMAL,1,0.6833,9,1,0.7333,10
+ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G26,SLIMES_NORMAL,1,0.6000,11,1,0.7333,10
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G26,SLITHERING_STRANGLER_NORMAL,1,0.4833,8,1,0.4167,8
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G26,SNAPPING_JAXFRUIT_NORMAL,1,0.4167,6,1,0.6667,8
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G26,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
@@ -6271,7 +6271,7 @@ ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G29,FLYCONID_NORMAL,1,0.3500,7,1,0.6
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G29,FOGMOG_NORMAL,1,0.1833,6,1,0.1833,6
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G29,INKLETS_NORMAL,1,0.6667,8,1,0.4667,6
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G29,MAWLER_NORMAL,1,0.3000,6,1,0.0500,6
-ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G29,NIBBITS_NORMAL,1,0.5833,7,1,0.3667,8
+ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G29,NIBBITS_NORMAL,1,0.5833,7,1,0.6000,9
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G29,OVERGROWTH_CRAWLERS,1,0.9833,8,1,0.6833,8
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G29,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,8
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G29,RUBY_RAIDERS_NORMAL,1,0.7667,7,1,0.7833,7
@@ -6362,7 +6362,7 @@ ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G34,FOGMOG_NORMAL,1,0.5667,8,1,0.183
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G34,INKLETS_NORMAL,1,0.4167,8,1,0.5833,7
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G34,MAWLER_NORMAL,1,0.4667,6,1,0.4333,8
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G34,NIBBITS_NORMAL,1,0.7667,8,1,0.9333,9
-ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G34,OVERGROWTH_CRAWLERS,1,0.7000,9,1,0.6500,9
+ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G34,OVERGROWTH_CRAWLERS,1,0.7000,9,1,0.5667,9
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G34,PHROG_PARASITE_ELITE,0,1.0000,10,0,1.0000,9
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G34,RUBY_RAIDERS_NORMAL,1,0.6667,8,1,0.7833,9
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G34,SLIMES_NORMAL,1,0.5500,10,1,0.8000,8
@@ -6395,7 +6395,7 @@ ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G36,CEREMONIAL_BEAST_BOSS,0,1.0000,6
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G36,CUBEX_CONSTRUCT_NORMAL,1,0.3833,6,1,0.3500,6
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G36,FLYCONID_NORMAL,1,0.5667,8,1,0.6167,8
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G36,FOGMOG_NORMAL,1,0.2000,7,1,0.2500,6
-ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G36,INKLETS_NORMAL,1,0.5667,6,1,0.5833,6
+ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G36,INKLETS_NORMAL,1,0.5000,6,1,0.5833,6
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G36,MAWLER_NORMAL,1,0.4333,6,1,0.4333,6
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G36,NIBBITS_NORMAL,1,0.4500,8,1,0.3667,8
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G36,OVERGROWTH_CRAWLERS,1,0.6500,9,1,0.5500,9
@@ -6408,7 +6408,7 @@ ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G36,THE_KIN_BOSS,0,1.0000,6,0,1.0000
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G36,VANTOM_BOSS,0,1.0000,9,0,1.0000,10
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G36,VINE_SHAMBLER_NORMAL,1,0.2167,5,1,0.3000,7
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G37,BYGONE_EFFIGY_ELITE,0,1.0000,7,0,1.0000,7
-ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G37,BYRDONIS_ELITE,1,0.9833,7,0,1.0000,6
+ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G37,BYRDONIS_ELITE,1,0.9833,7,0,1.0000,7
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G37,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G37,CUBEX_CONSTRUCT_NORMAL,1,0.3167,7,1,0.3500,7
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G37,FLYCONID_NORMAL,1,0.7167,9,1,0.5833,9
@@ -6438,7 +6438,7 @@ ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G38,OVERGROWTH_CRAWLERS,1,0.7833,8,1
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G38,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G38,RUBY_RAIDERS_NORMAL,1,0.8000,7,1,0.9667,8
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G38,SLIMES_NORMAL,1,0.4167,9,1,0.2500,8
-ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G38,SLITHERING_STRANGLER_NORMAL,1,0.6333,8,0,1.0000,8
+ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G38,SLITHERING_STRANGLER_NORMAL,1,0.6333,8,0,1.0000,9
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G38,SNAPPING_JAXFRUIT_NORMAL,1,0.5333,6,1,0.4167,7
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G38,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,TraumaShitoAlisa+1,Basic,Skill,0,G38,VANTOM_BOSS,0,1.0000,9,0,1.0000,9
@@ -6829,7 +6829,7 @@ ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G20,FLYCONID_NORMAL,1,0.3500,7,1,0.5
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G20,FOGMOG_NORMAL,1,0.2000,6,1,0.3667,6
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G20,INKLETS_NORMAL,1,0.4500,6,1,0.4333,7
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G20,MAWLER_NORMAL,1,0.0500,6,1,0.2167,6
-ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G20,NIBBITS_NORMAL,1,0.5333,8,1,0.6833,8
+ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G20,NIBBITS_NORMAL,1,0.5333,8,1,0.6000,8
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G20,OVERGROWTH_CRAWLERS,1,0.5500,9,1,0.6833,9
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G20,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G20,RUBY_RAIDERS_NORMAL,1,0.2500,6,1,0.4333,8
@@ -6991,7 +6991,7 @@ ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G29,FLYCONID_NORMAL,1,0.2667,7,1,0.6
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G29,FOGMOG_NORMAL,1,0.0667,6,1,0.1833,6
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G29,INKLETS_NORMAL,1,0.4333,6,1,0.4667,6
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G29,MAWLER_NORMAL,1,0.0333,6,1,0.0500,6
-ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G29,NIBBITS_NORMAL,1,0.4833,8,1,0.3667,8
+ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G29,NIBBITS_NORMAL,1,0.4833,8,1,0.6000,9
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G29,OVERGROWTH_CRAWLERS,1,0.4333,9,1,0.6833,8
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G29,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,8
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G29,RUBY_RAIDERS_NORMAL,1,0.6333,7,1,0.7833,7
@@ -7082,7 +7082,7 @@ ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G34,FOGMOG_NORMAL,1,0.0667,6,1,0.183
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G34,INKLETS_NORMAL,1,0.3667,7,1,0.5833,7
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G34,MAWLER_NORMAL,1,0.2500,7,1,0.4333,8
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G34,NIBBITS_NORMAL,1,0.6667,9,1,0.9333,9
-ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G34,OVERGROWTH_CRAWLERS,1,0.5500,8,1,0.6500,9
+ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G34,OVERGROWTH_CRAWLERS,1,0.5500,8,1,0.5667,9
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G34,PHROG_PARASITE_ELITE,0,1.0000,9,0,1.0000,9
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G34,RUBY_RAIDERS_NORMAL,1,0.7500,8,1,0.7833,9
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G34,SLIMES_NORMAL,1,0.3333,7,1,0.8000,8
@@ -7128,7 +7128,7 @@ ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G36,THE_KIN_BOSS,0,1.0000,6,0,1.0000
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G36,VANTOM_BOSS,0,1.0000,11,0,1.0000,10
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G36,VINE_SHAMBLER_NORMAL,1,0.1833,7,1,0.3000,7
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,BYGONE_EFFIGY_ELITE,1,0.8833,7,0,1.0000,7
-ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,6
+ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,BYRDONIS_ELITE,0,1.0000,7,0,1.0000,7
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,6
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,CUBEX_CONSTRUCT_NORMAL,1,0.5000,7,1,0.3500,7
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,FLYCONID_NORMAL,1,0.6167,9,1,0.5833,9
@@ -7141,7 +7141,7 @@ ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,PHROG_PARASITE_ELITE,0,1.0000,8,
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,RUBY_RAIDERS_NORMAL,1,0.6000,7,1,0.9333,7
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,SLIMES_NORMAL,1,0.5500,10,1,0.4667,11
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,SLITHERING_STRANGLER_NORMAL,1,0.8167,8,1,0.4167,8
-ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,SNAPPING_JAXFRUIT_NORMAL,1,0.6000,8,1,0.4167,7
+ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,SNAPPING_JAXFRUIT_NORMAL,1,0.5167,8,1,0.4167,7
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,THE_KIN_BOSS,0,1.0000,7,0,1.0000,8
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,VANTOM_BOSS,0,1.0000,10,0,1.0000,10
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G37,VINE_SHAMBLER_NORMAL,1,0.3000,6,1,0.2667,6
@@ -7158,7 +7158,7 @@ ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G38,OVERGROWTH_CRAWLERS,1,0.5500,9,1
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G38,PHROG_PARASITE_ELITE,0,1.0000,8,0,1.0000,9
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G38,RUBY_RAIDERS_NORMAL,0,1.0000,7,1,0.9667,8
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G38,SLIMES_NORMAL,1,0.2000,7,1,0.2500,8
-ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G38,SLITHERING_STRANGLER_NORMAL,1,0.4667,6,0,1.0000,8
+ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G38,SLITHERING_STRANGLER_NORMAL,1,0.4667,6,0,1.0000,9
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G38,SNAPPING_JAXFRUIT_NORMAL,1,0.6333,8,1,0.4167,7
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G38,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 ShitoAlisa,TraumaShitoAlisa-1,Basic,Skill,0,G38,VANTOM_BOSS,0,1.0000,10,0,1.0000,9
