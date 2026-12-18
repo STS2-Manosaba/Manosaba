@@ -85,7 +85,7 @@ CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality
         RunSim.CfxAct = int.Parse(Opt("--cfx-act") ?? "1");
         if (Policy.VarDiag != null) AppDomain.CurrentDomain.ProcessExit += (_, _) =>
         {
-            lock (Policy.VarDiag) foreach (var kv in Policy.VarDiag) Console.WriteLine($"VARDIAG {kv.Key} {kv.Value.n} {kv.Value.d / kv.Value.n:F2} {kv.Value.b / kv.Value.n:F2}");
+            lock (Policy.VarDiag) foreach (var kv in Policy.VarDiag) Console.WriteLine($"VARDIAG {kv.Key} {kv.Value.n} {kv.Value.d / kv.Value.n:F2} {kv.Value.b / kv.Value.n:F2} {kv.Value.dr / kv.Value.n:F2} {kv.Value.en / kv.Value.n:F2}");
         };
         string? cfxOut = Opt("--cfx-out");
         if (cfxOut != null) AppDomain.CurrentDomain.ProcessExit += (_, _) =>

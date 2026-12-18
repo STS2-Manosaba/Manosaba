@@ -321,6 +321,7 @@ sealed class Policy
         ["dog_cost"] = (0.5, 0, 4),          //   dog HP lost to hits, charged as this x lost damage
         ["mid_nudge"] = (0, 0, 3),          // scale of MidNudge (pick rate vs midscan run value, CI clear of 1.00, 12/17)
         ["weak_nudge"] = (0, 0, 3),         // scale of WeakNudge (Meruru / Miria / Hanna pick rate vs midscan run value, 12/17)
+        ["calc_fix3"] = (0, 0, 1),          // 12/18 draw/energy audit: TheFool/Relax next-turn energy, generator Cards not draw, Restlessness only-card
         ["calc_fix2"] = (0, 0, 1),          // 12/18 audit: SixSeven random outcome, Nandato / LivingPage / PunkCatTop scaling
         ["calc_target"] = (0, 0, 1),        // target-dependent damage cards (TheMoon): kill checks / target by each enemy's own damage
         ["dream_upg"] = (0, 0, 5),          // Mago: upgrade priority added to DreamInterpretation (upgrade removes the tarot's Exhaust)
@@ -711,7 +712,7 @@ sealed class Policy
         if (character == null || CharOverrides == null || !CharOverrides.TryGetValue(character, out var ov) || ov.Count == 0) return this;
         var q = Clone();
         foreach (var kv in ov) if (q.P.ContainsKey(kv.Key)) q.P[kv.Key] = kv.Value;
-        GenFix = q["gen_cards_fix"] > 0; MajokaReqFix = q["majoka_req_fix"] > 0; CalcFix = q["calc_fix"] > 0; CalcFix2 = q["calc_fix2"] > 0; RelicRules.HiroRemove = (int)q["hiro_remove"]; RelicRules.AtkKeep = q["atk_keep"];
+        GenFix = q["gen_cards_fix"] > 0; MajokaReqFix = q["majoka_req_fix"] > 0; CalcFix = q["calc_fix"] > 0; CalcFix2 = q["calc_fix2"] > 0; CalcFix3 = q["calc_fix3"] > 0; RelicRules.HiroRemove = (int)q["hiro_remove"]; RelicRules.AtkKeep = q["atk_keep"];
         return q;
     }
 
@@ -726,7 +727,7 @@ sealed class Policy
         if (!string.IsNullOrWhiteSpace(json))
             foreach (var kv in JsonSerializer.Deserialize<Dictionary<string, double>>(json)!)
                 if (p.P.ContainsKey(kv.Key)) p.P[kv.Key] = kv.Value;
-        GenFix = p["gen_cards_fix"] > 0; MajokaReqFix = p["majoka_req_fix"] > 0; CalcFix = p["calc_fix"] > 0; CalcFix2 = p["calc_fix2"] > 0; RelicRules.HiroRemove = (int)p["hiro_remove"]; RelicRules.AtkKeep = p["atk_keep"];
+        GenFix = p["gen_cards_fix"] > 0; MajokaReqFix = p["majoka_req_fix"] > 0; CalcFix = p["calc_fix"] > 0; CalcFix2 = p["calc_fix2"] > 0; CalcFix3 = p["calc_fix3"] > 0; RelicRules.HiroRemove = (int)p["hiro_remove"]; RelicRules.AtkKeep = p["atk_keep"];
         return p;
     }
 
@@ -957,7 +958,7 @@ sealed class Policy
     internal static bool IsGenCount(CardModel c) => GenCards.Table.TryGetValue(c.GetType().Name, out var g) && g.CardsVar;
 
     /// <summary>SIM_VARDIAG=1: per card, the damage / block the play score assumed (printed at exit; compare with learned effects).</summary>
-    public static readonly Dictionary<string, (int n, double d, double b)>? VarDiag =
+    public static readonly Dictionary<string, (int n, double d, double b, double dr, double en)>? VarDiag =
         Environment.GetEnvironmentVariable("SIM_VARDIAG") == "1" ? new() : null;
     public static bool CalcFix;
     static bool DeckHas(CardModel c, string name) => c.Owner?.Deck?.Cards.Any(k => k.GetType().Name == name) == true;
@@ -989,7 +990,7 @@ sealed class Policy
         }
         return null;
     }
-    public static bool CalcFix2;
+    public static bool CalcFix2, CalcFix3;
     /// <summary>calc_fix2 (12/18 VARDIAG audit): cards whose vars are not the amount the card gives. null = no change.</summary>
     static double? SpecialVar(CardModel c, string key)
     {
@@ -1021,6 +1022,11 @@ sealed class Policy
     internal static double Var(CardModel c, string key)
     {
         if (GenFix && key == "Cards" && IsGenCount(c)) return 0;
+        // calc_fix3: Cards of generator cards is a generation count (Zuma 7, Metamorphosis 3), not draw;
+        // Restlessness draws / gives energy only when it is the only card in hand
+        if (CalcFix3 && key == "Cards" && (IsGenCount(c) || c.GetType().Name == "Metamorphosis")) return 0;
+        if (CalcFix3 && key is "Cards" or "Energy" && c.GetType().Name == "Restlessness"
+            && (c.Owner?.PlayerCombatState?.Hand?.Cards.Count ?? 1) > 1) return 0;
         if (CalcFix && IsTarot(c) && MagoVar(c, key) is { } mv) return mv;
         if (CalcFix2 && SpecialVar(c, key) is { } sv) return sv;
         if (!c.DynamicVars.TryGetValue(key, out var v)) return 0;
@@ -2386,7 +2392,7 @@ sealed class Policy
                 {
                     string dk = (CardValues.Character ?? "?") + "|" + c.GetType().Name;
                     VarDiag.TryGetValue(dk, out var dv);
-                    VarDiag[dk] = (dv.n + 1, dv.d + dmg, dv.b + block);
+                    VarDiag[dk] = (dv.n + 1, dv.d + dmg, dv.b + block, dv.dr + Var(c, "Cards"), dv.en + Var(c, "Energy"));
                 }
             else
             {
@@ -2644,7 +2650,7 @@ sealed class Policy
             // energy gain counts only when the rest of the chosen set needs it (energy_need=1): no flat bonus, budget grows instead
             double gain = 0;
             // 下回合才給能量的牌（EnergyNextTurnPower）不能拿來付本回合的其他牌 → 保留原本的固定價值，不增加本回合預算
-            bool nextTurnEnergy = this["next_energy"] > 0 && NextTurnEnergyCards.Contains(c.GetType().Name);
+            bool nextTurnEnergy = this["next_energy"] > 0 && (NextTurnEnergyCards.Contains(c.GetType().Name) || CalcFix3 && c.GetType().Name is "TheFool" or "Relax");
             if (this["energy_need"] > 0 && !x && !nextTurnEnergy && Var(c, "Energy") is var eg && eg > 0) { gain = eg; other -= this["w_energy"] * eg; }
             // firewood_rule (user F3: the bot played AddFirewood over Strikes and took 7-11 turns on a 41 HP enemy): its worth is
             // only the Catalyst chance it adds (+Firepower% per potion used this fight, reset each fight), not its deck quality
