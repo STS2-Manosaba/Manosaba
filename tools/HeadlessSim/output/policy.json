@@ -88,5 +88,7 @@
  "mid_nudge": 1,
  "mago_nudge": 2,
  "weak_nudge": 2,
- "calc_fix": 1
+ "calc_fix": 1,
+ "calc_target": 1,
+ "calc_fix2": 1
 }

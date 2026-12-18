@@ -1279,6 +1279,200 @@
    "n": 1
   }
  },
+ "HoshoMago": {
+  "StrikeHoshoMago": {
+   "p": 0.043,
+   "n": 5348
+  },
+  "DefendHoshoMago": {
+   "p": 0.069,
+   "n": 4877
+  },
+  "TraumaHoshoMago": {
+   "p": 0.004,
+   "n": 1869
+  },
+  "DreamInterpretation": {
+   "p": 0.002,
+   "n": 1901
+  },
+  "AscendersBane": {
+   "p": 0.0,
+   "n": 1906
+  },
+  "TheLovers": {
+   "p": 0.012,
+   "n": 343
+  },
+  "TheStar": {
+   "p": 0.028,
+   "n": 1404
+  },
+  "TheSun": {
+   "p": 0.245,
+   "n": 653
+  },
+  "TheHierophant": {
+   "p": 0.014,
+   "n": 1322
+  },
+  "TheTower": {
+   "p": 0.043,
+   "n": 462
+  },
+  "Death": {
+   "p": 0.186,
+   "n": 832
+  },
+  "TheHangedMan": {
+   "p": 0.028,
+   "n": 606
+  },
+  "TheEmperor": {
+   "p": 0.019,
+   "n": 902
+  },
+  "TheChariot": {
+   "p": 0.073,
+   "n": 926
+  },
+  "TheDevil": {
+   "p": 0.052,
+   "n": 403
+  },
+  "Strength": {
+   "p": 0.327,
+   "n": 837
+  },
+  "UltimateDefend": {
+   "p": 0.0,
+   "n": 2
+  },
+  "TheMagician": {
+   "p": 0.101,
+   "n": 622
+  },
+  "Guilty": {
+   "p": 0.0,
+   "n": 28
+  },
+  "Judgement": {
+   "p": 0.061,
+   "n": 461
+  },
+  "TheFool": {
+   "p": 0.015,
+   "n": 543
+  },
+  "TheEmpress": {
+   "p": 0.026,
+   "n": 801
+  },
+  "TheHighPriestess": {
+   "p": 0.003,
+   "n": 936
+  },
+  "Temperance": {
+   "p": 0.024,
+   "n": 288
+  },
+  "Justice": {
+   "p": 0.016,
+   "n": 364
+  },
+  "TheMoon": {
+   "p": 0.04,
+   "n": 227
+  },
+  "Echoes": {
+   "p": 0.195,
+   "n": 118
+  },
+  "TheHermit": {
+   "p": 0.0,
+   "n": 440
+  },
+  "Clumsy": {
+   "p": 0.0,
+   "n": 70
+  },
+  "WheelOfFortune": {
+   "p": 0.02,
+   "n": 197
+  },
+  "PoorSleep": {
+   "p": 0.0,
+   "n": 94
+  },
+  "Exterminate": {
+   "p": 0.0,
+   "n": 19
+  },
+  "Whistle": {
+   "p": 0.0,
+   "n": 3
+  },
+  "BrightestFlame": {
+   "p": 0.0,
+   "n": 35
+  },
+  "Relax": {
+   "p": 0.0,
+   "n": 18
+  },
+  "UltimateStrike": {
+   "p": 0.0,
+   "n": 7
+  },
+  "Folly": {
+   "p": 0.0,
+   "n": 10
+  },
+  "Metamorphosis": {
+   "p": 0.0,
+   "n": 27
+  },
+  "Doubt": {
+   "p": 0.0,
+   "n": 6
+  },
+  "Greed": {
+   "p": 0.0,
+   "n": 62
+  },
+  "Dowsing": {
+   "p": 0.0,
+   "n": 22
+  },
+  "Regret": {
+   "p": 0.0,
+   "n": 3
+  },
+  "SporeMind": {
+   "p": 0.0,
+   "n": 5
+  },
+  "Decay": {
+   "p": 0.0,
+   "n": 13
+  },
+  "Maul": {
+   "p": 0.0,
+   "n": 3
+  },
+  "Normality": {
+   "p": 0.0,
+   "n": 3
+  },
+  "Writhe": {
+   "p": 0.0,
+   "n": 1
+  },
+  "CurseOfTheBell": {
+   "p": 0.0,
+   "n": 4
+  }
+ },
  "JogasakiNoah": {
   "StrikeJogasakiNoah": {
    "p": 0.064,
@@ -8473,8 +8667,8 @@
    "n": 4838
   },
   "UltimateDefend": {
-   "p": 0.084,
-   "n": 1161
+   "p": 0.083,
+   "n": 1163
   },
   "Boulders": {
    "p": 0.19,
@@ -8541,8 +8735,8 @@
    "n": 6294
   },
   "UltimateStrike": {
-   "p": 0.097,
-   "n": 1043
+   "p": 0.096,
+   "n": 1050
   },
   "DramaticEntrance": {
    "p": 0.035,

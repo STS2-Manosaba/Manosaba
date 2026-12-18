@@ -321,6 +321,8 @@ sealed class Policy
         ["dog_cost"] = (0.5, 0, 4),          //   dog HP lost to hits, charged as this x lost damage
         ["mid_nudge"] = (0, 0, 3),          // scale of MidNudge (pick rate vs midscan run value, CI clear of 1.00, 12/17)
         ["weak_nudge"] = (0, 0, 3),         // scale of WeakNudge (Meruru / Miria / Hanna pick rate vs midscan run value, 12/17)
+        ["calc_fix2"] = (0, 0, 1),          // 12/18 audit: SixSeven random outcome, Nandato / LivingPage / PunkCatTop scaling
+        ["calc_target"] = (0, 0, 1),        // target-dependent damage cards (TheMoon): kill checks / target by each enemy's own damage
         ["dream_upg"] = (0, 0, 5),          // Mago: upgrade priority added to DreamInterpretation (upgrade removes the tarot's Exhaust)
         ["mago_combo"] = (0, 0, 3),        // Mago: pick bonus for tarot cards that switch on an "if your deck has X" bonus (pairs / triples)
         ["mago_nudge"] = (0, 0, 3),        // scale of MagoNudge (tarot pick rate vs midscan run value, 12/17)
@@ -709,7 +711,7 @@ sealed class Policy
         if (character == null || CharOverrides == null || !CharOverrides.TryGetValue(character, out var ov) || ov.Count == 0) return this;
         var q = Clone();
         foreach (var kv in ov) if (q.P.ContainsKey(kv.Key)) q.P[kv.Key] = kv.Value;
-        GenFix = q["gen_cards_fix"] > 0; MajokaReqFix = q["majoka_req_fix"] > 0; CalcFix = q["calc_fix"] > 0; RelicRules.HiroRemove = (int)q["hiro_remove"]; RelicRules.AtkKeep = q["atk_keep"];
+        GenFix = q["gen_cards_fix"] > 0; MajokaReqFix = q["majoka_req_fix"] > 0; CalcFix = q["calc_fix"] > 0; CalcFix2 = q["calc_fix2"] > 0; RelicRules.HiroRemove = (int)q["hiro_remove"]; RelicRules.AtkKeep = q["atk_keep"];
         return q;
     }
 
@@ -724,7 +726,7 @@ sealed class Policy
         if (!string.IsNullOrWhiteSpace(json))
             foreach (var kv in JsonSerializer.Deserialize<Dictionary<string, double>>(json)!)
                 if (p.P.ContainsKey(kv.Key)) p.P[kv.Key] = kv.Value;
-        GenFix = p["gen_cards_fix"] > 0; MajokaReqFix = p["majoka_req_fix"] > 0; CalcFix = p["calc_fix"] > 0; RelicRules.HiroRemove = (int)p["hiro_remove"]; RelicRules.AtkKeep = p["atk_keep"];
+        GenFix = p["gen_cards_fix"] > 0; MajokaReqFix = p["majoka_req_fix"] > 0; CalcFix = p["calc_fix"] > 0; CalcFix2 = p["calc_fix2"] > 0; RelicRules.HiroRemove = (int)p["hiro_remove"]; RelicRules.AtkKeep = p["atk_keep"];
         return p;
     }
 
@@ -937,6 +939,16 @@ sealed class Policy
                 case "Urusai": return Math.Max(0, KotodamaGet(c));
             }
         }
+        // calc_fix2: Coco PunkCatTop hit count grows with Live Stream mode (LiveStreamHitCountVar.GetHitCount)
+        if (CalcFix2 && c.GetType().Name == "PunkCatTop" && c.DynamicVars.TryGetValue("Repeat", out var rv))
+        {
+            try
+            {
+                var m = rv.GetType().GetMethod("GetHitCount");
+                if (m != null) return Math.Max(1, Convert.ToInt32(m.Invoke(rv, new object[] { c })));
+            }
+            catch { }
+        }
         return (int)Math.Max(1, Var(c, "Repeat"));
     }
 
@@ -977,10 +989,40 @@ sealed class Policy
         }
         return null;
     }
+    public static bool CalcFix2;
+    /// <summary>calc_fix2 (12/18 VARDIAG audit): cards whose vars are not the amount the card gives. null = no change.</summary>
+    static double? SpecialVar(CardModel c, string key)
+    {
+        double Base(string k) => c.DynamicVars.TryGetValue(k, out var d) ? (double)d.BaseValue : 0;
+        switch (c.GetType().Name, key)
+        {
+            // SixSeven: one random outcome - Str 67%, Clue 13%, Dex 13%, Plating 6%, Block 1%
+            case ("SixSeven", "StrengthPower"): return 0.67 * Base(key);
+            case ("SixSeven", "CluePower"): return 0.13 * Base(key);
+            case ("SixSeven", "DexterityPower"): return 0.13 * Base(key);
+            case ("SixSeven", "PlatingPower"): return 0.06 * Base(key);
+            case ("SixSeven", "Block"): return 0.01 * Base(key);
+            // Nandato: draws Cards, Block = their total cost x BlockPerCost (average cost of the draw pile)
+            case ("Nandato", "Block"):
+            {
+                var pile = c.Owner?.PlayerCombatState?.DrawPile?.Cards;
+                double avg = pile != null && pile.Count > 0 ? pile.Average(k => Math.Max(0, k.EnergyCost.GetResolved())) : 1.0;
+                return Base("Cards") * Base("BlockPerCost") * avg;
+            }
+            // LivingPage: Damage + uses so far this combat x DamagePerUse
+            case ("LivingPage", "Damage"):
+            {
+                int uses = c.Owner?.Creature?.Powers.FirstOrDefault(pw => pw.GetType().Name == "LivingPageUseCountPower")?.Amount ?? 0;
+                return Base("Damage") + uses * Base("DamagePerUse");
+            }
+        }
+        return null;
+    }
     internal static double Var(CardModel c, string key)
     {
         if (GenFix && key == "Cards" && IsGenCount(c)) return 0;
         if (CalcFix && IsTarot(c) && MagoVar(c, key) is { } mv) return mv;
+        if (CalcFix2 && SpecialVar(c, key) is { } sv) return sv;
         if (!c.DynamicVars.TryGetValue(key, out var v)) return 0;
         if (CalcFix)
         {
@@ -1058,7 +1100,26 @@ sealed class Policy
                 // Illusion（會復活的召喚物）：打倒只讓它少行動一回合，有其他敵人時不當成擊殺目標
                 bool skipIll = this["target_illusion"] > 0 && enemies.Any(e => !IsIllusion(e));
                 bool crab = CrabBalance(enemies);
-                var killable = enemies.Where(e => e.CurrentHp + e.Block <= dmg && !(skipIll && IsIllusion(e) && ThreatOf(e, player) == 0)
+                // calc_target: target-dependent damage (CalculatedDamage, e.g. TheMoon by the target's Poison / Doom / Burn):
+                // dmg above is the best enemy's value, so kill checks and the target must use each enemy's own damage
+                Func<Creature, double> dOf = _ => dmg;
+                if (this["calc_target"] > 0 && c.DynamicVars.TryGetValue("CalculatedDamage", out var cdv)
+                    && cdv is MegaCrit.Sts2.Core.Localization.DynamicVars.CalculatedVar ccv)
+                {
+                    var per = new Dictionary<Creature, double>();
+                    try { foreach (var e in enemies) per[e] = ((double)ccv.Calculate(e) + Var(c, "Damage")) * hits; } catch { per.Clear(); }
+                    if (per.Count == enemies.Count && per.Values.Max() > per.Values.Min() + 1)
+                    {
+                        dOf = e => per[e];
+                        var best = enemies.Where(e => !(skipIll && IsIllusion(e))).DefaultIfEmpty(enemies[0]).OrderByDescending(e => per[e]).First();
+                        if (!enemies.Any(e => e.CurrentHp + e.Block <= per[e]))
+                        {
+                            target = best;
+                            goto calcTargetDone;
+                        }
+                    }
+                }
+                var killable = enemies.Where(e => e.CurrentHp + e.Block <= dOf(e) && !(skipIll && IsIllusion(e) && ThreatOf(e, player) == 0)
                                                   && !(crab && HasPw(e, "CrabRagePower")))
                     .OrderByDescending(e => ThreatOf(e, player)).FirstOrDefault();
                 target = killable ?? (crab
@@ -1066,6 +1127,7 @@ sealed class Policy
                     : enemies.OrderBy(e => e.CurrentHp + e.Block - this["target_threat"] * ThreatOf(e, player)
                                            + (skipIll && IsIllusion(e) ? 1000 : 0) + (MinionLow(e, enemies) ? 500 : 0)).First());
                 if (killable != null) v += this["w_kill"] * ((skipIll && IsIllusion(killable) ? 0 : 1) + ThreatOf(killable, player) / 10.0);
+                calcTargetDone:;
             }
         }
         if (block > 0)
