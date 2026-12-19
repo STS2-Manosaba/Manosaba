@@ -80,7 +80,7 @@ static partial class RunSim
         LocalContext.NetId = player.NetId;
         RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
         var selector = new BotSelector(policy) { Player = player, ExploreRng = new System.Random(StableHash(seed + "/explore")) };
-        using var _ = CardSelectCmd.UseSelector(selector);
+        using var _ = SimCompat.UseSelector(player, selector);
         var rng = new System.Random(StableHash(seed) ^ 0x5eed);
         try
         {
@@ -293,7 +293,7 @@ static partial class RunSim
             LocalContext.NetId = player.NetId;
             RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
             var selector = new BotSelector(policy) { Player = player };
-            using var _ = CardSelectCmd.UseSelector(selector);
+            using var _ = SimCompat.UseSelector(player, selector);
             var res = new RunResult { Character = character, Seed = seed };
             try
             {
@@ -1136,7 +1136,7 @@ static partial class RunSim
         {
             if (!e.EnoughGold) continue;
             sel.Context = ctx;
-            if (!await e.OnTryPurchaseWrapper(inv)) continue;
+            if (!await SimCompat.TryPurchase(e, inv)) continue;
             await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
             bought.Add(name);
         }
@@ -1165,7 +1165,7 @@ static partial class RunSim
             if (cands.Count == 0) break;
             var best = cands.OrderByDescending(c => c.v / Math.Max(50, c.e.Cost)).First();
             sel.Context = best.ctx;
-            if (!await best.e.OnTryPurchaseWrapper(inv)) break;
+            if (!await SimCompat.TryPurchase(best.e, inv)) break;
             await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
             bought.Add(best.name);
         }

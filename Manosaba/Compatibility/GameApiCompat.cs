@@ -60,6 +60,18 @@ internal static class GameApiCompat
         return (IDisposable)OldPushSelector.Invoke(null, args)!;
     }
 
+    // main: UpgradeInternal(); beta: UpgradeInternal(bool silent = false). A direct call binds to one signature only.
+    private static readonly MethodInfo? UpgradeInternalMethod =
+        AccessTools.Method(typeof(CardModel), "UpgradeInternal", Type.EmptyTypes)
+        ?? AccessTools.Method(typeof(CardModel), "UpgradeInternal", [typeof(bool)]);
+
+    internal static void UpgradeInternal(CardModel card)
+    {
+        if (UpgradeInternalMethod == null)
+            throw new MissingMethodException(typeof(CardModel).FullName, "UpgradeInternal");
+        UpgradeInternalMethod.Invoke(card, UpgradeInternalMethod.GetParameters().Length == 0 ? [] : [false]);
+    }
+
     internal static void ScaleOstyToSize(NCreature creatureNode, float hp, double duration)
     {
         if (ScaleOstyMethod == null)

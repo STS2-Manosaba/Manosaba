@@ -60,7 +60,7 @@ public sealed class LetHeartBurn : ShitoAlisaCardModel
         }
 
         CardModel dyingMessage = combatState.CreateCard(ModelDb.Card<DyingMessage>(), Owner);
-        dyingMessage.UpgradeInternal();
+        Manosaba.Compatibility.GameApiCompat.UpgradeInternal(dyingMessage);
         dyingMessage.FinalizeUpgradeInternal();
         await CardPileCmd.AddGeneratedCardToCombat(dyingMessage, PileType.Hand, Owner);
     }

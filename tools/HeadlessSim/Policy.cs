@@ -3714,6 +3714,11 @@ sealed class Policy
     /// <summary>Late-game pick bonus per character and card (late_values.json).</summary>
     public static Dictionary<string, Dictionary<string, double>>? LateValues;
 
+    // main: UpgradeInternal(); beta: UpgradeInternal(bool silent = false). Bound by reflection so one DLL runs on both.
+    static readonly System.Reflection.MethodInfo? UpgradeInternalMethod =
+        typeof(CardModel).GetMethod("UpgradeInternal", Type.EmptyTypes) ?? typeof(CardModel).GetMethod("UpgradeInternal", new[] { typeof(bool) });
+    internal static void UpgradeInternalCompat(CardModel c) =>
+        UpgradeInternalMethod?.Invoke(c, UpgradeInternalMethod.GetParameters().Length == 0 ? Array.Empty<object>() : new object[] { false });
     static readonly Dictionary<Type, (double dmg, double blk)> UpgDeltaCache = new();
 
     /// <summary>升級增加的傷害（含段數）與格擋：複製標準卡升級後比對變數（依類型快取）。</summary>
@@ -3729,7 +3734,7 @@ sealed class Policy
             double D(CardModel k) => (Var(k, "Damage") + Var(k, "CalculatedDamage")) * Math.Max(1, Var(k, "Repeat"));
             double B(CardModel k) => Var(k, "Block") + Var(k, "CalculatedBlock");
             double d0 = D(m), b0 = B(m);
-            m.UpgradeInternal(); m.FinalizeUpgradeInternal();
+            UpgradeInternalCompat(m); m.FinalizeUpgradeInternal();
             d = (Math.Max(0, D(m) - d0), Math.Max(0, B(m) - b0));
         }
         catch { }

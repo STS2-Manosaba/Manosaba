@@ -32,7 +32,7 @@ static partial class RunSim
         LocalContext.NetId = leader.NetId;
         RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
         var sel = new BotSelector(PartyInfo[leader].pol) { Player = leader, ExploreRng = new System.Random(StableHash(seed + "/explore")) };
-        using var selScope = CardSelectCmd.UseSelector(sel);
+        using var selScope = SimCompat.UseSelector(players, sel);
         var rng = new System.Random(StableHash(seed) ^ 0x5eed);
         bool Wiped() => players.All(p => p.Creature.IsDead);
         bool won = false;
@@ -155,7 +155,7 @@ static partial class RunSim
         LocalContext.NetId = leader.NetId;
         RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
         var sel = new BotSelector(PartyInfo[leader].pol) { Player = leader };
-        using var selScope = CardSelectCmd.UseSelector(sel);
+        using var selScope = SimCompat.UseSelector(players, sel);
         var res = new RunResult { Character = team[0].Character, Seed = seed };
         try
         {
@@ -194,7 +194,7 @@ static partial class RunSim
         LocalContext.NetId = players[0].NetId;
         RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
         var sel = new BotSelector(policy) { Player = players[0] };
-        using var selScope = CardSelectCmd.UseSelector(sel);
+        using var selScope = SimCompat.UseSelector(players, sel);
         var sb = new System.Text.StringBuilder();
         if (AuditPath != null) AuditContext.Value = new { characters, seed, encId };
         Party = players;

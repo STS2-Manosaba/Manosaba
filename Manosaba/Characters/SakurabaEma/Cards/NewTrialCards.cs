@@ -117,7 +117,7 @@ public sealed class AccUhEartsIndictment : AccUhEartsBase
         var replacement = Owner.RunState.CreateCard<AccUhEartsRevelation>(Owner);
         if (IsUpgraded)
         {
-            replacement.UpgradeInternal();
+            Manosaba.Compatibility.GameApiCompat.UpgradeInternal(replacement);
             replacement.FinalizeUpgradeInternal();
         }
         await CardCmd.Transform(this, replacement, CardPreviewStyle.None);

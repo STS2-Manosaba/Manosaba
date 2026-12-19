@@ -214,7 +214,7 @@ static class CardValues
             if (!canon.Keywords.Contains(CardKeyword.Innate))
             {
                 var m = canon.ToMutable();
-                m.UpgradeInternal();
+                Policy.UpgradeInternalCompat(m);
                 m.FinalizeUpgradeInternal();
                 b = m.Keywords.Contains(CardKeyword.Innate);
             }

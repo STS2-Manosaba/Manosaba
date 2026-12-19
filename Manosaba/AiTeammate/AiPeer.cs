@@ -109,5 +109,8 @@ internal static class AiPeer
 [HarmonyPatch(typeof(NetHostGameService), "SendMessageToClientInternal")]
 internal static class Patch_NetHost_DropMessagesToAi
 {
+    // The target is generic (SendMessageToClientInternal<T>), which Harmony cannot patch; skip it while the feature is off.
+    private static bool Prepare() => AiPeer.Enabled;
+
     private static bool Prefix(ulong peerId) => !AiPeer.IsAi(peerId);
 }
