@@ -33,7 +33,7 @@
   "MANOSABA-GREATER_WEAK_POTION.description": "给予全体敌人 {WeakPower:diff()} 层[gold]虚弱[/gold]。",
   "MANOSABA-GREATER_WEAK_POTION.selectionScreenPrompt": "",
   "MANOSABA-TREDECIM.title": "杀死魔女的药",
-  "MANOSABA-TREDECIM.description": "若目标玩家是 Manosaba 角色，则立即死亡。用於合成时，可改变高阶药水的类型。",
+  "MANOSABA-TREDECIM.description": "若目标玩家是 Manosaba 角色，则立即死亡。用于合成时，可改变高阶药水的类型。",
   "MANOSABA-TREDECIM.selectionScreenPrompt": "",
   "MANOSABA-VITAL_POTION.title": "活力药水",
   "MANOSABA-VITAL_POTION.description": "提升 5 点最大生命值。",

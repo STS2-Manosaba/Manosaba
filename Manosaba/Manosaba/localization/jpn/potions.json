@@ -30,7 +30,7 @@
   "MANOSABA-GREATER_FLEX_POTION.description": "[gold]筋力[/gold][blue]{StrengthPower}[/blue]を得る。",
   "MANOSABA-GREATER_FLEX_POTION.selectionScreenPrompt": "",
   "MANOSABA-GREATER_WEAK_POTION.title": "強力な弱さのポーション",
-  "MANOSABA-GREATER_WEAK_POTION.description": "敵全員に与える{WeakPower:diff()}層[gold]弱い[/gold]。",
+  "MANOSABA-GREATER_WEAK_POTION.description": "敵全員に与える{WeakPower:diff()}層[gold]脱力[/gold]。",
   "MANOSABA-GREATER_WEAK_POTION.selectionScreenPrompt": "",
   "MANOSABA-TREDECIM.title": "魔女を殺す薬",
   "MANOSABA-TREDECIM.description": "対象がManosabaキャラクターの場合、即死する。合成に使うと、上位ポーションの種類を変化させることがある。",

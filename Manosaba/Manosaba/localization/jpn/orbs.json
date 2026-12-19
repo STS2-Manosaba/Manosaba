@@ -16,7 +16,7 @@
   "GREEN_PAINT_ORB.smartDescription": "[gold]パッシブ：[/gold]ターン終了時、ランダムな敵1体に[blue]{Passive}[/blue]層の[gold]中毒[/gold]を与える。\n[gold]発動：[/gold]敵全体に[blue]{Evoke}[/blue]層の[gold]中毒[/gold]を与える。",
   "PURPLE_PAINT_ORB.title": "紫色ペイントボール",
   "PURPLE_PAINT_ORB.description": "ペイントボール：敵に[gold]災厄[/gold]を与える。",
-  "PURPLE_PAINT_ORB.smartDescription": "[gold]パッシブ：[/gold]ターン終了時、ランダムな敵1体に[blue]{Passive}[/blue]層の[gold]災厄[/gold]を与える。\n[gold]発動：[/gold]敵全体に[blue]{Evoke}[/blue]層の[gold]災厄[/gold]を与える。",
+  "PURPLE_PAINT_ORB.smartDescription": "[gold]パッシブ：[/gold]ターン終了時、ランダムな敵1体に[blue]{Passive}[/blue]層の[gold]破滅[/gold]を与える。\n[gold]発動：[/gold]敵全体に[blue]{Evoke}[/blue]層の[gold]破滅[/gold]を与える。",
   "BLACK_PAINT_ORB.title": "黒色ペイントボール",
   "BLACK_PAINT_ORB.description": "ペイントボール：自分とランダムな味方に[gold]魔女化[/gold]を与える。",
   "BLACK_PAINT_ORB.smartDescription": "[gold]パッシブ：[/gold]ターン開始時、[blue]{Passive}[/blue]層の[gold]魔女化[/gold]を得る。\n[gold]発動：[/gold]自分とランダムな味方1人に[blue]{Evoke}[/blue]層の[gold]魔女化[/gold]を与える。",

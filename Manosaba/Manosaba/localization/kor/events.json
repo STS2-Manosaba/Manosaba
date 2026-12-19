@@ -7,7 +7,7 @@
   "MANOSABA-BASEMENT_EXPLORATION_EVENT.pages.INITIAL.options.FIGHT.title": "전투",
   "MANOSABA-BASEMENT_EXPLORATION_EVENT.pages.INITIAL.options.FIGHT.description": "전투하여 검을 손에 넣는다.",
   "MANOSABA-BASEMENT_EXPLORATION_EVENT.pages.ESCAPE.description": "서둘러 도망치며 피를 흘리는 대가를 치렀고, 검은 뒤에 남겨 두었다.",
-  "MANOSABA-BASEMENT_EXPLORATION_EVENT.pages.VICTORY.description": "감시자를 쓰러뜨리고 금고에서 [gold]의식검[/gold]을 가져왔다.",
+  "MANOSABA-BASEMENT_EXPLORATION_EVENT.pages.VICTORY.description": "감시자를 쓰러뜨리고 금고에서 [gold]의식의 검[/gold]을 가져왔다.",
   "MANOSABA-BASEMENT_EXPLORATION_EVENT.pages.FAIL.description": "감시자를 이기지 못해 검을 남겨 두고 도망쳤다. 아무것도 얻지 못했다.",
   "MANOSABA-ANOMALOUS_LIBRARY_EVENT.title": "이변 도서관",
   "MANOSABA-ANOMALOUS_LIBRARY_EVENT.loss": "{character}는 알 수 없는 시련에 도전했지만 패배했다.",
