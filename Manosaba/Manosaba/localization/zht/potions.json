@@ -3,7 +3,7 @@
   "MANOSABA-LESSER_PAIN_KILLER_POTION.description": "回復 {Heal:diff()} 點生命。幾乎沒有副作用的藥。",
   "MANOSABA-LESSER_PAIN_KILLER_POTION.selectionScreenPrompt": "",
   "MANOSABA-PAIN_KILLER_POTION.title": "止痛藥",
-  "MANOSABA-PAIN_KILLER_POTION.description": "回復 {Heal:diff()} 點生命。亞里沙誠心推薦。",
+  "MANOSABA-PAIN_KILLER_POTION.description": "回復 {Heal:diff()} 點生命。亞里莎誠心推薦。",
   "MANOSABA-PAIN_KILLER_POTION.selectionScreenPrompt": "",
   "MANOSABA-GREATER_PAIN_KILLER_POTION.title": "強效止痛藥",
   "MANOSABA-GREATER_PAIN_KILLER_POTION.description": "回復 {Heal:diff()} 點生命。",
