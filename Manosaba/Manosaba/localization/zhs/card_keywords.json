@@ -28,7 +28,7 @@
   "MANOSABA-EXECUTION.title": "处刑卡",
   "MANOSABA-EXECUTION.description": "包含下列卡牌：\n[gold]落石[/gold]\n[gold]靶心[/gold]\n[gold]集中射击[/gold]\n[gold]死亡钟摆[/gold]\n[gold]绞刑[/gold]\n[gold]溶解[/gold]\n[gold]电刑[/gold]\n[gold]断头台[/gold]\n[gold]火锅[/gold]\n[gold]火刑[/gold]\n[gold]自刎归天[/gold]\n[gold]铁处女[/gold]\n[gold]突穿死翔之枪[/gold]",
   "MANOSABA-SHOPPING.title": "商品牌",
-  "MANOSABA-SHOPPING.description": "网购获得的消耗牌。",
+  "MANOSABA-SHOPPING.description": "网购获得的[gold]消耗[/gold]牌。",
   "MANOSABA-PUNK_CAT_EQUIPMENT.title": "庞克猫咪装备",
   "MANOSABA-PUNK_CAT_EQUIPMENT.description": "打出时可选择是否更换对应部位装备并获得装备分数。\n穿戴全套庞克猫咪装备时，获得 5 点[gold]力量[/gold]。每场战斗仅能触发一次。",
   "MANOSABA-CYBERCAT_EQUIPMENT.title": "电幻猫咪装备",
