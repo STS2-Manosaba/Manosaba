@@ -79,8 +79,8 @@ public sealed class SlimificationPower : PathCustomPowerModel, IHpLostBeforeOsty
         _ = dealer;
         _ = cardSource;
 
-        // Damage previews must not queue HP-loss triggers.
-        if (!isPreview && target == Owner && amount > 0m)
+        // Queue only in the pass that applies the damage: previews and beta's VFX pass (1211+) must not queue triggers.
+        if (!isPreview && target == Owner && amount > 0m && DamageHitGate.IsLive(target))
         {
             _pendingHpLossTriggers++;
         }

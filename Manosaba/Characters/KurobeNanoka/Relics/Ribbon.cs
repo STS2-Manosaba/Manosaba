@@ -1,5 +1,6 @@
 using BaseLib.Utils;
 using System;
+using Manosaba.Compatibility;
 using Manosaba.Characters.Common.Monsters;
 using Manosaba.Characters.Common.Powers;
 using Manosaba.Extensions;
@@ -30,6 +31,7 @@ public sealed class Ribbon : LevelingPathCustomRelicModel
 
     private bool _hasSummonedThisCombat;
     private bool _redirectedDamageToGuard;
+    private bool _pendingSummonMajoka;
     private bool _isTrackingEnemyTurn;
     private bool _guardTookDamageThisEnemyTurn;
     private Creature? _trackedGuardAtEnemyTurnStart;
@@ -59,6 +61,7 @@ public sealed class Ribbon : LevelingPathCustomRelicModel
     {
         _hasSummonedThisCombat = false;
         _redirectedDamageToGuard = false;
+        _pendingSummonMajoka = false;
         _isTrackingEnemyTurn = false;
         _guardTookDamageThisEnemyTurn = false;
         _trackedGuardAtEnemyTurnStart = null;
@@ -148,15 +151,22 @@ public sealed class Ribbon : LevelingPathCustomRelicModel
             return target;
         }
 
+        // Beta (1211+) also calls this hook for hit VFX and damage previews; only the applying pass may change state.
+        bool isLiveHit = DamageHitGate.IsLive(target);
+
         Creature? guard = Owner.PlayerCombatState?.GetPet<Jailer>();
         if (guard is { IsAlive: true })
         {
-            _redirectedDamageToGuard = true;
-            Console.WriteLine($"[Ribbon] Redirecting damage to existing guard. owner={DescribeOwner(Owner)} guard={DescribeGuard(guard)}");
+            if (isLiveHit)
+            {
+                _redirectedDamageToGuard = true;
+            }
+
+            Console.WriteLine($"[Ribbon] Redirecting damage to existing guard. owner={DescribeOwner(Owner)} guard={DescribeGuard(guard)} live={isLiveHit}");
             return guard;
         }
 
-        if (_hasSummonedThisCombat)
+        if (_hasSummonedThisCombat || !isLiveHit)
         {
             return target;
         }
@@ -171,12 +181,8 @@ public sealed class Ribbon : LevelingPathCustomRelicModel
         Console.WriteLine($"[Ribbon] Guard summoned. owner={DescribeOwner(Owner)} guard={DescribeGuard(guard)}");
         Flash();
 
-        _ = PowerCmd.Apply<MajokaPower>(
-            new ThrowingPlayerChoiceContext(),
-            Owner.Creature,
-            DynamicVars["MajokaPower"].BaseValue,
-            Owner.Creature,
-            null);
+        // This hook cannot await: grant the summon majoka once the hit resolves (AfterDamageReceived).
+        _pendingSummonMajoka = true;
 
         if (guard.IsAlive)
         {
@@ -212,7 +218,22 @@ public sealed class Ribbon : LevelingPathCustomRelicModel
                 $"blocked={result.BlockedDamage} unblocked={result.UnblockedDamage} alive={target.IsAlive}");
         }
 
-        if (!_redirectedDamageToGuard)
+        // Only the owner's and the guard's results belong to a redirected hit. Beta (1211+) reports the owner's
+        // result (often 0 blocked / 0 unblocked) before the guard's, so do not judge the hit by the first result.
+        bool isOwnerOrGuard = target == Owner.Creature || IsOwnersGuard(target);
+
+        if (isOwnerOrGuard && _pendingSummonMajoka)
+        {
+            _pendingSummonMajoka = false;
+            await PowerCmd.Apply<MajokaPower>(
+                new ThrowingPlayerChoiceContext(),
+                Owner.Creature,
+                DynamicVars["MajokaPower"].BaseValue,
+                Owner.Creature,
+                null);
+        }
+
+        if (!_redirectedDamageToGuard || !isOwnerOrGuard)
         {
             Console.WriteLine(
                 $"[Ribbon] AfterDamageReceived without redirect flag. owner={DescribeOwner(Owner)} target={DescribeGuard(target)} " +
@@ -225,14 +246,7 @@ public sealed class Ribbon : LevelingPathCustomRelicModel
             _guardTookDamageThisEnemyTurn = true;
         }
 
-        if (result.BlockedDamage <= 0m && result.UnblockedDamage <= 0m)
-        {
-            _redirectedDamageToGuard = false;
-            Console.WriteLine(
-                $"[Ribbon] Redirected hit dealt no damage. owner={DescribeOwner(Owner)} target={DescribeGuard(target)}");
-            return;
-        }
-
+        // The flag is set only when HP loss above 0 was redirected to a living guard, so the guard was hit.
         _redirectedDamageToGuard = false;
         Console.WriteLine(
             $"[Ribbon] Redirected hit granted majoka. owner={DescribeOwner(Owner)} target={DescribeGuard(target)} " +

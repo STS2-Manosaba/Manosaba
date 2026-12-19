@@ -105,8 +105,8 @@ public sealed class FireballSwarmPower : PathCustomPowerModel, IHpLostBeforeOsty
         decimal absorbed = orbsNeeded * (decimal)DamageAbsorbedPerOrb;
         decimal newAmount = decimal.Max(0m, amount - absorbed);
 
-        // Damage previews (beta 1211+) must not consume orbs.
-        if (orbsNeeded > 0 && !isPreview)
+        // Consume only in the pass that applies the damage: previews and beta's VFX pass (1211+) must not consume orbs.
+        if (orbsNeeded > 0 && !isPreview && DamageHitGate.IsLive(target))
         {
             Flash();
             Creature ownerRef = Owner;

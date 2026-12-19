@@ -25,8 +25,8 @@ namespace Manosaba.Characters.JogasakiNoah.Powers
                 return amount;
             }
 
-            // Damage previews (beta 1211+) must not consume stacks.
-            if (isPreview)
+            // Consume only in the pass that applies the damage: previews and beta's VFX pass (1211+) must not consume stacks.
+            if (isPreview || !DamageHitGate.IsLive(target))
             {
                 return Math.Max(0m, amount - absorbed);
             }
