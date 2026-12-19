@@ -27,10 +27,15 @@ public static class Patch_CardFactory_CommonCardWeights
         [
             AccessTools.Method(typeof(CardFactory), "CreateForReward",
                 [typeof(Player), typeof(IEnumerable<CardModel>), typeof(CardCreationOptions)]),
+            // 正式版 (player, options, type/rarity)；beta 多一個 blacklist 參數 (player, options, blacklist, type/rarity)。
             AccessTools.Method(typeof(CardFactory), nameof(CardFactory.CreateForMerchant),
-                [typeof(Player), typeof(IEnumerable<CardModel>), typeof(CardType)]),
+                [typeof(Player), typeof(IEnumerable<CardModel>), typeof(CardType)])
+            ?? AccessTools.Method(typeof(CardFactory), nameof(CardFactory.CreateForMerchant),
+                [typeof(Player), typeof(IEnumerable<CardModel>), typeof(IEnumerable<CardModel>), typeof(CardType)]),
             AccessTools.Method(typeof(CardFactory), nameof(CardFactory.CreateForMerchant),
-                [typeof(Player), typeof(IEnumerable<CardModel>), typeof(CardRarity)]),
+                [typeof(Player), typeof(IEnumerable<CardModel>), typeof(CardRarity)])
+            ?? AccessTools.Method(typeof(CardFactory), nameof(CardFactory.CreateForMerchant),
+                [typeof(Player), typeof(IEnumerable<CardModel>), typeof(IEnumerable<CardModel>), typeof(CardRarity)]),
             AccessTools.Method(typeof(CardFactory), nameof(CardFactory.CreateRandomCardForTransform),
                 [typeof(CardModel), typeof(bool), typeof(Rng)]),
             AccessTools.Method(typeof(CardFactory), nameof(CardFactory.CreateRandomCardForTransform),
