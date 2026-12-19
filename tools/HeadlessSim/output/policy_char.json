@@ -56,7 +56,8 @@
   "w_heal": 0.15
  },
  "HoshoMago": {
-  "enc_sand_race": 10
+  "enc_sand_race": 10,
+  "doom_rule": 1
  },
  "ShitoAlisa": {
   "common_late": 0.7,

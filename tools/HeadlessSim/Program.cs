@@ -93,6 +93,26 @@ CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality
             lock (RunSim.CfxRows) System.IO.File.WriteAllLines(cfxOut,
                 new[] { "character,seed,floor,encounter,turn,alt,card,hp_lost,turns,died,hp_before" }.Concat(RunSim.CfxRows));
         };
+        Pimc.Enabled = args.Contains("--pimc");
+        Pimc.Rooms = Opt("--pimc-rooms") ?? "big";
+        Pimc.K = int.Parse(Opt("--pimc-k") ?? "4");
+        Pimc.N1 = int.Parse(Opt("--pimc-n1") ?? "4");
+        Pimc.N2 = int.Parse(Opt("--pimc-n2") ?? "8");
+        Pimc.Se = double.Parse(Opt("--pimc-se") ?? "2", System.Globalization.CultureInfo.InvariantCulture);
+        Pimc.LogPath = Opt("--pimc-log");
+        if (Pimc.Enabled) AppDomain.CurrentDomain.ProcessExit += (_, _) =>
+        {
+            Console.WriteLine($"PIMC fights {Pimc.Fights} searched {Pimc.Searched} switched {Pimc.Switched} fallbacks {Pimc.Fallbacks} rollouts {Pimc.Rollouts} invalid {Pimc.InvalidRollouts}");
+            if (Pimc.LogPath != null) lock (Pimc.LogRows) System.IO.File.WriteAllLines(Pimc.LogPath,
+                new[] { "character,seed,floor,encounter,decision,state,candidates,best,gain,se,n,switched" }.Concat(Pimc.LogRows));
+        };
+        string? dmgOut = Opt("--dmg-audit");
+        RunSim.DmgAudit = dmgOut != null;
+        if (dmgOut != null) AppDomain.CurrentDomain.ProcessExit += (_, _) =>
+        {
+            lock (RunSim.DmgRows) System.IO.File.WriteAllLines(dmgOut,
+                new[] { "character,seed,encounter,room,turn,hp,block,incoming,pred,monsters,powers,actual" }.Concat(RunSim.DmgRows));
+        };
         RunSim.FinalizeRelics = !args.Contains("--no-finalize-relics");
         if (args.Contains("--no-event-fix")) RunSim.CombatEvents = false; else EventFixes.Install();
         { int cv = Array.IndexOf(args, "--card-var"); if (cv >= 0 && cv + 1 < args.Length) CardVariants.Install(args[cv + 1]); }

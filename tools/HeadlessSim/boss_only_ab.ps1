@@ -12,7 +12,8 @@ foreach ($pol in $Policies.Split(",")) {
     foreach ($c in $Chars.Split(",")) {
         $name = "$($pol.Replace('.json',''))__$c"
         while (($procs | Where-Object { -not $_.HasExited }).Count -ge $Par) { Start-Sleep 2 }
-        $cmd = "`"$dll`" gauntlet $c --snap-dir $Snap --snap-act-all $Act --only-encs $Enc --cards NONE --runs $Runs --seed $Seed --asc 10 --policy `"$(Join-Path $out $pol)`" --csv-prefix $Tag/x_$name`_ $Extra"
+        $ex = $Extra.Replace("{C}", $c)   # {C} in -Extra = this character (per-process output files)
+        $cmd = "`"$dll`" gauntlet $c --snap-dir $Snap --snap-act-all $Act --only-encs $Enc --cards NONE --runs $Runs --seed $Seed --asc 10 --policy `"$(Join-Path $out $pol)`" --csv-prefix $Tag/x_$name`_ $ex"
         $p = Start-Process dotnet -ArgumentList $cmd -NoNewWindow -PassThru -WorkingDirectory $out -RedirectStandardOutput "$d\$name.log" -RedirectStandardError "$d\$name.err"
         try { $p.PriorityClass = 'Idle' } catch {}
         $procs += $p

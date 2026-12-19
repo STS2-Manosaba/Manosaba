@@ -119,7 +119,15 @@ static partial class RunSim
                     PreBoss = point.Children.Any(c => c.PointType == MapPointType.Boss);
                     Decisions.RestPoint = point;
                     Decisions.RestFights = res.Rooms.Select(r => new Decisions.Fight(r.Act, r.Type, Math.Max(0, r.HpBefore - r.HpAfter) / (double)player.Creature.MaxHp)).ToList();
-                    if (CfxTurns > 0 && point.PointType == MapPointType.Monster && run.CurrentActIndex == CfxAct && Party == null)
+                    if (Pimc.Enabled && Party == null && Pimc.RoomOk(point.PointType))
+                    {
+                        var snap = RunManager.Instance.ToSave(null);
+                        (run, player) = await PimcVisit(snap, point.coord, policy, selector, res, log, seed, floor);
+                        map = run.Map;
+                        point = map.GetPoint(point.coord)!;
+                        selector.Player = player;
+                    }
+                    else if (CfxTurns > 0 && point.PointType == MapPointType.Monster && run.CurrentActIndex == CfxAct && Party == null)
                     {
                         // counterfactual: from the room save, force the first card of turn T to the j-th ranked choice
                         // (j = 0 is the bot's own play), let the bot finish the fight, record HP lost and turns
@@ -259,7 +267,40 @@ static partial class RunSim
         error is TimeoutException ? "timeout" : error != null ? "exception" :
         limit ? "turn_limit" : invalid ? "invalid" : dead ? "defeat" : "victory";
 
-    static async Task<(string, bool, double, int)> GauntletOne(string character, string seed, Policy policy, List<string> extra, string encId, int attempt)
+    static Task<(string, bool, double, int)> GauntletOne(string character, string seed, Policy policy, List<string> extra, string encId, int attempt) =>
+        Pimc.Enabled ? PimcGauntlet(character, seed, policy, extra, encId, attempt) : GauntletOneCore(character, seed, policy, extra, encId, attempt);
+
+    /// <summary>--pimc in gauntlet mode: the trial fight is rebuilt from scratch (deterministic) for every replay.</summary>
+    static async Task<(string, bool, double, int)> PimcGauntlet(string character, string seed, Policy policy, List<string> extra, string encId, int attempt)
+    {
+        var script = new List<int>();
+        Pimc.Script = script;
+        Pimc.Fps = new List<string>();
+        Pimc.Fights++;
+        async Task<double?> Roll(int rank, int s)
+        {
+            Pimc.Mode = 2; Pimc.Decision = 0; Pimc.Invalid = false; Pimc.BranchRank = rank; Pimc.SampleSeed = s; Pimc.LastUtility = null;
+            try { await GauntletOneCore(character, seed, policy, extra, encId, attempt); }
+            catch (PimcPause) { }
+            finally { Pimc.Mode = 0; }
+            return Pimc.LastUtility;
+        }
+        for (int it = 0; it < 600; it++)
+        {
+            Pimc.Mode = 1; Pimc.Decision = 0; Pimc.Invalid = false;
+            try { return await GauntletOneCore(character, seed, policy, extra, encId, attempt); }
+            catch (PimcPause) { }
+            finally { Pimc.Mode = 0; }
+            if (Pimc.Invalid) break;
+            var ranks = Pimc.PauseRanks.ToList();
+            if (ranks.Count <= 1) { script.Add(0); continue; }
+            script.Add(await PimcChoose(ranks, Pimc.PauseNames.ToList(), Pimc.PauseInfo, encId, seed + "/" + encId, 0, Roll));
+        }
+        Pimc.Fallbacks++;
+        return await GauntletOneCore(character, seed, policy, extra, encId, attempt);
+    }
+
+    static async Task<(string, bool, double, int)> GauntletOneCore(string character, string seed, Policy policy, List<string> extra, string encId, int attempt)
     {
         {
             var player = Player.CreateForNewRun(Boot.Character(character), UnlockState.all, 1uL);
@@ -336,7 +377,7 @@ static partial class RunSim
                 var start = AuditPath == null ? null : AuditPlayer(player);
                 Exception? failure = null;
                 try { await Combat(run, player, room, policy, selector, res, log, giveRewards: false); }
-                catch (Exception e) { failure = Inner(e); res.Errors++; res.ErrorMessages.Add(encId + ": " + Inner(e).Message); }
+                catch (Exception e) when (Inner(e) is not PimcPause) { failure = Inner(e); res.Errors++; res.ErrorMessages.Add(encId + ": " + Inner(e).Message); }
                 finally
                 {
                     try { await room.Exit(run); } catch { }
@@ -344,6 +385,7 @@ static partial class RunSim
                     if (run.CurrentRoom == room) run.PopCurrentRoom();
                 }
                 bool win = !player.Creature.IsDead && res.Errors == 0;
+                if (Pimc.Mode == 2 && res.Errors == 0) Pimc.LastUtility = Pimc.Utility(player, log.EnemyLeft);
                 // replay: heal still held in potions (carried to the next fight), so keeping a heal is not scored as lost HP
                 LastLeftHeal = player.Potions.Sum(p => (int)Policy.PVar(p, "Heal"));
                 // --loss-depth: a loss scores 1 + enemy HP left (1..2), so fights the deck never wins still rank cards by damage dealt
@@ -424,6 +466,119 @@ static partial class RunSim
             }
         }
         return best;
+    }
+
+    /// <summary>Rollouts stop when the fight ends (no rewards).</summary>
+    public static bool NoRewards;
+
+    /// <summary>
+    /// --pimc: play this room's fight with card-play search (see Pimc). Each decision: replay the fight from the room save
+    /// up to it, list the bot's top distinct cards, roll each out in shared resampled worlds, keep the greedy card unless
+    /// another is better by Se standard errors. Returns the run state after the real (final) replay.
+    /// </summary>
+    static async Task<(RunState run, Player player)> PimcVisit(SerializableRun snap, MapCoord coord, Policy policy, BotSelector sel,
+        RunResult res, RoomLog log, string seed, int floor)
+    {
+        var script = new List<int>();
+        Pimc.Script = script;
+        Pimc.Fps = new List<string>();
+        Pimc.Fights++;
+        System.Random RoomRng() => new System.Random(StableHash(seed + "/" + floor));
+        for (int it = 0; it < 600; it++)
+        {
+            var (r, pl) = await Restore(snap);
+            var pt = r.Map.GetPoint(coord)!;
+            sel.Player = pl;
+            int np = sel.Picks.Count, ns = sel.Skips.Count, no = sel.Offers.Count;
+            int c0 = res.Combats, e0 = res.Elites, er0 = res.Errors, m0 = res.ErrorMessages.Count, b0 = res.BossesKilled;
+            Pimc.Mode = 1; Pimc.Decision = 0; Pimc.Invalid = false;
+            bool paused = false;
+            try { await Visit(r, pl, pt, policy, sel, res, log, RoomRng()); }
+            catch (PimcPause) { paused = true; }
+            finally { Pimc.Mode = 0; }
+            if (!paused) return (r, pl);
+            // undo what the stopped replay recorded
+            sel.Picks.RemoveRange(np, sel.Picks.Count - np);
+            sel.Skips.RemoveRange(ns, sel.Skips.Count - ns);
+            sel.Offers.RemoveRange(no, sel.Offers.Count - no);
+            res.Combats = c0; res.Elites = e0; res.Errors = er0; res.BossesKilled = b0;
+            res.ErrorMessages.RemoveRange(m0, res.ErrorMessages.Count - m0);
+            if (Pimc.Invalid) break;
+            var ranks = Pimc.PauseRanks.ToList();
+            var names = Pimc.PauseNames.ToList();
+            string info = Pimc.PauseInfo;
+            if (ranks.Count <= 1) { script.Add(0); continue; }
+            async Task<double?> Roll(int rank, int s)
+            {
+                var (rr, rp) = await Restore(snap);
+                sel.Player = rp;
+                int rnp = sel.Picks.Count, rns = sel.Skips.Count, rno = sel.Offers.Count;
+                var tmp = new RunResult { Character = CardValues.Character, Seed = seed };
+                var lg = new RoomLog();
+                Pimc.Mode = 2; Pimc.Decision = 0; Pimc.Invalid = false; Pimc.BranchRank = rank; Pimc.SampleSeed = s;
+                NoRewards = true;
+                try { await Visit(rr, rp, rr.Map.GetPoint(coord)!, policy, sel, tmp, lg, RoomRng()); }
+                catch (PimcPause) { }
+                finally
+                {
+                    Pimc.Mode = 0; NoRewards = false;
+                    sel.Picks.RemoveRange(rnp, sel.Picks.Count - rnp);
+                    sel.Skips.RemoveRange(rns, sel.Skips.Count - rns);
+                    sel.Offers.RemoveRange(rno, sel.Offers.Count - rno);
+                }
+                return Pimc.Invalid || tmp.Errors > 0 ? null : Pimc.Utility(rp, lg.EnemyLeft);
+            }
+            script.Add(await PimcChoose(ranks, names, info, log.Detail, seed, floor, Roll));
+        }
+        // the replay stopped matching the real line: play the fight without search
+        Pimc.Fallbacks++;
+        var (r2, pl2) = await Restore(snap);
+        sel.Player = pl2;
+        await Visit(r2, pl2, r2.Map.GetPoint(coord)!, policy, sel, res, log, RoomRng());
+        return (r2, pl2);
+    }
+
+    /// <summary>
+    /// One search decision. roll(rank, sampleSeed) replays to the decision, plays the rank-th card in that sample's world,
+    /// finishes the fight and returns its utility (null = invalid replay). Same sample seeds for every candidate.
+    /// </summary>
+    static async Task<int> PimcChoose(List<int> ranks, List<string> names, string info, string enc, string seed, int floor,
+        Func<int, int, Task<double?>> roll)
+    {
+        Pimc.Searched++;
+        int d = Pimc.Script.Count;
+        var u = ranks.ToDictionary(x => x, _ => new List<double?>());
+        int sBase = StableHash(seed + "/" + floor + "/" + d);
+        async Task<double?> Roll(int rank, int s)
+        {
+            var v = await roll(rank, sBase + 7919 * s);
+            Pimc.Rollouts++;
+            if (v == null) Pimc.InvalidRollouts++;
+            return v;
+        }
+        for (int s = 0; s < Pimc.N1; s++)
+            foreach (var rk in ranks) u[rk].Add(await Roll(rk, s));
+        // nothing to learn when every candidate gave the same result in every sample
+        bool same = ranks.All(rk => u[rk].SequenceEqual(u[0]));
+        int best = ranks.Where(rk => rk != 0).MaxBy(rk => Pimc.Paired(u[rk], u[0]).mean);
+        if (!same && Pimc.Paired(u[best], u[0]).mean > 0)
+            for (int s = Pimc.N1; s < Pimc.N1 + Pimc.N2; s++)
+            {
+                u[0].Add(await Roll(0, s));
+                u[best].Add(await Roll(best, s));
+            }
+        var (m, se, n) = Pimc.Paired(u[best], u[0]);
+        bool sw = n >= 4 && m > Pimc.MinGain && m > Pimc.Se * se;
+        if (sw) Pimc.Switched++;
+        if (Pimc.LogPath != null)
+        {
+            string Mean(int rk) { var v = u[rk].Where(x => x.HasValue).Select(x => x!.Value).ToList(); return v.Count > 0 ? v.Average().ToString("F1", Inv) : "na"; }
+            lock (Pimc.LogRows) Pimc.LogRows.Add(string.Join(",", CardValues.Character, seed, floor, enc, d, info.Replace(",", ";"),
+                string.Join("/", ranks.Select((rk, i) => names[i] + "=" + Mean(rk))), names[ranks.IndexOf(best)], m.ToString("F2", Inv),
+                se.ToString("F2", Inv), n, sw ? 1 : 0));
+        }
+        if (Verbose) Console.WriteLine($"      pimc F{floor} d{d} {info} | {string.Join(" ", ranks.Select((rk, i) => names[i]))} -> {(sw ? names[ranks.IndexOf(best)] : names[0])} (gain {m:F1} se {se:F1} n {n})");
+        return sw ? best : 0;
     }
 
     static RunResult Finish(RunResult res, Player player, BotSelector sel, bool won)
@@ -516,6 +671,9 @@ static partial class RunSim
     public static string? CfxCard;
     public static bool CfxInvalid;
     public static readonly List<string> CfxRows = new();
+    /// <summary>--dmg-audit out.csv: end-of-turn predicted unblocked damage vs actual HP lost (single player).</summary>
+    public static bool DmgAudit;
+    public static readonly List<string> DmgRows = new();
     public static bool FinalizeRelics = true;
     public static bool EliteMin { get => Decisions.EliteMin; set => Decisions.EliteMin = value; }
     /// <summary>"角色|難度(0/10)|幕" → [菁英平均損失 HP 比例, 菁英戰死亡率]；--no-elite-risk 時為 null。</summary>
@@ -579,7 +737,7 @@ static partial class RunSim
                 case TreasureRoom tr: foreach (var q in Party ?? new() { player }) { SwitchTo(q, sel); await Treasure(run, q, tr, sel, log); } break;
             }
         }
-        catch (Exception e)
+        catch (Exception e) when (Inner(e) is not PimcPause)
         {
             res.Errors++;
             var ie = Inner(e);
@@ -639,6 +797,14 @@ static partial class RunSim
         if (tl != null) log.TurnLog = tl;
         var party = Party ?? new List<Player> { player };
         bool Wiped() => party.All(q => q.Creature.IsDead);
+        // --dmg-audit: predicted unblocked damage at the end of each player turn vs HP actually lost by the next turn start
+        string? dmgRow = null; int dmgHp = 0;
+        void DmgFlush(int hpNow)
+        {
+            if (dmgRow == null) return;
+            lock (DmgRows) DmgRows.Add($"{dmgRow},{dmgHp - hpNow}");
+            dmgRow = null;
+        }
         while (turns < 60)
         {
             await WaitUntil(() => !CombatManager.Instance.IsInProgress && turns > 0 || Wiped()
@@ -647,6 +813,7 @@ static partial class RunSim
             // multiplayer runaway: the engine keeps cycling turns without a play phase (seen after a teammate dies) -> stalemate
             if (Party != null && CombatManager.Instance.IsInProgress && party.Any(q => q.PlayerCombatState?.TurnNumber > turns + 30)) { turns = 60; break; }
             if (!CombatManager.Instance.IsInProgress || Wiped()) break;
+            DmgFlush(Math.Max(0, player.Creature.CurrentHp));
             turns++;
             Policy PolOf(Player q)
             {
@@ -705,6 +872,15 @@ static partial class RunSim
                 }
             if (Party != null) SwitchTo(player, sel);
             if (!CombatManager.Instance.IsInProgress || Wiped()) break;
+            if (DmgAudit && Party == null)
+            {
+                int inc = Policy.IncomingDamage(player, combat), blk = player.Creature.Block;
+                string mons = string.Join("/", combat.Enemies.Where(e => e.IsAlive && e.Monster != null).Select(e =>
+                    e.Monster!.GetType().Name + ":" + string.Join("+", e.Monster.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))));
+                string pw = string.Join("/", player.Creature.Powers.Select(x => x.GetType().Name.Replace("Power", "")));
+                dmgHp = player.Creature.CurrentHp;
+                dmgRow = $"{CardValues.Character},{res.Seed},{log.Detail},{room.RoomType},{turns},{dmgHp},{blk},{inc},{Math.Max(0, inc - blk)},{mons},{pw}";
+            }
             foreach (var q in party.Where(q => !q.Creature.IsDead && q.PlayerCombatState?.Phase == PlayerTurnPhase.Play))
             { LocalContext.NetId = q.NetId; PlayerCmd.EndTurn(q, canBackOut: false); }
             // a teammate who died during this turn is not marked ready by the engine (only dead players at turn start are), so the turn never ends
@@ -773,6 +949,8 @@ static partial class RunSim
                     if (alt == null) CfxInvalid = true;
                     else { pick = alt; CfxCard = alt.Value.card.GetType().Name; }
                 }
+                if (Pimc.Mode != 0 && pick != null && Party == null)
+                    pick = Pimc.OnDecision(policy, player, combat, turns, tried, pick.Value);
                 if (Trace && guard == 0)
                     Console.WriteLine($"    T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState!.Energy} incoming {Policy.IncomingDamage(player, combat)} " +
                         $"enemies [{string.Join(", ", combat.Enemies.Where(e => e.IsAlive).Select(e => $"{e.Monster?.GetType().Name} {e.CurrentHp}+{e.Block} {string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))}{string.Concat(e.Powers.Where(x => x.GetType().Name == "SandpitPower").Select(x => $" sand{x.Amount}"))}"))}] " +
@@ -854,6 +1032,9 @@ static partial class RunSim
                 + (player.PlayerCombatState?.OrbQueue is { } oq && oq.Orbs.Count > 0 ? $" orbs {oq.Orbs.Count}/{oq.Capacity} [{string.Join(",", oq.Orbs.Select(o => o.GetType().Name.Replace("PaintOrb", "")))}]" : ""));
             return playedN;
         }
+        // a pending audit row counts only if the enemy turn happened: the player died (or the fight went on); a won fight drops it
+        if (dmgRow != null && player.Creature.IsDead) DmgFlush(0);
+        dmgRow = null;
         log.Turns = turns;
         {
             var en = combat.Enemies.ToList();
@@ -865,7 +1046,7 @@ static partial class RunSim
         if (tl != null && room.RoomType != RoomType.Boss) log.TurnLog = null;
         await WaitUntil(() => !CombatManager.Instance.IsInProgress);
         if (room.RoomType == RoomType.Boss && combat.Enemies.All(e => !e.IsAlive)) res.BossesKilled++;
-        if (!giveRewards) return;
+        if (!giveRewards || NoRewards) return;
 
         foreach (var q in party.Where(q => !q.Creature.IsDead))
             await Reward(q, SwitchTo(q, sel) ?? policy);

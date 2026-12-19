@@ -92,6 +92,9 @@ sealed class Policy
 
         ["combat_select_best"] = (0.7, 0, 1), // 戰鬥中選牌：>0.5 選高品質，否則選低品質
         ["pick_threshold"] = (0.85, 0.3, 1.6), // 獎勵卡最低品質
+        ["gambit_rule"] = (0, 0, 2),           // TheGambitPower: 1 unblocked attack HP is lethal (planner, last stand potions); 2 = also never pick/buy it
+        ["gambit_risk"] = (0.25, 0, 1),        // playing TheGambit: lethal penalty x this per expected turn after this one (cap 1)
+        ["pick_a1"] = (0, -0.6, 0.6),          // act 1 only: added to the pick threshold (AlphaDefect skips 4-12% in act 1, bot ~18%)
         ["deck_size_penalty"] = (0.012, 0, 0.05), // 牌組每多一張，門檻增加
         ["kd_curse"] = (0, 0, 1),                // Knowledge Demon curse choice: pick the lowest per-turn cost in HP
         ["gold_ctx"] = (0, 0, 1),               // Mago Temperance (gold at combat end) is not played while damage is unblocked
@@ -1481,6 +1484,13 @@ sealed class Policy
     }
 
     /// <summary>預計剩餘回合數（含本回合）：敵人總生命＋格擋 ÷ 我方每回合平均輸出（全牌堆平均攻擊傷害 × 預期打出張數，至少 6）。</summary>
+    /// <summary>gambit_rule: TheGambitPower is on (any unblocked attack damage kills).</summary>
+    bool GambitOn(Player player) =>
+        this["gambit_rule"] > 0 && player.Creature.Powers.Any(pw => pw.GetType().Name == "TheGambitPower");
+
+    /// <summary>HP that an enemy attack must get through to kill: 1 under TheGambit (gambit_rule).</summary>
+    int LethalAttackHp(Player player) => GambitOn(player) ? 1 : player.Creature.CurrentHp;
+
     static double RemainingTurns(Player player, PlayerCombatState pcs, List<Creature> enemies)
         => enemies.Sum(e => e.CurrentHp + e.Block) / PerTurnDamage(pcs);
 
@@ -2396,7 +2406,7 @@ sealed class Policy
     public List<PotionModel> LastStandPotions(Player player, ICombatState combat, ISet<string> never)
     {
         if (this["potion_last_stand"] <= 0 || player.Creature.IsDead || !player.Potions.Any()
-            || IncomingDamage(player, combat) - player.Creature.Block < player.Creature.CurrentHp) return new();
+            || IncomingDamage(player, combat) - player.Creature.Block < LethalAttackHp(player)) return new();
         var pots = player.Potions.Where(pt => !never.Contains(pt.GetType().Name) && PotionRules.Effective(pt, player, combat)
                                           && !(pt.GetType().Name == "Catalyst" && KeepCatalyst(player))).ToList();
         if (this["potion_judge"] <= 0) return pots;
@@ -2404,12 +2414,13 @@ sealed class Policy
         // attacker), best first, and only as many as it takes to live; energy / draw / Strength do nothing now
         var c = player.Creature;
         int unmet = IncomingDamage(player, combat) - c.Block, missing = c.MaxHp - c.CurrentHp;
-        double left = unmet, hp = c.CurrentHp;
+        double left = unmet, hp = LethalAttackHp(player);
+        bool gambit = GambitOn(player);   // healing does not save a TheGambit death
         var res = new List<PotionModel>();
-        foreach (var p in pots.OrderByDescending(p => SaveNow(p, player, combat, unmet) + Math.Min(missing, PVar(p, "Heal"))))
+        foreach (var p in pots.OrderByDescending(p => SaveNow(p, player, combat, unmet) + (gambit ? 0 : Math.Min(missing, PVar(p, "Heal")))))
         {
             if (left < hp) break;
-            double s = SaveNow(p, player, combat, unmet), h = Math.Min(missing, PVar(p, "Heal"));
+            double s = SaveNow(p, player, combat, unmet), h = gambit ? 0 : Math.Min(missing, PVar(p, "Heal"));
             if (s <= 0 && h <= 0) continue;
             res.Add(p); left -= s; hp += h; missing -= (int)h;
         }
@@ -3259,6 +3270,7 @@ sealed class Policy
         double hpW = this["w_hp_taken"] * (1 + (1 - hpFrac));
         double lethalHp = player.Creature.CurrentHp;
         RelicRules.HpModel(player, this, ref hpW, ref lethalHp);
+        bool gambitOn = GambitOn(player);
         // Doom on the player: death at the end of a player turn with HP <= Doom, so only HP above Doom can be lost
         if (this["doom_rule"] > 0 && player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "DoomPower") is { Amount: > 0 } myDoom)
             lethalHp = Math.Max(0, lethalHp - myDoom.Amount);
@@ -3651,6 +3663,15 @@ sealed class Policy
             if (this["deathloop_rule"] > 0 && !player.Creature.Powers.Any(pw => pw.GetType().Name == "DeathLoopPower")
                 && set.Any(k => k.Card.GetType().Name == "DeathLoop"))
                 lethalSet += Math.Max(1, player.Creature.MaxHp * Math.Min(100, majoka + 50) / 100.0);
+            // gambit_rule: TheGambitPower (stays all combat) kills on any unblocked attack damage -> 1 HP is lethal;
+            // playing TheGambit now also risks every later turn (gambit_risk x lethal penalty per expected extra turn)
+            if (this["gambit_rule"] > 0)
+            {
+                bool playsGambit = set.Any(k => k.Card.GetType().Name == "TheGambit");
+                if ((gambitOn || playsGambit) && !noAttack) lethalSet = Math.Min(lethalSet, 1);
+                if (playsGambit && !gambitOn)
+                    v -= this["plan_lethal_penalty"] * Math.Min(1, this["gambit_risk"] * Math.Max(0, RemainingTurns(player, pcs, enemies) - 1));
+            }
             if (taken >= lethalSet) v -= this["plan_lethal_penalty"];
             return v;
         }
@@ -3670,7 +3691,8 @@ sealed class Policy
     /// <summary>Reward/shop pick threshold: base + deck_size_penalty per card above 12 (effective size).</summary>
     public double PickThreshold(Player player) =>
         BasePickThreshold + this["deck_size_penalty"] * Math.Max(0, EffectiveDeckSize(player) - 12)
-        + (Confident() ? this["confident_skip"] : 0);
+        + (Confident() ? this["confident_skip"] : 0)
+        + (player.RunState?.CurrentActIndex == 0 ? this["pick_a1"] : 0);
 
     /// <summary>
     /// The deck already wins comfortably (user play 12/11): the last 4 hallway / elite fights each cost little HP on
@@ -3850,6 +3872,9 @@ sealed class Policy
             q += this["hiro_nudge"] * hn;
         if (this["pick_nudge"] > 0 && CardValues.Character is { } nch && PickNudge.TryGetValue((nch, c.GetType().Name), out var nudge))
             q += this["pick_nudge"] * nudge;
+        // gambit_rule 2: forced into the start deck TheGambit costs every character (12/19: -56 run score, -14 even with
+        // gambit_rule 1), but its 50 Block for 0 looks great -> never pick or buy it
+        if (this["gambit_rule"] >= 2 && c.GetType().Name == "TheGambit") q -= 3;
         // dog_pick (Hiro): pick values come from starter-deck fights where the dog has only 5 HP. Dog cards hit for the dog's HP, so
         // they gain with the deck's summon total; summon cards gain with the dog cards already in the deck.
         if (this["dog_pick"] > 0 && player.Character?.GetType().Name == "NikaidoHiro")
