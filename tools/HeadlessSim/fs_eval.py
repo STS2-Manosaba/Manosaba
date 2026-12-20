@@ -112,6 +112,9 @@ if __name__ == '__main__':
     if a.vals:
         pol = json.load(open(pf, encoding='utf-8')); pol.update(json.load(open(a.vals, encoding='utf-8')))
         pf = os.path.join(OUT, a.tag + '_policy.json'); json.dump(pol, open(pf, 'w', encoding='utf-8'), indent=1)
+    pf = os.path.abspath(pf)   # the sim runs with cwd = output/: a relative path would silently load the Spec defaults
+    if not os.path.exists(pf): sys.exit(f'policy file not found: {pf}')
+    a.set = os.path.abspath(a.set)
     t = time.time()
     rows = evaluate(a.tag, 'e', pf, a.set, a.runs, a.seed, a.par, a.chunk, dll=dll, parse_only=a.parse_only)
     for r in rows: r['u'] = r['win'] + 0.5 - 0.5 * r['hl'] - POT_COST * r.get('pu', 0.0)

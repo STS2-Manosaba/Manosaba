@@ -55,6 +55,7 @@ CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality
         if (Opt("--act-weights") is { } aw) CardValues.ActWeights = aw.Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
         CardValues.SimWeight = double.Parse(Opt("--sim-weight") ?? "1.0", System.Globalization.CultureInfo.InvariantCulture);
         if (!args.Contains("--no-bias")) CardValues.LoadBias(Opt("--bias") ?? Path.Combine(OutDir, "play_bias.json"));
+        if (Opt("--policy") is { } pol && !File.Exists(pol)) { Console.Error.WriteLine($"--policy not found: {Path.GetFullPath(pol)}"); return 2; }
         var policy = Policy.Load(Opt("--policy") ?? Path.Combine(OutDir, "policy.json"));
         Directory.CreateDirectory(OutDir);
         Tuner.Objective = Opt("--objective") ?? "bench";
