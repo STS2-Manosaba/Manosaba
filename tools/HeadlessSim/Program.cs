@@ -586,7 +586,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                     RunSim.StartHp = f.GetProperty("hp").GetInt32(); RunSim.StartMaxHp = maxHp;
                     var missing = RunSim.StartPotions.Where(p => RunSim.FindPotion(p) == null).ToList();
                     int userEnd = f.TryGetProperty("hpEnd", out var he) ? he.GetInt32() : -1;
-                    var ends = new List<int>(); var effs = new List<int>(); int wins = 0; var hls = new List<double>();
+                    var ends = new List<int>(); var effs = new List<int>(); int wins = 0; var hls = new List<double>(); var pus = new List<int>();
                     // effective HP: end HP + heal still held in potions (user: the next fight's starting potions)
                     int userLeft = fi + 1 < specList.Count ? Arr(specList[fi + 1], "potions").Sum(pn => RunSim.FindPotion(pn) is { } pm ? (int)Policy.PVar(pm, "Heal") : 0) : 0;
                     int userEff = userEnd < 0 ? -1 : Math.Min(maxHp, userEnd + userLeft);
@@ -594,14 +594,14 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                     {
                         if (Policy.Trace) Console.WriteLine($"── F{floor} {encId} seed P{seedBase + i}");
                         var r = (await RunSim.Gauntlet(ch, $"P{seedBase + i}", policy, Array.Empty<string>(), new[] { encId }))[0];
-                        if (r.win) wins++; hls.Add(r.hpLoss);
+                        if (r.win) wins++; hls.Add(r.hpLoss); pus.Add(RunSim.LastPotionsUsed);
                         ends.Add(r.win ? (int)Math.Round((1 - r.hpLoss) * maxHp) : 0);
                         effs.Add(r.win ? Math.Min(maxHp, ends[^1] + RunSim.LastLeftHeal) : 0);
                         if (Policy.Trace) Console.WriteLine($"   result {(r.win ? "WIN" : "LOSS")} HP {ends[^1]}");
                     }
                     ends.Sort();
                     Console.WriteLine($"F{floor,2} {type,-7} {encId,-34} start {RunSim.StartHp}/{maxHp} you {userEnd,3} | bot win {wins}/{runs} avg {ends.Average():F1} med {ends[ends.Count / 2]} min {ends[0]} | eff you {userEff} bot {effs.Average():F1}" +
-                                      (missing.Count > 0 ? $"  !unknown potions {string.Join(",", missing)}" : "") + $" | hl {hls.Average():F4} n {runs}");
+                                      (missing.Count > 0 ? $"  !unknown potions {string.Join(",", missing)}" : "") + $" | hl {hls.Average():F4} n {runs} pu {pus.Average():F2}");
                 }
                 RunSim.SnapDeck = null; RunSim.SnapRelics = null; RunSim.StartPotions = null; RunSim.StartSlots = null; RunSim.StartHp = null; RunSim.StartMaxHp = null;
                 return 0;

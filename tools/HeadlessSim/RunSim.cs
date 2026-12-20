@@ -380,6 +380,7 @@ static partial class RunSim
                 var log = new RoomLog { Type = room.RoomType.ToString() };
                 run.PushRoom(room);
                 int max = player.Creature.MaxHp;
+                int potStart = player.Potions.Count();
                 var start = AuditPath == null ? null : AuditPlayer(player);
                 Exception? failure = null;
                 try { await Combat(run, player, room, policy, selector, res, log, giveRewards: false); }
@@ -394,6 +395,7 @@ static partial class RunSim
                 if (Pimc.Mode == 2 && res.Errors == 0) Pimc.LastUtility = Pimc.Utility(player, log.EnemyLeft);
                 // replay: heal still held in potions (carried to the next fight), so keeping a heal is not scored as lost HP
                 LastLeftHeal = player.Potions.Sum(p => (int)Policy.PVar(p, "Heal"));
+                LastPotionsUsed = potStart - player.Potions.Count();   // net: crafted potions (Meruru) offset drunk ones
                 // --loss-depth: a loss scores 1 + enemy HP left (1..2), so fights the deck never wins still rank cards by damage dealt
                 if (AuditPath != null)
                     Audit(new { character, seed, encId, extra, attempt, start, log.Turns, hp = player.Creature.CurrentHp,
@@ -616,7 +618,7 @@ static partial class RunSim
     public static string? AddRelic;
     /// <summary>replay 模式：開戰時的 HP／最大 HP 與藥水欄（null 表示不覆寫）。</summary>
     public static int? StartHp, StartMaxHp, StartSlots;
-    public static int LastLeftHeal;
+    public static int LastLeftHeal; public static int LastPotionsUsed;
     public static List<string>? StartPotions;
 
     public static PotionModel? FindPotion(string name) =>
