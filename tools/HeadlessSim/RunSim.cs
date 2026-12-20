@@ -27,6 +27,9 @@ sealed class RoomLog
     public int HpBefore, HpAfter, Turns;
     /// <summary>進房間時的牌組（"卡名[+]|稀有度"）與遺物（--room-snapshots 才記錄）；相鄰房間相減即可得知牌從哪個房間取得。</summary>
     public List<string>? Deck, Relics;
+    /// <summary>--room-snapshots: max HP, held potions and potion slots on entering the room (lets a fight be replayed exactly).</summary>
+    public int MaxHpBefore, Slots;
+    public List<string>? Potions;
     /// <summary>Boss 戰逐回合紀錄（--boss-trace）。</summary>
     public List<string>? TurnLog;
     /// <summary>--block-audit: per player turn "incoming,startBlock,maxHandBlock,endBlock,attackCardsPlayed,energyStart".</summary>
@@ -113,6 +116,9 @@ static partial class RunSim
                     {
                         log.Deck = player.Deck.Cards.Select(c => c.GetType().Name + (c.IsUpgraded ? "+" : "") + "|" + c.Rarity).ToList();
                         log.Relics = player.Relics.Select(r => r.GetType().Name + "|" + r.Rarity + "|" + RelicState(r)).ToList();
+                        log.MaxHpBefore = player.Creature.MaxHp;
+                        log.Potions = player.Potions.Select(x => x.GetType().Name).ToList();
+                        log.Slots = player.MaxPotionCount;
                     }
                     int bossesBefore = res.BossesKilled;
                     var roomRng = new System.Random(StableHash(seed + "/" + floor));
