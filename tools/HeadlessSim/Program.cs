@@ -81,6 +81,7 @@ CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality
         if (args.Contains("--deck-strength")) RunSim.DeckStrength = true;
         if (args.Contains("--boss-prep")) EncounterRules.BossPrep = true;
         RunSim.RoomSnapshots = args.Contains("--room-snapshots");
+        RunSim.AltActs = args.Contains("--alt-acts");
         RunSim.RestoreRelicState = !args.Contains("--no-relic-state");
         RunSim.BossTrace = args.Contains("--boss-trace");
         RunSim.BlockAudit = args.Contains("--block-audit");

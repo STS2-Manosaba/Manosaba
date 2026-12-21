@@ -409,7 +409,7 @@ sealed class Policy
         ["pick_explore"] = (0.0, 0, 1),         // exploration: probability of a uniformly random card-reward choice (data collection only)
         ["w_pick_learn"] = (0.0, 0, 3),         // weight of learned pick values (pick_values.json)
         ["bound_rule"] = (1.0, 0, 1),           // Bound affliction (Queen's Chains of Binding): only one Bound card per turn
-        ["hand_hazard"] = (0.0, 0, 2),          // (mid-char A/B -0.48 -> off) play cards that hurt at end of turn while in hand (Beckon, Toxic, Burn) to avoid the damage
+        ["hand_hazard"] = (0.0, 0, 2),          // on in policy.json (12/22 --alt-acts 13 chars x240: +0.34+-0.14, Underdocks +0.61, Soul Fysh deaths 117->96; 12/03 mid-char -0.48 was Overgrowth-only) play cards that hurt at end of turn while in hand (Beckon, Toxic, Burn) to avoid the damage
         ["status_payoff"] = (0.0, 0, 2),        // cards that cash in Status cards in hand (Hanna Thrifty, Defect Compact): count the per-status bonus and the end-of-turn damage they clear
         ["ethereal_bonus"] = (0.0, 0, 2),       // (mid-char A/B -0.58 -> off) good Ethereal cards vanish if unplayed: extra value for playing them now
         ["focus_leader_hp"] = (150.0, 0, 500),  // leader max HP needed for focus_leader (boss-sized)

@@ -28,7 +28,7 @@ static partial class RunSim
         var leader = players[0];
         PartyInfo = players.Select((p, i) => (p, i)).ToDictionary(x => x.p, x => (policy.ForCharacter(characters[x.i]), characters[x.i]));
         Party = players; CardValues.Multiplayer = true;
-        var run = RunState.CreateForTest(players.ToArray(), ascensionLevel: Ascension, seed: seed);
+        var run = RunState.CreateForTest(players.ToArray(), acts: RunSim.ActsFor(seed), ascensionLevel: Ascension, seed: seed);
         LocalContext.NetId = leader.NetId;
         RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
         var sel = new BotSelector(PartyInfo[leader].pol) { Player = leader, ExploreRng = new System.Random(StableHash(seed + "/explore")) };

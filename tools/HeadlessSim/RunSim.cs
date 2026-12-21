@@ -66,6 +66,13 @@ static partial class RunSim
         AddFloorMax > 0 ? AddFloorMin + (int)((uint)StableHash(seed + "/addfloor") % (uint)(AddFloorMax - AddFloorMin + 1)) : 0;
     public static bool Trace => Policy.Trace;
     public static int MaxActs = 99;
+    /// <summary>
+    /// --alt-acts: roll each act from every act model of its index, seeded per run, like a real run with all acts unlocked
+    /// (act 1 is Overgrowth or Underdocks). Off: the engine's default list (always Overgrowth / Hive / Glory).
+    /// </summary>
+    public static bool AltActs;
+    public static IReadOnlyList<ActModel>? ActsFor(string seed) =>
+        AltActs ? ActModel.GetRandomList(new MegaCrit.Sts2.Core.Random.Rng((ulong)(uint)StableHash(seed + "/acts")), UnlockState.all, isMultiplayer: true).ToList() : null;
     public static int Ascension { get => Decisions.Ascension; set => Decisions.Ascension = value; }
 
     public static async Task<RunResult> Run(string character, string seed, Policy policy, IEnumerable<string>? extraDeck = null)
@@ -79,7 +86,7 @@ static partial class RunSim
         int addAt = AddFloorFor(seed);
         var deferred = addAt > 0 ? extraDeck?.ToList() : null;
         if (deferred == null) foreach (var id in extraDeck ?? Array.Empty<string>()) AddCardToDeck(player, id);
-        var run = RunState.CreateForTest(new[] { player }, ascensionLevel: Ascension, seed: seed);
+        var run = RunState.CreateForTest(new[] { player }, acts: ActsFor(seed), ascensionLevel: Ascension, seed: seed);
         LocalContext.NetId = player.NetId;
         RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
         var selector = new BotSelector(policy) { Player = player, ExploreRng = new System.Random(StableHash(seed + "/explore")) };
