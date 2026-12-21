@@ -2,6 +2,7 @@
 Replays every fight in <set_dir>/<Character>.json (made by fail_set.py) with a given policy (greedy play, --loss-depth).
 usage: python -I fs_eval.py <tag> --set DIR [--policy p.json | --vals v.json] [--base TAG] [--runs 2] [--seed 1001]
                             [--par P] [--chunk 12] [--pot-cost 0.1] [--bin FS] [--parse-only]
+                            [--extra "--pimc --pimc-log {JOB}.pimc.csv"]   ({JOB} = per-job file prefix)
 utility per fight = win_rate + 0.5 - 0.5*mean(hp_loss) - pot_cost*mean(potions used, net)
   (losses score hp_loss 1 + enemy HP left fraction). Writes output/<tag>_fs.json; --base TAG prints the paired
   difference against output/<TAG>_fs.json (same set, seed and runs).
@@ -22,6 +23,9 @@ POT_COST = float(os.environ.get('FS_POT_COST', '0.1'))   # utility charged per p
 LINE = re.compile(r'^F\s*(\d+) (\S+)\s+(\S+)\s+start .*?bot win (\d+)/(\d+).*?\| hl (-?[0-9.]+) n (\d+)(?: pu (-?[0-9.]+))?')
 
 
+EXTRA = ''   # extra sim args; {JOB} is replaced by the job's file prefix
+
+
 def _run(jobs, d, eid, policy_file, runs, seed, par, dll, tagsuf):
     procs, i = [], 0
     while i < len(jobs) or procs:
@@ -30,6 +34,7 @@ def _run(jobs, d, eid, policy_file, runs, seed, par, dll, tagsuf):
             args = ['dotnet', dll, 'replay', ch, '--spec', pf, '--runs', str(runs), '--seed', str(seed), '--asc', '10',
                     '--search', '0', '--loss-depth', '--policy', policy_file]
             base = os.path.join(d, f'r_{eid}_{ch}_{k}{tagsuf}')
+            args += EXTRA.replace('{JOB}', base).split()
             lf = open(base + '.log', 'w', encoding='utf-8', errors='replace')
             ef = open(base + '.err', 'w', encoding='utf-8', errors='replace')
             p = subprocess.Popen(args, cwd=OUT, stdout=lf, stderr=ef, creationflags=0x00000040)
@@ -104,9 +109,10 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('tag'); ap.add_argument('--set', required=True)
     ap.add_argument('--policy'); ap.add_argument('--vals'); ap.add_argument('--runs', type=int, default=2)
     ap.add_argument('--seed', type=int, default=1001); ap.add_argument('--par', type=int, default=11); ap.add_argument('--chunk', type=int, default=12); ap.add_argument('--parse-only', action='store_true')
-    ap.add_argument('--base'); ap.add_argument('--pot-cost', type=float); ap.add_argument('--bin', default='FS')
+    ap.add_argument('--base'); ap.add_argument('--pot-cost', type=float); ap.add_argument('--bin', default='FS'); ap.add_argument('--extra', default='')
     a = ap.parse_args()
     if a.pot_cost is not None: POT_COST = a.pot_cost
+    EXTRA = a.extra
     dll = os.path.join(SIM, 'bin', a.bin, 'net9.0', 'HeadlessSim.dll')
     pf = a.policy or os.path.join(OUT, 'policy.json')
     if a.vals:

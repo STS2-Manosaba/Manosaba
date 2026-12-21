@@ -73,15 +73,21 @@ static class Pimc
             PauseRanks.Clear(); PauseNames.Clear();
             var ex = new HashSet<CardModel>(tried);
             var keys = new HashSet<string>();
+            var cand = new List<string>();
             (CardModel card, Creature? target)? alt = pick;
             for (int r = 0; r < K + 4 && alt != null && PauseRanks.Count < K; r++)
             {
                 string key = Key(alt.Value, combat);
-                if (keys.Add(key)) { PauseRanks.Add(r); PauseNames.Add(key); }
+                if (keys.Add(key)) { PauseRanks.Add(r); PauseNames.Add(key); cand.Add($"{alt.Value.card.Type}:{alt.Value.card.EnergyCost.GetResolved()}"); }
                 ex.Add(alt.Value.card);
                 alt = policy.ChooseCard(player, combat, turn, ex);
             }
-            PauseInfo = $"T{turn} HP {player.Creature.CurrentHp} E {player.PlayerCombatState?.Energy} hand {string.Join("/", player.PlayerCombatState?.Hand.Cards.Select(c => c.GetType().Name + (c.IsUpgraded ? "+" : "")) ?? [])}";
+            // state features for distillation analysis (pimc_feat.py); "T.. HP .." prefix kept for older scripts
+            var foes = combat.Enemies.Where(e => e.IsAlive).ToList();
+            PauseInfo = $"T{turn} HP {player.Creature.CurrentHp} E {player.PlayerCombatState?.Energy} MaxHp {player.Creature.MaxHp} Blk {player.Creature.Block} " +
+                        $"In {Policy.IncomingDamage(player, combat)} Foes {foes.Count} FoeHp {foes.Sum(e => e.CurrentHp + e.Block)} " +
+                        $"Draw {player.PlayerCombatState?.DrawPile.Cards.Count} Pots {player.Potions.Count()} Cand {string.Join("/", cand)} " +
+                        $"hand {string.Join("/", player.PlayerCombatState?.Hand.Cards.Select(c => c.GetType().Name + (c.IsUpgraded ? "+" : "")) ?? [])}";
             throw new PimcPause();
         }
         // rollout branch point: same state as the real line, then resample the hidden information
