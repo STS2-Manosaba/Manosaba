@@ -34,6 +34,11 @@ internal static class Patch_Hook_IgnoreEnemyDamageCap
         }
     }
 
+    // HpLossHookPhase values differ between versions (main: AfterOsty = 2; beta inserted BeforeWuppy, so 2 = BeforeOsty
+    // and AfterOsty = 4). A compile-time constant would skip the wrong phase on the other version: resolve it by name.
+    private static readonly HpLossHookPhase AfterOstyPhase =
+        Enum.TryParse(typeof(HpLossHookPhase), "AfterOsty", out object? phase) ? (HpLossHookPhase)phase! : default;
+
     [HarmonyPatch(typeof(Hook), nameof(Hook.ModifyHpLost))]
     private static class ModifyHpLost
     {
@@ -43,13 +48,16 @@ internal static class Patch_Hook_IgnoreEnemyDamageCap
             decimal amount,
             CardModel? cardSource,
             HpLossHookPhase phases,
+            ref IEnumerable<AbstractModel> modifiers,
             ref decimal __result)
         {
-            if (!phases.HasFlag(HpLossHookPhase.AfterOsty) || !ShouldBypass(cardSource, target))
+            if (AfterOstyPhase == default || !phases.HasFlag(AfterOstyPhase) || !ShouldBypass(cardSource, target))
             {
                 return true;
             }
 
+            // Skipping the original leaves its out parameter unassigned; callers AddRange / Contains it.
+            modifiers = [];
             __result = amount;
             return false;
         }
