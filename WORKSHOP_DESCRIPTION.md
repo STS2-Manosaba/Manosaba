@@ -31,7 +31,7 @@ Build your deck with 400+ cards, and explore character-themed events and unique 
 English · Simplified Chinese · Traditional Chinese · Japanese · Korean
 
 [h2]Compatibility[/h2]
-Compatible with Slay the Spire 2 public branch v0.111.1 and beta branch v0.113.1. Compatibility may vary between versions.
+Compatible with Slay the Spire 2 public branch v0.111.1 and beta branch v0.115.0. Compatibility may vary between versions.
 
 [h2]Bug Reports / 錯誤回報[/h2]
 Please post in the Bug Reports discussion thread. Include your installed mod list and the relevant game log or error log so our team can investigate the cause. Steps to reproduce are also helpful.
@@ -72,7 +72,7 @@ Please post in the Bug Reports discussion thread. Include your installed mod lis
 英语 · 简体中文 · 繁体中文 · 日语 · 韩语
 
 [h2]游戏版本[/h2]
-支持《杀戮尖塔2》正式分支 v0.111.1 与 beta 测试分支 v0.113.1。不同游戏版本间的兼容性可能有所差异。
+支持《杀戮尖塔2》正式分支 v0.111.1 与 beta 测试分支 v0.115.0。不同游戏版本间的兼容性可能有所差异。
 
 [h2]错误反馈 / Bug Reports[/h2]
 请在“错误回报”讨论串中留言，并附上已安装的模组列表及相关游戏日志或报错日志，帮助团队分析原因。若能提供复现步骤，也请一并说明。
@@ -113,7 +113,7 @@ Please post in the Bug Reports discussion thread. Include your installed mod lis
 英文 · 簡體中文 · 繁體中文 · 日文 · 韓文
 
 [h2]遊戲版本[/h2]
-支援《殺戮尖塔2》正式分支 v0.111.1 與 beta 測試分支 v0.113.1。不同遊戲版本間的相容性可能有所差異。
+支援《殺戮尖塔2》正式分支 v0.111.1 與 beta 測試分支 v0.115.0。不同遊戲版本間的相容性可能有所差異。
 
 [h2]錯誤回報 / Bug Reports[/h2]
 請在「錯誤回報」討論串中留言，並附上已安裝的模組清單及相關遊戲日誌或錯誤日誌，協助團隊分析原因。若能提供重現步驟，也請一併說明。
@@ -154,7 +154,7 @@ Please post in the Bug Reports discussion thread. Include your installed mod lis
 英語 · 簡体字中国語 · 繁体字中国語 · 日本語 · 韓国語
 
 [h2]対応バージョン[/h2]
-Slay the Spire 2のpublicブランチ v0.111.1とbetaブランチ v0.113.1に対応しています。ゲームのバージョンによって互換性が異なる場合があります。
+Slay the Spire 2のpublicブランチ v0.111.1とbetaブランチ v0.115.0に対応しています。ゲームのバージョンによって互換性が異なる場合があります。
 
 [h2]不具合報告 / Bug Reports[/h2]
 不具合は「Bug Reports」ディスカッションに投稿してください。導入済みModの一覧と、原因調査に役立つゲームログまたはエラーログを添えてください。再現手順もあると助かります。
@@ -195,7 +195,7 @@ Slay the Spire 2のpublicブランチ v0.111.1とbetaブランチ v0.113.1に対
 영어 · 중국어 간체 · 중국어 번체 · 일본어 · 한국어
 
 [h2]호환 버전[/h2]
-Slay the Spire 2의 public 브랜치 v0.111.1과 beta 브랜치 v0.113.1을 지원합니다. 게임 버전에 따라 호환성이 달라질 수 있습니다.
+Slay the Spire 2의 public 브랜치 v0.111.1과 beta 브랜치 v0.115.0을 지원합니다. 게임 버전에 따라 호환성이 달라질 수 있습니다.
 
 [h2]버그 제보 / Bug Reports[/h2]
 버그는 “Bug Reports” 토론에 제보해 주세요. 원인 분석을 위해 설치된 모드 목록과 관련 게임 로그 또는 오류 로그를 함께 올려 주세요. 재현 방법도 알려 주시면 도움이 됩니다.
