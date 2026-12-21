@@ -60,7 +60,7 @@ internal static class ShadowLog
             if (!player.PlayerCombatState!.Hand.Cards.Contains(card)) return;   // auto-play / copies: not the player's own choice
             TurnHeader(player, combat);
             int turn = player.PlayerCombatState!.TurnNumber;
-            var pick = policy.ChooseCard(player, combat, turn, new HashSet<CardModel>(_playedThisTurn));
+            var pick = policy.ChoosePlay(player, combat, turn, new HashSet<CardModel>(_playedThisTurn));
             string you = AutopilotController.CardName(card) + (target?.Monster != null ? " -> " + target.Monster.GetType().Name : "");
             string bot = pick == null ? "end turn"
                 : AutopilotController.CardName(pick.Value.card) + (pick.Value.target?.Monster != null ? " -> " + pick.Value.target.Monster.GetType().Name : "");

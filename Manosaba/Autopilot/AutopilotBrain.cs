@@ -57,6 +57,8 @@ internal static class AutopilotBrain
             CardValues.InnateUpgrade = true;
             EncounterRules.Enabled = true;
             // 出牌實測效果（人偶等變數讀不到傷害／格擋的牌）：與模擬器同一份資料，否則遊戲內這些牌只拿到延遲加分、出牌與模擬不同
+            // 出牌蒸餾重排序權重（模擬器 PIMC 搜尋學出，policy 的 distill 開時才用）
+            if (ReadResource("distill.json") is { } dj) Policy.LoadDistill(dj);
             var fx = ReadResource("card_effects.json");
             CardEffects.Enabled = fx != null;
             if (fx != null) CardEffects.LoadJson(fx);

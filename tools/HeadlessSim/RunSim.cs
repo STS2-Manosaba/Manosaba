@@ -583,7 +583,10 @@ static partial class RunSim
             string Mean(int rk) { var v = u[rk].Where(x => x.HasValue).Select(x => x!.Value).ToList(); return v.Count > 0 ? v.Average().ToString("F1", Inv) : "na"; }
             lock (Pimc.LogRows) Pimc.LogRows.Add(string.Join(",", CardValues.Character, seed, floor, enc, d, info.Replace(",", ";"),
                 string.Join("/", ranks.Select((rk, i) => names[i] + "=" + Mean(rk))), names[ranks.IndexOf(best)], m.ToString("F2", Inv),
-                se.ToString("F2", Inv), n, sw ? 1 : 0));
+                se.ToString("F2", Inv), n, sw ? 1 : 0,
+                // distillation targets: paired mean of each candidate vs the first choice (same samples), and the features
+                string.Join("/", ranks.Select(rk => Pimc.Paired(u[rk], u[0]) is var p && p.n > 0 ? p.mean.ToString("F2", Inv) : "na")),
+                Pimc.PauseFeat));
         }
         if (Verbose) Console.WriteLine($"      pimc F{floor} d{d} {info} | {string.Join(" ", ranks.Select((rk, i) => names[i]))} -> {(sw ? names[ranks.IndexOf(best)] : names[0])} (gain {m:F1} se {se:F1} n {n})");
         return sw ? best : 0;
@@ -947,7 +950,7 @@ static partial class RunSim
             for (int guard = 0; guard < maxCards && CombatManager.Instance.IsInProgress && !player.Creature.IsDead; guard++)
             {
                 if (player.PlayerCombatState?.Phase != PlayerTurnPhase.Play) break;
-                var pick = policy.ChooseCard(player, combat, turns, tried);
+                var pick = policy.ChoosePlay(player, combat, turns, tried);
                 if (CfxTurn > 0 && turns == CfxTurn && guard == 0 && pre && Party == null)
                 {
                     // j-th ranked first card: the bot's best plan after excluding its first j choices

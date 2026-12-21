@@ -55,6 +55,9 @@ CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality
         if (Opt("--act-weights") is { } aw) CardValues.ActWeights = aw.Split(',').Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
         CardValues.SimWeight = double.Parse(Opt("--sim-weight") ?? "1.0", System.Globalization.CultureInfo.InvariantCulture);
         if (!args.Contains("--no-bias")) CardValues.LoadBias(Opt("--bias") ?? Path.Combine(OutDir, "play_bias.json"));
+        // distillation re-ranker weights (used only when the policy sets distill > 0)
+        if ((Opt("--distill") ?? Path.Combine(OutDir, "distill.json")) is var djf && File.Exists(djf)) Policy.LoadDistill(File.ReadAllText(djf));
+        else if (Opt("--distill") is { } djm) { Console.Error.WriteLine($"--distill not found: {Path.GetFullPath(djm)}"); return 2; }
         if (Opt("--policy") is { } pol && !File.Exists(pol)) { Console.Error.WriteLine($"--policy not found: {Path.GetFullPath(pol)}"); return 2; }
         var policy = Policy.Load(Opt("--policy") ?? Path.Combine(OutDir, "policy.json"));
         Directory.CreateDirectory(OutDir);
@@ -105,7 +108,7 @@ CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality
         {
             Console.WriteLine($"PIMC fights {Pimc.Fights} searched {Pimc.Searched} switched {Pimc.Switched} fallbacks {Pimc.Fallbacks} rollouts {Pimc.Rollouts} invalid {Pimc.InvalidRollouts}");
             if (Pimc.LogPath != null) lock (Pimc.LogRows) System.IO.File.WriteAllLines(Pimc.LogPath,
-                new[] { "character,seed,floor,encounter,decision,state,candidates,best,gain,se,n,switched" }.Concat(Pimc.LogRows));
+                new[] { "character,seed,floor,encounter,decision,state,candidates,best,gain,se,n,switched,pdiff,feat" }.Concat(Pimc.LogRows));
         };
         string? dmgOut = Opt("--dmg-audit");
         RunSim.DmgAudit = dmgOut != null;

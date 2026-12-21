@@ -336,7 +336,7 @@ public sealed partial class AutopilotController : Node
             int genTries = 0;
             for (int guard = 0; guard < 40 && StillMyTurn(player, turn); guard++)
             {
-                var pick = policy.ChooseCard(player, combat, turn, tried);
+                var pick = policy.ChoosePlay(player, combat, turn, tried);
                 if (pick == null)
                 {
                     // gen_last_stand（與模擬器同一規則）：沒牌可打且敵方回合仍致命 → 喝產生卡牌的藥水再繼續出牌

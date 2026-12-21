@@ -352,6 +352,9 @@ sealed class Policy
         ["wither_pen"] = (0.15, 0, 2),        // Aeonglass WitheringPresence: cost per card played (every 6 cards add a Wither to hand)
         ["fortify_big_only"] = (0, 0, 1),     // fortify_late only in elite / boss fights (keep Fortifier out of hallway fights)
         ["elite_pot_save"] = (0, 0, 1),       // elite fights above this HP ratio: no blanket turn-1 potion use (save for the boss)
+        ["distill"] = (0, 0, 1),              // card play re-ranker fitted on PIMC search decisions (output/distill.json)
+        ["distill_k"] = (4, 2, 6),            // ... distinct candidates compared
+        ["distill_margin"] = (2, 0, 50),      // ... predicted HP-unit gain needed to swap
         ["vuln_cycle"] = (0, 0, 2),           // Vulnerable on later turns valued by our expected damage in those turns (replaces flat w_vuln)
         ["weak_cycle"] = (0, 0, 2),          // Weak on later turns valued by the enemy's move cycle (replaces flat w_weak per stack)
         ["energy_potion_plan"] = (0, 0, 1),   // energy potions: drink when the turn plan gains more than keep x energy
@@ -2333,6 +2336,93 @@ sealed class Policy
     /// <summary>Value of the best card set found by the last ChooseCard (NaN when it had no candidates).</summary>
     public double LastPlanValue = double.NaN;
 
+    // ---- distillation (12/21, AlphaDefect-style): sim-only PIMC search labels -> linear re-ranker of the bot's top candidates ----
+    /// <summary>Planner components of the card the last ChooseCard returned.</summary>
+    public (double Single, double Aoe, double Block, double Other, int Cost) LastFirst;
+    /// <summary>Re-ranker weights (output/distill.json, fitted by tools/HeadlessSim/distill_fit.py); null = off.</summary>
+    public static double[]? DistillW;
+    public static void LoadDistill(string json)
+    {
+        using var doc = JsonDocument.Parse(json);
+        var w = doc.RootElement.GetProperty("w").EnumerateArray().Select(x => x.GetDouble()).ToArray();
+        DistillW = w.Length == DistillFeatureCount ? w : null;
+    }
+    public sealed record DistillCand(int Rank, (CardModel card, Creature? target) Pick, string Key, double Plan, double Single, double Aoe, double Block, double Other, int Cost);
+
+    public static string DistillKey((CardModel card, Creature? target) p, ICombatState combat)
+    {
+        int ti = p.target == null ? -1 : combat.Enemies.ToList().IndexOf(p.target);
+        return p.card.GetType().Name + (p.card.IsUpgraded ? "+" : "") + (ti >= 0 ? "@" + ti : "");
+    }
+
+    /// <summary>The bot's top distinct choices: rank r = its choice after excluding its first r choices (same as the PIMC search).</summary>
+    public List<DistillCand> DistillCandidates(Player player, ICombatState combat, int turn, ISet<CardModel> tried, int k)
+    {
+        var list = new List<DistillCand>();
+        var ex = new HashSet<CardModel>(tried);
+        var keys = new HashSet<string>();
+        for (int r = 0; r < k + 4 && list.Count < k; r++)
+        {
+            var alt = ChooseCard(player, combat, turn, ex);
+            if (alt == null) break;
+            string key = DistillKey(alt.Value, combat);
+            if (keys.Add(key))
+                list.Add(new DistillCand(r, alt.Value, key, LastPlanValue, LastFirst.Single, LastFirst.Aoe, LastFirst.Block, LastFirst.Other, LastFirst.Cost));
+            ex.Add(alt.Value.card);
+        }
+        return list;
+    }
+
+    public const int DistillFeatureCount = 36;
+    /// <summary>Features of playing candidate c instead of the bot's first choice g (differences scaled to ~1).</summary>
+    public static double[] DistillFeatures(Player player, ICombatState combat, int turn, DistillCand g, DistillCand c)
+    {
+        var cr = player.Creature;
+        double mx = Math.Max(1, cr.MaxHp);
+        int inc = IncomingDamage(player, combat);
+        double left = (cr.CurrentHp + cr.Block - inc) / mx;
+        double lethal = left <= 0 ? 1 : 0, danger = left > 0 && left < 0.25 ? 1 : 0, safe = inc <= cr.Block ? 1 : 0;
+        double hpFrac = cr.CurrentHp / mx;
+        var foes = combat.Enemies.Where(e => e.IsAlive).ToList();
+        double foeHp = foes.Sum(e => e.CurrentHp + e.Block) / mx;
+        double energy = (player.PlayerCombatState?.Energy ?? 0) / 3.0;
+        double dPlan = double.IsFinite(c.Plan) && double.IsFinite(g.Plan) ? Math.Clamp(c.Plan - g.Plan, -100, 100) / 10.0 : 0;
+        double dDmg = (c.Single + c.Aoe - g.Single - g.Aoe) / 10.0, dAoe = (c.Aoe - g.Aoe) / 10.0, dBlock = (c.Block - g.Block) / 10.0;
+        double dOther = Math.Clamp(c.Other - g.Other, -20, 20) / 10.0, dCost = c.Cost - g.Cost;
+        double cA = c.Pick.card.Type == CardType.Attack ? 1 : 0, cS = c.Pick.card.Type == CardType.Skill ? 1 : 0, cP = c.Pick.card.Type == CardType.Power ? 1 : 0;
+        double gA = g.Pick.card.Type == CardType.Attack ? 1 : 0, gS = g.Pick.card.Type == CardType.Skill ? 1 : 0, gP = g.Pick.card.Type == CardType.Power ? 1 : 0;
+        double t1 = turn <= 1 ? 1 : 0;
+        return new[]
+        {
+            1, dPlan, dDmg, dAoe, dBlock, dOther, dCost, cA - gA, cS - gS, cP - gP,
+            lethal * dPlan, lethal * dDmg, lethal * dBlock, lethal * (cA - gA), lethal * (cP - gP),
+            danger * dPlan, danger * dDmg, danger * dBlock, danger * (cA - gA), danger * (cP - gP),
+            safe * dPlan, safe * dDmg, safe * dBlock, safe * (cA - gA), safe * (cP - gP),
+            hpFrac * dBlock, hpFrac * (cA - gA), t1 * (cP - gP), t1 * dDmg, energy * dCost, energy * (cP - gP),
+            Math.Min(foes.Count, 4) / 4.0 * dAoe, foeHp * dDmg, foeHp * (cP - gP), lethal, danger,
+        };
+    }
+
+    /// <summary>Card play entry point: ChooseCard, then (distill on) the re-ranker may swap to one of the next distinct choices.</summary>
+    public (CardModel card, Creature? target)? ChoosePlay(Player player, ICombatState combat, int turn, ISet<CardModel> tried)
+    {
+        if (this["distill"] <= 0 || DistillW == null) return ChooseCard(player, combat, turn, tried);
+        var cs = DistillCandidates(player, combat, turn, tried, (int)this["distill_k"]);
+        if (cs.Count == 0) return null;
+        if (cs.Count == 1) return cs[0].Pick;
+        int best = 0; double bestV = this["distill_margin"];
+        for (int i = 1; i < cs.Count; i++)
+        {
+            var f = DistillFeatures(player, combat, turn, cs[0], cs[i]);
+            double v = 0;
+            for (int j = 0; j < f.Length; j++) v += f[j] * DistillW[j];
+            if (v > bestV) { bestV = v; best = i; }
+        }
+        DistillSwitches += best > 0 ? 1 : 0;
+        return cs[best].Pick;
+    }
+    public static int DistillSwitches;
+
     /// <summary>
     /// Block potions (user 12/10): judge a block potion by the whole turn plan, not by leftover damage alone. Drinking it first
     /// lets the energy of the Defends it replaces go to attacks or setup. Value of the turn plan with the potion's block assumed,
@@ -2565,6 +2655,7 @@ sealed class Policy
 
     public (CardModel card, Creature? target)? ChooseCard(Player player, ICombatState combat, int turn, ISet<CardModel> tried)
     {
+        LastPlanValue = double.NaN; LastFirst = default;
         SuckGrowth = this["suck_growth"];
         var pcs = player.PlayerCombatState!;
         int energy = pcs.Energy + VirtualEnergy;
@@ -3405,6 +3496,7 @@ sealed class Policy
         var first = bestSet.OrderBy(k => k.X || EndsTurn(k.Card) ? 2 : facing != 0 && k.Target != null && Side(k.Target) == faceSide ? 1 : 0)
             .ThenBy(k => stanceOn && StanceOf(k.Card) is { } fs && fs != curStance ? 0 : 1)
             .ThenBy(k => k.Priority).ThenByDescending(k => k.Other).First();
+        LastFirst = (first.Single, first.Aoe, first.Block, first.Other, first.X ? energy : first.Cost);
         return (first.Card, first.Target);
 
         double Evaluate(List<Cand> set)

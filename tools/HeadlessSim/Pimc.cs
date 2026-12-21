@@ -41,7 +41,7 @@ static class Pimc
     public static bool Invalid;
     public static List<int> PauseRanks = new();
     public static List<string> PauseNames = new();
-    public static string PauseInfo = "";
+    public static string PauseInfo = "", PauseFeat = "";
 
     // ---- stats ----
     public static int Searched, Switched, Fallbacks, Rollouts, InvalidRollouts, Fights;
@@ -71,17 +71,13 @@ static class Pimc
             // search point of the real line: list the distinct candidates, then stop the replay
             Fps.Add(fp);
             PauseRanks.Clear(); PauseNames.Clear();
-            var ex = new HashSet<CardModel>(tried);
-            var keys = new HashSet<string>();
+            var dc = policy.DistillCandidates(player, combat, turn, tried, K);
+            if (dc.Count == 0 || !ReferenceEquals(dc[0].Pick.card, pick.card)) { Invalid = true; throw new PimcPause(); }   // ChooseCard must be repeatable
             var cand = new List<string>();
-            (CardModel card, Creature? target)? alt = pick;
-            for (int r = 0; r < K + 4 && alt != null && PauseRanks.Count < K; r++)
-            {
-                string key = Key(alt.Value, combat);
-                if (keys.Add(key)) { PauseRanks.Add(r); PauseNames.Add(key); cand.Add($"{alt.Value.card.Type}:{alt.Value.card.EnergyCost.GetResolved()}"); }
-                ex.Add(alt.Value.card);
-                alt = policy.ChooseCard(player, combat, turn, ex);
-            }
+            foreach (var x in dc) { PauseRanks.Add(x.Rank); PauseNames.Add(x.Key); cand.Add($"{x.Pick.card.Type}:{x.Cost}"); }
+            // distillation features of each candidate vs the bot's first choice (same function the in-game re-ranker uses)
+            PauseFeat = string.Join(";", dc.Select(x => string.Join(" ", Policy.DistillFeatures(player, combat, turn, dc[0], x)
+                .Select(v => v.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture)))));
             // state features for distillation analysis (pimc_feat.py); "T.. HP .." prefix kept for older scripts
             var foes = combat.Enemies.Where(e => e.IsAlive).ToList();
             PauseInfo = $"T{turn} HP {player.Creature.CurrentHp} E {player.PlayerCombatState?.Energy} MaxHp {player.Creature.MaxHp} Blk {player.Creature.Block} " +
