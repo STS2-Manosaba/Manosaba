@@ -30,7 +30,8 @@
   "select_play_value": 1.0
  },
  "SaekiMiria": {
-  "w_self_debuff": 0.3
+  "w_self_debuff": 0.3,
+  "pp_elite_death_pen": 0
  },
  "Defect": {
   "hand_hazard": 1.0,
