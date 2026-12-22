@@ -1,25 +1,30 @@
 {
  "JogasakiNoah": {
   "w_weak": 0.9000000000000001,
-  "target_illusion": 0
+  "target_illusion": 0,
+  "true_amount": 1
  },
  "NatsumeAnan": {
   "pp_elite_mult": 1.7,
   "target_illusion": 0,
-  "pick_threshold": 1.05
+  "pick_threshold": 1.05,
+  "true_amount": 1
  },
  "TachibanaSherry": {
   "pp_v_card": 0.3999999999999999,
   "target_illusion": 0,
-  "pick_threshold": 1.05
+  "pick_threshold": 1.05,
+  "true_amount": 1
  },
  "KurobeNanoka": {
   "target_illusion": 0,
   "pick_threshold": 1.05,
-  "enc_sand_race": 10
+  "enc_sand_race": 10,
+  "true_amount": 1
  },
  "SawatariCoco": {
-  "target_illusion": 0
+  "target_illusion": 0,
+  "true_amount": 1
  },
  "HasumiLeia": {
   "target_illusion": 0,
@@ -37,7 +42,8 @@
  "TonoHanna": {
   "hand_hazard": 1.0,
   "status_payoff": 1.0,
-  "select_play_value": 1.0
+  "select_play_value": 1.0,
+  "true_amount": 1
  },
  "SaekiMiria": {
   "w_self_debuff": 0.3,
@@ -79,7 +85,8 @@
   "ps_heal_end": 1,
   "ps_heal_cat": 1,
   "ps_heal_cat_turns": 3,
-  "w_heal": 0.15
+  "w_heal": 0.15,
+  "true_amount": 1
  },
  "HoshoMago": {
   "enc_sand_race": 10,
@@ -98,7 +105,8 @@
  },
  "ShitoAlisa": {
   "common_late": 0.7,
-  "common_late_n": 4
+  "common_late_n": 4,
+  "true_amount": 1
  },
  "SakurabaEma": {
   "common_late": 0.7,
