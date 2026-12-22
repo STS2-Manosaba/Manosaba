@@ -615,6 +615,14 @@ RunSim.LossDepth = args.Contains("--loss-depth");
             case "cardinfo":
             {
                 // cardinfo A,B,...: type / cost / keywords of the cards as the loaded game dll defines them
+                // cardinfo ALL: every card (vanilla and mod) with rarity, target, keywords and DynamicVars
+                if (args.Length > 1 && args[1] == "ALL")
+                {
+                    foreach (var k in MegaCrit.Sts2.Core.Models.ModelDb.AllCards)
+                        try { Console.WriteLine($"CA|{k.GetType().FullName}|{k.Type}|{k.Rarity}|{k.TargetType}|{(k.EnergyCost.CostsX ? -1 : k.EnergyCost.GetResolved())}|{string.Join(",", k.Keywords)}|" + string.Join(";", k.DynamicVars.Values.Select(v => $"{v.Name}={v.BaseValue.ToString(System.Globalization.CultureInfo.InvariantCulture)}"))); }
+                        catch (Exception e) { Console.WriteLine($"CX|{k.GetType().FullName}|{e.GetType().Name}"); }
+                    return 0;
+                }
                 foreach (var n in (args.Length > 1 ? args[1] : "").Split(','))
                     if (MegaCrit.Sts2.Core.Models.ModelDb.AllCards.FirstOrDefault(c => c.GetType().Name == n) is { } k)
                         Console.WriteLine($"CI|{n}|{k.Type}|{k.EnergyCost.GetResolved()}|{string.Join(",", k.Keywords)}|endturn {k.HasTurnEndInHandEffect}");
