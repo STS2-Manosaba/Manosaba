@@ -43,8 +43,19 @@ static class Decisions
     /// <summary>--deck-strength（A10 驗證 −2.17±0.80，預設關）。</summary>
     public static bool DeckStrength;
 
-    static double[]? Risk(string character, int act) =>
-        EliteRisk != null && EliteRisk.TryGetValue($"{character}|{(Ascension >= 5 ? 10 : 0)}|{act + 1}", out var er) ? er : null;
+    /// <summary>
+    /// elite_risk cell for character x ascension x act; a map-specific cell ("...|1|UNDERDOCKS", built from runs on that map)
+    /// wins over the plain one (the plain cells came from Overgrowth-only runs before 12/22).
+    /// </summary>
+    static double[]? Risk(string character, int act, Player? player = null)
+    {
+        if (EliteRisk == null) return null;
+        string key = $"{character}|{(Ascension >= 5 ? 10 : 0)}|{act + 1}";
+        string? map = null;
+        try { map = player?.RunState?.Act?.Id.Entry; } catch { }
+        if (map != null && EliteRisk.TryGetValue(key + "|" + map, out var em)) return em;
+        return EliteRisk.TryGetValue(key, out var er) ? er : null;
+    }
 
     /// <summary>
     /// 列舉到 Boss 為止的所有路線，以本局實測的戰鬥損失模擬 HP，
@@ -56,14 +67,14 @@ static class Decisions
         var mons = fights.Where(r => r.Act == act + 1 && r.Type == "Monster").Select(r => r.Loss).ToList();
         double prior = p["pp_monster_loss"];
         // 角色專屬路線：先驗改用本角色本幕的典型普通戰損失（起始牌組弱的角色一開局就偏向事件／商店／營火）
-        if (p["pp_char_prior"] > 0 && Risk(character, act) is { Length: > 2 } erp && erp[2] > 0)
+        if (p["pp_char_prior"] > 0 && Risk(character, act, player) is { Length: > 2 } erp && erp[2] > 0)
             prior = erp[2];
         double L = (mons.Sum() + prior * 2) / (mons.Count + 2);
         var els = fights.Where(r => r.Act == act + 1 && r.Type == "Elite").Select(r => r.Loss).ToList();
         double LE = Math.Max(EliteMin ? 0.35 : p["pp_elite_min"], (els.Sum() + L * p["pp_elite_mult"] * 2) / (els.Count + 2));
         // 依角色 × 難度 × 幕的實測菁英風險（elite_risk.py 由完整跑局產生）：損失取較大者，死亡率另計懲罰
         double eliteDeath = 0;
-        if (Risk(character, act) is { } er)
+        if (Risk(character, act, player) is { } er)
         {
             // 牌組強度修正：本局普通戰實測損失 ÷ 該角色典型損失，至少 2 場才算；強牌組降低菁英風險、弱牌組提高
             double f = 1;
@@ -371,7 +382,7 @@ static class Decisions
         if (combatEvents && opts.Count > 1)
         {
             double hpFrac = (double)player.Creature.CurrentHp / player.Creature.MaxHp;
-            double death = Risk(character, act) is { } er ? er[1] : 0.1;
+            double death = Risk(character, act, player) is { } er ? er[1] : 0.1;
             if (hpFrac < p["ev_fight_hp_min"] || death > p["ev_fight_death_max"])
             {
                 var noFight = opts.Where(o => !o.TextKey.EndsWith(".FIGHT")).ToList();
@@ -411,7 +422,7 @@ static class Decisions
             }
             var known = opts.Select(o => (o, v: Val(o))).ToList();
             // 會接著強制開戰的選項：學到的價值是全角色平均，依本角色本幕典型普通戰損失（elite_risk 第三欄）扣分 → 起始牌組弱的角色避開
-            if (p["ev_fight_char_w"] > 0 && Risk(character, act) is { Length: > 2 } er2)
+            if (p["ev_fight_char_w"] > 0 && Risk(character, act, player) is { Length: > 2 } er2)
             {
                 double pen = p["ev_fight_char_w"] * Math.Max(0, er2[2] - 0.06) / 0.06;
                 known = known.Select(k => (k.o, k.v is { } v && LeadsToFight(eventId, k.o.TextKey) ? v - pen : k.v)).ToList();

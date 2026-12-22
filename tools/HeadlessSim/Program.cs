@@ -81,7 +81,7 @@ CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality
         if (args.Contains("--deck-strength")) RunSim.DeckStrength = true;
         if (args.Contains("--boss-prep")) EncounterRules.BossPrep = true;
         RunSim.RoomSnapshots = args.Contains("--room-snapshots");
-        RunSim.AltActs = args.Contains("--alt-acts");
+        RunSim.AltActs = !args.Contains("--default-acts");  // --alt-acts kept as a no-op for old scripts
         RunSim.RestoreRelicState = !args.Contains("--no-relic-state");
         RunSim.BossTrace = args.Contains("--boss-trace");
         RunSim.BlockAudit = args.Contains("--block-audit");
@@ -138,7 +138,8 @@ RunSim.LossDepth = args.Contains("--loss-depth");
         if (!args.Contains("--no-char-policy") && File.Exists(charPol))
             Policy.CharOverrides = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(charPol));
         if (!args.Contains("--no-relic-values") && File.Exists(Path.Combine(OutDir, "relic_values.json"))) Decisions.RelicValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(Path.Combine(OutDir, "relic_values.json")));
-        if (!args.Contains("--no-event-values") && File.Exists(Path.Combine(OutDir, "event_values.json"))) RunSim.EventValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(Path.Combine(OutDir, "event_values.json")));
+        var evPath = Opt("--event-values") ?? Path.Combine(OutDir, "event_values.json");  // --event-values <path>: A/B a candidate table
+        if (!args.Contains("--no-event-values") && File.Exists(evPath)) RunSim.EventValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(evPath));
         CharacterRules.Enabled = args.Contains("--rules");
         CardEffects.Learning = args.Contains("--learn-effects");
         if (CardEffects.Learning) AppDomain.CurrentDomain.ProcessExit += (_, _) => CardEffects.Save(fxDir);
@@ -591,7 +592,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                     RunSim.StartHp = f.GetProperty("hp").GetInt32(); RunSim.StartMaxHp = maxHp;
                     var missing = RunSim.StartPotions.Where(p => RunSim.FindPotion(p) == null).ToList();
                     int userEnd = f.TryGetProperty("hpEnd", out var he) ? he.GetInt32() : -1;
-                    var ends = new List<int>(); var effs = new List<int>(); int wins = 0; var hls = new List<double>(); var pus = new List<int>();
+                    var ends = new List<int>(); var effs = new List<int>(); int wins = 0; var hls = new List<double>(); var pus = new List<int>(); var tus = new List<int>(); var els = new List<double>();
                     // effective HP: end HP + heal still held in potions (user: the next fight's starting potions)
                     int userLeft = fi + 1 < specList.Count ? Arr(specList[fi + 1], "potions").Sum(pn => RunSim.FindPotion(pn) is { } pm ? (int)Policy.PVar(pm, "Heal") : 0) : 0;
                     int userEff = userEnd < 0 ? -1 : Math.Min(maxHp, userEnd + userLeft);
@@ -599,16 +600,30 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                     {
                         if (Policy.Trace) Console.WriteLine($"── F{floor} {encId} seed P{seedBase + i}");
                         var r = (await RunSim.Gauntlet(ch, $"P{seedBase + i}", policy, Array.Empty<string>(), new[] { encId }))[0];
-                        if (r.win) wins++; hls.Add(r.hpLoss); pus.Add(RunSim.LastPotionsUsed);
+                        if (r.win) wins++; hls.Add(r.hpLoss); pus.Add(RunSim.LastPotionsUsed); tus.Add(RunSim.LastTurns); if (!r.win) els.Add(RunSim.LastEnemyLeft);
                         ends.Add(r.win ? (int)Math.Round((1 - r.hpLoss) * maxHp) : 0);
                         effs.Add(r.win ? Math.Min(maxHp, ends[^1] + RunSim.LastLeftHeal) : 0);
                         if (Policy.Trace) Console.WriteLine($"   result {(r.win ? "WIN" : "LOSS")} HP {ends[^1]}");
                     }
                     ends.Sort();
                     Console.WriteLine($"F{floor,2} {type,-7} {encId,-34} start {RunSim.StartHp}/{maxHp} you {userEnd,3} | bot win {wins}/{runs} avg {ends.Average():F1} med {ends[ends.Count / 2]} min {ends[0]} | eff you {userEff} bot {effs.Average():F1}" +
-                                      (missing.Count > 0 ? $"  !unknown potions {string.Join(",", missing)}" : "") + $" | hl {hls.Average():F4} n {runs} pu {pus.Average():F2}");
+                                      (missing.Count > 0 ? $"  !unknown potions {string.Join(",", missing)}" : "") + $" | hl {hls.Average():F4} n {runs} pu {pus.Average():F2} tu {tus.Average():F1} el {(els.Count > 0 ? els.Average() : -1):F2}");
                 }
                 RunSim.SnapDeck = null; RunSim.SnapRelics = null; RunSim.StartPotions = null; RunSim.StartSlots = null; RunSim.StartHp = null; RunSim.StartMaxHp = null;
+                return 0;
+            }
+            case "cardinfo":
+            {
+                // cardinfo A,B,...: type / cost / keywords of the cards as the loaded game dll defines them
+                foreach (var n in (args.Length > 1 ? args[1] : "").Split(','))
+                    if (MegaCrit.Sts2.Core.Models.ModelDb.AllCards.FirstOrDefault(c => c.GetType().Name == n) is { } k)
+                        Console.WriteLine($"CI|{n}|{k.Type}|{k.EnergyCost.GetResolved()}|{string.Join(",", k.Keywords)}|endturn {k.HasTurnEndInHandEffect}");
+                    else Console.WriteLine($"CI|{n}|missing");
+                // class-name collisions (mod vs vanilla): name lookups (snapshots, replay specs) pick only one of them
+                foreach (var g in MegaCrit.Sts2.Core.Models.ModelDb.AllCards.Cast<object>().Concat(MegaCrit.Sts2.Core.Models.ModelDb.AllRelics)
+                             .Concat(MegaCrit.Sts2.Core.Models.ModelDb.AllPotions).GroupBy(m => (m is MegaCrit.Sts2.Core.Models.CardModel ? "card" : m is MegaCrit.Sts2.Core.Models.RelicModel ? "relic" : "potion") + ":" + m.GetType().Name)
+                             .Where(g => g.Select(m => m.GetType().FullName).Distinct().Count() > 1))
+                    Console.WriteLine($"DUP|{g.Key}|{string.Join(" ; ", g.Select(m => m.GetType().FullName).Distinct())}");
                 return 0;
             }
             case "vardump":

@@ -67,10 +67,11 @@ static partial class RunSim
     public static bool Trace => Policy.Trace;
     public static int MaxActs = 99;
     /// <summary>
-    /// --alt-acts: roll each act from every act model of its index, seeded per run, like a real run with all acts unlocked
-    /// (act 1 is Overgrowth or Underdocks). Off: the engine's default list (always Overgrowth / Hive / Glory).
+    /// Default on (12/22): roll each act from every act model of its index, seeded per run, like a real run with all acts unlocked
+    /// (act 1 is Overgrowth or Underdocks). --default-acts: the engine's default list (always Overgrowth / Hive / Glory),
+    /// which is what card scores before 12/22 were computed with.
     /// </summary>
-    public static bool AltActs;
+    public static bool AltActs = true;
     public static IReadOnlyList<ActModel>? ActsFor(string seed) =>
         AltActs ? ActModel.GetRandomList(new MegaCrit.Sts2.Core.Random.Rng((ulong)(uint)StableHash(seed + "/acts")), UnlockState.all, isMultiplayer: true).ToList() : null;
     public static int Ascension { get => Decisions.Ascension; set => Decisions.Ascension = value; }
@@ -113,7 +114,7 @@ static partial class RunSim
                     {
                         foreach (var id in deferred)
                         {
-                            var canon = ModelDb.AllCards.First(c => c.GetType().Name.Equals(id, StringComparison.OrdinalIgnoreCase));
+                            var canon = FindCard(player, id) ?? throw new ArgumentException("card not found " + id);
                             await CardPileCmd.Add(run.CreateCard(canon, player), PileType.Deck);
                         }
                         deferred = null;
@@ -403,6 +404,7 @@ static partial class RunSim
                 // replay: heal still held in potions (carried to the next fight), so keeping a heal is not scored as lost HP
                 LastLeftHeal = player.Potions.Sum(p => (int)Policy.PVar(p, "Heal"));
                 LastPotionsUsed = potStart - player.Potions.Count();   // net: crafted potions (Meruru) offset drunk ones
+                LastEnemyLeft = log.EnemyLeft; LastTurns = log.Turns;
                 // --loss-depth: a loss scores 1 + enemy HP left (1..2), so fights the deck never wins still rank cards by damage dealt
                 if (AuditPath != null)
                     Audit(new { character, seed, encId, extra, attempt, start, log.Turns, hp = player.Creature.CurrentHp,
@@ -628,7 +630,7 @@ static partial class RunSim
     public static string? AddRelic;
     /// <summary>replay 模式：開戰時的 HP／最大 HP 與藥水欄（null 表示不覆寫）。</summary>
     public static int? StartHp, StartMaxHp, StartSlots;
-    public static int LastLeftHeal; public static int LastPotionsUsed;
+    public static int LastLeftHeal; public static int LastPotionsUsed; public static double LastEnemyLeft; public static int LastTurns;
     public static List<string>? StartPotions;
 
     public static PotionModel? FindPotion(string name) =>
@@ -670,11 +672,28 @@ static partial class RunSim
     /// <summary>遭遇 → 所屬幕（0 起算），試煉時切到該幕。</summary>
     public static readonly Dictionary<string, int> EncAct = new();
 
+    /// <summary>
+    /// Card by class name. Mod and vanilla share some class names (BodySlam, Juggling, Strangle, Clumsy; see `cardinfo` DUP lines):
+    /// prefer the one in the player's own card pool, else the vanilla one. Before 12/22 the first match won, so snapshot / card trials
+    /// of Miria BodySlam, Leia Juggling and Ema Strangle used the vanilla card, and a vanilla Clumsy curse became Miria's Clumsy.
+    /// </summary>
+    public static CardModel? FindCard(Player? player, string name)
+    {
+        var all = ModelDb.AllCards.Where(c => c.GetType().Name.Equals(name, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (all.Count <= 1) return all.FirstOrDefault();
+        var pool = player?.Character?.CardPool.AllCards.Select(c => c.GetType()).ToHashSet();
+        return all.FirstOrDefault(c => pool != null && pool.Contains(c.GetType()))
+               ?? all.FirstOrDefault(c => c.GetType().Namespace?.StartsWith("MegaCrit") == true) ?? all[0];
+    }
+
     static void AddCardToDeck(Player player, string cardClass, bool upgraded = false)
     {
-        var canonical = ModelDb.AllCards.FirstOrDefault(c => c.GetType().Name.Equals(cardClass, StringComparison.OrdinalIgnoreCase))
+        var canonical = FindCard(player, cardClass)
                         ?? throw new ArgumentException("找不到卡牌 " + cardClass);
         var card = canonical.ToMutable();
+        // replay/snapshot decks name MadScience without its Tinker Time setup (type None throws on play -> the fight counted as a loss):
+        // default to the plain Attack form, no rider
+        if (card is MegaCrit.Sts2.Core.Models.Cards.MadScience ms && ms.TinkerTimeType == CardType.None) ms.TinkerTimeType = CardType.Attack;
         if (upgraded && card.IsUpgradable) { try { card.UpgradeInternal(); card.FinalizeUpgradeInternal(); } catch { } }
         card.FloorAddedToDeck = 1;
         player.Deck.AddInternal(card);

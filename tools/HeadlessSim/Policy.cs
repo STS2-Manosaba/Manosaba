@@ -157,7 +157,7 @@ sealed class Policy
 
         ["pp_elite_mult"] = (2.5, 1, 5),          // 菁英損失 = 普通戰 × 此值
         ["pp_elite_min"] = (0.0, 0, 0.6),         // 菁英預估損失下限（HP 比例），--elite-min 時用 0.35
-        ["pp_elite_death_pen"] = (30.0, 0, 100),
+        ["pp_elite_death_pen"] = (30.0, 0, 100),   // 15 in policy.json (12/22, alt acts, 13 chars x60 x6 seeds 97000-102000: +0.63+-0.30, all seeds +, wins 1406->1469; a map-specific, more cautious elite table was -0.41)
         ["ev_fight_char_w"] = (3.0, 0, 10),       // 會開戰的事件選項：依本角色典型普通戰損失扣分（0 關閉）
 
         ["pp_char_prior"] = (0.0, 0, 1),          // A10 驗證 −3.50±0.87，預設關。路線規劃的普通戰損失先驗改用本角色典型值（elite_risk 第三欄；0 = 全角色 pp_monster_loss）
