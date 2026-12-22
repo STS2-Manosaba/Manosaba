@@ -402,7 +402,9 @@ static partial class RunSim
                 bool win = !player.Creature.IsDead && res.Errors == 0;
                 if (Pimc.Mode == 2 && res.Errors == 0) Pimc.LastUtility = Pimc.Utility(player, log.EnemyLeft);
                 // replay: heal still held in potions (carried to the next fight), so keeping a heal is not scored as lost HP
-                LastLeftHeal = player.Potions.Sum(p => (int)Policy.PVar(p, "Heal"));
+                for (int tr = 0; ; tr++)   // a late engine continuation may still change the potion list: retry
+                    try { LastLeftHeal = player.Potions.ToList().Sum(p => (int)Policy.PVar(p, "Heal")); break; }
+                    catch (InvalidOperationException) when (tr < 20) { await Task.Delay(5); }
                 LastPotionsUsed = potStart - player.Potions.Count();   // net: crafted potions (Meruru) offset drunk ones
                 LastEnemyLeft = log.EnemyLeft; LastTurns = log.Turns;
                 // --loss-depth: a loss scores 1 + enemy HP left (1..2), so fights the deck never wins still rank cards by damage dealt
