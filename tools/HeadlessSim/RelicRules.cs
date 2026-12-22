@@ -243,6 +243,7 @@ static class RelicRules
     static readonly System.Reflection.MethodInfo? MajokaMult = AppDomain.CurrentDomain.GetAssemblies()
         .Select(a => a.GetType("Manosaba.Characters.Common.Powers.MajokaPower")).FirstOrDefault(t => t != null)
         ?.GetMethod("GetMajokaDamageMultiplier");
+    public static double MajokaMultiplier(double stacks) => MajokaMult == null ? 1 : Mult(stacks);
     static double Mult(double stacks) => (double)(decimal)MajokaMult!.Invoke(null, new object[] { (decimal)stacks })!;
 
     /// <summary>休息點回血門檻。Hiro 鋼筆：HP &lt; 50% 時攻擊傷害提高 → 不急著回血（低於 35% 或 Boss 前才休息）。</summary>

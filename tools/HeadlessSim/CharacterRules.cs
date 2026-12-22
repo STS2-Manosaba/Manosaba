@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
 
@@ -251,5 +253,475 @@ static class CharacterSkills
         var type = FindType(r.action);
         if (type == null) return null;
         return Activator.CreateInstance(type, player) as MegaCrit.Sts2.Core.GameActions.GameAction;
+    }
+}
+
+/// <summary>
+/// Sakuraba Ema rules (study 12/22). Every rule has its own Policy switch (ema_*, default 0) and acts only when the player is Ema.
+/// Mod types are read by reflection (the simulator does not reference the mod at compile time).
+/// Uses only what the player sees: own piles as a composition (never the draw order), powers, relics and enemy intents.
+/// </summary>
+static class EmaRules
+{
+    static readonly string[] Switches =
+    {
+        "ema_magic", "ema_magic_chase", "ema_end_turn", "ema_trial", "ema_powered", "ema_strangle", "ema_verdict", "ema_guiltq",
+        "ema_evidence", "ema_burn", "ema_good", "ema_doom", "ema_present",
+    };
+
+    public static bool On(Policy p, Player player) =>
+        player.Character?.GetType().Name == "SakurabaEma" && Switches.Any(k => p[k] > 0);
+
+    // ---------- state ----------
+    static int Amt(MegaCrit.Sts2.Core.Entities.Creatures.Creature c, string n) => c.Powers.FirstOrDefault(pw => pw.GetType().Name == n)?.Amount ?? 0;
+    static double Base(CardModel c, string k) => c.DynamicVars.TryGetValue(k, out var v) ? (double)v.BaseValue : 0;
+    static int RelicInt(Player p, string relic, string prop) =>
+        p.Relics.FirstOrDefault(r => r.GetType().Name == relic) is { } r && r.GetType().GetProperty(prop)?.GetValue(r) is int n ? n : 0;
+    /// <summary>YouDidWell stacks: 6 / 8 / 10 / 12 / 13 change what the Magic does.</summary>
+    static int Praise(Player p) => RelicInt(p, "YouDidWell", "Stacks");
+
+    static readonly Dictionary<string, Type?> Types = new();
+    static Type? T(string name)
+    {
+        if (Types.TryGetValue(name, out var t)) return t;
+        t = AppDomain.CurrentDomain.GetAssemblies()
+            .Select(a => { try { return a.GetTypes().FirstOrDefault(x => x.Name == name); } catch (System.Reflection.ReflectionTypeLoadException e) { return e.Types.FirstOrDefault(x => x?.Name == name); } catch { return null; } })
+            .FirstOrDefault(x => x != null);
+        return Types[name] = t;
+    }
+    static readonly System.Reflection.BindingFlags Any = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+    static object? Call(string type, string method, params object[] args)
+    {
+        try { return T(type)?.GetMethod(method, Any, args.Select(a => a is CardModel ? typeof(CardModel) : a is Player ? typeof(Player) : a.GetType()).ToArray())?.Invoke(null, args); }
+        catch { return null; }
+    }
+    static int Progress(CardModel c) => Call("EmaTrialCard", "Progress", c) is int n ? n : 0;
+    static bool Ready(CardModel c) => Call("EmaTrialCard", "ProgressReady", c) is true;
+    static int EvidenceCount(Player p) => Call("WitchEncyclopediaState", "CardCount", p) is int n ? n : 0;
+
+    /// <summary>Interrogation (field power) is on: Guilt adds damage to Trial attacks.</summary>
+    static bool Interrogation(ICombatState combat)
+    {
+        try
+        {
+            var m = T("FieldPowerState")?.GetMethods(Any).FirstOrDefault(x => x.Name == "Get" && !x.IsGenericMethod && x.GetParameters().Length == 1);
+            return m?.Invoke(null, new object[] { combat }) is System.Collections.IEnumerable list
+                && list.Cast<object>().Any(o => o.GetType().Name == "InterrogationStartPower");
+        }
+        catch { return false; }
+    }
+
+    static CardKeyword? _trial;
+    static bool IsTrial(CardModel c)
+    {
+        _trial ??= T("ManosabaKeywords")?.GetField("Trial", Any)?.GetValue(null) is CardKeyword k ? k : (CardKeyword)(-1);
+        return (int)_trial.Value != -1 && c.Keywords.Contains(_trial.Value);
+    }
+    static bool IsTrialCardClass(CardModel c)
+    {
+        for (var t = c.GetType().BaseType; t != null; t = t.BaseType) if (t.Name == "EmaTrialCard") return true;
+        return false;
+    }
+    /// <summary>Trial attacks are Unpowered (no Strength, Majoka, Vigor, Vulnerable) until LawDevil.</summary>
+    public static bool Unpowered(CardModel c) =>
+        c.Type == CardType.Attack && IsTrialCardClass(c) && c.Owner?.Creature is { } o && Amt(o, "LawDevilPower") <= 0;
+
+    static double MajokaMult(double stacks)
+    {
+        if (stacks <= 0) return 1;
+        double s = Math.Pow(stacks, 1.8365), k = Math.Pow(166.6, 1.8365);
+        return 1 + 3 * s / (s + k);
+    }
+    static double PoweredMult(Player p) => MajokaMult(Policy.MajokaOf(p)) * (Amt(p.Creature, "WeakPower") > 0 ? 0.75 : 1);
+
+    /// <summary>Majoka the card really gives (the Leg Ring / YouDidWell multiplier is applied when it is received).</summary>
+    static double MajokaGain(CardModel c, Player p)
+    {
+        double g = Policy.Var(c, "MajokaPower");
+        if (g <= 0 || c.TargetType != TargetType.Self && c.GetType().Name != "FallIntoOldWell") return 0;
+        if (c.GetType().Name is "PsychicPhotograph" or "EveryoneShouldJustDie") return c.GetType().Name == "PsychicPhotograph" ? g : 0;
+        int m = Amt(p.Creature, "LegRingMajokaPower");
+        return m > 0 ? Math.Max(1, Math.Floor(g * m / 100.0)) : g;
+    }
+
+    static IEnumerable<CardModel> Piles(Player p) =>
+        p.PlayerCombatState is { } s ? s.Hand.Cards.Concat(s.DrawPile.Cards).Concat(s.DiscardPile.Cards) : Enumerable.Empty<CardModel>();
+
+    /// <summary>Damage per turn: from turn 3 on what this fight has really dealt so far. PerTurnDamage reads only printed attack damage and is about
+    /// half of what Ema deals (Guilt, evidence, Living Pages, Burn), which made fights look twice as long as they are.</summary>
+    static double Rate(Player p)
+    {
+        double est = 1.8 * Policy.PerTurnDamage(p.PlayerCombatState!);
+        if (p.Creature.CombatState is not { } cs) return est;
+        double now = cs.Enemies.Where(e => e.IsAlive).Sum(e => e.CurrentHp);
+        double start = StartHp.GetValue(cs, _ => new System.Runtime.CompilerServices.StrongBox<double>(now)).Value;
+        if (cs.RoundNumber < 3) return est;
+        double dealt = Math.Max(0, start - now);
+        return Math.Max(10, (dealt + est) / cs.RoundNumber);
+    }
+    /// <summary>Total enemy HP when this combat was first looked at (dead enemies leave the list).</summary>
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ICombatState, System.Runtime.CompilerServices.StrongBox<double>> StartHp = new();
+    static double Turns(Player p, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies) =>
+        Math.Clamp(enemies.Sum(e => e.CurrentHp + e.Block) / Rate(p), 1, 12);
+
+    /// <summary>Turns until the Magic can be cast (Majoka 100 and the Magic in hand), from the piles as a composition: about 6.5 cards seen per turn.</summary>
+    static double TurnsToCast(Player p)
+    {
+        var pcs = p.PlayerCombatState!;
+        double cycle = Math.Max(1, Piles(p).Count() / 6.5);
+        double need = 100 - Policy.MajokaOf(p) - pcs.Hand.Cards.Sum(k => MajokaGain(k, p));
+        double all = Piles(p).Sum(k => MajokaGain(k, p));
+        if (need > 0 && all <= 0) return 99;
+        bool held = pcs.Hand.Cards.Any(k => k.GetType().Name == "MagicToKillTheWitch");
+        return need <= 0 ? held ? 0 : cycle / 2 : Math.Ceiling(need / all) * cycle * 0.8 + cycle * 0.4;
+    }
+
+    // ---------- order ----------
+    /// <summary>Cards that end the turn when played now: play them after everything else in the plan.</summary>
+    public static bool EndsTurn(Policy p, CardModel c, Player player)
+    {
+        if (p["ema_end_turn"] <= 0 && p["ema_magic"] <= 0) return false;
+        string n = c.GetType().Name;
+        return n == "PsychicPhotograph" || n == "MagicToKillTheWitch" && Policy.MajokaOf(player) >= 100;
+    }
+
+    // ---------- candidates ----------
+    /// <summary>Correct one candidate's estimated damage / block / value / order. false = do not play it now.</summary>
+    public static bool Adjust(Policy p, CardModel c, Player player, ICombatState combat, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies,
+        int turn, int energy, int cost, int hits, ref double dmg, ref double block, ref double other, ref int prio, ref bool aoe)
+    {
+        string n = c.GetType().Name;
+        var me = player.Creature;
+        double w10 = p["w_damage"] / 10.0;
+
+        if (p["ema_trial"] > 0 && c.Type == CardType.Attack && IsTrialCardClass(c)) dmg = TrialDamage(c, player);
+        if (p["ema_powered"] > 0)
+        {
+            if (c.Type == CardType.Attack && dmg > 0 && !Unpowered(c) && !IsTrialCardClass(c))
+            {
+                int h = Math.Max(1, hits);
+                double flat = Amt(me, "StrengthPower") + (Amt(me, "TrueCulpritPower") > 0 ? 2 + (Interrogation(combat) ? Amt(me, "GuiltPower") : 0) : 0);
+                dmg = Math.Max(0, dmg / h + flat) * h * PoweredMult(player);
+            }
+            // Fever puts Weak on Ema herself: its var was read as Weak on an enemy
+            if (n == "Fever") other -= 2 * p["w_weak"] * Policy.Var(c, "WeakPower");
+        }
+
+        if (p["ema_burn"] > 0)
+        {
+            double ticks = Math.Clamp(Turns(player, enemies) - 1, 0, 7), burn = 0;
+            if (n == "WhatIsEmasMagic") { burn = 10; dmg = 20 * PoweredMult(player); aoe = false; }   // FireBreathingMagic: 20 damage and 10 Burn
+            else if (c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies) burn = Policy.Var(c, "BurnPower");
+            if (burn > 0 && enemies.Count > 0)
+            {
+                int k = c.TargetType == TargetType.AllEnemies ? enemies.Count : 1;
+                double perFoe = Math.Min(burn * ticks, 0.7 * enemies.Max(e => e.CurrentHp));
+                other += k * w10 * perFoe - (n == "WhatIsEmasMagic" ? 0 : k * p["w_dot"] * burn);
+            }
+        }
+
+        if (p["ema_present"] > 0 && Presents(n) is var np && np > 0)
+        {
+            // InformationNetwork: 6 damage per stack each time evidence is presented
+            double net = 6.0 * Amt(me, "InformationNetworkPower");
+            other += p["ema_present"] * w10 * (PresentValue(p, player, combat).OrderByDescending(v => v).Take(np).Sum(v => Math.Max(0, v) + net));
+        }
+
+        if (p["ema_strangle"] > 0 && n == "Strangle") prio = -1;
+
+        if (p["ema_verdict"] > 0 && n == "CulpritVerdict")
+        {
+            // tied highest Guilt (0 included) gives every tied creature the buff: enemies then hit 4 harder per hit
+            if (Amt(me, "GuiltPower") <= enemies.Select(e => Amt(e, "GuiltPower")).DefaultIfEmpty(0).Max()) return false;
+            double t = Turns(player, enemies);
+            int hitsIn = enemies.Sum(e => Policy.ThreatOf(e, player) > 0 ? Policy.Growth(e).hits : 0);
+            other = 0.65 * (t - 1) - p["w_hp_taken"] * 2 * hitsIn;   // +1 energy, +2 attack / block each later turn; +2 damage taken per hit
+            dmg = block = 0; prio = 8;
+        }
+
+        if (p["ema_guiltq"] > 0 && n == "GuiltQuestion") prio = 9;
+
+        if (p["ema_magic_chase"] > 0 && MajokaGain(c, player) is var mg && mg > 0 && Policy.MajokaOf(player) is var mk && mk < 100
+            && Amt(me, "SpecialMagicPower") <= 0 && Piles(player).Any(k => k.GetType().Name == "MagicToKillTheWitch"))
+            other += p["ema_magic_chase"] * Math.Min(mg, 100 - mk) / 100.0 * Math.Clamp((Turns(player, enemies) - 1) / 3.0, 0, 1);
+
+        if (p["ema_magic"] > 0 && n == "MagicToKillTheWitch")
+        {
+            double weakNow = 0.25 * enemies.Where(e => Amt(e, "WeakPower") <= 0).Sum(e => Policy.ThreatOf(e, player));
+            if (Policy.MajokaOf(player) >= 100 && Amt(me, "SpecialMagicPower") <= 0)
+            {
+                if (MagicValue(p, player, enemies) is not { } v) return false;
+                dmg = 0; block = weakNow; other = v; prio = 9;
+            }
+            else
+            {
+                // below 100 it is a one-energy Weak that leaves the fight: keep it while Majoka can still get there
+                if (TurnsToCast(player) + 1.5 < Turns(player, enemies)) return false;
+                dmg = 0; block = weakNow; other = 0;
+            }
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// The race the Magic starts at Majoka 100. Each turn adds 2 Die cards (0 cost, damage + Doom on every enemy) and one block card.
+    /// At 13 YouDidWell stacks every card of the combat becomes Die+ and is played automatically: no other block for the rest of the fight.
+    /// Doom kills at the end of the enemy turn (after its attack). Compared with going on normally. null = do not cast.
+    /// </summary>
+    static double? MagicValue(Policy p, Player player, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies)
+    {
+        const int N = 13;
+        var me = player.Creature; var pcs = player.PlayerCombatState!;
+        int level = Praise(player);
+        bool all = level >= 13;
+        double str = Amt(me, "StrengthPower"), mult = PoweredMult(player);
+        double atk = Math.Max(0, (level >= 10 ? 5 : 3) + str) * mult, doom = level >= 10 ? 13 : 10;
+        var fut = enemies.Select(e => Policy.FutureAttacks(e, player, N)).ToArray();
+        var weakF = enemies.Select(e => Amt(e, "WeakPower") > 0 ? 1.0 : 0.75).ToArray();
+        var deck = Piles(player).Where(k => k.Type is not (CardType.Status or CardType.Curse)).ToList();
+        double avgCost = deck.Count == 0 ? 1 : Math.Max(0.5, deck.Average(k => k.EnergyCost.CostsX ? 2 : Math.Max(0, k.EnergyCost.GetResolved())));
+        double played = Math.Min(6, pcs.MaxEnergy / avgCost);
+        double perBlock = deck.Count == 0 ? 0 : played * deck.Sum(k => Policy.Var(k, "Block")) / deck.Count;
+        double perDmg = Rate(player);
+        int bound = Math.Max(Amt(me, "ChainsOfBindingPower"), enemies.Any(x => x.Monster?.GetType().Name == "Queen") ? 3 : 0);
+
+        (double loss, int turns) Race(bool cast)
+        {
+            var hp = enemies.Select(e => (double)e.CurrentHp).ToArray();
+            var dm = enemies.Select(e => (double)Amt(e, "DoomPower")).ToArray();
+            var burn = enemies.Select(e => (double)Amt(e, "BurnPower")).ToArray();
+            int avail = pcs.Hand.Cards.Count + pcs.DrawPile.Cards.Count + pcs.DiscardPile.Cards.Count - 1;
+            double loss = 0;
+            for (int t = 1; t < N; t++)
+            {
+                double single = 0, blk = 0;
+                if (cast)
+                {
+                    int cards = 2;
+                    if (all) { int d = Math.Min(avail, 6); avail -= d; cards += Math.Max(1, d - Math.Max(0, bound - 1)); blk = 8; }
+                    else { single = perDmg * 0.8; blk = perBlock * 0.8 + 5; }
+                    for (int i = 0; i < hp.Length; i++) if (hp[i] > 0) { hp[i] -= cards * atk; dm[i] += cards * doom; }
+                }
+                else { single = perDmg; blk = perBlock; }
+                foreach (int i in Enumerable.Range(0, hp.Length).Where(i => hp[i] > 0).OrderBy(i => hp[i]))
+                {
+                    double use = Math.Min(single, hp[i]); hp[i] -= use; single -= use;
+                }
+                for (int i = 0; i < hp.Length; i++) hp[i] -= burn[i];
+                double inc = 0;
+                for (int i = 0; i < hp.Length; i++)
+                    if (hp[i] > 0) inc += fut[i][t] * (cast && t < 5 ? weakF[i] : 1);
+                loss += Math.Max(0, inc - blk);
+                for (int i = 0; i < hp.Length; i++) if (hp[i] <= dm[i]) hp[i] = 0;
+                if (hp.All(h => h <= 0)) return (loss, t);
+            }
+            return (loss, N);
+        }
+        var (lm, tm) = Race(true);
+        var (ln, tn) = Race(false);
+        double cur = me.CurrentHp;
+        bool deadM = lm * p["ema_magic_margin"] >= cur, deadN = ln >= cur;
+        double v = p["w_hp_taken"] * (Math.Min(ln, cur) - Math.Min(lm, cur)) + 0.3 * (tn - tm);
+        if (deadM && !deadN) v = -1;
+        else if (!deadM && deadN) v += 15;
+        if (Policy.Trace) Console.WriteLine($"      [ema-magic] stacks {level} hp {cur} cast: loss {lm:F0} in {tm} turns | normal: loss {ln:F0} in {tn} -> {v:F1}");
+        return v > 0 ? v * p["ema_magic"] : null;
+    }
+
+    /// <summary>Damage of a Trial attack without Guilt (Guilt is added per set: it halves after each attack).</summary>
+    static double TrialDamage(CardModel c, Player player)
+    {
+        double b = Base(c, "Damage"); int h = 1;
+        bool ready = Ready(c);
+        var me = player.Creature;
+        switch (c.GetType().Name)
+        {
+            case "Rebuttal": if (ready) b += EvidenceCount(player) * Base(c, "DamagePerCard"); break;
+            case "Sophistry": if (ready && Amt(me, "SusPower") > 0) h = 2; break;
+            case "ExhaustiveMethod": if (ready) b += Progress(c) * Base(c, "DamagePerProgress"); break;
+            case "Counterargument": if (ready) b += Amt(me, "ArgumentPower") * Base(c, "BonusDamage"); break;
+            case "AccUhEartsIndictment" or "AccUhEartsRevelation": h = TrialHits(c, player); break;
+            case "WitchHammer":
+            {
+                int extra = TrialHits(c, player) - 1;
+                if (extra > 0) return Powered(c, b, player) + extra * Powered(c, Base(c, "ExtraDamage"), player);
+                break;
+            }
+        }
+        return h * Powered(c, b, player);
+    }
+
+    static double Powered(CardModel c, double b, Player player) => Unpowered(c) ? b
+        : Math.Max(0, b + Amt(player.Creature, "StrengthPower")) * PoweredMult(player);
+
+    static int TrialHits(CardModel c, Player player)
+    {
+        if (!Ready(c)) return 1;
+        switch (c.GetType().Name)
+        {
+            case "Sophistry": return Amt(player.Creature, "SusPower") > 0 ? 2 : 1;
+            case "AccUhEartsIndictment" or "AccUhEartsRevelation":
+                return (int)Math.Min(Math.Max(1, Base(c, "MaxHits")), 1 + EvidenceCount(player));
+            case "WitchHammer":
+                return 1 + (player.Creature.CombatState?.Enemies.Where(e => e.IsAlive)
+                    .Select(e => new[] { "BurnPower", "MajokaPower", "VulnerablePower", "WeakPower", "BleedPower" }.Count(k => Amt(e, k) > 0)).DefaultIfEmpty(0).Max() ?? 0);
+        }
+        return 1;
+    }
+
+    // ---------- whole plan ----------
+    /// <summary>Damage that depends on the set: Guilt per hit of each Trial attack (halved after each), Vigor on one powered attack, Strangle ticks.</summary>
+    public static double SetDamage(Policy p, List<CardModel> set, Player player, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies)
+    {
+        double d = 0;
+        var me = player.Creature;
+        if (p["ema_trial"] > 0 && Amt(me, "GuiltPower") is var g && g > 0 && me.CombatState is { } combat)
+        {
+            var hits = set.Where(k => k.Type == CardType.Attack && IsTrial(k)).Select(k => TrialHits(k, player)).OrderByDescending(h => h).ToList();
+            if (hits.Count > 0 && Interrogation(combat))
+            {
+                int perStack = RelicInt(player, "LegRing", "RelicLevel") >= 5 ? 2 : 1;
+                foreach (int h in hits) { d += (double)h * g * perStack; g /= 2; if (g <= 0) break; }
+            }
+        }
+        if (p["ema_powered"] > 0 && Amt(me, "VigorPower") is var vig && vig > 0)
+        {
+            int h = set.Where(k => k.Type == CardType.Attack && !Unpowered(k)).Select(k => Math.Max(1, Policy.Hits(k))).DefaultIfEmpty(0).Max();
+            d += vig * h * PoweredMult(player);
+        }
+        if (p["ema_strangle"] > 0)
+        {
+            int left = set.Count;
+            d += left * enemies.Select(e => Amt(e, "StranglePower")).DefaultIfEmpty(0).Max();
+            foreach (var s in set.Where(k => k.GetType().Name == "Strangle")) { d += Policy.Var(s, "StranglePower") * left; left--; }
+        }
+        return d;
+    }
+
+    static bool MagicPending(Player p) =>
+        Amt(p.Creature, "SpecialMagicPower") <= 0 && Piles(p).Any(k => k.GetType().Name == "MagicToKillTheWitch");
+
+    /// <summary>Do not exhaust / discard the Magic or its Majoka cards while the Magic can still be cast this fight.</summary>
+    public static bool Keep(Policy p, CardModel c, Player player) =>
+        p["ema_magic"] > 0 && On(p, player) && player.PlayerCombatState != null && MagicPending(player)
+        && (c.GetType().Name == "MagicToKillTheWitch" || Policy.MajokaOf(player) < 100 && MajokaGain(c, player) > 0);
+
+    /// <summary>Best card to take back into the hand for the Magic; null = no Magic reason to choose.</summary>
+    public static CardModel? Fetch(Policy p, List<CardModel> list, Player player)
+    {
+        if (p["ema_magic"] <= 0 || !On(p, player) || player.PlayerCombatState == null || !MagicPending(player)) return null;
+        if (Policy.MajokaOf(player) >= 100) return list.FirstOrDefault(k => k.GetType().Name == "MagicToKillTheWitch");
+        return list.Where(k => MajokaGain(k, player) > 0).OrderByDescending(k => MajokaGain(k, player)).FirstOrDefault();
+    }
+
+    /// <summary>YouDidWell 11+: 3 turns in a row (2 at 13 stacks) without HP loss give +1 energy and 5 block each turn for the fight.</summary>
+    public static double GoodTurn(Policy p, Player player) =>
+        p["ema_good"] > 0 && Praise(player) >= 11 && Amt(player.Creature, "GoodChildEmaPower") <= 0 ? p["ema_good"] : 0;
+
+    /// <summary>
+    /// Majoka 100 is what turns the Magic (in every deck from 5 YouDidWell stacks on) into the end of the fight. The starting Trauma alone needs
+    /// 2-3 draws of one card; PsychicPhotograph reaches it alone, Fever+ with one Trauma+.
+    /// </summary>
+    public static double PickBonus(CardModel c, Player player)
+    {
+        if (player.Character?.GetType().Name != "SakurabaEma" || c.GetType().Name is not ("Fever" or "PsychicPhotograph")) return 0;
+        int have = player.Deck.Cards.Count(k => k.GetType().Name is "Fever" or "PsychicPhotograph");
+        return have == 0 ? 1 : have == 1 ? 0.5 : 0;
+    }
+
+    // ---------- evidence ----------
+    public static bool IsEncyclopedia(CardModel c)
+    {
+        for (var t = c.GetType().BaseType; t != null; t = t.BaseType) if (t.Name == "EncyclopediaCard") return true;
+        return false;
+    }
+
+    static int Presents(string n) => n switch
+    {
+        "PresentEvidence" or "Rebuttal" or "EvidenceStrike" or "Counterargument" or "AccUhEartsIndictment" or "AccUhEartsRevelation" or "WitchHammer" or "SentKy" => 1,
+        "EnoughRedTape" => 3,
+        _ => 0,
+    };
+
+    /// <summary>Values of the evidence that can still be presented this turn (one entry per remaining use).</summary>
+    static List<double> PresentValue(Policy p, Player player, ICombatState combat)
+    {
+        var res = new List<double>();
+        if (Call("WitchEncyclopediaState", "Get", player) is not { } st
+            || st.GetType().GetProperty("Pile")?.GetValue(st) is not CardPile pile) return res;
+        foreach (var c in pile.Cards)
+        {
+            int uses = Call("WitchEncyclopediaState", "RemainingUses", c) is int u ? u : 1;
+            double v = uses > 0 ? EvidenceValue(p, c, player, combat) : 0;
+            for (int i = 0; i < uses; i++) res.Add(v);
+        }
+        return res;
+    }
+
+    /// <summary>Value of presenting this evidence now, in points of damage (block that is needed counts 1.5, an unblocked HP 2.5).</summary>
+    public static double EvidenceValue(Policy p, CardModel c, Player player, ICombatState combat)
+    {
+        var me = player.Creature; var pcs = player.PlayerCombatState!;
+        var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
+        if (enemies.Count == 0) return 0;
+        double turns = Math.Min(8, Turns(player, enemies)), later = turns - 1;
+        double unmet = Math.Max(0, Policy.IncomingDamage(player, combat) - me.Block);
+        var hand = pcs.Hand.Cards.Where(k => k.Type is not (CardType.Status or CardType.Curse) && k.CanPlay(out _, out _)).ToList();
+        double handCost = hand.Sum(k => k.EnergyCost.CostsX ? pcs.Energy : Math.Max(0, k.EnergyCost.GetResolved()));
+        double spare = pcs.Energy - handCost;
+        double draw = spare >= 1 ? 6 : pcs.Energy >= 1 ? 3 : 1.5;                      // a drawn card needs energy to matter
+        double mult = PoweredMult(player), str = Amt(me, "StrengthPower");
+        var powered = hand.Where(k => k.Type == CardType.Attack && !Unpowered(k) && !k.EnergyCost.CostsX && k.EnergyCost.GetResolved() <= pcs.Energy).ToList();
+        int hitsNow = powered.Sum(k => Math.Max(1, Policy.Hits(k))), bestHits = powered.Select(k => Math.Max(1, Policy.Hits(k))).DefaultIfEmpty(0).Max();
+        int trialNow = hand.Count(k => k.Type == CardType.Attack && IsTrial(k));
+        var deck = Piles(player).Where(k => k.Type is not (CardType.Status or CardType.Curse)).ToList();
+        double n = Math.Max(1, deck.Count);
+        double poweredPerTurn = 6 * deck.Where(k => k.Type == CardType.Attack && !Unpowered(k)).Sum(k => Math.Max(1, Policy.Hits(k))) / n;
+        double blockPerTurn = 6 * deck.Count(k => Policy.Var(k, "Block") > 0 && !IsTrialCardClass(k)) / n;
+        double guiltPer = Interrogation(combat) ? RelicInt(player, "LegRing", "RelicLevel") >= 5 ? 2 : 1 : 0;
+        double V(string k) => Base(c, k);
+        double Dmg(double b, int h = 1) => h * Math.Max(0, b + str + (bestHits == 0 || h > 1 ? Amt(me, "VigorPower") : 0)) * mult;
+        double Blk(double b) => 1.5 * Math.Min(b + Amt(me, "DexterityPower"), unmet) + 0.1 * Math.Max(0, b - unmet);
+        double Guilt(double g) => trialNow > 0 ? g * guiltPer * 1.5 : 0.7 * g * guiltPer;
+        double bigThreat = enemies.Select(e => (double)Policy.ThreatOf(e, player)).DefaultIfEmpty(0).Max();
+        double Ticks(double burn) => burn * later;
+        switch (c.GetType().Name)
+        {
+            case "HirosPen": return draw * V("Cards") + V("VigorPower") * mult * (bestHits > 0 ? bestHits : 0.8);
+            case "ScorchedMarks": return Ticks(V("BurnPower"));
+            case "RedPaintedAlisaDoll": return Ticks(V("BurnPower")) * enemies.Count;
+            case "BrokenPunishmentRoomPadlock": return V("StrengthPower") * mult * (hitsNow + poweredPerTurn * later * 0.7);
+            case "DismantledBroom": return V("DexterityPower") * 1.2 * blockPerTurn * later;
+            case "LargerDoor": return Blk(V("PlatingPower")) + 1.2 * Math.Min(later, V("PlatingPower") - 1) * Math.Max(0, V("PlatingPower") - 1);
+            case "FruitBasketEvidence": return me.CurrentHp < me.MaxHp ? 2.2 * V("RegenPower") * (V("RegenPower") + 1) / 2 : 0.2;
+            case "BrokenCrossbowEvidence": return Dmg(V("Damage")) + V("FleetingStrengthPower") * hitsNow * mult;
+            case "NoahsButterflyDrawing": return Blk(V("Block")) + (unmet > V("Block") ? V("FleetingDexterityPower") * hand.Count(k => Policy.Var(k, "Block") > 0) : 0);
+            case "BloodstainedHairRibbon": return Dmg(V("Damage"));
+            case "CocoStreamArchive": return Dmg(V("Damage")) * enemies.Count;
+            case "StoreroomBulletMarks": return Dmg(V("Damage")) + Blk(V("Block"));
+            case "BrokenElectricChair": return Dmg(V("Damage"), 5);
+            case "TortureShowInvitation": return Blk(V("Block")) - (Amt(me, "SusPower") >= 10 ? 10 : 0);
+            case "ChippedKnife": return Piles(player).Any(k => k.GetType().Name == "ValentineGift") || Amt(me, "SakurabaEmeowPower") > 0 ? V("BleedPower") : 0.2 * V("BleedPower");
+            case "PunishmentRoomKey": return Guilt(V("GuiltPower"));
+            case "WardenStatue": return Amt(enemies.OrderByDescending(e => Policy.ThreatOf(e, player)).First(), "WeakPower") > 0 ? 1 : 1.5 * 0.25 * Math.Min(bigThreat, unmet) / enemies.Count + 1;
+            case "RedPaintOnStoneFloor": return enemies.All(e => Amt(e, "VulnerablePower") > 0) ? 1 : 0.5 * powered.Sum(k => Policy.AttackDamage(k) * Math.Max(1, Policy.Hits(k))) * mult / enemies.Count;
+            case "WitchIslandPrisonBlueprint": return (c.IsUpgraded ? 6 : 4) * hitsNow * mult;
+            case "GuardRecording": return pcs.Hand.Cards.Any(k => k.Type is CardType.Status or CardType.Curse) ? 4 : pcs.Hand.Cards.Count == 0 ? 0 : -2;
+            case "ShatteredGlass": return draw + 1.5;
+            case "MeltedBottleCap" or "WhiteSprayCanEvidence": return draw * V("Cards");
+            case "ApprenticeWitchFiles": return draw * V("Cards") * 0.9 + 1;
+            case "Note169231": return draw * V("Cards") * 0.9 + 1;
+            case "VentEvidence":
+            {
+                // back to hand: the Magic at Majoka 100, or another Majoka card on the way there
+                bool chase = p["ema_magic"] > 0 && MagicPending(player) && pcs.DiscardPile.Cards.Any(k => Policy.MajokaOf(player) >= 100
+                    ? k.GetType().Name == "MagicToKillTheWitch" && pcs.Energy >= k.EnergyCost.GetResolved() : MajokaGain(k, player) > 0);
+                return pcs.DiscardPile.Cards.Count == 0 ? 0 : chase ? 15 : draw * 1.6;
+            }
+            case "ControlPanelEvidence": return 3;
+            case "BloodstainedSafe": return 0.3;
+        }
+        // testimonies: draw 1 and Guilt 1
+        return draw * V("Cards") + Guilt(V("GuiltPower"));
     }
 }

@@ -835,7 +835,17 @@ static partial class RunSim
         var tl = BossTrace ? new List<string>() : null;   // Boss 戰全部保留；其他戰鬥只在死亡時保留
         if (tl != null) log.TurnLog = tl;
         var party = Party ?? new List<Player> { player };
-        bool Wiped() => party.All(q => q.Creature.IsDead);
+        // A prevented death (Hiro DeathLoop) leaves HP at 0 for a moment before the heal: polled then, the fight was cut off and,
+        // healed a moment later, scored as a win with the enemies still alive. A real wipe is one the engine acknowledged
+        // (LoseCombat -> pending loss, or combat over); fall back to "dead for 2 s" in case it never does.
+        var deadFor = new System.Diagnostics.Stopwatch();
+        bool Wiped()
+        {
+            if (!party.All(q => q.Creature.IsDead)) { deadFor.Reset(); return false; }
+            if (!CombatManager.Instance.IsInProgress || CombatManager.Instance.IsAboutToLose) return true;
+            if (!deadFor.IsRunning) deadFor.Start();
+            return deadFor.ElapsedMilliseconds > 2000;
+        }
         // --dmg-audit: predicted unblocked damage at the end of each player turn vs HP actually lost by the next turn start
         string? dmgRow = null; int dmgHp = 0;
         void DmgFlush(int hpNow)
@@ -847,7 +857,7 @@ static partial class RunSim
         while (turns < 60)
         {
             await WaitUntil(() => !CombatManager.Instance.IsInProgress && turns > 0 || Wiped()
-                                  || party.Where(q => !q.Creature.IsDead).All(q => q.PlayerCombatState?.Phase == PlayerTurnPhase.Play && q.PlayerCombatState.TurnNumber > turns)
+                                  || party.Any(q => !q.Creature.IsDead) && party.Where(q => !q.Creature.IsDead).All(q => q.PlayerCombatState?.Phase == PlayerTurnPhase.Play && q.PlayerCombatState.TurnNumber > turns)
                                   || Party != null && party.Any(q => q.PlayerCombatState?.TurnNumber > turns + 30));
             // multiplayer runaway: the engine keeps cycling turns without a play phase (seen after a teammate dies) -> stalemate
             if (Party != null && CombatManager.Instance.IsInProgress && party.Any(q => q.PlayerCombatState?.TurnNumber > turns + 30)) { turns = 60; break; }

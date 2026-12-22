@@ -22,7 +22,17 @@
   "target_illusion": 0
  },
  "HasumiLeia": {
-  "target_illusion": 0
+  "target_illusion": 0,
+  "leia_forge": 1,
+  "leia_gaze": 1,
+  "leia_panic": 1,
+  "leia_true_blk": 1,
+  "leia_mastery": 1,
+  "leia_gate": 1,
+  "leia_ufo": 1,
+  "leia_idle": 1,
+  "leia_counter": 1,
+  "leia_hits": 1
  },
  "TonoHanna": {
   "hand_hazard": 1.0,
@@ -31,7 +41,18 @@
  },
  "SaekiMiria": {
   "w_self_debuff": 0.3,
-  "pp_elite_death_pen": 0
+  "pp_elite_death_pen": 0,
+  "miria_shard": 12,
+  "miria_true_dmg": 1,
+  "miria_true_blk": 1,
+  "miria_pick": 10,
+  "miria_panic": 1,
+  "miria_doom": 1,
+  "miria_slam": 1,
+  "miria_law": 1,
+  "miria_luck": 1,
+  "miria_bomb": 1,
+  "miria_share": 1
  },
  "Defect": {
   "hand_hazard": 1.0,
@@ -62,7 +83,18 @@
  },
  "HoshoMago": {
   "enc_sand_race": 10,
-  "doom_rule": 1
+  "doom_rule": 1,
+  "mago_preview": 1,
+  "mago_doom_end": 1,
+  "mago_hiero": 1,
+  "mago_devil": 1,
+  "mago_judge": 1,
+  "mago_hermit": 1,
+  "mago_empress": 1,
+  "mago_star": 1,
+  "mago_dream_first": 1,
+  "mago_dream_plan": 1,
+  "mago_setbuff": 1
  },
  "ShitoAlisa": {
   "common_late": 0.7,
@@ -70,6 +102,15 @@
  },
  "SakurabaEma": {
   "common_late": 0.7,
-  "common_late_n": 4
+  "common_late_n": 4,
+  "ema_evidence": 1,
+  "ema_trial": 1,
+  "ema_strangle": 1,
+  "ema_guiltq": 1
+ },
+ "NikaidoHiro": {
+  "hiro_dog": 1,
+  "hiro_dmg": 1,
+  "hiro_blk": 1
  }
 }
