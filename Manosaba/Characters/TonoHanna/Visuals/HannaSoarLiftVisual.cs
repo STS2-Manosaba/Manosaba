@@ -35,7 +35,8 @@ internal static class HannaSoarLiftVisual
         }
     }
 
-    public static async Task RegisterLiftAsync(Creature owner, Creature? applier, PowerModel source, float liftPixels)
+    /// <param name="wait">False for powers given to several creatures in a row, so they all rise together.</param>
+    public static async Task RegisterLiftAsync(Creature owner, Creature? applier, PowerModel source, float liftPixels, bool wait = true)
     {
         if (applier == null || applier.Side != owner.Side)
             return;
@@ -63,7 +64,8 @@ internal static class HannaSoarLiftVisual
         }
 
         // Do not await the tween itself: a newer lift may kill it, and then it never emits Finished.
-        await Cmd.Wait(DurationSeconds);
+        if (wait)
+            await Cmd.Wait(DurationSeconds);
     }
 
     private static void OnPowerRemoved(PowerModel power)

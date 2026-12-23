@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using Manosaba.Characters.TonoHanna.Visuals;
 using Manosaba.Extensions;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -35,6 +36,13 @@ public sealed class SkyIslandPower : PathCustomPowerModel
         }
 
         return DynamicVars["DamageDecrease"].BaseValue / 100m;
+    }
+
+    /// <summary>Lifts everyone who gets the power (landing is handled by <see cref="HannaSoarLiftVisual"/> once the last stack is gone).</summary>
+    public override Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        _ = cardSource;
+        return HannaSoarLiftVisual.RegisterLiftAsync(Owner, applier, this, HannaSoarLiftVisual.FullLiftPixels, wait: false);
     }
 
     public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> creatures, ICombatState combatState)
