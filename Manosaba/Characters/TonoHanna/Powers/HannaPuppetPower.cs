@@ -45,11 +45,6 @@ public sealed class HannaPuppetPower : PathCustomPowerModel
         await HannaSoarLiftVisual.RegisterLiftAsync(Owner, applier, this, HannaSoarLiftVisual.FullLiftPixels);
     }
 
-    public override async Task AfterRemoved(Creature oldOwner)
-    {
-        await HannaSoarLiftVisual.RemoveLiftAsync(oldOwner, this);
-    }
-
     public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> creatures, ICombatState combatState)
     {
         if (side == Owner.Side)

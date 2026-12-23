@@ -50,11 +50,6 @@ public sealed class FloatingPower : PathCustomPowerModel
         await HannaSoarLiftVisual.RegisterLiftAsync(Owner, applier, this, HannaSoarLiftVisual.HalfLiftPixels);
     }
 
-    public override async Task AfterRemoved(Creature oldOwner)
-    {
-        await HannaSoarLiftVisual.RemoveLiftAsync(oldOwner, this);
-    }
-
     public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> creatures, ICombatState combatState)
     {
         _ = combatState;
