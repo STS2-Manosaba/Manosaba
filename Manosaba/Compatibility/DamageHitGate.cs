@@ -15,9 +15,11 @@ namespace Manosaba.Compatibility;
 /// Side effects (consuming stacks, summoning) must happen only in the applying pass, or they happen twice.
 /// </para>
 /// <para>
-/// The gate opens for the target in a prefix of <c>Hook.BeforeDamageReceived</c> and closes after the
+/// The gate opens for the target once <c>Hook.BeforeDamageReceived</c> has fully finished and closes after the
 /// AfterOsty phase of a non-preview <c>Hook.ModifyHpLost</c>, which every pass reaches. Beta's VFX pass
 /// therefore always sees a closed gate, and main behaves exactly as before.
+/// It must not open earlier: Thorns deals its own damage inside <c>BeforeDamageReceived</c>, and that nested hit
+/// would close the gate before the original hit is applied.
 /// </para>
 /// </summary>
 internal static class DamageHitGate
@@ -53,12 +55,24 @@ internal static class Patch_DamageHitGate
         Enum.TryParse(typeof(HpLossHookPhase), "AfterOsty", out object? phase) ? (HpLossHookPhase)phase! : default;
 
     [HarmonyPatch]
-    private static class OpenOnBeforeDamageReceived
+    private static class OpenAfterBeforeDamageReceived
     {
         private static MethodBase TargetMethod() => AccessTools.Method(typeof(Hook), "BeforeDamageReceived");
 
         // Same name on main and beta.
-        private static void Prefix(Creature target) => DamageHitGate.Open(target);
+        private static void Postfix(Creature target, ref Task __result)
+        {
+            if (__result.IsCompletedSuccessfully)
+                DamageHitGate.Open(target);
+            else
+                __result = OpenWhenFinished(__result, target);
+        }
+
+        private static async Task OpenWhenFinished(Task hook, Creature target)
+        {
+            await hook;
+            DamageHitGate.Open(target);
+        }
     }
 
     [HarmonyPatch]
