@@ -40,6 +40,9 @@ static class EncounterRules
             int sand = combat.Enemies.SelectMany(e => e.Powers).Where(x => x.GetType().Name == "SandpitPower" && (x.Target == null || x.Target == player.Creature)).Select(x => x.Amount).DefaultIfEmpty(99).Min();
             v += sand <= 2 ? 100 : sand <= 3 ? p["enc_sand3"] : sand <= 4 ? p["enc_sand4"] : 0.5;
             // 競速：依目前輸出估計打死 Boss 還要幾回合；比剩下的流沙多就先墊流沙（逃脫牌是隨機抽到且越打越貴）
+            if (p["b2_sand"] > 0 && sand is > 2 and < 99 && player.PlayerCombatState is { } pcsS
+                && combat.Enemies.Where(e => e.IsAlive).Sum(e => e.CurrentHp + e.Block) / Policy.PerTurnDamage(pcsS) > sand - 1)
+                v += p["b2_sand"] * p["plan_lethal_penalty"] * NoEscape(pcsS, 5 * (sand - 1));
             if (p["enc_sand_race"] > 0 && sand is > 2 and < 99
                 && combat.Enemies.FirstOrDefault(e => e.IsAlive && e.Powers.Any(x => x.GetType().Name == "SandpitPower")) is { } boss)
             {
@@ -59,7 +62,7 @@ static class EncounterRules
         {
             // multiplayer: the boss attacks every player, so the extra Strength hurts each living player
             int alive = p["mp_enrage"] > 0 ? Math.Max(1, combat.PlayerCreatures.Count(pc => pc.IsAlive)) : 1;
-            v -= p["enc_enrage_mult"] * hpW * enrage * EnemyHits(combat) * 3 * alive;
+            v -= p["b2_enrage"] > 0 ? EnragePen(player, combat, p) : p["enc_enrage_mult"] * hpW * enrage * EnemyHits(combat) * 3 * alive;
         }
         // Living Fog（Smoggy）：打技能會讓所有未受影響的技能變成不能打
         if (skill && Enemy(combat, "SmoggyPower") > 0)
@@ -139,6 +142,96 @@ static class EncounterRules
             v -= p["mp_slip"] * dmgW * Math.Max(0, per - 1) * eaten / 10.0;
         }
         return v;
+    }
+
+    /// <summary>Chance that none of the next n cards drawn is a FranticEscape (draw pile as a composition, then hand + discard reshuffled).</summary>
+    static double NoEscape(PlayerCombatState pcs, int n)
+    {
+        static double Miss(int size, int hits, int draws)
+        {
+            double q = 1;
+            for (int i = 0; i < Math.Min(draws, size); i++) q *= Math.Max(0, size - hits - i) / (double)(size - i);
+            return q;
+        }
+        static int Esc(IEnumerable<CardModel> cs) => cs.Count(k => k.GetType().Name == "FranticEscape");
+        int d = pcs.DrawPile.Cards.Count;
+        double q = Miss(d, Esc(pcs.DrawPile.Cards), n);
+        var rest = pcs.Hand.Cards.Concat(pcs.DiscardPile.Cards).ToList();
+        return n > d ? q * Miss(rest.Count, Esc(rest), n - d) : q;
+    }
+
+    static bool Has(Creature e, string power) => e.Powers.Any(x => x.GetType().Name == power);
+
+    /// <summary>b2_enrage: cost of one skill vs Enrage. The Strength goes when the form dies, so only the attacks left in this form count.</summary>
+    public static double EnragePen(Player player, ICombatState combat, Policy p)
+    {
+        if (!Enabled || Enemy(combat, "EnragePower") is not (> 0 and var n) || player.PlayerCombatState is not { } pcs) return 0;
+        double t = combat.Enemies.Where(e => e.IsAlive).Sum(e => e.CurrentHp + e.Block) / Policy.PerTurnDamage(pcs);   // this form only
+        return p["enc_enrage_mult"] * p["w_hp_taken"] * n * EnemyHits(combat) * Math.Clamp(Math.Ceiling(t) - 1, 1, 3);
+    }
+
+    /// <summary>b2_forms: HP still to deal beyond what is on the board. Test Subject 111 -> 212 -> 313 HP, form 3 Intangible every other turn (counts about double).</summary>
+    public static double FormsHp(ICombatState? combat)
+    {
+        if (combat?.Enemies.FirstOrDefault(e => e.Monster is MegaCrit.Sts2.Core.Models.Monsters.TestSubject) is not { } e) return 0;
+        var ts = (MegaCrit.Sts2.Core.Models.Monsters.TestSubject)e.Monster!;
+        double last = 1.9 * ts.ThirdFormHp;
+        if (!Has(e, "AdaptablePower")) return e.IsAlive ? 0.9 * e.CurrentHp : 0;   // form 3
+        return e.MaxHp < ts.SecondFormHp ? ts.SecondFormHp + last : last;
+    }
+
+    /// <summary>b2_growth: Strength (or extra claws, in Strength per hit) a boss gains per turn from its own move cycle.</summary>
+    public static double BossGrowth(Creature e, int hits, int level)
+    {
+        switch (e.Monster?.GetType().Name)
+        {
+            case "TestSubject" when Has(e, "PainfulStabsPower"): return (11.0 + StrOf(e)) / Math.Max(1, hits);
+            case "TorchHeadAmalgam": return 1;
+            case "Aeonglass" when level >= 2: return 1.7;
+            case "TestSubject" when level >= 2 && Has(e, "NemesisPower"): return 1;
+            case "TheInsatiable" when level >= 2: return 1;
+            case "KnowledgeDemon" when level >= 2: return 0.75;
+            case "Crusher" or "Rocket" when level >= 2: return 0.6;
+        }
+        return 0;
+    }
+
+    static int StrOf(Creature e) => e.Powers.Where(x => x.GetType().Name == "StrengthPower").Select(x => x.Amount).DefaultIfEmpty(0).Max();
+
+    /// <summary>Test Subject form 2 claws once more every turn: its next move has one hit more than the state machine shows now.</summary>
+    public static double NextExtra(Creature e, Player player) =>
+        e.Monster?.GetType().Name == "TestSubject" && Has(e, "PainfulStabsPower") ? Math.Max(0, 11 + StrOf(e)) : 0;
+
+    static readonly HashSet<string> EnemyDebuffPotions = new()
+    {
+        "BeetleJuice", "GreaterBeetleJuice", "PoisonPotion", "PotionOfBinding", "PotionOfDoom", "PowderedDemise", "VulnerablePotion",
+        "WeakPotion", "GreaterWeakPotion", "ShacklingPotion",
+    };
+    /// <summary>Potions worth one good turn: damage, one-turn Strength, free cards, energy, draw.</summary>
+    static readonly HashSet<string> BurstPotions = new()
+    {
+        "FirePotion", "ExplosiveAmpoule", "PotionShapedRock", "AttackPotion", "SkillPotion", "ColorlessPotion", "OrobicAcid", "CosmicConcoction",
+        "DistilledChaos", "Duplicator", "FlexPotion", "LesserFlexPotion", "GigantificationPotion", "EnergyPotion", "GreaterEnergyPotion",
+        "SpeedPotion", "CureAll", "SwiftPotion", "SneckoOil", "LiquidMemories", "BottledPotential", "GlowwaterPotion", "DropletOfPrecognition",
+    };
+
+    /// <summary>Bosses whose potions wait for a moment later than turn 1 (b2_potion).</summary>
+    public static bool PotionBoss(ICombatState combat) => combat.Enemies.Any(e => e.Monster?.GetType().Name == "TestSubject");
+
+    /// <summary>
+    /// b2_potion: the potion would be lost now. Test Subject: debuffs go when a form dies (form 1 has 111 HP), nothing to hit between forms,
+    /// form 3 is Intangible every other turn -> first turn of form 2, or the next turn it can be hurt.
+    /// </summary>
+    public static bool HoldPotion(MegaCrit.Sts2.Core.Models.PotionModel p, ICombatState combat)
+    {
+        if (!Enabled) return false;
+        string n = p.GetType().Name;
+        bool debuff = EnemyDebuffPotions.Contains(n), burst = BurstPotions.Contains(n);
+        if (!debuff && !burst) return false;
+        var ts = combat.Enemies.FirstOrDefault(e => e.Monster?.GetType().Name == "TestSubject");
+        if (ts != null)
+            return !ts.IsAlive || Has(ts, "IntangiblePower") || Has(ts, "EnragePower");
+        return false;
     }
 
     /// <summary>Boss 備戰（預設關，--boss-prep 開）：依本幕 Boss 預先偏好合適的牌。A10 驗證 −1.78±0.95。</summary>

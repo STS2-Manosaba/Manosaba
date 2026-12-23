@@ -18,6 +18,7 @@ static class RelicRules
     /// <summary>驗證用：移除卡牌維持舊排序（只看品質），--old-remove。</summary>
     public static bool OldRemove;
     public static int HiroRemove;   // policy hiro_remove
+    public static bool MiriaRemove;   // policy miria2_remove
     public static double AtkKeep;   // policy atk_keep
     public static double AttackShare(Player p)
     {
@@ -188,6 +189,7 @@ static class RelicRules
         if (c.Type == CardType.Curse) return -10;
         if (c.Type == CardType.Status) return -8;
         // 只有「沒有額外效果」的起始卡：Basic 稀有度且沒有任何關鍵字（例如 Leia 的 Strike 帶「劍技」，會被其他卡利用）
+        if (MiriaRemove && c.GetType().Name == "TraumaSaekiMiria") return -4.5 + q * 0.01;   // after the Strikes, before the Defends
         if (HiroRemove > 0)
         {
             string n = c.GetType().Name;

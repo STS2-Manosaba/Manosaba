@@ -30,6 +30,9 @@ static class SelectIntent
     /// <summary>目前附魔選牌的附魔 Id（FromDeckForEnchantment；遊戲內由附魔畫面設定），其他入口為 null。</summary>
     public static string? Enchantment;
 
+    /// <summary>Class name of the card / relic / power / potion that asks (FromHand, FromHandForDiscard, FromHandForUpgrade), else "".</summary>
+    public static string Source = "";
+
     /// <summary>
     /// 附魔適配度：依附魔效果挑對象，不只看卡牌品質。
     /// 每次打出都生效的附魔（加傷害、加格擋、完美契合…）放在常打的牌；能力牌與消耗牌每場只打一次，價值低。
@@ -72,6 +75,7 @@ static class SelectIntent
     static void Pre(MethodBase __originalMethod, object[] __args)
     {
         Method = __originalMethod.Name;
+        Source = __args.OfType<AbstractModel>().LastOrDefault()?.GetType().Name ?? "";
         Enchantment = __args.OfType<EnchantmentModel>().FirstOrDefault()?.Id.Entry;
         var prefs = __args.OfType<CardSelectorPrefs>().FirstOrDefault();
         bool hasPrefs = __args.Any(a => a is CardSelectorPrefs);
@@ -95,6 +99,11 @@ static class SelectIntent
         try { key = prefs.Prompt.LocEntryKey ?? ""; } catch { }
         try { text = prefs.Prompt.GetRawText() ?? ""; } catch { }
         string s = (key + " " + text).ToUpperInvariant();
+        // the raw text is in the player's language: prompts without a telling key are recognised by the card's own key (same result as the English text)
+        if (key.StartsWith("PURITY.") || key.StartsWith("ASHWATER.")) return Kind.Exhaust;
+        if (key.Contains("WHEEL_OF_FORTUNE.") || key.Contains("JUGGLING.")) return Kind.Discard;
+        if (key.Contains("MIRIA_PUPPET.") || key.StartsWith("GUARDS.") || key.StartsWith("CLAWS.")) return Kind.Transform;
+        if (key.Contains("SEWING.")) return Kind.Upgrade;
         if (s.Contains("TO_EXHAUST") || s.Contains("EXHAUST")) return Kind.Exhaust;
         if (s.Contains("TO_DISCARD") || s.Contains("DISCARD")) return Kind.Discard;
         // 洗回抽牌堆再抽（WHEEL_OF_FORTUNE）＝換牌：交出最差的

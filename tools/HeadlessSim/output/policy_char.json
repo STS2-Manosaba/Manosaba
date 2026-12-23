@@ -93,7 +93,13 @@
   "miria_law": 1,
   "miria_luck": 1,
   "miria_bomb": 1,
-  "miria_share": 1
+  "miria_share": 1,
+  "miria2_heal": 1,
+  "miria2_read": 1,
+  "miria2_upg": 1,
+  "miria2_ramen_pick": 0.5,
+  "miria2_remove": 1,
+  "miria2_nudge": 1
  },
  "Defect": {
   "hand_hazard": 1.0,
@@ -129,7 +135,10 @@
   "meruru_dump": 1,
   "meruru_exaid": 1,
   "meruru_elec": 1,
-  "meruru_seq": 1
+  "meruru_seq": 1,
+  "meruru2_engine": 1,
+  "meruru2_upg": 1,
+  "meruru2_pick": 1
  },
  "HoshoMago": {
   "enc_sand_race": 10,
@@ -144,7 +153,17 @@
   "mago_star": 1,
   "mago_dream_first": 1,
   "mago_dream_plan": 1,
-  "mago_setbuff": 1
+  "mago_setbuff": 1,
+  "mago2_exh": 1.2,
+  "mago2_hiero": 1,
+  "mago2_fool": 0.3,
+  "mago2_devil_own": 1,
+  "mago2_star": 1,
+  "mago2_thorns": 1,
+  "mago2_replay": 1,
+  "mago2_echo": 1,
+  "mago2_mad": 1,
+  "mago2_pick": 1
  },
  "ShitoAlisa": {
   "common_late": 0.7,
@@ -170,6 +189,18 @@
  "NikaidoHiro": {
   "hiro_dog": 1,
   "hiro_dmg": 1,
-  "hiro_blk": 1
+  "hiro_blk": 1,
+  "hiro2_vigor": 1,
+  "hiro2_weak": 1,
+  "hiro2_single": 1,
+  "hiro2_mk0": 1,
+  "hiro2_cards": 1,
+  "mahou_stall": 1,
+  "hiro2_stall_dmg": 1,
+  "mahou_stall_turns": 14,
+  "mahou_stall_hp": 25,
+  "mahou_chase": 5,
+  "stall_max_in": 20,
+  "hiro2_dl_upg": 1
  }
 }

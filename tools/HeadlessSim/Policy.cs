@@ -323,6 +323,7 @@ sealed class Policy
         ["mahou_stall"] = (0, 0, 1),         // keep a weak last enemy alive to reach Majoka 100 while the deck has no Mahou card
         ["mahou_stall_turns"] = (6, 1, 20),   //   ...only when the deck's Majoka gets there within this many turns
         ["mahou_stall_hp"] = (12, 0, 60),     //   ...give up after losing this much HP while stalling
+        ["hiro2_stall_dmg"] = (0, 0, 1),     //   ...Hiro: while stalling, attacks that surely leave the enemy alive are still played with spare energy
         ["mahou_chase"] = (0, 0, 10),        // in combat: value of Majoka toward 100 while the deck has no Mahou card (x share of 100)
         ["mahou_chase_pick"] = (0, 0, 3),     // card pick: per 20 Majoka a card gives, while the deck has no Mahou card
         ["ps_as_block"] = (0, 0, 2),         // Meruru PotionSelect counted as block in the turn plan while hits get through (needs potion_recheck)
@@ -368,6 +369,26 @@ sealed class Policy
         ["mago_combo"] = (0, 0, 3),        // Mago: pick bonus for tarot cards that switch on an "if your deck has X" bonus (pairs / triples)
         ["mago_nudge"] = (0, 0, 3),        // scale of MagoNudge (tarot pick rate vs midscan run value, 12/17)
         ["elec_rule"] = (0, 0, 1),         // Electrocution hits a random enemy each time: every enemy expects its share (characters without their own version)
+        // ----- shared cards / relics -----
+        ["common_prepare"] = (0, 0, 1),    // Prepare: its Cards = 2 is a discard, not draw -> no draw value, played after everything else
+        ["common_alibi"] = (0, 0, 1),      // Alibi REMOVES Suspicion (its SusPower var was charged as a gain)
+        ["common_suicide"] = (0, 0, 1),    // WardenCommand repeats Execution cards: Suicide's self damage counts once per repeat (lethal check and cost)
+        ["common_panic"] = (0, 0, 1),      // PanicButton: after the other block cards, costs the block of the next turn; no Block from cards under NoBlock
+        ["common_wlm"] = (0, 0, 3),        // WitchLanguageMastery: every enemy loses the damage I take -> value from the attacks to come (characters without their own rule)
+        ["common_zero"] = (0, 0, 1),       // DeathPendulum with no Skill in hand hits 0 times -> not played (the learned average came back as damage)
+        ["common_power"] = (0, 0, 3),      // WardenCommand / Prison / Wall valued by what they give over the turns left instead of a flat power value
+        ["common_fop"] = (0, 0, 2),        // FutureOfPotions heals 20% of its damage (characters other than Meruru, who has meruru_fop)
+        ["common_setbuff"] = (0, 0, 1),    // Majoka from a Skill of the set raises the attacks played after it
+        ["common_discard"] = (0, 0, 1),    // forced discards: cards the turn plan does not play go first, Retain cards and planned cards last
+        ["common_gamble"] = (0, 0, 1),     // "replace any number" (GamblingChip, GamblersBrew): replace every card the turn plan does not play
+        ["common_select"] = (0, 0, 1),     // hand card put on the draw pile: a good one not played this turn; TouchOfInsanity: the most expensive card
+        ["relic_block"] = (0, 0, 1),       // end-of-turn / per-card Block relics in the turn plan (Orichalcum, RippleBasin, CloakClasp, OrnamentalFan, DaughterOfTheWind, Permafrost)
+        ["relic_dmg"] = (0, 0, 1),         // damage relics in the turn plan (LetterOpener, Kusarigama, LostWisp, StoneCalendar, ParryingShield)
+        ["relic_hp"] = (0, 0, 1),          // TungstenRod -1 per hit, BeatingRemnant max 20 HP lost per turn
+        ["relic_next"] = (0, 0, 3),        // ArtOfWar, PaelsTears, Pocketwatch, Shuriken, Kunai, Nunchaku, GamePiece, MummifiedHand
+        ["relic_nodraw"] = (0, 0, 1),      // Fiddle / NoDrawPower: no draw during the turn -> draw effects are worth nothing
+        ["relic_vambrace"] = (0, 0, 1),    // Vambrace doubles only the first Block card of the fight: the plan doubled all of them
+        ["relic_limit"] = (0, 0, 1),       // VelvetChoker: at most 6 cards a turn; ChemicalX: X + 2
         ["true_amount"] = (0, 0, 1),       // card damage / block read through the game's own hooks (Strength, Majoka, Weak, Dexterity, Frail...), as the card face shows in game; not for characters with their own version (mago_preview, leia_true_blk, miria_true_*, hiro_dmg / hiro_blk)
         ["doom_end"] = (0, 0, 1),          // Doom kills at the end of the enemy turn, after the enemy acted
         ["mago_preview"] = (0, 0, 1),      // Mago: card damage / block read through the game's hooks (Strength, Majoka, Weak, Frail...), as the card face shows
@@ -401,6 +422,19 @@ sealed class Policy
         ["mago_str"] = (0, 0, 2),          // Mago Strength: valued by attack hits per remaining turn (replaces flat w_str + lasting-power value)
         ["mago_priest"] = (0, 0, 2),       // Mago TheHighPriestess exhausts every status in hand: value the end-of-turn damage / clog removed, do not also pay to play them
         ["mago_fool"] = (0, 0, 10),        // Mago TheFool: next turn the hand auto-plays left to right -> cost x (next attack damage / HP left)
+        ["mago2_replay"] = (0, 0, 1),      // Mago: a card with Replay (Echoes) is played 1+N times -> its damage / block / effects count that often
+        ["mago2_echo"] = (0, 0, 2),        // Mago Echoes: value = replays x average draw-pile card x chance to draw it; not with an empty draw pile
+        ["mago2_exh"] = (0, 0, 3),         // Mago TheHierophant: exhaust the hand card the turn plan does not need (plan value without it)
+        ["mago2_wheel"] = (0, 0, 1),       // Mago WheelOfFortune: shuffle nothing back (the shuffled cards dilute the draw), unless the hand would overflow
+        ["mago2_moon"] = (0, 0, 1),        // Mago TheMoon: the Doom put on by the same set raises its damage
+        ["mago2_thorns"] = (0, 0, 1),      // Mago: Thorns of the enemies hit back per attack hit (TheChariot 3-5 hits) -> counted as incoming, block cards first
+        ["mago2_star"] = (0, 0, 1),        // Mago TheStar: the reflected damage of the enemy turn counts toward killing / dooming the attacker
+        ["mago2_fool"] = (0, 0, 2),        // Mago TheFool: not when the enemies' next turn attacks for >= this share of our HP (that turn is auto-played, no blocking first)
+        ["mago2_devil_own"] = (0, 0, 3),   // Mago TheDevil: extra weight of our own HP lost to Bestow Trial (it is lost for the run)
+        ["mago2_hiero"] = (0, 0, 3),       // Mago TheHierophant: price of the exhausted card (longer fight / less block over the remaining turns); last when the turn has no attack; no re-application on top of 2+ stacks; not in boss rooms (long fights: the debuffs are worth the card)
+        ["mago2_mad"] = (0, 0, 2),         // Mago TheDevil: Awakened Madness (3 turns, unblocked damage = Madness, 100 = stun) when our damage reaches it
+        ["mago2_pick"] = (0, 0, 3),        // pick (run-level check needed): scale of Mago2Nudge (midscan run value vs pick rate, by act)
+        ["mago2_world"] = (0, 0, 3),       // pick (run-level check needed): missing tarot kinds once 14+ kinds are owned (21 kinds = TheWorld)
         ["hiro_nudge"] = (0, 0, 3),         // scale of HiroNudge (Hiro pick rate vs midscan run value, 12/17)
         ["pick_nudge"] = (0, 0, 3),         // scale of the PickNudge table (per character / card pick corrections)
         // ---- Meruru study 12/23 (act only when the player is Meruru) ----
@@ -410,6 +444,21 @@ sealed class Policy
         ["meruru_gheal"] = (0, 0, 1),         // GrandHeal: only its heal / status exhaust count; held while little HP is missing
         ["meruru_fop"] = (0, 0, 3),           // FutureOfPotions: heals 20% of the damage dealt (not in its vars)
         ["meruru_store"] = (0, 0, 1),         // PotionSelect without incoming damage: stored pair = crafted Block 12, Greater with a held Catalyst
+        ["meruru2_stall"] = (0, 0, 1),        // keep the last weak enemy alive until Majoka 100 (GrandHeal joins the deck for good)
+        ["meruru2_stall_turns"] = (30, 1, 45), //   ...only when the deck's Majoka gets there within this many turns
+        ["meruru2_stall_hp"] = (15, 0, 60),   //   ...give up after losing this much HP while stalling (GrandHeal gives 20 back at once)
+        ["meruru2_stall_k"] = (0.9, 0, 3),    //   ...enemy attack per turn at most this x what the deck and engine can block / heal per turn
+        ["meruru2_farm"] = (0, 0, 2),         // hallway, last weak enemy: keep it alive while HP is missing (2 = also until every potion slot holds a normal+ potion)
+        ["meruru2_farm_turns"] = (25, 1, 40), //   ...at most this many stall turns
+        ["meruru2_farm_miss"] = (6, 1, 40),   //   ...HP missing that still counts as a reason
+        ["meruru2_farm_check"] = (6, 2, 20),  //   ...every this many turns HP + potions must have grown, else stop
+        ["meruru2_farm_k"] = (0.6, 0, 3),     //   ...same limit for the farming (below 1: block is wasted on quiet turns)
+        ["meruru2_wait"] = (0, 0, 1),         // GrandHeal still in a pile and 12+ HP missing: keep the last weak enemy alive until it is played
+        ["meruru2_wait_turns"] = (5, 1, 20),
+        ["meruru2_engine"] = (0, 0, 3),       // pick (run-level check needed): a second PotionFactory / AutomatedPotionMix is still taken (half for a third)
+        ["meruru2_pick"] = (0, 0, 3),         // pick (run-level check needed): Immolation, WitchLanguageMastery (midscan 2+ SE in both acts)
+        ["meruru2_upg"] = (0, 0, 3),          // upgrades: MeruruInfirmary+ only adds teammates (nothing solo) -> never; engines (Innate) and GrandHeal (3 -> 2) first
+        ["meruru2_throw"] = (0, 0, 2),        // PotionThrow up: discard the lesser potions that do little (5 x Majoka damage each, and a Catalyst roll); 2 = also what the engine would overflow
         ["meruru_dump"] = (0, 0, 1),          // danger potion dump: keep this-turn Strength without attacks to use it, heals without HP missing
         ["meruru_beast"] = (0, 0, 5),         // Ceremonial Beast phase 1: extra value per damage towards the Plow threshold (Strength stripped, stun)
         ["meruru_elec"] = (0, 0, 1),          // Electrocution hits random enemies: its hits are shared between them, not dealt to each
@@ -455,12 +504,29 @@ sealed class Policy
         ["boss_dmg_mult"] = (1, 0.5, 2),      // boss fights: w_damage multiplier
         ["mp_boss_hp_mult"] = (1, 0.5, 3),   // multiplayer boss fights: multiply w_hp_taken
         ["stabs_rule"] = (0, 0, 3),           // PainfulStabs (Test Subject form 2): unblocked hits add Wounds -> penalty x hits
+        // b2_*: act 2-3 bosses, all characters
+        ["b2_idle"] = (0, 0, 1),             // no enemy alive (boss between forms): keep Exhaust attacks / blocks / enemy-target cards, PanicButton, guns (bullets)
+        ["b2_ghost"] = (0, 0, 1),            // every enemy Intangible (Test Subject form 3, every other turn): keep Exhaust attacks and guns, 1 damage per hit
+        ["b2_enrage"] = (0, 0, 1),           // Enrage: the Strength is lost when the form dies -> only its attacks still to come count, none when it dies this turn
+        ["b2_potion"] = (0, 0, 1),           // potions: Test Subject forms / Intangible turns -> hold what would be lost, use it later
+        ["b2_growth"] = (0, 0, 2),           // built-in scaling as growth: 1 = Test Subject form 2 (+1 claw a turn), Amalgam; 2 = also the other bosses
+        ["b2_crab"] = (0, 0, 1),             // Kaiser Crab: focus one claw (lower HP) instead of keeping both even
+        ["b2_forms"] = (0, 0, 2),            // Test Subject: fight length (value of powers) counts the forms still to come, also on the turn with no enemy; form 3 Intangible every other turn
+        ["b2_chain"] = (0, 0, 5),            // Queen's Chains of Binding (3 cards a turn Bound, one of them playable): draw worth +x while energy would be left over
+        ["b2_endturn"] = (0, 0, 1),          // plan: blockable damage at the end of our own turn (Disintegration, Constrict, unplayable Burn / Wither... in hand) eats Block before the enemies hit
+        ["b2_queen"] = (0, 0, 3),            // Queen: hit her before the Amalgam when that ends the fight sooner (x = share of the deck's damage per turn assumed; her death ends it, but she gains 20 Block a turn from turn 3)
+        ["b2_sand"] = (0, 0, 2),             // The Insatiable: FranticEscape at Sandpit 3+ worth x lethal penalty x the chance that no other Escape is drawn before it runs out
         ["adapt_rule"] = (0, 0, 1),          // Adaptable (Test Subject forms 1-2): killing it is not the end of the combat (+100 skipped)
         ["paper_rule"] = (0, 0, 3),          // PaperCuts (Scroll of Biting): unblocked hits cost max HP -> penalty x Amount x hits
         ["enemy_take_mul"] = (0, 0, 1),      // enemy-side damage multipliers (Vulnerable on it, Flutter): kill math in card units
         ["enemy_intangible"] = (0, 0, 1),     // Intangible enemies take 1 per hit: cap planned damage at the set's hit count
         ["constrict_rule"] = (0, 0, 1),       // Constrict: add its end-of-turn damage to the incoming damage to block
         ["plow_rule"] = (0, 0, 2),            // Ceremonial Beast Plow: value of pushing it to Plow HP (stun + Strength removed)
+        ["b1_giant"] = (0, 0, 1),             // Waterfall Giant after it falls (HP shown as infinite): damage is worth nothing, only block / Weak against the eruption counts
+        ["b1_beckon"] = (0, 0, 1),            // playable cards that take HP at the end of the turn while in hand (Beckon): the ones the plan leaves count in the lethal check, at the low-HP weight
+        ["b1_break"] = (0, 0, 1),             // Plow (Ceremonial Beast) and Shriek (Terror Eel): a plan that reaches the threshold stuns the enemy, so its attack this turn does not come
+        ["b1_steam"] = (0, 0, 2),             // Waterfall Giant: HP the Steam Eruption will take (beyond a turn of block) is already spent -> low-HP weight sooner
+        ["b1_slip"] = (0, 0, 1),              // Vantom's Slippery: a hit within the stacks deals 1 and strips a stack whatever its size -> it is worth the deck's average hit, not its own damage
         ["mp_slip"] = (0, 0, 2),              // multiplayer Vantom Slippery: penalty for damage a hit loses to Slippery (scaled /10 like damage values)
         ["mp_damage_mult"] = (1, 0.5, 2),     // multiplayer: multiply w_damage (enemy HP scales with players, fights last longer)
         ["mp_block_mult"] = (1, 0.5, 2),      // multiplayer: multiply w_block
@@ -582,6 +648,16 @@ sealed class Policy
         ["hiro_majoka"] = (0, 0, 3),         // Hiro: Majoka gain = damage saved on the enemy HP left (multiplier curve) instead of a flat w_majoka per stack
         ["hiro_mk_heal"] = (0, 0, 2),        //   + with DeathLoop in play / in the piles: x hpW x max HP x gain% (bigger revive)
         ["hiro_seq"] = (0, 0, 1),            // Hiro: Majoka / Suspicion skills of the set are played before its attacks and raise them (Majoka multiplier, pen +sus/4 per hit, Ronpa)
+        ["hiro2_vigor"] = (0, 0, 1),         // Vigor (Wall, Akabeko...) counts for one attack of the set, the one that gains most from it, and that attack goes first. General: any character whose damage is read through the hooks
+        ["hiro2_weak"] = (0, 0, 1),          // single-target Weak / Strength loss: the damage cut belongs to the enemy it is played on (attacker, not one the set kills). General
+        ["hiro2_lab"] = (0, 0, 2),           // Hiro LaboursOfHiro: attacks give 10 Majoka per energy, the dog's death gives 3 Strength
+        ["hiro2_cards"] = (0, 0, 1),         // Hiro Perjury / Accomplice need Suspicion, MusouKen ends the turn and halves the hits, WitchesSabbath spends the Majoka
+        ["hiro2_dl_late"] = (0, 0, 20),      // Hiro DeathLoop: this much less value while the fight looks safe (HP left after about half of the expected hits stays above hiro2_dl_safe x max HP)
+        ["hiro2_dl_safe"] = (0.35, 0, 1),
+        ["hiro2_pick"] = (0, 0, 3),          // scale of Hiro2Nudge (pick rate of 1440 runs vs midscan run value); needs full runs, not checked by fights
+        ["hiro2_dl_upg"] = (0, 0, 5),        // Hiro: upgrade priority bonus of DeathLoop (cost 3 -> 2)
+        ["hiro2_mk0"] = (0, 0, 2),           // Hiro: 0-cost Majoka skills before every attack (also before the drawing ones); 2 = the paid ones of the set too
+        ["hiro2_single"] = (0, 0, 1),        // power cards whose power does not stack (StackType Single: Wall, Flux, LaboursOfHiro...): a second copy does nothing. General
         ["stance_rule"] = (0, 0, 1),         // Hiro: Ten/Jin/Chi switch stance -> rest of the set gets the new +-20% damage/block, stance card first
         ["stance_next"] = (0.5, 0, 2),       // stance_rule: weight of the stance left for next turn (x lookahead next-turn damage / block)
         ["lookahead"] = (0.5, 0, 1),           // 兩回合前瞻（模型）：下回合先手擊殺、留下的易傷／力量／虛弱；1.0：+0.49/−1.08；0.5：−0.04/+1.16/+0.21（1170 局）→ 0.5
@@ -625,6 +701,18 @@ sealed class Policy
         ["miria_true_dmg"] = (0, 0, 1),     // attack damage with our current Strength / Weak / Majoka ... (the simulator never refreshes card previews, so the planner saw base numbers)
         ["miria_true_blk"] = (0, 0, 1),     // block with our current Dexterity / Frail / NoBlock (PanicButton) ...
         ["miria_panic"] = (0, 0, 2),        // PanicButton: no block from cards for the rest of this turn and next turn -> played after the other block cards, costs next turn's block
+        ["miria2_pick"] = (0, 0, 1),        // MindShard / MindExpansion offers: value of the best turn plan with the offer in hand (MindShard's is free this turn), not its isolated play value
+        ["miria2_pick_q"] = (0.5, 0, 5),    //   ...weight of the offer's general quality (it stays in the deck for the rest of the fight)
+        ["miria2_read"] = (0, 0, 1),        // attacks taken from the other characters: hit counts written in the card code (QuadruplePain 4, ParallelSting 2, StardustMirage 0 without sword cards), Strength of Ignite / SanFindsClue
+        ["miria2_power"] = (0, -1, 2),       // her setup cards valued by what they give over the turns left (MovieNoise, CabinetExpansion, MindExpansion, MemorySharing, Friendly, Slimification, WalkingMisfortune) or at once (MovieViewing, AbsoluteCinema)
+        ["miria2_heal"] = (0, 0, 2),        // Healing N restores N + (N-1) + ... HP (stacks add up, capped by the missing HP and the turns left), Poison on us costs the same way: valued like HP (PepperRamen, RomanticMovie)
+        ["miria2_ramen"] = (0, 0, 1),       // PepperRamen in the deck (not Exhaust): keep the last weak enemy alive and heal up before finishing it
+        ["miria2_ramen_turns"] = (12, 1, 30), //  ...for at most this many turns
+        ["miria2_ramen_in"] = (12, 0, 40),  //   ...only while the enemy's attack is at most this
+        ["miria2_remove"] = (0, 0, 1),      // removal (run-level check needed): Trauma right after the Strikes, before the Defends (one copy less in replayed fights: Trauma +.025 +- .016, Strike +.025 +- .012, Defend +.004)
+        ["miria2_nudge"] = (0, 0, 3),       // pick (run-level check needed): scale of Miria2Nudge (run value of a forced copy vs pick rate, by act)
+        ["miria2_ramen_pick"] = (0, 0, 3),  // pick / upgrade (run-level check needed): first PepperRamen and its upgrade, for miria2_ramen
+        ["miria2_upg"] = (0, 0, 1),         // upgrade choice (run-level check needed): order measured by upgrading one copy in replayed fights (Miria2Upg) instead of the static score; MindShard and Sabotage first
         ["miria_pick"] = (0, 0, 20),        // MindShard / MindExpansion offers: penalty for a card whose own play condition is not met now (MagicianRed needs 4 Fireball Swarm, ...)
         ["miria_doom_cost"] = (0, 0, 10),   // self-Doom card (NarehateFeeding): cost by the margin (expected HP later - Doom) instead of a flat cost per stack; Doom only lasts the fight
         ["miria_doom_margin"] = (15, 1, 60), //  ...free above this margin, full cost at 0
@@ -676,8 +764,32 @@ sealed class Policy
     /// <summary>The stall state Stalling decided for the current turn (no recompute).</summary>
     public static bool StallActive(ICombatState combat) => StallStates.TryGetValue(combat, out var st) && st.Active;
 
+    /// <summary>miria2_ramen: PepperRamen is not exhausted, so with one weak enemy left she can heal to full before finishing it.</summary>
+    bool RamenStall(Player player, ICombatState combat, int turn)
+    {
+        if (player.RunState.Players.Count > 1 || player.PlayerCombatState is not { } pcs) return false;
+        var st = StallStates.GetOrCreateValue(combat);
+        if (st.Turn == turn) return st.Active;
+        st.Turn = turn;
+        var c = player.Creature;
+        var alive = combat.Enemies.Where(e => e.IsAlive).ToList();
+        int incoming = IncomingDamage(player, combat);
+        bool ok = !st.Aborted && alive.Count == 1 && combat.Encounter?.RoomType is not (MegaCrit.Sts2.Core.Rooms.RoomType.Boss or MegaCrit.Sts2.Core.Rooms.RoomType.Elite)
+                  && FutureAttacks(alive[0], player, 4).Average() <= this["miria2_ramen_in"] && alive[0].CurrentHp <= 2.5 * PerTurnDamage(pcs) && pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => k.GetType().Name == "PepperRamen")
+                  && c.CurrentHp < c.MaxHp - this["stall_margin"]
+                  && incoming <= this["miria2_ramen_in"] && incoming < c.CurrentHp && Growth(alive[0]).growth <= 0
+                  && !alive[0].Powers.Any(pw => NoStallPowers.Contains(pw.GetType().Name));
+        // LastHp = HP when the stall began: stop for good when it does not pay or takes too long
+        if (ok && st.StartTurn >= 0 && (c.CurrentHp < st.LastHp - 8 || turn - st.StartTurn >= this["miria2_ramen_turns"])) { st.Aborted = true; ok = false; }
+        if (ok && st.StartTurn < 0) { st.StartTurn = turn; st.LastHp = c.CurrentHp; }
+        st.Active = ok;
+        if (Trace && ok) Console.WriteLine($"      [stall] T{turn} HP {c.CurrentHp}/{c.MaxHp} enemy {alive[0].Monster?.GetType().Name} {alive[0].CurrentHp} incoming {incoming}");
+        return ok;
+    }
+
     public bool Stalling(Player player, ICombatState combat, int turn)
     {
+        if (this["miria2_ramen"] > 0 && MiriaOn(player)) return RamenStall(player, combat, turn);
         if (this["meruru_stall"] <= 0 || !MeruruOn(player) || player.Character?.GetType().Name != "HikamiMeruru") return false;
         var st = StallStates.GetOrCreateValue(combat);
         if (st.Turn == turn) return st.Active;
@@ -717,6 +829,129 @@ sealed class Policy
         st.LastHp = c.CurrentHp;
         if (Trace && ok) Console.WriteLine($"      [stall] T{turn} HP {c.CurrentHp}/{c.MaxHp} enemy {alive[0].Monster?.GetType().Name} {alive[0].CurrentHp} incoming {incoming}");
         return ok;
+    }
+
+    sealed class Mer2State { public int Turn = -1, StartTurn = -1, CheckTurn, Peak; public readonly Dictionary<Creature, int> Str0 = new(); public double CheckVal; public bool Active, Aborted; }
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ICombatState, Mer2State> Mer2States = new();
+    /// <summary>The stall state Mer2Stall decided for the current turn (no recompute).</summary>
+    public static bool Mer2Active(ICombatState combat) => Mer2States.TryGetValue(combat, out var st) && st.Active;
+
+    /// <summary>Rough HP worth of a held potion while stalling (progress check, what to give up first).</summary>
+    public static double Mer2Worth(PotionModel p)
+    {
+        string n = p.GetType().Name;
+        return n.StartsWith("Greater") || n == "Tredecim" ? 10 : n.StartsWith("Lesser") ? 1.5 : n == "Catalyst" ? 4 : 5;
+    }
+
+    /// <summary>
+    /// One weak enemy left in a hallway fight: Meruru makes potions every deck cycle (PotionSelect, engine powers, Cauldron), so each
+    /// further turn is worth HP and potions. Reasons to keep it alive: meruru2_farm (HP missing / empty slots), meruru2_stall (Majoka 100
+    /// puts GrandHeal in the deck), meruru2_wait (GrandHeal still in a pile and its HP missing).
+    /// </summary>
+    public bool Mer2Stall(Player player, ICombatState combat, int turn)
+    {
+        if (this["meruru2_stall"] <= 0 && this["meruru2_wait"] <= 0 && this["meruru2_farm"] <= 0 || player.RunState.Players.Count > 1
+            || player.Character?.GetType().Name != "HikamiMeruru" || player.PlayerCombatState is not { } pcs) return false;
+        var st = Mer2States.GetOrCreateValue(combat);
+        var c = player.Creature;
+        int missing = c.MaxHp - c.CurrentHp;
+        if (st.Turn == turn) return st.Active;
+        st.Turn = turn;
+        var alive = combat.Enemies.Where(e => e.IsAlive).ToList();
+        // an enemy that has gained Strength or calls others in is no harmless one
+        foreach (var e in alive)
+        {
+            int str = HasPwAmt(e, "StrengthPower");
+            if (!st.Str0.TryAdd(e, str) && str > st.Str0[e] && alive.Count == 1) st.Aborted = true;
+            if (alive.Count == 1 && e.Monster?.NextMove?.Intents.Any(k => k.GetType().Name.Contains("Summon")) == true) st.Aborted = true;
+        }
+        if (st.Aborted) return st.Active = false;
+        if (alive.Count != 1 || turn > 45
+            // TheGambit: any unblocked attack damage kills
+            || player.Deck.Cards.Any(k => k.GetType().Name == "TheGambit") || c.Powers.Any(pw => pw.GetType().Name == "TheGambitPower")
+            || combat.Encounter?.RoomType is MegaCrit.Sts2.Core.Rooms.RoomType.Boss or MegaCrit.Sts2.Core.Rooms.RoomType.Elite
+            || Growth(alive[0]).growth > 0 || alive[0].Powers.Any(pw => NoStallPowers.Contains(pw.GetType().Name))) return st.Active = false;
+        var all = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).ToList();
+        int majoka = MajokaOf(player);
+        bool engine = c.Powers.Any(pw => pw.GetType().Name is "PotionFactoryPower" or "AutomatedPotionMixPower");
+        double avg = FutureAttacks(alive[0], player, 6).Average() - (st.Active ? 1 : 0);   // started: small swings of the move pattern do not end it
+        int unmet = Math.Max(0, IncomingDamage(player, combat) - c.Block);
+        int spent = st.StartTurn < 0 ? 0 : turn - st.StartTurn;
+        bool safe = c.CurrentHp > 0.25 * c.MaxHp && unmet < 0.5 * c.CurrentHp;
+
+        double perTurn = all.Count == 0 ? 0 : all.Sum(k => MajokaGain(k)) * 5.0 / all.Count;
+        // what one turn can stop: Block of 5 of the deck's cards (PotionSelect pair = 12, CollectPotions 5, QuickHeal + its heal), 6 per 1 energy at
+        // most, and the potions the engine powers make
+        double cap = all.Count == 0 ? 0 : Math.Min(6.0 * 3, all.Sum(k => k.GetType().Name switch { "PotionSelect" => 12, "CollectPotions" => 5, "GrandHeal" => 0,
+            _ => k.EnergyCost.CostsX ? 0 : (Var(k, "Block") + (k.GetType().Name == "QuickHeal" ? Var(k, "Heal") : 0)) / Math.Max(1, k.EnergyCost.GetResolved() - 1) }) * 5.0 / all.Count);
+        foreach (var pw in c.Powers) cap += pw.GetType().Name switch { "AutomatedPotionMixPower" => 3.0 * pw.Amount, "PotionFactoryPower" => 4.0 * pw.Amount, _ => 0 };
+        if (HasPwAmt(c, "FrailPower") > 1) cap *= 0.85;
+        bool chase = this["meruru2_stall"] > 0 && !HasMahou(player) && majoka < 100 && avg <= this["meruru2_stall_k"] * cap && perTurn > 0
+                     && (100 - majoka) / perTurn <= this["meruru2_stall_turns"] - spent && st.Peak - c.CurrentHp <= this["meruru2_stall_hp"];
+        if (chase && spent >= 5)
+        {   // at the rate HP was lost so far the rest of the way must stay within the budget
+            double lost = Math.Max(0, st.Peak - c.CurrentHp);
+            if (lost + lost / spent * (100 - majoka) / perTurn > this["meruru2_stall_hp"] + 5) chase = false;
+        }
+        bool wait = this["meruru2_wait"] > 0 && missing >= 12 && all.Any(k => k.GetType().Name == "GrandHeal")
+                    && avg <= 1.2 * cap && spent <= this["meruru2_wait_turns"];
+        bool farm = this["meruru2_farm"] > 0 && spent < this["meruru2_farm_turns"] && st.Peak - c.CurrentHp <= 9
+                    && avg <= this["meruru2_farm_k"] * cap
+                    && (engine || all.Any(k => k.GetType().Name is "PotionSelect" or "CollectPotions" or "QuickHeal"))
+                    && (missing >= this["meruru2_farm_miss"] || this["meruru2_farm"] >= 2
+                        && player.Potions.Count(p => !p.GetType().Name.StartsWith("Lesser") && p.GetType().Name != "Catalyst") < player.MaxPotionCount);
+        double val = c.CurrentHp + player.Potions.Sum(Mer2Worth);
+        if (farm && st.Active && turn - st.CheckTurn >= this["meruru2_farm_check"])
+        {
+            if (val < st.CheckVal + 2) { farm = false; if (!chase) st.Aborted = true; }
+            st.CheckTurn = turn; st.CheckVal = val;
+        }
+        bool ok = safe && !st.Aborted && (chase || wait || farm);
+        if (st.Peak - c.CurrentHp > 20) st.Aborted = true;
+        if (ok && st.StartTurn < 0) { st.StartTurn = st.CheckTurn = turn; st.CheckVal = val; }
+        if (ok) st.Peak = Math.Max(st.Peak, c.CurrentHp);
+        st.Active = ok;
+        if (Trace && ok) Console.WriteLine($"      [mkstall] T{turn} majoka {majoka} HP {c.CurrentHp} enemy {alive[0].Monster?.GetType().Name} {alive[0].CurrentHp} avg {avg:F1} cap {cap:F1} chase {chase} wait {wait} farm {farm}");
+        return ok;
+    }
+
+    /// <summary>
+    /// meruru2_throw: potions to discard at the end of the turn's cards while PotionThrow is up. Every potion if the throws finish the
+    /// fight; else lone lesser Strength / heals, and (2) the least useful ones the engine's next potions would push out.
+    /// </summary>
+    public List<PotionModel> ThrowPotions(Player player, ICombatState combat)
+    {
+        var res = new List<PotionModel>();
+        int n = HasPwAmt(player.Creature, "PotionThrowPower");
+        if (this["meruru2_throw"] <= 0 || n <= 0 || player.Character?.GetType().Name != "HikamiMeruru" || Mer2Active(combat)) return res;
+        var alive = combat.Enemies.Where(e => e.IsAlive).ToList();
+        if (alive.Count == 0) return res;
+        var pots = player.Potions.Where(p => p.GetType().Name is not ("Tredecim" or "VitalPotion")).OrderBy(Mer2Worth).ToList();
+        double per = 5.0 * n * RelicRules.MajokaMultiplier(MajokaOf(player));
+        if (alive.Count == 1 && alive[0].CurrentHp + alive[0].Block <= per * pots.Count(p => !p.GetType().Name.StartsWith("Greater")))
+            return pots.Where(p => !p.GetType().Name.StartsWith("Greater")).ToList();
+        res.AddRange(pots.Where(p => p.GetType().Name is "LesserFlexPotion" or "LesserPainKillerPotion"));
+        if (this["meruru2_throw"] >= 2)
+        {
+            int make = player.Creature.Powers.Where(pw => pw.GetType().Name is "PotionFactoryPower" or "AutomatedPotionMixPower").Sum(pw => (int)pw.Amount);
+            int need = make - (player.MaxPotionCount - player.Potions.Count()) - res.Count;
+            foreach (var p in pots.Where(p => !res.Contains(p) && !p.GetType().Name.StartsWith("Greater")).Take(Math.Max(0, need)).ToList()) res.Add(p);
+        }
+        return res;
+    }
+
+    /// <summary>Potions while stalling: block that is needed now, heals that fit; Strength / damage / debuffs stay for the next big fight.</summary>
+    List<PotionModel> Mer2StallPotions(List<PotionModel> pots, Player player, int unmet, int missing, bool freeOne)
+    {
+        double Need(PotionModel p)
+        {
+            double block = PVar(p, "Block"), heal = PVar(p, "Heal"); bool lesser = p.GetType().Name.StartsWith("Lesser");
+            if (block > 0) return unmet >= this["potion_block_leak"] * block ? 2 + block / 10 : 0;
+            if (heal > 0) return missing >= heal && (!lesser || player.MaxPotionCount - player.Potions.Count() <= 1) ? 1 + heal / 10 : 0;
+            return 0;
+        }
+        if (freeOne) return pots.OrderByDescending(Need).ThenBy(Mer2Worth).Take(1).ToList();
+        return pots.Where(p => Need(p) > 0).OrderByDescending(Need).ToList();
     }
 
     sealed class CatDelayState { public int Turn = -1; public bool Active, Used; }
@@ -781,7 +1016,7 @@ sealed class Policy
         int majoka = MajokaOf(player);
         var alive = combat.Enemies.Where(e => e.IsAlive).ToList();
         bool ok = !st.Aborted && pcs != null && majoka < 100 && alive.Count == 1
-                  && combat.Encounter?.RoomType != MegaCrit.Sts2.Core.Rooms.RoomType.Boss
+                  && combat.Encounter?.RoomType != MegaCrit.Sts2.Core.Rooms.RoomType.Boss && (this["hiro2_stall_dmg"] <= 0 || combat.Encounter?.RoomType != MegaCrit.Sts2.Core.Rooms.RoomType.Elite)
                   && IncomingDamage(player, combat) <= this["stall_max_in"] && Growth(alive[0]).growth <= 0
                   && !alive[0].Powers.Any(pw => NoStallPowers.Contains(pw.GetType().Name))
                   && c.CurrentHp > 0.35 * c.MaxHp;
@@ -889,7 +1124,7 @@ sealed class Policy
         if (character == null || CharOverrides == null || !CharOverrides.TryGetValue(character, out var ov) || ov.Count == 0) return this;
         var q = Clone();
         foreach (var kv in ov) if (q.P.ContainsKey(kv.Key)) q.P[kv.Key] = kv.Value;
-        GenFix = q["gen_cards_fix"] > 0; MajokaReqFix = q["majoka_req_fix"] > 0; CalcFix = q["calc_fix"] > 0; CalcFix2 = q["calc_fix2"] > 0; CalcFix3 = q["calc_fix3"] > 0; RelicRules.HiroRemove = (int)q["hiro_remove"]; RelicRules.AtkKeep = q["atk_keep"];
+        GenFix = q["gen_cards_fix"] > 0; MajokaReqFix = q["majoka_req_fix"] > 0; CommonPrepare = q["common_prepare"] > 0; CommonAlibi = q["common_alibi"] > 0; CalcFix = q["calc_fix"] > 0; CalcFix2 = q["calc_fix2"] > 0; CalcFix3 = q["calc_fix3"] > 0; RelicRules.HiroRemove = (int)q["hiro_remove"]; RelicRules.MiriaRemove = q["miria2_remove"] > 0; RelicRules.AtkKeep = q["atk_keep"];
         return q;
     }
 
@@ -904,7 +1139,7 @@ sealed class Policy
         if (!string.IsNullOrWhiteSpace(json))
             foreach (var kv in JsonSerializer.Deserialize<Dictionary<string, double>>(json)!)
                 if (p.P.ContainsKey(kv.Key)) p.P[kv.Key] = kv.Value;
-        GenFix = p["gen_cards_fix"] > 0; MajokaReqFix = p["majoka_req_fix"] > 0; CalcFix = p["calc_fix"] > 0; CalcFix2 = p["calc_fix2"] > 0; CalcFix3 = p["calc_fix3"] > 0; RelicRules.HiroRemove = (int)p["hiro_remove"]; RelicRules.AtkKeep = p["atk_keep"];
+        GenFix = p["gen_cards_fix"] > 0; MajokaReqFix = p["majoka_req_fix"] > 0; CommonPrepare = p["common_prepare"] > 0; CommonAlibi = p["common_alibi"] > 0; CalcFix = p["calc_fix"] > 0; CalcFix2 = p["calc_fix2"] > 0; CalcFix3 = p["calc_fix3"] > 0; RelicRules.HiroRemove = (int)p["hiro_remove"]; RelicRules.MiriaRemove = p["miria2_remove"] > 0; RelicRules.AtkKeep = p["atk_keep"];
         return p;
     }
 
@@ -1032,6 +1267,30 @@ sealed class Policy
     }
     internal static bool MiriaOn(Player p) => p.Character?.GetType().Name is "SaekiMiria" or "SaekiMiriaCharacter";
     static bool MiriaCard(CardModel c, string name) => c.GetType().Name == name && c.GetType().Namespace?.Contains("SaekiMiria") == true;
+    static bool IsMovie(CardModel c) => c.GetType().BaseType?.Name == "MovieBase";
+    /// <summary>miria2_power: what her setup card gives from now to the end of the fight (null = not one of them). A movie is a free
+    /// card that replaces itself and adds 1 Strength / Dexterity / Healing / energy / card or 10 Majoka: about 1.3 in plan units.</summary>
+    double? MiriaSetup(CardModel c, Player player, PlayerCombatState pcs, List<Creature> enemies, double turns)
+    {
+        const double movie = 1.3;
+        double later = Math.Clamp(turns - 1, 0, 8), noise = PowerAmt(player.Creature, "MovieNoisePower");
+        double perTurn = 0.85 * (1 + PowerAmt(player.Creature, "CabinetExpansionPower"));   // Cabinet Key: one movie a turn into the draw pile
+        double threat = enemies.Sum(e => (ThreatOf(e, player) + (double)NextThreat(e, player)) / 2);
+        double each = movie + this["w_damage"] * noise / 10;
+        return c.GetType().Name switch
+        {
+            "MovieNoise" => this["w_damage"] * BaseVar(c, "Damage") * (pcs.Hand.Cards.Count(IsMovie) + perTurn * later) / 10,
+            "CabinetExpansion" => 0.85 * each * later,
+            "MovieViewing" => (Var(c, "Cards") - 0.5) * each,
+            "AbsoluteCinema" => Math.Min(1, later) * Var(c, "AbsoluteCinemaPower") * movie,
+            "MindExpansion" => 1.5 * later,
+            "MemorySharing" => 0.9 * later,
+            "Friendly" => 0.2 * 0.8 * threat * this["w_block"] * later / 10,
+            "Slimification" => 0.15 * later * Math.Max(1, enemies.Count),
+            "WalkingMisfortune" => (this["w_energy"] - 0.1 * Var(c, "UnluckyPower")) * later,
+            _ => null
+        };
+    }
     /// <summary>Damage our own attack hits take back from Thorns (single-target cards: on their planned target).</summary>
     static double ThornsBack(List<Cand> set, List<Creature> enemies)
     {
@@ -1105,6 +1364,15 @@ sealed class Policy
     public static bool DiesBeforeActing(Creature e) =>
         PreTurnDotAware && e.IsAlive && PreTurnDamage(e) >= e.CurrentHp;
 
+    public static bool EndTurnAware;
+    /// <summary>b2_endturn: damage to the player at the end of the player's turn that Block stops (powers, unplayable status cards in hand).</summary>
+    static double EndTurnDamage(Player player)
+    {
+        double d = player.Creature.Powers.Where(pw => pw.GetType().Name is "DisintegrationPower" or "ConstrictPower").Sum(pw => (double)Math.Max(0, pw.Amount));
+        if (player.PlayerCombatState is { } pcs)
+            d += pcs.Hand.Cards.Where(k => k.HasTurnEndInHandEffect && k.Keywords.Contains(CardKeyword.Unplayable)).Sum(k => k.DynamicVars.TryGetValue("Damage", out var dv) ? (double)dv.BaseValue : 0);
+        return d;
+    }
     public static bool ConstrictAware;
     public static bool HandHazardAware;
 
@@ -1123,6 +1391,7 @@ sealed class Policy
         if (HandHazardAware && player.PlayerCombatState is { } hpcs)
             total += (int)hpcs.Hand.Cards.Where(k => k.HasTurnEndInHandEffect && k.Keywords.Contains(CardKeyword.Unplayable)).Sum(k => Var(k, "Damage"));
         if (NoahOrbAware) total = Math.Max(0, total - NoahBlueBlock(player));
+        if (EndTurnAware) total += (int)EndTurnDamage(player);
         return total;
     }
 
@@ -1316,7 +1585,21 @@ sealed class Policy
         if (own > 0 && me.CurrentHp - own <= unmet) return -50;
         double thr = 0.5 * es.Sum(e => ThreatOf(e, player) + NextThreat(e, player));
         double saved = Math.Min(5, removed / PerTurnDamage(pcs));
-        return this["w_hp_taken"] * (0.7 * thr * saved - own);
+        return this["w_hp_taken"] * (0.7 * thr * saved - (1 + this["mago2_devil_own"]) * own);
+    }
+
+    /// <summary>mago2_mad: Awakened Madness on us for 3 of our turns; an enemy at 100 Madness loses its next move. 0 = the damage does not reach it.</summary>
+    public double DevilMadValue(Player player, ICombatState combat)
+    {
+        if (this["mago2_mad"] <= 0 || player.PlayerCombatState is not { } pcs || HasPw(player.Creature, "AwakenedMadnessPower")) return 0;
+        var es = combat.Enemies.Where(e => e.IsAlive).ToList();
+        if (es.Count == 0) return 0;
+        var e0 = es.OrderByDescending(e => ThreatOf(e, player) + NextThreat(e, player)).First();
+        double perTurn = PerTurnDamage(pcs) * RelicRules.MajokaMultiplier(MajokaOf(player));
+        if (es.Count > 1) perTurn *= 0.7;
+        double sum = PowerAmt(e0, "MadnessPower") + 3 * perTurn - 10;
+        if (sum < 100 || (e0.CurrentHp + e0.Block) / perTurn < 3) return 0;
+        return this["mago2_mad"] * this["w_hp_taken"] * 0.6 * 0.5 * (ThreatOf(e0, player) + NextThreat(e0, player));
     }
 
     /// <summary>Mago card rules inside the turn plan. false = do not play the card now.</summary>
@@ -1327,6 +1610,22 @@ sealed class Policy
         var me = player.Creature;
         double hpw = this["w_hp_taken"];
         double missing = me.MaxHp - me.CurrentHp;
+        if (this["mago2_replay"] > 0)
+        {
+            int rp = 0; try { rp = c.GetEnchantedReplayCount(); } catch { }
+            if (rp > 0) { dmg *= 1 + rp; block *= 1 + rp; other += this["mago2_replay"] * rp * Math.Max(0.5, other); }
+        }
+        if (this["mago2_thorns"] > 0 && block > 0 && dmg <= 0 && enemies.Any(e => PowerAmt(e, "ThornsPower") > 0)) prio = Math.Min(prio, 2);
+        if (n == "Echoes" && this["mago2_echo"] > 0)
+        {
+            var pool = pcs.DrawPile.Cards.Where(k => k.Type is CardType.Attack or CardType.Skill or CardType.Power && !k.Keywords.Contains(CardKeyword.Unplayable) && k.GetEnchantedReplayCount() < 1).ToList();
+            if (pool.Count == 0) return false;
+            int times = 1 + (int)(4 * Math.Min(1.0, MajokaOf(player) / 100.0));
+            double av = pool.Average(k => Math.Max(0.5, 0.5 * CardValues.Quality(k) + (this["w_damage"] * AttackDamage(k) * Hits(k) * (k.TargetType == TargetType.AllEnemies ? enemies.Count : 1) + this["w_block"] * CardBlock(k)) / 10.0));
+            double pDraw = Math.Min(1.0, 5 * Math.Clamp(rem - 1, 0, 6) / Math.Max(5, pcs.DrawPile.Cards.Count));
+            dmg = 0; other = this["mago2_echo"] * times * av * pDraw * 0.7; prio = 3;   // after the Majoka cards of the turn (replays = 1 + 4 x Majoka / 100)
+            return true;
+        }
         double unmet = Math.Max(0, IncomingDamage(player, combat) - me.Block);
         if (this["mago_majoka"] > 0 && MajokaGain(c) is var mg && mg > 0)
         {
@@ -1352,9 +1651,21 @@ sealed class Policy
             }
             case "DreamInterpretation" when this["mago_dream_first"] > 0:
                 prio = -2; other += 1; break;
+            case "TheHierophant" when this["mago2_hiero"] > 0 && combat.Encounter?.RoomType != MegaCrit.Sts2.Core.Rooms.RoomType.Boss:
+            {
+                var others = pcs.Hand.Cards.Where(k => k != c).ToList();
+                if (others.Count > 0) other -= this["mago2_hiero"] * Math.Max(-0.5, others.Min(k => MagoCardLoss(k, player, pcs, enemies)));
+                if (enemies.Count > 0 && enemies.All(e => PowerAmt(e, "WeakPower") >= 2 && PowerAmt(e, "VulnerablePower") >= 2)) return false;
+                if (!pcs.Hand.Cards.Any(k => k.Type == CardType.Attack && k.CanPlay(out _, out _) && k.EnergyCost.GetResolved() <= energyLeft)) prio = 5;
+                break;
+            }
+            case "TheFool" when this["mago2_fool"] > 0:
+                if (!DeckHas(c, "TheWorld") && (enemies.Sum(e => (double)NextThreat(e, player)) >= this["mago2_fool"] * me.CurrentHp
+                    || pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => k.GetType().Name == "FranticEscape"))) return false;   // Sandpit: the auto-played turn may miss the escape
+                break;
             case "TheDevil" when this["mago_devil"] > 0:
             {
-                double v = this["mago_devil"] * DevilTrialValue(player, combat);
+                double v = Math.Max(this["mago_devil"] * DevilTrialValue(player, combat), DevilMadValue(player, combat));
                 if (v <= 0.3) return false;
                 other += v; prio = -1; break;
             }
@@ -1466,6 +1777,77 @@ sealed class Policy
         finally { VirtualHand = null; }
     }
     CardModel? VirtualHand;
+    /// <summary>The planner's reading of VirtualHand in the last probe (trace only).</summary>
+    Cand? VirtualCand;
+
+    /// <summary>miria2_pick: plan value of the turn with offer c in hand; free = MindShard's offer (costs 0 this turn).</summary>
+    public double MiriaOfferValue(CardModel c, Player player, ICombatState combat, int turn, bool free)
+    {
+        int left = c.EnergyCost.CostsX ? 0 : c.EnergyCost.GetResolved();
+        if (free && left > 0) c.EnergyCost.SetThisTurnOrUntilPlayed(0);
+        try
+        {
+            VirtualHand = c; VirtualCand = null;
+            ChooseCard(player, combat, turn, new HashSet<CardModel>());
+            double v = double.IsNaN(LastPlanValue) ? 0 : LastPlanValue;
+            if (Trace) Console.WriteLine($"      [offer] {c.GetType().Name}{(c.IsUpgraded ? "+" : "")} cost {left} plan {v:F2} q {CardValues.Quality(c):F2} {(VirtualCand is { } k ? $"s{k.Single:F0} a{k.Aoe:F0} b{k.Block:F0} o{k.Other:F2}" : "not a candidate")}");
+            // a free attack that cannot be played or does nothing now (Nanigaiitai / Urusai without Kotodama, StardustMirage)
+            if (free && c.Type == CardType.Attack && (VirtualCand == null || VirtualCand.Single + VirtualCand.Aoe + VirtualCand.Block <= 0) && ConditionMet(c)) v -= this["miria_pick"];
+            return v + this["miria2_pick_q"] * CardValues.Quality(c);
+        }
+        finally
+        {
+            VirtualHand = null;
+            if (free && left > 0) c.EnergyCost.AfterCardPlayedCleanup();
+        }
+    }
+
+    /// <summary>Price (plan units) of losing card c for the rest of the fight: the turns it adds (attack damage per turn of the deck
+    /// without it) x average enemy damage, and the block per turn lost. Negative = the deck is better without it.</summary>
+    double MagoCardLoss(CardModel c, Player player, PlayerCombatState pcs, List<Creature> enemies)
+    {
+        if (c.Keywords.Contains(CardKeyword.Ethereal)) return 0;
+        var all = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).ToList();
+        double hp = enemies.Sum(e => e.CurrentHp + e.Block), thr = enemies.Sum(e => FutureAttacks(e, player, 4).Average());
+        (double d, double b) Rate(CardModel? skip)
+        {
+            double n = 0, cost = 0, d = 0, b = 0;
+            foreach (var k in all)
+            {
+                if (k == skip || k.Keywords.Contains(CardKeyword.Ethereal)) continue;
+                n++;
+                if (k.Type is CardType.Status or CardType.Curse) continue;
+                cost += k.EnergyCost.CostsX ? 2 : Math.Max(0, k.EnergyCost.GetResolved());
+                if (k.Type == CardType.Attack) d += AttackDamage(k) * Hits(k) * (k.TargetType == TargetType.AllEnemies ? enemies.Count : 1);
+                b += CardBlock(k) + 8 * Var(k, "StrengthPower") * (k.Type == CardType.Power ? 1 : 0);
+                d += Var(k, "EnemyDoom") * enemies.Count;
+            }
+            if (n == 0) return (1, 0);
+            double cards = Math.Min(5, n), play = Math.Min(1.0, pcs.MaxEnergy / Math.Max(0.1, cards * cost / n));
+            return (Math.Max(2, cards * play * d / n), cards * play * b / n);
+        }
+        var (d0, b0) = Rate(null); var (d1, b1) = Rate(c);
+        double t0 = Math.Min(12, hp / d0), t1 = Math.Min(16, hp / d1);
+        return this["w_hp_taken"] * (0.6 * thr * (t1 - t0) + 0.7 * Math.Max(0, t0 - 1) * (Math.Min(b0, thr) - Math.Min(b1, thr)));
+    }
+
+    /// <summary>mago2_exh: the hand card to exhaust = highest plan value of the turn without it, minus its general quality.</summary>
+    public CardModel? MagoExhaustPick(List<CardModel> list, Player player, ICombatState combat, int turn)
+    {
+        CardModel? best = null; double bv = double.NegativeInfinity;
+        foreach (var c in list)
+        {
+            double v = 0;
+            ChooseCard(player, combat, turn, new HashSet<CardModel> { c });
+            if (!double.IsNaN(LastPlanValue)) v = LastPlanValue;
+            if (this["mago2_hiero"] > 0 && player.PlayerCombatState is { } pcs && combat.Encounter?.RoomType != MegaCrit.Sts2.Core.Rooms.RoomType.Boss)
+                v -= this["mago2_hiero"] * MagoCardLoss(c, player, pcs, combat.Enemies.Where(e => e.IsAlive).ToList()) + 0.2 * CardValues.Quality(c);
+            else v -= c.Keywords.Contains(CardKeyword.Ethereal) ? 0 : c.Type is CardType.Status or CardType.Curse ? -1 : this["mago2_exh"] * (CardValues.Quality(c) - 0.6);
+            if (Trace) Console.WriteLine($"      [exh] {c.GetType().Name} {v:F2}");
+            if (v > bv) { bv = v; best = c; }
+        }
+        return best;
+    }
 
     /// <summary>Set by ChooseCard (miria_true_dmg / miria_true_blk): card damage / block go through the game's own modifiers.</summary>
     static bool TrueDmg, TrueBlk;
@@ -1489,8 +1871,11 @@ sealed class Policy
         }
         catch { return raw; }
     }
+    static bool CommonPrepare, CommonAlibi;
     static double VarRaw(CardModel c, string key)
     {
+        if (CommonPrepare && key == "Cards" && c.GetType().Name == "Prepare") return 0;      // discards 2
+        if (CommonAlibi && key == "SusPower" && c.GetType().Name == "Alibi") return 0;       // removes 2
         if (GenFix && key == "Cards" && IsGenCount(c)) return 0;
         // calc_fix3: Cards of generator cards is a generation count (Zuma 7, Metamorphosis 3), not draw;
         // Restlessness draws / gives energy only when it is the only card in hand
@@ -1601,7 +1986,7 @@ sealed class Policy
                 var killable = enemies.Where(e => e.CurrentHp + e.Block <= dOf(e) && !(skipIll && IsIllusion(e) && ThreatOf(e, player) == 0)
                                                   && !(crab && HasPw(e, "CrabRagePower")))
                     .OrderByDescending(e => ThreatOf(e, player)).FirstOrDefault();
-                target = killable ?? (crab
+                target = QueenFirst(player, enemies) is { } queenT ? queenT : CrabFocus(enemies) ? enemies.OrderBy(e => e.CurrentHp).First() : killable ?? (crab
                     ? enemies.OrderByDescending(e => e.CurrentHp + e.Block).First()
                     : enemies.OrderBy(e => e.CurrentHp + e.Block - this["target_threat"] * ThreatOf(e, player)
                                            + (skipIll && IsIllusion(e) ? 1000 : 0) + (MinionLow(e, enemies) ? 500 : 0)).First());
@@ -1775,9 +2160,30 @@ sealed class Policy
 
     /// <summary>螃蟹之怒（CrabRagePower）：一個死掉另一個 +5 力量 +99 格擋 → 平均削血，先打血多的。</summary>
     bool CrabBalance(IList<Creature> enemies) =>
-        this["crab_balance"] > 0 && enemies.Count(o => o.IsAlive && HasPw(o, "CrabRagePower")) >= 2
+        this["crab_balance"] > 0 && this["b2_crab"] <= 0 && enemies.Count(o => o.IsAlive && HasPw(o, "CrabRagePower")) >= 2
         // 重新接合（ReattachPower，Decimillipede）：一節死後 2 回合以 25 血復活（其他節活著時）→ 同樣平均削血，讓各節接連死掉
         || this["reattach_balance"] > 0 && enemies.Count(o => o.IsAlive && HasPw(o, "ReattachPower")) >= 2;
+
+    /// <summary>b2_crab: both claws alive -> the one with less HP dies first (half the attacks gone beats +6 Strength; the 99 Block is gone at its next turn).</summary>
+    bool CrabFocus(IList<Creature> enemies) =>
+        this["b2_crab"] > 0 && enemies.Count(o => o.IsAlive && HasPw(o, "CrabRagePower")) >= 2;
+
+    /// <summary>b2_queen: the Queen when killing her first (the Amalgam is her minion) takes fewer turns than Amalgam then Queen; else null.</summary>
+    Creature? QueenFirst(Player player, IList<Creature> enemies)
+    {
+        if (this["b2_queen"] <= 0 || player.PlayerCombatState is not { } pcs) return null;
+        var q = enemies.FirstOrDefault(e => e.IsAlive && e.Monster?.GetType().Name == "Queen");
+        var a = enemies.FirstOrDefault(e => e.IsAlive && e.Monster?.GetType().Name == "TorchHeadAmalgam");
+        if (q == null || a == null) return null;
+        double d = this["b2_queen"] * PerTurnDamage(pcs), qh = q.CurrentHp + q.Block, free = Math.Max(1, 4 - (player.Creature.CombatState?.RoundNumber ?? 1));
+        double tq = qh <= free * d ? qh / d : d <= 20 ? 99 : free + (qh - free * d) / (d - 20);
+        return tq < (qh + a.CurrentHp) / d ? q : null;
+    }
+
+    /// <summary>b2_idle / b2_ghost: cards that would be used up for nothing while no enemy can take damage.</summary>
+    static bool UsedUp(CardModel c, bool ghost) => c.Type != CardType.Power
+        && (IsGun(c) || !ghost && c.GetType().Name is "PanicButton"
+            || c.Keywords.Contains(CardKeyword.Exhaust) && (c.Type == CardType.Attack || !ghost && (Var(c, "Block") > 0 || c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies)));
 
     static readonly HashSet<string> HandledVars = new()
     {
@@ -1959,7 +2365,8 @@ sealed class Policy
     int LethalAttackHp(Player player) => GambitOn(player) ? 1 : player.Creature.CurrentHp;
 
     internal static double RemainingTurns(Player player, PlayerCombatState pcs, List<Creature> enemies)
-        => enemies.Sum(e => e.CurrentHp + e.Block) / PerTurnDamage(pcs);
+        => (enemies.Sum(e => e.CurrentHp + e.Block) + (BossForms > 0 ? BossForms * EncounterRules.FormsHp(player.Creature.CombatState) : 0)) / PerTurnDamage(pcs);
+    internal static double BossForms;
 
     /// <summary>Expected attack damage per turn from the whole combat deck (min 6).</summary>
     internal static double PerTurnDamage(PlayerCombatState pcs)
@@ -2008,6 +2415,18 @@ sealed class Policy
     {
         for (var t = c.GetType(); t != null; t = t.BaseType) if (t.Name == "GunBase") return true;
         return false;
+    }
+
+    /// <summary>hiro2_weak: damage of enemy e this turn that the card's Strength loss / Weak cuts when played on e.</summary>
+    static double CutOn(CardModel c, Creature e, Player player)
+    {
+        double strLoss = Var(c, "StrengthLoss") + Var(c, "EnemyStrengthLoss") + (JigaiAware ? Var(c, "JigaiPower") : 0), weak = Var(c, "WeakPower");
+        int total = ThreatOf(e, player);
+        if (total <= 0 || e.Monster == null || HasPw(e, "ArtifactPower")) return 0;
+        int hitsE = e.Monster.NextMove.Intents.OfType<AttackIntent>().Sum(i => i is MultiAttackIntent m ? Math.Max(1, m.Repeats) : 1);
+        double r = Math.Min(total, strLoss * Math.Max(1, hitsE));
+        if (weak > 0 && !HasPw(e, "WeakPower")) r = Math.Min(total, r + 0.25 * (total - r));
+        return r;
     }
 
     internal static double EnemyReduction(CardModel c, List<Creature> enemies, Player player)
@@ -2128,6 +2547,7 @@ sealed class Policy
     /// </summary>
     /// <summary>Policy suck_growth, set by ChooseCard (Growth is static).</summary>
     internal static double SuckGrowth;
+    internal static int BossGrowth;
     internal static (double growth, int hits) Growth(Creature e)
     {
         double g = 0;
@@ -2151,6 +2571,7 @@ sealed class Policy
             if (atk is { Count: > 0 }) hits = Math.Max(1, atk.Sum(a => (int)(a.GetType().GetProperty("Repeats")?.GetValue(a) ?? 1)));
         }
         catch { }
+        if (BossGrowth > 0) g += EncounterRules.BossGrowth(e, hits, BossGrowth);
         return (g, hits);
     }
 
@@ -2249,6 +2670,16 @@ sealed class Policy
     /// <summary>Draw piles are visible in game: draw value depends on what is left to draw (draw pile, else discard which reshuffles).</summary>
     public static bool PileAware;
     double drawW = double.NaN;
+    bool noDraw;
+    /// <summary>Cards of the last planned turn set (null: no plan, empty: end the turn).</summary>
+    public HashSet<CardModel>? LastSet;
+    static bool HasRelic(Player p, string name) => p.Relics.Any(r => r.GetType().Name == name);
+    /// <summary>common_discard: the cards the turn plan would still play from this hand (null when it cannot be evaluated).</summary>
+    public HashSet<CardModel>? PlannedCards(Player player, ICombatState combat)
+    {
+        try { ChooseCard(player, combat, player.PlayerCombatState!.TurnNumber, new HashSet<CardModel>()); return LastSet ?? new(); }
+        catch { return null; }
+    }
     double DrawWeight => double.IsNaN(drawW) ? this["w_draw"] : drawW;
 
     static readonly HashSet<string> StanceCards = new() { "StrikeChi", "StrikeJin", "StrikeTen", "MusouKen", "SeveringSpin" };
@@ -2278,6 +2709,43 @@ sealed class Policy
             return Var(c, "Damage") + (includeExtra ? Var(c, "ExtraDamage") : 0);
         if (HiroDmg && c.CombatState != null && IsHiro(c.Owner)) return HiroHit(c, includeExtra);
         return Var(c, "Damage") + Var(c, "CalculatedDamage") + (includeExtra ? Var(c, "ExtraDamage") : 0);
+    }
+
+    /// <summary>hiro2_vigor: share of the attack's damage per hit that comes from the Vigor held now (it is spent by one attack).</summary>
+    static double VigorShare(CardModel c, double vigor)
+    {
+        if (c.CombatState == null) return 0;
+        var props = MegaCrit.Sts2.Core.ValueProps.ValueProp.Move;
+        if (c.DynamicVars.TryGetValue("Damage", out var dv) && dv is MegaCrit.Sts2.Core.Localization.DynamicVars.DamageVar d0) props = d0.Props;
+        else if (c.DynamicVars.TryGetValue("CalculatedDamage", out var cv) && cv is MegaCrit.Sts2.Core.Localization.DynamicVars.CalculatedDamageVar c0) props = c0.Props;
+        if (props.HasFlag(MegaCrit.Sts2.Core.ValueProps.ValueProp.Unpowered)) return 0;
+        try
+        {
+            double H(decimal b) => (double)MegaCrit.Sts2.Core.Hooks.Hook.ModifyDamage(c.Owner.RunState, c.CombatState, null, c.Owner.Creature, b, props, c, null,
+                MegaCrit.Sts2.Core.Hooks.ModifyDamageHookType.All, CardPreviewMode.None, out _);
+            double per = AttackDamage(c, includeExtra: true);
+            return per <= 0 ? 0 : Math.Clamp(vigor * (H(110) - H(10)) / 100 / per, 0, 1);
+        }
+        catch { return 0; }
+    }
+
+    static readonly Dictionary<Type, string?> singlePower = new();
+    /// <summary>hiro2_single: name of the non-stacking power this Power card gives when that is all it does, else null.</summary>
+    static string? SinglePowerOf(CardModel c)
+    {
+        var t = c.GetType();
+        if (singlePower.TryGetValue(t, out var nm)) return nm;
+        string? res = null;
+        try
+        {
+            string pn = t.Name + "Power";
+            Type?[] all; try { all = t.Assembly.GetTypes(); } catch (System.Reflection.ReflectionTypeLoadException ex) { all = ex.Types; }
+            var pt = all.FirstOrDefault(x => x != null && x.Name == pn && !x.IsAbstract && typeof(PowerModel).IsAssignableFrom(x));
+            if (pt != null && ModelDb.GetById<PowerModel>(ModelDb.GetId(pt)).StackType.ToString() == "Single"
+                && c.DynamicVars.Values.All(v => v.Name == pn)) res = pn;
+        }
+        catch { }
+        return singlePower[t] = res;
     }
 
     // ----- Hiro (study): real damage / block numbers -----
@@ -2372,7 +2840,7 @@ sealed class Policy
     // an explicit Cards variable. The learned base draw weight can be negative.
     double DrawFollowUp(PlayerCombatState pcs, double count, int left)
     {
-        if (count <= 0 || this["w_draw_energy"] <= 0) return 0;
+        if (count <= 0 || noDraw || this["w_draw_energy"] <= 0) return 0;
         var pile = pcs.DrawPile.Cards.Count > 0 ? pcs.DrawPile.Cards : pcs.DiscardPile.Cards;
         double zero = pile.Count == 0 ? 0 : pile.Count(k => !k.EnergyCost.CostsX && k.EnergyCost.GetResolved() == 0
             && k.Type is not (CardType.Status or CardType.Curse)) / (double)pile.Count;
@@ -2935,7 +3403,86 @@ sealed class Policy
         return turns >= 1 + Math.Max(2, 0.75 * cycle) && parts < 9 ? "LeiaSimpleSpearForm" : "LeiaSwordTechniqueForm";
     }
 
-    internal sealed record Cand(CardModel Card, int Cost, bool X, double Single, double Aoe, double Block, double Other, Creature? Target, int Priority, int Vuln = 0, double Gain = 0, DashPlan Dash = default, double Cut = 0, double Live = 0);
+    /// <summary>relic_*: relics whose trigger depends on what is played this turn, read once per plan.</summary>
+    sealed class RelicPlan
+    {
+        public bool Any, Vambrace, Parry, Rod; public int PlayLimit = int.MaxValue, XBonus;
+        public int Opener = -1, Kusa = -1, Fan = -1, Shuriken = -1, Kunai = -1, Nunchaku = -1, Watch = -1;
+        public double Wisp, Wind, Permafrost, Clasp, Ripple, Orichalcum, Calendar, Remnant = double.PositiveInfinity;
+        bool artOfWar, tears, piece, mummy;
+        static readonly Dictionary<(Type, string), System.Reflection.MemberInfo?> members = new();
+        static object? Get(RelicModel r, string name)
+        {
+            const System.Reflection.BindingFlags F = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            var key = (r.GetType(), name);
+            System.Reflection.MemberInfo? m;
+            lock (members) if (!members.TryGetValue(key, out m)) members[key] = m = (System.Reflection.MemberInfo?)r.GetType().GetProperty(name, F) ?? r.GetType().GetField(name, F);
+            try { return m is System.Reflection.PropertyInfo pi ? pi.GetValue(r) : (m as System.Reflection.FieldInfo)?.GetValue(r); } catch { return null; }
+        }
+        static int Int(RelicModel r, string name) => Get(r, name) is { } o ? Convert.ToInt32(o) : 0;
+        static double V(RelicModel r, string name, double def) => r.DynamicVars.TryGetValue(name, out var d) ? (double)d.BaseValue : def;
+        /// <summary>Triggers of an "every n cards" relic when k more are played (count so far -1 = relic not owned).</summary>
+        public int Every(int count, int k, int n) => count < 0 ? 0 : (count % n + k) / n;
+
+        public static RelicPlan Make(Policy p, Player player, PlayerCombatState pcs, ICombatState combat)
+        {
+            var o = new RelicPlan();
+            bool blk = p["relic_block"] > 0, dmg = p["relic_dmg"] > 0, hp = p["relic_hp"] > 0, next = p["relic_next"] > 0, lim = p["relic_limit"] > 0;
+            if (!blk && !dmg && !hp && !next && !lim && p["relic_vambrace"] <= 0) return o;
+            foreach (var r in player.Relics)
+                switch (r.GetType().Name)
+                {
+                    case "Orichalcum" or "FakeOrichalcum" when blk: o.Orichalcum += V(r, "Block", 6); break;
+                    case "RippleBasin" when blk:
+                        if (!MegaCrit.Sts2.Core.Combat.CombatManager.Instance.History.CardPlaysFinished.Any(e => e.HappenedThisTurn(combat)
+                            && e.CardPlay.Card.Type == CardType.Attack && e.CardPlay.Card.Owner == player)) o.Ripple = V(r, "Block", 4);
+                        break;
+                    case "CloakClasp" when blk: o.Clasp = V(r, "Block", 1); break;
+                    case "OrnamentalFan" when blk: o.Fan = Int(r, "AttacksPlayedThisTurn"); break;
+                    case "DaughterOfTheWind" when blk: o.Wind = V(r, "Block", 1); break;
+                    case "Permafrost" when blk: if (Get(r, "ActivatedThisCombat") is false) o.Permafrost = V(r, "Block", 7); break;
+                    case "LetterOpener" when dmg: o.Opener = Int(r, "SkillsPlayedThisTurn"); break;
+                    case "Kusarigama" when dmg: o.Kusa = Int(r, "AttacksPlayedThisTurn"); break;
+                    case "LostWisp" when dmg: o.Wisp = 1; break;
+                    case "ParryingShield" when dmg: o.Parry = true; break;
+                    case "StoneCalendar" when dmg: if (pcs.TurnNumber == (int)V(r, "DamageTurn", 7)) o.Calendar = V(r, "Damage", 52); break;
+                    case "TungstenRod" when hp: o.Rod = true; break;
+                    case "BeatingRemnant" when hp: o.Remnant = Math.Max(0, V(r, "MaxHpLoss", 20) - (Get(r, "DamageReceivedThisTurn") is decimal d ? (double)d : 0)); break;
+                    case "ArtOfWar" when next: o.artOfWar = Get(r, "AnyAttacksPlayedThisTurn") is false; break;
+                    case "PaelsTears" when next: o.tears = true; break;
+                    case "Pocketwatch" when next: o.Watch = Int(r, "_cardsPlayedThisTurn"); break;
+                    case "Shuriken" when next: o.Shuriken = Int(r, "AttacksPlayedThisTurn"); break;
+                    case "Kunai" when next: o.Kunai = Int(r, "AttacksPlayedThisTurn"); break;
+                    case "Nunchaku" when next: o.Nunchaku = Int(r, "AttacksPlayed"); break;
+                    case "GamePiece" when next: o.piece = true; break;
+                    case "MummifiedHand" when next: o.mummy = true; break;
+                    case "Vambrace" when p["relic_vambrace"] > 0: o.Vambrace = Get(r, "BlockGainedThisCombat") is false; break;
+                    case "VelvetChoker" when lim: o.PlayLimit = Math.Max(0, (int)V(r, "Cards", 6) - Int(r, "_cardsPlayedThisTurn")); break;
+                    case "ChemicalX" when lim: o.XBonus = (int)V(r, "Increase", 2); break;
+                }
+            o.Any = o.Vambrace || o.Opener >= 0 || o.Kusa >= 0 || o.Fan >= 0 || o.Wisp > 0 || o.Wind > 0 || o.Permafrost > 0 || o.Clasp > 0 || o.Ripple > 0
+                || o.Orichalcum > 0 || o.artOfWar || o.tears || o.piece || o.mummy || o.Watch >= 0 || o.Shuriken >= 0 || o.Kunai >= 0 || o.Nunchaku >= 0;
+            return o;
+        }
+
+        /// <summary>What the turn's plays give for later turns: energy, cards, Strength / Dexterity.</summary>
+        public double Next(Policy p, int atk, int sk, int pw, int cards, double energyLeft, double turns)
+        {
+            double k = p["relic_next"], v = 0;
+            if (k <= 0) return 0;
+            double later = Math.Clamp(turns - 1, 0, 1), stat = Math.Clamp((turns - 1) / 3.0, 0, 1.5);
+            if (artOfWar && atk == 0) v += p["w_energy"] * later;
+            if (tears && energyLeft > 0) v += 2 * p["w_energy"] * later;
+            if (Watch >= 0 && Watch + cards <= 3) v += 1.0 * later;
+            v += p["w_str"] * 1.5 * stat * Every(Shuriken, atk, 3) + p["w_dex"] * 1.5 * stat * Every(Kunai, atk, 3);
+            v += p["w_energy"] * Every(Nunchaku, atk, 10);
+            if (piece && !p.noDraw) v += 0.4 * pw;
+            if (mummy) v += p["w_energy"] * pw;
+            return k * v;
+        }
+    }
+
+    internal sealed record Cand(CardModel Card, int Cost, bool X, double Single, double Aoe, double Block, double Other, Creature? Target, int Priority, int Vuln = 0, double Gain = 0, DashPlan Dash = default, double Cut = 0, double Live = 0, double Vig = 0);
 
     /// <summary>
     /// 整回合規劃：列舉手牌在能量內的所有組合，模擬「傷害分配 → 擊殺 → 剩餘敵人意圖 − 格擋 = 承受傷害」，
@@ -3280,13 +3827,14 @@ sealed class Policy
 
     (CardModel card, Creature? target)? ChooseCardCore(Player player, ICombatState combat, int turn, ISet<CardModel> tried)
     {
-        LastPlanValue = double.NaN; LastFirst = default;
-        SuckGrowth = this["suck_growth"];
+        LastPlanValue = double.NaN; LastFirst = default; LastSet = null;
+        SuckGrowth = this["suck_growth"]; BossGrowth = (int)this["b2_growth"]; BossForms = this["b2_forms"];
         TrueDmg = this["miria_true_dmg"] > 0 && MiriaOn(player);
         TrueBlk = this["miria_true_blk"] > 0 && MiriaOn(player);
         bool hiro = IsHiro(player);
         HiroDmg = hiro && this["hiro_dmg"] > 0; HiroBlk = hiro && this["hiro_blk"] > 0;
         bool hiroDog = hiro && this["hiro_dog"] > 0;
+        double vigor = this["hiro2_vigor"] > 0 && !(player.Character.GetType().Name == "SakurabaEma" && this["ema_powered"] > 0) && (MagoPrev != null || HiroDmg) ? PowerAmt(player.Creature, "VigorPower") : 0;
         bool coco = CocoRules.IsCoco(player);
         CocoSetTo = coco && (this["coco_majoka"] > 0 || this["coco_seq"] > 0);
         bool cocoLive = coco && this["coco_live"] > 0;
@@ -3297,7 +3845,7 @@ sealed class Policy
         PreTurnDotAware = this["pre_turn_dot"] > 0;
         FriendlyFireAware = this["mp_ff"] > 0;
         JigaiAware = this["jigai_rule"] > 0;
-        ConstrictAware = this["constrict_rule"] > 0;
+        ConstrictAware = this["constrict_rule"] > 0; EndTurnAware = this["b2_endturn"] > 0;
         HandHazardAware = this["hand_dmg_in"] > 0;
         double? remTurns = null;
         var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
@@ -3316,6 +3864,16 @@ sealed class Policy
         if (this["sloth_draw"] > 0 && player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "SlothPower") is { } slothD
             && slothD.Amount - slothD.DisplayAmount <= pcs.Hand.Cards.Count(k => k.CanPlay(out _, out _)))
             drawW = 0;
+        noDraw = this["relic_nodraw"] > 0 && (HasRelic(player, "Fiddle") || HasPw(player.Creature, "NoDrawPower"));
+        if (noDraw) drawW = 0;
+        if (this["b2_chain"] > 0 && HasPw(player.Creature, "ChainsOfBindingPower"))
+        {
+            var can = pcs.Hand.Cards.Where(k => !k.EnergyCost.CostsX && k.CanPlay(out _, out _)).ToList();
+            bool B(CardModel k) => k.Affliction?.GetType().Name == "Bound";
+            double use = can.Where(k => !B(k)).Sum(k => Math.Max(0, k.EnergyCost.GetResolved()))
+                         + can.Where(B).Select(k => (double)Math.Max(0, k.EnergyCost.GetResolved())).DefaultIfEmpty(0).Max();
+            if (energy > use) drawW = DrawWeight + this["b2_chain"] * Math.Min(1, (energy - use) / 2.0);
+        }
         debuffPayoff = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Any(k => DebuffTransfer.Contains(k.GetType().Name));
         // 自身減益層數（LuckTransfer 會以 ×4 轉給敵人）
 
@@ -3338,6 +3896,12 @@ sealed class Policy
         double clipBlock = anan && player.Relics.FirstOrDefault(r => r.GetType().Name == "Clipboard") is { } clipR && clipR.DynamicVars.TryGetValue("Block", out var clipV) ? (double)clipV.BaseValue : 0;
         var locked = new HashSet<CardModel>();
         bool nano = NanokaRules.Is(player);
+        string chName = player.Character?.GetType().Name ?? "";
+        bool ownPanic = leia && this["leia_panic"] > 0 || miria && this["miria_panic"] > 0 || anan && this["anan_panic"] > 0 || sherry && this["sherry_panic"] > 0;
+        bool ownWlm = meruru && this["meruru_wlm"] > 0 || nano && this["nano_wlm"] > 0 || sherry && this["sherry_witch"] > 0
+            || chName == "JogasakiNoah" && this["noah_wlm"] > 0;
+        bool setBuff = this["common_setbuff"] > 0 && !(coco && this["coco_seq"] > 0) && !(hiro && this["hiro_seq"] > 0) && !(isMago && this["mago_setbuff"] > 0)
+            && !(anan && this["anan_setbuff"] > 0) && !(sherry && this["sherry_seq"] > 0) && !(chName == "JogasakiNoah" && this["noah_seq"] > 0);
         foreach (var c in VirtualHand == null ? pcs.Hand.Cards : pcs.Hand.Cards.Append(VirtualHand))
         {
             if (tried.Contains(c)) continue;
@@ -3435,6 +3999,8 @@ sealed class Policy
             // X 費攻擊（電刑：X 次傷害）：段數 = 可用能量（沒有 Repeat／CalculatedHits 時）
             if (x && this["x_hits"] > 0 && c.Type == CardType.Attack && Var(c, "Repeat") <= 0 && !c.DynamicVars.ContainsKey("CalculatedHits"))
                 hits = Math.Max(0, energy);
+            if (miria && this["miria2_read"] > 0) hits = LeiaHits(c, player, hits);
+            if (this["common_zero"] > 0 && hits <= 0 && HandHitCards.Contains(c.GetType().Name)) continue;
             double dmg = AttackDamage(c, includeExtra: true) * hits;
             if (c.GetType().Name == "EnergySword")
             {
@@ -3516,6 +4082,7 @@ sealed class Policy
             if (this["self_damage"] > 0 && IsSelfDamage(c) && dmg > 0)
             {
                 int unmetNow = Math.Max(0, IncomingDamage(player, combat) - player.Creature.Block);
+                if (this["common_suicide"] > 0 && !(nano && this["nano_suicide"] > 0) && IsExecution(c)) dmg *= 1 + PowerAmt(player.Creature, "WardenCommandPower");
                 if (dmg + unmetNow >= player.Creature.CurrentHp) continue;
                 other -= this["self_damage"] * this["w_block"] * dmg / 10.0;
                 dmg = 0;
@@ -3877,6 +4444,12 @@ sealed class Policy
                 if (sus <= th && sus + sg > th) susCost += this["w_hp_taken"] * 5 * Math.Max(1, 4 - 0.5 * (turn - 1));
                 other -= this["sus_rule"] * susCost;
             }
+            if (CommonAlibi && c.GetType().Name == "Alibi" && PowerAmt(player.Creature, "SusPower") is var sus0 && sus0 > 0)
+            {
+                int th0 = player.PlayerCombatState!.Pets.Any(pt => pt.IsAlive && pt.Monster?.GetType().Name.Contains("Ema") == true) ? 20 : 10;
+                other += this["sus_rule"] * 0.05 * 2 * (1 + sus0 / (double)th0);
+                if (sus0 > th0 && sus0 - 2 <= th0) other += this["sus_rule"] * this["w_hp_taken"] * 5 * 2;   // no BadEnd next turns
+            }
             // 給予技能按鈕的能力牌：之後每隔數回合可免費發動技能，前期打出價值高（後期回合少，隨回合遞減）
             if (this["use_skills"] > 0 && CharacterSkills.GrantsNewSkill(c, player))
                 other += this["w_skill_card"] * Math.Max(0.3, 1 - 0.1 * (turn - 1));
@@ -4002,6 +4575,11 @@ sealed class Policy
                     other += this["hiro_life"] * this["w_hp_taken"] * (after - before) * Math.Min(6, Math.Max(0, remTurns.Value - 1));
                 }
             }
+            if (hiro && this["hiro2_lab"] > 0 && c.Type == CardType.Attack && HasPw(player.Creature, "LaboursOfHiroPower"))
+            {
+                double lm = 10 * (x ? energy : cost);
+                other += this["hiro2_lab"] * this["w_majoka"] * lm; mk += lm;
+            }
             if (majoka < 100 && majoka + mk >= 100) other += this["w_majoka_cross"];
             // mahou_chase (user's Meruru: Suicide picked to reach Majoka 100 -> GrandHeal joins the deck for good): while the
             // deck has no Mahou card yet, every Majoka step toward 100 in this fight is worth a share of that permanent card
@@ -4075,7 +4653,7 @@ sealed class Policy
                     other -= artiShare * Math.Max(0, debuffVal - 0.3);
                 }
             }
-            double cut = 0;
+            double cut = 0; bool cutCard = false;
             if (leia && this["leia_gaze"] > 0 && c.GetType().Name == "GazeGuiding" && enemies.Count > 0)
             {
                 tgt = enemies.OrderByDescending(e => ThreatOf(e, player)).First();
@@ -4099,8 +4677,12 @@ sealed class Policy
             // 對敵人的減傷（暫時減力量、虛弱）換算成本回合格擋：敵人這回合不攻擊時價值趨近 0，帶消耗的牌自然留到需要時
             if (this["w_reduce_block"] > 0 && FxT(c) is TargetType.AnyEnemy or TargetType.AllEnemies)
             {
-                double red = EnemyReduction(c, enemies, player);
-                block += this["w_reduce_block"] * red * (1 - artiShare);
+                if (this["hiro2_weak"] > 0 && FxT(c) == TargetType.AnyEnemy && !anan) cutCard = true;   // Anan: own target choice
+                else
+                {
+                    double red = EnemyReduction(c, enemies, player);
+                    block += this["w_reduce_block"] * red * (1 - artiShare);
+                }
             }
             // Weak on later enemy turns, by the enemy's move cycle (user 12/10: plan around known intents): -25% of the attacks it
             // makes during the turns the new stacks cover (this turn is in EnemyReduction) instead of a flat value per stack
@@ -4360,7 +4942,123 @@ sealed class Policy
                 if (!SherryRules.Adjust(this, c, player, enemies, energy, remTurns.Value, ref dmg, ref block, ref other, ref prio, ref tgt)) continue;
             }
             if (this["elec_rule"] > 0 && enemies.Count > 1 && c.GetType().Name == "Electrocution") dmg /= enemies.Count;
-            cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, (aoe ? dmg : nAoe) + trigAoe, block, other, tgt, prio, vuln, gain, dashPlan, cut, cocoLg));
+            if (CommonPrepare && c.GetType().Name == "Prepare") prio = Math.Max(prio, 8);   // discards what is left of the hand
+            if (this["common_panic"] > 0)
+            {
+                if (c.GetType().Name == "PanicButton" && !ownPanic)
+                {
+                    prio = 5;
+                    other -= this["common_panic"] * this["w_hp_taken"] * Math.Min(12, enemies.Sum(e => (double)NextThreat(e, player)));
+                }
+                if (block > 0 && c.Type != CardType.Power && HasPw(player.Creature, "NoBlockPower") && c.DynamicVars.ContainsKey("Block")) block = 0;
+            }
+            if (this["common_wlm"] > 0 && !ownWlm && c.GetType().Name == "WitchLanguageMastery")
+            {
+                // every enemy loses the damage I am dealt, blocked or not (all enemies lose the whole sum)
+                remTurns ??= RemainingTurns(player, pcs, enemies);
+                int nW = (int)Math.Clamp(Math.Ceiling(remTurns.Value), 1, 6);
+                double sumW = enemies.Sum(e => FutureAttacks(e, player, nW).Sum());
+                other += this["common_wlm"] * this["w_damage"] * enemies.Sum(e => Math.Min(e.CurrentHp + e.Block, sumW)) / 10.0
+                    - this["w_quality"] * CardValues.Quality(c) * 0.5 - CardValues.PlayBias(c) - this["w_power"] * Math.Clamp((remTurns.Value - 1) / 3.0, 0, 1.5);
+            }
+            if (setBuff && c.Type == CardType.Skill && dmg <= 0 && MajokaGain(c) > 0) prio = Math.Min(prio, 1);
+            if (this["common_fop"] > 0 && c.GetType().Name == "FutureOfPotions" && !(meruru && this["meruru_fop"] > 0))
+                other += this["common_fop"] * this["w_hp_taken"] * 0.8 * Math.Min(player.Creature.MaxHp - player.Creature.CurrentHp, 0.2 * dmg);
+            if (this["common_power"] > 0 && !cocoLocked && c.GetType().Name is "WardenCommand" or "Prison" or "Wall")
+            {
+                remTurns ??= RemainingTurns(player, pcs, enemies);
+                double later = Math.Clamp(remTurns.Value - 1, 0, 8), gen = this["w_power"] * Math.Clamp((remTurns.Value - 1) / 3.0, 0, 1.5), val;
+                var allC = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Where(k => k != c).ToList();
+                if (c.GetType().Name == "WardenCommand")
+                {
+                    // each later turn: the Execution cards drawn are played twice, and one more (random, Ethereal) arrives, also played twice
+                    int ex = allC.Count(IsExecution);
+                    if (this["warden_rule"] > 0) other -= this["warden_rule"] * (ex + (IsExecution(c) ? 1 : 0));
+                    val = later * (Math.Min(2, 5.0 * ex / Math.Max(1, allC.Count)) + 1.2);
+                }
+                else if (c.GetType().Name == "Prison")
+                {
+                    double per = Var(c, "PrisonPower"), foesHp = enemies.Sum(e => (double)(e.CurrentHp + e.Block));
+                    other -= this["w_var_other"] * per;
+                    val = foesHp * (1 - MajokaMul(majoka) / MajokaMul(majoka + per * later / 2)) / 10.0
+                        + (majoka < 100 && majoka + per * later >= 100 && !HasMahou(player) ? this["w_majoka_cross"] : 0);
+                }
+                else if (HasPw(player.Creature, "WallPower")) val = -5;   // Single stack: a second copy does nothing
+                else val = later * 0.4 * enemies.Sum(e => (ThreatOf(e, player) + (double)NextThreat(e, player)) / 2) / 10.0;
+                other += this["common_power"] * val - gen;
+            }
+            if (miria && this["miria2_read"] > 0 && c.GetType().Name is "Ignite" or "SanFindsClue")
+            {
+                remTurns ??= RemainingTurns(player, pcs, enemies);
+                other += this["miria2_read"] * this["w_damage"] * 2 * MajokaMul(majoka) * Math.Clamp(remTurns.Value - 0.5, 0, 6) / 10.0;
+            }
+            if (miria && this["miria2_heal"] > 0 && c.TargetType == TargetType.Self && Var(c, "HealingPower") + Var(c, "PoisonPower") > 0)
+            {
+                remTurns ??= RemainingTurns(player, pcs, enemies);
+                int ticks = this["miria2_ramen"] > 0 && StallActive(combat) ? 8 : (int)Math.Clamp(Math.Round(remTurns.Value), 0, 8);
+                double Ticks(double have, double add) => Enumerable.Range(0, ticks).Sum(t => Math.Max(0, have + add - t) - Math.Max(0, have - t));
+                double hn = Var(c, "HealingPower"), pn = Var(c, "PoisonPower"), missing = player.Creature.MaxHp - player.Creature.CurrentHp;
+                double heal = Math.Min(Ticks(PowerAmt(player.Creature, "HealingPower"), hn), missing + 4), hurt = Ticks(PowerAmt(player.Creature, "PoisonPower"), pn);
+                other -= this["w_heal"] * hn - (debuffPayoff ? 0 : this["w_self_debuff"] * pn);
+                other += this["miria2_heal"] * this["w_hp_taken"] * (heal - hurt);
+                if (PowerAmt(player.Creature, "PoisonPower") + pn >= player.Creature.CurrentHp) continue;
+            }
+            if (miria && this["miria2_power"] != 0 && MiriaSetup(c, player, pcs, enemies, remTurns ??= RemainingTurns(player, pcs, enemies)) is { } su)
+            {
+                double gen = c.Type == CardType.Power ? this["w_power"] * Math.Clamp((remTurns.Value - 1) / 3.0, 0, 1.5) : 0;
+                other += this["miria2_power"] * (su - gen);
+                if (c.GetType().Name == "MovieNoise" && pcs.Hand.Cards.Any(IsMovie)) prio = -1;   // the movies of this turn already hit
+            }
+            if (this["hiro2_single"] > 0 && c.Type == CardType.Power && SinglePowerOf(c) is { } sgl
+                && (HasPw(player.Creature, sgl) || sgl == "EmaDogAttackPower" && DogAttacking(pcs))) continue;
+            if (hiro && this["hiro2_mk0"] > 0 && c.Type != CardType.Attack && c.Type != CardType.Power && !x && (cost == 0 || this["hiro2_mk0"] >= 2) && MajokaGain(c) > 0) prio = -1;
+            if (hiro && this["hiro2_dl_late"] > 0 && c.GetType().Name == "DeathLoop")
+            {
+                remTurns ??= RemainingTurns(player, pcs, enemies);
+                double hitAvg = enemies.Sum(e => (ThreatOf(e, player) + (double)NextThreat(e, player)) / 2);
+                if (player.Creature.CurrentHp - 0.5 * hitAvg * remTurns.Value > this["hiro2_dl_safe"] * player.Creature.MaxHp) other -= this["hiro2_dl_late"];
+            }
+            if (hiro && this["hiro2_cards"] > 0)
+            {
+                double susNow = PowerAmt(player.Creature, "SusPower");
+                string hn = c.GetType().Name;
+                if (hn is "Perjury" or "Accomplice" && susNow <= 0) continue;
+                if (hn == "Perjury" && c.DynamicVars.TryGetValue("SusPower", out var pjv))
+                {
+                    remTurns ??= RemainingTurns(player, pcs, enemies);
+                    double str = Math.Min(susNow, (double)pjv.BaseValue);
+                    // more Suspicion can still come from this hand: wait for it
+                    if (str < (double)pjv.BaseValue && pcs.Hand.Cards.Any(k => k != c && !tried.Contains(k) && SusGain(k) > 0 && k.EnergyCost.GetResolved() <= energy && k.CanPlay(out _, out _))) other -= 0.5;
+                    double hitsTurn = 2 + pcs.Hand.Cards.Where(k => k.Type == CardType.Attack).Select(k => (double)Hits(k)).DefaultIfEmpty(0).Average();
+                    other += this["w_damage"] * str * MajokaMul(majoka) * hitsTurn * Math.Clamp(remTurns.Value, 1, 6) / 10.0;
+                    prio = -1;
+                }
+                if (hn == "MusouKen")
+                {
+                    double mb = c.DynamicVars.TryGetValue("MusouKenPower", out var mkv) ? (double)mkv.BaseValue : 50;
+                    double hitM = mb * MajokaMul(majoka) * 1.2;
+                    other += this["w_damage"] * Math.Min(hitM, tgt == null ? hitM : tgt.CurrentHp + tgt.Block) / 10.0;
+                    prio = 9;
+                }
+                if (hn == "WitchesSabbath")
+                {
+                    double left = enemies.Sum(e => Math.Max(0, e.CurrentHp + e.Block - dmg));
+                    other -= this["w_damage"] * left * (1 - 1 / MajokaMul(majoka)) / 10.0;
+                    if (left > 0 && HasPw(player.Creature, "DeathLoopPower")) other -= this["w_hp_taken"] * player.Creature.MaxHp * Math.Min(100, majoka) / 100.0;
+                    prio = 8;
+                }
+            }
+            double vigShare = vigor > 0 && c.Type == CardType.Attack && dmg > 0 && !(hiro && IsDogCard(c)) ? VigorShare(c, vigor) : 0;
+            if (cutCard && cut <= 0)
+            {
+                var cl = enemies.Select(e => (e, r: this["w_reduce_block"] * CutOn(c, e, player))).Where(t => t.r > 0).OrderByDescending(t => t.r).Take(2).ToList();
+                bool plain = dmg <= 0 && !aoe && nAoe <= 0;
+                if (cl.Count > 0 && plain) { tgt = cl[0].e; cut = cl[0].r; }
+                else if (tgt != null) cut = cl.Where(t => t.e == tgt).Sum(t => t.r);
+                foreach (var (e, r) in cl)
+                    if (e != tgt) cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, (aoe ? dmg : nAoe) + trigAoe, block, other, e, prio, vuln, gain, dashPlan, r, cocoLg, vigShare));
+            }
+            cands.Add(new Cand(c, cost, x, aoe ? 0 : dmg, (aoe ? dmg : nAoe) + trigAoe, block, other, tgt, prio, vuln, gain, dashPlan, cut, cocoLg, vigShare));
             // 被包圍：指定目標的牌另提供「打向另一側」的版本，讓組合評估能安排回合結束的朝向（同一張牌只會選一個版本）
             if (this["facing_rule"] > 0 && c.TargetType == TargetType.AnyEnemy && tgt != null && FacingSide(player) != 0 && Side(tgt) != 0)
             {
@@ -4369,12 +5067,14 @@ sealed class Policy
             }
         }
         LastPlanValue = double.NaN;
+        if (VirtualHand != null) VirtualCand = cands.FirstOrDefault(k => k.Card == VirtualHand);
+        double stallKeep = double.PositiveInfinity;   // hiro2_stall_dmg: the set's damage must stay below this
         // stall (user play 12/12): with a potion engine and one harmless enemy left, keep it alive and heal up first
-        if (Stalling(player, combat, turn) || CatDelay(player, combat, turn)) cands = cands.Where(k => k.Single + k.Aoe <= 0).ToList();
+        if (Stalling(player, combat, turn) || CatDelay(player, combat, turn)) cands = cands.Where(k => k.Single + k.Aoe <= 0 || miria && IsMovie(k.Card)).ToList();
         else if (LoopTarget(player, combat, turn) is { } keep)
         {
             // do not hit the kept enemy (no AoE, no single hit on it), do not block; other enemies are still attacked
-            cands = cands.Where(k => k.Block <= 0 && k.Aoe <= 0 && !(k.Single > 0 && (k.Target == keep || k.Target == null))).ToList();
+            cands = cands.Where(k => k.Block <= 0 && (this["hiro2_weak"] <= 0 || k.Cut <= 0) && k.Aoe <= 0 && !(k.Single > 0 && (k.Target == keep || k.Target == null))).ToList();
             // loop_majoka (user 12/17): the revive heals min(Majoka at death, 100)% max HP and Majoka never drops in a fight, so
             // every Majoka step played before the lethal hit is that much more heal
             int mk0 = MajokaOf(player);
@@ -4385,6 +5085,11 @@ sealed class Policy
         }
         else if (WvStall(player, combat, turn))
             cands = cands.Where(k => k.Single + k.Aoe <= 0 || k.Card.TargetType == TargetType.Self || MajokaGain(k.Card) > 0).ToList();
+        else if ((hiro || miria) && this["hiro2_stall_dmg"] > 0 && MajokaStall(player, combat, turn) || meruru && Mer2Stall(player, combat, turn))
+        {
+            cands = cands.Where(k => k.Card.GetType().Name != "EmaDogAttack" && (k.Single + k.Aoe <= 0 || !k.X && Var(k.Card, "BurnPower") + Var(k.Card, "PoisonPower") + Var(k.Card, "DoomPower") + Var(k.Card, "BeheadedThreshold") <= 0)).ToList();
+            if (enemies.Count > 0) stallKeep = (enemies[0].CurrentHp + enemies[0].Block - 4) / Math.Max(1, TakeMul(enemies[0], player));
+        }
         else if (MajokaStall(player, combat, turn))
             cands = cands.Where(k => k.Single + k.Aoe <= 0 || k.Card.TargetType == TargetType.Self || Var(k.Card, "MajokaPower") > 0).ToList();
         // enc_smog_hand (Living Fog): Smoggy is on the player; the first skill played smogs every other skill this turn, but the
@@ -4399,13 +5104,53 @@ sealed class Policy
             cands = cands.Where(k => k.Card.Type == CardType.Power || k.Card.GetType().Name is not ("PanicButton" or "FastForge" or "GateOfBabylon")
                 && !(k.Card.Keywords.Contains(CardKeyword.Exhaust) && k.Single + k.Aoe + k.Block > 0)).ToList();
         if (sherry && this["sherry_idle"] > 0 && enemies.Count == 0) cands = cands.Where(k => !SherryRules.KeepWhenIdle(k.Card)).ToList();
+        if (this["b2_idle"] > 0 && enemies.Count == 0) cands = cands.Where(k => !UsedUp(k.Card, false)).ToList();
+        if (this["b2_ghost"] > 0 && enemies.Count > 0 && enemies.All(e => HasPw(e, "IntangiblePower"))
+            && enemies.Sum(e => e.CurrentHp + e.Block) > cands.Where(k => k.Card.Type == CardType.Attack).Sum(k => Math.Max(1, Hits(k.Card))))
+            cands = cands.Where(k => !UsedUp(k.Card, true)).ToList();
         if (cands.Count == 0) return null;
         if (TraceCands && tried.Count == 0)
             Console.WriteLine("      [cands] " + string.Join(", ", cands.Select(k => $"{k.Card.GetType().Name} s{k.Single:F0} a{k.Aoe:F0} b{k.Block:F0} o{k.Other:F2}")));
         if (cands.Count > 12) cands = cands.OrderByDescending(k => k.Other + k.Single / 10 + k.Aoe / 10 + k.Block / 10).Take(12).ToList();
 
+        if (this["b1_slip"] > 0 && enemies.Count == 1 && enemies[0].CurrentHp > 60 && HasPwAmt(enemies[0], "SlipperyPower") is > 0 and var slipS)
+        {
+            var atk = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Where(k => k.Type == CardType.Attack).ToList();
+            double hitsAll = atk.Sum(k => (double)Math.Max(1, Hits(k))), avgHit = hitsAll > 0 ? atk.Sum(k => AttackDamage(k) * Math.Max(1, Hits(k))) / hitsAll : 0;
+            cands = cands.Select(k =>
+            {
+                double d = k.Single + k.Aoe;
+                if (k.Card.Type != CardType.Attack || d <= 0 || avgHit <= 0) return k;
+                double h = Math.Max(1, Hits(k.Card)), inS = Math.Min(h, slipS), nd = inS * avgHit + (h - inS) * d / h;
+                return k with { Single = k.Single * nd / d, Aoe = k.Aoe * nd / d };
+            }).ToList();
+        }
+        // b1_giant: the fallen Waterfall Giant blows up at the end of this or the next turn and dies: its HP no longer matters
+        bool giantUp = this["b1_giant"] > 0 && enemies.Count == 1 && enemies[0].CurrentHp > 100_000_000;
+        if (giantUp)
+        {
+            bool blow = enemies[0].Monster?.NextMove?.Intents.OfType<MegaCrit.Sts2.Core.MonsterMoves.Intents.AttackIntent>().Any() == true;
+            int boom = blow ? IncomingDamage(player, combat) : 0;
+            bool weakOn = HasPwAmt(enemies[0], "WeakPower") > 0;
+            cands = cands.Select(k =>
+            {
+                double o = k.Other;
+                bool guards = k.Block > 0 || new[] { "DexterityPower", "IntangiblePower", "BufferPower", "PlatingPower", "HealingPower", "FloatPower", "ReflectPower" }.Any(n => Var(k.Card, n) > 0);
+                if (k.Card.Type is CardType.Power or CardType.Attack && !guards) o = Math.Min(o, blow ? 0.05 : 0.5);
+                if (blow && !weakOn && Var(k.Card, "WeakPower") > 0 && k.Card.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies) o += this["w_hp_taken"] * 0.25 * boom;
+                return k with { Single = 0, Aoe = 0, Other = o };
+            }).ToList();
+        }
         double hpFrac = (double)player.Creature.CurrentHp / Math.Max(1, player.Creature.MaxHp);
         double hpW = this["w_hp_taken"] * (1 + (1 - hpFrac));
+        if (this["b1_steam"] > 0 && enemies.Count == 1 && !giantUp && HasPwAmt(enemies[0], "SteamEruptionPower") is > 0 and var steamS)
+        {
+            double free = Math.Max(0, player.Creature.CurrentHp - this["b1_steam"] * Math.Max(0, steamS + 3 - 14));
+            hpW = this["w_hp_taken"] * (2 - free / Math.Max(1, player.Creature.MaxHp));
+        }
+        // b1_beckon: HP the still playable end-of-turn cards in hand take when they are not played
+        var handHurt = this["b1_beckon"] > 0 ? pcs.Hand.Cards.Where(k => k.HasTurnEndInHandEffect && !k.Keywords.Contains(CardKeyword.Unplayable))
+            .Select(k => (Card: k, Hurt: Var(k, "Damage") + Var(k, "HpLoss"))).Where(x => x.Hurt > 0).ToList() : new List<(CardModel Card, double Hurt)>();
         double lethalHp = player.Creature.CurrentHp;
         RelicRules.HpModel(player, this, ref hpW, ref lethalHp);
         bool gambitOn = GambitOn(player);
@@ -4446,14 +5191,17 @@ sealed class Policy
         var imbalanced = enemies.Select(e => HasPw(e, "ImbalancedPower")).ToArray();
         var shellCap = enemies.Select(e => this["damage_caps"] > 0 && e.Powers.FirstOrDefault(pw => pw.GetType().Name == "HardenedShellPower") is { } sp
             ? (double)Math.Max(1, sp.Amount > 0 ? sp.Amount : 20) : double.PositiveInfinity).ToArray();
-        var nextThreat = this["w_next_threat"] > 0 ? enemies.Select(e => NextThreat(e, player)).ToArray() : new double[enemies.Count];
+        var nextThreat = this["w_next_threat"] > 0 ? enemies.Select(e => NextThreat(e, player) + (BossGrowth > 0 ? EncounterRules.NextExtra(e, player) : 0)).ToArray() : new double[enemies.Count];
         // 被包圍：各敵人「在前方時」的威脅（目前在背後者 ÷1.5）；應面對攻擊總量較大的那側
         int facing = this["facing_rule"] > 0 ? FacingSide(player) : 0;
         var side = enemies.Select(Side).ToArray();
         var rawThreat = enemies.Select((e, i) => facing != 0 && side[i] != 0 && side[i] != facing ? threat[i] / 1.5 : (double)threat[i]).ToArray();
         int faceSide = facing == 0 ? 0
             : Enumerable.Range(0, enemies.Count).Where(i => side[i] == 1).Sum(i => rawThreat[i]) >= Enumerable.Range(0, enemies.Count).Where(i => side[i] == -1).Sum(i => rawThreat[i]) ? 1 : -1;
-        bool crabBal = CrabBalance(enemies);
+        bool crabBal = CrabBalance(enemies), crabFocus = CrabFocus(enemies);
+        var queenFirst = QueenFirst(player, enemies);
+        double endDmg = this["b2_endturn"] > 0 ? EndTurnDamage(player) : 0;
+        double enragePen = this["b2_enrage"] > 0 ? EncounterRules.EnragePen(player, combat, this) : 0;
         // powers that keep the combat going after their owner dies (Adaptable, Infested -> Wrigglers, SteamEruption, Stock, Surprise)
         bool adaptable = enemies.Any(e => e.Powers.Any(pw => pw.ShouldStopCombatFromEnding()));
         // Enemy-side damage taken multipliers (Vulnerable already on it x1.5, Flutter x0.5, ...): card previews have no target, so
@@ -4502,6 +5250,8 @@ sealed class Policy
         string curStance = player.Creature.Powers.Any(pw => pw.GetType().Name == "HighStancePower") ? "High"
             : player.Creature.Powers.Any(pw => pw.GetType().Name == "LowStancePower") ? "Low" : "Mid";
         bool doomOn = DoomAfterAct && (enemies.Any(e => DoomOf(e) > 0) || cands.Any(k => Var(k.Card, "EnemyDoom") > 0 || k.Card.GetType().Name == "TheTower" && DeckHas(k.Card, "Death")));
+        bool starOn = isMago && this["mago2_star"] > 0 && (HasPw(player.Creature, "TheStarPower") || cands.Any(k => k.Card.GetType().Name == "TheStar"));
+        double starNow = starOn ? PowerAmt(player.Creature, "TheStarPower") / 100.0 : 0;
         var doomCur = enemies.Select(e => doomOn ? (double)DoomOf(e) : 0).ToArray();
         bool deckMagician = doomOn && player.Deck.Cards.Any(k => k.GetType().Name == "TheMagician");
         bool leiaForge = leia && this["leia_forge"] > 0;
@@ -4551,6 +5301,8 @@ sealed class Policy
         int nBullets = nano && this["nano_bullet"] > 0 ? NanokaRules.Bullets(player) : int.MaxValue;
         bool nAcc = nano && this["nano_acc"] > 0;
         double accNow = nAcc ? PowerAmt(player.Creature, "AccuratePower") : 0, accGun = nAcc ? NanokaRules.GunBaseDamage(pcs, accNow) : 0;
+        double? remAll = null;
+        var rl = RelicPlan.Make(this, player, pcs, combat);
         double baseline = Evaluate(new List<Cand>());
         double bestV = double.NegativeInfinity;
         List<Cand>? bestSet = null;
@@ -4558,9 +5310,9 @@ sealed class Policy
         // Ceremonial Beast 的 Ringing：本回合只能打 1 張牌 → 只評估單張組合
         bool oneCard = this["ringing_rule"] > 0 && player.Creature.Powers.Any(pw => pw.GetType().Name == "RingingPower");
         // Knowledge Demon's Sloth: at most Amount cards per turn (DisplayAmount = cards played this turn) -> only sets that fit the slots left
-        int slothSlots = int.MaxValue;
+        int slothSlots = rl.PlayLimit;
         if (this["sloth_rule"] > 0 && player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "SlothPower") is { } sloth)
-            slothSlots = Math.Max(0, sloth.Amount - sloth.DisplayAmount);
+            slothSlots = Math.Min(slothSlots, Math.Max(0, sloth.Amount - sloth.DisplayAmount));
         for (int mask = 1; mask < 1 << n; mask++)
         {
             if (oneCard && (mask & (mask - 1)) != 0) continue;
@@ -4575,6 +5327,7 @@ sealed class Policy
                     set.Add(cands[i]); if (cands[i].X) hasX = true; else cost += cands[i].Cost;
                 }
             if (dup) continue;
+            if (this["hiro2_single"] > 0 && set.Count > 1 && set.Where(k => k.Card.Type == CardType.Power).GroupBy(k => k.Card.GetType()).Any(g => g.Count() > 1 && SinglePowerOf(g.First().Card) != null)) continue;
             if (nBullets < int.MaxValue && set.Sum(k => NanokaRules.BulletCost(k.Card)) > nBullets) continue;
             // FastForge takes three other hand cards out of the combat: the rest of the set must leave three to give up
             if (leiaForge && set.Count(k => k.Card.GetType().Name == "FastForge") is > 0 and var nForge
@@ -4606,19 +5359,21 @@ sealed class Policy
             if (this["bound_rule"] > 0 && set.Count(k => k.Card.Affliction?.GetType().Name == "Bound") > 1) continue;
             if (hasX && this["x_per_energy"] > 0)
             {
-                int rem = energy + gains - cost;
+                int rem = energy + gains - cost + rl.XBonus;
                 if (rem <= 0) continue;   // X 費牌在 0 能量時打出沒有效果
                 for (int i = 0; i < set.Count; i++)
                     if (set[i].X) set[i] = set[i] with { Single = set[i].Single * rem, Aoe = set[i].Aoe * rem, Block = set[i].Block * rem,
                         Other = set[i].Other + set[i].Dash.Score(rem) };
             }
+            if (stallKeep < 1e9 && set.Sum(k => k.Single + k.Aoe) is var sd && sd > 0 && sd * (set.Any(k => k.Vuln > 0) ? 1.5 : 1) >= stallKeep) continue;
             double v = Evaluate(set);
             if (kotoFlow) v += KotoLater(kotoLeft) - KotoLater(koto);
             if (kotoKeep > 0) v += kotoKeep * (kotoLeft - koto);
             if (v > bestV) { bestV = v; bestSet = set; }
         }
         LastPlanValue = Math.Max(bestV, baseline);
-        if (bestSet == null || bestV <= baseline + 1e-6) return null;
+        if (bestSet == null || bestV <= baseline + 1e-6) { LastSet = new(); return null; }
+        LastSet = bestSet.Select(k => k.Card).ToHashSet();
         // hiro_stance: a card whose best stance is the current one goes before the switch, the others after it
         var stFirst = stSeq && StancePlan(bestSet) is { } spB && spB.any ? spB.first : null;
         if (sherry && this["sherry_seq"] > 0 && bestSet.Any(k => k.Card.GetType().Name == "TrustingLeap"))
@@ -4629,6 +5384,8 @@ sealed class Policy
             .ThenByDescending(k => hanna ? HannaRules.OrderKey(this, k.Card, k.Single + k.Aoe * enemies.Count, bestSet.Select(b => b.Card), player) : 0)
             .ThenByDescending(k => k.Other).First();
         if (nAcc) first = NanoFirst(bestSet, first);
+        if (vigor > 0 && first.Vig > 0 && VigCarrier(bestSet) is { } vf && !ReferenceEquals(vf, first)
+            && (vf.X ? first.X : vf.Cost <= energy)) first = vf;
         LastFirst = (first.Single, first.Aoe, first.Block, first.Other, first.X ? energy : first.Cost);
         return (first.Card, first.Target);
 
@@ -4689,8 +5446,15 @@ sealed class Policy
         Cand? AccGun(List<Cand> set) => set.Where(k => NanokaRules.IsGunAttack(k.Card) && k.Single + k.Aoe > 0)
             .OrderByDescending(k => k.Vuln > 0 ? 1 : 0).ThenByDescending(k => k.Single + k.Aoe * enemies.Count).FirstOrDefault();
 
+        Cand? VigCarrier(List<Cand> set) => vigor <= 0 ? null : set.Where(k => k.Vig > 0).MaxBy(k => k.Vig * (k.Single + k.Aoe * enemies.Count));
+
         double Evaluate(List<Cand> set)
         {
+            if (vigor > 0 && set.Count(k => k.Vig > 0) > 1)
+            {
+                var vc = VigCarrier(set);
+                set = set.Select(k => k.Vig <= 0 || ReferenceEquals(k, vc) ? k : k with { Single = k.Single * (1 - k.Vig), Aoe = k.Aoe * (1 - k.Vig) }).ToList();
+            }
             double lg = cocoLive ? set.Sum(k => k.Live) : 0;
             if (cocoDep.Count > 0)
             {
@@ -4710,7 +5474,14 @@ sealed class Policy
                     set = set.Select(k => k.Card.Type != CardType.Attack ? k : k with { Single = k.Single * r, Aoe = k.Aoe * r }).ToList();
                 }
             }
+            if (setBuff && set.Count > 1 && set.Where(k => k.Card.Type == CardType.Skill).Sum(k => MajokaGain(k.Card)) is var mkC && mkC > 0)
+            {
+                double r = MajokaMul(majoka + mkC) / MajokaMul(majoka);
+                set = set.Select(k => k.Card.Type != CardType.Attack ? k : k with { Single = k.Single * r, Aoe = k.Aoe * r }).ToList();
+            }
             double v = set.Sum(k => k.Other);
+            if (hiro && this["hiro2_lab"] > 0 && set.Any(k => k.Card.GetType().Name == "LaboursOfHiro") && !HasPw(player.Creature, "LaboursOfHiroPower"))
+                v += this["hiro2_lab"] * this["w_majoka"] * 10 * set.Where(k => k.Card.Type == CardType.Attack).Sum(k => k.Cost);
             if (nAcc)
             {
                 double accAll = accNow + set.Where(k => NanokaRules.GivesAccurate(k.Card)).Sum(k => Var(k.Card, "AccuratePower"));
@@ -4740,6 +5511,25 @@ sealed class Policy
                         Aoe = k.Aoe > 0 ? (k.Aoe + sAdd * Hits(k.Card) * m0) * ratio : 0,
                     }).ToList();
                 }
+            }
+            if (isMago && this["mago2_echo"] > 0 && set.FirstOrDefault(k => k.Card.GetType().Name == "Echoes") is { } ec && set.Sum(k => MajokaGain(k.Card)) is var mE && mE > 0)
+            {
+                int t0 = 1 + (int)(4 * Math.Min(1.0, majoka / 100.0)), t1 = 1 + (int)(4 * Math.Min(1.0, (majoka + mE) / 100.0));
+                v += ec.Other * ((double)t1 / t0 - 1);
+            }
+            if (isMago && this["mago2_moon"] > 0 && set.Any(k => k.Card.GetType().Name == "TheMoon") && set.Any(k => Var(k.Card, "EnemyDoom") > 0))
+            {
+                double dAdd = set.Sum(k => Math.Max(0, Var(k.Card, "EnemyDoom")));
+                bool mag = player.Deck.Cards.Any(k => k.GetType().Name == "TheMagician");
+                set = set.Select(k =>
+                {
+                    if (k.Card.GetType().Name != "TheMoon") return k;
+                    int dn = k.Target != null ? DoomOf(k.Target) : 0;
+                    if (k.Target != null && HasPw(k.Target, "ArtifactPower")) return k;
+                    double extra = (dn + dAdd) * (mag ? 1.5 : 1) - dn, pct = (double)k.Card.DynamicVars["ExtraDamage"].BaseValue / 100
+                        * (DeckHas(k.Card, "TheSun") && DeckHas(k.Card, "TheStar") ? 2 : 1);
+                    return k with { Single = k.Single + extra * pct * RelicRules.MajokaMultiplier(majoka) };
+                }).ToList();
             }
             if (anan && this["anan_setbuff"] > 0 && set.Count > 1)
             {
@@ -4888,6 +5678,26 @@ sealed class Policy
                 single += (rd - 1) * dS; aoe += (rd - 1) * dA; block += (rb - 1) * dB;
                 v += this["stance_next"] * ((rd - 1) * this["w_damage"] * nextDmg / 10.0 + (rb - 1) * hpW * Math.Min(nextBlock, nextThreatSum));
             }
+            if (rl.Any)
+            {
+                int atkN = 0, skN = 0, pwN = 0; double bMax = 0, bSum = 0;
+                foreach (var k in set)
+                {
+                    if (k.Card.Type == CardType.Attack) atkN++; else if (k.Card.Type == CardType.Skill) skN++; else if (k.Card.Type == CardType.Power) pwN++;
+                    if (rl.Vambrace && k.Card.Type is CardType.Attack or CardType.Skill && k.Block > 0) { bMax = Math.Max(bMax, k.Block); bSum += k.Block; }
+                }
+                if (rl.Vambrace && bSum > bMax) block -= (bSum - bMax) / 2;
+                aoe += 5 * rl.Every(rl.Opener, skN, 3) + 8 * rl.Wisp * pwN;
+                single += 6 * rl.Every(rl.Kusa, atkN, 3);
+                double cardBlk = 4 * rl.Every(rl.Fan, atkN, 3) + rl.Wind * atkN + (pwN > 0 ? rl.Permafrost : 0);
+                bool noBlk = player.Creature.Block + block + cardBlk <= 0;
+                block += cardBlk;
+                if (rl.Clasp > 0) block += rl.Clasp * Math.Max(0, pcs.Hand.Cards.Count - set.Count);
+                if (rl.Ripple > 0 && atkN == 0) block += rl.Ripple;
+                if (rl.Orichalcum > 0 && noBlk) block += rl.Orichalcum;
+                v += rl.Next(this, atkN, skN, pwN, set.Count, energy + set.Sum(k => k.Gain) - set.Where(k => !k.X).Sum(k => k.Cost) - (set.Any(k => k.X) ? 99 : 0),
+                    remAll ??= RemainingTurns(player, pcs, enemies));
+            }
             // 擊殺模擬：群傷先套用，單體傷害依「威脅 / 剩餘 HP」高者優先集中
             // 硬化外殼：每回合最多失去 cap 點生命（格擋另計）
             var room = enemies.Select((e, i) => shellCap[i]).ToArray();
@@ -4927,8 +5737,8 @@ sealed class Policy
             double dealt = aoe * enemies.Count;
             var dmgTo = new double[enemies.Count];
             var order = Enumerable.Range(0, enemies.Count).Where(i => hp[i] > 0)
-                .OrderBy(i => ill[i] ? 1 : 0).ThenBy(i => minionLow[i] && hp[i] > single ? 1 : 0)
-                .ThenByDescending(i => crabBal ? hp[i] : (threat[i] + soft[i] + 1) / Math.Max(1, hp[i])).ToList();
+                .OrderBy(i => ill[i] ? 1 : 0).ThenBy(i => queenFirst != null && enemies[i] != queenFirst ? 1 : 0).ThenBy(i => minionLow[i] && hp[i] > single ? 1 : 0)
+                .ThenByDescending(i => crabFocus ? -hp[i] : crabBal ? hp[i] : (threat[i] + soft[i] + 1) / Math.Max(1, hp[i])).ToList();
             double pool = single;
             // mago_doom_end: HP share of hp[i] (without block); an enemy whose HP falls to its Doom dies after its attack
             var doom = doomCur;
@@ -4945,7 +5755,10 @@ sealed class Policy
                 }
             }
             double[]? blkLeft = doomOn ? enemies.Select((e, i) => Math.Max(0, e.Block - aoe)).ToArray() : null;
-            bool Doomed(int i) => doomOn && hp[i] > 0 && doom[i] > 0 && hp[i] - blkLeft![i] <= doom[i] / takeMul[i];
+            double starMul = starOn ? starNow + set.Where(k => k.Card.GetType().Name == "TheStar").Sum(k => Var(k.Card, "ReflectMultiplier")) : 0;
+            bool Doomed(int i) => doomOn && hp[i] > 0 && doom[i] > 0 && hp[i] - blkLeft![i] <= doom[i] / takeMul[i]
+                || starMul > 0 && hp[i] > 0 && threat[i] > 0 && hp[i] - (blkLeft?[i] ?? Math.Max(0, enemies[i].Block - aoe - dmgTo[i])) <= (starMul * threat[i] + doom[i]) / takeMul[i]
+                   && !enemies[i].Powers.Any(pw => pw.GetType().Name is "IntangiblePower" or "SlipperyPower" or "HardToKillPower" or "HardenedShellPower");
             if (doomOn)
             {
                 // full kill when the pool reaches it, else just enough to bring it under its Doom
@@ -4983,7 +5796,7 @@ sealed class Policy
                 }
             // Engine: when the last primary enemy dies and only secondary enemies (Minion: KinFollower, ...) are left, they die too.
             // So killing the leader (KinPriest) ends the combat; the kill math used to keep the followers' attacks coming.
-            if (this["leader_end"] > 0 && enemies.Count > 0)
+            if ((this["leader_end"] > 0 || this["b2_queen"] > 0 && enemies.Any(e => e.Monster?.GetType().Name == "Queen")) && enemies.Count > 0)
             {
                 bool anyPrimary = false, primaryAlive = false;
                 for (int i = 0; i < enemies.Count; i++)
@@ -5001,6 +5814,21 @@ sealed class Policy
             }
             if (al != null)
                 for (int i = 0; i < enemies.Count; i++) dealt += Math.Min(al.Pre[i], Math.Max(0, enemies[i].CurrentHp - preDot0[i]));
+            bool broke = false;   // b1_break: the phase change stuns the enemy, its move this turn does not come
+            if (this["b1_break"] > 0 && enemies.Count == 1 && hp[0] > 0)
+            {
+                var be = enemies[0];
+                int thr = Math.Max(HasPwAmt(be, "PlowPower"), HasPwAmt(be, "ShriekPower"));
+                broke = thr > 0 && be.CurrentHp > thr && Math.Min(be.CurrentHp - preDot[0], hp[0] * takeMul[0]) <= thr;
+            }
+            if (rl.Calendar > 0) for (int i = 0; i < enemies.Count; i++) if (hp[i] > 0) hp[i] = Math.Max(0, hp[i] - Math.Min(rl.Calendar / takeMul[i], room[i]));
+            if (rl.Parry && player.Creature.Block + block >= 10)
+            {
+                int living = 0, li = -1;
+                for (int i = 0; i < enemies.Count; i++) if (hp[i] > 0) { living++; li = i; }
+                if (living == 1 && hp[li] * takeMul[li] <= 6 && room[li] >= hp[li]) hp[li] = 0;
+                else if (living > 0) v += this["w_damage"] * 0.6;
+            }
             int kills = 0, doomKills = 0; double incoming = 0;
             // noah_endkill: n end-of-turn orb hits of p each on random living enemies, before the enemies act
             double nEndCut = 0;
@@ -5032,6 +5860,7 @@ sealed class Policy
             {
                 if (ravStun && hp[i] > 0 && HasPw(enemies[i], "RavenousPower")) continue;
                 if (al != null && al.Stun == i && hp[i] > 0) continue;
+                if (broke && hp[i] > 0) continue;
                 if (hp[i] <= 0)
                 {
                     kills++; v += this["w_kill"] * ((ill[i] ? 0 : 1) + (threat[i] + soft[i]) / 10.0);
@@ -5039,7 +5868,7 @@ sealed class Policy
                     if (crabBal && HasPw(enemies[i], "CrabRagePower") && Enumerable.Range(0, enemies.Count).Any(j => j != i && hp[j] > 0 && HasPw(enemies[j], "CrabRagePower")))
                         v -= this["crab_kill_pen"];
                 }
-                else if (doomOn && Doomed(i))
+                else if (Doomed(i))
                 {
                     doomKills++; v += this["w_kill"] * (ill[i] ? 0 : 1);
                     if (!noAttack) incoming += facing != 0 && side[i] != 0 ? rawThreat[i] * (side[i] == endFacing ? 1.0 : 1.5) : threat[i];
@@ -5048,8 +5877,15 @@ sealed class Policy
             }
             if (mSlam && mVuln <= 0) incoming *= 1.5;   // BodySlam makes us Vulnerable before the enemy turn
             double thornsBack = miria && this["miria_thorns"] > 0 ? ThornsBack(set, enemies) : 0;
+            double mThorns = isMago && this["mago2_thorns"] > 0 ? ThornsBack(set, enemies) : 0;
+            if (mThorns > 0)
+            {
+                if (mThorns - player.Creature.Block - block >= player.Creature.CurrentHp) return v - this["plan_lethal_penalty"];
+                incoming += mThorns;
+            }
             if (thornsBack > 0 && thornsBack - player.Creature.Block >= player.Creature.CurrentHp) return v - this["plan_lethal_penalty"];
             // Test Subject's Adaptable: "killing" it only starts its next form (it respawns instead of attacking) -> not the end of the combat
+            if (enragePen > 0 && kills == enemies.Count) v += enragePen * set.Count(k => k.Card.Type == CardType.Skill);
             if (enemies.Count > 0 && kills == enemies.Count && !(adaptable && this["adapt_rule"] > 0)) return v + 100 + this["w_damage"] * dealt / 10.0; // 本回合結束戰鬥
             if (doomKills > 0 && kills + doomKills == enemies.Count && !(adaptable && this["adapt_rule"] > 0)) v += this["mago_doom_win"];
             // 擊暈（等於少挨一回合攻擊）：鑽地（Tunneler）格擋被全部打掉；失衡（BowlbugRock）攻擊被完全格擋
@@ -5072,7 +5908,7 @@ sealed class Policy
                         && e.CurrentHp > plow.Amount && hp[i] <= plow.Amount)
                     {
                         int str = e.Powers.FirstOrDefault(pw => pw.GetType().Name == "StrengthPower")?.Amount ?? 0;
-                        v += this["plow_rule"] * (this["w_stun"] * hpW * Math.Max(threat[i], nextThreat[i]) + hpW * Math.Max(0, str) * 3);
+                        v += this["plow_rule"] * ((broke ? 0 : this["w_stun"]) * hpW * Math.Max(threat[i], nextThreat[i]) + hpW * Math.Max(0, str) * 3);
                     }
                 }
             }
@@ -5169,7 +6005,20 @@ sealed class Policy
             {
                 // a killed target no longer attacks: nothing left to cut
                 int gi = enemies.IndexOf(set.First(k => k.Cut > 0).Target!);
-                if (ananJigai)
+                if (this["hiro2_weak"] > 0 && !ananJigai)
+                {
+                    for (int i = 0; i < enemies.Count; i++)
+                    {
+                        if (hp[i] <= 0) continue;
+                        var on = set.Where(k => k.Cut > 0 && k.Target == enemies[i]).ToList();
+                        if (on.Count == 0) continue;
+                        // Weak does not add up: only the best of the cards whose cut is Weak alone counts
+                        bool WeakOnly(Cand k) => Var(k.Card, "WeakPower") > 0 && Var(k.Card, "StrengthLoss") + Var(k.Card, "EnemyStrengthLoss") <= 0;
+                        double ci = on.Where(k => !WeakOnly(k)).Sum(k => k.Cut) + on.Where(WeakOnly).Select(k => k.Cut).DefaultIfEmpty(0).Max();
+                        incoming = Math.Max(0, incoming - Math.Min(ci, threat[i]));
+                    }
+                }
+                else if (ananJigai)
                 {
                     for (int i = 0; i < enemies.Count; i++)
                         if (hp[i] > 0 && set.Where(k => k.Target == enemies[i]).Sum(k => k.Cut) is var ci && ci > 0) incoming = Math.Max(0, incoming - Math.Min(ci, threat[i]));
@@ -5185,7 +6034,10 @@ sealed class Policy
             }
             incoming = Math.Max(0, incoming - nEndCut);
             incoming *= sherryCut;
-            double taken = Math.Max(0, incoming - player.Creature.Block - block - endBlk);
+            if (hiro && this["hiro2_cards"] > 0 && set.Any(k => k.Card.GetType().Name == "MusouKen")) incoming *= 0.5;
+            double endTaken = 0, blkAll = player.Creature.Block + block;
+            if (endDmg > 0) { endTaken = Math.Max(0, endDmg - blkAll); blkAll = Math.Max(0, blkAll - endDmg); }
+            double taken = Math.Max(0, incoming - blkAll - endBlk);
             if (nr.Liquid > 0 && taken > 0)
             {
                 double ab = Math.Min(taken, nr.Liquid);
@@ -5233,7 +6085,7 @@ sealed class Policy
                 for (int i = 0; i < enemies.Count; i++)
                     if (hp[i] > 0 && threat[i] > 0 && !adaptable && hp[i] <= rapier * (1 + PowerAmt(player.Creature, "RapierMasteryPower")) * Math.Min(incoming, player.Creature.Block + block))
                         v += this["leia_counter"] * (this["w_kill"] * (1 + threat[i] / 10.0) + this["w_next_threat"] * hpW * nextThreat[i]);
-            double wasted = Math.Max(0, block - Math.Max(0, incoming - player.Creature.Block - endBlk));
+            double wasted = Math.Max(0, block - Math.Max(0, incoming + endDmg - player.Creature.Block - endBlk));
             int fireballs = fireball;
             if (al != null)
             {
@@ -5246,6 +6098,13 @@ sealed class Policy
                 double absorbed = Math.Min(taken, stacks * 3.0);
                 taken -= absorbed;
                 v -= this["fireball_cost"] * stacks;
+            }
+            if (taken > 0 && !noAttack && (rl.Rod || rl.Remnant < double.PositiveInfinity))
+            {
+                double hitsR = 0;
+                for (int i = 0; i < enemies.Count; i++) if (hp[i] > 0 && threat[i] > 0) hitsR += Math.Max(1, growth[i].hits);
+                if (rl.Rod && hitsR > 0 && incoming > 0) taken = Math.Max(0, taken - Math.Min(hitsR, Math.Ceiling(taken / (incoming / hitsR))));
+                taken = Math.Min(taken, rl.Remnant);
             }
             if (guardHeal > 0 && (noAttack || taken <= 0)) v += this["nano_safe"] * hpW * guardHeal;
             double toGuard = Math.Min(taken, guardHp);
@@ -5265,6 +6124,9 @@ sealed class Policy
                     double toDog = noAttack ? 0 : Math.Min(taken, dg);
                     taken -= toDog;
                     double left = dg - toDog;
+                    if (toDog > 0 && left <= 0 && this["hiro2_lab"] > 0
+                        && (HasPw(player.Creature, "LaboursOfHiroPower") || set.Any(k => k.Card.GetType().Name == "LaboursOfHiro")))
+                        v += this["hiro2_lab"] * this["w_str"] * 3;
                     v += this["hiro_dog_keep"] * this["w_hp_taken"] * Math.Min(left, 40);
                     if (hiroAmmo) v += this["hiro_dog_ammo"] * this["w_damage"] * left / 10.0;
                 }
@@ -5282,6 +6144,7 @@ sealed class Policy
                 if (rest >= heal) v -= this["plan_lethal_penalty"];
                 taken = player.Creature.CurrentHp + rest;
             }
+            taken += endTaken;
             v += this["w_damage"] * dealt / 10.0 - hpW * taken + this["w_block_excess"] * wasted / 10.0;
             if (raceK > 0) v += raceK * hpW * dealt;
             // deathloop_rule (Hiro): playing DeathLoop now (+50 Majoka) means a lethal hit revives at min(Majoka,100)% max HP
@@ -5303,7 +6166,10 @@ sealed class Policy
                 double nh = Math.Min(nr.Heal, player.Creature.MaxHp - player.Creature.CurrentHp);
                 lethalSet += nh; v += hpW * Math.Min(nr.EndHeal, nh);
             }
-            if (!hiroRevived && taken + thornsBack + mDot >= lethalSet) v -= this["plan_lethal_penalty"];
+            double left2 = 0;
+            foreach (var x in handHurt) if (!set.Any(k => ReferenceEquals(k.Card, x.Card))) left2 += x.Hurt;
+            if (left2 > 0) v -= Math.Max(0, hpW - this["hand_hazard"] * this["w_hp_taken"]) * left2;
+            if (!hiroRevived && taken + thornsBack + mDot + left2 >= lethalSet) v -= this["plan_lethal_penalty"];
             else if (miria && this["miria_doom"] > 0)
             {
                 // Doom >= HP at the end of our turn kills us (this turn: self_doom skips the card; next turn: checked here)
@@ -5650,6 +6516,15 @@ sealed class Policy
         double v = CardValues.UpgradePriority(c);
         // dream_upg: DreamInterpretation+ keeps the chosen tarot (no Exhaust); no var changes, so the measured gap misses it
         if (this["dream_upg"] > 0 && c.IsUpgradable && c.GetType().Name == "DreamInterpretation") v += this["dream_upg"];
+        if (this["miria2_ramen_pick"] > 0 && c.IsUpgradable && c.GetType().Name == "PepperRamen") v += this["miria2_ramen_pick"];
+        if (this["miria2_upg"] > 0 && player != null && c.IsUpgradable && MiriaOn(player))
+            return (1 - this["miria2_upg"]) * v + this["miria2_upg"] * (Miria2Upg.TryGetValue(c.GetType().Name, out var mu) ? mu : Math.Min(v, 0.2)) + (c.GetType().Name == "PepperRamen" ? this["miria2_ramen_pick"] : 0);
+        if (this["hiro2_dl_upg"] > 0 && c.IsUpgradable && c.GetType().Name == "DeathLoop") v += this["hiro2_dl_upg"];
+        if (this["meruru2_upg"] > 0 && c.IsUpgradable && player?.Character?.GetType().Name == "HikamiMeruru")
+        {
+            if (c.GetType().Name == "MeruruInfirmary" && player.RunState.Players.Count <= 1) return -0.5;
+            if (c.GetType().Name is "PotionFactory" or "AutomatedPotionMix" or "GrandHeal") v += this["meruru2_upg"];
+        }
         if (player == null || this["upg_fit"] <= 0 || !c.IsUpgradable) return v;
         var deck = player.Deck.Cards.ToList();
         int n = Math.Max(1, deck.Count);
@@ -5682,6 +6557,41 @@ sealed class Policy
     {
         ["TheHierophant"] = 0.4, ["Strength"] = 0.2, ["TheHighPriestess"] = 0.2,
         ["TheTower"] = -0.3, ["WheelOfFortune"] = -0.3, ["TheMoon"] = -0.3, ["Justice"] = -0.2,
+    };
+    // 12/23 midscan run value by act vs pick rate (act 1 value, act 2 value - 1, halved), only clear gaps
+    static readonly Dictionary<string, (double a1, double a2)> Mago2Nudge = new()
+    {
+        ["TheEmpress"] = (0.4, 0), ["TheHangedMan"] = (0.3, 0.3), ["TheSun"] = (0.3, 0.2), ["TheHermit"] = (0.3, 0), ["TheMoon"] = (0.4, 0),
+        ["Judgement"] = (-0.2, -0.3), ["Death"] = (0, -0.5), ["TheChariot"] = (0.1, -0.3), ["TheEmperor"] = (0, -0.3), ["Strength"] = (0, -0.4),
+        ["TheHighPriestess"] = (0, -0.5), ["TheDevil"] = (0, -0.2), ["TheLovers"] = (0, -0.3),
+    };
+    // 12/23, gain of upgrading one copy in the training fights x 6: Sabotage .077 +- .021, MindShard .063 +- .011, Boulders .051, Bullseye .043,
+    // Hotpot .042, NarehateFeeding .036, Defend .034 +- .007, Trauma .025, Objection .025, Strike .018, Clumsy .017 per fight (hp / win utility).
+    // The others: 0.7 x the simulated upgrade gap (upgrade_gaps.json).
+    static readonly Dictionary<string, double> Miria2Upg = new()
+    {
+        ["Sabotage"] = 0.45, ["MindShard"] = 0.40, ["Boulders"] = 0.31, ["Bullseye"] = 0.255, ["Hotpot"] = 0.25, ["NarehateFeeding"] = 0.215,
+        ["DefendSaekiMiria"] = 0.205, ["TraumaSaekiMiria"] = 0.15, ["Objection"] = 0.16, ["StrikeSaekiMiria"] = 0.11, ["Clumsy"] = 0.105,
+        ["PepperRamen"] = 0.6, ["Electrocution"] = 0.45, ["MemorySharing"] = 0.35, ["Gallows"] = 0.35, ["WardenCommand"] = 0.37, ["DeathPendulum"] = 0.35,
+        ["SimpleSpear"] = 0.33, ["FutureOfPotions"] = 0.3, ["LuckTransfer"] = 0.3, ["HeartStopper"] = 0.3, ["IronMaiden"] = 0.3, ["ConcentratedFire"] = 0.28,
+        ["Makeup"] = 0.28, ["MovieNoise"] = 0.25, ["Prison"] = 0.25, ["PicnicTime"] = 0.2, ["MovieViewing"] = 0.2, ["YukiBackflip"] = 0.2, ["Slimification"] = 0.2,
+        ["Immolation"] = 0.2, ["PiercingDeathSpear"] = 0.145, ["WitchLanguageMastery"] = 0.13, ["Wall"] = 0.13, ["AbsoluteCinema"] = 0.13, ["Guillotine"] = 0.12,
+        ["WalkingMisfortune"] = 0.1, ["CabinetExpansion"] = 0.1, ["Peacemaker"] = 0.07, ["SnsExchange"] = 0.05, ["BombDefusalMaster"] = 0.04, ["Friendly"] = 0.03,
+        ["Dissolve"] = 0.01, ["OpeningStatement"] = 0.01, ["PrisonMeal"] = 0.01, ["HouseKeeping"] = 0.01, ["Suicide"] = 0, ["RawTellOwk"] = 0, ["CutterKnife"] = 0,
+        ["Prepare"] = 0, ["ForgeSpear"] = 0, ["UncleWriting"] = 0, ["BodySlam"] = 0,
+    };
+    // 12/23: run value of a card added mid-run (midscan, act 1 / act 2) against the bot's pick rate, only clear gaps
+    static readonly Dictionary<string, (double a1, double a2)> Miria2Nudge = new()
+    {
+        ["Friendly"] = (0.3, 0.6), ["PepperRamen"] = (0.4, 0.4), ["IronMaiden"] = (0.2, 0), ["MovieNoise"] = (0.2, 0), ["Dissolve"] = (0.3, 0),
+        ["Slimification"] = (0, 0.3), ["YukiBackflip"] = (0, 0.2),
+        ["Guillotine"] = (-0.3, 0), ["Wall"] = (-0.3, -0.3), ["WalkingMisfortune"] = (-0.3, 0), ["Bullseye"] = (-0.1, 0),
+        ["Suicide"] = (0, -0.4), ["Prepare"] = (0, -0.4), ["NarehateFeeding"] = (0, -0.1), ["PicnicTime"] = (0, -0.3), ["Peacemaker"] = (0, -0.3),
+    };
+    static readonly Dictionary<string, double> Hiro2Nudge = new()
+    {
+        ["BathroomTalk"] = 0.3, ["IronMaiden"] = 0.3, ["Perjury"] = 0.3, ["WitchesSabbath"] = 0.4, ["StrikeChi"] = 0.2,
+        ["Wall"] = -0.3, ["Bullseye"] = -0.3, ["WardenCommand"] = -0.3, ["LifeSentence"] = -0.2,
     };
     static readonly Dictionary<string, double> HiroNudge = new()
     {
@@ -5749,6 +6659,8 @@ sealed class Policy
             q += this["mago_nudge"] * mgn;
         if (this["hiro_nudge"] > 0 && CardValues.Character == "NikaidoHiro" && HiroNudge.TryGetValue(c.GetType().Name, out var hn))
             q += this["hiro_nudge"] * hn;
+        if (this["hiro2_pick"] > 0 && CardValues.Character == "NikaidoHiro" && Hiro2Nudge.TryGetValue(c.GetType().Name, out var hn2))
+            q += this["hiro2_pick"] * hn2;
         if (this["pick_nudge"] > 0 && CardValues.Character is { } nch && PickNudge.TryGetValue((nch, c.GetType().Name), out var nudge))
             q += this["pick_nudge"] * nudge;
         // gambit_rule 2: forced into the start deck TheGambit costs every character (12/19: -56 run score, -14 even with
@@ -5773,6 +6685,20 @@ sealed class Policy
             var owned = deck.Where(IsTarot).Select(k => k.GetType().Name).ToHashSet();
             if (!owned.Contains(c.GetType().Name) && !owned.Contains("TheWorld"))
                 q += this["w_tarot_collect"] * (0.5 + owned.Count / 21.0);
+        }
+        if (this["meruru2_pick"] > 0 && player.Character?.GetType().Name == "HikamiMeruru" && c.GetType().Name is "Immolation" or "WitchLanguageMastery"
+            && !deck.Any(k => k.GetType() == c.GetType())) q += this["meruru2_pick"] * 0.4;
+        if (this["miria2_nudge"] > 0 && CardValues.Character == "SaekiMiria" && Miria2Nudge.TryGetValue(c.GetType().Name, out var mi2))
+            q += this["miria2_nudge"] * ((player.RunState?.CurrentActIndex ?? 0) == 0 ? mi2.a1 : mi2.a2);
+        if (this["miria2_ramen_pick"] > 0 && c.GetType().Name == "PepperRamen" && MiriaOn(player) && !deck.Any(k => k.GetType().Name == "PepperRamen"))
+            q += this["miria2_ramen_pick"];
+        if (this["mago2_pick"] > 0 && CardValues.Character == "HoshoMago" && Mago2Nudge.TryGetValue(c.GetType().Name, out var mg2))
+            q += this["mago2_pick"] * ((player.RunState?.CurrentActIndex ?? 0) == 0 ? mg2.a1 : mg2.a2);
+        if (this["mago2_world"] > 0 && IsTarot(c) && c.GetType().Name != "TheWorld")
+        {
+            var ownedW = deck.Where(IsTarot).Select(k => k.GetType().Name).ToHashSet();
+            if (ownedW.Count >= 14 && !ownedW.Contains(c.GetType().Name) && !ownedW.Contains("TheWorld"))
+                q += this["mago2_world"] * (ownedW.Count - 13) / 7.0;
         }
         // mago_combo: the card's own or a deck card's bonus switches on (MajorArcana.cs deck checks). Pair = 1, triple = 1 when this card
         // completes the set, 0.4 when it is the second piece. Counted once per set; owning the card already gives nothing.
@@ -5819,6 +6745,8 @@ sealed class Policy
         {
             int have = deck.Count(k => k.GetType().Name is "PotionFactory" or "AutomatedPotionMix");
             q += have == 0 ? this["engine_first"] : -this["engine_dup"] * Math.Min(have, 2);
+            if (this["meruru2_engine"] > 0 && player.Character?.GetType().Name == "HikamiMeruru")
+                q += this["meruru2_engine"] * (have == 1 ? 1 : have == 2 ? 0.5 : have == 0 && c.GetType().Name == "PotionFactory" ? 1 : 0);
         }
         q += this["w_boss_prep"] * EncounterRules.BossPick(c, player);
         // 本幕王適性（資料驅動，boss_fit.json）：這張卡打本幕王的表現比它平均表現好多少；王已擊敗則不加
@@ -5861,7 +6789,9 @@ sealed class Policy
         if (this["potion_effect"] > 0) pots = pots.Where(p => PotionRules.Effective(p, player, combat)).ToList();
         // user 12/12: a Catalyst is never drunk - it is kept to craft (normal + Catalyst -> greater, 3 Catalysts -> Tredecim)
         if (KeepCatalyst(player)) pots = pots.Where(p => p.GetType().Name != "Catalyst").ToList();
+        if (this["b2_potion"] > 0) pots = pots.Where(p => !EncounterRules.HoldPotion(p, combat)).ToList();
         if (pots.Count == 0) return res;
+        bool lateBoss = this["b2_potion"] > 0 && EncounterRules.PotionBoss(combat);
         var c = player.Creature;
         int unmet = Math.Max(0, IncomingDamage(player, combat) - c.Block);
         // potion_judge (user 12/12: judge the real effect, not drink everything): danger no longer dumps the rack - the normal
@@ -5919,7 +6849,7 @@ sealed class Policy
             RelicRules.CraftSplit = merV2 && this["craft_split"] > 0;
             RelicRules.CraftSplitNeed = (int)this["craft_split_need"];
         }
-        bool stall = Stalling(player, combat, turn);
+        bool stall = Stalling(player, combat, turn), stall2 = Mer2Stall(player, combat, turn);
         // suck_full (user 12/12, Fossil Stalker): an attacker with Suck gains Strength from any hit that gets through,
         // so block potions aim at a full block (no leak threshold, no "one 5 is enough" split)
         bool suckFull = this["suck_full"] > 0 && SuckAttacker(player, combat);
@@ -5948,7 +6878,7 @@ sealed class Policy
                 heal = n switch { "BloodPotion" => 0.2 * c.MaxHp, "RegenPotion" => 15, "Ambergris" => 0.1 * c.MaxHp, _ => 0 };
             // 大戰第一回合：進攻／輔助藥水照舊規則直接用（避免帶著藥水死掉）；只有格擋、回血依狀況
 
-            if (bigFight && turn == 1 && block <= 0 && heal <= 0 && !(this["energy_potion_plan"] > 0 && PVar(p, "Energy") > 0) && !eliteSave) return 1;
+            if (bigFight && (turn == 1 || lateBoss) && block <= 0 && heal <= 0 && !(this["energy_potion_plan"] > 0 && PVar(p, "Energy") > 0) && !eliteSave) return 1;
             // mp_pot_share: a Strength potion headed to a teammate is judged by that teammate's attacks
             if (share && str > 0 && PotionRules.AllyTarget(p, player, combat) is { } ts && ts != c)
             {
@@ -5988,6 +6918,7 @@ sealed class Policy
             return bigFight && turn == 1 && !eliteSave ? 1 : 0;           // 抽牌、能量、未知：沿用大戰第一回合
         }
         // 只需騰出一格（即將產生藥水）：用當下價值最高的一瓶
+        if (stall2) return Mer2StallPotions(pots, player, unmet, missing, freeOne);
         if (freeOne) return new List<PotionModel> { pots.OrderByDescending(Value).ThenBy(p => p.GetType().Name == "Catalyst" ? 2 : p.GetType().Name.StartsWith("Lesser") ? 1 : 0).First() };
         // 普通戰把藥水留給菁英／Boss：只在欄位滿（下方）或瀕死（上方）時用；大戰才依戰況逐瓶判斷
         if (bigFight || this["potion_hallway"] > 0 || engineFree)
@@ -6171,6 +7102,17 @@ sealed class BotSelector : ICardSelector
             if (Policy.Trace) Console.WriteLine($"      [select] hanna_miria gives [{string.Join(", ", give.Select(c => c.GetType().Name))}] of [{string.Join(", ", list.Select(c => c.GetType().Name))}]");
             return Task.FromResult(give.AsEnumerable());
         }
+        if (Context == Ctx.Combat && Player?.Character?.GetType().Name == "HoshoMago" && Player.Creature.CombatState is { } csX && SelectIntent.Method == "FromHand" && list.Count > 1)
+        {
+            if (Policy["mago2_exh"] > 0 && intent == SelectIntent.Kind.Exhaust && minSelect == 1 && maxSelect == 1
+                && Policy.MagoExhaustPick(list, Player, csX, Player.PlayerCombatState!.TurnNumber) is { } exh)
+                return Task.FromResult(new[] { exh }.AsEnumerable());
+            if (Policy["mago2_wheel"] > 0 && intent == SelectIntent.Kind.Discard && minSelect == 0 && maxSelect >= 4)
+            {
+                int over = Math.Clamp(list.Count + maxSelect - 10, 0, maxSelect);
+                return Task.FromResult(list.OrderBy(CardValues.Quality).Take(over).ToList().AsEnumerable());
+            }
+        }
         if (Context == Ctx.Combat && Policy["select_intent"] > 0 && intent != SelectIntent.Kind.Other)
         {
             if (intent == SelectIntent.Kind.Upgrade)
@@ -6184,6 +7126,26 @@ sealed class BotSelector : ICardSelector
                 : Player != null && EmaRules.Keep(Policy, c, Player) ? 90
                 : c.Type is CardType.Status or CardType.Curse ? -10
                 : RelicRules.RemoveScore(c, Player) is var r && r < 50 ? r : CardValues.Quality(c);
+            // common_discard / common_gamble: cards the turn plan does not play leave the hand at the end of the turn anyway -> give those up first
+            // (Retain ones stay in hand: after them), planned cards last. "Replace any number": every one of them is a free redraw.
+            bool any = minSelect == 0 && maxSelect >= 10;
+            if (intent == SelectIntent.Kind.Discard && SelectIntent.Method is "FromHand" or "FromHandForDiscard" && Policy[any ? "common_gamble" : "common_discard"] > 0
+                && Player?.Creature.CombatState is { } csP && csP.Enemies.Any(e => e.IsAlive) && Policy.PlannedCards(Player, csP) is { } plan)
+            {
+                if (any)
+                {
+                    var swap = Policy["relic_nodraw"] > 0 && Player.Relics.Any(r => r.GetType().Name == "Fiddle") ? new List<CardModel>()
+                        : list.Where(c => !plan.Contains(c) && Worst(c) < 90 && !(c.Keywords.Contains(CardKeyword.Retain) && c.Type is not (CardType.Status or CardType.Curse))).ToList();
+                    if (Policy.Trace) Console.WriteLine($"      [select] gamble gives [{string.Join(", ", swap.Select(c => c.GetType().Name))}] of [{string.Join(", ", list.Select(c => c.GetType().Name))}]");
+                    return Task.FromResult(swap.AsEnumerable());
+                }
+                double Keep(CardModel c) => c.Type is CardType.Status or CardType.Curse || Worst(c) >= 90 ? 0
+                    : (plan.Contains(c) ? 200 : 0) + (c.Keywords.Contains(CardKeyword.Retain) ? 20 : 0);
+                int badD = list.Count(c => c.Type is CardType.Status or CardType.Curse && Worst(c) < 90);
+                var give = list.OrderBy(c => Worst(c) + Keep(c)).Take(Math.Clamp(Math.Max(n, Math.Min(maxSelect, badD)), 0, list.Count)).ToList();
+                if (Policy.Trace) Console.WriteLine($"      [select] discard gives [{string.Join(", ", give.Select(c => c.GetType().Name))}] keeps plan [{string.Join(", ", plan.Select(c => c.GetType().Name))}]");
+                return Task.FromResult(give.AsEnumerable());
+            }
             var worst = list.OrderBy(Worst).ToList();
             int bad = list.Count(c => c.Type is CardType.Status or CardType.Curse && !(sandOn && c.GetType().Name == "FranticEscape"));
             int k = Math.Clamp(Math.Max(n, Math.Min(maxSelect, bad)), 0, list.Count);
@@ -6196,6 +7158,16 @@ sealed class BotSelector : ICardSelector
             && list.FirstOrDefault(c => c.GetType().Name == "AnAnPuppet") is { } anan && Policy.IncomingDamage(Player, cs0) > 0)
             return Task.FromResult(new[] { anan }.Concat(list.Where(c => c != anan).OrderByDescending(CardValues.Quality)).Take(n).ToList().AsEnumerable());
         bool chooseScreen = SelectIntent.Method == "FromChooseACardScreen";
+        if (Context == Ctx.Combat && Policy["common_select"] > 0 && SelectIntent.Method == "FromHand" && n >= 1 && list.Count > n && Player?.Creature.CombatState is { } csF)
+        {
+            IEnumerable<CardModel>? put = null;
+            if (SelectIntent.Source == "TouchOfInsanity")
+                put = list.OrderByDescending(c => (c.EnergyCost.CostsX ? -1 : Math.Max(0, c.EnergyCost.GetResolved())) + (c.Type == CardType.Power || c.Keywords.Contains(CardKeyword.Exhaust) ? -1 : 0)
+                    + 0.5 * CardValues.Quality(c));
+            else if (SelectIntent.Source is "ThinkingAhead" or "Glimmer" or "PhotonCut" && Policy.PlannedCards(Player, csF) is { } planF)
+                put = list.OrderBy(c => c.Type is CardType.Status or CardType.Curse ? 2 : planF.Contains(c) ? 1 : 0).ThenByDescending(CardValues.Quality);
+            if (put != null) return Task.FromResult(put.Take(n).ToList().AsEnumerable());
+        }
         // 知識惡魔的知識詛咒（二選一，選了就套用）：依每回合代價（換算 HP）選最輕的
         if (Context == Ctx.Combat && Policy["kd_curse"] > 0 && n == 1 && list.Count > 1
             && list.All(c => c.GetType().Name is "Disintegration" or "MindRot" or "Sloth" or "WasteAway"))
@@ -6290,7 +7262,15 @@ sealed class BotSelector : ICardSelector
                 return 0.25 * Math.Min(2, missingM) * lowM + (Have("LesserPainKillerPotion") % 2 == 1 ? 0.3 : 0)
                        + (unmetM == 0 && (engineM || Policy["select_heal_any"] > 0) ? Policy["select_heal"] * Math.Min(1.0, missingM / 20.0) : 0);   // block first while hits get through
             }
-            var bestM = list.OrderByDescending(ScoreM).First();
+            double Score2(CardModel c)
+            {
+                // stall turn without a hit coming: heals while HP is missing, else finish a pair, else stock Strength then Block for the boss
+                string nm = c.GetType().Name;
+                double v = nm.Contains("PainKiller") ? (missingM >= 5 ? 5 : 0) : nm.Contains("Flex") ? (Have("GreaterFlexPotion") + Have("FlexPotion") < 2 ? 1.5 : 0.5) : 1;
+                string kind = nm.Contains("PainKiller") ? "LesserPainKillerPotion" : nm.Contains("Flex") ? "LesserFlexPotion" : "LesserBlockPotion";
+                return v + (Have(kind) % 2 == 1 ? 2 : 0);
+            }
+            var bestM = list.OrderByDescending(c => unmetM == 0 && Policy.Mer2Active(csM) ? Score2(c) : ScoreM(c)).First();
             if (Policy.Trace) Console.WriteLine($"      [select] meruru [{string.Join(", ", list.Select(c => $"{c.GetType().Name.Replace("PotionSelect", "").Replace("PotionToken", "")} {ScoreM(c):F2}"))}]");
             return Task.FromResult(new[] { bestM }.AsEnumerable());
         }
@@ -6300,7 +7280,7 @@ sealed class BotSelector : ICardSelector
             // TheDevil: Bestow Trial when it pays, else the harmless Awakened Madness (Eye alone stays under the Madness threshold)
             if (Policy["mago_devil"] > 0 && list.All(c => c.GetType().Name.StartsWith("TheDevil") && c.GetType().Name.EndsWith("Token")))
             {
-                string want = Policy.DevilTrialValue(Player, csD) > 0 ? "TheDevilBestowTrialToken" : "TheDevilAwakenedMadnessPowerToken";
+                string want = Policy.DevilTrialValue(Player, csD) is var tv && tv > 0 && Policy["mago_devil"] * tv >= Policy.DevilMadValue(Player, csD) ? "TheDevilBestowTrialToken" : "TheDevilAwakenedMadnessPowerToken";
                 var tk = list.First(c => c.GetType().Name == want);
                 if (Policy.Trace) Console.WriteLine($"      [select] devil {Policy.DevilTrialValue(Player, csD):F2} -> {want}");
                 return Task.FromResult(new[] { tk }.AsEnumerable());
@@ -6329,8 +7309,17 @@ sealed class BotSelector : ICardSelector
             && Player?.Creature.CombatState is { } cs && Player.PlayerCombatState is { } pcs)
         {
             int unmet = Math.Max(0, Policy.IncomingDamage(Player, cs) - Player.Creature.Block);
+            // the offer of MindShard (already out of the hand here) and of the Attack / Skill / Power potions costs nothing this turn, MindExpansion's power does
+            Dictionary<CardModel, double>? offer = null;
+            if (chooseScreen && Policy["miria2_pick"] > 0 && Policy.MiriaOn(Player))
+            {
+                var inPlay = PileType.Play.GetPile(Player).Cards;
+                bool shard = inPlay.Any(k => k.GetType().Name == "MindShard") || inPlay.Count == 0 && !Player.Creature.Powers.Any(pw => pw.GetType().Name == "MindExpansionPower");
+                offer = list.ToDictionary(c => c, c => Policy.MiriaOfferValue(c, Player, cs, pcs.TurnNumber, shard) - (Policy.ConditionMet(c) ? 0 : Policy["miria_pick"]));
+            }
             double Score(CardModel c)
             {
+                if (offer != null) return offer[c];
                 double v = 0.5 * CardValues.Quality(c);
                 try { v += Policy.PlayValue(c, Player, cs, pcs.TurnNumber, unmet, out _); }
                 catch (Exception ex) { if (Policy.Trace) Console.WriteLine($"      [select-err] {c.GetType().Name}: {ex.GetType().Name} {ex.Message}"); }

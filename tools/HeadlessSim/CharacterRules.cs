@@ -763,6 +763,13 @@ static class MeruruRules
         var me = player.Creature;
         double missing = me.MaxHp - me.CurrentHp;
         double turns = Policy.RemainingTurns(player, pcs, enemies);
+        if (Policy.Mer2Active(combat))
+        {
+            if (Policy.MajokaGain(c) > 0) other += 4;
+            if (c.GetType().Name == "AddFirewood") other += 1;
+            if (c.GetType().Name == "PotionSelect" && player.HasOpenPotionSlots) other += 1.5;
+            if (c.GetType().Name == "GrandHeal" && missing >= 12) other += 3;
+        }
         if (p["meruru_seq"] > 0 && c.Type == CardType.Skill)
         {
             if (Policy.MajokaGain(c) > 0 && c.EnergyCost.GetResolved() <= 0) prio = Math.Min(prio, -1);
