@@ -271,7 +271,8 @@ static class EmaRules
 
     public static bool On(Policy p, Player player) =>
         (player.Character?.GetType().Name == "SakurabaEma"
-            || p["meruru_trial"] > 0 && player.Character?.GetType().Name == "HikamiMeruru" && MeruruRules.HasTrial(player))
+            || p["meruru_trial"] > 0 && player.Character?.GetType().Name == "HikamiMeruru" && MeruruRules.HasTrial(player)
+            || p["noah_trial"] > 0 && player.Character?.GetType().Name == "JogasakiNoah" && MeruruRules.HasTrial(player))
         && Switches.Any(k => p[k] > 0);
 
     // ---------- state ----------
@@ -995,5 +996,663 @@ static class HannaRules
             return Math.Max(0.6, CardValues.Quality(c));
         }
         return list.Select(c => (c, k: Keep(c))).Where(t => t.k < cut).OrderBy(t => t.k).Take(max).Select(t => t.c).ToList();
+    }
+}
+
+
+/// <summary>Kurobe Nanoka: guns spend MagicalGun bullets, Accurate boosts one gun attack, HallucinationMagic stacks the draw pile.</summary>
+static class NanokaRules
+{
+    public static bool Is(Player p) => p.Character?.GetType().Name == "KurobeNanoka";
+    static int Amt(MegaCrit.Sts2.Core.Entities.Creatures.Creature c, string n) => c.Powers.FirstOrDefault(pw => pw.GetType().Name == n)?.Amount ?? 0;
+
+    public static int Bullets(Player p) =>
+        p.Relics.FirstOrDefault(r => r.GetType().Name == "MagicalGun") is { } g && g.DynamicVars.TryGetValue("Bullets", out var b) ? b.IntValue : 0;
+    public static int BulletCost(CardModel c) => c.DynamicVars.TryGetValue("BulletCost", out var b) ? b.IntValue : 0;
+    public static bool IsGunAttack(CardModel c) => c.Type == CardType.Attack && Policy.IsGun(c);
+    /// <summary>Cards whose Accurate the plan adds to the next gun (the Dash has its own value in EngineValue).</summary>
+    public static bool GivesAccurate(CardModel c) => c.Type == CardType.Skill && c.DynamicVars.ContainsKey("AccuratePower");
+
+    /// <summary>Average damage of a gun attack of the deck without the Accurate held now.</summary>
+    public static double GunBaseDamage(PlayerCombatState pcs, double accNow) =>
+        pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Where(IsGunAttack)
+            .Select(k => Policy.AttackDamage(k) * Policy.Hits(k)).DefaultIfEmpty(0).Average() / (1 + accNow / 100);
+
+    /// <summary>Guard HP the Ribbon gives back after an enemy turn that hurts neither of us (it also brings a dead guard back); 0 before the first summon.</summary>
+    public static double SafeTurnHeal(Player p, double guardHp)
+    {
+        if (p.Relics.FirstOrDefault(r => r.GetType().Name == "Ribbon") is not { } ribbon) return 0;
+        if (ribbon.GetType().GetField("_hasSummonedThisCombat", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(ribbon) is not true) return 0;
+        int lv = RelicRules.Level(ribbon);
+        double max = p.PlayerCombatState?.Pets.FirstOrDefault(pt => pt.Monster?.GetType().Name == "Jailer" && pt.IsAlive) is { } g ? g.MaxHp
+            : ribbon.DynamicVars.TryGetValue("Summon", out var sv) ? (double)sv.BaseValue : 0;
+        double heal = 5 + 5 * Math.Clamp((lv - 1) / 4.0, 0, 1);
+        return lv >= 5 ? heal : Math.Min(heal, Math.Max(0, max - guardHp));
+    }
+
+    /// <summary>HP of the Ribbon guard: alive, or the one the first unblocked hit of the combat summons.</summary>
+    public static double GuardHp(Player p)
+    {
+        if (p.PlayerCombatState?.Pets.FirstOrDefault(pt => pt.Monster?.GetType().Name == "Jailer" && pt.IsAlive) is { } g) return g.CurrentHp;
+        if (p.Relics.FirstOrDefault(r => r.GetType().Name == "Ribbon") is not { } ribbon) return 0;
+        return ribbon.GetType().GetField("_hasSummonedThisCombat", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(ribbon) is false
+            && ribbon.DynamicVars.TryGetValue("Summon", out var sv) ? (double)sv.BaseValue : 0;
+    }
+
+    /// <summary>Generic value a Power card got in the plan.</summary>
+    static double Generic(Policy p, CardModel c, double turns) =>
+        p["w_quality"] * CardValues.Quality(c) * 0.5 + CardValues.PlayBias(c) + p["w_power"] * Math.Clamp((turns - 1) / 3.0, 0, 1.5);
+
+    /// <summary>Correct one candidate. false = do not play it now.</summary>
+    public static bool Adjust(Policy p, CardModel c, Player player, ICombatState combat, PlayerCombatState pcs,
+        List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies, int energyLeft, ref double dmg, ref double aoeDmg, ref double block, ref double other, ref int prio)
+    {
+        if (p["nano_acc"] > 0 && GivesAccurate(c))
+        {
+            other -= p["w_var_other"] * Policy.Var(c, "AccuratePower");   // valued in the set evaluation instead
+            prio = Math.Min(prio, 2);
+        }
+        // WardenCommand repeats Execution cards: Suicide's self damage too (it killed us at 5 HP: 3 x 2)
+        if (p["nano_suicide"] > 0 && Policy.IsSelfDamage(c) && Policy.IsExecution(c) && Amt(player.Creature, "WardenCommandPower") is > 0 and var wc)
+        {
+            double self = Policy.Var(c, "Damage") * (1 + wc);
+            double unmet = Math.Max(0, Policy.IncomingDamage(player, combat) - player.Creature.Block);
+            if (self + unmet >= player.Creature.CurrentHp + GuardHp(player)) return false;
+            other -= p["w_hp_taken"] * Policy.Var(c, "Damage") * wc;
+        }
+        // free Majoka raises the damage of every attack after it
+        if (p["nano_seq"] > 0 && c.Type == CardType.Skill && c.EnergyCost.GetResolved() <= 0 && Policy.MajokaGain(c) > 0) prio = Math.Min(prio, -1);
+        switch (c.GetType().Name)
+        {
+            case "EscapeRoute" when p["nano_escape"] > 0:
+            {
+                double next = enemies.Sum(e => (double)Policy.NextThreat(e, player));
+                double b = block; block = 0;
+                other += p["nano_escape"] * p["w_hp_taken"] * Math.Min(b, next);
+                break;
+            }
+            case "Snipe" when p["nano_vars"] > 0:
+                dmg = Policy.AttackDamage(c);   // CalculatedDamage already holds the first-turn extra
+                break;
+            case "BouncingShot" when p["nano_vars"] > 0 && enemies.Count > 1:
+            {
+                // every enemy is hit once, x0.8 per bounce: the smallest hit lands on all, the rest of the first one on its target
+                double low = dmg * Math.Pow(0.8, enemies.Count - 1);
+                aoeDmg = low; dmg -= low;
+                break;
+            }
+            case "DeckShot" when p["nano_vars"] > 0:
+                return false;                    // a bullet to exhaust three unseen cards of our own deck
+            case "BestInfoMagic" when p["nano_vars"] > 0:
+                other = Math.Min(other, 0.05);   // only shows a guess of the top card: free energy only
+                break;
+            case "Cooking" when p["nano_vars"] > 0:
+            {
+                var st = pcs.Hand.Cards.Where(k => k != c && k.Type == CardType.Status).ToList();
+                other += st.Count * 0.6 + st.Where(k => k.HasTurnEndInHandEffect).Sum(k => Policy.Var(k, "Damage") + Policy.Var(k, "HpLoss")) * p["w_hp_taken"];
+                if (st.Count > 0) prio = 0;      // each status becomes a 0-cost draw
+                break;
+            }
+            case "Electrocution" when p["nano_elec"] > 0 && enemies.Count > 1:
+                dmg /= enemies.Count;
+                break;
+            case "WitchLanguageMastery" when p["nano_wlm"] > 0:
+            {
+                double turns = Policy.RemainingTurns(player, pcs, enemies);
+                int n = (int)Math.Clamp(Math.Ceiling(turns), 1, 6);
+                double sum = enemies.Sum(e => Policy.FutureAttacks(e, player, n).Sum());
+                other += p["nano_wlm"] * p["w_damage"] * enemies.Sum(e => Math.Min(e.CurrentHp + e.Block, sum)) / 10.0 - Generic(p, c, turns);
+                break;
+            }
+            case "HallucinationMagic" when p["nano_hallu_val"] > 0:
+            {
+                int pool = pcs.DrawPile.Cards.Count + pcs.DiscardPile.Cards.Count;
+                int n = (int)Math.Min(Policy.Var(c, "SelectableCardsVar"), pool);
+                if (n <= 0) return false;   // below 10 Majoka it does nothing
+                double turns = Policy.RemainingTurns(player, pcs, enemies);
+                // one chosen card now (needs energy to be played), up to five chosen cards next turn instead of random ones
+                other += p["nano_hallu_val"] * ((energyLeft > 0 ? 0.6 : 0.1) + 0.3 * Math.Min(5, n - 1) * Math.Clamp(turns - 1, 0, 1));
+                prio = Math.Min(prio, 1);
+                break;
+            }
+        }
+        return true;
+    }
+
+    /// <summary>HallucinationMagic is the card being resolved (its grid holds the draw and discard piles).</summary>
+    public static bool HalluCasting(Player p) => PileType.Play.GetPile(p).Cards.Any(k => k.GetType().Name == "HallucinationMagic");
+
+    /// <summary>
+    /// HallucinationMagic: selected cards go on top of the draw pile in this order and one is drawn at once. First the card that helps
+    /// this turn's plan most, then a hand for next turn that its energy and bullets can pay, then the best of the rest.
+    /// </summary>
+    public static List<CardModel> HalluPick(Policy p, List<CardModel> list, int max, Player player, ICombatState combat)
+    {
+        var pcs = player.PlayerCombatState!;
+        var res = new List<CardModel>();
+        double Now(CardModel c)
+        {
+            if (c.Type is CardType.Status or CardType.Curse || !c.CanPlay(out _, out _)) return -1;
+            double v = p.OptionPlanValue(c, player, combat, pcs.TurnNumber);
+            return double.IsNaN(v) ? -1 : v - 0.5 * CardValues.Quality(c);
+        }
+        p.ChooseCard(player, combat, pcs.TurnNumber, new HashSet<CardModel>());
+        double v0 = double.IsNaN(p.LastPlanValue) ? 0 : p.LastPlanValue;
+        var now = list.Select(c => (c, v: Now(c))).OrderByDescending(t => t.v).First();
+        res.Add(now.v > v0 + 0.3 ? now.c
+            // nothing to gain this turn: draw the card least missed next turn
+            : list.Where(c => !c.HasTurnEndInHandEffect).OrderBy(CardValues.Quality).FirstOrDefault() ?? now.c);
+        var foes = combat.Enemies.Where(e => e.IsAlive).ToList();
+        double threat = foes.Sum(e => (double)Policy.NextThreat(e, player));
+        int energy = pcs.MaxEnergy, bullets = Math.Max(0, Bullets(player) - (now.v > v0 + 0.3 ? BulletCost(res[0]) : 0)) + (Amt(player.Creature, "MajokaPower") >= 100 ? 2 : 1);
+        while (res.Count < Math.Min(max, 6))
+        {
+            CardModel? best = null; double bestV = 0.05;
+            foreach (var c in list)
+            {
+                if (res.Contains(c) || c.Type is CardType.Status or CardType.Curse) continue;
+                int cost = c.EnergyCost.CostsX ? Math.Max(1, energy) : Math.Max(0, c.EnergyCost.GetResolved());
+                if (cost > energy || BulletCost(c) > bullets) continue;
+                double v = 0.5 * CardValues.Quality(c) + p.PlayValue(c, player, combat, pcs.TurnNumber + 1, (int)threat, out _);
+                v /= Math.Max(0.5, cost);
+                if (v > bestV) { bestV = v; best = c; }
+            }
+            if (best == null) break;
+            res.Add(best);
+            energy -= best.EnergyCost.CostsX ? energy : Math.Max(0, best.EnergyCost.GetResolved());
+            bullets -= BulletCost(best);
+            threat = Math.Max(0, threat - Policy.Var(best, "Block"));
+        }
+        res.AddRange(list.Where(c => !res.Contains(c) && c.Type is not (CardType.Status or CardType.Curse) && CardValues.Quality(c) > 0)
+            .OrderByDescending(CardValues.Quality).Take(Math.Max(0, max - res.Count)));
+        return res;
+    }
+}
+
+
+/// <summary>
+/// Shito Alisa rules (study 12/23), switches alisa_* (default 0), only when the player is Alisa.
+/// Burn never decays and ticks (Unblockable) at the start of the enemy turn, before its attack: N stacks now are N damage every turn left.
+/// Uses only what the player sees: own piles as a composition, powers, relics and enemy intents.
+/// </summary>
+static class AlisaRules
+{
+    static readonly string[] Switches = { "alisa_burn", "alisa_swarm", "alisa_power", "alisa_red", "alisa_random" };
+    public static bool On(Policy p, Player player) => player.Character?.GetType().Name == "ShitoAlisa" && Switches.Any(k => p[k] > 0);
+
+    static int Amt(MegaCrit.Sts2.Core.Entities.Creatures.Creature c, string n) => c.Powers.FirstOrDefault(pw => pw.GetType().Name == n)?.Amount ?? 0;
+    static double V(CardModel c, string k) => c.DynamicVars.TryGetValue(k, out var v) ? (double)v.BaseValue : 0;
+    static string N(CardModel c) => c.GetType().Name;
+
+    public sealed class Ctx
+    {
+        public double[] Burn = [];          // Burn on each enemy now
+        public bool[] Cap1 = [], Arti = [];
+        public double Fine, Scorch, Touch, DgDmg, Majoka, Swarm;
+        public int DgCredit, RelicLevel;
+        public double T;                    // turns left, this one included
+        public double DeckSwarm, DeckMajoka, Cycle, Atk;
+        public double DeckBurn, DeckHits;   // Burn stacks / attack hits the deck gives per turn
+    }
+
+    /// <summary>What a set does besides the damage and block the planner already knows.</summary>
+    public sealed class Fx
+    {
+        public double[] Pre = [], Tick2 = [], Burn = [];
+        public double Fine, Scorch, Aoe, Single;
+        public int Swarm, Stun = -1;
+    }
+
+    static double Tick(Ctx x, int i, double burn, double fine) => burn <= 0 ? 0 : (x.Cap1[i] ? 1 : burn) * Math.Min(burn, 1 + fine);
+
+    /// <summary>Fireball Swarm gained (or spent, negative) by a card; BurnCap, Flaming and SweepUp have it only in code.</summary>
+    static int SwarmGain(CardModel c) => N(c) switch
+    {
+        "BurnCap" or "Flaming" or "SweepUp" => 1,
+        "LoveFlame" => -2,
+        "MagicianRed" => -4,
+        _ => c.TargetType is TargetType.Self or TargetType.AnyEnemy or TargetType.AllEnemies ? (int)V(c, "FireballSwarmPower") : 0,
+    };
+
+    public static Ctx Make(Policy p, Player player, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies)
+    {
+        var me = player.Creature;
+        var x = new Ctx
+        {
+            Burn = enemies.Select(e => (double)Amt(e, "BurnPower")).ToArray(),
+            Cap1 = enemies.Select(e => Amt(e, "IntangiblePower") > 0 || Amt(e, "SlipperyPower") > 0).ToArray(),
+            Arti = enemies.Select(e => Amt(e, "ArtifactPower") > 0).ToArray(),
+            Fine = Amt(me, "ThisIsFinePower"), Scorch = Amt(me, "ScorchingPower"), Touch = Amt(me, "ScaldingTouchPower"),
+            Majoka = Policy.MajokaOf(player), Swarm = Amt(me, "FireballSwarmPower"),
+            RelicLevel = player.Relics.FirstOrDefault(r => r.GetType().Name == "LegIrons") is { } legs ? RelicRules.Level(legs) : 0,
+        };
+        if (me.Powers.FirstOrDefault(pw => pw.GetType().Name == "DisasterGirlPower") is { } dg)
+        {
+            x.DgDmg = dg.DynamicVars.TryGetValue("Damage", out var dv) ? (double)dv.BaseValue : 7;
+            x.DgCredit = dg.DisplayAmount;
+        }
+        var pcs = player.PlayerCombatState!;
+        var all = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).ToList();
+        if (all.Count > 0)
+        {
+            var live = all.Where(k => k.Type is not (CardType.Status or CardType.Curse)).ToList();
+            double avgCost = live.Count == 0 ? 1 : Math.Max(0.5, live.Average(k => k.EnergyCost.CostsX ? 2 : Math.Max(0, k.EnergyCost.GetResolved())));
+            double played = Math.Min(5, pcs.MaxEnergy / avgCost) / all.Count;
+            x.DeckBurn = played * all.Where(k => k.Type != CardType.Power).Sum(k => (N(k) == "FireTornado" ? 2 : V(k, "BurnPower"))
+                * (k.TargetType == TargetType.AllEnemies ? enemies.Count : 1));
+            x.DeckSwarm = played * all.Sum(k => (double)Math.Max(0, SwarmGain(k))) + x.Scorch;
+            x.DeckMajoka = played * all.Sum(k => V(k, "MajokaPower")) + (x.RelicLevel >= 2 ? 5 * x.DeckSwarm : 0);
+            x.Cycle = all.Count / 5.5;
+            x.DeckHits = played * all.Where(k => k.Type == CardType.Attack).Sum(k => (double)Math.Max(1, Policy.Hits(k)));
+        }
+        // turns left: attacks + Burn that is there and grows
+        double hp = enemies.Sum(e => (double)(e.CurrentHp + e.Block)), atk = x.Atk = Policy.PerTurnDamage(pcs);
+        double tick = 0;
+        for (int i = 0; i < enemies.Count; i++) tick += Tick(x, i, x.Burn[i], x.Fine);
+        double grow = (x.DeckBurn + x.Scorch * enemies.Count) * (1 + x.Fine), sum = 0;
+        int t = 0;
+        while (t < 10 && sum < hp) { t++; sum += atk + tick + grow * t; }
+        x.T = Math.Max(1, t);
+        return x;
+    }
+
+    /// <summary>Correct one candidate; false = do not play it now.</summary>
+    public static bool Adjust(Policy p, Ctx x, CardModel c, Player player, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies, int turn,
+        bool modeled, double artiShare, double remTurns, ref double dmg, ref double other, ref int prio,
+        ref MegaCrit.Sts2.Core.Entities.Creatures.Creature? tgt)
+    {
+        string n = N(c);
+        double wd = p["w_damage"] / 10.0, later = x.T - 1;
+        if (p["alisa_burn"] > 0)
+        {
+            double flat = c.TargetType == TargetType.AnyEnemy ? Policy.Var(c, "BurnPower")
+                : c.TargetType == TargetType.AllEnemies ? Policy.Var(c, "BurnPower") * enemies.Count : 0;
+            if (flat > 0)
+            {
+                other -= p["w_dot"] * flat;     // priced by Plan / Later
+                if (artiShare > 0) other += artiShare * Math.Max(0, p["w_dot"] * Policy.Var(c, "BurnPower") - 0.3);
+            }
+            if (n == "FireJudgementCourt") { dmg = 0; prio = 5; }   // its last Burn ticks count the Burn of the cards before it
+            if (n == "FireOnFire") prio = 4;
+            if (n == "FireJudgementCourt" && p["alisa_court"] > 0) other -= p["alisa_court"] * CourtLater(p, x, c, enemies);
+            if (n == "SpreadBurn")
+            {
+                var src = enemies.OrderByDescending(e => Amt(e, "BurnPower")).FirstOrDefault();
+                if (enemies.Count < 2 || src == null) return false;
+                tgt = src; prio = 5;
+            }
+            if (p["alisa_target"] > 0 && n is "Lighter" or "BurnCap" or "SnakeFire" or "FireOnFire" && enemies.Count > 1 && tgt != null)
+            {
+                double Worth(int i)
+                {
+                    if (n == "FireOnFire" && x.Burn[i] <= 0) return 0;
+                    double b = x.Burn[i] + (x.Arti[i] ? 0 : V(c, "BurnPower"));
+                    double left = enemies[i].CurrentHp - Tick(x, i, b, x.Fine);
+                    if (left <= 0) return enemies[i].CurrentHp <= Tick(x, i, x.Burn[i], x.Fine) ? 0 : 1000 + enemies[i].CurrentHp;
+                    return Math.Min(left, Sum(x, i, b, x.Fine, x.Scorch)) - Math.Min(left, Sum(x, i, x.Burn[i], x.Fine, x.Scorch));
+                }
+                int cur = enemies.IndexOf(tgt), best = Enumerable.Range(0, enemies.Count).OrderByDescending(Worth).First();
+                if (cur < 0 || Worth(best) > 1.15 * Worth(cur)) tgt = enemies[best];
+            }
+        }
+        if (n == "Electrocution" && p["alisa_random"] > 0 && enemies.Count > 0) dmg /= enemies.Count;
+        if (p["alisa_swarm"] > 0)
+        {
+            if (n == "YouAreWeakEma") prio = 5;        // after the cards that add Fireball Swarm
+            if (SwarmGain(c) > 0 && prio > 3) prio = 3;
+        }
+        if (p["alisa_power"] > 0 && n is "Scorching" or "ThisIsFine" or "DisasterGirl" or "ScaldingTouch")
+        {
+            if (!modeled) other -= p["power_turns"] > 0 ? p["w_power"] * Math.Clamp((remTurns - 1) / 3.0, 0, 1.5) : p["w_power"] * Math.Max(0, 1 - p["power_decay"] * (turn - 1));
+            // later turns only; what the Burn already there gains from ThisIsFine / Scorching stacks is in Later
+            double perTurn = n switch
+            {
+                "Scorching" => Math.Min(V(c, "ScorchingPower"), Math.Max(0, Math.Max(0, 12 - x.Swarm) / Math.Max(1, later) + 3 - x.Scorch)) * p["fireball_cost"],   // Swarm stops at 12, about 3 are used per turn
+                "ThisIsFine" => V(c, "ThisIsFinePower") * wd * x.DeckBurn * later / 2,
+                "DisasterGirl" => V(c, "DisasterGirlDmg") * wd * x.DeckBurn / 5,
+                _ => V(c, "ScaldingTouchPower") * wd * x.DeckHits * later / 2 * (1 + x.Fine),
+            };
+            other += p["alisa_power"] * perTurn * later;
+        }
+        return true;
+    }
+
+    /// <summary>Damage of the Burn on enemy i over the later turns (this turn's tick excluded).</summary>
+    static double Sum(Ctx x, int i, double burn, double fine, double scorch)
+    {
+        double s = 0, d = 1;
+        for (int t = 1; t < x.T; t++) { d *= 0.9; s += d * Tick(x, i, burn + scorch * t, fine); }
+        return s;
+    }
+
+    /// <summary>FireJudgementCourt played one deck cycle later instead: damage value it would have then.</summary>
+    static double CourtLater(Policy p, Ctx x, CardModel c, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies)
+    {
+        int m = enemies.Count;
+        double k = Math.Max(1, Math.Round(x.Cycle));
+        if (m == 0 || x.T <= k + 1) return 0;
+        double times = Math.Floor(3 * Math.Min(1, (x.Majoka + x.DeckMajoka * k) / 100.0)), s = 0;
+        for (int i = 0; i < m; i++)
+        {
+            double b = x.Burn[i] + (x.DeckBurn / m + x.Scorch) * k, avg = (x.Burn[i] + b) / 2 * (1 + x.Fine);
+            double hp = enemies[i].CurrentHp + enemies[i].Block - k * (avg + x.Atk / m);
+            if (hp <= 0) continue;
+            double add = V(c, "BurnPower");
+            s += Math.Min(hp, times * (b + add) + add * (1 + x.Fine) * (x.T - k));
+        }
+        return 0.7 * p["w_damage"] * s / 10.0;     // it may be drawn too late or without the energy
+    }
+
+    public static Fx Plan(Policy p, Ctx x, List<(CardModel Card, MegaCrit.Sts2.Core.Entities.Creatures.Creature? Target)> set,
+        List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies, int left)
+    {
+        int m = enemies.Count;
+        var fx = new Fx { Pre = new double[m], Tick2 = new double[m], Burn = (double[])x.Burn.Clone(), Fine = x.Fine, Scorch = x.Scorch };
+        double touch = x.Touch, added = 0;
+        int At(MegaCrit.Sts2.Core.Entities.Creatures.Creature? t) => Math.Max(0, t == null ? 0 : enemies.IndexOf(t));
+        foreach (var k in set)
+        {
+            string n = N(k.Card);
+            fx.Swarm += SwarmGain(k.Card);
+            if (n == "ThisIsFine") fx.Fine += V(k.Card, "ThisIsFinePower");
+            if (n == "Scorching") fx.Scorch += V(k.Card, "ScorchingPower");
+            if (n == "ScaldingTouch") touch += V(k.Card, "ScaldingTouchPower");
+            if (n == "MagicianRed" && p["alisa_red"] > 0) fx.Stun = At(k.Target);
+        }
+        if (p["alisa_swarm"] > 0 && fx.Swarm > 0)
+            foreach (var k in set.Where(k => N(k.Card) == "YouAreWeakEma")) fx.Single += V(k.Card, "ExtraDamage") * Math.Min(12 - x.Swarm, fx.Swarm);
+        if (p["alisa_burn"] <= 0) return fx;
+        var arti = (bool[])x.Arti.Clone();
+        var direct = new double[m];
+        void Add(int i, double b)
+        {
+            if (b <= 0) return;
+            if (arti[i]) { arti[i] = false; return; }
+            fx.Burn[i] += b; added += b;
+        }
+        void Apply(CardModel c, MegaCrit.Sts2.Core.Entities.Creatures.Creature? t, double b)
+        {
+            if (c.TargetType == TargetType.AllEnemies) { for (int i = 0; i < m; i++) Add(i, b); }
+            else if (c.TargetType == TargetType.AnyEnemy && m > 0) Add(At(t), b);
+        }
+        foreach (var k in set)
+        {
+            string n = N(k.Card);
+            if (n is not ("FireOnFire" or "SpreadBurn" or "FireJudgementCourt"))
+                Apply(k.Card, k.Target, n == "FireTornado" ? Math.Max(0, left) : Policy.Var(k.Card, "BurnPower"));
+            if (touch > 0 && k.Card.Type == CardType.Attack && Policy.Var(k.Card, "Damage") + Policy.Var(k.Card, "CalculatedDamage") > 0)
+                Apply(k.Card, k.Target, touch * (n == "FireTornado" ? Math.Max(0, left) : Math.Max(1, Policy.Hits(k.Card))));
+        }
+        foreach (var k in set.Where(k => N(k.Card) == "FireOnFire"))
+            if (m > 0 && fx.Burn[At(k.Target)] > 0) Apply(k.Card, k.Target, V(k.Card, "BurnPower"));
+        foreach (var k in set.Where(k => N(k.Card) == "SpreadBurn"))
+        {
+            int s = At(k.Target);
+            double b = m > 0 ? fx.Burn[s] : 0;
+            if (b <= 0) continue;
+            for (int i = 0; i < m; i++) if (i != s) Add(i, b);
+            fx.Swarm += (int)V(k.Card, "FireballGainPerSpread") * (m - 1);
+        }
+        foreach (var k in set.Where(k => N(k.Card) == "FireJudgementCourt"))
+        {
+            Apply(k.Card, null, V(k.Card, "BurnPower"));
+            double mk = x.Majoka + set.Where(q => N(q.Card) == "TraumaShitoAlisa").Sum(q => V(q.Card, "MajokaPower"));
+            double times = Math.Floor(3 * Math.Min(1, mk / 100.0));
+            for (int i = 0; i < m; i++) direct[i] += times * Tick(x, i, fx.Burn[i], 0);
+        }
+        for (int i = 0; i < m; i++)
+        {
+            fx.Pre[i] = direct[i] + Tick(x, i, fx.Burn[i], fx.Fine) - Tick(x, i, x.Burn[i], x.Fine);
+            fx.Tick2[i] = Tick(x, i, fx.Burn[i] + fx.Scorch, fx.Fine);
+        }
+        double dgDmg = x.DgDmg + set.Where(k => N(k.Card) == "DisasterGirl").Sum(k => V(k.Card, "DisasterGirlDmg"));
+        if (dgDmg > 0 && added > 0 && m > 0) fx.Aoe = Math.Floor((x.DgCredit + added) / 5) * dgDmg / m;   // random enemy: expected share each
+        return fx;
+    }
+
+    /// <summary>Value of the set on later turns: Burn that keeps ticking (up to the HP left) and Fireball Swarm kept.</summary>
+    public static double Later(Policy p, Ctx x, Fx fx, double[] hp, double hpW, Player player)
+    {
+        double v = 0;
+        if (p["alisa_burn"] > 0)
+        {
+            double s = 0;
+            for (int i = 0; i < hp.Length; i++)
+            {
+                if (hp[i] <= 0) continue;
+                s += Math.Min(hp[i], Sum(x, i, fx.Burn[i], fx.Fine, fx.Scorch));
+                s -= Math.Min(hp[i], Sum(x, i, x.Burn[i], x.Fine, x.Scorch));
+            }
+            v += p["alisa_burn"] * p["w_damage"] * s / 10.0;
+        }
+        if (p["alisa_swarm"] > 0 && fx.Swarm != 0)
+        {
+            double net = Math.Clamp(x.Swarm + fx.Swarm, 0, 12) - x.Swarm;
+            v += p["alisa_swarm"] * p["fireball_cost"] * net * (net > 0 ? Math.Min(1, x.T / 2) : 1);
+            // LegIrons level 4: heals the stacks at the end of our turn
+            if (x.RelicLevel >= 4) v += p["alisa_swarm"] * hpW * Math.Sign(net) * Math.Min(Math.Abs(net), player.Creature.MaxHp - player.Creature.CurrentHp);
+        }
+        return v;
+    }
+}
+
+
+/// <summary>
+/// Tachibana Sherry rules (study 12/23). Every rule has its own Policy switch (sherry_*, default 0) and acts only when the player is Sherry.
+/// Core: Strength is permanent, raises every later hit and (MagnifyingGlass) cuts attack damage taken by 5% per stack up to a cap.
+/// </summary>
+static class SherryRules
+{
+    static readonly string[] Switches = { "sherry_seq", "sherry_future", "sherry_clue", "sherry_vars", "sherry_lock", "sherry_witch", "sherry_panic", "sherry_idle" };
+    public static bool On(Policy p, Player player) =>
+        player.Character?.GetType().Name == "TachibanaSherry" && Switches.Any(k => p[k] > 0);
+
+    static int Amt(MegaCrit.Sts2.Core.Entities.Creatures.Creature c, string n) => c.Powers.FirstOrDefault(pw => pw.GetType().Name == n)?.Amount ?? 0;
+    static bool Mine(CardModel c) => c.GetType().Namespace?.Contains("TachibanaSherry") == true;
+
+    /// <summary>Strength the card gives us: for good, for this turn only (clue ticks are in Ticks).</summary>
+    static (double perm, double temp) Str(CardModel c, Player player)
+    {
+        string n = c.GetType().Name;
+        if (Mine(c))
+        {
+            bool reward = Amt(player.Creature, "SherryDetectiveRewardPower") > 0;
+            return (n switch
+            {
+                "LeftPunch" or "RightPunch" or "YouAreThis" or "UnsteadyLegs" or "Crossbow" or "SixSeven" => Policy.Var(c, "StrengthPower"),
+                "Ignite" or "SanFindsClue" or "Achuba" => 1,
+                "BigInvestigation" or "DontRush" or "IceCube" or "WhatDoYouMean" => reward ? 2 : 0,
+                "MasterKey" => reward ? 1 : 0,
+                "TrustingLeap" or "Surrender" => -2,
+                "SuperPunch" => Policy.MajokaOf(player) >= 100 ? 5 : 0,
+                _ => 0,
+            }, 0);
+        }
+        if (c.TargetType != TargetType.Self) return default;
+        double temp = Policy.Var(c, "TemporaryStrength") + Policy.Var(c, "FleetingStrengthPower"), perm = 0;
+        if (n == "HouseKeeping") temp += Policy.Var(c, "StrengthPower");
+        else if (n != "ShowOff" && (c.Type != CardType.Power || n == "Inflame")) perm = Policy.Var(c, "StrengthPower");
+        return (perm, temp);
+    }
+
+    /// <summary>Clue ticks of the card: every 5th clue gives +1 Strength.</summary>
+    static int Ticks(CardModel c, Player player)
+    {
+        if (!Mine(c) || c.GetType().Name == "SixSeven") return 0;
+        int now = Amt(player.Creature, "CluePower");
+        return (int)((now + Policy.Var(c, "CluePower")) / 5) - now / 5;
+    }
+
+    /// <summary>Share of attack damage the MagnifyingGlass takes off at this Strength.</summary>
+    static double Cut(Player player, double str)
+    {
+        if (str <= 0 || player.Relics.FirstOrDefault(r => r.GetType().Name == "MagnifyingGlass") is not { } g) return 0;
+        int lv = RelicRules.Level(g);
+        return Math.Min(0.05 * str, lv >= 4 ? 0.60 : lv >= 2 ? 0.45 : 0.30);
+    }
+
+    /// <summary>Value of +x Strength for the turns after this one.</summary>
+    static double Future(Policy p, Player player, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies, double x, double rem)
+    {
+        var pcs = player.PlayerCombatState!;
+        double T = Math.Clamp(rem - 1, 0, 8);
+        var all = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Where(k => k.Type is not (CardType.Status or CardType.Curse)).ToList();
+        if (T <= 0 || all.Count == 0) return 0;
+        double avgCost = Math.Max(0.5, all.Average(k => k.EnergyCost.CostsX ? 2 : Math.Max(0, k.EnergyCost.GetResolved())));
+        double hits = Math.Min(5, pcs.MaxEnergy / avgCost) * all.Where(k => k.Type == CardType.Attack).Sum(k => Policy.Hits(k)) / all.Count;
+        double s = Amt(player.Creature, "StrengthPower"), hpFrac = (double)player.Creature.CurrentHp / Math.Max(1, player.Creature.MaxHp);
+        double threat = enemies.Sum(e => (Policy.ThreatOf(e, player) + Policy.NextThreat(e, player)) / 2.0);
+        double cut = (Cut(player, s + x) - Cut(player, s)) / (1 - Cut(player, s));
+        return p["w_damage"] * 0.8 * x * hits * T / 10.0 + p["w_hp_taken"] * (2 - hpFrac) * 0.6 * cut * threat * T;
+    }
+
+    public static bool Adjust(Policy p, CardModel c, Player player, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies, int energy, double rem,
+        ref double dmg, ref double block, ref double other, ref int prio, ref MegaCrit.Sts2.Core.Entities.Creatures.Creature? tgt)
+    {
+        string n = c.GetType().Name;
+        var me = player.Creature;
+        // BrokenLock stays in hand: cards drawn with no energy left are only discarded at the end of the turn
+        if (n == "BrokenLock" && energy < p["sherry_lock"] && player.PlayerCombatState!.Hand.Cards.Count < 9
+            && enemies.Sum(e => Policy.ThreatOf(e, player)) - me.Block < me.CurrentHp) return false;
+        var (perm, temp) = Str(c, player);
+        if (p["sherry_future"] > 0 && (perm != 0 || n == "SuperPunch"))
+        {
+            double flat = c.DynamicVars.ContainsKey("StrengthPower") ? Policy.Var(c, "StrengthPower") : 0;
+            other += p["sherry_future"] * Future(p, player, enemies, perm, rem) - p["w_str"] * flat;
+            if (c.Type == CardType.Power) other -= p["w_power"] * Math.Clamp((rem - 1) / 3.0, 0, 1.5);
+        }
+        if (p["sherry_clue"] > 0 && Policy.Var(c, "CluePower") is var clue && clue > 0)
+        {
+            // a share of the +1 Strength per 5 clues, and 1 damage when the investigation (5 credits, 1 per turn) still comes in this fight
+            int credit = me.Powers.FirstOrDefault(pw => pw.GetType().Name == "InvestigationMomentPower")?.DisplayAmount ?? 0;
+            double worth = 0.2 * Future(p, player, enemies, 1, rem) + (rem >= 5 - credit ? p["w_damage"] / 10.0 : 0);
+            other += clue * (p["sherry_clue"] * worth - p["w_clue"]);
+        }
+        if (p["sherry_vars"] > 0)
+        {
+            switch (n)
+            {
+                case "TruthIsOnlyOne":
+                {
+                    decimal raw = Amt(me, "CluePower") + (decimal)Policy.Var(c, "CluePower");
+                    try
+                    {
+                        block = (double)Math.Max(0, MegaCrit.Sts2.Core.Hooks.Hook.ModifyBlock(c.CombatState!, me, raw,
+                            MegaCrit.Sts2.Core.ValueProps.ValueProp.Move, c, null, out _));
+                    }
+                    catch { block = (double)raw; }
+                    break;
+                }
+                case "HangingKill":
+                {
+                    if (enemies.MaxBy(e => Amt(e, "HangingKillPower")) is { } marked && Amt(marked, "HangingKillPower") is var mult && mult > 1) { tgt = marked; dmg *= mult; }
+                    break;
+                }
+                case "FryFryFry":
+                    other += p["w_heal"] * Math.Min(Amt(me, "CluePower"), Math.Max(0, me.MaxHp - me.CurrentHp - Policy.Var(c, "Heal")));
+                    break;
+            }
+        }
+        // WitchLanguageMastery: the whole hit (blocked part too) is also lost by every living enemy
+        if (n == "WitchLanguageMastery" && p["sherry_witch"] > 0)
+        {
+            double threat = enemies.Sum(e => (Policy.ThreatOf(e, player) + Policy.NextThreat(e, player)) / 2.0);
+            double hp = enemies.Sum(e => e.CurrentHp + e.Block), perTurn = hp / Math.Max(0.1, rem);
+            double turns = Math.Clamp(hp / Math.Max(1, perTurn + threat * enemies.Count), 0, 8);
+            other += p["sherry_witch"] * p["w_damage"] * threat * enemies.Count * turns / 10.0 - p["w_power"] * Math.Clamp((rem - 1) / 3.0, 0, 1.5);
+        }
+        if (p["sherry_panic"] > 0)
+        {
+            // PanicButton locks every block card for the rest of this turn and the next one: after the other blocks, and it costs next turn's block
+            if (n == "PanicButton")
+            {
+                prio = 5;
+                other -= p["sherry_panic"] * p["w_hp_taken"] * Math.Min(12, enemies.Sum(e => (double)Policy.NextThreat(e, player)));
+            }
+            // under No Block the measured average block of the card must not come back
+            if (Amt(me, "NoBlockPower") > 0 && (c.GainsBlock || c.DynamicVars.ContainsKey("Block"))) block = 0;
+        }
+        if (p["sherry_seq"] > 0)
+        {
+            if (perm < 0) prio = n == "TrustingLeap" ? 7 : 6;
+            else if (perm + temp > 0 && c.Type != CardType.Attack) prio = Math.Min(prio, 1);
+        }
+        return true;
+    }
+
+    /// <summary>No enemy on the field (Test Subject between forms): attacks and blocks hit nothing, so one-use cards and Strength losses wait.</summary>
+    public static bool KeepWhenIdle(CardModel c) => c.Type != CardType.Power
+        && (c.GetType().Name is "PanicButton" or "TrustingLeap" or "Surrender"
+            || c.Keywords.Contains(CardKeyword.Exhaust) && (c.Type == CardType.Attack || Policy.Var(c, "Block") > 0 || c.GetType().Name == "BrokenCrossbow"));
+
+    /// <summary>
+    /// The set in the order it is played: Strength skills, the punches, the other attacks, Strength losses last (TrustingLeap once its energy is needed).
+    /// Each attack gets the Strength gained before it. cut = change of the MagnifyingGlass factor on this enemy turn, block = Detective Reward block.
+    /// </summary>
+    public static List<Policy.Cand> Sequence(List<Policy.Cand> set, Player player, int energy, int majoka, out double cut, out double block)
+    {
+        cut = 1; block = 0;
+        var info = set.Select(k => (k, s: Str(k.Card, player), t: Ticks(k.Card, player))).ToList();
+        if (info.All(x => x.s.perm == 0 && x.s.temp == 0 && x.t == 0)) return set;
+        static bool Leap(Policy.Cand k) => k.Card.GetType().Name == "TrustingLeap";
+        var order = info.OrderBy(x => x.s.perm < 0 ? 3 : x.s.perm + x.s.temp + x.t <= 0 ? 2 : x.k.Card.Type == CardType.Attack ? 1 : 0)
+            .ThenByDescending(x => x.k.Single + x.k.Aoe).ToList();
+        bool reward = Amt(player.Creature, "SherryDetectiveRewardPower") > 0;
+        double mul = RelicRules.MajokaMultiplier(majoka) * (Amt(player.Creature, "WeakPower") > 0 ? 0.75 : 1);
+        double add = 0, perm = 0, left = energy + set.Where(k => !Leap(k)).Sum(k => k.Gain);
+        var leaps = new Queue<double>(set.Where(Leap).Select(k => k.Gain));
+        var res = new List<Policy.Cand>();
+        foreach (var (k, s, t) in order)
+        {
+            if (!k.X && !Leap(k))
+            {
+                while (leaps.Count > 0 && left < k.Cost) { left += leaps.Dequeue(); add -= 2; }
+                left -= k.Cost;
+            }
+            var nk = k;
+            if (k.Card.Type == CardType.Attack && add != 0 && k.Single + k.Aoe > 0)
+            {
+                double h = Policy.Hits(k.Card), h1 = k.Card.GetType().Name == "DoublePunch" ? Math.Clamp(h + add, 1, 5) : h;
+                double New(double d) => d <= 0 ? 0 : Math.Max(0, d / h + add * mul) * h1;
+                if (h > 0) nk = k with { Single = New(k.Single), Aoe = New(k.Aoe) };
+            }
+            res.Add(nk);
+            if (!Leap(k)) add += s.perm + s.temp + t;
+            perm += s.perm + t;
+            if (reward) block += (s.perm + s.temp > 0 ? 1 : 0) + t;
+        }
+        double now = Amt(player.Creature, "StrengthPower");
+        cut = (1 - Cut(player, now + perm)) / (1 - Cut(player, now));
+        return res;
+    }
+
+    /// <summary>"Could it be that...?" options, in HP-like units (all of them hit ourselves in solo play).</summary>
+    public static double TokenValue(CardModel c, Player player, MegaCrit.Sts2.Core.Combat.ICombatState combat)
+    {
+        var me = player.Creature;
+        int energy = player.PlayerCombatState!.Energy;
+        var hand = player.PlayerCombatState.Hand.Cards.Where(k => k.Type is not (CardType.Status or CardType.Curse)).ToList();
+        double hp = me.CurrentHp, threat = Policy.IncomingDamage(player, combat), unmet = Math.Max(0, threat - me.Block);
+        double costSum = hand.Where(k => !k.EnergyCost.CostsX).Sum(k => Math.Max(0, k.EnergyCost.GetResolved()));
+        switch (c.GetType().Name)
+        {
+            case "CouldItBeThatTruthRevealedToken": return 12 + threat;
+            case "CouldItBeThatMeruruArrivalToken": return Math.Min(10, me.MaxHp - hp);
+            case "CouldItBeThatCombatFeelsGoodToken": return 6;
+            case "CouldItBeThatHannasFridgeToken": return costSum > energy ? 6 : 1;
+            case "CouldItBeThatEmmaCharityToken": return 4;
+            case "CouldItBeThatBigFistsToken":
+                return Math.Min(12, 4 * hand.Where(k => k.Type == CardType.Attack && k.EnergyCost.GetResolved() <= energy).Take(3).Sum(k => Policy.Hits(k)));
+            case "CouldItBeThatCrimeSceneToken": return 1.5;
+            case "CouldItBeThatLeiaBountyToken": return 1;
+            case "CouldItBeThatSlitherToken": return 3 * (costSum - 1.5 * hand.Count);
+            case "CouldItBeThatHandEraseToken": return -4;
+            case "CouldItBeThatEqualTreatmentToken": return hp + me.Block <= 10 ? -200 : -Math.Max(0, 10 - me.Block);
+            case "CouldItBeThatPrisonFoodToken": return hp <= 15 ? -100 : -15;
+            case "CouldItBeThatWardenMassProductionToken": return -14;
+            // HP becomes 1 (Buffer stops only the next hit): good only when this turn kills us anyway
+            case "CouldItBeThatEquivalentExchangeToken": return hp <= 1 ? 15 : unmet >= hp ? 5 : -90;
+        }
+        return 0;
     }
 }

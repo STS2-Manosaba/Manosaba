@@ -21,7 +21,7 @@ static class SelectIntent
         var h = new Harmony("manosaba.headless.selectintent");
         var pre = new HarmonyMethod(typeof(SelectIntent), nameof(Pre));
         foreach (var m in typeof(CardSelectCmd).GetMethods(BindingFlags.Public | BindingFlags.Static).Where(m => m.Name.StartsWith("From")))
-            h.Patch(m, prefix: pre);
+            h.Patch(m, prefix: pre, postfix: m.Name == "FromHandForDiscard" ? new HarmonyMethod(typeof(SelectIntent), nameof(PostDiscard)) : null);
     }
 
     /// <summary>目前選牌的 CardSelectCmd 入口名稱（例如 FromChooseACardScreen）。</summary>
@@ -64,6 +64,11 @@ static class SelectIntent
         return fit;
     }
 
+    // FromHandForDiscard calls FromHand before its first await: the inner call must keep the discard intent (GamblingChip threw
+    // away the best cards because the inner prefix reset it to Other)
+    static bool _inDiscard;
+    static void PostDiscard() => _inDiscard = false;
+
     static void Pre(MethodBase __originalMethod, object[] __args)
     {
         Method = __originalMethod.Name;
@@ -76,9 +81,11 @@ static class SelectIntent
             "FromDeckForTransformation" => Kind.Transform,
             // 捨棄入口一律視為捨棄（例如 Gambling Chip 用自訂提示「捨棄任意張」，文字判斷不出來）
             "FromHandForDiscard" => Kind.Discard,
+            "FromHand" when _inDiscard => Kind.Discard,
             _ when hasPrefs => Classify(prefs),
             _ => Kind.Other,
         };
+        if (__originalMethod.Name == "FromHandForDiscard") _inDiscard = true;
         if (Current != Kind.Other) Seen++;
     }
 

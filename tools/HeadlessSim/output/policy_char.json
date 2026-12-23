@@ -18,13 +18,28 @@
   "pp_v_card": 0.3999999999999999,
   "target_illusion": 0,
   "pick_threshold": 1.05,
-  "true_amount": 1
+  "true_amount": 1,
+  "sherry_future": 1,
+  "sherry_vars": 1,
+  "sherry_witch": 1,
+  "sherry_idle": 1,
+  "sherry_token": 1
  },
  "KurobeNanoka": {
   "target_illusion": 0,
   "pick_threshold": 1.05,
   "enc_sand_race": 10,
-  "true_amount": 1
+  "true_amount": 1,
+  "nano_bullet": 1,
+  "nano_acc": 1,
+  "nano_escape": 1.0,
+  "nano_hallu": 1,
+  "nano_suicide": 1,
+  "nano_vars": 1,
+  "nano_elec": 1,
+  "nano_wlm": 1,
+  "nano_guard": 1,
+  "guard_cost": 0.8
  },
  "SawatariCoco": {
   "target_illusion": 0,
@@ -134,7 +149,15 @@
  "ShitoAlisa": {
   "common_late": 0.7,
   "common_late_n": 4,
-  "true_amount": 1
+  "true_amount": 1,
+  "alisa_burn": 1,
+  "alisa_swarm": 1,
+  "alisa_power": 1,
+  "alisa_red": 1,
+  "alisa_target": 1,
+  "alisa_court": 1,
+  "alisa_random": 1,
+  "adapt_rule": 1
  },
  "SakurabaEma": {
   "common_late": 0.7,
