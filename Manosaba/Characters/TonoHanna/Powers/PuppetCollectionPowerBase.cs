@@ -23,20 +23,22 @@ public abstract class PuppetCollectionPowerBase : PathCustomPowerModel
 
     public override Task AfterApplied(Creature? applier, CardModel? cardSource)
     {
-        if (TestMode.IsOn || Owner == null)
+        if (Owner == null)
             return Task.CompletedTask;
 
-        PuppetCollectionVisuals.SetSlot(Owner, CompanionSlotIndex, true, CompanionTexturePath);
+        if (!TestMode.IsOn)
+            PuppetCollectionVisuals.SetSlot(Owner, CompanionSlotIndex, true, CompanionTexturePath);
         return PuppetCollectionSummaryPower.SyncToRosterAsync(Owner);
     }
 
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
         await base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
-        if (power != this || power.Owner == null || TestMode.IsOn)
+        if (power != this || power.Owner == null)
             return;
 
-        PuppetCollectionVisuals.SetSlot(power.Owner, CompanionSlotIndex, power.Amount > 0, CompanionTexturePath);
+        if (!TestMode.IsOn)
+            PuppetCollectionVisuals.SetSlot(power.Owner, CompanionSlotIndex, power.Amount > 0, CompanionTexturePath);
         await PuppetCollectionSummaryPower.SyncToRosterAsync(power.Owner);
     }
 

@@ -8,7 +8,11 @@
   "pp_elite_mult": 1.7,
   "target_illusion": 0,
   "pick_threshold": 1.05,
-  "true_amount": 1
+  "true_amount": 1,
+  "anan_koto": 1,
+  "anan_jigai": 1,
+  "anan_electro": 1,
+  "anan_fix": 1
  },
  "TachibanaSherry": {
   "pp_v_card": 0.3999999999999999,
@@ -24,7 +28,16 @@
  },
  "SawatariCoco": {
   "target_illusion": 0,
-  "true_amount": 1
+  "true_amount": 1,
+  "coco_live": 1,
+  "coco_live_end": 1,
+  "coco_live_val": 1,
+  "coco_majoka": 1,
+  "coco_seq": 1,
+  "coco_hiding": 1,
+  "coco_clair": 1,
+  "coco_equip": 1,
+  "coco_vars": 1
  },
  "HasumiLeia": {
   "target_illusion": 0,
@@ -43,7 +56,14 @@
   "hand_hazard": 1.0,
   "status_payoff": 1.0,
   "select_play_value": 1.0,
-  "true_amount": 1
+  "true_amount": 1,
+  "hanna_noah": 1,
+  "hanna_trig": 1,
+  "hanna_sewing": 1,
+  "hanna_sky": 1,
+  "hanna_end": 1,
+  "hanna_half": 1,
+  "hanna_fan": 1
  },
  "SaekiMiria": {
   "w_self_debuff": 0.3,
@@ -86,7 +106,15 @@
   "ps_heal_cat": 1,
   "ps_heal_cat_turns": 3,
   "w_heal": 0.15,
-  "true_amount": 1
+  "true_amount": 1,
+  "meruru_wlm": 1,
+  "meruru_infirm": 1,
+  "meruru_gheal": 1,
+  "meruru_fop": 1,
+  "meruru_dump": 1,
+  "meruru_exaid": 1,
+  "meruru_elec": 1,
+  "meruru_seq": 1
  },
  "HoshoMago": {
   "enc_sand_race": 10,

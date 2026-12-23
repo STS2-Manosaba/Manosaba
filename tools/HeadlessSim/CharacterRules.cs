@@ -270,7 +270,9 @@ static class EmaRules
     };
 
     public static bool On(Policy p, Player player) =>
-        player.Character?.GetType().Name == "SakurabaEma" && Switches.Any(k => p[k] > 0);
+        (player.Character?.GetType().Name == "SakurabaEma"
+            || p["meruru_trial"] > 0 && player.Character?.GetType().Name == "HikamiMeruru" && MeruruRules.HasTrial(player))
+        && Switches.Any(k => p[k] > 0);
 
     // ---------- state ----------
     static int Amt(MegaCrit.Sts2.Core.Entities.Creatures.Creature c, string n) => c.Powers.FirstOrDefault(pw => pw.GetType().Name == n)?.Amount ?? 0;
@@ -723,5 +725,275 @@ static class EmaRules
         }
         // testimonies: draw 1 and Guilt 1
         return draw * V("Cards") + Guilt(V("GuiltPower"));
+    }
+}
+
+/// <summary>
+/// Hikami Meruru rules (study 12/23), one Policy switch each (meruru_*, default 0). Uses only visible information:
+/// enemy move patterns, own piles as a composition, own potions.
+/// </summary>
+static class MeruruRules
+{
+    static int Amt(MegaCrit.Sts2.Core.Entities.Creatures.Creature c, string n) => c.Powers.FirstOrDefault(pw => pw.GetType().Name == n)?.Amount ?? 0;
+
+    /// <summary>RawTellOwk in the deck: Trial cards and evidence come every turn once it is played.</summary>
+    public static bool HasTrial(Player p) => p.Deck.Cards.Any(k => k.GetType().Name == "RawTellOwk");
+
+    /// <summary>Total attack damage of the enemies in each of the next n enemy turns (index 0 = the attack shown now).</summary>
+    static double[] Attacks(List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies, Player player, int n)
+    {
+        var res = new double[n];
+        foreach (var e in enemies)
+        {
+            var f = Policy.FutureAttacks(e, player, n);
+            for (int i = 0; i < n; i++) res[i] += f[i];
+        }
+        return res;
+    }
+
+    /// <summary>The generic value a Power card got in the plan (turns-left weight and half its quality), taken out before a real value goes in.</summary>
+    static double Generic(Policy p, CardModel c, double turns) =>
+        p["w_quality"] * CardValues.Quality(c) * 0.5 + CardValues.PlayBias(c) + p["w_power"] * Math.Clamp((turns - 1) / 3.0, 0, 1.5);
+
+    /// <summary>Correct one candidate's value. false = do not play it now.</summary>
+    public static bool Adjust(Policy p, CardModel c, Player player, ICombatState combat, PlayerCombatState pcs,
+        List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies, int energyLeft, ref double dmg, ref double other, ref int prio)
+    {
+        var me = player.Creature;
+        double missing = me.MaxHp - me.CurrentHp;
+        double turns = Policy.RemainingTurns(player, pcs, enemies);
+        if (p["meruru_seq"] > 0 && c.Type == CardType.Skill)
+        {
+            if (Policy.MajokaGain(c) > 0 && c.EnergyCost.GetResolved() <= 0) prio = Math.Min(prio, -1);
+            if (c.GetType().Name == "Prepare") prio = Math.Max(prio, 8);
+        }
+        switch (c.GetType().Name)
+        {
+            // targets are random (TargetingRandomOpponents), the card type says AllEnemies: each enemy expects its share of the hits
+            case "Electrocution" when p["meruru_elec"] > 0 && enemies.Count > 1:
+                dmg /= enemies.Count;
+                break;
+            case "WitchLanguageMastery" when p["meruru_wlm"] > 0:
+            {
+                // every enemy loses the damage I am dealt, blocked or not: one full enemy round hits all of them back
+                int n = (int)Math.Clamp(Math.Ceiling(turns), 1, 6);
+                double sum = Attacks(enemies, player, n).Sum();
+                double foes = enemies.Sum(e => Math.Min(e.CurrentHp + e.Block, sum));
+                other += p["meruru_wlm"] * p["w_damage"] * foes / 10.0 - Generic(p, c, turns);
+                break;
+            }
+            case "MeruruInfirmary" when p["meruru_infirm"] > 0:
+            {
+                // the stacks above the base 1 become one potion at my turn start and drop back to 1: a second copy adds nothing
+                if (Amt(me, "MeruruInfirmaryPower") > 0 && player.RunState.Players.Count <= 1) return false;
+                if (p["meruru_infirm"] < 2) break;
+                int n = (int)Math.Clamp(Math.Ceiling(turns), 1, 8);
+                var atk = Attacks(enemies, player, n);
+                var deck = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).ToList();
+                double blk = 0.6 * 5 * deck.Sum(k => Policy.Var(k, "Block")) / Math.Max(1, deck.Count);
+                double heal = 0;
+                for (int i = 0; i < n - 1; i++)   // damage of the last enemy turn is never healed back
+                {
+                    double lost = Math.Max(0, atk[i] - blk);
+                    heal += lost >= 24 ? 12 : lost >= 10 ? 5 : lost >= 2 ? 2 : 0;
+                }
+                other += p["w_hp_taken"] * 0.8 * heal - Generic(p, c, turns);
+                break;
+            }
+            case "GrandHeal" when p["meruru_gheal"] > 0:
+            {
+                int status = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Count(k => k.Type == CardType.Status);
+                double full = Policy.Var(c, "Heal"), heal = Math.Min(missing, full);
+                bool last = Policy.FinishesWith(player, combat, energyLeft);
+                // it leaves the fight when played: keep it for the turn its 20 HP fit
+                if (heal < 0.7 * full && status < 4 && !(last && heal > 0)) return false;
+                other += (p["w_hp_taken"] * 0.8 - p["w_heal"]) * heal + 0.25 * Math.Min(status, 8) - Generic(p, c, turns);
+                break;
+            }
+            case "FutureOfPotions" when p["meruru_fop"] > 0:
+                other += p["meruru_fop"] * p["w_hp_taken"] * 0.8 * Math.Min(missing, 0.2 * dmg);
+                break;
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// Danger (this hit takes a third of the HP left): the whole rack used to be drunk. Leave out what does nothing now:
+    /// this-turn Strength with too few attack hits the energy can pay for, heals that do not fit. Greater Flex (permanent) stays in.
+    /// </summary>
+    public static List<PotionModel> DangerDump(List<PotionModel> pots, Player player)
+    {
+        if (!player.HasOpenPotionSlots) return pots;
+        int e = player.PlayerCombatState?.Energy ?? 0, hits = 0;
+        foreach (var k in (player.PlayerCombatState?.Hand.Cards ?? Enumerable.Empty<CardModel>())
+                     .Where(k => k.Type == CardType.Attack && k.CanPlay(out _, out _))
+                     .OrderBy(k => k.EnergyCost.CostsX ? 9 : k.EnergyCost.GetResolved()).ToList())
+        {
+            if (k.EnergyCost.CostsX) { hits += Math.Max(0, e); e = 0; continue; }
+            int cost = Math.Max(0, k.EnergyCost.GetResolved());
+            if (cost > e) break;
+            e -= cost; hits += Policy.Hits(k);
+        }
+        int missing = player.Creature.MaxHp - player.Creature.CurrentHp;
+        return pots.Where(p =>
+        {
+            string n = p.GetType().Name;
+            if (n is "FlexPotion" or "LesserFlexPotion") return hits * (n == "FlexPotion" ? 5 : 2) >= 8;
+            double heal = Policy.PVar(p, "Heal");
+            return !(heal > 0 && n.Contains("PainKiller") && missing < 0.6 * heal);
+        }).ToList();
+    }
+}
+
+/// <summary>
+/// Tono Hanna rules (study 12/23). Every rule has its own Policy switch (hanna_*, default 0) and acts only when the player is Hanna.
+/// Uses only what the player sees: own hand, powers, relics and the enemy intents.
+/// </summary>
+static class HannaRules
+{
+    static readonly string[] Switches = { "hanna_miria", "hanna_fan", "hanna_half", "hanna_trig", "hanna_sherry", "hanna_noah", "hanna_end", "hanna_leia", "hanna_anan", "hanna_sewing", "hanna_sky", "hanna_meruru" };
+
+    public static bool On(Policy p, Player player) =>
+        player.Character?.GetType().Name == "TonoHanna" && Switches.Any(k => p[k] > 0);
+
+    static int Amt(MegaCrit.Sts2.Core.Entities.Creatures.Creature c, string n) => c.Powers.FirstOrDefault(pw => pw.GetType().Name == n)?.Amount ?? 0;
+    static double Base(CardModel c, string k) => c.DynamicVars.TryGetValue(k, out var v) ? (double)v.BaseValue : 0;
+    public static bool IsPuppet(CardModel c) => c.GetType().Name.EndsWith("Puppet") && c.GetType().Namespace?.Contains("TonoHanna") == true;
+
+    // ---------- FeatherFan ----------
+    static readonly string[] FlightPowers = { "SoarPower", "HannaPuppetPower", "FloatingPower", "SkyIslandPower" };
+    static bool Flying(Player p) => FlightPowers.Any(n => Amt(p.Creature, n) > 0);
+    static bool GivesFlight(CardModel c) => c.GetType().Name is "HannaPuppet" or "FlyingBroom" || c.DynamicVars.ContainsKey("FloatingPower")
+        || c.GetType().Name == "SkyIsland" && Policy.Var(c, "SkyIslandPower") > 0;
+    static bool FanUp(Player p) => p.Relics.FirstOrDefault(r => r.GetType().Name == "FeatherFan") is { } f && RelicRules.Level(f) >= 2;
+
+    public static bool EndsTurn(Policy p, CardModel c) => p["hanna_end"] > 0 && c.GetType().Name == "GoodnightYoungLady";
+
+    /// <summary>Per-card corrections before the set evaluation.</summary>
+    public static bool Adjust(Policy p, CardModel c, Player player, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies, double handAtk,
+        ref double dmg, ref double block, ref double other, ref int prio, ref bool aoe, ref double trigAoe, ref int vuln)
+    {
+        string n = c.GetType().Name;
+        var me = player.Creature;
+        if (p["hanna_fan"] > 0 && FanUp(player) && !Flying(player) && GivesFlight(c))
+        {
+            // the flat bonus of RelicRules (half of the whole hand's damage) becomes x1.5 on the attacks really played after it
+            if (n is "DreamsInjuredWings" or "FlyingBroom" or "HannaPuppet" or "SkyIsland" or "WaterWalk" or "WitchIslandCanFly")
+                other -= p["w_damage"] * 0.5 * handAtk + 0.5;
+            prio = Math.Min(prio, 1);
+        }
+        if (p["hanna_trig"] > 0 && IsPuppet(c))
+        {
+            // the measured averages of these cards hold the triggers of past fights: use this fight's own powers instead
+            if (c.Type != CardType.Attack) { dmg = 0; aoe = false; }
+            double ema = Amt(me, "EmaPuppetPower"), coco = Amt(me, "CocoPuppetPower");
+            if (n is not ("NoahPuppet" or "AnAnPuppet")) block = 0;
+            else if (n == "AnAnPuppet" && Amt(me, "NoahPuppetCollectionPower") > 0) block += 3;
+            if (n == "NanokaPuppet" && Amt(me, "EmaPuppetCollectionPower") > 0) block += 0.2 * dmg;
+            if (n == "EmaPuppet") ema += Base(c, "Damage");
+            if (n == "CocoPuppet") coco += Base(c, "Block");
+            trigAoe = ema > 0 ? ema + (n == "HiroPuppet" ? 2 : 0) : 0;
+            block += coco;
+            if (n is "EmaPuppet" or "CocoPuppet") prio = 0;
+        }
+        if (p["hanna_miria"] > 0 && n == "MiriaPuppet" && p["hanna_miria_prio"] >= 0) prio = (int)p["hanna_miria_prio"];
+        if (p["hanna_sherry"] > 0)
+        {
+            bool pending = Amt(me, "SherryPuppetPower") > 0;
+            if (n == "SherryPuppet") prio = 3;
+            else if (c.Type == CardType.Attack && prio is 2 or 3
+                && (pending || prio == 3 && player.PlayerCombatState?.Hand.Cards.Any(k => k.GetType().Name == "SherryPuppet") == true)) prio = 4;
+        }
+        if (p["hanna_meruru"] > 0 && n == "MeruruPuppet" && Amt(me, "EmaPuppetPower") <= 0
+            && player.PlayerCombatState?.ExhaustPile.Cards.Any(k => k.Type is CardType.Attack or CardType.Skill or CardType.Power) != true) return false;
+        if (p["hanna_sky"] > 0 && n == "SkyIsland")
+        {
+            int layers = (int)Math.Max(0, Policy.Var(c, "SkyIslandPower"));
+            if (layers <= 0) return false;
+            // the first layer is this turn (hanna_half / hanna_fan in the set evaluation), the others halve the next turns' hits
+            double hit = Math.Max(10, enemies.Sum(e => Math.Max(Policy.ThreatOf(e, player), (double)Policy.NextThreat(e, player))));
+            double turns = Math.Min(layers - 1, Math.Max(0, Policy.RemainingTurns(player, player.PlayerCombatState!, enemies) - 1));
+            double atk = FanUp(player) ? p["w_damage"] * 0.5 * Policy.PerTurnDamage(player.PlayerCombatState!) / 10 : 0;
+            other = turns * (0.5 * p["w_hp_taken"] * hit + atk);
+            if (p["hanna_half"] <= 0 && Amt(me, "SkyIslandPower") <= 0) block += 0.5 * enemies.Sum(e => Policy.ThreatOf(e, player));
+        }
+        if (p["hanna_sewing"] > 0 && n == "Sewing") prio = player.PlayerCombatState?.Hand.Cards.Any(IsPuppet) == true ? 5 : 1;
+        if (p["hanna_noah"] > 0 && n == "NoahPuppet")
+        {
+            prio = 5;
+            if (Amt(me, "AnAnPuppetCollectionPower") > 0)
+                block += 0.25 * enemies.Where(e => Amt(e, "WeakPower") <= 0 && Amt(e, "ArtifactPower") <= 0).Sum(e => Policy.ThreatOf(e, player));
+        }
+        // the Leia puppet's own play already triggers it; with several enemies the target is random -> not planned
+        if (p["hanna_leia"] > 0 && IsPuppet(c) && c.Type != CardType.Attack && vuln == 0 && enemies.Count == 1
+            && (n == "LeiaPuppet" || Amt(me, "LeiaPuppetPower") > 0) && Amt(enemies[0], "VulnerablePower") <= 0 && Amt(enemies[0], "ArtifactPower") <= 0)
+        {
+            vuln = 1;
+            if (n != "MiriaPuppet") prio = Math.Min(prio, 1);
+        }
+        if (p["hanna_anan"] > 0 && n == "AnAnPuppet" && c.Keywords.Contains(CardKeyword.Exhaust)
+            && Policy.EnemyReduction(c, enemies, player) < p["hanna_anan"]) return false;
+        return true;
+    }
+
+    /// <summary>Within one priority: with a pending double play the biggest attack goes first.</summary>
+    public static double OrderKey(Policy p, CardModel c, double dmg, IEnumerable<CardModel> set, Player player) =>
+        p["hanna_sherry"] > 0 && c.Type == CardType.Attack && Doubles(set, player) ? dmg : 0;
+
+    public static bool Doubles(IEnumerable<CardModel> set, Player player) =>
+        Amt(player.Creature, "SherryPuppetPower") > 0 || set.Any(k => k.GetType().Name == "SherryPuppet");
+
+    /// <summary>What the cards of one planned set do to each other.</summary>
+    public static (double mult, double aoe, double block, double cut, double buffer) SetEffect(Policy p, List<CardModel> set, Player player)
+    {
+        double mult = 1, aoe = 0, block = 0, cut = 1, buffer = 0;
+        var me = player.Creature;
+        if (p["hanna_fan"] > 0 && FanUp(player) && !Flying(player) && set.Any(GivesFlight)) mult = 1.5;
+        if (p["hanna_trig"] > 0)
+        {
+            int others = set.Count(IsPuppet) - 1;
+            if (others > 0)
+            {
+                foreach (var k in set.Where(k => k.GetType().Name == "EmaPuppet")) aoe += others * Base(k, "Damage");
+                foreach (var k in set.Where(k => k.GetType().Name == "CocoPuppet")) block += others * Base(k, "Block");
+            }
+        }
+        if (p["hanna_half"] > 0)
+        {
+            if (Amt(me, "HannaPuppetPower") <= 0 && set.Any(k => k.GetType().Name == "HannaPuppet")) cut *= 0.5;
+            if (Amt(me, "SkyIslandPower") <= 0 && set.Any(k => k.GetType().Name == "SkyIsland" && Policy.Var(k, "SkyIslandPower") > 0)) cut *= 0.5;
+            if (Amt(me, "BufferPower") <= 0 && set.Any(k => k.GetType().Name == "WaterWalk")) buffer = 1;
+        }
+        return (mult, aoe, block, cut, buffer);
+    }
+
+    // ---------- MiriaPuppet ----------
+    public static bool PlayingMiria(Player player) =>
+        player.Character?.GetType().Name == "TonoHanna" && player.PlayerCombatState?.PlayPile.Cards.LastOrDefault()?.GetType().Name == "MiriaPuppet";
+
+    /// <summary>
+    /// Attack / Skill / Power cards become a random puppet; Status and Curse cards become another random Status / Curse, so they are
+    /// never given. The worst cards go: Strikes and Defends, then other basics, then cards below hanna_miria_cut quality.
+    /// </summary>
+    public static List<CardModel> TransformPick(Policy p, List<CardModel> list, int max, Player player, ICombatState combat)
+    {
+        int unmet = Math.Max(0, Policy.IncomingDamage(player, combat) - player.Creature.Block);
+        double cut = p["hanna_miria_cut"];
+        double Keep(CardModel c)
+        {
+            if (c.Type is not (CardType.Attack or CardType.Skill or CardType.Power)) return 99;
+            double up = c.IsUpgraded ? 0.25 : 0;
+            switch (c.GetType().Name)
+            {
+                case "StrikeTonoHanna": return 0 + up;
+                case "DefendTonoHanna": return (unmet >= player.Creature.CurrentHp ? 99 : unmet > 0 ? 0.3 : 0.05) + up;
+                case "TraumaTonoHanna": return 0.2 + up;
+                case "ShyGlance": return 0.5 + up;
+                case "Thrifty": return 0.55 + up;
+                case "Suspicion": return 99;
+            }
+            return Math.Max(0.6, CardValues.Quality(c));
+        }
+        return list.Select(c => (c, k: Keep(c))).Where(t => t.k < cut).OrderBy(t => t.k).Take(max).Select(t => t.c).ToList();
     }
 }

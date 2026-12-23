@@ -74,14 +74,15 @@ public sealed class FireballSwarmPower : PathCustomPowerModel, IHpLostBeforeOsty
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
         await base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
-        if (power != this || TestMode.IsOn || Owner?.GetPower<FireballSwarmPower>() != this)
+        if (power != this || Owner?.GetPower<FireballSwarmPower>() != this)
             return;
 
         if (Amount > FireballOrbitRing.MaxOrbs)
             SetAmount(FireballOrbitRing.MaxOrbs, silent: true);
 
         SyncAbsorbTooltipDynamicVars();
-        FireballOrbitVisuals.Sync(Owner, VisibleCountFor(Amount));
+        if (!TestMode.IsOn)
+            FireballOrbitVisuals.Sync(Owner, VisibleCountFor(Amount));
     }
 
     public override Task AfterRemoved(Creature oldOwner)

@@ -109,9 +109,6 @@ public sealed class PuppetCollectionSummaryPower : PathCustomPowerModel
 
     public static async Task SyncToRosterAsync(Creature owner)
     {
-        if (TestMode.IsOn)
-            return;
-
         int target = CountActiveCollectionKinds(owner);
         PuppetCollectionSummaryPower? summary = owner.GetPower<PuppetCollectionSummaryPower>();
         int current = summary?.Amount ?? 0;

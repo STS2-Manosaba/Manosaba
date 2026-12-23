@@ -93,4 +93,88 @@ static class CocoRules
         if (dup) return 0;
         return slots.Count / 3.0;
     }
+
+    // ---------- study 12/23 (coco_* switches in Policy.Spec) ----------
+    public static bool IsCoco(Player? p) => p?.Character?.GetType().Name == "SawatariCoco";
+    /// <summary>What a card gains when Live Stream mode is on: Need = unplayable without it, flat damage / block, damage per stack (PunkCatTop hits).</summary>
+    public readonly record struct Dep(bool Need, double Dmg, double Block, double PerStack);
+    public static readonly HashSet<string> LiveOnly = new() { "ShowerStream", "SimultaneousViewing" };
+    public static bool LiveGiver(CardModel c) => c.GetType().Name == "ForMyOshi" || c.GetType().Name != "InfiniteMirror" && c.DynamicVars.ContainsKey("LiveStreamModePower");
+    /// <summary>ForMyOshi: itself + the OnAir (1) it puts in the hand.</summary>
+    public static int GiverCost(CardModel c) => Math.Max(0, c.EnergyCost.GetResolved()) + (c.GetType().Name == "ForMyOshi" ? 1 : 0);
+    /// <summary>Extra turn-end damage of k more stacks on L over T turns (the stacks drop by 1 each turn).</summary>
+    public static double LiveDamage(double L, double k, int T)
+    {
+        double s = 0;
+        for (int t = 0; t < T; t++) s += Math.Max(0, L + k - t) - Math.Max(0, L - t);
+        return s;
+    }
+    public static int RelicLevel(Player p) =>
+        p.Relics.FirstOrDefault(r => r.GetType().Name == "LiveStreamingEquipment") is { } r && r.GetType().GetProperty("RelicLevel")?.GetValue(r) is int n ? n : 0;
+    public static int AttackIntents(Creature e) =>
+        e.Monster?.NextMove?.Intents.Count(i => i.IntentType.ToString() is "Attack" or "DeathBlow") ?? 0;
+
+    static readonly Dictionary<string, int> Scores = new()
+    {
+        ["PunkCatHeadwear"] = 2000, ["PunkCatTop"] = 5000, ["PunkCatSkirt"] = 2000, ["PunkCatShoes"] = 1000,
+        ["CybercatHeadwear"] = 5000, ["CybercatTop"] = 2000, ["CybercatSkirt"] = 1000, ["CybercatShoes"] = 2000,
+        ["MysteriousCatHeadwear"] = 1000, ["MysteriousCatTop"] = 2000, ["MysteriousCatSkirt"] = 5000, ["MysteriousCatShoes"] = 2000,
+        ["CutieCatsHeadwear"] = 2000, ["CutieCatsTop"] = 1000, ["CutieCatsSkirt"] = 2000, ["CutieCatsShoes"] = 5000,
+    };
+    static int ScoreOf(string series, string slot) => Scores.GetValueOrDefault(series + slot);
+    static int Amt(Creature c, string n) => c.Powers.FirstOrDefault(p => p.GetType().Name == n)?.Amount ?? 0;
+
+    /// <summary>Slots of a series that are worn, in the combat piles (composition only) or being played now, + 4D pocket stacks.</summary>
+    static int Reach(string series, Player player, string? playedSlot = null)
+    {
+        if (SetDone(player.Creature, series)) return 0;
+        var slots = Equipped(player.Creature).Where(kv => kv.Value == series).Select(kv => kv.Key).ToHashSet();
+        if (playedSlot != null) slots.Add(playedSlot);
+        if (player.PlayerCombatState is { } pcs)
+            foreach (var k in pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards))
+                if (Equip(k) is { } e && e.series == series) slots.Add(e.slot);
+        return slots.Count == 0 ? 0 : slots.Count + Amt(player.Creature, "FourDPocketPower");
+    }
+    public static bool CanComplete(CardModel c, Player player) => Equip(c) is { } e && Reach(e.series, player, e.slot) >= 4;
+
+    /// <summary>Should a new piece replace the worn one: a set that can still be completed first, then the higher score.</summary>
+    static bool Takes(Player player, string slot, string series)
+    {
+        string? cur = Equipped(player.Creature).GetValueOrDefault(slot);
+        if (cur == null || cur == series) return true;
+        bool a = Reach(series, player, slot) >= 4, b = Reach(cur, player, slot) >= 4;
+        if (a != b) return a;
+        return ScoreOf(series, slot) > ScoreOf(cur, slot);
+    }
+
+    /// <summary>Value of the score milestones the piece reaches (each once per combat): 3000 Dexterity 1, 6000 Strength 1, 10000 Majoka 20.</summary>
+    public static double Milestones(CardModel c, Player player, double turns, Func<double, double, double> majokaValue)
+    {
+        if (Equip(c) is not { } e || !Takes(player, e.slot, e.series)) return 0;
+        var eq = Equipped(player.Creature);
+        int now = eq.Where(kv => kv.Value != null).Sum(kv => ScoreOf(kv.Value!, kv.Key));
+        int after = now - (eq.GetValueOrDefault(e.slot) is { } cur ? ScoreOf(cur, e.slot) : 0) + ScoreOf(e.series, e.slot);
+        int high = now;
+        if (player.Creature.Powers.FirstOrDefault(p => p.GetType().Name == "EquipmentScorePower") is { } sp
+            && sp.GetType().GetProperty("HighestScoreThisCombat")?.GetValue(sp) is int h) high = Math.Max(high, h);
+        double v = 0;
+        if (high < 3000 && after >= 3000) v += 0.25 * turns;
+        if (high < 6000 && after >= 6000) v += 0.25 * turns;
+        if (high < 10000 && after >= 10000) v += majokaValue(Amt(player.Creature, "MajokaPower"), 20);
+        // progress toward the next milestone
+        int next = high < 3000 ? 3000 : high < 6000 ? 6000 : high < 10000 ? 10000 : 0;
+        if (next > 0 && after > high && after < next) v += 0.1 * turns * (after - high) / next;
+        return v;
+    }
+
+    /// <summary>The outfit choice screen (new piece token / worn piece token): the token to pick, null = not that screen.</summary>
+    public static CardModel? PickOutfit(List<CardModel> options, Player player)
+    {
+        if (options.Count != 2 || !options.All(o => o.GetType().BaseType?.Name == "EquipmentPieceTokenModel")) return null;
+        string n = options[0].GetType().Name.Replace("Token", "");
+        foreach (var s in new[] { "PunkCat", "Cybercat", "MysteriousCat", "CutieCats" })
+            if (n.StartsWith(s))
+                return Takes(player, n[s.Length..] == "Pants" ? "Skirt" : n[s.Length..], s) ? options[0] : options[1];
+        return null;
+    }
 }
