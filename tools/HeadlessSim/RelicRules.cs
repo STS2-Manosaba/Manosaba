@@ -183,7 +183,7 @@ static class RelicRules
     /// </summary>
     public static double RemoveScore(CardModel c, Player? player)
     {
-        double q = CardValues.Quality(c);
+        double q = CardValues.PickQuality(c);
         if (!Enabled || OldRemove) return q;
         if (!c.IsRemovable) return 99;
         if (c.Type == CardType.Curse) return -10;
@@ -210,6 +210,38 @@ static class RelicRules
         if (basic && c.Tags.Contains(CardTag.Defend)) return -4 + q * 0.01;
         if (IsPuppet(c) && player != null && Relic(player, "FeatherFan") != null) q += 1.0;
         return q;
+    }
+
+    /// <summary>
+    /// policy upg2_remove: starter cards to give up first, best removal first (replayed fights with one copy removed, study _Upg/tmp/fit.py).
+    /// Only the choice changes: whether / when to buy a removal still uses RemoveScore. Curses and statuses stay first,
+    /// atk_keep still protects the last Strikes of a deck short of attacks.
+    /// </summary>
+    static readonly Dictionary<string, string[]> MeasuredRemove = new()
+    {
+        ["HasumiLeia"] = new[] { "StrikeHasumiLeia", "TraumaHasumiLeia", "DefendHasumiLeia" },
+        ["HikamiMeruru"] = new[] { "StrikeHikamiMeruru", "AddFirewood", "DefendHikamiMeruru", "TraumaHikamiMeruru" },
+        ["HoshoMago"] = new[] { "TraumaHoshoMago", "StrikeHoshoMago", "DefendHoshoMago" },
+        ["JogasakiNoah"] = new[] { "TraumaJogasakiNoah", "StrikeJogasakiNoah", "DefendJogasakiNoah" },
+        ["KurobeNanoka"] = new[] { "DefendKurobeNanoka", "StrikeKurobeNanoka", "TraumaKurobeNanoka" },
+        ["NatsumeAnan"] = new[] { "FlashOfInspiration", "StrikeNatsumeAnan", "TraumaNatsumeAnan", "DefendNatsumeAnan" },
+        ["NikaidoHiro"] = new[] { "StrikeNikaidoHiro", "DefendNikaidoHiro", "Intimidate" },
+        ["SakurabaEma"] = new[] { "StrikeSakurabaEma", "DefendSakurabaEma" },
+        ["SawatariCoco"] = new[] { "StrikeSawatariCoco", "DefendSawatariCoco", "TraumaSawatariCoco" },
+        ["ShitoAlisa"] = new[] { "StrikeShitoAlisa", "TraumaShitoAlisa", "DefendShitoAlisa" },
+        ["TachibanaSherry"] = new[] { "StrikeTachibanaSherry", "DefendTachibanaSherry" },
+        ["TonoHanna"] = new[] { "StrikeTonoHanna", "TraumaTonoHanna", "DefendTonoHanna" },
+    };
+
+    public static double RemoveOrder(CardModel c, Player? player, double on)
+    {
+        double r = RemoveScore(c, player);
+        if (on <= 0 || !Enabled || OldRemove || player == null || r <= -8 || !c.IsRemovable
+            || !MeasuredRemove.TryGetValue(player.Character?.GetType().Name ?? "", out var order)) return r;
+        int i = Array.IndexOf(order, c.GetType().Name);
+        if (i < 0) return r;
+        if (r > 0 && c.Rarity == CardRarity.Basic && c.Keywords.Count == 0 && c.Tags.Contains(CardTag.Strike)) return r;   // held back by atk_keep
+        return -7 + 0.1 * i + CardValues.Quality(c) * 0.001;
     }
 
     static bool HasPower(Player p, string name) => p.Creature.Powers.Any(pw => pw.GetType().Name == name);

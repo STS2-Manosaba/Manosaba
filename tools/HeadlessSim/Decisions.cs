@@ -409,6 +409,8 @@ static class Decisions
             }
         }
         var opt = opts[rng.Next(opts.Count)];
+        if (p["cl_tinker"] > 0 && eventId == "TINKER_TIME" && opts.Any(o => ColorlessRules.TinkerRank(o.TextKey) < 99))
+            return opts.OrderBy(o => ColorlessRules.TinkerRank(o.TextKey)).First();
         if (EventValues != null && firstChoice)
         {
             // 學到的選項價值（event_values.py）：只在本事件有任何選項上榜時使用，未上榜選項視為 0

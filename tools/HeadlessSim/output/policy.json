@@ -119,5 +119,20 @@
  "relic_next": 1,
  "hiro2_vigor": 1,
  "hiro2_weak": 1,
- "hiro2_single": 1
+ "hiro2_single": 1,
+ "anan2_power": 1,
+ "anan2_book": 1,
+ "book_rule": 1,
+ "anan2_pick": 1,
+ "xc_use": 1,
+ "xc_vars": 1,
+ "xc_play": 1,
+ "cl_vars": 1,
+ "cl_unread": 1,
+ "cl_hold": 1,
+ "cl_flame": 1,
+ "cl_set": 1,
+ "cl_select": 1,
+ "cl_tinker": 1,
+ "ov_values": 1
 }

@@ -40,8 +40,10 @@ static class Cli
         SelectIntent.Install();
         CardValues.Load(Path.Combine(Root, @"..\card_score\output\cards.csv"));
         if (!args.Contains("--no-sim-values")) CardValues.LoadSim(Opt("--sim-values") ?? Path.Combine(OutDir, "card_sim_values.json"));
+        CardValues.LoadOff(Opt("--off-values") ?? Path.Combine(OutDir, "off_pool_values.json"));
         CardValues.UseUpgSim = args.Contains("--upg-gaps-on");
 CardValues.LoadUpgSim(Opt("--upg-gaps") ?? Path.Combine(OutDir, "upgrade_gaps.json"));
+CardValues.LoadUpgMeasured(Opt("--upg-values") ?? Path.Combine(OutDir, "upgrade_values.json"));
 CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality.json"));
         { var mpm = Path.Combine(OutDir, "mp_card_quality_mates.json"); if (File.Exists(mpm)) CardValues.LoadMpMatesJson(File.ReadAllText(mpm)); }
         { var mp2 = Path.Combine(OutDir, "mp_card_quality_a2.json"); if (File.Exists(mp2)) CardValues.LoadMpSimA2Json(File.ReadAllText(mp2)); CardValues.UseMpA2 = args.Contains("--mp-a2"); }
@@ -555,6 +557,9 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                 }
                 return 0;
             }
+            case "xcpick":
+                RunSim.XcPick(Opt("--spec")!, policy);
+                return 0;
             case "replay":
             {
                 // replay X --spec output/replay_meruru.json --runs N [--floors 14,25]：

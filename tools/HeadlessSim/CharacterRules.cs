@@ -388,6 +388,16 @@ static class EmaRules
         return n == "PsychicPhotograph" || n == "MagicToKillTheWitch" && Policy.MajokaOf(player) >= 100;
     }
 
+    /// <summary>xc_cards: one of Ema's cards in another character's hand (no Magic, no evidence plan): Burn, CulpritVerdict, order.</summary>
+    public static bool GuestAdjust(Policy p, CardModel c, Player player, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies,
+        ref double dmg, ref double other, ref int prio)
+    {
+        if (p["ema_trial"] > 0 && c.Type == CardType.Attack && IsTrialCardClass(c)) dmg = TrialDamage(c, player);
+        if (c.GetType().Name == "Fever") other -= 2 * p["w_weak"] * Policy.Var(c, "WeakPower");   // Weak on ourselves
+        if (c.GetType().Name == "GuiltQuestion") prio = 9;
+        return true;
+    }
+
     // ---------- candidates ----------
     /// <summary>Correct one candidate's estimated damage / block / value / order. false = do not play it now.</summary>
     public static bool Adjust(Policy p, CardModel c, Player player, ICombatState combat, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies,
@@ -1662,4 +1672,286 @@ static class SherryRules
         }
         return 0;
     }
+}
+
+/// <summary>
+/// Cards from outside the character's pool (colorless, event, quest, curse): real effects that no card var shows, for every character.
+/// cl_vars = read the vars as the card uses them; cl_unread = value of effects without a var; cl_hold = do not play for nothing;
+/// cl_power = powers with a computable yield; cl_flame = price of BrightestFlame's permanent max HP loss; cl_set = effects of the whole set;
+/// cl_select = the choices these cards ask for; cl_tinker = the Tinker Time event.
+/// </summary>
+static class ColorlessRules
+{
+    static readonly HashSet<string> Names = new()
+    {
+        "MadScience", "Maul", "RipAndTear", "Shockwave", "SeekerStrike", "BeatDown", "Catastrophe", "Purity", "DualWield", "Jackpot", "JackOfAllTrades",
+        "NeowsFury", "Automation", "Scrawl", "Relax", "Omnislice", "Fisticuffs", "Metamorphosis", "TheBomb", "Apotheosis", "HiddenGem", "Discovery",
+        "Splash", "Distraction", "Abundance", "SecretWeapon", "Wish", "ToricToughness", "FeedingFrenzy", "DarkShackles", "Whistle",
+        "BrightestFlame", "Enlightenment", "Impatience", "Restlessness", "MindBlast", "Rebound", "Fasten", "Panache", "RollingBoulder", "Nostalgia",
+        "Stratagem", "Entropy", "Anointed", "Prolong", "Entrench",
+    };
+    static string N(CardModel c) => c.GetType().Name;
+    static double B(CardModel c, string k) => c.DynamicVars.TryGetValue(k, out var d) ? (double)d.BaseValue : 0;
+    static bool Junk(CardModel c) => c.Type is CardType.Status or CardType.Curse;
+    static int Amt(MegaCrit.Sts2.Core.Entities.Creatures.Creature c, string n) => c.Powers.FirstOrDefault(pw => pw.GetType().Name == n)?.Amount ?? 0;
+    static int Cost(CardModel k) => k.EnergyCost.CostsX ? 2 : Math.Max(0, k.EnergyCost.GetResolved());
+    /// <summary>Cards whose debuff / stat vars have other names than the generic reading knows.</summary>
+    public static bool Aliased(CardModel c) => N(c) is "MadScience" or "Shockwave";
+
+    /// <summary>cl_vars: the amount the card really gives for a var name. null = the var is right.</summary>
+    public static double? VarOf(CardModel c, string key)
+    {
+        string n = N(c);
+        if (!Names.Contains(n)) return null;
+        switch (n)
+        {
+            case "MadScience" when c is MegaCrit.Sts2.Core.Models.Cards.MadScience ms:
+            {
+                // the card lists the vars of all three types and nine riders; only the ones built in Tinker Time are real
+                string r = ms.TinkerTimeRider.ToString();
+                switch (key)
+                {
+                    case "Damage": return ms.TinkerTimeType == CardType.Attack ? null : 0;
+                    case "Block": return ms.TinkerTimeType == CardType.Skill ? null : 0;
+                    case "Repeat": return r == "Violence" ? 3 : 1;
+                    case "WeakPower" or "VulnerablePower": return r == "Sapping" ? 2 : 0;
+                    case "Energy": return r == "Energized" ? 2 : 0;
+                    case "Cards": return r == "Wisdom" ? 3 : 0;
+                    case "StrengthPower" or "DexterityPower": return r == "Expertise" ? 2 : 0;
+                }
+                return null;
+            }
+            case "Maul" or "RipAndTear" when key == "Repeat": return 2;
+            case "Shockwave" when key is "WeakPower" or "VulnerablePower": return B(c, "Power");
+            case "SeekerStrike" when key == "Cards": return 1;    // one of three
+            case "BeatDown" or "Catastrophe" or "Purity" or "DualWield" or "Jackpot" or "JackOfAllTrades" or "Relax" when key == "Cards": return 0;
+            case "NeowsFury" when key == "Cards" && c.Owner?.PlayerCombatState is { } s0: return Math.Min(B(c, "Cards"), s0.DiscardPile.Cards.Count(k => !Junk(k)));
+            case "Scrawl" when key == "Cards" && c.Owner?.PlayerCombatState is { } s1:
+                return Math.Min(Math.Max(0, 11 - s1.Hand.Cards.Count), s1.DrawPile.Cards.Count + s1.DiscardPile.Cards.Count);
+            case "Automation" when key == "Energy": return 0;     // one energy per ten cards drawn, none now
+        }
+        return null;
+    }
+
+    /// <summary>Rough plan value of playing card k once for free.</summary>
+    static double Worth(Policy p, CardModel k, int foes)
+    {
+        if (Junk(k)) return -0.3;
+        double t = k.TargetType == TargetType.AllEnemies ? Math.Max(1, foes) : 1;
+        double v = 0.3 * CardValues.Quality(k) + p["w_damage"] * Policy.AttackDamage(k) * Policy.Hits(k) * (k.EnergyCost.CostsX ? 2 : 1) * t / 10.0
+            + 1.2 * Math.Max(0, Policy.Var(k, "Block") + Policy.Var(k, "CalculatedBlock")) / 10.0;
+        if (k.Type == CardType.Power) v += 1.5;
+        return v;
+    }
+
+    /// <summary>Values and order in the turn plan. false = do not play the card now.</summary>
+    public static bool Adjust(Policy p, CardModel c, Player player, PlayerCombatState pcs, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies,
+        int energy, int cost, double rem, bool modeled, ISet<CardModel> tried, ref double dmg, ref double block, ref double other, ref int prio, ref bool aoe,
+        ref double gain, ref double cut, ref MegaCrit.Sts2.Core.Entities.Creatures.Creature? tgt)
+    {
+        string n = N(c);
+        if (!Names.Contains(n)) return true;
+        double u = p["cl_unread"], hpw = p["w_hp_taken"], wd = p["w_damage"] / 10.0, later = Math.Clamp(rem - 1, 0, 8);
+        bool hold = p["cl_hold"] > 0, vars = p["cl_vars"] > 0, pow = p["cl_power"] > 0 && c.Type == CardType.Power && !modeled;
+        double gen = p["power_turns"] > 0 ? p["w_power"] * Math.Clamp((rem - 1) / 3.0, 0, 1.5) : 0;
+        var hand = pcs.Hand.Cards.Where(k => k != c && !tried.Contains(k)).ToList();
+        var draw = pcs.DrawPile.Cards;
+        var all = pcs.Hand.Cards.Concat(draw).Concat(pcs.DiscardPile.Cards).Where(k => k != c).ToList();
+        int left = energy - cost, foes = Math.Max(1, enemies.Count);
+        double Seen(double extra) => Math.Min(1, 5 * later / Math.Max(1, draw.Count + extra));   // chance that a card in the draw pile is drawn in time
+        double hpAll = enemies.Sum(e => (double)(e.CurrentHp + e.Block));
+        bool Payable(CardModel k) => !Junk(k) && !k.EnergyCost.CostsX && Cost(k) <= left && k.CanPlay(out _, out _);
+        switch (n)
+        {
+            case "MadScience" when vars && c is MegaCrit.Sts2.Core.Models.Cards.MadScience ms:
+                // the measured average effects mix all the types
+                if (ms.TinkerTimeType != CardType.Attack) dmg = 0;
+                if (ms.TinkerTimeType != CardType.Skill) block = 0;
+                if (ms.TinkerTimeRider.ToString() == "Choking")
+                {
+                    // Strangle 6: every later card of this turn costs the target 6 HP
+                    int e0 = left, cnt = 0;
+                    foreach (var k in hand.Where(Payable).OrderBy(Cost)) { if (Cost(k) > e0) break; e0 -= Cost(k); cnt++; }
+                    other += wd * B(c, "ChokingDamage") * cnt; prio = -1;
+                }
+                else if (ms.TinkerTimeRider.ToString() == "Chaos") other += 1.1;
+                break;
+            case "Omnislice" when vars && enemies.Count > 1: aoe = true; break;
+            case "Fisticuffs" when vars:
+                block = Amt(player.Creature, "NoBlockPower") > 0 ? 0
+                    : (dmg + Amt(player.Creature, "DexterityPower")) * (Amt(player.Creature, "FrailPower") > 0 ? 0.75 : 1);
+                break;
+            case "Maul" when vars:
+                other += 0.5 * wd * 2 * B(c, "Increase") * later * Math.Min(1, 5.0 * (1 + all.Count(k => N(k) == "Maul")) / Math.Max(5, all.Count + 1));
+                break;
+            case "Metamorphosis":
+                // N attacks of the own pool, free for the whole fight, shuffled into the draw pile
+                if (hold && later < 1) return false;
+                other += u * B(c, "Cards") * Seen(B(c, "Cards"));
+                break;
+            case "TheBomb":
+            {
+                // goes off at the end of the third player turn, this one included; the enemies lose HP until then
+                if (rem < 2.5) { if (hold) return false; break; }
+                double at = 1 - 2 / Math.Max(3, rem);
+                other += Math.Min(8, u * 0.8 * wd * enemies.Sum(e => Math.Min(B(c, "BombDamage"), (e.CurrentHp + e.Block) * at)))
+                    - (u > 0 ? p["w_var_other"] * (B(c, "BombDamage") + B(c, "Turns")) : 0);
+                break;
+            }
+            case "Apotheosis":
+                if (all.Count > 0) other += u * 1.1 * (later + 0.5) * all.Count(k => k.IsUpgradable) / all.Count;
+                prio = -1; break;
+            case "Catastrophe" when vars:
+            {
+                var pool = draw.Where(k => !k.Keywords.Contains(CardKeyword.Unplayable)).ToList();
+                if (pool.Count == 0) { if (hold) return false; break; }
+                other += u * Math.Min(B(c, "Cards"), pool.Count) * pool.Average(k => Worth(p, k, foes));
+                prio = 0; break;
+            }
+            case "BeatDown" when vars:
+            {
+                var pool = pcs.DiscardPile.Cards.Where(k => k.Type == CardType.Attack && !k.Keywords.Contains(CardKeyword.Unplayable)).ToList();
+                if (pool.Count == 0) { if (hold) return false; break; }
+                dmg = Math.Min(B(c, "Cards"), pool.Count) * pool.Average(k => Policy.AttackDamage(k) * Policy.Hits(k) * (k.EnergyCost.CostsX ? 0 : 1));
+                break;
+            }
+            case "HiddenGem":
+            {
+                var pool = draw.Where(k => k.Type is CardType.Attack or CardType.Skill or CardType.Power && !k.Keywords.Contains(CardKeyword.Unplayable)).ToList();
+                if (pool.Count == 0) { if (hold) return false; break; }
+                other += u * B(c, "Replay") * pool.Average(k => Worth(p, k, foes)) * Seen(0);
+                break;
+            }
+            case "Discovery": other += u * 1.3; prio = 0; break;
+            case "Splash": other += u * 1.5; prio = 0; break;
+            case "Distraction": other += u * 1.0; prio = 0; break;
+            case "Abundance": other += u * (0.5 + p["w_power"] * Math.Clamp(later / 3, 0, 1.5)); prio = 0; break;
+            case "Jackpot" when vars: other += u * 0.6 * B(c, "Cards"); prio = Math.Min(prio, 2); break;
+            case "JackOfAllTrades" when vars: other += u * 0.8 * B(c, "Cards"); prio = 0; break;
+            case "Anointed":
+            {
+                int r = draw.Count(k => k.Rarity == CardRarity.Rare);
+                if (r == 0) { if (hold) return false; break; }
+                other += u * Math.Min(r, 11 - pcs.Hand.Cards.Count) * 0.5; prio = 0; break;
+            }
+            case "SecretWeapon" or "Wish":
+            {
+                var pay = draw.Where(k => !Junk(k) && (n == "Wish" || k.Type == CardType.Attack))
+                    .Where(k => !k.EnergyCost.CostsX && Cost(k) <= left).ToList();
+                if (pay.Count == 0) { if (hold) return false; break; }
+                other += u * 0.8 * pay.Max(k => Worth(p, k, foes)); prio = 0; break;
+            }
+            case "SeekerStrike" when vars: prio = Math.Min(prio, 2); break;
+            case "Scrawl": if (hold && Policy.Var(c, "Cards") < 4) return false; break;
+            case "ToricToughness":
+            {
+                double thr = enemies.Sum(e => (Policy.ThreatOf(e, player) + (double)Policy.NextThreat(e, player)) / 2);
+                other += u * hpw * 0.8 * Math.Min(block, thr) * Math.Min(B(c, "Turns"), later); break;
+            }
+            case "Relax" when vars: other += u * 0.25 * B(c, "Cards") * Math.Min(1, later); break;
+            case "FeedingFrenzy" when vars:
+            {
+                // temporary Strength: only this turn's attack hits
+                int e0 = left, hits = 0;
+                foreach (var k in hand.Where(k => k.Type == CardType.Attack && Payable(k)).OrderBy(Cost)) { if (Cost(k) > e0) break; e0 -= Cost(k); hits += Policy.Hits(k); }
+                if (hits == 0) return false;
+                other += (wd * hits - p["w_str"]) * Policy.Var(c, "StrengthPower"); prio = -1; break;
+            }
+            case "DarkShackles" when hold:
+                if (Policy.EnemyReduction(c, enemies, player) < 5) return false;
+                break;
+            case "Whistle" when vars && enemies.Count > 0:
+            {
+                // 33 damage and the target loses this turn's move
+                double hitW = dmg; var best = enemies.OrderByDescending(e => Policy.ThreatOf(e, player) + 0.4 * Math.Min(hitW, e.CurrentHp + e.Block)).First();
+                tgt = best; cut = Policy.ThreatOf(best, player);
+                if (hold && cut < 8 && dmg < hpAll && rem > 2) other -= 1.0;   // one use: wait for an attack
+                break;
+            }
+            case "BrightestFlame": other -= p["cl_flame"] * hpw * B(c, "MaxHp"); break;
+            case "Enlightenment":
+            {
+                double saved = hand.Where(k => !Junk(k) && !k.EnergyCost.CostsX).Sum(k => Math.Max(0, Cost(k) - 1));
+                if (saved <= 0) { if (hold) return false; break; }
+                if (vars) { gain = Math.Min(saved, 3); prio = -1; }
+                break;
+            }
+            case "DualWield" when vars:
+            {
+                var pool = hand.Where(k => k.Type is CardType.Attack or CardType.Power).ToList();
+                if (pool.Count == 0) return !hold;
+                other += u * B(c, "Cards") * pool.Max(k => Worth(p, k, foes) * (Cost(k) <= left ? 0.8 : 0.4)); prio = 0; break;
+            }
+            case "Purity":
+            {
+                int junk = PurityPick(hand, player, rem).Count;
+                if (junk == 0) { if (hold) return false; break; }
+                other += u * 0.35 * Math.Min(junk, B(c, "Cards")) * Math.Min(1, later / 2); break;
+            }
+            case "Impatience" when hold: if (hand.Any(k => k.Type == CardType.Attack)) return false; break;
+            case "Restlessness" when hold: if (pcs.Hand.Cards.Count > 1) return false; break;
+            case "MindBlast" when vars: if (hand.Any(k => Policy.Var(k, "Cards") > 0)) prio = -1; break;   // before the pile shrinks
+            case "Rebound" when vars:
+                if (hand.Any(k => k.Type is CardType.Attack or CardType.Skill && !k.Keywords.Contains(CardKeyword.Exhaust) && Payable(k)))
+                { prio = Math.Min(prio, 2); other += 0.3 * Math.Min(1, later); }
+                break;
+            case "Prolong":
+                if (hold && player.Creature.Block <= 0 && !hand.Any(k => Payable(k) && Policy.Var(k, "Block") > 0)) return false;
+                prio = 8; break;
+            case "Entrench":
+                if (hold && player.Creature.Block <= 0 && !hand.Any(k => Payable(k) && Policy.Var(k, "Block") > 0)) return false;
+                prio = 7; break;
+            // powers whose yield can be computed, instead of the flat power value
+            case "Panache" when pow:
+            {
+                double avg = all.Where(k => !Junk(k)).Select(k => (double)Cost(k)).DefaultIfEmpty(1).Average();
+                double plays = Math.Min(6, pcs.MaxEnergy / Math.Max(0.3, avg));
+                other += wd * B(c, "PanacheDamage") * foes * later * Math.Clamp((plays - 2.5) / 2.5, 0, 1.2) - gen - p["w_var_other"] * B(c, "PanacheDamage"); break;
+            }
+            case "RollingBoulder" when pow:
+            {
+                double sum = 0;
+                for (int t = 1; t <= (int)Math.Round(later); t++) sum += B(c, "RollingBoulderPower") + B(c, "IncrementAmount") * (t - 1);
+                other += Math.Min(9, 0.7 * wd * Math.Min(sum * foes, 0.8 * hpAll)) - gen; break;
+            }
+            case "Fasten" when pow:
+                other += 0.12 * B(c, "ExtraBlock") * later * Math.Min(3, 5.0 * all.Count(k => k.Tags.Contains(CardTag.Defend)) / Math.Max(1, all.Count)) - gen; break;
+            case "Automation" when pow: other += 0.4 * later - gen; break;
+            case "Nostalgia" or "Stratagem" or "Entropy" when pow: other += 0.25 * later - gen; break;
+        }
+        return true;
+    }
+
+    /// <summary>Hand cards Purity should exhaust: statuses, curses, and in a longer fight the plain Strikes / Defends there is no energy for.</summary>
+    public static List<CardModel> PurityPick(IEnumerable<CardModel> list, Player player, double rem) =>
+        list.Where(k => Junk(k) && N(k) != "FranticEscape"
+                || rem >= 4 && CardValues.IsBasicStrikeOrDefend(k) && !k.IsUpgraded && Cost(k) > (player.PlayerCombatState?.Energy ?? 0))
+            .OrderBy(k => Junk(k) ? 0 : 1).ToList();
+
+    /// <summary>cl_select: the choice asked by the colorless / event card being played. null = not one of them.</summary>
+    public static List<CardModel>? Select(Policy p, List<CardModel> list, int min, int max, Player player)
+    {
+        var pcs = player.PlayerCombatState;
+        if (pcs == null || list.Count == 0 || player.Creature.CombatState is not { } cs) return null;
+        var src = pcs.PlayPile.Cards.LastOrDefault();
+        if (src == null) return null;
+        var en = cs.Enemies.Where(e => e.IsAlive).ToList();
+        double V(CardModel k)
+        {
+            double v = Worth(p, k, en.Count);
+            // payable now: full value; otherwise it only waits (or is discarded at the end of the turn)
+            return k.EnergyCost.CostsX ? (pcs.Energy > 0 ? v : 0.3 * v) : Cost(k) <= pcs.Energy ? v + 0.3 : 0.4 * v;
+        }
+        return N(src) switch
+        {
+            "Purity" => PurityPick(list, player, Policy.RemainingTurns(player, pcs, en)).Take(max).ToList(),
+            "DualWield" or "SecretWeapon" or "Wish" or "SeekerStrike" => list.OrderByDescending(V).Take(Math.Max(1, min)).ToList(),
+            "NeowsFury" => list.Where(k => !Junk(k)).OrderByDescending(V).Take(max).ToList(),
+            _ => null,
+        };
+    }
+
+    /// <summary>cl_tinker: Tinker Time options, best first (picked at random before).</summary>
+    static readonly string[] Tinker = { "VIOLENCE", "SAPPING", "CHOKING", "EXPERTISE", "ENERGIZED", "WISDOM", "CHAOS", "IMPROVEMENT", "CURIOUS", "ATTACK", "SKILL", "POWER" };
+    public static int TinkerRank(string key) { int i = Array.IndexOf(Tinker, key.Split('.').Last()); return i < 0 ? 99 : i; }
 }

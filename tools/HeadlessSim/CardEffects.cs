@@ -113,10 +113,32 @@ static class CardEffects
 
     }
 
+    /// <summary>xc_fx: a card of another character without measurements of ours -> what the other guests measured, else its own character.</summary>
+    public static bool Guests;
+    static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Stat?> guestStats = new();
+    static Stat? GuestStat(CardModel c)
+    {
+        if (CardValues.Character is not { } me || XcRules.Native(c) is not { } nat || nat == me) return null;
+        string nm = c.GetType().Name + (c.IsUpgraded ? "+" : "");
+        return guestStats.GetOrAdd(me + "|" + nm, _ =>
+        {
+            var sum = new Stat();
+            foreach (var kv in Known)
+                if (kv.Key.EndsWith("|" + nm) && !kv.Key.StartsWith(nat + "|")) sum.Add(kv.Value);
+            if (sum.N >= MinSamples) return sum;
+            return Known.TryGetValue(nat + "|" + nm, out var own) && own.N >= MinSamples ? own : null;
+        });
+    }
+
     /// <summary>學到的平均效果（樣本不足回傳 null）。</summary>
     public static (double dmg, double hits, double block, double draw, double energy, double hpLoss)? Get(CardModel c)
     {
-        if (!Enabled || !Known.TryGetValue(Key(c), out var s) || s.N < MinSamples) return null;
+        if (!Enabled) return null;
+        if (!Known.TryGetValue(Key(c), out var s) || s.N < MinSamples)
+        {
+            if (!Guests || GuestStat(c) is not { } gs) return null;
+            s = gs;
+        }
         return (s.Dmg / s.N, s.Hit / s.N, s.Block / s.N, s.Draw / s.N, s.Energy / s.N, s.HpLoss / s.N);
     }
 }

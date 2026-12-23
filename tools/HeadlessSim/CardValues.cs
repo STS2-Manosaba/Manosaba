@@ -181,8 +181,36 @@ static class CardValues
         return r;
     }
 
+    /// <summary>xc_native: weight of the owning character's simulated value for a card we have no value for.</summary>
+    public static double NativeWeight;
+    /// <summary>
+    /// Off-pool card quality (character -> card -> quality on the card_sim_values scale, 1.0 = average own card),
+    /// off_pool_values.json from study/_OffVal/offval.py: colorless, event, vanilla characters' and other mod characters' cards.
+    /// Never overrides a card that has its own simulated value for this character.
+    /// </summary>
+    static Dictionary<string, Dictionary<string, double>> Off = new();
+    /// <summary>ov_values: 0 = off, 1 = everywhere, 2 = pick / shop / remove only. Set when a Policy is loaded.</summary>
+    public static double OffMode;
+
+    public static void LoadOffJson(string json) =>
+        Off = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(json) ?? new();
+
+#if !MANOSABA_MOD   // simulator-only file I/O; kept out of the mod DLL (Workshop rule 5)
+    public static void LoadOff(string path)
+    {
+        if (!File.Exists(path)) return;
+        LoadOffJson(File.ReadAllText(path));
+        Console.WriteLine($"    off-pool card values: {Off.Sum(kv => kv.Value.Count)} entries from {path}");
+    }
+#endif
+
+    /// <summary>Quality for deck decisions (reward, shop, remove): also uses the off-pool values when ov_values is 2.</summary>
+    public static double PickQuality(CardModel c) => Quality(c, OffMode >= 1);
+
     /// <summary>卡牌品質（≈1 為同稀有度平均）。狀態／詛咒為負。</summary>
-    public static double Quality(CardModel c)
+    public static double Quality(CardModel c) => Quality(c, OffMode == 1);
+
+    static double Quality(CardModel c, bool off)
     {
         if (c.Type is CardType.Status or CardType.Curse) return -1.0;
         var name = c.GetType().Name;
@@ -193,6 +221,10 @@ static class CardValues
             q = (1 - SimWeight) * q + SimWeight * sa * (q / Math.Max(0.01, e?.Relative ?? q));
         else if (Character != null && Sim.TryGetValue(Character, out var sv) && sv.TryGetValue(name, out var s))
             q = (1 - SimWeight) * q + SimWeight * MpBlend(c, name, s) * (q / Math.Max(0.01, e?.Relative ?? q));
+        else if (off && Character != null && Off.TryGetValue(Character, out var ov) && ov.TryGetValue(name, out var o))
+            q = MpBlend(c, name, o) * (q / Math.Max(0.01, e?.Relative ?? q));   // keep the static upgrade ratio
+        else if (NativeWeight > 0 && Character != null && XcRules.Native(c) is { } nat && nat != Character && Sim.TryGetValue(nat, out var nv) && nv.TryGetValue(name, out var ns))
+            q = (1 - NativeWeight) * q + NativeWeight * ns * (q / Math.Max(0.01, e?.Relative ?? q));
         else if (MpOnly(c, name, out var mo))
             q = (1 - SimWeight) * q + SimWeight * mo * (q / Math.Max(0.01, e?.Relative ?? q)); // 保留升級加成
         if (upgGap is double ug) q += ug;   // 已升級：模擬品質 + 模擬升級差距
@@ -258,6 +290,35 @@ static class CardValues
         if (Character != null && UpgSim.TryGetValue(Character, out var d) && d.TryGetValue(name, out var g)) return g;
         if (UpgSim.TryGetValue("Common", out var cm) && cm.TryGetValue(name, out var g2)) return g2;
         return null;
+    }
+
+    /// <summary>
+    /// Measured upgrade gains, character -> card -> gain on the UpgradeGain scale ("Common" = shared cards), upgrade_values.json (study _Upg/tmp/fit.py):
+    /// the same recorded fights replayed with one more copy upgraded, shrunk towards the simulated gap. Used by Policy.UpgradeValue when upg2_values > 0.
+    /// </summary>
+    static Dictionary<string, Dictionary<string, double>> UpgMeasured = new();
+    /// <summary>A card without a measured gain (event, colorless, other characters' cards) never ranks above an average measured card.</summary>
+    public const double UnmeasuredUpgradeCap = 0.2;
+
+#if !MANOSABA_MOD   // simulator-only file I/O; kept out of the mod DLL (Workshop rule 5)
+    public static void LoadUpgMeasured(string path)
+    {
+        if (!File.Exists(path)) return;
+        LoadUpgMeasuredJson(File.ReadAllText(path));
+        Console.WriteLine($"    upgrade values: {UpgMeasured.Sum(kv => kv.Value.Count)} entries from {path}");
+    }
+#endif
+
+    public static void LoadUpgMeasuredJson(string json) =>
+        UpgMeasured = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(json) ?? new();
+
+    public static bool HasMeasuredUpgrades(string? character) => character != null && UpgMeasured.ContainsKey(character);
+
+    public static double? MeasuredUpgrade(string character, CardModel c)
+    {
+        var name = c.GetType().Name;
+        if (UpgMeasured.TryGetValue(character, out var d) && d.TryGetValue(name, out var g)) return g;
+        return UpgMeasured.TryGetValue("Common", out var cm) && cm.TryGetValue(name, out var g2) ? g2 : null;
     }
 
     public static double UpgradeGain(CardModel c)

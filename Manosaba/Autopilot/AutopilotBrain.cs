@@ -32,6 +32,7 @@ internal static class AutopilotBrain
             if (ReadResource("cards.csv") is { } csv)
                 CardValues.LoadCsvLines(csv.Split('\n').Select(l => l.TrimEnd('\r')).Where(l => l.Length > 0).ToArray());
             if (ReadResource("card_sim_values.json") is { } sim) CardValues.LoadSimJson(sim);
+            if (ReadResource("off_pool_values.json") is { } ofv) CardValues.LoadOffJson(ofv);   // colorless / event / other characters' cards
             if (ReadResource("mp_card_quality.json") is { } mpq) CardValues.LoadMpSimJson(mpq);
             if (ReadResource("mp_card_quality_mates.json") is { } mpm) CardValues.LoadMpMatesJson(mpm);
         if (ReadResource("mp_card_quality_4p.json") is { } mp4) CardValues.LoadMpSim4Json(mp4);
