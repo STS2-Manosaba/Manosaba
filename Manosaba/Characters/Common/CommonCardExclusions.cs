@@ -51,6 +51,28 @@ public static class CommonCardExclusions
             typeof(Prepare),
             typeof(WorldVanquisher),
         ],
+        // 蕾亞：角色卡已夠多，共用卡只留整組處刑卡（含典獄長的號令）與鑄矛（ForgeSpear），其餘全部排除。新增共用卡時也要檢查這裡。
+        [typeof(global::manosaba.Characters.HasumiLeia.HasumiLeiaCardPool)] =
+        [
+            typeof(Alibi),
+            typeof(DriftApart),
+            typeof(FortuneTelling),
+            typeof(FutureOfPotions),
+            typeof(HouseKeeping),
+            typeof(Inhibition),
+            typeof(OpeningStatement),
+            typeof(PicnicTime),
+            typeof(Prepare),
+            typeof(Prison),
+            typeof(global::manosaba.Characters.SakurabaEma.Cards.RawTellOwk),
+            typeof(SleepingPill),
+            typeof(TrialStart),
+            typeof(Wall),
+            typeof(WitchIslandExpedition),
+            typeof(WitchLanguageMastery),
+            typeof(WorldVanquisher),
+            typeof(YukiBackflip),
+        ],
     };
 
     public static bool IsExcluded<TPool>(CardModel card) where TPool : CardPoolModel
