@@ -54,6 +54,12 @@ static class PotionRules
                 return hand.Where(k => realCards(k) && !k.Keywords.Contains(CardKeyword.Unplayable))
                     .Sum(k => k.EnergyCost.CostsX ? 1 : Math.Max(0, k.EnergyCost.GetResolved())) > energy;
             // 抽牌：抽牌堆／棄牌堆要有牌
+            case "LiquidMemories" when Fix:     // takes a card from the DISCARD pile only (nothing to take on turn 1)
+                return pcs?.DiscardPile.Cards.Any(realCards) == true;
+            case "DropletOfPrecognition" when Fix:   // takes a card from the draw pile only
+                return pcs?.DrawPile.Cards.Any(realCards) == true;
+            case "FoulPotion" when Fix:         // 12 damage to every creature, the drinker included
+                return c.CurrentHp + c.Block > PotVar(p, "Damage") + 0.3 * c.MaxHp;
             case "SwiftPotion" or "SneckoOil" or "Clarity" or "GamblersBrew" or "DropletOfPrecognition" or "LiquidMemories":
                 return piles > 0 || p.GetType().Name == "GamblersBrew" && hand.Count > 0;
             case "CureAll":
@@ -81,6 +87,14 @@ static class PotionRules
         // 一般格擋藥水：本回合要有傷害進來（或已在格擋規則中判斷）
         return true;
     }
+
+    /// <summary>pot_fix: read the effects as the potion code defines them (set from the policy).</summary>
+    public static bool Fix;
+    static double PotVar(PotionModel p, string key) => p.DynamicVars.TryGetValue(key, out var v) ? (double)v.BaseValue : 0;
+
+    /// <summary>HP the potion gives this turn (heals written as a percentage or as Regen have no Heal variable).</summary>
+    public static double HealNow(PotionModel p, Creature c) => PotVar(p, "Heal") is > 0 and var h ? h
+        : PotVar(p, "HealPercent") is > 0 and var pc ? c.MaxHp * pc / 100.0 : PotVar(p, "RegenPower");
 
     /// <summary>Multiplayer: let heal / block potions that target any player go to a teammate (set from policy mp_potion_ally).</summary>
     public static bool AllyAware;

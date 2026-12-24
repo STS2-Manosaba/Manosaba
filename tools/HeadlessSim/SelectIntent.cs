@@ -72,8 +72,12 @@ static class SelectIntent
     static bool _inDiscard;
     static void PostDiscard() => _inDiscard = false;
 
+    /// <summary>Class name of the model whose effect asks (top of the choice context: the potion / card being resolved), else "".</summary>
+    public static string Asker = "";
+
     static void Pre(MethodBase __originalMethod, object[] __args)
     {
+        Asker = __args.OfType<MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext>().FirstOrDefault()?.LastInvolvedModel?.GetType().Name ?? "";
         Method = __originalMethod.Name;
         Source = __args.OfType<AbstractModel>().LastOrDefault()?.GetType().Name ?? "";
         Enchantment = __args.OfType<EnchantmentModel>().FirstOrDefault()?.Id.Entry;

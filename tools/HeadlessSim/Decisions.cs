@@ -25,9 +25,23 @@ static class Decisions
     /// <summary>Relic values learned from logged runs (relic_values.json, score delta).</summary>
     public static Dictionary<string, double>? RelicValues;
 
-    /// <summary>Shop/selection relic value: base shop_relic_value plus learned delta (relic_learn_w per 5 score points).</summary>
-    public static double RelicValue(RelicModel r, Policy p)
+    /// <summary>
+    /// Per-character relic values (relic_char_values.json, study/_Rel): "Character|Relic" = score points gained over having no relic when taken in act 1,
+    /// "*|Relic" = all characters, "act|1..3" = how much of that is left in the act. Ancient relics: points against the average option of that ancient.
+    /// </summary>
+    public static Dictionary<string, double>? RelicCharValues;
+    static readonly HashSet<string> Ancients = new() { "NEOW", "DARV", "NONUPEIPE", "OROBAS", "PAEL", "TANX", "TEZCATARA", "VAKUU" };
+
+    /// <summary>Points of a relic for a character (this character's entry, else the shared one), or null when the relic is not in the table.</summary>
+    static double? RelicPoints(string character, string relic) => RelicCharValues == null ? null
+        : RelicCharValues.TryGetValue(character + "|" + relic, out var v) || RelicCharValues.TryGetValue("*|" + relic, out v) ? v : null;
+
+    /// <summary>Shop/selection relic value: base shop_relic_value plus learned delta (relic_learn_w per 5 score points). act 0-based, -1 = unknown.</summary>
+    public static double RelicValue(RelicModel r, Policy p, int act = -1)
     {
+        // relic_pv: measured points of this relic for this character, 5 points = 1.0
+        if (p["relic_pv"] > 0 && RelicPoints(CardValues.Character, r.GetType().Name + (p["rest_tent"] > 0 && r.GetType().Name == "MiniatureTent" ? "Used" : "")) is { } pts)
+            return p["relic_pv"] * pts / 5 * (p["relic_act"] > 0 && act >= 0 && RelicCharValues!.TryGetValue("act|" + (Math.Min(act, 2) + 1), out var s) ? s : 1);
         double v = p["shop_relic_value"];
         // relic_char: this character's learned value ("Character|Relic", shrunk toward the shared value) when present
         if (RelicValues != null && (p["relic_char"] > 0 && RelicValues.TryGetValue(CardValues.Character + "|" + r.GetType().Name, out var d)
@@ -37,6 +51,14 @@ static class Decisions
 
     /// <summary>Shop potion value: base shop_potion_value scaled by rarity when potion_rarity is on.</summary>
     public static double PotionValue(PotionModel m, Policy p) =>
+        p["pot_values"] > 0 && PotionValues != null
+        && (PotionValues.TryGetValue(CardValues.Character + "|" + m.GetType().Name, out var pv) || PotionValues.TryGetValue(m.GetType().Name, out pv))
+            ? p["pot_values"] * pv : PotionValueByRarity(m, p);
+
+    /// <summary>pot_values: measured value of one potion for one character ("Character|Potion", else "Potion"), potion_values.json.</summary>
+    public static Dictionary<string, double>? PotionValues;
+
+    static double PotionValueByRarity(PotionModel m, Policy p) =>
         p["shop_potion_value"] * (p["potion_rarity"] > 0 ? m.Rarity switch { PotionRarity.Rare => 1.8, PotionRarity.Uncommon => 1.35, _ => 1.0 } : 1.0);
     /// <summary>--elite-min：菁英損失下限 0.35。</summary>
     public static bool EliteMin;
@@ -214,7 +236,7 @@ static class Decisions
             if (q > 0) items.Add((ce, q, BotSelector.Ctx.Reward, ce.CreationResult.Card.GetType().Name));
         }
         foreach (var re in inv.RelicEntries.Where(e => e.Model != null))
-            items.Add((re, RelicValue(re.Model!, p), BotSelector.Ctx.Reward, re.Model!.GetType().Name));
+            items.Add((re, RelicValue(re.Model!, p, player.RunState?.CurrentActIndex ?? -1) - p["relic_cost"] * goldW * re.Cost, BotSelector.Ctx.Reward, re.Model!.GetType().Name));
         int freeSlots = player.MaxPotionCount - player.Potions.Count();
         foreach (var pe in inv.PotionEntries.Where(e => e.Model != null && !(p["potion_effect"] > 0 && PotionRules.UselessFor(e.Model, player))).OrderByDescending(e => PotionValue(e.Model!, p)).Take(Math.Max(0, freeSlots)))
             items.Add((pe, PotionValue(pe.Model!, p), BotSelector.Ctx.Reward, pe.Model!.GetType().Name));
@@ -232,16 +254,19 @@ static class Decisions
             return p["shop_reserve"] * p["shop_remove_value"] * Math.Min(1.0, left / (double)Math.Max(1, next));
         }
         double bestV = Reserve(gold, false);
+        // relic_member: MembershipCard halves every other price as soon as it is bought -> plan with it first
+        int memIdx = p["relic_member"] > 0 ? items.FindIndex(x => x.name == "MembershipCard") : -1;
         for (int mask = 1; mask < 1 << items.Count; mask++)
         {
             int cost = 0; double v = 0;
-            for (int i = 0; i < items.Count; i++) if ((mask >> i & 1) != 0) { cost += items[i].e.Cost; v += items[i].v; }
+            bool half = memIdx >= 0 && (mask >> memIdx & 1) != 0;
+            for (int i = 0; i < items.Count; i++) if ((mask >> i & 1) != 0) { cost += half && i != memIdx ? (items[i].e.Cost + 1) / 2 : items[i].e.Cost; v += items[i].v; }
             if (cost > gold) continue;
             v += -RelicRules.SpendCost(player, cost, p) + Reserve(gold - cost, remIdx >= 0 && (mask >> remIdx & 1) != 0);
             if (v > bestV + 1e-9) { bestV = v; bestMask = mask; }
         }
         return Enumerable.Range(0, items.Count).Where(i => (bestMask >> i & 1) != 0)
-            .OrderBy(i => items[i].name == "remove" ? 0 : 1).ThenByDescending(i => items[i].v)
+            .OrderBy(i => i == memIdx ? -1 : items[i].name == "remove" ? 0 : 1).ThenByDescending(i => items[i].v)
             .Select(i => (items[i].e, items[i].ctx, items[i].name)).ToList();
     }
 
@@ -255,9 +280,11 @@ static class Decisions
     {
         if (p["potion_swap"] <= 0 || player.HasOpenPotionSlots) return null;
         if (p["potion_effect"] > 0 && PotionRules.UselessFor(incoming, player)) return null;
-        var worst = player.Potions.Where(x => !KeepPotions.Contains(x.GetType().Name)).OrderBy(x => PotionValue(x, p)).FirstOrDefault();
+        // Meruru crafts from her rack (lesser / normal / Catalyst): the measured table holds drinking values only, so her swaps keep the rarity rule
+        double V(PotionModel x) => player.Character.GetType().Name == "HikamiMeruru" ? PotionValueByRarity(x, p) : PotionValue(x, p);
+        var worst = player.Potions.Where(x => !KeepPotions.Contains(x.GetType().Name)).OrderBy(V).FirstOrDefault();
         if (worst == null) return null;
-        return PotionValue(incoming, p) > PotionValue(worst, p) + p["potion_swap_margin"] ? worst : null;
+        return V(incoming) > V(worst) + p["potion_swap_margin"] ? worst : null;
     }
 
     /// <summary>這間商店之後是否還會遇到商店：第一、二幕必有；第三幕看目前位置之後的路線上是否還有商店。</summary>
@@ -353,6 +380,9 @@ static class Decisions
         var safe = opts.Where(o => o.WillKillPlayer == null || !o.WillKillPlayer(player)).ToList();
         if (safe.Count > 0) opts = safe;
         if (opts.Count == 0) return null;
+        // relic_anc: the ancients offer three relics -> this character's measured value of each (event_values.json has one shared, noisy value per option)
+        if (p["relic_anc"] > 0 && firstChoice && RelicCharValues != null && Ancients.Contains(eventId) && opts.Count(o => o.Relic != null) >= 2)
+            return opts.OrderByDescending(o => o.Relic == null ? -99 : RelicPoints(character, o.Relic.GetType().Name + (p["pael_wing"] > 0 && o.Relic.GetType().Name == "PaelsWing" ? "Used" : "")) ?? 0).First();
         // 依當下狀況的事件規則（event_rules）：比較選項給的卡、依缺血量決定回血、沒學過的事件用簡單規則
         // 只用在沒有學到價值的事件（A10：覆蓋有資料的事件 −0.38±0.31，資料比手寫的血量判斷準）
         bool learned = EventValues != null && EventValues.Keys.Any(k => k.StartsWith(eventId + "|"));

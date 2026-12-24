@@ -463,6 +463,7 @@ static class EmaRules
             double weakNow = 0.25 * enemies.Where(e => Amt(e, "WeakPower") <= 0).Sum(e => Policy.ThreatOf(e, player));
             if (Policy.MajokaOf(player) >= 100 && Amt(me, "SpecialMagicPower") <= 0)
             {
+                if (p["ema_loop_magic"] > 0 && p.WvTurns(player) <= 3) return false;
                 if (MagicValue(p, player, enemies) is not { } v) return false;
                 dmg = 0; block = weakNow; other = v; prio = 9;
             }
@@ -1531,6 +1532,14 @@ static class SherryRules
         // BrokenLock stays in hand: cards drawn with no energy left are only discarded at the end of the turn
         if (n == "BrokenLock" && energy < p["sherry_lock"] && player.PlayerCombatState!.Hand.Cards.Count < 9
             && enemies.Sum(e => Policy.ThreatOf(e, player)) - me.Block < me.CurrentHp) return false;
+        // the retained BrokenLocks are the start of the loop (LoopPilot): 5 cards a turn rarely hold two MasterKeys and the TrustingLeap
+        if (n == "BrokenLock" && p["sherry_loop_hold"] > 0 && player.PlayerCombatState is { } ls && ls.Hand.Cards.Count < 9
+            && enemies.Sum(e => Policy.ThreatOf(e, player)) - me.Block < me.CurrentHp
+            && ls.Hand.Cards.Count(k => k.GetType().Name == "BrokenLock") <= p["sherry_loop_hold"])
+        {
+            var pile = ls.Hand.Cards.Concat(ls.DrawPile.Cards).Concat(ls.DiscardPile.Cards).Select(k => k.GetType().Name).ToList();
+            if (pile.Contains("TrustingLeap") && pile.Count(k => k is "MasterKey" or "YukiBackflip") >= 2) return false;
+        }
         var (perm, temp) = Str(c, player);
         if (p["sherry_future"] > 0 && (perm != 0 || n == "SuperPunch"))
         {

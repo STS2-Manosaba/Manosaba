@@ -140,6 +140,8 @@ RunSim.LossDepth = args.Contains("--loss-depth");
         if (!args.Contains("--no-char-policy") && File.Exists(charPol))
             Policy.CharOverrides = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(charPol));
         if (!args.Contains("--no-relic-values") && File.Exists(Path.Combine(OutDir, "relic_values.json"))) Decisions.RelicValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(Path.Combine(OutDir, "relic_values.json")));
+        if ((Opt("--relic-char-values") ?? Path.Combine(OutDir, "relic_char_values.json")) is var rcv && File.Exists(rcv)) Decisions.RelicCharValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(rcv));
+        if ((Opt("--potion-values") ?? Path.Combine(OutDir, "potion_values.json")) is var pvf && File.Exists(pvf)) Decisions.PotionValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(pvf));
         var evPath = Opt("--event-values") ?? Path.Combine(OutDir, "event_values.json");  // --event-values <path>: A/B a candidate table
         if (!args.Contains("--no-event-values") && File.Exists(evPath)) RunSim.EventValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(evPath));
         CharacterRules.Enabled = args.Contains("--rules");
@@ -557,6 +559,9 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                 }
                 return 0;
             }
+            case "reliccheck":
+                await RunSim.RelicCheck(Opt("--spec")!, policy);
+                return 0;
             case "xcpick":
                 RunSim.XcPick(Opt("--spec")!, policy);
                 return 0;
@@ -601,18 +606,19 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                     // effective HP: end HP + heal still held in potions (user: the next fight's starting potions)
                     int userLeft = fi + 1 < specList.Count ? Arr(specList[fi + 1], "potions").Sum(pn => RunSim.FindPotion(pn) is { } pm ? (int)Policy.PVar(pm, "Heal") : 0) : 0;
                     int userEff = userEnd < 0 ? -1 : Math.Min(maxHp, userEnd + userLeft);
+                    var lefts = new List<string>();
                     for (int i = 0; i < runs; i++)
                     {
                         if (Policy.Trace) Console.WriteLine($"── F{floor} {encId} seed P{seedBase + i}");
                         var r = (await RunSim.Gauntlet(ch, $"P{seedBase + i}", policy, Array.Empty<string>(), new[] { encId }))[0];
-                        if (r.win) wins++; hls.Add(r.hpLoss); pus.Add(RunSim.LastPotionsUsed); tus.Add(RunSim.LastTurns); if (!r.win) els.Add(RunSim.LastEnemyLeft);
+                        lefts.Add(RunSim.LastPotionsLeft); if (r.win) wins++; hls.Add(r.hpLoss); pus.Add(RunSim.LastPotionsUsed); tus.Add(RunSim.LastTurns); if (!r.win) els.Add(RunSim.LastEnemyLeft);
                         ends.Add(r.win ? (int)Math.Round((1 - r.hpLoss) * maxHp) : 0);
                         effs.Add(r.win ? Math.Min(maxHp, ends[^1] + RunSim.LastLeftHeal) : 0);
                         if (Policy.Trace) Console.WriteLine($"   result {(r.win ? "WIN" : "LOSS")} HP {ends[^1]}");
                     }
                     ends.Sort();
                     Console.WriteLine($"F{floor,2} {type,-7} {encId,-34} start {RunSim.StartHp}/{maxHp} you {userEnd,3} | bot win {wins}/{runs} avg {ends.Average():F1} med {ends[ends.Count / 2]} min {ends[0]} | eff you {userEff} bot {effs.Average():F1}" +
-                                      (missing.Count > 0 ? $"  !unknown potions {string.Join(",", missing)}" : "") + $" | hl {hls.Average():F4} n {runs} pu {pus.Average():F2} tu {tus.Average():F1} el {(els.Count > 0 ? els.Average() : -1):F2}");
+                                      (missing.Count > 0 ? $"  !unknown potions {string.Join(",", missing)}" : "") + $" | hl {hls.Average():F4} n {runs} pu {pus.Average():F2} tu {tus.Average():F1} el {(els.Count > 0 ? els.Average() : -1):F2} pl {string.Join(";", lefts)} rh {string.Join(",", hls.Select(x => x.ToString("F4", System.Globalization.CultureInfo.InvariantCulture)))}");
                 }
                 RunSim.SnapDeck = null; RunSim.SnapRelics = null; RunSim.StartPotions = null; RunSim.StartSlots = null; RunSim.StartHp = null; RunSim.StartMaxHp = null;
                 return 0;

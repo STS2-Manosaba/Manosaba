@@ -188,6 +188,8 @@ static class RelicRules
         if (!c.IsRemovable) return 99;
         if (c.Type == CardType.Curse) return -10;
         if (c.Type == CardType.Status) return -8;
+        // enchant_keep: an enchanted starter card is no longer a plain one (user 12/24: the shop removed an enchanted Strike)
+        if (EnchantKeep && EnchantWorth(c) is > 0.1 and var ew) return (c.Rarity == CardRarity.Basic ? 0.3 : q) + ew;
         // 只有「沒有額外效果」的起始卡：Basic 稀有度且沒有任何關鍵字（例如 Leia 的 Strike 帶「劍技」，會被其他卡利用）
         if (MiriaRemove && c.GetType().Name == "TraumaSaekiMiria") return -4.5 + q * 0.01;   // after the Strikes, before the Defends
         if (HiroRemove > 0)
@@ -210,6 +212,27 @@ static class RelicRules
         if (basic && c.Tags.Contains(CardTag.Defend)) return -4 + q * 0.01;
         if (IsPuppet(c) && player != null && Relic(player, "FeatherFan") != null) q += 1.0;
         return q;
+    }
+
+    /// <summary>enchant_keep: set when a Policy is loaded.</summary>
+    public static bool EnchantKeep;
+
+    /// <summary>What an enchantment adds to a card, on the card quality scale (1.0 = an average card; about 0.07 per damage or Block of a play).</summary>
+    public static double EnchantWorth(CardModel c)
+    {
+        if (c.Enchantment is not { } en) return 0;
+        double n = en.Amount, dmg = Policy.Var(c, "Damage") * Math.Max(1, Policy.Var(c, "Repeat")), hits = Math.Max(1, Policy.Var(c, "Repeat")), blk = Policy.Var(c, "Block");
+        bool once = c.Type == CardType.Power || c.Keywords.Contains(CardKeyword.Exhaust);
+        double body = 0.07 * (dmg + blk) + 0.1;
+        double v = en.GetType().Name switch
+        {
+            "Spiral" => body, "Glam" => 0.5 * body, "Instinct" => 0.07 * dmg, "Corrupted" => 0.035 * dmg - 0.1,
+            "Sharp" => 0.07 * n * hits, "Nimble" or "Adroit" => 0.07 * n, "Momentum" => 0.1 * n * hits, "Vigorous" => 0.03 * n,
+            "Inky" => 0.35, "Swift" => 0.2 * n, "Sown" => 0.3 * n, "Goopy" => 0.4, "PerfectFit" => 0.4, "RoyallyApproved" => 0.3,
+            "SoulsPower" => 0.4, "Imbued" => 0.8, "Clone" => 0.4, "Steady" => 0.15, "SlumberingEssence" => 0.1,
+            "Slither" => c.EnergyCost.Canonical >= 2 ? 0.2 : -0.1, "TezcatarasEmber" => 0.6, _ => 0.2,
+        };
+        return once && en.GetType().Name is "Sharp" or "Nimble" or "Adroit" or "Momentum" ? 0.4 * v : v;
     }
 
     /// <summary>
@@ -239,7 +262,7 @@ static class RelicRules
         if (on <= 0 || !Enabled || OldRemove || player == null || r <= -8 || !c.IsRemovable
             || !MeasuredRemove.TryGetValue(player.Character?.GetType().Name ?? "", out var order)) return r;
         int i = Array.IndexOf(order, c.GetType().Name);
-        if (i < 0) return r;
+        if (i < 0 || EnchantKeep && EnchantWorth(c) > 0.1) return r;
         if (r > 0 && c.Rarity == CardRarity.Basic && c.Keywords.Count == 0 && c.Tags.Contains(CardTag.Strike)) return r;   // held back by atk_keep
         return -7 + 0.1 * i + CardValues.Quality(c) * 0.001;
     }

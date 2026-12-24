@@ -405,6 +405,7 @@ static partial class RunSim
                 for (int tr = 0; ; tr++)   // a late engine continuation may still change the potion list: retry
                     try { LastLeftHeal = player.Potions.ToList().Sum(p => (int)Policy.PVar(p, "Heal")); break; }
                     catch (InvalidOperationException) when (tr < 20) { await Task.Delay(5); }
+                LastPotionsLeft = string.Join(",", player.Potions.ToList().Select(p => p.GetType().Name));
                 LastPotionsUsed = potStart - player.Potions.Count();   // net: crafted potions (Meruru) offset drunk ones
                 LastEnemyLeft = log.EnemyLeft; LastTurns = log.Turns;
                 // --loss-depth: a loss scores 1 + enemy HP left (1..2), so fights the deck never wins still rank cards by damage dealt
@@ -632,6 +633,7 @@ static partial class RunSim
     public static string? AddRelic;
     /// <summary>replay 模式：開戰時的 HP／最大 HP 與藥水欄（null 表示不覆寫）。</summary>
     public static int? StartHp, StartMaxHp, StartSlots;
+    public static string LastPotionsLeft = "";
     public static int LastLeftHeal; public static int LastPotionsUsed; public static double LastEnemyLeft; public static int LastTurns;
     public static List<string>? StartPotions;
 
@@ -690,6 +692,9 @@ static partial class RunSim
 
     static void AddCardToDeck(Player player, string cardClass, bool upgraded = false)
     {
+        // "StrikeX@Spiral:1" = enchanted copy (study decks)
+        string? ench = null; int enchN = 1;
+        if (cardClass.IndexOf('@') is > 0 and var at) { var q = cardClass[(at + 1)..].Split(':'); ench = q[0]; if (q.Length > 1) enchN = int.Parse(q[1]); cardClass = cardClass[..at]; if (cardClass.EndsWith('+')) { upgraded = true; cardClass = cardClass.TrimEnd('+'); } }
         var canonical = FindCard(player, cardClass)
                         ?? throw new ArgumentException("找不到卡牌 " + cardClass);
         var card = canonical.ToMutable();
@@ -699,6 +704,11 @@ static partial class RunSim
         if (upgraded && card.IsUpgradable) { try { card.UpgradeInternal(); card.FinalizeUpgradeInternal(); } catch { } }
         card.FloorAddedToDeck = 1;
         player.Deck.AddInternal(card);
+        if (ench != null)
+        {
+            var em = ModelDb.AllAbstractModelSubtypes.First(t => t.Name == ench && typeof(EnchantmentModel).IsAssignableFrom(t));
+            CardCmd.Enchant(((EnchantmentModel)ModelDb.GetById<EnchantmentModel>(ModelDb.GetId(em))).ToMutable(), card, enchN);
+        }
     }
 
     /// <summary>整幕路線規劃（--path-plan）。</summary>
@@ -1009,6 +1019,7 @@ static partial class RunSim
                     tl.Add($"T{turns} HP {player.Creature.CurrentHp} blk {player.Creature.Block} E {player.PlayerCombatState!.Energy} in {Policy.IncomingDamage(player, combat)} " +
                         $"| {string.Join(", ", combat.Enemies.Where(e => e.IsAlive).Select(e => $"{e.Monster?.GetType().Name} {e.CurrentHp}+{e.Block} {string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))} [{string.Join(",", e.Powers.Select(pw => pw.GetType().Name.Replace("Power", "") + pw.Amount))}]"))} " +
                         $"| hand {string.Join(",", player.PlayerCombatState.Hand.Cards.Select(c => c.GetType().Name + (c.IsUpgraded ? "+" : "")))}");
+                if (pick == null && loop.NoPick()) continue;
                 if (pick == null)
                 {
                     // gen_last_stand: no card left to play and the enemy turn is still lethal -> drink a card potion
@@ -1341,6 +1352,17 @@ static partial class RunSim
                 continue;
             }
             await Rest(run, q, room, qp, sel, log, pick);
+            // rest_tent: MiniatureTent leaves the other options open (the in-game autopilot already takes them one by one); the simulator stopped after one
+            if (qp["rest_tent"] > 0 && pick != null)
+            {
+                var left = opts.Where(o => o != pick && o.OptionId != "MEND").ToList(); string all = log.Detail;
+                while (left.Count > 0 && !Hook.ShouldDisableRemainingRestSiteOptions(run, q) && Decisions.RestPick(left, q, qp, PreBoss, PathPlan) is { IsEnabled: true } more)
+                {
+                    await Rest(run, q, room, qp, sel, log, more);
+                    all += "+" + log.Detail; left.Remove(more);
+                }
+                log.Detail = all;
+            }
         }
     }
 

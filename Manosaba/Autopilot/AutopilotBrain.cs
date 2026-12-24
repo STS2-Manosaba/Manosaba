@@ -51,6 +51,10 @@ internal static class AutopilotBrain
                 Policy.LateValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(lv);
             if (ReadResource("relic_values.json") is { } rv)
                 Decisions.RelicValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(rv);
+            if (ReadResource("relic_char_values.json") is { } rcv)   // per character: ancients, shop
+                Decisions.RelicCharValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(rcv);
+            if (ReadResource("potion_values.json") is { } ptv)
+                Decisions.PotionValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(ptv);
 
             // 與模擬器預設一致（tools/HeadlessSim/Program.cs）
             Policy.PileAware = true;

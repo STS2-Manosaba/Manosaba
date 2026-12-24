@@ -137,5 +137,7 @@
  "ov_values": 1,
  "loop_replay": 1,
  "loop_guard": 1,
- "upg2_values": 1
+ "upg2_values": 1,
+ "relic_anc": 1,
+ "relic_pv": 1.7
 }
