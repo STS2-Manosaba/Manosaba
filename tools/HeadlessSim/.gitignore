@@ -6,6 +6,7 @@ output/*
 !output/elite_risk.json
 !output/card_sim_values.json
 !output/off_pool_values.json
+!output/upgrade_values.json
 !output/play_bias.json
 !output/event_values.json
 # run logs

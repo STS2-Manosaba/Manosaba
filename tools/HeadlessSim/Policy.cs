@@ -173,6 +173,11 @@ sealed class Policy
         ["w_syn_pick"] = (0.0, 0, 3),           // learned pair synergy (synergy.json from leave-one-out decks); only affects which card, not whether to take one
         ["x_per_energy"] = (1.0, 0, 1),         // X-cost cards: effect scales with energy left when played; never play at 0 energy
         ["thorns_block"] = (1.0, 0, 2),         // thorns: block cards gain value for absorbing thorns from attacks still in hand
+        ["loop_replay"] = (0, 0, 1),            // a card that was played and drawn again this turn may be played again (LoopGuard)
+        ["loop_guard"] = (0, 0, 1),             // stop a card loop that changes nothing and play the rest of the hand (LoopGuard)
+        ["loop_cap"] = (100, 40, 300),          // play limit per turn with loop_guard on (40 without)
+        ["loop_from"] = (20, 10, 60),           // plays of a turn before loop_guard looks for a stall
+        ["loop_mul"] = (0.1, 0, 1),             // Majoka damage multiplier gained over 10 plays that still counts as progress
         ["thin_cantrip"] = (1.0, 0, 1),         // pick threshold ignores 0-cost draw cards (cantrips)
         // 地圖與房間
 
@@ -1360,6 +1365,8 @@ sealed class Policy
     static double SelfPowerStacks(CardModel c) =>
         c.TargetType == TargetType.Self ? SelfPowerVars.Sum(n => Math.Max(0, Var(c, n))) : MiriaCard(c, "BodySlam") ? 1 : 0;
 
+    internal static double MajokaMultiplier(Creature c) => MajokaMul(PowerAmt(c, "MajokaPower"));
+    internal static double OwnerStrengthOf(Creature c) => PowerAmt(c, "StrengthPower") + PowerAmt(c, "DexterityPower");
     static int PowerAmt(Creature c, string name) => c.Powers.FirstOrDefault(pw => pw.GetType().Name == name)?.Amount ?? 0;
 
     /// <summary>Friendly fire a creature with Murderous Impulse deals per point of attack damage (0 when inhibited).</summary>

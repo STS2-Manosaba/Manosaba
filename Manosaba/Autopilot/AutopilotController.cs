@@ -334,7 +334,8 @@ public sealed partial class AutopilotController : Node
 
             var tried = new HashSet<CardModel>();
             int genTries = 0;
-            for (int guard = 0; guard < 40 && StillMyTurn(player, turn); guard++)
+            var loop = new LoopGuard(policy, player, combat, tried);
+            while (StillMyTurn(player, turn) && loop.Next())
             {
                 var pick = policy.ChoosePlay(player, combat, turn, tried);
                 if (pick == null)
@@ -367,6 +368,7 @@ public sealed partial class AutopilotController : Node
                 if (!pick.Value.card.TryManualPlay(pick.Value.target)) continue;
                 LogDecision($"  play {CardName(pick.Value.card)}{(pick.Value.target != null ? " -> " + pick.Value.target.Monster?.GetType().Name : "")}");
                 await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+                loop.Played(pick.Value.card, true);
                 await Pause(StepDelayMs);
                 // 出牌後技能才就緒（例如打出能力牌後）：當回合就發動，不等下回合
                 if (policy["use_skills"] > 0 && policy["skill_recheck"] > 0 && StillMyTurn(player, turn)

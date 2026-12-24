@@ -985,7 +985,8 @@ static partial class RunSim
             }
             var tried = triedIn ?? new HashSet<CardModel>();
             int genTries = 0;
-            for (int guard = 0; guard < maxCards && CombatManager.Instance.IsInProgress && !player.Creature.IsDead; guard++)
+            var loop = new LoopGuard(policy, player, combat, tried);
+            for (int guard = 0; (maxCards < 40 ? guard < maxCards : loop.Next()) && CombatManager.Instance.IsInProgress && !player.Creature.IsDead; guard++)
             {
                 if (player.PlayerCombatState?.Phase != PlayerTurnPhase.Play) break;
                 var pick = policy.ChoosePlay(player, combat, turns, tried);
@@ -1040,10 +1041,11 @@ static partial class RunSim
                 var fxSnap = CardEffects.Before(player, combat, pick.Value.card);
                 EnsureCardId(pick.Value.card);
                 if (policy["zuma_gap"] > 0) NoahRules.BeforePlay(pick.Value.card, player);
-                pick.Value.card.TryManualPlay(pick.Value.target);
+                bool accepted = pick.Value.card.TryManualPlay(pick.Value.target);
                 if (AuditPath != null && !giveRewards) Audit(new { context = AuditContext.Value, play = pick.Value.card.GetType().Name, upgraded = pick.Value.card.IsUpgraded });
                 playedN++;
                 await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+                loop.Played(pick.Value.card, accepted);
                 if (Trace) Console.WriteLine($"        -> [{string.Join(", ", combat.Enemies.Where(e => e.IsAlive).Select(e => $"{e.Monster?.GetType().Name} {e.CurrentHp} {string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))}"))}]");
                 try { CardEffects.After(player, combat, pick.Value.card, fxSnap); } catch { }
                 // 出牌後技能才就緒（例如雪莉 打出能力牌後可用「搜查・分析・解明」）：當回合就發動，不等下回合

@@ -134,5 +134,8 @@
  "cl_set": 1,
  "cl_select": 1,
  "cl_tinker": 1,
- "ov_values": 1
+ "ov_values": 1,
+ "loop_replay": 1,
+ "loop_guard": 1,
+ "upg2_values": 1
 }
