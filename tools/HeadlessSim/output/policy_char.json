@@ -2,7 +2,14 @@
  "JogasakiNoah": {
   "w_weak": 0.9000000000000001,
   "target_illusion": 0,
-  "true_amount": 1
+  "true_amount": 1,
+  "loop_wv": 1,
+  "loop_thin": 1,
+  "loop_mix": 1,
+  "loop_first": 1,
+  "loop_keep": 1,
+  "enchant_keep": 1,
+  "enchant_play": 1
  },
  "NatsumeAnan": {
   "pp_elite_mult": 1.7,
@@ -13,7 +20,14 @@
   "anan_jigai": 1,
   "anan_electro": 1,
   "anan_fix": 1,
-  "upg2_remove": 1
+  "upg2_remove": 1,
+  "loop_wv": 1,
+  "loop_thin": 1,
+  "loop_mix": 1,
+  "loop_first": 1,
+  "loop_keep": 1,
+  "enchant_keep": 1,
+  "enchant_play": 1
  },
  "TachibanaSherry": {
   "pp_v_card": 0.3999999999999999,
@@ -24,7 +38,15 @@
   "sherry_vars": 1,
   "sherry_witch": 1,
   "sherry_idle": 1,
-  "sherry_token": 1
+  "sherry_token": 1,
+  "loop_wv": 1,
+  "enchant_keep": 1,
+  "enchant_play": 1,
+  "loop_pilot": 0.4,
+  "loop_pilot_part": 0.5,
+  "loop_pilot_min": 6,
+  "loop_pilot_n": 12,
+  "loop_cap": 200
  },
  "KurobeNanoka": {
   "target_illusion": 0,
@@ -40,7 +62,8 @@
   "nano_elec": 1,
   "nano_wlm": 1,
   "nano_guard": 1,
-  "guard_cost": 0.8
+  "guard_cost": 0.8,
+  "loop_wv": 1
  },
  "SawatariCoco": {
   "target_illusion": 0,
@@ -53,7 +76,14 @@
   "coco_hiding": 1,
   "coco_clair": 1,
   "coco_equip": 1,
-  "coco_vars": 1
+  "coco_vars": 1,
+  "loop_wv": 1,
+  "enchant_keep": 1,
+  "enchant_play": 1,
+  "loop_hold": 1,
+  "loop_again": 1,
+  "loop_engine": 1,
+  "ema_loop_magic": 1
  },
  "HasumiLeia": {
   "target_illusion": 0,
@@ -66,7 +96,14 @@
   "leia_ufo": 1,
   "leia_idle": 1,
   "leia_counter": 1,
-  "leia_hits": 1
+  "leia_hits": 1,
+  "loop_wv": 1,
+  "loop_thin": 1,
+  "loop_mix": 1,
+  "loop_first": 1,
+  "loop_keep": 1,
+  "enchant_keep": 1,
+  "enchant_play": 1
  },
  "TonoHanna": {
   "hand_hazard": 1.0,
@@ -79,7 +116,14 @@
   "hanna_sky": 1,
   "hanna_end": 1,
   "hanna_half": 1,
-  "hanna_fan": 1
+  "hanna_fan": 1,
+  "loop_wv": 1,
+  "enchant_keep": 1,
+  "enchant_play": 1,
+  "loop_hold": 1,
+  "loop_again": 1,
+  "loop_engine": 1,
+  "ema_loop_magic": 1
  },
  "SaekiMiria": {
   "w_self_debuff": 0.3,
@@ -100,7 +144,8 @@
   "miria2_upg": 1,
   "miria2_ramen_pick": 0.5,
   "miria2_remove": 1,
-  "miria2_nudge": 1
+  "miria2_nudge": 1,
+  "loop_wv": 1
  },
  "Defect": {
   "hand_hazard": 1.0,
@@ -164,7 +209,8 @@
   "mago2_replay": 1,
   "mago2_echo": 1,
   "mago2_mad": 1,
-  "mago2_pick": 1
+  "mago2_pick": 1,
+  "loop_wv": 1
  },
  "ShitoAlisa": {
   "common_late": 0.7,
@@ -177,7 +223,8 @@
   "alisa_target": 1,
   "alisa_court": 1,
   "alisa_random": 1,
-  "adapt_rule": 1
+  "adapt_rule": 1,
+  "loop_wv": 1
  },
  "SakurabaEma": {
   "common_late": 0.7,
@@ -185,7 +232,14 @@
   "ema_evidence": 1,
   "ema_trial": 1,
   "ema_strangle": 1,
-  "ema_guiltq": 1
+  "ema_guiltq": 1,
+  "loop_wv": 1,
+  "enchant_keep": 1,
+  "enchant_play": 1,
+  "loop_hold": 1,
+  "loop_again": 1,
+  "loop_engine": 1,
+  "ema_loop_magic": 1
  },
  "NikaidoHiro": {
   "hiro_dog": 1,
@@ -202,6 +256,8 @@
   "mahou_stall_hp": 25,
   "mahou_chase": 5,
   "stall_max_in": 20,
-  "hiro2_dl_upg": 1
+  "hiro2_dl_upg": 1,
+  "hiro_loop": 1,
+  "loop_wv": 1
  }
 }
