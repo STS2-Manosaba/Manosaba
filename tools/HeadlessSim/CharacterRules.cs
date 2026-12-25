@@ -763,6 +763,14 @@ static class MeruruRules
         return res;
     }
 
+    /// <summary>Rough plan value of a held potion (what PrimalPotionPower destroys).</summary>
+    static double PotWorth(PotionModel q) => q.GetType().Name switch
+    {
+        "PotionShapedRock" => 9, "GreaterFlexPotion" or "Tredecim" or "FairyInABottle" => 5, "Catalyst" => 1.2,
+        "LesserFlexPotion" or "LesserPainKillerPotion" => 0.3, "LesserBlockPotion" => 0.5, "VulnerablePotion" => 0.7,
+        var n => n.StartsWith("Greater") ? 2.2 : 1.1,
+    };
+
     /// <summary>The generic value a Power card got in the plan (turns-left weight and half its quality), taken out before a real value goes in.</summary>
     static double Generic(Policy p, CardModel c, double turns) =>
         p["w_quality"] * CardValues.Quality(c) * 0.5 + CardValues.PlayBias(c) + p["w_power"] * Math.Clamp((turns - 1) / 3.0, 0, 1.5);
@@ -788,6 +796,32 @@ static class MeruruRules
         }
         switch (c.GetType().Name)
         {
+            // block is lost at the next turn start: a Defend on a turn without a hit is worth nothing (AddFirewood is)
+            case "DefendHikamiMeruru" when p["mer8_fire"] > 0 && c.Enchantment == null && pcs.Hand.Cards.Any(k => k.GetType().Name == "AddFirewood") && Policy.IncomingDamage(player, combat) <= me.Block:
+                other = Math.Min(other, 0.02);
+                break;
+            case "CollectPotions" when p["mer8_collect"] > 0:
+            {
+                int open = player.MaxPotionCount - player.Potions.Count();
+                double made = Math.Min(open, Policy.Var(c, "Cards"));
+                if (made <= 0) return false;
+                other = p["mer8_collect"] * made * (0.55 + Policy.Firepower(player) / 100.0 * 1.0);
+                break;
+            }
+            case "WitchesCauldron" when p["mer8_cauldron"] > 0:
+            {
+                int fire = Policy.Firepower(player);
+                if (fire >= 100) return false;
+                other = p["mer8_cauldron"] * 1.8 * (100 - fire) / 100.0 * Policy.PotionsToCome(player, combat);
+                break;
+            }
+            case "PrimalPotionPower" when p["mer8_primal"] > 0:
+            {
+                double gain = player.Potions.Where(q => !q.IsQueued).Sum(q => 1.5 * p["w_damage"] - PotWorth(q));
+                if (gain < 1.0 * c.EnergyCost.GetResolved()) return false;
+                other = p["mer8_primal"] * gain;
+                break;
+            }
             // targets are random (TargetingRandomOpponents), the card type says AllEnemies: each enemy expects its share of the hits
             case "Electrocution" when p["meruru_elec"] > 0 && enemies.Count > 1:
                 dmg /= enemies.Count;
@@ -870,7 +904,7 @@ static class MeruruRules
 /// </summary>
 static class HannaRules
 {
-    static readonly string[] Switches = { "hanna_miria", "hanna_fan", "hanna_half", "hanna_trig", "hanna_sherry", "hanna_noah", "hanna_end", "hanna_leia", "hanna_anan", "hanna_sewing", "hanna_sky", "hanna_meruru" };
+    static readonly string[] Switches = { "hanna_miria", "hanna_fan", "hanna_half", "hanna_trig", "hanna_sherry", "hanna_noah", "hanna_end", "hanna_leia", "hanna_anan", "hanna_sewing", "hanna_sky", "hanna_meruru", "hanna_engine", "hanna_true", "hanna_exh" };
 
     public static bool On(Policy p, Player player) =>
         player.Character?.GetType().Name == "TonoHanna" && Switches.Any(k => p[k] > 0);
@@ -986,6 +1020,101 @@ static class HannaRules
         return (mult, aoe, block, cut, buffer);
     }
 
+    // ---------- values on later turns ----------
+    /// <summary>Puppets played per later turn: share of the cards still in the fight, plus the MargoPuppet returns.</summary>
+    static double PuppetsPerTurn(Player player)
+    {
+        var pcs = player.PlayerCombatState!;
+        var all = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).ToList();
+        var live = all.Where(k => k.Type is not (CardType.Status or CardType.Curse)).ToList();
+        if (live.Count == 0) return 0;
+        double avgCost = Math.Max(0.5, live.Average(k => k.EnergyCost.CostsX ? 2 : Math.Max(0, k.EnergyCost.GetResolved())));
+        double played = Math.Min(5, pcs.MaxEnergy / avgCost);
+        return played * all.Count(k => IsPuppet(k) && k.Type != CardType.Power) / all.Count + Math.Min(2, Amt(player.Creature, "MargoPuppetPower"));
+    }
+
+    /// <summary>hanna_exh: what losing each card of the hand costs for the rest of the fight (negative = good riddance).</summary>
+    public static Dictionary<CardModel, double> ExhaustLoss(Policy p, Player player, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies)
+    {
+        var pcs = player.PlayerCombatState!;
+        int n = pcs.Hand.Cards.Count + pcs.DrawPile.Cards.Count + pcs.DiscardPile.Cards.Count;
+        double later = Math.Clamp(Policy.RemainingTurns(player, pcs, enemies) - 1, 0, 8);
+        double again = Math.Min(1.5, 5.5 * later / Math.Max(5, n));    // times it would be drawn again
+        return pcs.Hand.Cards.ToDictionary(c => c, c => again * (c.Type is CardType.Status or CardType.Curse ? -0.6
+            : c.Rarity == CardRarity.Basic && c.GetType().Name != "Suspicion" ? (c.IsUpgraded ? 0.1 : -0.2)
+            : 0.8 * Math.Max(0.3, CardValues.Quality(c))));
+    }
+
+    public static double ExhaustCost(Dictionary<CardModel, double> loss, HashSet<CardModel> set, int times, bool chosen)
+    {
+        var left = loss.Where(kv => !set.Contains(kv.Key)).Select(kv => kv.Value).ToList();
+        if (left.Count == 0) return 0;
+        if (chosen) return left.Min();
+        return left.Average() * Math.Min(times, left.Count);
+    }
+
+    static readonly string[] Kinds = { "AlisaPuppet", "AnAnPuppet", "CocoPuppet", "EmaPuppet", "HannaPuppet", "HiroPuppet", "LeiaPuppet", "MargoPuppet", "MeruruPuppet", "MiriaPuppet", "NanokaPuppet", "NoahPuppet", "SherryPuppet" };
+
+    /// <summary>hanna_true: what a puppet's first use unlocks for its partners and what its own condition gives now, minus the flat bonuses of RelicRules.PuppetBonus.</summary>
+    public static double TrueLinks(Policy p, CardModel c, Player player, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies, double remTurns)
+    {
+        var me = player.Creature;
+        var pcs = player.PlayerCombatState!;
+        string n = c.GetType().Name;
+        bool Used(string k) => Amt(me, k + "CollectionPower") > 0;
+        double v = -RelicRules.PuppetBonus(c, player, p), wd = p["w_damage"] / 10, hpW = p["w_hp_taken"], later = Math.Clamp(remTurns - 1, 0, 8);
+        // hanna_engine takes this part out itself
+        if (n is "CocoPuppet" or "EmaPuppet" && Amt(me, n + "Power") <= 0) v += p["puppet_engine"] * pcs.AllCards.Count(IsPuppet);
+        var rest = pcs.DrawPile.Cards.Concat(pcs.DiscardPile.Cards).ToList();
+        var live = rest.Concat(pcs.Hand.Cards).Where(k => k.Type is not (CardType.Status or CardType.Curse)).ToList();
+        double avgCost = live.Count == 0 ? 1 : Math.Max(0.5, live.Average(k => k.EnergyCost.CostsX ? 2 : Math.Max(0, k.EnergyCost.GetResolved())));
+        double per = Math.Min(5, pcs.MaxEnergy / avgCost) * later / Math.Max(1, rest.Count + pcs.Hand.Cards.Count);   // plays of one card on the later turns
+        double Plays(string k, bool once) => rest.Count(x => x.GetType().Name == k) * (once ? Math.Min(1, per) : per)
+            + pcs.Hand.Cards.Count(x => x != c && x.GetType().Name == k) * (once ? 0.7 : 0.7 + 0.7 * per);
+        double hit = Math.Max(8, enemies.Sum(e => Math.Max(Policy.ThreatOf(e, player), (double)Policy.NextThreat(e, player))));
+        if (!Used(n))
+        {
+            v += n switch
+            {
+                "NoahPuppet" => Plays("AnAnPuppet", true) * hpW * 3,
+                "AnAnPuppet" => Plays("NoahPuppet", false) * hpW * 0.2 * hit,
+                "HannaPuppet" => Plays("SherryPuppet", false) * wd * 18,
+                "SherryPuppet" => Plays("HannaPuppet", true) * p["w_str"] * 2,
+                "EmaPuppet" => Plays("AlisaPuppet", false) * wd * 1.5 * later + Plays("NanokaPuppet", false) * hpW * 4
+                    + rest.Concat(pcs.Hand.Cards).Count(k => k.GetType().Name == "HiroPuppet" && k.IsUpgraded) * per * hpW * 1.6,
+                _ => 0,
+            };
+            // the 13 kinds win the fight: only when all of them are in this fight's cards
+            if (Kinds.All(k => Used(k) || pcs.AllCards.Any(x => x.GetType().Name == k)))
+                v += Kinds.Count(Used) >= 12 ? 200 : p["puppet_new"] * (1 + Kinds.Count(Used) / 6.0);
+            v += Plays("IceStrike", false) * wd * 5;
+        }
+        if (n == "SherryPuppet" && Used("HannaPuppet")) v += wd * 18;      // a free Boulders in the hand
+        if (n == "HannaPuppet" && Used("SherryPuppet")) v += p["w_str"] * 2;
+        if (n == "HiroPuppet" && c.IsUpgraded && Used("EmaPuppet") && me.CurrentHp < me.MaxHp) v += hpW * 1.6;
+        return v;
+    }
+
+    /// <summary>hanna_engine: difference to the flat value of the four puppet powers.</summary>
+    public static double Engine(Policy p, CardModel c, Player player, List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies, double remTurns)
+    {
+        string n = c.GetType().Name;
+        if (n is not ("EmaPuppet" or "CocoPuppet" or "MargoPuppet" or "LeiaPuppet") || enemies.Count == 0) return 0;
+        var me = player.Creature;
+        double later = Math.Clamp(remTurns - 1, 0, 8), per = PuppetsPerTurn(player), wd = p["w_damage"] / 10, hpW = p["w_hp_taken"];
+        double flat = p["w_power"] * Math.Clamp((remTurns - 1) / 3.0, 0, 1.5);
+        if (n is "EmaPuppet" or "CocoPuppet" && Amt(me, n + "Power") <= 0) flat += p["puppet_engine"] * player.PlayerCombatState!.AllCards.Count(IsPuppet);
+        double hp = enemies.Sum(e => (double)e.CurrentHp), foes = Math.Max(1, enemies.Count * 0.7);
+        double v = n switch
+        {
+            "EmaPuppet" => wd * Math.Min(0.7 * hp, Base(c, "Damage") * per * later * foes),
+            "CocoPuppet" => hpW * 0.7 * Base(c, "Block") * per * later,
+            "MargoPuppet" => later * (0.4 + wd * Amt(me, "EmaPuppetPower") * foes + 0.7 * hpW * Amt(me, "CocoPuppetPower")),
+            _ => Amt(me, "LeiaPuppetPower") > 0 ? 0 : wd * 0.5 * Policy.PerTurnDamage(player.PlayerCombatState!) * later * Math.Min(1, 1.5 * per) / enemies.Count,
+        };
+        return v - flat;
+    }
+
     // ---------- MiriaPuppet ----------
     public static bool PlayingMiria(Player player) =>
         player.Character?.GetType().Name == "TonoHanna" && player.PlayerCombatState?.PlayPile.Cards.LastOrDefault()?.GetType().Name == "MiriaPuppet";
@@ -998,6 +1127,30 @@ static class HannaRules
     {
         int unmet = Math.Max(0, Policy.IncomingDamage(player, combat) - player.Creature.Block);
         double cut = p["hanna_miria_cut"];
+        if (p["hanna_miria"] > 1)
+        {
+            var plan = p.PlannedCards(player, combat) ?? new HashSet<CardModel>();
+            // the turn already wins or needs every block card: give only what stays in the hand
+            bool tight = p.LastPlanValue >= 90 || unmet >= player.Creature.CurrentHp;
+            double Give(CardModel c)
+            {
+                if (c.Type is not (CardType.Attack or CardType.Skill or CardType.Power)) return 99;
+                bool now = plan.Contains(c);
+                if (now && tight) return 99;
+                double up = c.IsUpgraded ? 0.25 : 0;
+                return c.GetType().Name switch
+                {
+                    "StrikeTonoHanna" => 0 + up,
+                    "DefendTonoHanna" => (now && unmet > 0 ? 0.35 : 0.05) + up,
+                    "TraumaTonoHanna" => 0.2 + up,
+                    "Suspicion" => 99,
+                    "Thrifty" => 0.55 + up + (now ? 0.3 : 0),
+                    "ShyGlance" => (combat.Enemies.Count(e => e.IsAlive) > 1 ? 0.9 : 0.5) + up + (now ? 0.3 : 0),
+                    _ => Math.Max(0.6, CardValues.Quality(c)) + (now ? 0.5 : 0) + (IsPuppet(c) ? 0.2 : 0),
+                };
+            }
+            return list.Select(c => (c, k: Give(c))).Where(t => t.k < cut).OrderBy(t => t.k).Take(max).Select(t => t.c).ToList();
+        }
         double Keep(CardModel c)
         {
             if (c.Type is not (CardType.Attack or CardType.Skill or CardType.Power)) return 99;
@@ -1221,6 +1374,13 @@ static class AlisaRules
         public int Swarm, Stun = -1;
     }
 
+    /// <summary>common_burn: the Burn model of this class for the cards of the other characters.</summary>
+    public static Policy BurnPolicy(Policy p, double k) { var q = p.Clone(); q.P["alisa_burn"] = k; q.P["alisa_target"] = 1; return q; }
+    public static bool PutsBurn(CardModel c) => c.TargetType is TargetType.AnyEnemy or TargetType.AllEnemies && V(c, "BurnPower") > 0;
+
+    /// <summary>AlisaPuppet gives 3 more once the EmaPuppet was used (not in its variable).</summary>
+    static double BurnOf(CardModel c) => Policy.Var(c, "BurnPower") + (N(c) == "AlisaPuppet" && c.Owner?.Creature is { } o && Amt(o, "EmaPuppetCollectionPower") > 0 ? 3 : 0);
+
     static double Tick(Ctx x, int i, double burn, double fine) => burn <= 0 ? 0 : (x.Cap1[i] ? 1 : burn) * Math.Min(burn, 1 + fine);
 
     /// <summary>Fireball Swarm gained (or spent, negative) by a card; BurnCap, Flaming and SweepUp have it only in code.</summary>
@@ -1299,16 +1459,19 @@ static class AlisaRules
                 if (enemies.Count < 2 || src == null) return false;
                 tgt = src; prio = 5;
             }
-            if (p["alisa_target"] > 0 && n is "Lighter" or "BurnCap" or "SnakeFire" or "FireOnFire" && enemies.Count > 1 && tgt != null)
+            if (p["alisa_target"] > 0 && n is "AlisaPuppet" or "Lighter" or "BurnCap" or "SnakeFire" or "FireOnFire" && enemies.Count > 1 && tgt != null)
             {
                 double Worth(int i)
                 {
                     if (n == "FireOnFire" && x.Burn[i] <= 0) return 0;
-                    double b = x.Burn[i] + (x.Arti[i] ? 0 : V(c, "BurnPower"));
+                    double b = x.Burn[i] + (x.Arti[i] ? 0 : n == "AlisaPuppet" ? BurnOf(c) : V(c, "BurnPower"));
                     double left = enemies[i].CurrentHp - Tick(x, i, b, x.Fine);
-                    if (left <= 0) return enemies[i].CurrentHp <= Tick(x, i, x.Burn[i], x.Fine) ? 0 : 1000 + enemies[i].CurrentHp;
+                    if (left <= 0) return enemies[i].CurrentHp <= Tick(x, i, x.Burn[i], x.Fine) ? 0
+                        : n == "AlisaPuppet" ? enemies[i].CurrentHp + 10 * p["w_kill"] + Policy.ThreatOf(enemies[i], player)   // one card in a deck without Burn: a small kill now can be worth less than its ticks on the boss
+                        : 1000 + enemies[i].CurrentHp;
                     return Math.Min(left, Sum(x, i, b, x.Fine, x.Scorch)) - Math.Min(left, Sum(x, i, x.Burn[i], x.Fine, x.Scorch));
                 }
+                if (Policy.Trace && n == "AlisaPuppet") Console.WriteLine($"      [burn] T {x.T:F1} worth {string.Join(" ", Enumerable.Range(0, enemies.Count).Select(i => $"{enemies[i].CurrentHp}:{Worth(i):F0}"))}");
                 int cur = enemies.IndexOf(tgt), best = Enumerable.Range(0, enemies.Count).OrderByDescending(Worth).First();
                 if (cur < 0 || Worth(best) > 1.15 * Worth(cur)) tgt = enemies[best];
             }
@@ -1397,7 +1560,7 @@ static class AlisaRules
         {
             string n = N(k.Card);
             if (n is not ("FireOnFire" or "SpreadBurn" or "FireJudgementCourt"))
-                Apply(k.Card, k.Target, n == "FireTornado" ? Math.Max(0, left) : Policy.Var(k.Card, "BurnPower"));
+                Apply(k.Card, k.Target, n == "FireTornado" ? Math.Max(0, left) : BurnOf(k.Card));
             if (touch > 0 && k.Card.Type == CardType.Attack && Policy.Var(k.Card, "Damage") + Policy.Var(k.Card, "CalculatedDamage") > 0)
                 Apply(k.Card, k.Target, touch * (n == "FireTornado" ? Math.Max(0, left) : Math.Max(1, Policy.Hits(k.Card))));
         }

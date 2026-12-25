@@ -96,7 +96,8 @@ static class EncounterRules
         // 污穢（TaintedPower）：本回合受到的攻擊傷害 +層數 → 代價 = 層數 × 敵人本回合攻擊段數（不攻擊時沒有代價）
         if (aff == "Tainted" && Enemy(combat, "VitalSparkPower") > 0)
         {
-            if (p["tainted_rule"] > 0)
+            if (p["tainted_set"] > 0) { }
+            else if (p["tainted_rule"] > 0)
             {
                 int atkHits = combat.Enemies.Where(e => e.IsAlive && e.Monster != null)
                     .Sum(e => e.Monster!.NextMove.Intents.OfType<AttackIntent>().Sum(i => i is MultiAttackIntent m ? Math.Max(1, m.Repeats) : 1));
@@ -120,7 +121,7 @@ static class EncounterRules
         // Aeonglass（WitheringPresence）：每打 6 張塞一張 Wither 進手牌
         if (Enemy(combat, "WitheringPresencePower") > 0 || Self(player, "WitheringPresencePower") > 0) v -= p["wither_pen"];
         // Hunter Killer（Tender，在玩家身上）：每打一張失去 1 力量與 1 敏捷
-        if (Self(player, "TenderPower") > 0) v -= 0.25;
+        if (Self(player, "TenderPower") > 0 && p["seq_tender"] <= 0) v -= 0.25;
         // Bygone Effigy（Slow）：每打一張牌，敵人本回合受到的攻擊傷害 +10% → 便宜的非攻擊牌先打有加成
         if (!attack && Enemy(combat, "SlowPower") > 0) v += 0.3;
         // Lagavulin Matriarch／Slumbering Beetle（Asleep／Slumber）：受到傷害會醒；睡著時先佈局能力
@@ -142,6 +143,29 @@ static class EncounterRules
             v -= p["mp_slip"] * dmgW * Math.Max(0, per - 1) * eaten / 10.0;
         }
         return v;
+    }
+
+    public static double TaintOf(CardModel c) => c.Affliction is { } a && a.GetType().Name == "Tainted" ? Math.Max(1, a.Amount) : 0;
+    public static int AttackHits(Creature e) =>
+        e.Monster == null ? 0 : e.Monster.NextMove.Intents.OfType<AttackIntent>().Sum(i => i is MultiAttackIntent m ? Math.Max(1, m.Repeats) : 1);
+
+    /// <summary>sand_keep: FranticEscape cards (Status) that playing c exhausts or transforms.</summary>
+    public static double EscapesLost(CardModel c, MegaCrit.Sts2.Core.Entities.Players.PlayerCombatState pcs, List<Creature> enemies)
+    {
+        static bool Esc(CardModel k) => k.GetType().Name == "FranticEscape";
+        int hand = pcs.Hand.Cards.Count(Esc), rest = pcs.DrawPile.Cards.Count(Esc) + pcs.DiscardPile.Cards.Count(Esc);
+        int sand = enemies.SelectMany(e => e.Powers).Where(x => x.GetType().Name == "SandpitPower").Select(x => x.Amount).DefaultIfEmpty(99).Min();
+        double need = enemies.Sum(e => (double)(e.CurrentHp + e.Block)) / Policy.PerTurnDamage(pcs);
+        // an Escape of the hand is needed now (2 left or less); with more left a spare one may go (a price at Sandpit 3+ was neutral)
+        double w = sand <= 2 ? 5 : 0;
+        if (c.GetType().Name is "EmergencySuture" or "FlakCannon" && sand > 2) w = need > sand - 1 ? 1 : 0;
+        return w * c.GetType().Name switch
+        {
+            "Thrifty" or "TheHighPriestess" or "Cooking" or "Omurice" or "Compact" => hand,
+            "EmergencySuture" or "FlakCannon" => hand + rest,
+            "NoahPuppet" when !c.IsUpgraded && pcs.Hand.Cards.Count > 1 => hand / (double)(pcs.Hand.Cards.Count - 1),
+            _ => 0,
+        };
     }
 
     /// <summary>Chance that none of the next n cards drawn is a FranticEscape (draw pile as a composition, then hand + discard reshuffled).</summary>

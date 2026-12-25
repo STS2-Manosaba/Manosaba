@@ -119,7 +119,7 @@ static class RelicRules
     static bool IsPuppet(CardModel c) => c.GetType().Name.EndsWith("Puppet") && c.GetType().Namespace?.Contains("TonoHanna") == true;
     static bool UsedPuppet(Player p, string puppet) => HasPower(p, puppet + "CollectionPower");
 
-    static double PuppetBonus(CardModel c, Player player, Policy p)
+    internal static double PuppetBonus(CardModel c, Player player, Policy p)
     {
         PuppetLoop = p["puppet_loop"];
         if (!IsPuppet(c) || player.PlayerCombatState == null) return 0;
@@ -216,6 +216,8 @@ static class RelicRules
 
     /// <summary>enchant_keep: set when a Policy is loaded.</summary>
     public static bool EnchantKeep;
+    /// <summary>mago8_remove: set when a Policy is loaded.</summary>
+    public static bool Mago8Remove;
 
     /// <summary>What an enchantment adds to a card, on the card quality scale (1.0 = an average card; about 0.07 per damage or Block of a play).</summary>
     public static double EnchantWorth(CardModel c)
@@ -259,6 +261,8 @@ static class RelicRules
     public static double RemoveOrder(CardModel c, Player? player, double on)
     {
         double r = RemoveScore(c, player);
+        if (Mago8Remove && player?.Character?.GetType().Name == "HoshoMago" && r > -8 && c.IsRemovable && !(EnchantKeep && EnchantWorth(c) > 0.1)
+            && Policy.Mago8RemoveGain(c, player) is var g8 && !double.IsNaN(g8)) return -5 - 10 * g8;
         if (on <= 0 || !Enabled || OldRemove || player == null || r <= -8 || !c.IsRemovable
             || !MeasuredRemove.TryGetValue(player.Character?.GetType().Name ?? "", out var order)) return r;
         int i = Array.IndexOf(order, c.GetType().Name);
@@ -319,6 +323,10 @@ static class RelicRules
     /// <summary>Policy craft_split: keep a lesser Block pair apart while the hit now is small (set by Policy.SmartPotions).</summary>
     public static bool CraftSplit;
     public static int CraftSplitNeed = 7;
+    /// <summary>Policy mer8_cat_keep / mer8_no13: recipe results not made now (set by Policy.SmartPotions).</summary>
+    public static Func<Player, string, bool>? CraftHold;
+    /// <summary>Policy mer8_clear: potion to throw away because it only blocks the rack (set by Policy.SmartPotions).</summary>
+    public static Func<Player, MegaCrit.Sts2.Core.Models.PotionModel?>? RackClear;
 
     static object? BestCraftable(Player player)
     {
@@ -330,6 +338,7 @@ static class RelicRules
             var can = r.GetType().GetMethod("CanCraft");
             if (can == null || can.Invoke(r, new object[] { player.PotionSlots }) is not true) continue;
             string res = (r.GetType().GetProperty("ResultPotionType")?.GetValue(r))?.GetType().Name ?? "";
+            if (CraftHold != null && CraftHold(player, res)) continue;
             // craft_split (user 12/12): two lesser Blocks make 12, better than 5+5 - unless only ~6 is needed now: then one 5
             // is drunk and the other kept, instead of spending 12 on 6
             if (CraftSplit && res == "BlockPotion" && player.Creature.CombatState is { } cs
@@ -362,10 +371,15 @@ static class RelicRules
         {
             // 可合成的配方中選結果等級最高的（最高級 > 上級 > 一般）；BestRecipe=false 時沿用配方表第一個
             var recipe = BestRecipe ? BestCraftable(player) : find.Invoke(null, new object[] { player.PotionSlots });
-            if (recipe == null) return;
+            if (recipe == null) break;
             if (Policy.Trace) Console.WriteLine($"      craft {recipe}");
             if (craft.Invoke(null, new object[] { player, player.PotionSlots, recipe }) is not Task<bool> t || !await t) return;
             Crafts++;
+        }
+        for (int i = 0; i < 4 && RackClear?.Invoke(player) is { } junk; i++)
+        {
+            if (Policy.Trace) Console.WriteLine($"      throw away {junk.GetType().Name}");
+            await MegaCrit.Sts2.Core.Commands.PotionCmd.Discard(junk);
         }
     }
 

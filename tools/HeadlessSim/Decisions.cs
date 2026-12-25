@@ -188,6 +188,7 @@ static class Decisions
         bool canUpgrade = player.Deck.Cards.Any(c => c.IsUpgradable);
         double baseHeal = p["rest_heal_below"] + p["rest_heal_act_step"] * (player.RunState?.CurrentActIndex ?? 0);
         double healBelow = pathPlan && preBoss ? Math.Max(baseHeal, 0.8) : baseHeal;
+        if (preBoss && p["b8_rest"] > 0 && player.RunState is { } brs && brs.CurrentActIndex >= brs.Acts.Count - 1) healBelow = Math.Max(healBelow, p["b8_rest"]);
         healBelow = RelicRules.HealBelow(player, healBelow, preBoss);
         bool heal = hpFrac < healBelow || !canUpgrade;
         // 依本局本幕普通戰實測損失（牌組強度 × 幕）× 到下一個營火／Boss 前的戰鬥數，預估到時剩餘 HP；低於 rest_margin 就休息。
@@ -227,7 +228,8 @@ static class Decisions
         double threshold = p.PickThreshold(player);
         var items = new List<(MerchantEntry e, double v, BotSelector.Ctx ctx, string name)>();
         if (inv.CardRemovalEntry is { } rem && player.Deck.Cards.Any(c => RelicRules.RemoveScore(c, player) < 0.7))
-            items.Add((rem, p["shop_remove_value"] * (RelicRules.Enabled && !RelicRules.OldRemove && player.Deck.Cards.Any(k => k.Type == CardType.Curse && k.IsRemovable) ? 2 : 1), BotSelector.Ctx.Remove, "remove"));
+            items.Add((rem, p["shop_remove_value"] * (RelicRules.Enabled && !RelicRules.OldRemove && player.Deck.Cards.Any(k => k.Type == CardType.Curse && k.IsRemovable) ? 2 : 1)
+                + (RelicRules.Mago8Remove && player.Character.GetType().Name == "HoshoMago" ? 10 * Math.Max(0, player.Deck.Cards.Where(k => k.IsRemovable).Select(k => Policy.Mago8RemoveGain(k, player)).Where(x => !double.IsNaN(x)).DefaultIfEmpty(0).Max() - 0.04) : 0), BotSelector.Ctx.Remove, "remove"));
         // 金幣的機會成本：之後還有商店時，花在普通卡上的錢本可留給移除／遺物（打折的普通卡不再「只要過門檻就買」）
         double goldW = FutureShop(player) ? p["shop_gold_value"] : 0;
         foreach (var ce in inv.CardEntries.Where(e => e.CreationResult != null && !CardValues.IsExcluded(e.CreationResult.Card)))
@@ -281,7 +283,7 @@ static class Decisions
         if (p["potion_swap"] <= 0 || player.HasOpenPotionSlots) return null;
         if (p["potion_effect"] > 0 && PotionRules.UselessFor(incoming, player)) return null;
         // Meruru crafts from her rack (lesser / normal / Catalyst): the measured table holds drinking values only, so her swaps keep the rarity rule
-        double V(PotionModel x) => player.Character.GetType().Name == "HikamiMeruru" ? PotionValueByRarity(x, p) : PotionValue(x, p);
+        double V(PotionModel x) => player.Character.GetType().Name == "HikamiMeruru" ? p["mer8_rack"] > 0 ? p["shop_potion_value"] * Policy.RackWorth(x) : PotionValueByRarity(x, p) : PotionValue(x, p);
         var worst = player.Potions.Where(x => !KeepPotions.Contains(x.GetType().Name)).OrderBy(V).FirstOrDefault();
         if (worst == null) return null;
         return V(incoming) > V(worst) + p["potion_swap_margin"] ? worst : null;

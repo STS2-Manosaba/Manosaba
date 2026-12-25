@@ -156,5 +156,8 @@
  "pot_draw": 1,
  "pot_values": 1,
  "enchant_keep": 1,
- "enchant_play": 1
+ "enchant_play": 1,
+ "b8_rest": 0.88,
+ "b2_chain": 1,
+ "b8_eblock": 1
 }
