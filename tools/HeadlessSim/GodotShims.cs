@@ -122,7 +122,10 @@ static class GodotShims
     {
         var d = CallableDelegate?.GetValue(__instance) as Delegate;
         if (d != null && d.Method.GetParameters().Length == 0)
-            Task.Run(() => { try { d.DynamicInvoke(); } catch { } });
+        {
+            void Go() { try { d.DynamicInvoke(); } catch (Exception e) { SimFix.Note("deferred", e.InnerException ?? e); } }
+            if (SynchronizationContext.Current is { } sc) sc.Post(_ => Go(), null); else Task.Run(Go);
+        }
         return false;
     }
     static bool PlayerName(ref string __result) { __result = "Bot"; return false; }
@@ -153,7 +156,7 @@ static class GodotShims
 
     static bool LogPrint(LogLevel logLevel, string text)
     {
-        if (logLevel >= LogLevel.Error) RunSim.AuditError(text);
+        if (logLevel >= LogLevel.Error) { RunSim.AuditError(text); SimFix.Note("log", text); }
         if (Verbose || logLevel >= LogLevel.Warn) Console.WriteLine($"    [game {logLevel}] {text}");
         return false;
     }

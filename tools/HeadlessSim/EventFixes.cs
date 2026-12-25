@@ -31,7 +31,7 @@ static class EventFixes
     static readonly MethodInfo SetState = AccessTools.Method(typeof(EventModel), "SetEventState");
 
     static LocString Loc(EventModel ev, string key) => (LocString)L10N.Invoke(ev, new object[] { key })!;
-    static void Finish(EventModel ev, string key) => SetFinished.Invoke(ev, new object[] { Loc(ev, key) });
+    public static void Finish(EventModel ev, string key) => SetFinished.Invoke(ev, new object[] { Loc(ev, key) });
     static Task Call(EventModel ev, string method) => (Task)AccessTools.Method(ev.GetType(), method).Invoke(ev, null)!;
 
     public static void Install()

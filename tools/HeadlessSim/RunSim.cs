@@ -46,6 +46,8 @@ sealed class RunResult
     public List<string> Deck = new(), Relics = new(), Picks = new(), Skips = new(), MultiplayerOnlyInDeck = new(), Offers = new();
     public List<RoomLog> Rooms = new();
     public List<string> ErrorMessages = new();
+    /// <summary>Engine errors that did not reach the simulator: Log.Error lines, exceptions swallowed by fire-and-forget tasks (SimFix.Note).</summary>
+    public List<string> Silent = new();
     /// <summary>適合排序／調參的單一分數：每推進一層 +1，每幕 Boss +10，勝利 +30，加上剩餘 HP 比例。</summary>
     public double Score => Floor + BossesKilled * 10 + (Won ? 30 : 0) + (double)Hp / Math.Max(1, MaxHp);
 }
@@ -91,7 +93,8 @@ static partial class RunSim
         LocalContext.NetId = player.NetId;
         RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
         var selector = new BotSelector(policy) { Player = player, ExploreRng = new System.Random(StableHash(seed + "/explore")) };
-        using var _ = SimCompat.UseSelector(player, selector);
+        SimFix.NewRun(selector);
+        using var _ = SimCompat.UseSelector(player, new SimFix.Selector(selector));
         var rng = new System.Random(StableHash(seed) ^ 0x5eed);
         try
         {
@@ -104,6 +107,10 @@ static partial class RunSim
             {
                 res.Act = act;
                 await RunManager.Instance.SetActInternal(act);
+                // SIM_RUN_RELIC="LordsParasol@2,Anchor@1": give relics at the start of an act (value tests in full runs)
+                if (Environment.GetEnvironmentVariable("SIM_RUN_RELIC") is { Length: > 0 } rr)
+                foreach (var ra in rr.Split(',').Select(x => x.Split('@')).Where(x => x.Length == 2 && int.Parse(x[1]) == act + 1))
+                    await RelicCmd.Obtain(ModelDb.AllRelics.First(r => r.GetType().Name == ra[0]).ToMutable(), player);
                 var map = run.Map;
                 MapPoint? point = map.StartingMapPoint;
                 while (point != null)
@@ -201,14 +208,22 @@ static partial class RunSim
                     }
                     log.HpAfter = player.Creature.CurrentHp;
                     res.Rooms.Add(log);
+                    HookCount.Hold(player);
+                    if (run.Map != map && SimFix.On("new_map"))   // GoldenCompass replaced the act map: go on from the same place on the new one
+                    {
+                        map = run.Map;
+                        point = map.GetPoint(point.coord) ?? map.StartingMapPoint;
+                    }
                     if (Verbose) Console.WriteLine($"  A{log.Act} F{log.Floor,2} {log.Type,-9} {log.Detail,-40} HP {log.HpBefore}->{log.HpAfter}/{player.Creature.MaxHp} gold {player.Gold} deck {player.Deck.Cards.Count}");
                     if (player.Creature.IsDead) { res.DeathCause = log.Detail; res.PotionsAtDeath = string.Join("/", player.Potions.Select(x => x.GetType().Name)); return Finish(res, player, selector, false); }
-                    if (point == map.BossMapPoint || point == map.SecondBossMapPoint && map.SecondBossMapPoint != null) break;
+                    // A10 (Double Boss): the last act goes on to a second boss right after the first one, without rewards or a rest in between
+                    if (point == map.SecondBossMapPoint || point == map.BossMapPoint && (map.SecondBossMapPoint == null || !SimFix.On("second_boss"))) break;
                     point = ChoosePath(point, player, policy, rng, res, act);
                 }
             }
             res.ActsTotal = Math.Min(run.Acts.Count, MaxActs);
-            return Finish(res, player, selector, !player.Creature.IsDead && res.BossesKilled >= res.ActsTotal);
+            int second = SimFix.On("second_boss") && run.Acts.Take(res.ActsTotal).Any(a => a.HasSecondBoss) ? 1 : 0;
+            return Finish(res, player, selector, !player.Creature.IsDead && res.BossesKilled >= res.ActsTotal + second);
         }
         catch (Exception e)
         {
@@ -607,6 +622,7 @@ static partial class RunSim
     static RunResult Finish(RunResult res, Player player, BotSelector sel, bool won)
     {
         res.Won = won;
+        res.Silent = SimFix.TakeSilent();
         res.Hp = Math.Max(0, player.Creature.CurrentHp);
         res.MaxHp = player.Creature.MaxHp;
         res.Gold = player.Gold;
@@ -744,7 +760,11 @@ static partial class RunSim
 
     static MapPoint? ChoosePath(MapPoint from, Player player, Policy p, System.Random rng, RunResult res, int act)
     {
-        var kids = from.Children.OrderBy(c => c.coord.row).ThenBy(c => c.coord.col).ToList();
+        // WingedBoots (3 times) and the Flight modifier: any point of the next row
+        IEnumerable<MapPoint> next = from.Children;
+        if (SimFix.On("free_travel") && player.RunState.Map is { } fm)
+            next = MapTravel.GetTravelablePointsFrom(player.RunState, from).ToList() is { Count: > 0 } free ? free : from.Children;
+        var kids = next.OrderBy(c => c.coord.row).ThenBy(c => c.coord.col).ToList();
         if (kids.Count == 0) return null;
         if (PathPlan && kids.Count > 1) return PlanPath(kids, player, p, res, act);
         double hpFrac = (double)player.Creature.CurrentHp / player.Creature.MaxHp;
@@ -864,9 +884,15 @@ static partial class RunSim
             lock (DmgRows) DmgRows.Add($"{dmgRow},{dmgHp - hpNow}");
             dmgRow = null;
         }
+        // the combat is over when CombatEnded fires: IsInProgress goes false before the end-of-combat relics have run
+        bool ended = false;
+        void OnEnded(CombatRoom _) => ended = true;
+        CombatManager.Instance.CombatEnded += OnEnded;
+        using var unhook = new Undo(() => CombatManager.Instance.CombatEnded -= OnEnded);
         while (turns < 60)
         {
-            await WaitUntil(() => !CombatManager.Instance.IsInProgress && turns > 0 || Wiped()
+            // won before the first play phase (Whispering Earring plays cards by itself, Fur Coat enemies start at 1 HP): over as well
+            await WaitUntil(() => !CombatManager.Instance.IsInProgress && (turns > 0 || !combat.Enemies.Any(e => e.IsAlive)) || Wiped()
                                   || party.Any(q => !q.Creature.IsDead) && party.Where(q => !q.Creature.IsDead).All(q => q.PlayerCombatState?.Phase == PlayerTurnPhase.Play && q.PlayerCombatState.TurnNumber > turns)
                                   || Party != null && party.Any(q => q.PlayerCombatState?.TurnNumber > turns + 30));
             // multiplayer runaway: the engine keeps cycling turns without a play phase (seen after a teammate dies) -> stalemate
@@ -1107,8 +1133,11 @@ static partial class RunSim
         if (Wiped()) return;
         if (tl != null && room.RoomType != RoomType.Boss) log.TurnLog = null;
         await WaitUntil(() => !CombatManager.Instance.IsInProgress);
+        if (SimFix.On("combat_end"))
+            try { await WaitUntil(() => ended, 3000); } catch (TimeoutException) { SimFix.Note("combat end", "CombatEnded did not fire: " + log.Detail); }
         if (room.RoomType == RoomType.Boss && combat.Enemies.All(e => !e.IsAlive)) res.BossesKilled++;
         if (!giveRewards || NoRewards) return;
+        if (!enc.ShouldGiveRewards && SimFix.On("no_reward_fights")) return;   // Battleworn Dummy: only what its event gives
 
         foreach (var q in party.Where(q => !q.Creature.IsDead))
             await Reward(q, SwitchTo(q, sel) ?? policy);
@@ -1122,6 +1151,7 @@ static partial class RunSim
                 try { await RelicRules.CraftPotions(player); } catch (Exception e) { res.ErrorMessages.Add("craft: " + Inner(e).Message); }
             var rewards = new RewardsSet(player).WithRewardsFromRoom(room);
             await rewards.GenerateWithoutOffering();
+            if (SimFix.On("reward_hook")) await Hook.BeforeCombatRewardOffered(rewards, player.RunState, room);   // LastingCandy counts here
             foreach (var r in rewards.Rewards.ToList())
             {
                 // 藥水欄滿：新藥水比最差的一瓶好就先丟掉那瓶
@@ -1186,7 +1216,7 @@ static partial class RunSim
                             : player.Creature)
                     : player.Creature;
             if (potion.TargetType == TargetType.AnyEnemy && target == null) continue;
-            try { potion.EnqueueManualUse(target); await RunManager.Instance.ActionExecutor.FinishedExecutingActions(); } catch { }
+            try { potion.EnqueueManualUse(target); await RunManager.Instance.ActionExecutor.FinishedExecutingActions(); } catch (Exception e) { SimFix.Note("potion " + potion.GetType().Name, e); }
         }
     }
 
@@ -1232,7 +1262,9 @@ static partial class RunSim
         var ev = room.CanonicalEvent.ToMutable();
         log.Detail = ev.Id.Entry;
         // 只有 Combat layout 的事件是「整個事件就是一場戰鬥」；Default layout 帶遭遇的事件（異常圖書館、地下室探索、燈籠鑰匙）有戰鬥／離開選項，照選項流程走
-        if (ev.CanonicalEncounter != null && (!CombatEvents || ev.LayoutType == MegaCrit.Sts2.Core.Events.EventLayoutType.Combat))
+        // (single player: these events have options too - THE_LANTERN_KEY 100 gold or fight for the key, PUNCH_OFF Injury + relic or fight for relic + potion)
+        bool pureFight = Party != null || !SimFix.On("event_fights");
+        if (ev.CanonicalEncounter != null && (!CombatEvents || pureFight && ev.LayoutType == MegaCrit.Sts2.Core.Events.EventLayoutType.Combat))
         {
             // 戰鬥型事件（整個事件就是一場戰鬥）：直接開該遭遇並照常發獎勵（事件額外獎勵略過）
             if (!CombatEvents) { log.Detail += " (skipped: combat event)"; return; }
@@ -1280,7 +1312,7 @@ static partial class RunSim
             {
                 // 無頭環境下部分選項會因 UI（NGame/NEventRoom 為 null）丟例外：記下並改選其他選項
                 try { await opt.Chosen(); }
-                catch (Exception e) when (Inner(e) is NullReferenceException) { failed.Add(opt.TextKey); chosen[^1] += "(fail)"; EventFails++; continue; }
+                catch (Exception e) when (Inner(e) is NullReferenceException) { SimFix.Note("event " + opt.TextKey, e); failed.Add(opt.TextKey); chosen[^1] += "(fail)"; EventFails++; continue; }
             }
             await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
             if (EventFixes.Pending is { } pd)
@@ -1291,6 +1323,7 @@ static partial class RunSim
                 foreach (var r in pd.extra) cr.AddExtraReward(player, r);
                 var detail = log.Detail;
                 run.PushRoom(cr);
+                await Hook.BeforeRoomEntered(run, cr);   // EnterRoomWithoutExitingCurrentRoom enters the fight like any room
                 try { await Combat(run, player, cr, policy0, sel, res, log); }
                 finally { try { CombatManager.Instance.Reset(graceful: true); } catch { } if (run.CurrentRoom == cr) run.PopCurrentRoom(); }
                 chosen[^1] += $"(combat {pd.enc.Id.Entry} T{log.Turns})";
@@ -1390,6 +1423,7 @@ static partial class RunSim
         {
             if (!e.EnoughGold) continue;
             sel.Context = ctx;
+            if (e is MerchantCardRemovalEntry { Used: true }) continue;
             if (!await SimCompat.TryPurchase(e, inv)) continue;
             await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
             bought.Add(name);
@@ -1398,8 +1432,29 @@ static partial class RunSim
 
     static async Task Shop(RunState run, Player player, MerchantRoom room, Policy p, BotSelector sel, RoomLog log)
     {
-        if (!RoomHookDone) { RoomHookDone = true; await Hook.AfterRoomEntered(run, room); }
-        var inv = MerchantInventory.CreateForNormalMerchant(player);
+        // the room is not entered through EnterInternal: give it its run and inventories first (Lord's Parasol buys from them on entry)
+        if (room.Inventories.Count == 0)
+        {
+            AccessTools.Field(typeof(MerchantRoom), "_runState").SetValue(room, run);
+            foreach (var pl in run.Players) room.Inventories.Add(MerchantInventory.CreateForNormalMerchant(pl));
+        }
+        var inv = room.Inventories[run.GetPlayerSlotIndex(player)];
+        // the shop screen marks the removal as used (one per shop); without it the entry stayed for sale after LordsParasol's free removal
+        if (SimFix.On("removal_used") && inv.CardRemovalEntry is { } re0) re0.PurchaseCompleted += (_, _) => re0.SetUsed();
+        if (!RoomHookDone)
+        {
+            RoomHookDone = true;
+            await Hook.AfterRoomEntered(run, room);
+            if (player.Relics.Any(r => r.GetType().Name == "LordsParasol"))   // runs detached (TaskHelper.RunSafely); the free removal is its last step
+            {
+                sel.Context = BotSelector.Ctx.Remove;
+                var sw = System.Diagnostics.Stopwatch.StartNew();
+                while (sw.ElapsedMilliseconds < 3000 && (inv.CardEntries.Any(e => e.IsStocked) || inv.RelicEntries.Any(e => e.IsStocked) || inv.PotionEntries.Any(e => e.IsStocked) && player.HasOpenPotionSlots
+                    || inv.CardRemovalEntry is { IsStocked: true })) await Task.Delay(1);
+                // its last step is the free removal (OnTryPurchaseWrapper sets nothing: SetUsed comes from the shop screen, here from PurchaseCompleted above)
+                await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+            }
+        }
         var bought = new List<string>();
         if (ShopKnapsack) { await ShopPlan(player, inv, p, sel, bought); log.Detail = bought.Count > 0 ? "bought " + string.Join(",", bought) : "nothing"; return; }
         for (int i = 0; i < 6; i++)
@@ -1431,6 +1486,25 @@ static partial class RunSim
         sel.Context = BotSelector.Ctx.Reward;
         int before = player.Relics.Count();
         if (!RoomHookDone) { RoomHookDone = true; await Hook.AfterRoomEntered(run, room); }
+        if (SimFix.On("chest"))
+        {
+            // the chest's gold (42-52, x0.75 at A3+), Spoils Map's 600 gold; nothing at all in SilverCrucible's first chest
+            var one = RunManager.Instance.OneOffSynchronizer;
+            await (Task)AccessTools.Method(one.GetType(), "DoTreasureRoomRewards").Invoke(one, new object[] { player })!;
+            await (await MegaCrit.Sts2.Core.Commands.RewardsCmd.GenerateForRoomEnd(player, room)).Offer();
+            if (!Hook.ShouldGenerateTreasure(run, player)) { log.Detail = "(empty)"; return; }
+            if (Party == null)
+            {
+                // relic from the shared bag (no character relics) with the treasure room's own random stream
+                var sync = RunManager.Instance.TreasureRoomRelicSynchronizer;
+                sync.BeginRelicPicking();
+                var got = sync.CurrentRelics?.FirstOrDefault()?.ToMutable();
+                AccessTools.Method(sync.GetType(), "EndRelicVoting").Invoke(sync, null);
+                if (got != null) await RelicCmd.Obtain(got, player);
+                log.Detail = got?.GetType().Name ?? "";
+                return;
+            }
+        }
         var reward = new RelicReward(player);
         reward.Populate();
         await reward.SelectUnsynchronized();
@@ -1446,6 +1520,8 @@ static partial class RunSim
             return h & 0x7fffffff;
         }
     }
+
+    sealed class Undo(Action a) : IDisposable { public void Dispose() => a(); }
 
     static Exception Inner(Exception e)
     {

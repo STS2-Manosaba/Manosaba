@@ -11,7 +11,7 @@ AssemblyLoadContext.Default.Resolving += (ctx, name) =>
     }
     return null;
 };
-return await Cli.Main(args);
+return Cli.Main(args);
 
 /// <summary>
 /// 用法：
@@ -24,7 +24,10 @@ static class Cli
     static readonly string Root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, @"..\..\.."));
     static readonly string OutDir = Path.Combine(Root, "output");
 
-    public static async Task<int> Main(string[] args)
+    /// <summary>One thread for bot and engine, as in the game (SIM_OFF=one_thread: pool threads, as before 12/25).</summary>
+    public static int Main(string[] args) => SimFix.On("one_thread") ? SimFix.OneThread.Run(() => MainCore(args)) : MainCore(args).GetAwaiter().GetResult();
+
+    static async Task<int> MainCore(string[] args)
     {
         if (args.Length < 2) { Console.WriteLine("用法見 Program.cs 的 Cli 說明"); return 1; }
         string mode = args[0], who = args[1];
@@ -38,6 +41,7 @@ static class Cli
         Boot.Init(loadMods: !args.Contains("--no-mods"));
         DeathTrace.Install();
         SelectIntent.Install();
+        SimFix.Install();
         CardValues.Load(Path.Combine(Root, @"..\card_score\output\cards.csv"));
         if (!args.Contains("--no-sim-values")) CardValues.LoadSim(Opt("--sim-values") ?? Path.Combine(OutDir, "card_sim_values.json"));
         CardValues.LoadOff(Opt("--off-values") ?? Path.Combine(OutDir, "off_pool_values.json"));

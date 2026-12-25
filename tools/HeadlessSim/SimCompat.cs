@@ -30,8 +30,8 @@ static class SimCompat
     // main: MerchantEntry.OnTryPurchaseWrapper; beta: OnTryPurchaseUnsynchronized (same parameters).
     static readonly MethodInfo? PurchaseMethod = typeof(MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry).GetMethod("OnTryPurchaseWrapper")
         ?? typeof(MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry).GetMethod("OnTryPurchaseUnsynchronized");
-    public static Task<bool> TryPurchase(MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry e, MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory? inv) =>
-        (Task<bool>)PurchaseMethod!.Invoke(e, new object?[] { inv, false })!;
+    public static Task<bool> TryPurchase(MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry e, MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory? inv, bool free = false) =>
+        (Task<bool>)PurchaseMethod!.Invoke(e, new object?[] { inv, free })!;
 
     public static IDisposable UseSelector(Player player, ICardSelector selector) => UseSelector(new[] { player }, selector);
 

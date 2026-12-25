@@ -28,7 +28,11 @@ static class Boot
             var sync = MegaCrit.Sts2.Core.Runs.RunManager.Instance.RewardsSetSynchronizer;
             foreach (var r in set.Rewards.ToList())
             {
-                try { await sync.SelectLocalReward(r); } catch { }
+                // full potion belt: swap the worst potion out, as after a fight (and as the in-game autopilot does on every reward screen)
+                if (SimFix.On("reward_swap") && r is MegaCrit.Sts2.Core.Rewards.PotionReward pr && pr.Potion != null && SimFix.Bot is { } bot
+                    && Decisions.PotionToReplace(set.Player, pr.Potion, bot.Policy) is { } drop)
+                    try { await MegaCrit.Sts2.Core.Commands.PotionCmd.Discard(drop); } catch (Exception e) { SimFix.Note("potion swap", e); }
+                try { await sync.SelectLocalReward(r); } catch (Exception e) { SimFix.Note("reward " + r.GetType().Name, e); }
             }
             if (!sync.IsRewardsSetCompleted(set)) sync.SkipLocalRewardsSet();
         };

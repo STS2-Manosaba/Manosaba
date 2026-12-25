@@ -32,7 +32,8 @@ static partial class RunSim
         LocalContext.NetId = leader.NetId;
         RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
         var sel = new BotSelector(PartyInfo[leader].pol) { Player = leader, ExploreRng = new System.Random(StableHash(seed + "/explore")) };
-        using var selScope = SimCompat.UseSelector(players, sel);
+        SimFix.NewRun(sel);
+        using var selScope = SimCompat.UseSelector(players, new SimFix.Selector(sel));
         var rng = new System.Random(StableHash(seed) ^ 0x5eed);
         bool Wiped() => players.All(p => p.Creature.IsDead);
         bool won = false;
@@ -76,7 +77,7 @@ static partial class RunSim
                         for (int i = 0; i < results.Count; i++) { results[i].DeathCause = log.Detail; results[i].PotionsAtDeath = string.Join("/", players[i].Potions.Select(x => x.GetType().Name)); }
                         goto done;
                     }
-                    if (point == map.BossMapPoint || point == map.SecondBossMapPoint && map.SecondBossMapPoint != null) break;
+                    if (point == map.SecondBossMapPoint || point == map.BossMapPoint && (map.SecondBossMapPoint == null || !SimFix.On("second_boss"))) break;   // A10: two bosses in the last act
                     if (policy["mp_vote"] > 0)
                     {
                         // bots talk it over: every living player votes with its own planner; majority wins, ties go to the weakest player's pick
@@ -94,7 +95,7 @@ static partial class RunSim
                 }
             }
             foreach (var r in results) r.ActsTotal = Math.Min(run.Acts.Count, MaxActs);
-            won = !Wiped() && res.BossesKilled >= res.ActsTotal;
+            won = !Wiped() && res.BossesKilled >= res.ActsTotal + (SimFix.On("second_boss") && run.Acts.Take(res.ActsTotal).Any(a => a.HasSecondBoss) ? 1 : 0);
         }
         catch (Exception e)
         {
