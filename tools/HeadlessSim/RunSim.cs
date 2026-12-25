@@ -68,6 +68,8 @@ static partial class RunSim
         AddFloorMax > 0 ? AddFloorMin + (int)((uint)StableHash(seed + "/addfloor") % (uint)(AddFloorMax - AddFloorMin + 1)) : 0;
     public static bool Trace => Policy.Trace;
     public static int MaxActs = 99;
+    /// <summary>A fight still running after this many player turns counts as a loss (SIM_MAX_TURNS: lower it to test that path).</summary>
+    static readonly int MaxTurns = int.TryParse(Environment.GetEnvironmentVariable("SIM_MAX_TURNS"), out var mt) ? mt : 60;
     /// <summary>
     /// Default on (12/22): roll each act from every act model of its index, seeded per run, like a real run with all acts unlocked
     /// (act 1 is Overgrowth or Underdocks). --default-acts: the engine's default list (always Overgrowth / Hive / Glory),
@@ -107,10 +109,6 @@ static partial class RunSim
             {
                 res.Act = act;
                 await RunManager.Instance.SetActInternal(act);
-                // SIM_RUN_RELIC="LordsParasol@2,Anchor@1": give relics at the start of an act (value tests in full runs)
-                if (Environment.GetEnvironmentVariable("SIM_RUN_RELIC") is { Length: > 0 } rr)
-                foreach (var ra in rr.Split(',').Select(x => x.Split('@')).Where(x => x.Length == 2 && int.Parse(x[1]) == act + 1))
-                    await RelicCmd.Obtain(ModelDb.AllRelics.First(r => r.GetType().Name == ra[0]).ToMutable(), player);
                 var map = run.Map;
                 MapPoint? point = map.StartingMapPoint;
                 while (point != null)
@@ -209,6 +207,15 @@ static partial class RunSim
                     log.HpAfter = player.Creature.CurrentHp;
                     res.Rooms.Add(log);
                     HookCount.Hold(player);
+                    // SIM_RUN_RELIC="LordsParasol@2,Anchor@1": give relics right after the first room of an act, where the ancients give theirs (value tests in full runs).
+                    // Before that room there is no map history entry yet: relics that offer card or potion rewards threw and ended the run at floor 0
+                    if (point == map.StartingMapPoint && Environment.GetEnvironmentVariable("SIM_RUN_RELIC") is { Length: > 0 } rr)
+                        foreach (var ra in rr.Split(',').Select(x => x.Split('@')).Where(x => x.Length == 2 && int.Parse(x[1]) == act + 1))
+                        {
+                            selector.Context = BotSelector.Ctx.Event;
+                            try { await RelicCmd.Obtain(ModelDb.AllRelics.First(r => r.GetType().Name == ra[0]).ToMutable(), player); }
+                            catch (Exception e) { res.ErrorMessages.Add($"relic {ra[0]}: {Inner(e).GetType().Name}"); }   // needs set-up by the event that gives it (ArchaicTooth, DustyTome, SeaGlass)
+                        }
                     if (run.Map != map && SimFix.On("new_map"))   // GoldenCompass replaced the act map: go on from the same place on the new one
                     {
                         map = run.Map;
@@ -784,6 +791,7 @@ static partial class RunSim
     static async Task Visit(RunState run, Player player, MapPoint point, Policy policy, BotSelector sel, RunResult res, RoomLog log, System.Random rng)
     {
         run.AddVisitedMapCoord(point.coord);
+        run.ActFloor = point.coord.row + 1;   // as EnterMapPointInternal; only the floor in Offers reads it (it was always 0)
         RoomHookDone = false;
         var blacklist = BuildBlacklist.Invoke(RunManager.Instance, new object?[] { run.CurrentMapPointHistoryEntry, point.Children });
         var roomType = (RoomType)RollRoomTypeFor.Invoke(RunManager.Instance, new[] { point.PointType, blacklist })!;
@@ -810,6 +818,7 @@ static partial class RunSim
         {
             res.Errors++;
             var ie = Inner(e);
+            SimFix.Note("room " + log.Detail, ie);
             res.ErrorMessages.Add($"{log.Type} {log.Detail}: {ie.GetType().Name}: {ie.Message} @ {ie.StackTrace?.Split('\n').FirstOrDefault(l => l.Contains("Manosaba") || l.Contains("MegaCrit"))?.Trim()}");
             if (ie.Message.Contains("combat ID database") && Trace) Console.WriteLine("    [cardid] " + ie);
         }
@@ -853,6 +862,12 @@ static partial class RunSim
         if (!enc.HaveMonstersBeenGenerated) enc.GenerateMonstersWithSlots(run);
         foreach (var (monster, slot) in enc.MonstersWithSlots)
             combat.AddCreature(combat.CreateCreature(monster, CombatSide.Enemy, slot));
+        // the combat is over when CombatEnded fires: IsInProgress goes false before the end-of-combat relics have run
+        // (subscribe before the fight starts: Whispering Earring / Fur Coat fights can be won inside AfterCombatRoomLoaded)
+        bool ended = false;
+        void OnEnded(CombatRoom _) => ended = true;
+        CombatManager.Instance.CombatEnded += OnEnded;
+        using var unhook = new Undo(() => CombatManager.Instance.CombatEnded -= OnEnded);
         CombatManager.Instance.SetUpCombat(combat);
         await Hook.AfterRoomEntered(run, room);
         CombatManager.Instance.AfterCombatRoomLoaded();
@@ -884,19 +899,14 @@ static partial class RunSim
             lock (DmgRows) DmgRows.Add($"{dmgRow},{dmgHp - hpNow}");
             dmgRow = null;
         }
-        // the combat is over when CombatEnded fires: IsInProgress goes false before the end-of-combat relics have run
-        bool ended = false;
-        void OnEnded(CombatRoom _) => ended = true;
-        CombatManager.Instance.CombatEnded += OnEnded;
-        using var unhook = new Undo(() => CombatManager.Instance.CombatEnded -= OnEnded);
-        while (turns < 60)
+        while (turns < MaxTurns)
         {
             // won before the first play phase (Whispering Earring plays cards by itself, Fur Coat enemies start at 1 HP): over as well
             await WaitUntil(() => !CombatManager.Instance.IsInProgress && (turns > 0 || !combat.Enemies.Any(e => e.IsAlive)) || Wiped()
                                   || party.Any(q => !q.Creature.IsDead) && party.Where(q => !q.Creature.IsDead).All(q => q.PlayerCombatState?.Phase == PlayerTurnPhase.Play && q.PlayerCombatState.TurnNumber > turns)
                                   || Party != null && party.Any(q => q.PlayerCombatState?.TurnNumber > turns + 30));
             // multiplayer runaway: the engine keeps cycling turns without a play phase (seen after a teammate dies) -> stalemate
-            if (Party != null && CombatManager.Instance.IsInProgress && party.Any(q => q.PlayerCombatState?.TurnNumber > turns + 30)) { turns = 60; break; }
+            if (Party != null && CombatManager.Instance.IsInProgress && party.Any(q => q.PlayerCombatState?.TurnNumber > turns + 30)) { turns = MaxTurns; break; }
             if (!CombatManager.Instance.IsInProgress || Wiped()) break;
             DmgFlush(Math.Max(0, player.Creature.CurrentHp));
             turns++;
@@ -1129,7 +1139,7 @@ static partial class RunSim
             double maxSum = en.Sum(e => (double)e.MaxHp);
             log.EnemyLeft = maxSum > 0 ? en.Where(e => e.IsAlive).Sum(e => (double)e.CurrentHp) / maxSum : 0;
         }
-        if (turns >= 60 && CombatManager.Instance.IsInProgress) { foreach (var q in party) q.Creature.SetCurrentHpInternal(0); log.Detail += " (stalemate)"; }
+        if (turns >= MaxTurns && CombatManager.Instance.IsInProgress) { foreach (var q in party) q.Creature.SetCurrentHpInternal(0); log.Detail += " (stalemate)"; return; }   // counted as a loss; the engine never ends this fight, waiting for it only added a time-out error
         if (Wiped()) return;
         if (tl != null && room.RoomType != RoomType.Boss) log.TurnLog = null;
         await WaitUntil(() => !CombatManager.Instance.IsInProgress);
@@ -1227,7 +1237,7 @@ static partial class RunSim
         {
             if (sw.ElapsedMilliseconds > timeoutMs)
                 throw new TimeoutException($"combat stuck (inProgress={CombatManager.Instance.IsInProgress})" + (Party == null ? "" : " party " + string.Join(";", Party.Select(q => $"{q.NetId}:{q.PlayerCombatState?.Phase}/{q.PlayerCombatState?.TurnNumber}/dead={q.Creature.IsDead}"))));
-            await Task.Delay(1);
+            if (SimFix.Race) await Task.Yield(); else await Task.Delay(1);
         }
     }
 
@@ -1336,6 +1346,13 @@ static partial class RunSim
             }
             if (opt.IsProceed) break;
         }
+        if (ev is MegaCrit.Sts2.Core.Models.Events.FakeMerchant fm && SimFix.Test("fake_merchant"))
+            foreach (var e in fm.Inventory.RelicEntries.Where(e => e.Model != null && e.Model.GetType().Name != "FakeSneckoEye")
+                         .OrderBy(e => Array.IndexOf(new[] { "FakeLeesWaffle", "FakeAnchor", "FakeMango", "FakeVenerableTeaSet", "FakeHappyFlower", "FakeBloodVial", "FakeOrichalcum", "FakeStrikeDummy" }, e.Model!.GetType().Name)).ToList())
+            {
+                string nm = e.Model!.GetType().Name;
+                if (e.EnoughGold && await SimCompat.TryPurchase(e, fm.Inventory)) chosen.Add(nm);
+            }
         if (chosen.Count > 0) log.Detail += " [" + string.Join(">", chosen.Select(k => k.Split('.').Last())) + "]";
     }
 
@@ -1456,6 +1473,11 @@ static partial class RunSim
             }
         }
         var bought = new List<string>();
+        if (ShopKnapsack && SimFix.Test("shop_replan"))
+        {
+            for (int k = 0, n = -1; k < 12 && n != bought.Count; k++) { n = bought.Count; await ShopPlan(player, inv, p, sel, bought); if (bought.Count > n && k > 0) bought.Insert(n, "/"); }
+            log.Detail = bought.Count > 0 ? "bought " + string.Join(",", bought) : "nothing"; return;
+        }
         if (ShopKnapsack) { await ShopPlan(player, inv, p, sel, bought); log.Detail = bought.Count > 0 ? "bought " + string.Join(",", bought) : "nothing"; return; }
         for (int i = 0; i < 6; i++)
         {

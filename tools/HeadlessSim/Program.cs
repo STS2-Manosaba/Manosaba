@@ -311,6 +311,9 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                 Console.WriteLine($"輸出：{path}");
                 return 0;
             }
+            case "probe":   // probe Char [--only A,B]: every relic / potion on its own, what it changes (SimProbe.cs)
+                foreach (var c in chars) await RunSim.Probe(c, policy, Opt("--only")?.Split(',').ToHashSet(), Opt("--kind") ?? "RPDNC");
+                return 0;
             case "potiongen":
                 // 列出打出時可能產生藥水的卡（PotionGen 的 IL 掃描結果）
                 foreach (var c in MegaCrit.Sts2.Core.Models.ModelDb.AllCards.Where(PotionGen.CardMayProcure).OrderBy(k => k.GetType().Name))

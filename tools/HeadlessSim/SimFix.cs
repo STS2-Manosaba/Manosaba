@@ -25,6 +25,16 @@ static class SimFix
     static readonly HashSet<string> Off = (Environment.GetEnvironmentVariable("SIM_OFF") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).ToHashSet();
     public static bool On(string name) => !Off.Contains(name) && !Off.Contains("all");
 
+    /// <summary>
+    /// SIM_TEST="shop_replan,fake_merchant": simulator-only what-if switches, off by default, to size a gap that neither the simulator bot nor
+    /// the in-game autopilot covers (plan the shop again after buying; buy relics from the Fake Merchant).
+    /// </summary>
+    static readonly HashSet<string> Tests = (Environment.GetEnvironmentVariable("SIM_TEST") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).ToHashSet();
+    public static bool Test(string name) => Tests.Contains(name);
+
+    /// <summary>SIM_RACE=1 (test only): poll the engine state without pause, so two threads touching it at once collide far more often.</summary>
+    public static readonly bool Race = Environment.GetEnvironmentVariable("SIM_RACE") is "1" or "2";
+
     /// <summary>The selector of the run being played (bundle choice, potion swaps in reward sets).</summary>
     public static BotSelector? Bot;
 
@@ -66,7 +76,12 @@ static class SimFix
         if (On("potion_price")) h.Patch(AccessTools.Method(typeof(MerchantPotionEntry), nameof(MerchantPotionEntry.CalcCost)), postfix: M(nameof(PostPotionCost)));
         if (On("event_fights")) h.Patch(AccessTools.Method(typeof(PunchOff), "Nab"), prefix: M(nameof(PreNab)));
         HookCount.Install(h);
+        if (Environment.GetEnvironmentVariable("SIM_RACE") == "2")
+            h.Patch(AccessTools.GetDeclaredMethods(typeof(CombatManager)).First(m => m.Name == "CheckWinCondition" && m.GetParameters().Length == 1), prefix: M(nameof(SlowEngine)));
     }
+
+    // SIM_RACE=2 (test only): the engine is slow after the player's Play phase has begun and before the turn start is finished
+    static void SlowEngine() => Thread.Sleep(4);
 
     // TestMode: always Anchor, Gremlin Horn, Mummified Hand -> game: a random Common, Uncommon and Rare relic
     static bool PreBell(CallingBell __instance, ref List<Reward> __result)
@@ -183,9 +198,13 @@ static class HookCount
                 if (!m.IsVirtual || m.IsSpecialName || m.IsAbstract || m.IsGenericMethodDefinition || m.GetBaseDefinition().DeclaringType == t || m.DeclaringType != t) continue;
                 try { h.Patch(m, prefix: pre); N.TryAdd(m, 0); } catch { }
             }
-        AppDomain.CurrentDomain.ProcessExit += (_, _) => File.WriteAllLines(Out, N
+        h.Patch(AccessTools.Method(typeof(RelicModel), "Flash", new[] { typeof(IEnumerable<MegaCrit.Sts2.Core.Entities.Creatures.Creature>) }), prefix: new HarmonyMethod(typeof(HookCount), nameof(CountFlash)));
+        AppDomain.CurrentDomain.ProcessExit += (_, _) => File.AppendAllLines(Out, Flashed.Select(kv => $"Flash\t{kv.Key}\tFlash\t{kv.Value}\t0"));
+        AppDomain.CurrentDomain.ProcessExit += (_, _) => File.AppendAllLines(Out, N
             .Select(kv => (k: kv.Key, n: kv.Value)).OrderBy(x => x.k.DeclaringType!.FullName)
             .Select(x => $"{kinds.First(k => k.IsAssignableFrom(x.k.DeclaringType!)).Name}\t{x.k.DeclaringType!.Name}\t{x.k.Name}\t{x.n}\t{(Held.TryGetValue(x.k.DeclaringType!.FullName!, out var hv) ? hv : 0)}"));
     }
+    static readonly ConcurrentDictionary<string, int> Flashed = new();
+    static void CountFlash(RelicModel __instance) => Flashed.AddOrUpdate(__instance.GetType().Name, 1, (_, v) => v + 1);
     static void Count(MethodBase __originalMethod) => N.AddOrUpdate(__originalMethod, 1, (_, v) => v + 1);
 }
