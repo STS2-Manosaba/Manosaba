@@ -140,6 +140,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
         if ((Opt("--synergy")?? Path.Combine(OutDir, "synergy.json")) is var syp && File.Exists(syp)) Policy.Synergy = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(syp));
         if (File.Exists(Path.Combine(OutDir, "pick_values.json"))) Policy.PickLearned = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(Path.Combine(OutDir, "pick_values.json")));
         if ((Opt("--late-values") ?? Path.Combine(OutDir, "late_values.json")) is var lvp && File.Exists(lvp)) Policy.LateValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(lvp));
+        if ((Opt("--pick-run-values") ?? Path.Combine(OutDir, "pick_run_values.json")) is var prv && File.Exists(prv)) Policy.PickRunValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double[]>>>(File.ReadAllText(prv));
         var charPol = Opt("--char-policy") ?? Path.Combine(OutDir, "policy_char.json");
         if (!args.Contains("--no-char-policy") && File.Exists(charPol))
             Policy.CharOverrides = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(charPol));

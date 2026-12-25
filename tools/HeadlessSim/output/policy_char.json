@@ -227,7 +227,11 @@
   "mago2_echo": 1,
   "mago2_mad": 1,
   "mago2_pick": 1,
-  "loop_wv": 1
+  "loop_wv": 1,
+  "mago8_pick": 20,
+  "mago8_pair": 1,
+  "mago8_remove": 1,
+  "mago8_upg": 0.5
  },
  "ShitoAlisa": {
   "common_late": 0.7,
@@ -275,6 +279,19 @@
   "stall_max_in": 20,
   "hiro2_dl_upg": 1,
   "hiro_loop": 1,
-  "loop_wv": 1
+  "loop_wv": 1,
+  "hiro8_heal": 1,
+  "hiro8_pot": 1,
+  "hiro8_dl_hold": 1,
+  "hiro8_loopfix": 1,
+  "hiro8_heal_many": 1,
+  "hiro8_heal_gain": 0.1,
+  "hiro8_heal_wait": 1,
+  "hiro8_heal_turns": 25,
+  "hiro8_heal_grow": 1,
+  "hiro8_heal_boss": 1,
+  "hiro8_heal_safe": 1.4,
+  "hiro_mk_heal": 1.0,
+  "hiro_life": 1.0
  }
 }

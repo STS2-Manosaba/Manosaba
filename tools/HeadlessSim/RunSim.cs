@@ -704,9 +704,10 @@ static partial class RunSim
     /// prefer the one in the player's own card pool, else the vanilla one. Before 12/22 the first match won, so snapshot / card trials
     /// of Miria BodySlam, Leia Juggling and Ema Strangle used the vanilla card, and a vanilla Clumsy curse became Miria's Clumsy.
     /// </summary>
+    static ILookup<string, CardModel>? cardsByName;
     public static CardModel? FindCard(Player? player, string name)
     {
-        var all = ModelDb.AllCards.Where(c => c.GetType().Name.Equals(name, StringComparison.OrdinalIgnoreCase)).ToList();
+        var all = (cardsByName ??= ModelDb.AllCards.ToLookup(c => c.GetType().Name, StringComparer.OrdinalIgnoreCase))[name].ToList();
         if (all.Count <= 1) return all.FirstOrDefault();
         var pool = player?.Character?.CardPool.AllCards.Select(c => c.GetType()).ToHashSet();
         return all.FirstOrDefault(c => pool != null && pool.Contains(c.GetType()))
@@ -1401,7 +1402,16 @@ static partial class RunSim
                 await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
                 continue;
             }
+            // rest_explore: data collection only - heal or smith by a coin flip; logged as "Heal ?hp/max" / "Smith ?hp/max"
+            string flip = "";
+            if (qp["rest_explore"] > 0 && opts.OfType<HealRestSiteOption>().FirstOrDefault(o => o.IsEnabled) is { } oh && opts.OfType<SmithRestSiteOption>().FirstOrDefault(o => o.IsEnabled) is { } os
+                && q.Creature.CurrentHp < q.Creature.MaxHp && sel.ExploreRng.NextDouble() < qp["rest_explore"])
+            {
+                bool own = pick is HealRestSiteOption; pick = sel.ExploreRng.Next(2) == 0 ? oh : os;
+                flip = $" ?{q.Creature.CurrentHp}/{q.Creature.MaxHp}{(PreBoss ? " boss" : "")} rule {(own ? "heal" : "other")}";
+            }
             await Rest(run, q, room, qp, sel, log, pick);
+            log.Detail += flip;
             // rest_tent: MiniatureTent leaves the other options open (the in-game autopilot already takes them one by one); the simulator stopped after one
             if (qp["rest_tent"] > 0 && pick != null)
             {

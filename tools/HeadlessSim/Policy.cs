@@ -176,6 +176,10 @@ sealed class Policy
         ["enchant_keep"] = (0, 0, 1),           // removal / hand-over order counts the enchantment (RelicRules.EnchantWorth)
         ["enchant_play"] = (0, 0, 1),           // turn plan counts Replay, draw, energy, Block, Weak and HP loss of the enchantment
         ["enchant_fit"] = (1.0, 0, 1),          // enchant target chosen by enchantment type (SelectIntent.EnchantFit)
+        ["pick_run_values"] = (0.0, 0, 1),      // rewards / shop: measured run-score value of taking the card (pick_run_values.json) in place of the text / nudge value; weight
+        ["pick_run_scale"] = (5.0, 1, 20),      // points of run score per 1.0 pick value (relic_pv uses 5 too)
+        ["pick_run_dyn"] = (1.0, 0, 3),         // weight of the deck-dependent part of the old value (old value now - its usual value in this act)
+        ["pick_run_skip"] = (0.0, -10, 10),     // extra points a card must be worth before it is taken
         ["late_pick_w"] = (0.0, 0, 3),          // late-game pick bonus weight (late_values.json)
         ["w_syn_pick"] = (0.0, 0, 3),           // learned pair synergy (synergy.json from leave-one-out decks); only affects which card, not whether to take one
         ["x_per_energy"] = (1.0, 0, 1),         // X-cost cards: effect scales with energy left when played; never play at 0 energy
@@ -682,6 +686,7 @@ sealed class Policy
         ["tainted_rule"] = (1.0, 0, 1),         // Infested Prism: Tainted skills raise this turn's incoming attack damage per hit
         ["artifact_rule"] = (1.0, 0, 1),        // debuffs on an Artifact target are negated (only strip one stack)
         ["w_hive"] = (0.3, 0, 2),               // Entomancer (PersonalHive): cost per attack hit (each hit shuffles Dazed into the draw pile)
+        ["rest_explore"] = (0.0, 0, 1),         // exploration: probability of a random heal / smith choice (data collection only)
         ["pick_explore"] = (0.0, 0, 1),         // exploration: probability of a uniformly random card-reward choice (data collection only)
         ["w_pick_learn"] = (0.0, 0, 3),         // weight of learned pick values (pick_values.json)
         ["bound_rule"] = (1.0, 0, 1),           // Bound affliction (Queen's Chains of Binding): only one Bound card per turn
@@ -7846,7 +7851,40 @@ sealed class Policy
     public double PickValue(CardModel c, Player? player, bool synergy = true)
     {
         double q = PickValueCore(c, player, synergy);
-        return this["xc_use"] > 0 && player != null ? XcRules.PickAdjust(c, player, q) : q;
+        if (this["xc_use"] > 0 && player != null) q = XcRules.PickAdjust(c, player, q);
+        return this["pick_run_values"] > 0 && player != null ? PickRun(c, player, q) : q;
+    }
+
+    /// <summary>
+    /// Measured value of taking a card (pick_run_values.json, study/_8pick): character -> card -> points of run score over skipping the reward
+    /// [act 1, 2, 3, usual old pick value in act 1, 2, 3]; "#..." rows hold the character's parameters:
+    /// #line [a1, b1, a2, b2, a3, b3] points of a card without a row = a + b x (old value - threshold); #dup [1, 2, 3+ copies owned];
+    /// #size [points per card, usual size] x 3 acts; #dyn [points per 1.0 of the deck-dependent part] x 3 acts.
+    /// </summary>
+    public static Dictionary<string, Dictionary<string, double[]>>? PickRunValues;
+
+    /// <summary>
+    /// pick_run_values: old value blended with threshold + points / pick_run_scale, so every caller's comparison with PickThreshold becomes
+    /// "worth more than skipping". The old value enters only through (old value now - its usual value in this act): the fixed nudges are in both
+    /// and cancel; needs of the deck (block, damage, AoE, sets, combos, relics, upgraded offers) stay.
+    /// </summary>
+    double PickRun(CardModel c, Player player, double q)
+    {
+        if (PickRunValues == null || CardValues.Multiplayer || c.Type is CardType.Status or CardType.Curse
+            || CardValues.Character is not { } ch || !PickRunValues.TryGetValue(ch, out var tbl)) return q;
+        int act = Math.Clamp(player.RunState?.CurrentActIndex ?? 0, 0, 2);
+        double th = PickThreshold(player), pts;
+        if (tbl.TryGetValue(c.GetType().Name, out var row))
+        {
+            pts = row[act] + this["pick_run_dyn"] * (tbl.TryGetValue("#dyn", out var dyn) ? dyn[act] : 0) * Math.Clamp(q - row[3 + act], -1, 1);
+            int own = Math.Min(3, player.Deck.Cards.Count(k => k.GetType() == c.GetType()));
+            if (own > 0 && tbl.TryGetValue("#dup", out var dup)) pts += dup[own - 1];
+        }
+        else if (tbl.TryGetValue("#line", out var ln)) pts = ln[2 * act] + ln[2 * act + 1] * (q - th);
+        else return q;
+        if (tbl.TryGetValue("#size", out var sz)) pts += sz[2 * act] * (player.Deck.Cards.Count - sz[2 * act + 1]);
+        double w = this["pick_run_values"];
+        return (1 - w) * q + w * (th + (pts - this["pick_run_skip"]) / this["pick_run_scale"]);
     }
 
     double PickValueCore(CardModel c, Player? player, bool synergy)
@@ -8799,7 +8837,8 @@ sealed class BotSelector : ICardSelector
         // Manosaba cards (Boulders, Hotpot, ...) are discounted -> the character's own cards win ties, or the reward is skipped
         bool late = Policy["common_late"] > 0 && Player != null
             && Player.Deck.Cards.Count(k => k.Rarity is not (CardRarity.Basic or CardRarity.Curse or CardRarity.Status)) >= Policy["common_late_n"];
-        double Mul(CardModel c) => late && c.GetType().Namespace == "Manosaba.Characters.Common.Cards" ? Policy["common_late"] : 1.0;
+        double Mul(CardModel c) => late && c.GetType().Namespace == "Manosaba.Characters.Common.Cards"
+            ? Policy["common_late"] + (1 - Policy["common_late"]) * Policy["pick_run_values"] : 1.0;   // the measured value already knows shared cards
         var best = options.Select(o => o.Card).Where(c => !CardValues.IsExcluded(c)).OrderByDescending(c => Policy.PickValue(c, Player) * Mul(c)).FirstOrDefault();
         // pael_wing: PaelsWing turns every second sacrificed card reward into a relic; give up rewards whose best card is worth less than that over the threshold
         if (Policy["pael_wing"] > 0 && alternatives.FirstOrDefault(a => a.OptionId == "SACRIFICE") is { } sac
