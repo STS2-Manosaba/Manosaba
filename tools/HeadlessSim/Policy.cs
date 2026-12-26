@@ -126,6 +126,16 @@ sealed class Policy
         ["leia_idle"] = (0, 0, 1),              // Leia: no enemy alive (boss between forms) -> keep Exhaust attacks / blocks and PanicButton for the next form
         ["leia_counter"] = (0, 0, 2),           // Leia Rapier: blocking the attack of an enemy whose HP is within the counter damage kills it
         ["leia_panic"] = (0, 0, 2),             // Leia: PanicButton pays for the block cards it locks next turn
+        ["leia9_center"] = (0, 0, 3),           // Leia TheCenterOfTheWorldIs (alone: Majoka 100 at the enemy turn's end): the damage multiplier on the HP still to be dealt + GazeGuiding next turn, instead of a flat power value
+        ["leia9_perm"] = (0, 0, 20),            //   ...value of the GazeGuiding that Majoka 100 adds to the deck for the rest of the run (only while the deck has none)
+        ["leia9_majoka"] = (0, 0, 3),           // Leia: other Majoka gains (Trauma, EgoSearch) by the same multiplier curve instead of w_majoka per stack
+        ["leia9_burst"] = (0, 0, 2),            // Leia StarburstStream: 16 hits of 3 + one for every card left in the hand, played last; TreeBranch / CeremonialSword before it switch it on
+        ["leia9_keep"] = (0, 0, 1),             // Leia: GazeGuiding (and TheCenterOfTheWorldIs before Majoka 100) is never given to an Exhaust / FastForge / discard choice
+        ["leia9_rapier"] = (0, 0, 2),           // Leia Rapier level 5: the counter is a powered hit (Strength per hit, Majoka, Weak, Vulnerable), not 100% of the blocked damage
+        ["leia9_pick"] = (0, 0, 2),             // Leia rewards / shop: measured run value of cards the bot misjudged (Leia9Picks), in place of the old value
+        ["leia9_center_upg"] = (0, 0, 2),       // Leia: upgrade value of TheCenterOfTheWorldIs (3 -> 2 energy); the best measured upgrades are at 0.5-0.6
+        ["leia9_hold"] = (0, 0, 2),             // Leia GazeGuiding with Retain: kept when the next turn's hit it could stop is bigger
+        ["leia9_true"] = (0, 0, 3),             // Leia: from this Majoka damage multiplier on, attacks are read through the game's modifiers (Majoka, Weak, second sword); 0 = off
         ["sword_cycle"] = (1.0, 0, 1),          // Leia SmoothMove/StrongSake sword-cycle value (7f6de153, not gated by sword_rule)
         ["w_hiding"] = (0.05, 0, 2),            // Coco Hiding per stack
         ["w_livestream"] = (0.05, 0, 2),        // Coco Live Stream Mode per stack
@@ -3898,6 +3908,7 @@ sealed class Policy
             if (k.Type is CardType.Status or CardType.Curse) return -1;
             if (SpearPartIndex(k) >= 0) return 1.2;   // completes another spear
             if (k.GetType().Name == "SimpleSpear") return 20;
+            if (Leia9Keep(k, player)) return 30;
             double q = CardValues.Quality(k);
             if (k.Rarity == CardRarity.Basic) q = Math.Min(q, 0.3);
             return Math.Max(0, q) * turnsLeft;
@@ -3920,6 +3931,61 @@ sealed class Policy
         (LastPlanValue, LastFirst, drawW, debuffPayoff) = saved;
         return best ?? cards.OrderBy(Later).Take(n).ToList();
     }
+
+    /// <summary>leia9_keep: GazeGuiding stops 50-100% of an enemy's attack each time it is drawn; TheCenterOfTheWorldIs makes the first one.</summary>
+    internal bool Leia9Keep(CardModel c, Player player) => this["leia9_keep"] > 0 && IsLeia(player)
+        && (c.GetType().Name == "GazeGuiding" || c.GetType().Name == "TheCenterOfTheWorldIs" && MajokaOf(player) < 100);
+
+    internal bool Leia9WantsCenter(Player player, ICombatState combat) => IsLeia(player) && MajokaOf(player) < 100 && player.PlayerCombatState is { } pcs
+        && RemainingTurns(player, pcs, combat.Enemies.Where(e => e.IsAlive).ToList()) > 2;
+
+    static bool HasSecondSword(Creature c) => HasPw(c, "SecondSwordPower") || HasPw(c, "TreeBranchSecondSwordPower");
+
+    /// <summary>Points of Majoka going from a to b: the share of the enemy HP left after this turn that no longer has to be dealt.</summary>
+    double Leia9Majoka(double a, double b, PlayerCombatState pcs, List<Creature> enemies, Player player)
+    {
+        double foes = enemies.Sum(e => (double)(e.CurrentHp + e.Block)) + (BossForms > 0 ? BossForms * EncounterRules.FormsHp(player.Creature.CombatState) : 0);
+        foes = Math.Max(0, foes - PerTurnDamage(pcs) * MajokaMul(a));
+        return this["w_damage"] * foes * (1 - MajokaMul(a) / MajokaMul(b)) / 10.0;
+    }
+
+    /// <summary>leia9_*: value of the cards the generic reading gets wrong.</summary>
+    void Leia9Adjust(CardModel c, Player player, PlayerCombatState pcs, List<Creature> enemies, int majoka, int energy, ref double dmg, ref double other, ref int prio)
+    {
+        string n = c.GetType().Name;
+        double chase = HasMahou(player) ? 0 : this["leia9_perm"];
+        if (this["leia9_center"] > 0 && n == "TheCenterOfTheWorldIs")
+        {
+            if (majoka >= 100 || HasPw(player.Creature, "TheCenterOfTheWorldIsPendingPower")) { other = -3; return; }
+            bool lasts = RemainingTurns(player, pcs, enemies) > 1.3;
+            double hit = enemies.Count == 0 ? 0 : enemies.Max(e => (double)NextThreat(e, player));
+            other = this["leia9_center"] * (Leia9Majoka(majoka, 100, pcs, enemies, player) + (lasts ? this["w_hp_taken"] * 0.8 * hit : 0)) + (lasts ? chase : 0.3 * chase);
+        }
+        if (this["leia9_hold"] > 0 && n == "GazeGuiding" && c.Keywords.Contains(CardKeyword.Retain) && enemies.Count > 0)
+        {
+            double pct = 0.5 + 0.5 * Math.Min(1, majoka / 100.0);
+            double nowHit = enemies.Max(e => (double)ThreatOf(e, player)), next = enemies.Max(e => (double)NextThreat(e, player));
+            if (RemainingTurns(player, pcs, enemies) > 1.3) other -= this["leia9_hold"] * this["w_hp_taken"] * 0.7 * pct * Math.Max(0, next - nowHit);
+        }
+        double mk = MajokaGain(c);
+        if (this["leia9_majoka"] > 0 && mk > 0 && n != "TheCenterOfTheWorldIs")
+            other += this["leia9_majoka"] * Leia9Majoka(majoka, majoka + mk, pcs, enemies, player) + chase * Math.Min(mk, Math.Max(0, 100 - majoka)) / 100.0 - this["w_majoka"] * mk;
+        if (this["leia9_burst"] > 0)
+        {
+            if (n == "StarburstStream") { dmg = Leia9Burst(c, player); prio = 6; }
+            else if (n is "TreeBranch" or "CeremonialSword" && !HasSecondSword(player.Creature))
+            {
+                int left = energy - Math.Max(0, c.EnergyCost.GetResolved());
+                var piles = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).ToList();
+                if (pcs.Hand.Cards.FirstOrDefault(k => k.GetType().Name == "StarburstStream" && k.EnergyCost.GetResolved() <= left) is { } sb)
+                    other += this["leia9_burst"] * this["w_damage"] * 0.8 * (Leia9Burst(sb, player) + Leia9BurstPerCard(sb, player) * Math.Max(0, pcs.Hand.Cards.Count - 3)) / 10.0;
+                else if (n == "TreeBranch" && c.Keywords.Contains(CardKeyword.Exhaust) && piles.Any(k => k.GetType().Name == "StarburstStream")
+                    && !piles.Any(k => k.GetType().Name == "CeremonialSword")) other -= 2;
+            }
+        }
+    }
+    double Leia9Burst(CardModel c, Player player) => 16 * LeiaHit(c, player, 3) * (c.IsUpgraded ? 1.3 : 1);
+    double Leia9BurstPerCard(CardModel c, Player player) => 1.6 * (LeiaHit(c, player, 13) - LeiaHit(c, player, 3)) * (c.IsUpgraded ? 1.3 : 1);
 
     /// <summary>BisqueDollHolic form: a free ForgeSpear (50 damage once its 3 parts are drawn) while the fight is long enough to draw them.</summary>
     public string LeiaForm(Player player, ICombatState combat)
@@ -4773,10 +4839,11 @@ sealed class Policy
                 dmg = Var(c, "Damage") + strength
                     + (Var(c, "ExtraDamage") + strength) * powersPlayed;
             }
+            bool l9true = leia && this["leia9_true"] > 0 && MajokaMul(majoka) >= this["leia9_true"];
             bool leiaSword = leiaC && c.Type == CardType.Attack && SwordCards.Contains(c.GetType().Name);
             double sword2 = 0;
             if (leiaC && c.Type == CardType.Attack && c.GetType().Name != "StarburstStream"
-                && (lP["leia_hits"] > 0 || this["leia_true_dmg"] > 0 || this["leia_second_sword"] > 0))
+                && (lP["leia_hits"] > 0 || this["leia_true_dmg"] > 0 || this["leia_second_sword"] > 0 || l9true))
             {
                 string an = c.GetType().Name;
                 if (lP["leia_hits"] > 0) hits = LeiaHits(c, player, hits);
@@ -4788,7 +4855,7 @@ sealed class Policy
                 if (an == "EnergySword") { hits = 1; groups = new() { (BaseVar(c, "Damage"), 1), (BaseVar(c, "ExtraDamage"), EnergySwordPowerHits(c)) }; }
                 if (dmg > 0 || an == "StardustMirage")
                 {
-                    bool real = this["leia_true_dmg"] > 0;
+                    bool real = this["leia_true_dmg"] > 0 || l9true;
                     double st = !real && an == "EnergySword" ? OwnerStrength(c) : 0;
                     double total = 0;
                     foreach (var (b, cnt) in groups)
@@ -4799,6 +4866,7 @@ sealed class Policy
                     }
                     dmg = total;
                 }
+                if (l9true && leiaSword && this["leia_second_sword"] <= 0 && HasSecondSword(player.Creature)) dmg += sword2;
                 if (leiaSword && this["leia_second_sword"] > 0 && (HasPw(player.Creature, "SecondSwordPower") || HasPw(player.Creature, "TreeBranchSecondSwordPower")))
                     dmg += this["leia_second_sword"] * sword2;
             }
@@ -5739,6 +5807,7 @@ sealed class Policy
                 }
             }
             if (sandOnMe) other -= this["sand_keep"] * EncounterRules.EscapesLost(c, pcs, enemies);
+            if (leia) Leia9Adjust(c, player, pcs, enemies, majoka, energy, ref dmg, ref other, ref prio);
             double trigAoe = 0;
             if (burnAll && AlisaRules.PutsBurn(c) && !AlisaRules.Adjust(aP, alCtx, c, player, enemies, turn, modeled, artiShare,
                 remTurns ??= RemainingTurns(player, pcs, enemies), ref dmg, ref other, ref prio, ref tgt)) continue;
@@ -6087,6 +6156,25 @@ sealed class Policy
         double rapier = 0;
         if (this["rapier_rule"] > 0 && player.Relics.FirstOrDefault(r => r.GetType().Name == "Rapier") is { } rap)
             rapier = 0.6 + 0.1 * Math.Max(0, RelicRules.Level(rap) - 1);
+        // leia9_rapier: at level 5 the counter goes through the game's damage modifiers (ValueProp.Move)
+        double l9Counter = leia && enemies.Count > 0 && player.Relics.FirstOrDefault(r => r.GetType().Name == "Rapier") is { } rap5 && RelicRules.Level(rap5) >= 5 ? this["leia9_rapier"] : 0;
+        double l9Slope = 1, l9Flat = 0, l9Hits = 0;
+        if (l9Counter > 0)
+        {
+            var foe = enemies.OrderByDescending(e => ThreatOf(e, player)).First();
+            double F(double x)
+            {
+                try
+                {
+                    return (double)MegaCrit.Sts2.Core.Hooks.Hook.ModifyDamage(player.RunState, player.Creature.CombatState, foe, player.Creature, (decimal)x,
+                        MegaCrit.Sts2.Core.ValueProps.ValueProp.Move, null, null, MegaCrit.Sts2.Core.Hooks.ModifyDamageHookType.All, CardPreviewMode.None, out _);
+                }
+                catch { return x; }
+            }
+            double f1 = F(10), f2 = F(30);
+            l9Slope = (f2 - f1) / 20; l9Flat = f1 - 10 * l9Slope;
+            l9Hits = enemies.Sum(e => (double)EncounterRules.AttackHits(e));
+        }
         // 反射（米莉亞 異議 PoweredReflectPower）：被格擋的攻擊傷害 100% 反彈攻擊者
         if (this["reflect_rule"] > 0 && player.Creature.Powers.Any(pw => pw.GetType().Name == "PoweredReflectPower")) rapier += 1.0;
         int fireball = this["fireball_rule"] > 0 ? player.Creature.Powers.FirstOrDefault(pw => pw.GetType().Name == "FireballSwarmPower")?.Amount ?? 0 : 0;
@@ -6166,6 +6254,9 @@ sealed class Policy
         bool deckMagician = doomOn && player.Deck.Cards.Any(k => k.GetType().Name == "TheMagician");
         bool leiaForge = leia && this["leia_forge"] > 0;
         bool leiaGate = lP["leia_gate"] > 0 && (leia || lP != this), leiaUfo = lP["leia_ufo"] > 0 && (leia || lP != this);
+        bool leiaBurst = leia && this["leia9_burst"] > 0 && cands.Any(k => k.Card.GetType().Name == "StarburstStream");
+        double burstPer = leiaBurst ? Leia9BurstPerCard(cands.First(k => k.Card.GetType().Name == "StarburstStream").Card, player) : 0;
+        double burstLoss = leiaBurst ? 0.5 * Math.Clamp((RemainingTurns(player, pcs, enemies) - 2) / 4.0, 0, 1) : 0;
         double stanceStacks = leia && this["leia_stance"] > 0 ? PowerAmt(player.Creature, "DefensiveStancePower") : -1;
         double mastery = leia && this["leia_mastery"] > 0 ? this["leia_mastery"] * PowerAmt(player.Creature, "RapierMasteryPower") : 0;
         // Miria: self debuffs, Plating / Unlucky at turn end, LuckTransfer, UnjustSentence, BombDefusalMaster (see the miria_* parameters)
@@ -6570,6 +6661,13 @@ sealed class Policy
             // GateOfBabylon also replays the spears played before it this turn
             if (leiaGate && set.FirstOrDefault(k => k.Card.GetType().Name == "GateOfBabylon") is { } gate)
                 single += set.Where(k => k.Card.GetType().Name == "SimpleSpear").Sum(k => k.Single + (gate.Card.IsUpgraded && !k.Card.IsUpgraded ? 25 : 0));
+            // StarburstStream exhausts what is left in the hand: +1 damage a hit for each card, but the good ones are gone for this fight
+            if (leiaBurst && set.FirstOrDefault(k => k.Card.GetType().Name == "StarburstStream") is { } sbc)
+            {
+                var rest = pcs.Hand.Cards.Where(k => set.All(q => !ReferenceEquals(q.Card, k))).ToList();
+                single += burstPer * rest.Count;
+                v -= burstLoss * rest.Sum(k => k.Type is CardType.Status or CardType.Curse ? -0.3 : Math.Max(0, CardValues.Quality(k)));
+            }
             if (leiaUfo && set.FirstOrDefault(k => k.Card.GetType().Name == "LookUfo") is { } ufo)
             {
                 bool on = HasPw(ufo.Target ?? enemies[0], "IncomeDamageMultiplyPower");
@@ -7120,7 +7218,12 @@ sealed class Policy
                 double hpAfter = player.Creature.CurrentHp - taken;
                 if (hpAfter > 0 && nt2 - nextBlock >= hpAfter) v -= this["next_lethal"];
             }
-            if (rapier > 0) v += this["w_damage"] * rapier * (1 + mastery) * Math.Min(incoming, player.Creature.Block + block) / 10.0;
+            if (l9Counter > 0)
+            {
+                double blk = Math.Min(incoming, player.Creature.Block + block);
+                if (blk > 0) v += this["w_damage"] * (1 + mastery) * (l9Slope * blk + l9Flat * l9Hits * blk / Math.Max(1, incoming)) / 10.0;
+            }
+            else if (rapier > 0) v += this["w_damage"] * rapier * (1 + mastery) * Math.Min(incoming, player.Creature.Block + block) / 10.0;
             // the counter lands on the attacker during its attack: a last enemy within its damage dies there
             if (rapier > 0 && leia && this["leia_counter"] > 0 && taken < lethalHp && enemies.Count - kills == 1)
                 for (int i = 0; i < enemies.Count; i++)
@@ -7643,6 +7746,8 @@ sealed class Policy
 
     double UpgradeValueCore(CardModel c, Player? player, bool inCombat)
     {
+        if (this["leia9_center_upg"] > 0 && !inCombat && c.IsUpgradable && c.GetType().Name == "TheCenterOfTheWorldIs" && player != null && IsLeia(player))
+            return this["leia9_center_upg"];
         double w = this["upg2_values"];
         if (w > 0 && !inCombat && c.IsUpgradable && player != null && CardValues.HasMeasuredUpgrades(player.Character?.GetType().Name))
         {
@@ -7852,8 +7957,36 @@ sealed class Policy
     {
         double q = PickValueCore(c, player, synergy);
         if (this["xc_use"] > 0 && player != null) q = XcRules.PickAdjust(c, player, q);
-        return this["pick_run_values"] > 0 && player != null ? PickRun(c, player, q) : q;
+        if (this["pick_run_values"] > 0 && player != null) q = PickRun(c, player, q);
+        return this["leia9_pick"] > 0 && player != null && IsLeia(player) ? Leia9Pick(c, player, q) : q;
     }
+
+    /// <summary>
+    /// leia9_pick: pick value over the threshold (CeremonialSword and FastForge are at about 0.45), from 2040 runs with 30% random reward choices.
+    /// and the same cards added to 255 boss-fight decks. (first copy, further copies): a second TheCenterOfTheWorldIs does nothing.
+    /// </summary>
+    static readonly Dictionary<string, (double first, double dup)> Leia9Picks = new()
+    {
+        ["TheCenterOfTheWorldIs"] = (2.5, -0.5), ["StarburstStream"] = (-0.2, -0.5), ["StarSplash"] = (0.2, 0), ["SmoothMove"] = (0.42, -0.1), ["DefensiveStance"] = (0.6, 0.4),
+    };
+    /// <summary>Relics with which Rapier gives the second sword at the start of every fight.</summary>
+    static bool SwordRelic(Player p) => p.Relics.Any(r => r.GetType().Name is "SwordOfJade" or "SwordOfStone" or "RitualSword" or "RitualSwordBloodied");
+    double Leia9Pick(CardModel c, Player player, double q)
+    {
+        string n = c.GetType().Name;
+        var deck = player.Deck.Cards.Where(k => k != c).ToList();
+        bool Has(string x) => deck.Any(k => k.GetType().Name == x);
+        if (Leia9Picks.TryGetValue(n, out var m))
+        {
+            double v = Has(n) ? m.dup : m.first;
+            if (n == "StarburstStream" && !Has(n)) v += Has("CeremonialSword") || SwordRelic(player) ? 0.5 : 0;
+            if (n == "DefensiveStance" && this["leia_stance"] <= 0) v = q - PickThreshold(player);   // the planner does not see it without leia_stance
+            v *= 1 + this["pick_run_values"];   // the measured values of the other cards spread about twice as wide as the old ones
+            return (1 - Math.Min(1, this["leia9_pick"])) * q + this["leia9_pick"] * v + Math.Min(1, this["leia9_pick"]) * PickThreshold(player);
+        }
+        return q;
+    }
+
 
     /// <summary>
     /// Measured value of taking a card (pick_run_values.json, study/_8pick): character -> card -> points of run score over skipping the reward
@@ -8545,6 +8678,7 @@ sealed class BotSelector : ICardSelector
             bool worldKeep = Policy["mago8_world"] > 0 && Player != null && Player.Character?.GetType().Name == "HoshoMago";
             double Worst(CardModel c) => worldKeep && c.GetType().Name == "TheWorld" ? 95 : sandOn && c.GetType().Name == "FranticEscape" ? 100
                 : Player != null && EmaRules.Keep(Policy, c, Player) ? 90
+                : Player != null && Policy.Leia9Keep(c, Player) ? 90
                 : c.Type is CardType.Status or CardType.Curse ? -10
                 : RelicRules.RemoveScore(c, Player) is var r && r < 50 ? r : CardValues.Quality(c);
             // common_discard / common_gamble: cards the turn plan does not play leave the hand at the end of the turn anyway -> give those up first
@@ -8633,6 +8767,10 @@ sealed class BotSelector : ICardSelector
         if (Context == Ctx.Combat && Player != null && EmaRules.On(Policy, Player) && Policy["ema_magic"] > 0
             && list.FirstOrDefault(c => c.GetType().Name == "DeclineExhaustMagic") is { } decline)
             return Task.FromResult(new[] { decline }.AsEnumerable());
+        // PowerPotion & co: a free TheCenterOfTheWorldIs is Majoka 100 at once and GazeGuiding for the rest of the run
+        if (Context == Ctx.Combat && chooseScreen && Policy["leia9_center"] > 0 && n == 1 && list.Count > 1 && Player?.Creature.CombatState is { } csC
+            && list.FirstOrDefault(c => c.GetType().Name == "TheCenterOfTheWorldIs") is { } centre && Policy.Leia9WantsCenter(Player, csC))
+            return Task.FromResult(new[] { centre }.AsEnumerable());
         if (Context == Ctx.Combat && !chooseScreen && Player != null && EmaRules.On(Policy, Player) && Policy["ema_evidence"] > 0 && n == 1 && list.Count > 1
             && SelectIntent.Method == "FromSimpleGrid" && list.All(EmaRules.IsEncyclopedia) && Player.Creature.CombatState is { } csE)
         {

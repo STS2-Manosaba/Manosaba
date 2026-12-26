@@ -103,7 +103,14 @@
   "loop_first": 1,
   "loop_keep": 1,
   "enchant_keep": 1,
-  "enchant_play": 1
+  "enchant_play": 1,
+  "leia9_center": 1,
+  "leia9_perm": 4,
+  "leia9_keep": 1,
+  "leia9_burst": 1,
+  "leia_stance": 1,
+  "leia9_pick": 1,
+  "leia9_center_upg": 0.8
  },
  "TonoHanna": {
   "hand_hazard": 1.0,
