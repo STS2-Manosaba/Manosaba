@@ -266,7 +266,7 @@ static class EmaRules
     static readonly string[] Switches =
     {
         "ema_magic", "ema_magic_chase", "ema_end_turn", "ema_trial", "ema_powered", "ema_strangle", "ema_verdict", "ema_guiltq",
-        "ema_evidence", "ema_burn", "ema_good", "ema_doom", "ema_present",
+        "ema_evidence", "ema_burn", "ema_good", "ema_doom", "ema_present", "ema9_chase", "ema9_dig", "ema9_block", "ema9_friends", "ema9_fever",
     };
 
     public static bool On(Policy p, Player player) =>
@@ -379,11 +379,20 @@ static class EmaRules
         return need <= 0 ? held ? 0 : cycle / 2 : Math.Ceiling(need / all) * cycle * 0.8 + cycle * 0.4;
     }
 
+    /// <summary>
+    /// ema9_foe: the Magic plan (ema_magic) only at Aeonglass. Paired replays (cast at the first chance / never, 212 chances, chance to beat both
+    /// last bosses): Aeonglass +0.18 (one body, 535 HP, no revive: Die+ and Doom end it in 2-3 turns, before its Strength and Withers grow), Queen
+    /// -0.12 (Bound: one of three drawn cards can be played), Test Subject -0.30 / -0.14 in its first two forms (Doom is lost and Die+ are wasted while
+    /// it stands up), 0 in its last; act 2 bosses 0. With 13 YouDidWell stacks the Magic at Majoka 100 is never cast anywhere else.
+    /// </summary>
+    static bool MagicFoe(Policy p, Player player) => p["ema9_foe"] <= 0
+        || (player.Creature.CombatState?.Enemies.Any(e => e.IsAlive && e.Monster?.GetType().Name == "Aeonglass") ?? false);
+
     // ---------- order ----------
     /// <summary>Cards that end the turn when played now: play them after everything else in the plan.</summary>
     public static bool EndsTurn(Policy p, CardModel c, Player player)
     {
-        if (p["ema_end_turn"] <= 0 && p["ema_magic"] <= 0) return false;
+        if (p["ema_end_turn"] <= 0 && (p["ema_magic"] <= 0 || !MagicFoe(p, player))) return false;
         string n = c.GetType().Name;
         return n == "PsychicPhotograph" || n == "MagicToKillTheWitch" && Policy.MajokaOf(player) >= 100;
     }
@@ -442,6 +451,16 @@ static class EmaRules
 
         if (p["ema_strangle"] > 0 && n == "Strangle") prio = -1;
 
+        // These two print a powered BlockVar but gain Unpowered block (no Dexterity, no Frail) until LawDevil;
+        // SuspiciousIWasntInvited adds AllyBlock x Suspicion (its own stack included) once the interrogation progress is there.
+        if (p["ema9_block"] > 0 && n is "SuspiciousIWasntInvited" or "NanokaIsARobot")
+        {
+            if (Amt(me, "LawDevilPower") <= 0) block = Base(c, "Block");
+            if (n == "SuspiciousIWasntInvited" && Ready(c)) block += Base(c, "AllyBlock") * (Amt(me, "SusPower") + Base(c, "SusPower"));
+        }
+        // BestFriendsGroupPower: every Skill played gains its amount as block (after the card, so the first copy counts itself)
+        if (p["ema9_friends"] > 0 && c.Type == CardType.Skill) block += Amt(me, "BestFriendsGroupPower");
+
         if (p["ema_verdict"] > 0 && n == "CulpritVerdict")
         {
             // tied highest Guilt (0 included) gives every tied creature the buff: enemies then hit 4 harder per hit
@@ -458,7 +477,34 @@ static class EmaRules
             && Amt(me, "SpecialMagicPower") <= 0 && Piles(player).Any(k => k.GetType().Name == "MagicToKillTheWitch"))
             other += p["ema_magic_chase"] * Math.Min(mg, 100 - mk) / 100.0 * Math.Clamp((Turns(player, enemies) - 1) / 3.0, 0, 1);
 
-        if (p["ema_magic"] > 0 && n == "MagicToKillTheWitch")
+        // ema9_chase: a Majoka card is worth its share of the Majoka still missing (the last step is worth the whole Magic). It goes first: a Magic
+        // in hand can then still be paid this turn.
+        if (p["ema9_chase"] > 0 && MajokaGain(c, player) is var mg2 && mg2 > 0 && Policy.MajokaOf(player) is var mk2 && mk2 < 100
+            && MagicPending(player) && MagicFoe(p, player))
+        {
+            double late = Math.Clamp((Turns(player, enemies) - 1) / 3.0, 0, 1);
+            if (late > 0) { other += p["ema9_chase"] * Math.Min(1, mg2 / (100.0 - mk2)) * late; prio = -2; }
+        }
+        // ema9_fever: Fever puts Weak on Ema for this turn (its var was read as Weak on an enemy): no credit for it, and it goes after the powered
+        // attacks of the turn - unless it completes Majoka 100 with the Magic in hand, which then still has to be paid
+        if (p["ema9_fever"] > 0 && n == "Fever")
+        {
+            other -= p["ema9_fever"] * p["w_weak"] * Policy.Var(c, "WeakPower");
+            bool completes = MagicFoe(p, player) && p["ema9_chase"] > 0 && Policy.MajokaOf(player) + MajokaGain(c, player) >= 100
+                && player.PlayerCombatState!.Hand.Cards.Any(k => k.GetType().Name == "MagicToKillTheWitch");
+            prio = completes ? -2 : 6;
+        }
+        // ema9_dig: Majoka 100 (or enough in hand) and the Magic in the draw pile: drawing looks for it (composition only, no order)
+        if (p["ema9_dig"] > 0 && MagicFoe(p, player) && Policy.Var(c, "Cards") is var dr && dr > 0 && Amt(me, "SpecialMagicPower") <= 0
+            && player.PlayerCombatState is { } pd && pd.DrawPile.Cards.Any(k => k.GetType().Name == "MagicToKillTheWitch")
+            && Policy.MajokaOf(player) + pd.Hand.Cards.Sum(k => MajokaGain(k, player)) >= 100)
+            other += p["ema9_dig"] * Math.Min(1, dr / pd.DrawPile.Cards.Count) * Math.Clamp((Turns(player, enemies) - 1) / 3.0, 0, 1);
+
+        if (p["ema_magic"] > 0 && !MagicFoe(p, player))
+        {
+            if (n == "MagicToKillTheWitch" && Praise(player) >= 13 && Policy.MajokaOf(player) >= 100) return false;
+        }
+        else if (p["ema_magic"] > 0 && n == "MagicToKillTheWitch")
         {
             double weakNow = 0.25 * enemies.Where(e => Amt(e, "WeakPower") <= 0).Sum(e => Policy.ThreatOf(e, player));
             if (Policy.MajokaOf(player) >= 100 && Amt(me, "SpecialMagicPower") <= 0)
@@ -538,6 +584,7 @@ static class EmaRules
         double v = p["w_hp_taken"] * (Math.Min(ln, cur) - Math.Min(lm, cur)) + 0.3 * (tn - tm);
         if (deadM && !deadN) v = -1;
         else if (!deadM && deadN) v += 15;
+        if (p["ema9_foe"] > 0 && level >= 13) v = 30;   // Aeonglass: measured, the first chance is the best one whatever its HP and ours
         if (Policy.Trace) Console.WriteLine($"      [ema-magic] stacks {level} hp {cur} cast: loss {lm:F0} in {tm} turns | normal: loss {ln:F0} in {tn} -> {v:F1}");
         return v > 0 ? v * p["ema_magic"] : null;
     }
@@ -617,13 +664,13 @@ static class EmaRules
 
     /// <summary>Do not exhaust / discard the Magic or its Majoka cards while the Magic can still be cast this fight.</summary>
     public static bool Keep(Policy p, CardModel c, Player player) =>
-        p["ema_magic"] > 0 && On(p, player) && player.PlayerCombatState != null && MagicPending(player)
+        p["ema_magic"] > 0 && On(p, player) && player.PlayerCombatState != null && MagicPending(player) && MagicFoe(p, player)
         && (c.GetType().Name == "MagicToKillTheWitch" || Policy.MajokaOf(player) < 100 && MajokaGain(c, player) > 0);
 
     /// <summary>Best card to take back into the hand for the Magic; null = no Magic reason to choose.</summary>
     public static CardModel? Fetch(Policy p, List<CardModel> list, Player player)
     {
-        if (p["ema_magic"] <= 0 || !On(p, player) || player.PlayerCombatState == null || !MagicPending(player)) return null;
+        if (p["ema_magic"] <= 0 || !On(p, player) || player.PlayerCombatState == null || !MagicPending(player) || !MagicFoe(p, player)) return null;
         if (Policy.MajokaOf(player) >= 100) return list.FirstOrDefault(k => k.GetType().Name == "MagicToKillTheWitch");
         return list.Where(k => MajokaGain(k, player) > 0).OrderByDescending(k => MajokaGain(k, player)).FirstOrDefault();
     }
@@ -641,6 +688,37 @@ static class EmaRules
         if (player.Character?.GetType().Name != "SakurabaEma" || c.GetType().Name is not ("Fever" or "PsychicPhotograph")) return 0;
         int have = player.Deck.Cards.Count(k => k.GetType().Name is "Fever" or "PsychicPhotograph");
         return have == 0 ? 1 : have == 1 ? 0.5 : 0;
+    }
+
+    /// <summary>Aeonglass is one of the bosses still ahead of this act (the map shows both).</summary>
+    static bool AeonAhead(Player player)
+    {
+        try
+        {
+            return player.RunState is MegaCrit.Sts2.Core.Runs.RunState { Act: { } act }
+                && (act.BossEncounter?.GetType().Name == "AeonglassBoss" || act.HasSecondBoss && act.SecondBossEncounter?.GetType().Name == "AeonglassBoss");
+        }
+        catch { return false; }
+    }
+
+    /// <summary>
+    /// ema9_aeo_pick / ema9_aeo_upg: with Aeonglass ahead, Majoka 100 in one or two passes through the deck is what gets the Magic cast there in time
+    /// (Fever 36, Trauma 36, 54 upgraded; the deck of act 3 holds one Trauma). Fever / PsychicPhotograph at a reward, Trauma / Fever at a fire.
+    /// </summary>
+    public static double AeonBonus(Policy p, CardModel c, Player player, bool upgrade)
+    {
+        double w = p[upgrade ? "ema9_aeo_upg" : "ema9_aeo_pick"];
+        if (w <= 0 || player.Character?.GetType().Name != "SakurabaEma") return 0;
+        // act 2: the bosses of act 3 are not known yet, Aeonglass is one of the two in two runs of three
+        if (!AeonAhead(player)) { if (player.RunState?.CurrentActIndex != 1) return 0; w *= p["ema9_aeo_early"]; if (w <= 0) return 0; }
+        string n = c.GetType().Name;
+        double have = player.Deck.Cards.Sum(k => k.GetType().Name switch
+        {
+            "Fever" or "TraumaSakurabaEma" or "TraumaTrueSakurabaEma" => k.IsUpgraded ? 54 : 36, "PsychicPhotograph" => 100, _ => 0,
+        });
+        if (have >= 100) return 0;
+        if (upgrade) return c.IsUpgradable && n is "Fever" or "TraumaSakurabaEma" or "TraumaTrueSakurabaEma" ? w : 0;
+        return n == "Fever" ? w : n == "PsychicPhotograph" ? 0.5 * w : 0;
     }
 
     // ---------- evidence ----------
@@ -728,7 +806,7 @@ static class EmaRules
             case "VentEvidence":
             {
                 // back to hand: the Magic at Majoka 100, or another Majoka card on the way there
-                bool chase = p["ema_magic"] > 0 && MagicPending(player) && pcs.DiscardPile.Cards.Any(k => Policy.MajokaOf(player) >= 100
+                bool chase = p["ema_magic"] > 0 && MagicPending(player) && MagicFoe(p, player) && pcs.DiscardPile.Cards.Any(k => Policy.MajokaOf(player) >= 100
                     ? k.GetType().Name == "MagicToKillTheWitch" && pcs.Energy >= k.EnergyCost.GetResolved() : MajokaGain(k, player) > 0);
                 return pcs.DiscardPile.Cards.Count == 0 ? 0 : chase ? 15 : draw * 1.6;
             }

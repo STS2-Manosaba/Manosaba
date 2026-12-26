@@ -270,7 +270,17 @@
   "loop_hold": 1,
   "loop_again": 1,
   "loop_engine": 1,
-  "ema_loop_magic": 1
+  "ema_loop_magic": 1,
+  "ema_magic": 1,
+  "ema_end_turn": 1,
+  "ema9_foe": 1,
+  "ema9_chase": 6,
+  "ema9_dig": 4,
+  "ema9_block": 1,
+  "ema9_friends": 1,
+  "ema9_fever": 2,
+  "ema9_aeo_pick": 0.8,
+  "ema9_aeo_upg": 1
  },
  "NikaidoHiro": {
   "hiro_dog": 1,

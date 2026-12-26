@@ -755,6 +755,16 @@ sealed class Policy
         ["sherry_witch"] = (0, 0, 2),        // Sherry: WitchLanguageMastery = every attack on us is also dealt to all enemies
         ["ema_doom"] = (0, 0, 1),             // enemy Doom kills after its attack, not before it: still block that attack
         ["ema_pick_majoka"] = (0, 0, 3),      // UNTESTED (needs full runs): card pick, per Fever / PsychicPhotograph while the deck has fewer than two such cards
+        // study _9ema (12/26), all off by default, Ema only
+        ["ema9_foe"] = (0, 0, 1),             // Magic plan (ema_magic) only at Aeonglass, cast at the first chance there; with 13 stacks never at Majoka 100 elsewhere
+        ["ema9_chase"] = (0, 0, 20),          //   a Majoka card is worth this x the share of the Majoka still missing to 100; played first
+        ["ema9_dig"] = (0, 0, 20),            //   draw cards while Majoka 100 is there and the Magic is in the draw pile
+        ["ema9_block"] = (0, 0, 1),           // SuspiciousIWasntInvited / NanokaIsARobot: real block (Unpowered, + AllyBlock x Suspicion at interrogation progress)
+        ["ema9_friends"] = (0, 0, 1),         // BestFriendsGroupPower: each Skill also gains its amount as block
+        ["ema9_fever"] = (0, 0, 3),           // Fever: its Weak is on Ema herself (x w_weak taken off), played after the attacks of the turn
+        ["ema9_aeo_pick"] = (0, 0, 5),        // act with Aeonglass ahead and less than 100 Majoka in the deck: pick value added to Fever (half to PsychicPhotograph)
+        ["ema9_aeo_upg"] = (0, 0, 5),         //   ...upgrade value added to Trauma / Fever
+        ["ema9_aeo_early"] = (0, 0, 1),       //   ...share of both already in act 2 (its bosses are not known yet: two runs of three meet Aeonglass)
         ["ema_present"] = (0, 0, 2),          // cards that present evidence are worth the best evidence available (EnoughRedTape: three)
         ["ema_good"] = (0, 0, 5),             // YouDidWell 11+: value of a turn without HP loss (two / three in a row = +1 energy and 5 block for the fight)
         ["reflect_rule"] = (0.0, 0, 1),         // 米莉亞 異議：反射被格擋的攻擊傷害（同 Rapier 換算）；Miria 2×60 −1.43/−1.96 → 關
@@ -7741,6 +7751,7 @@ sealed class Policy
             return UpgradeValueCore(c, player, inCombat) + 0.6 * this["hiro_loop_pick"];
         if (this["mago8_upg"] > 0 && !inCombat && c.IsUpgradable && player != null && IsMago(player) && Mago8Vals.TryGetValue(c.GetType().Name, out var mu8))
             return (1 - this["mago8_upg"]) * UpgradeValueCore(c, player, inCombat) + this["mago8_upg"] * 6 * mu8.up;
+        if (this["ema9_aeo_upg"] > 0 && !inCombat && player != null) return UpgradeValueCore(c, player, inCombat) + EmaRules.AeonBonus(this, c, player, upgrade: true);
         return UpgradeValueCore(c, player, inCombat);
     }
 
@@ -7958,6 +7969,7 @@ sealed class Policy
         double q = PickValueCore(c, player, synergy);
         if (this["xc_use"] > 0 && player != null) q = XcRules.PickAdjust(c, player, q);
         if (this["pick_run_values"] > 0 && player != null) q = PickRun(c, player, q);
+        if (this["ema9_aeo_pick"] > 0 && player != null) q += EmaRules.AeonBonus(this, c, player, upgrade: false);
         return this["leia9_pick"] > 0 && player != null && IsLeia(player) ? Leia9Pick(c, player, q) : q;
     }
 
