@@ -38,6 +38,8 @@ $ErrorActionPreference = "Stop"
 # Python prints Chinese: without this it crashes on a console that is not UTF-8 (Japanese, Korean, ... Windows)
 $env:PYTHONUTF8 = "1"
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
+# long runs must not slow the computer down: everything started from here inherits the Idle priority
+try { (Get-Process -Id $PID).PriorityClass = 'Idle' } catch {}
 $sim = Resolve-Path (Join-Path $PSScriptRoot "..\HeadlessSim")
 Set-Location $sim
 if ($Quick) { $Iters = 1; $Runs = 120; $GSeeds = 6 }
@@ -47,12 +49,13 @@ $run = Join-Path $PSScriptRoot "runs\$Tag"
 New-Item -ItemType Directory -Force $run | Out-Null
 # Windows can refuse WaitForExit ("Access is denied") when a process ends at that very moment: then wait by its id
 function Wait-All($ps) { foreach ($x in $ps) { try { $x.WaitForExit() } catch { Wait-Process -Id $x.Id -ErrorAction SilentlyContinue } } }
-function Log($m) { "$(Get-Date -Format HH:mm:ss) $m" | Tee-Object -FilePath "$run\progress.log" -Append }
+function Log($m) { $t = "$(Get-Date -Format HH:mm:ss) $m"; $t; [IO.File]::AppendAllText("$run\progress.log", "$t`r`n") }   # UTF-8
 
 # own HeadlessSim build so running sims elsewhere do not lock it
 $bin = "bin/CB/net9.0"
 Log "build HeadlessSim -> $bin"
-dotnet build . -o $bin 2>&1 | Select-String " error |Build succeeded" | ForEach-Object { Log $_.Line }
+dotnet build . -o $bin -nologo | Select-String " error " | ForEach-Object { Log $_.Line }
+if ($LASTEXITCODE -ne 0) { throw "HeadlessSim did not build" }
 $dll = "$bin/HeadlessSim.dll"
 # shards per side scale with the cores (2 sides run at once; every run is deterministic per seed/card, so the split changes no result)
 if ($Shards -le 0) { $Shards = [Math]::Max(3, [Math]::Floor([Environment]::ProcessorCount / 2) - 1) }
@@ -99,7 +102,7 @@ for ($it = 1; $it -le $Iters; $it++) {
             $p += Start-Sim $side "gauntlet $Character --runs $GSeeds --shard $s/$Shards --base-filter zzz --base-count 0 --ctx-tag cb_$Tag-$side-$it --asc 10 --search 0 --policy $($pol[$side]) $gArgs $($sides[$side]) $($gx[$side]) $sv" "$run\g_${side}_${it}_$s.log"
         }
         if ($it -eq 1) {
-            $p += Start-Sim $side "gauntlet $Character --runs $BSeeds --basic --ctx-tag cb_$Tag-$side --asc 10 --search 0 --policy $($pol[$side]) $gArgs $($sides[$side]) $($gx[$side])" "$run\b_$side.log"
+            for ($s = 0; $s -lt 5; $s++) { $p += Start-Sim $side "gauntlet $Character --runs $BSeeds --basic --shard $s/5 --ctx-tag cb_$Tag-$side --asc 10 --search 0 --policy $($pol[$side]) $gArgs $($sides[$side]) $($gx[$side])" "$run\b_${side}_$s.log" }
         }
     }
     Wait-All $p
@@ -125,14 +128,16 @@ for ($it = 1; $it -le $Iters; $it++) {
     foreach ($side in $sides.Keys) { python (Join-Path $PSScriptRoot "merge_runs.py") "$run\it$it\$side.json" "$run\it$it\${side}_*.json" }
 }
 # run-level strength of the changed cards (same measure as the web's main score): card added mid-run (floors 2-35),
-# 120 seeds per card, paired with the same seed without it; both sides with their last re-valued picks
+# 240 seeds per card, paired with the same seed without it; both sides with their last re-valued picks.
+# Seed blocks in parallel; one process tests all cards, so the runs without a card are played only once per block.
 if ($Cards) {
-    Log "run-level scan of $Cards (120 seeds per card per side)"
+    Log "run-level scan of $Cards (240 seeds per card per side)"
     $p = @()
-    $cl = $Cards.Split(",")
+    $mb = [Math]::Min(8, [Math]::Max(2, [Math]::Floor([Environment]::ProcessorCount / 2)))
+    $per = [Math]::Ceiling(240 / $mb)
     foreach ($side in $sides.Keys) {
-        for ($s = 0; $s -lt $cl.Count; $s++) {
-            $p += Start-Sim $side "midscan $Character --cards $($cl[$s]) --runs 120 --seed 1 --asc 10 --policy $($pol[$side]) --add-floor 2-35 --csv-prefix cb_$Tag-ms-$side-$s $($sides[$side]) $tab --sim-values `"$run\values_${side}_$Iters.json`"" "$run\ms_${side}_$s.log"
+        for ($s = 0; $s -lt $mb; $s++) {
+            $p += Start-Sim $side "midscan $Character --cards $Cards --runs $per --seed $(1 + $s * $per) --asc 10 --policy $($pol[$side]) --add-floor 2-35 --csv-prefix cb_$Tag-ms-$side-$s $($sides[$side]) $tab --sim-values `"$run\values_${side}_$Iters.json`"" "$run\ms_${side}_$s.log"
         }
     }
     Wait-All $p
@@ -145,5 +150,6 @@ if ($Cards) {
     }
 }
 Log "report"
-python (Join-Path $PSScriptRoot "report.py") $run | Tee-Object -FilePath "$run\report.txt"
+python (Join-Path $PSScriptRoot "report.py") $run
+if ($LASTEXITCODE -ne 0) { throw "report.py failed" }
 Log "done -> $run\report.md"

@@ -1,7 +1,7 @@
 """card_balance/check.ps1 的報告：把模擬結果整理成給開發者看的 report.md 與給 agent 讀的 report.json。
 
 判讀依據（都用同一把尺：起始牌組單卡試煉的 Δ效用，效用 = 勝 1−損血比例、敗 −0.5）：
-- 卡牌強度：與 mod 角色同稀有度卡牌的分布比較（tools/HeadlessSim/output/gauntlet_summary.csv）。
+- 卡牌強度：與同一次試煉裡這位角色同稀有度的其他卡（專屬＋共用，改動前的版本）比較，不需要其他檔案。
   < p25 偏弱、p25–p90 合理、p90–p95 偏強、> p95 過強。基礎卡用「多一張／少一張」邊際價值，與各角色起始卡比較。
 - 角色整體：第一幕通關率、勝率、平均分（候選 − 基準，同種子配對，附標準誤）；並列出其他角色的第一幕通關率作參考。
 用法：python report.py <run 目錄>
@@ -10,7 +10,6 @@ import csv, glob, json, math, os, statistics, sys
 sys.stdout.reconfigure(encoding='utf-8')
 RUN = sys.argv[1]
 SIM = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'HeadlessSim', 'output')
-VANILLA = {'Ironclad', 'Silent', 'Defect', 'Regent', 'Necrobinder'}
 cfg = json.load(open(os.path.join(RUN, 'config.json'), encoding='utf-8-sig'))
 CH = cfg['character']
 cards = [c for c in (cfg.get('cards') or '').split(',') if c]
@@ -53,14 +52,7 @@ for f in glob.glob(os.path.join(SIM, 'cmp_new', '*.json')):
     ref[os.path.basename(f)[:-5]] = sum(1 for r in rs if r['Won'] or r['Act'] >= 1) / len(rs)
 
 # ---- 卡牌強度 ----
-dist = {}
-gs = os.path.join(SIM, 'gauntlet_summary.csv')
-if os.path.exists(gs):
-    for r in csv.DictReader(open(gs, encoding='utf-8')):
-        if r['character'] not in VANILLA:
-            dist.setdefault(r['rarity'], []).append(float(r['delta_utility']))
-for v in dist.values():
-    v.sort()
+dist = {}   # 稀有度 → 其他卡的 Δ效用；在 gauntlet() 之後填入
 
 
 def pct(rarity, x):
@@ -86,7 +78,11 @@ def gauntlet(side):
 
 
 gc, meta = gauntlet('cand')
-gb, _ = gauntlet('base')
+gb, mb_ = gauntlet('base')
+for _c, _v in gb.items():
+    if _c not in cards:
+        dist.setdefault(mb_[_c], []).append(statistics.fmean(_v))
+dist = {k: v for k, v in dist.items() if len(v) >= 5}
 
 
 def picks(rs, card):
@@ -95,16 +91,17 @@ def picks(rs, card):
 
 
 def basic(side):
-    out = {}
-    for f in glob.glob(os.path.join(RUN, f'vgauntlet_cb_*-{side}_*.csv')):
-        acc = {}
+    out, acc, start = {}, {}, []
+    for f in glob.glob(os.path.join(RUN, f'vgauntlet_cb_*-{side}_*.csv')):   # 分片：同一張卡的 +1／-1 可能在不同檔案
         for r in csv.DictReader(open(f, encoding='utf-8')):
             acc.setdefault(r['card'], []).append(util(r['win'], r['hp_loss']) - util(r['base_win'], r['base_hp_loss']))
+            start.append(int(r['base_win']))
+    if acc:
         for k in {k[:-2] for k in acc}:
             p, m = acc.get(k + '+1'), acc.get(k + '-1')
             if p and m:
                 out[k] = (statistics.fmean(p) - statistics.fmean(m)) / 2
-        out['_start_win'] = statistics.fmean(int(r['base_win']) for r in csv.DictReader(open(f, encoding='utf-8')))
+        out['_start_win'] = statistics.fmean(start)
     return out
 
 
@@ -150,7 +147,7 @@ for r in card_rows:
         L.append(f'| {r["card"]} | 起始卡（邊際價值） | {r["base"]:+.3f} | {r["cand"]:+.3f} | — | {r["verdict"]} | — |')
     else:
         L.append(f'| {r["card"]} | — | — | — | — | {r["verdict"]} | — |')
-L += ['', '判定尺度：同稀有度 mod 卡 < 25 百分位偏弱、25–90 合理、90–95 偏強、> 95 過強；起始卡邊際價值 > +0.13 偏強、> +0.24 過強（各角色核心起始卡約 +0.13～+0.24）。']
+L += ['', '判定尺度：與這位角色同稀有度的其他卡相比，< 25 百分位偏弱、25–90 合理、90–95 偏強、> 95 過強；起始卡邊際價值 > +0.13 偏強、> +0.24 過強（各角色核心起始卡約 +0.13～+0.24）。']
 
 # ---- 整局強度（網頁主分數同一種測法）：冒險途中（第 2～35 層）拿到這張卡 vs 同種子沒拿，整局分數差 ----
 MS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'card_score', 'output', 'midscan.json')
@@ -166,6 +163,7 @@ def run_delta(side):
     return out
 
 
+
 mc, mb = run_delta('cand'), run_delta('base')
 if mc and os.path.exists(MS):
     ms = json.load(open(MS, encoding='utf-8'))
@@ -176,7 +174,7 @@ if mc and os.path.exists(MS):
     allrel = sorted(x for k, e in ms['cards'].items() if k.startswith('mod|') for x in [e['run_rel']])
     L += ['', '## 整局強度（與網頁主分數相同測法）', '',
           '冒險途中（第 2～35 層隨機一層）把這張卡加進牌組，跑完整 A10；同種子沒拿這張卡的整局分數相減。強度 1.00 = 同角色（專屬＋共用）同稀有度卡的中位數。', '',
-          '| 卡 | 基準 Δ 整局分數 | 候選 Δ 整局分數 | 候選強度（95% 區間） | 全 mod 卡百分位 | 判定 |', '|---|---|---|---|---|---|']
+          '| 卡 | 改動前 Δ 整局分數 | 改動後 Δ 整局分數 | 改動後強度（95% 區間） | 全 mod 卡百分位 | 判定 |', '|---|---|---|---|---|---|']
     res['run'] = {}
     for c in sorted(mc):
         m, se = mse(mc[c])

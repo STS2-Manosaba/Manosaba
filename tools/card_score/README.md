@@ -4,11 +4,18 @@
 |---|---|
 | `build_v2.py`、`report_template_v2.html` | 新版網頁（單人）：角色勝率 → 各角色哪些卡強、哪些卡弱 |
 | `output/Manosaba_card_strength_v2.html` | 新版成品，單檔，直接用瀏覽器打開 |
+| `DESIGN.md`、`PRODUCT.md` | 版面規則、給誰看；改版面前先讀 |
+| `card_score.py` | 卡牌靜態資料（名稱、費用、效果文字）→ `output/data.json` |
+| `output/card_vars.json` | 每張卡在遊戲裡的實際數值，供效果文字代入；由 `HeadlessSim.dll cardvars <輸出檔>` 產生（`apply.ps1` 會自動更新） |
 | `build_report.py`、`report_template.html` | 舊版網頁（資訊較多，含多人與原版角色） |
 
 網頁只是把 `output/` 裡已經算好的數字排版，不會跑模擬。數字怎麼來、改了卡之後怎麼更新，看 `tools/card_balance/SKILL.md`；整張價值表重量看 `tools/card_values/README.md`。
 
 本機重建：`python tools/card_score/build_v2.py`（只需要 Python 3，不用安裝套件）。
+
+資料不完整時會停下來並說明原因，不會產生有缺漏的網頁：
+- `incomplete data`：有角色沒有跑局資料或沒有卡，先對該角色執行 `apply.ps1`。
+- `card text missing or with an unresolved number`：某張卡的效果文字有代不出來的數值。先重跑 `cardvars` 與 `card_score.py`；若是新的寫法，在 `card_score.py` 的 `render_desc` 處理。
 
 ## 自動部署（GitHub Actions + Cloudflare Pages）
 

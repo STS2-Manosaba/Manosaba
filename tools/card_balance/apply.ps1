@@ -29,13 +29,15 @@ if ($Tag) {
     $run = Join-Path $PSScriptRoot "runs\apply-$ch-$(Get-Date -Format MMdd-HHmm)"
     New-Item -ItemType Directory -Force $run | Out-Null
 }
+# long runs must not slow the computer down: everything started from here inherits the Idle priority
+try { (Get-Process -Id $PID).PriorityClass = 'Idle' } catch {}
 $sim = Resolve-Path (Join-Path $PSScriptRoot "..\HeadlessSim")
 $score = Resolve-Path (Join-Path $PSScriptRoot "..\card_score")
 $bak = Join-Path $run "backup"
 New-Item -ItemType Directory -Force $bak | Out-Null
 # Windows can refuse WaitForExit ("Access is denied") when a process ends at that very moment: then wait by its id
 function Wait-All($ps) { foreach ($x in $ps) { try { $x.WaitForExit() } catch { Wait-Process -Id $x.Id -ErrorAction SilentlyContinue } } }
-function Log($m) { "$(Get-Date -Format HH:mm:ss) $m" | Tee-Object -FilePath "$run\apply.log" -Append }
+function Log($m) { $t = "$(Get-Date -Format HH:mm:ss) $m"; $t; [IO.File]::AppendAllText("$run\apply.log", "$t`r`n") }   # UTF-8
 # run a python script, log its last line, and STOP when it fails (its output is in py.log)
 function Py {
     $o = & python @args
@@ -83,6 +85,8 @@ $bin = "bin/$Bin/net9.0"   # -Bin: name of the simulator build folder (built abo
 Set-Location $sim
 if (-not $Cards) { Log "3/4 play effects: skipped (no -Cards)" } else {
 Log "3/4 play effects for: $Cards"
+# fresh clone: output/effects is not in git; start it from its committed sum
+if (-not (Test-Path "output\effects\*.json")) { New-Item -ItemType Directory -Force "output\effects" | Out-Null; Copy-Item "output\card_effects.json" "output\effects\fx_base.json"; Log "output/effects created from card_effects.json" }
 Compress-Archive -Path "output\effects\*" -DestinationPath "$bak\effects.zip" -Force
 python -c "import json,glob; cs=set('$Cards'.split(',')); n=0
 for f in glob.glob(r'output\effects\*.json'):

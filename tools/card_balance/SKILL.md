@@ -89,10 +89,10 @@ powershell -File tools/card_balance/check.ps1 -Character TonoHanna -Cards Angels
 powershell -File tools/card_balance/apply.ps1 -Tag <check 的 Tag>
 ```
 會依序：
-1. 重跑靜態卡牌資料（全部卡牌，約 10 秒）。
+1. 從遊戲讀出每張卡的實際數值（`cardvars`），再重跑靜態卡牌資料（全部卡牌，約 10 秒）。
 2. 把該角色重新評分後的選牌價值寫入 `card_sim_values.json`；再讓該角色跑 1,800 局三成隨機選牌的 A10 整局（`tools/card_values/explore.py`），重新估計它整個卡池的價值（`fit.py`），寫入 `pick_run_values.json`（bot 選牌）與 `tools/card_score/output/pick_stats.json`（網頁主分數）。改動的卡不沿用舊值。`runs/<Tag>/fit.txt` 有完整報告，`CHANGED` 開頭的行是改動卡的結果。
 3. 刪掉改動卡過時的出牌實測效果，並用 60 局重新學習。
-4. 重建該角色的網頁資料：A10 完整跑局 240 局（網頁的第一幕通過率、勝率與牌組快照）、卡池快照試煉、起始卡試煉（多一張／少一張），再合併所有角色產生 `tools/card_score/output/Manosaba_card_strength.html`。另跑一次「受測卡以升級版加入」的同一套試煉，更新該角色的升級差距與升級比例（網頁的升級欄位）。網頁主分數（整局強度）來自第 2 步；只有不會出現在卡牌獎勵的卡（戰鬥中產生、事件給的卡等，腳本自動列出）另外用中途加卡的方式補測，每張 120 個種子，寫入 `tools/HeadlessSim/output/midscan_a1/`。兩者都由 `merge_midscan.py` 換算成網頁分數（含第一幕／第二幕的分期強度、「角色強度」區塊與「跨角色」欄）。資料寫在最新一輪完整評分的資料夾（`tools/HeadlessSim/output/finalN_a10`，N 最大者，自動選取）；網頁的角色統計（中位數／平均／牌組期望、含共用卡開關）由合併結果自動產生，不需另外處理。
+4. 重建該角色的網頁資料：A10 完整跑局 240 局（網頁的第一幕通過率、勝率與牌組快照）、卡池快照試煉、起始卡試煉（多一張／少一張），再合併所有角色產生網頁：`tools/card_score/output/Manosaba_card_strength_v2.html`（主要看這個：通關率與卡牌強弱）與舊版 `Manosaba_card_strength.html`（含多人與原版角色）。另跑一次「受測卡以升級版加入」的同一套試煉，更新該角色的升級差距與升級比例（網頁的升級欄位）。網頁主分數（整局強度）來自第 2 步；只有很少或不會出現在卡牌獎勵的卡（戰鬥中產生、事件給的卡等，腳本自動列出）另外用中途加卡的方式補測，每張 120 個種子，寫入 `tools/HeadlessSim/output/midscan_a1/`。兩者都由 `merge_midscan.py` 換算成網頁分數（含第一幕／第二幕的分期強度、「角色強度」區塊與「跨角色」欄）。資料寫在最新一輪完整評分的資料夾（`tools/HeadlessSim/output/finalN_a10`，N 最大者，自動選取）；網頁的角色統計（中位數／平均／牌組期望、含共用卡開關）由合併結果自動產生，不需另外處理。
 
 完成後**重新建置 mod**（`dotnet build Manosaba/Manosaba.sln`），遊戲內自動戰鬥才會用到新的選牌價值。
 
@@ -116,7 +116,7 @@ powershell -File tools/card_balance/apply_all.ps1 -Baseline before_<主題> -Pre
 
 ## 只重建網頁
 
-`python tools/card_score/merge_midscan.py`、`python tools/card_score/merge_dsim.py`，再 `python tools/card_score/build_report.py`。整局強度的來源是 `tools/card_score/output/pick_stats.json`（有進 git，13 位角色），以及 `midscan.json` 裡的 `raw`（有進 git：原版角色與不會出現在獎勵的卡），所以任何一台電腦都能重建完整網頁。全部角色從頭重量：`explore.py` 全角色一輪加 `fit.py --write`（見 `tools/card_values/README.md`），再對每位角色執行 `apply.ps1 -Character <角色> -ExploreRuns 0`。原始試煉結果（`HeadlessSim/output/dgauntlet_*.csv`、`bgauntlet_*.csv`）有進 git，所以在任何一台電腦都能重建全部角色；完整跑局資料夾（`finalN_a10`）太大不進 git，沒有的角色沿用 `sim.json` 裡的第一幕通過率與勝率。
+`python tools/card_score/merge_midscan.py`、`python tools/card_score/merge_dsim.py`，再 `python tools/card_score/build_report.py` 與 `python tools/card_score/build_v2.py`。只改版面、數字沒變時，單獨跑 `build_v2.py` 就好。網頁的自動部署見 `tools/card_score/README.md`。整局強度的來源是 `tools/card_score/output/pick_stats.json`（有進 git，13 位角色），以及 `midscan.json` 裡的 `raw`（有進 git：原版角色與不會出現在獎勵的卡），所以任何一台電腦都能重建完整網頁。全部角色從頭重量：`explore.py` 全角色一輪加 `fit.py --write`（見 `tools/card_values/README.md`），再對每位角色執行 `apply.ps1 -Character <角色> -ExploreRuns 0`。原始試煉結果（`HeadlessSim/output/dgauntlet_*.csv`、`bgauntlet_*.csv`）有進 git，所以在任何一台電腦都能重建全部角色；完整跑局資料夾（`finalN_a10`）太大不進 git，沒有的角色沿用 `sim.json` 裡的第一幕通過率與勝率。
 
 ## 注意事項
 

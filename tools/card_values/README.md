@@ -24,7 +24,7 @@ python tools/card_values/explore.py --tag <名稱> [--chars TonoHanna,...] [--ru
 python tools/card_values/fit.py     --tag <名稱> [--chars ...] [--changed 卡1,卡2]           # 只看報告
 python tools/card_values/fit.py     --tag <名稱> [--chars ...] [--changed 卡1,卡2] --write    # 寫入上面兩個檔案
 dotnet build Manosaba/Manosaba.sln                                                          # 讓遊戲內的 bot 也用新表
-python tools/card_score/merge_midscan.py ; python tools/card_score/merge_dsim.py ; python tools/card_score/build_report.py    # 重建網頁
+python tools/card_score/merge_midscan.py ; python tools/card_score/merge_dsim.py ; python tools/card_score/build_report.py ; python tools/card_score/build_v2.py    # 重建網頁
 ```
 
 - `explore.py`：跑 A10 整局，三成的卡牌獎勵隨機回答（在提供的卡與跳過之間均勻抽）。中斷後用同一個指令續跑，已完成的檔案會保留。輸出在 `tools/HeadlessSim/output/explore_<名稱>/`（不進 git）。
@@ -50,7 +50,7 @@ python tools/card_score/merge_midscan.py ; python tools/card_score/merge_dsim.py
 
 ## 限制
 
-- 只有會出現在卡牌獎勵的卡才量得到。事件給的卡、戰鬥中產生的卡、多人限定卡不會有資料；`not_offered.py` 會列出這些卡，由 `card_balance/apply.ps1` 用中途加卡的方式補測。
+- 只有會出現在卡牌獎勵的卡才量得到。被選不到 15 次的卡（`common.py` 的 `MIN_TAKEN`）不算量到，不會寫入 `pick_stats.json`。事件給的卡、戰鬥中產生的卡也沒有資料；`not_offered.py` 會列出這些卡（多人限定卡除外），由 `card_balance/apply.ps1` 用中途加卡的方式補測。
 - 很少出現的稀有卡誤差較大（看 `sd`）。如果 bot 根本不會用某張卡，量出來的價值會偏低；這種情況要先修 bot 的打法（`tools/HeadlessSim/Policy.cs`），再重量。
 - 只代表單人 A10、由 bot 操作的結果。多人模式的選牌用另一套分數。
 - 原版五位角色沒有用這個方法量，網頁上仍是舊的逐張掃描資料。

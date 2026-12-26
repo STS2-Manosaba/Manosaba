@@ -72,7 +72,14 @@ CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality
         // 出牌實測效果：預設讀取 output/effects；--learn-effects 時把本程序量到的效果寫回
         var fxDir = Opt("--effects") ?? Path.Combine(OutDir, "effects");
         CardEffects.Enabled = !args.Contains("--no-effects");
-        if (CardEffects.Enabled) CardEffects.Load(fxDir);
+        // output/effects is not in git; its sum card_effects.json is. Without this a fresh clone would play with another bot than the game.
+        var fxSum = Path.Combine(OutDir, "card_effects.json");
+        if (CardEffects.Enabled && Opt("--effects") == null && !(Directory.Exists(fxDir) && Directory.EnumerateFiles(fxDir, "*.json").Any()) && File.Exists(fxSum))
+        {
+            CardEffects.LoadJson(File.ReadAllText(fxSum));
+            Console.WriteLine($"    card effects from {fxSum}");
+        }
+        else if (CardEffects.Enabled) CardEffects.Load(fxDir);
         RunSim.SearchVariants = int.Parse(Opt("--search") ?? "0");
         RunSim.PathPlan = !args.Contains("--no-path-plan");
         RunSim.EliteMin = args.Contains("--elite-min");

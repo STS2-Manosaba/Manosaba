@@ -30,3 +30,5 @@ output/*
 !output/dgauntlet_*.csv
 !output/bgauntlet_*.csv
 !output/stage_scores.json
+# measured effect of every card play: read by the simulator and embedded in the mod (merge_effects.py)
+!output/card_effects.json
