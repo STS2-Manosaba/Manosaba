@@ -379,3 +379,6 @@ Manosaba/_mods_outManosaba/
 
 # Coco spine build output
 tools/spine_anim/coco/out/
+
+# card strength page built locally (tools/card_score/build_v2.py --site site)
+/site/

@@ -185,7 +185,7 @@ unmodeled＝含隨機但尚未建模（分數未反映隨機部分），可在 r
 | NatsumeAnan | 活字版印刷 | Rare | 2 | 1.06 | 0.52 | 1.91 | 8 | agent-medium | MovableTypePrinting=1 | 每花 3 能量 +1 言靈：每回合約 3~4 能量（含天才想法/小說創作）→ 約 1.2 言靈/回合 × 4.5 回合 ≈ 5 言靈 × 0.45；engine 模擬邊際 0.02（言靈溢出） / 持續效果以期望剩餘 4.37 回合計 |
 | SaekiMiria | 拆彈專家 | Uncommon | 1 | 1.03 | 0.52 | 1.56 | 5 | agent-medium |  | X 費期望：同Malaise：敵-X力量+X虛弱（升級X+1），消耗 |
 | JogasakiNoah | 抽血 | Common | 2 | 0.86 | 0.51 | 1.58 | 5 | agent-medium | Repeat=2, Damage=3 | 失3血(-0.6)，生成2(3)顆3層血球，且自傷有50%觸發遺物再生成血球；探針1.29/2.47；血球會擠掉顏料球(Δ激發3~6) |
-| SakurabaEma | LaVIBavellabion | Rare | 2 | 1.02 | 0.50 | 1.84 | 6 | agent-medium |  | 每回合罪證+1、議論+1：剩約4.5回合×罪證0.33≈1.5（罪證會在下一張裁判攻擊後減半，不累積）；議論+0.45；裁判攻擊改吃力量（暫時力量來源）+0.3；升級降費 / 持續效果以期望剩餘 4.37 回合計 |
+| SakurabaEma | LaVI-Bavellabion | Rare | 2 | 1.02 | 0.50 | 1.84 | 6 | agent-medium |  | 每回合罪證+1、議論+1：剩約4.5回合×罪證0.33≈1.5（罪證會在下一張裁判攻擊後減半，不累積）；議論+0.45；裁判攻擊改吃力量（暫時力量來源）+0.3；升級降費 / 持續效果以期望剩餘 4.37 回合計 |
 | TachibanaSherry | 九！奇蹟的搭檔！ | Uncommon | 0 | 0.98 | 0.49 | 1.29 | 3 | agent-medium | Damage=14 | 實付費用 0（印刷 9） / 0.3×14 全體傷 3.3 − 0.7×死牌 0.3 = 0.78；升級 18 傷 0.3×4.2−0.21；無力量減傷；實付費用 0（value 已乘可打出機率，不再以印刷費用為分母） |
 | TonoHanna | 可可人偶 | Uncommon | 1 | 0.96 | 0.48 | 1.75 | 3 | agent-medium | Block=2, CocoPuppetCollection=1 | 之後每打一張人偶 +2 格檔：人偶型約 6 次（12 格檔，約 70% 有效）≈1.7，其他原型約 2~3 次 ≈0.7，加權 1.2；升級 3 格檔+固有 → 1.9 |
 | HasumiLeia | 樹枝 | Common | 0 | 0.80 | 0.48 | 1.48 | 3 | agent-medium |  | 本回合二刀流（劍技每段追加 30% 無強化傷），每次打出追加傷 劍技型 6.4/格反型 3.4/長矛型 2.3，平均約 4.2 傷≈0.7；能讓星爆氣流可打但觸發僅 0.12 次/場；升級去消耗每輪可再用 +0.4 |
@@ -253,7 +253,7 @@ unmodeled＝含隨機但尚未建模（分數未反映隨機部分），可在 r
 | HoshoMago | 節制 | Ancient | 3 | 0.20 | 0.11 | 0.31 | 0 | agent-medium | Temperance=30, custom:JusticeBlock=10 | relative<0.5 檢查：3 費能力只給戰鬥結束 30 金（約 0.3）；有正義(19～64%)+10 格擋；模擬每次 0.4～0.7，幾乎不被打出（0.04～0.09 次/場）；升級僅降費 |
 | SawatariCoco | 感謝打賞 | Uncommon | 1 | 0.21 | 0.10 | 0.34 | 0 | agent-medium |  | 只給金幣，戰鬥內無效 |
 | SakurabaEma | DArime | Rare | 2 | 0.17 | 0.08 | 0.32 | 0 | agent-medium | TrialDamage=13, custom:Progress=20 | 需進度≥20：抽到時可用23%；連抽裁判牌期望0.7段×13傷≈1.5並消耗被抽到的裁判牌；升級保留可等待，整場達20為40% |
-| TonoHanna | 蕾雅人偶 | Uncommon | 1 | 0.16 | 0.08 | 0.16 | 0 | agent-high | Gold=10 | 僅戰後金幣，戰鬥價值只剩收藏層數。 |
+| TonoHanna | 蕾亞人偶 | Uncommon | 1 | 0.16 | 0.08 | 0.16 | 0 | agent-high | Gold=10 | 僅戰後金幣，戰鬥價值只剩收藏層數。 |
 | KurobeNanoka | 壓制射擊 | Uncommon | 3 | 0.15 | 0.08 | 0.23 | 0 | agent-low | Damage=4, custom:BulletCost=3 | 需 3 子彈+3 能量，回合開始平均僅 1.4~2.1 發，每場僅打出 0.02~0.05 次（抽到時可用率約 5%~15%）；可用時 12 傷+暈眩≈4、扣 3 子彈約 2 → 淨 2×0.15≈0.3，加存子彈打法上修至 0.4；升級降費不改善子彈門檻 |
 | KurobeNanoka | 牌堆射擊 | Uncommon | 0 | 0.14 | 0.07 | 0.33 | 0 | agent-medium | custom:ExhaustedCards=3, custom:BulletCost=1 | 消耗抽牌堆頂 3 張薄牌，但吃子彈 |
 | TachibanaSherry | 投降 | Uncommon | 1 | 0.12 | 0.06 | 0.83 | 0 | agent-medium | Block=13 |  |

@@ -97,6 +97,7 @@ class Card:
     x_tables: dict = field(default_factory=dict)   # X 費卡：{"solo"/"upg"/"multi"/"multi_upg": {X: 價值}}
     x_ec: float | None = None                      # X 費卡的期望有效費用
     desc: str = ""                                 # 本地化效果文字（已代入數值）
+    power_desc: str = ""                           # 同名能力的說明
     desc_upg: str = ""                             # 升級版效果文字（沒有升級效果為空）
     score_solo: float | None = None
     score_multi: float | None = None
@@ -147,6 +148,20 @@ DESC_VAR_RE = re.compile(r"new\s+(?:PowerVar<(\w+)>|(\w*)Var)\s*\(([^()]*)\)")
 KW_ZH = {"Innate": "固有", "Retain": "保留", "Exhaust": "消耗", "Ethereal": "虛無", "Unplayable": "無法打出"}
 
 
+# 遊戲裡的實際數值（HeadlessSim cardvars 輸出，apply.ps1 會更新）；沒有這個檔案時才用原始碼解析
+_REAL = Path(__file__).resolve().parent / "output" / "card_vars.json"
+REAL_VARS = json.loads(_REAL.read_text(encoding="utf-8")) if _REAL.exists() else {}
+
+
+def power_text(card: "Card", powers: dict, by_title: dict) -> str:
+    """卡牌只寫「獲得某能力」而能力與卡牌同名時，附上該能力的說明（網頁用）；有代不出來的數值就不附。"""
+    pre = by_title.get(card.title)
+    if not pre or card.title not in card.desc or len(card.desc) > 60:
+        return ""
+    s = re.sub(r"\{(\w+)(?::[^{}|]*)?\}", lambda m: str((REAL_VARS.get(card.name) or {}).get("b", {}).get(m.group(1), m.group(0))), powers.get(pre + ".description", ""))
+    return "" if "{" in s else re.sub(r"\n{2,}", "\n", re.sub(r"\[/?\w+\]", "", s)).strip()
+
+
 def render_desc_upg(card: "Card", text: str) -> str:
     """升級版描述：數值加上 OnUpgrade 的增量、{IfUpgraded} 取升級分支；費用與關鍵字變化附在最後。沒有升級效果回傳空字串。"""
     if not text or not (card.upg_vars or card.upg_cost or card.upg_add_kw or card.upg_rem_kw):
@@ -195,6 +210,18 @@ def render_desc(card: "Card", text: str, upgraded: bool = False) -> str:
                     except ValueError:
                         pass
 
+    real = (REAL_VARS.get(card.name) if card.source == "mod" else None) or {}
+    # 依戰況計算的數值 = 基礎值 + 每層加成（加成寫在同一段文字裡）：有基礎值就寫基礎值
+    base = ((real.get("u") if upgraded else None) or real.get("b") or {}).get("CalculationBase", 0)
+    now = f"{base:g}" if base else "（依當下數值）"
+    calc = {"RemainingUses"}
+    vals.setdefault("RequiredProgress", "10")   # 櫻羽艾瑪裁判牌：單人 10（EmaTrialCard.ProgressThreshold），多人每多一人 +5
+    for name, v in ((real.get("u") if upgraded else None) or real.get("b") or {}).items():
+        if v == "calc":
+            calc.add(name)
+        else:
+            vals[name] = str(int(v)) if v == int(v) else f"{v:g}"
+
     def inner(s: str) -> str:
         prev = None
         while prev != s:
@@ -210,7 +237,8 @@ def render_desc(card: "Card", text: str, upgraded: bool = False) -> str:
             s = re.sub(r"\{(\w+):kotodamaIcons\(\)\}", lambda m: f"{vals.get(m.group(1), m.group(1))} 言靈", s)
             s = re.sub(r"\{energyPrefix[^{}]*\}|\{\w+:energyPrefix\([^{}]*\)\}", "", s)
             s = re.sub(r"\{singleStarIcon[^{}]*\}", "★", s)
-            s = re.sub(r"\{Calculated\w*(?::[^{}]*)?\}", "（依當下數值）", s)
+            s = re.sub(r"\{Calculated\w*(?::[^{}]*)?\}", now, s)
+            s = re.sub(r"\{(\w+)(?::[^{}|]*)?\}", lambda m: now if m.group(1) in calc else m.group(0), s)
             s = re.sub(r"\{(\w+)(?::[^{}|]*)?\}", lambda m: vals.get(m.group(1), "X" if m.group(1) in ("X", "Repeat") else f"〔{m.group(1)}〕"), s)
         return s
 
@@ -948,6 +976,13 @@ def evaluate(w: dict, inp: dict) -> dict:
     cal["pool_bias"] = apply_pool_bias(orig + all_mod)
     for c in orig + all_mod:
         finalize(c, cal)
+    loc_key = {k[:-6].replace("_", ""): k[:-6] for k in titles if k.endswith(".title")}
+    p_loc = MOD_LOC.with_name("powers.json")
+    powers = json.loads(p_loc.read_text(encoding="utf-8-sig")) if p_loc.exists() else {}
+    power_by_title = {}
+    for k, v in powers.items():
+        if k.endswith(".title"):
+            power_by_title.setdefault(v, k[:-6])
     # 第二階段：生成卡牌的價值依被生成卡計算（先算被生成卡，再重算生成者）
     GEN_RESOLVER = make_gen_resolver(all_mod, cal)
     for c in all_mod:
@@ -957,9 +992,11 @@ def evaluate(w: dict, inp: dict) -> dict:
             finalize(c, cal)
         if c.source == "mod":
             key = "MANOSABA-" + re.sub(r"(?<!^)(?=[A-Z])", "_", c.name).upper()
+            key = loc_key.get(key.replace("_", ""), key)   # 縮寫的斷詞不同（LaVIBavellabion → LA_VI_BAVELLABION）
             c.title = titles.get(key + ".title", "")
             c.desc = render_desc(c, titles.get(key + ".description", ""))
             c.desc_upg = render_desc_upg(c, titles.get(key + ".description", ""))
+            c.power_desc = power_text(c, powers, power_by_title)
     # 原版卡名：取官方繁中本地化（beta 卡取 beta 版）
     for src, otitles in inp["otitles"].items():
         for c in orig:
@@ -1061,6 +1098,7 @@ def main():
             "printed_cost": getattr(c, "printed_cost", None),
             "desc": c.desc,
             "desc_upg": c.desc_upg,
+            "power_desc": c.power_desc,
             "x_table": c.x_tables.get("solo") or None,
             "score": r2(c.score), "solo": r2(c.score_solo), "multi": r2(c.score_multi), "upg": r2(c.score_upg),
             "relative": r2(c.relative),

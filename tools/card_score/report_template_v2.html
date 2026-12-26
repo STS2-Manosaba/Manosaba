@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16181d">
+<meta name="description" content="Manosaba 模組 13 位角色的通關率，以及每位角色哪些卡強、哪些卡弱。">
+<title>Manosaba 強度表</title>
+<script>
+(() => {   // before the first paint: the visitor's choice, else the system setting
+  let t; try { t = localStorage.getItem("theme"); } catch {}
+  document.documentElement.dataset.theme = t === "dark" || t === "light" ? t : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2316181d' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23fff' d='M2 6.7h8v2.6H2zM2 11h5v2.6H2z'/%3E%3Cpath fill='%23f0861a' d='M2 2.4h12V5H2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --head: #16181d; --headline: #16181d; --line: #16181d; --inv-mute: #d5d8dd; --inv-track: #5a5f69; --dash: #8b9096; --focus: #1f5fc4;
+  --ink: #16181d; --sheet: #fff; --mute: #555b64; --rule: #c9ccc8; --track: #e6e7e3; --tint: #f1f1ed;
+  --b0: #d7281f; --b1: #f0861a; --b2: #f6f6f2; --b3: #8fb7e6; --b4: #1f5fc4;
+  --i0: #fff; --i1: #1a1206; --i2: #16181d; --i3: #0c1c33; --i4: #fff;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --head: #0d0f12; --headline: #666c77; --line: #666c77; --inv-mute: #454a53; --inv-track: #b4b8b1; --dash: #858b96; --focus: #8fb7e6;
+  --ink: #eceeea; --sheet: #17191e; --mute: #a9aeb7; --rule: #3c4049; --track: #353942; --tint: #23262d;
+  --b2: #3d414a; --i2: #f3f4f1;
+}
+* { box-sizing: border-box; margin: 0 }
+html { scrollbar-color: var(--ink) var(--track); -webkit-text-size-adjust: 100% }
+::selection { background: var(--ink); color: var(--sheet) }
+body { background: var(--sheet); color: var(--ink); font: 15px/1.6 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-variant-numeric: tabular-nums; accent-color: var(--ink) }
+button, input, select { font: inherit; color: inherit } button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
+h1, h2, h3 { line-height: 1.3; text-wrap: balance } p { max-width: 68ch } .mute { color: var(--mute) }
+[hidden] { display: none !important }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.skip { position: absolute; left: 8px; top: -60px; background: var(--sheet); color: var(--ink); padding: 8px 14px; border: 2px solid var(--line); z-index: 5 } .skip:focus { top: 8px }
+.link { text-decoration: underline; text-underline-offset: 4px; font-weight: 700 }
+
+header { background: var(--head); color: #fff; border-bottom: 2px solid var(--headline); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 30px; min-height: 60px; padding: 8px max(28px, env(safe-area-inset-right)) 8px max(22px, env(safe-area-inset-left)) }
+header h1 { font-size: 20px; font-weight: 900 }
+header nav { display: flex; gap: 6px } header nav a { color: #c9ccd2; text-decoration: none; padding: 9px 8px; border-bottom: 3px solid transparent } header nav a:hover { color: #fff }
+header nav a[aria-current] { color: #fff; font-weight: 700; border-color: #fff }
+header small { margin-left: auto; margin-right: -14px; font-size: 13px; color: #c9ccd2 } header :focus-visible { outline-color: #fff }
+
+#theme { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 10px; border: 1px solid #7d838e; font-size: 14px } #theme:hover { border-color: #fff } #theme svg { width: 16px; height: 16px; fill: currentColor }
+:root[data-theme="dark"] #theme .moon, :root:not([data-theme="dark"]) #theme .sun { display: none }
+#app { display: grid; grid-template-columns: 330px minmax(0, 1fr); align-items: stretch; min-height: calc(100vh - 62px) }
+/* 排名 */
+#rank { border-right: 2px solid var(--line) } #rank > div { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 14px 0 10px }
+#rank h2 { font-size: 16px; padding: 0 22px } #rank p { font-size: 13px; line-height: 1.5; padding: 0 22px 8px; color: var(--mute) }
+.r { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 0 9px; width: 100%; padding: 4px 22px 7px; align-items: baseline }
+.r i { font-style: normal; color: var(--mute); font-size: 14px } .r b { font-size: 18px; font-weight: 700; line-height: 1.35; text-align: right } .r em { font-style: normal; font-size: 12.5px; color: var(--mute); text-align: right; min-width: 6.6em }
+.r .bar { grid-column: 2; align-self: center }
+.bar { position: relative; display: block; height: 7px; background: var(--track) } .bar s { position: absolute; inset: 0 auto 0 0; background: var(--ink) }
+.bar u { position: absolute; top: 3px; height: 2px; background: linear-gradient(90deg, var(--sheet) var(--at), var(--ink) var(--at)) }
+.r:hover { background: var(--tint) }
+.r[aria-current] { background: var(--ink); color: var(--sheet) } .r[aria-current] i, .r[aria-current] em { color: var(--inv-mute) } .r[aria-current] .bar { background: var(--inv-track) } .r[aria-current] .bar s { background: var(--sheet) } .r[aria-current] .bar u { background: linear-gradient(90deg, var(--ink) var(--at), var(--sheet) var(--at)) }
+
+/* 一位角色 */
+#sheet { padding: 20px max(28px, env(safe-area-inset-right)) 48px 28px; min-width: 0 }
+.back { display: none; color: inherit; font-weight: 700; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px }
+.who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 22px } .who h2, .who strong { font-size: 28px; font-weight: 900 } .who strong { margin-right: 4px }
+.tools { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 12px 0 14px }
+.tools input[type="search"], .tools select { border: 2px solid var(--line); background: var(--sheet); padding: 6px 10px; border-radius: 0; min-height: 40px } .tools input[type="search"] { width: 230px } .tools ::placeholder { color: var(--mute); opacity: 1 }
+.tools label { display: inline-flex; align-items: center; gap: 7px; min-height: 40px } .tools input[type="checkbox"] { width: 18px; height: 18px }
+.seg { display: inline-flex; border: 2px solid var(--line); margin-left: auto } .seg button { padding: 5px 13px; min-height: 36px } .seg button + button { border-left: 2px solid var(--line) } .seg button:hover { background: var(--tint) } .seg [aria-pressed="true"], .seg [aria-pressed="true"]:hover { background: var(--ink); color: var(--sheet); font-weight: 700 }
+
+.band { display: grid; grid-template-columns: 104px minmax(0, 1fr); border: 2px solid var(--line) } .band + .band { margin-top: -2px }
+.band h3 { background: var(--c); color: var(--i); border-right: 2px solid var(--line); padding: 12px 14px; font-size: 21px; font-weight: 900; min-height: 66px } .band h3 small { display: block; font-size: 13px; font-weight: 500; line-height: 1.45 }
+#start { margin-top: 14px } #start h3 { font-size: 17px; padding-right: 8px }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 11px 12px; align-content: center; align-items: center }
+.chip { border: 1px solid var(--rule); padding: 5px 9px; font-size: 14.5px; line-height: 1.45; background: var(--sheet) } .chip b { margin-left: 7px } .chip:hover { border-color: var(--ink) } .chip.unsure { border-style: dashed; border-color: var(--dash) } td small { white-space: nowrap; font-size: 12.5px } .chip small { color: var(--mute); margin-left: 6px; font-size: 12.5px }
+.chip[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--sheet) } .chip[aria-expanded="true"] small { color: var(--inv-mute) }
+.none { color: var(--mute); padding: 4px 0 }
+.card { flex-basis: 100%; border: 2px solid var(--line); padding: 14px 16px; display: grid; gap: 10px; background: var(--sheet) }
+.card h4 { font-size: 17px; font-weight: 700 } .card h4 span { font-weight: 400; font-size: 14px; color: var(--mute); margin-left: 8px } .sum { font-size: 16px } .sum b { font-size: 20px; font-weight: 900 } .fine { font-size: 14px }
+.card pre { font: inherit; white-space: pre-wrap; max-width: 68ch }
+.card dl { display: flex; flex-wrap: wrap; gap: 4px 26px } .card dl div { display: flex; gap: 7px } .card dt { color: var(--mute) } .card dd { margin: 0; font-weight: 700 }
+.key { margin: 0 0 12px; font-size: 14px; color: var(--mute); max-width: none } .key b { color: var(--ink) } .key .link { font-weight: 400; color: inherit; margin-left: 8px; min-height: 0; padding: 0 }
+.key i { font-style: normal; border: 1px dashed var(--dash); padding: 0 6px }
+.note { font-size: 14px; color: var(--mute); margin-top: 12px }
+
+.scroll { border: 2px solid var(--line) } table { border-collapse: collapse; width: 100%; font-size: 14.5px }
+th, td { padding: 8px 12px; text-align: left; border-top: 1px solid var(--rule); white-space: nowrap } thead th { background: var(--ink); color: var(--sheet); border-top: 0; font-weight: 500; padding: 0 } th button { padding: 9px 12px; width: 100%; white-space: nowrap } th[aria-sort] button { font-weight: 700 } th :focus-visible { outline-color: var(--sheet); outline-offset: -4px }
+th svg { width: 9px; height: 9px; margin-left: 5px; fill: currentColor } th[aria-sort="ascending"] svg { transform: rotate(180deg) }
+.n, .n button { text-align: right } td.k span { display: inline-block; min-width: 3.4em; text-align: center; font-weight: 700; font-size: 13.5px; padding: 1px 7px; background: var(--c); color: var(--i); border: 1px solid var(--line) }
+thead th { position: sticky; top: 0; z-index: 1 } thead th span { display: block; padding: 9px 12px }
+th.opt:not(.n) span, th.opt:not(.n) button, td.opt:not(.n) { padding-left: 28px }
+tbody tr[data-row] { cursor: pointer } tbody tr[data-row]:hover { background: var(--tint) } td button { font-weight: 500 } tr.open td { white-space: normal; padding: 10px 12px; background: var(--tint) }
+
+#howto { padding: 28px max(28px, env(safe-area-inset-right)) 64px max(28px, env(safe-area-inset-left)); display: grid; gap: 28px 56px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); max-width: 1240px } #howto h2 { font-size: 21px; font-weight: 900; margin-bottom: 4px } #howto ul { padding-left: 1.3em; max-width: 66ch }
+#howto ol { list-style: none; padding: 0; border: 2px solid var(--line); margin-top: 10px; max-width: 560px } #howto ol li { display: grid; grid-template-columns: 84px 1fr } #howto ol li + li { border-top: 2px solid var(--line) } #howto ol b { background: var(--c); color: var(--i); font-weight: 900; padding: 6px 12px; border-right: 2px solid var(--line) } #howto ol span { padding: 6px 12px }
+
+@media (max-width: 900px) {
+  .skip { display: none } .chip { min-height: 44px; padding: 10px 11px } .seg button { min-height: 44px; padding-inline: 18px } .tools input[type="search"], .tools select, .tools label { min-height: 44px } th button { min-height: 44px }
+  #app { display: block; min-height: 0 } #rank { border-right: 0 } #app[data-open="1"] #rank, #app[data-open="0"] #sheet { display: none }
+  #app[data-open="0"] .r[aria-current] { background: none; color: inherit } #app[data-open="0"] .r[aria-current] :is(i, em) { color: var(--mute) } #app[data-open="0"] .r[aria-current] .bar { background: var(--track) } #app[data-open="0"] .r[aria-current] .bar s { background: var(--ink) } #app[data-open="0"] .r[aria-current] .bar u { background: linear-gradient(90deg, var(--sheet) var(--at), var(--ink) var(--at)) }
+  #rank > div { position: static; max-height: none; overflow: visible } .link, .back { min-height: 44px; padding-block: 11px }
+  .back { display: inline-block }   header { padding-inline: 16px } header small { margin-left: 0; margin-right: auto; order: 3 } #theme { min-height: 44px; margin-left: auto } #rank h2, #rank p, .r { padding-inline: 16px } #sheet { padding: 8px 16px 40px } #howto { padding-inline: 16px } .r { padding-block: 9px 11px }
+}
+@media (max-width: 560px) {
+  .band { grid-template-columns: 1fr } .band h3 { border-right: 0; border-bottom: 2px solid var(--line); min-height: 0; padding: 6px 12px; display: flex; align-items: baseline; gap: 10px; font-size: 18px } .chips { padding: 10px }  
+  .opt { display: none } th, td, th button, thead th span { padding-inline: 8px } td { white-space: normal; padding-block: 11px }
+  .tools input[type="search"] { width: 100% } .seg { margin-left: 0 } .who h2, .who strong { font-size: 25px }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#sheet" data-skip>跳到卡牌</a>
+<header>
+  <h1>Manosaba 強度表</h1>
+  <nav aria-label="頁面"><a href="#" data-go="main">角色與卡牌</a><a href="#how" data-go="how">怎麼算的</a></nav>
+  <small>單人・進階 10・<span id="built"></span></small>
+  <button id="theme"><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1a7 7 0 1 0 9 9A6 6 0 0 1 6 1z"/></svg><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM7.2 0h1.6v3H7.2zm0 13h1.6v3H7.2zM0 7.2h3v1.6H0zm13 0h3v1.6h-3zM1.8 2.9l1.1-1.1L5 3.9 3.9 5zM11 12.1l1.1-1.1 2.1 2.1-1.1 1.1zM1.8 13.1 3.9 11 5 12.1l-2.1 2.1zM11 3.9l2.1-2.1 1.1 1.1L12.1 5z"/></svg><span></span></button>
+</header>
+
+<main id="app" data-open="0">
+  <section id="rank" aria-labelledby="rk"><div><h2 id="rk">角色通關率</h2><p id="avg"></p><div id="list"></div></div></section>
+  <section id="sheet" aria-label="卡牌強弱">
+    <a class="back" href="#">回到全部角色</a>
+    <div class="who" id="who"></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="搜尋卡名或效果" aria-label="搜尋卡名或效果">
+      <label>稀有度 <select id="rar"></select></label>
+      <label><input type="checkbox" id="shared">包含共用卡</label>
+      <div class="seg" role="group" aria-label="排列方式"><button data-mode="band">依強弱</button><button data-mode="table">表格</button></div>
+    </div>
+    <p class="key" id="key"></p>
+    <p class="sr" id="count" role="status"></p>
+    <div id="cards"></div>
+    <p class="note" id="note"></p>
+    <a class="back" href="#">回到全部角色</a>
+  </section>
+</main>
+
+<main id="howto" hidden>
+  <section><h2>通關率</h2><p>遊戲內的自動戰鬥 bot 把每位角色從頭打到尾，打完三幕算通關。進階 10 的第三幕要連打兩隻頭目，中間沒有休息。數字是 bot 的表現，不等於真人的勝率，適合拿來比較角色之間的強弱。長條上的細線是 95% 誤差範圍；兩位角色的範圍重疊時，不能確定誰比較強。</p></section>
+  <section><h2>比跳過多幾分</h2><p>bot 在三成的卡牌獎勵隨機選牌，再比較「拿這張卡」和「跳過」之後的整局分數。整局分數是到達的層數，加上每打倒一隻頭目 10 分、通關 30 分。0 分代表拿不拿都一樣，負分代表拿了反而比較差。</p></section>
+  <section><h2>強度</h2><p>把第一、二幕「比跳過多幾分」的平均，和同一位角色、同稀有度的卡相比：正好在中間是 1.00，多得越多數字越大。比中間差很多時會低於 0，不是錯誤。第三幕只列出來參考，不算進強度。這是強弱，不是官方的禁止或限制。</p><ol id="scale"></ol></section>
+  <section><h2>看的時候要注意</h2><ul>
+    <li>強度只能在同一位角色裡比，不能拿不同角色的卡互相比。</li>
+    <li>中間值的卡也可能不如跳過。</li>
+    <li>結果包含「bot 會不會用」。需要複雜配合的卡可能被低估。</li>
+    <li>很少或不會出現在卡牌獎勵的卡，是途中直接加進牌組測的，誤差約為三倍。</li>
+    <li>起始牌的強度來自另一種測試：起始牌組多一張或少一張時，第一幕的戰鬥差多少。</li>
+    <li>目前只有單人結果，多人限定的卡沒有分數。</li></ul></section>
+</main>
+
+<noscript><p style="padding:24px">這個頁面需要開啟 JavaScript 才能顯示資料。</p></noscript>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById("data").textContent), $ = (i) => document.getElementById(i);
+  const RAR = { Common: "普通", Uncommon: "罕見", Rare: "稀有", Ancient: "先古", Basic: "起始" }, KIND = { Attack: "攻擊", Skill: "技能", Power: "能力" }, RO = Object.keys(RAR);
+  const BANDS = [["強", 1.4, "1.40 以上"], ["偏強", 1.15, "1.15～1.39"], ["普通", .85, "0.85～1.14"], ["偏弱", .6, "0.60～0.84"], ["弱", -Infinity, "0.59 以下"]];
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const pct = (x) => Math.round(100 * x) + "%", neg = (x, d) => (x < 0 ? "−" : "") + Math.abs(x).toFixed(d), sg = (x) => (x == null ? "沒有資料" : (x > 0 ? "+" : "") + neg(x, 1));
+  const r2 = (x) => Math.round(x * 100) / 100, band = (c) => BANDS.findIndex((b) => r2(c.v) >= b[1]);
+  const unsure = (c) => { const b = band(c); return c.lo == null || (b === 2 && c.hi - c.lo > .8) || (b < 2 && !(c.lo > 1)) || (b > 2 && !(c.hi < 1)); };
+  const vars = (k) => `style="--c:var(--b${k});--i:var(--i${k})"`;
+  const worse = (c) => c.p != null && c.p + 1.64 * (c.se || 0) < 0;
+  const S = { ch: D.chars[0].id, mode: "band", key: "v", dir: -1, open: null };
+  const cur = () => D.chars.find((c) => c.id === S.ch);
+
+  $("built").textContent = D.built;
+  $("avg").innerHTML = `平均 ${pct(D.avg.win)}。細線是誤差範圍，<br>相鄰幾名的差距可能只是誤差。`;
+
+  $("list").innerHTML = D.chars.map((c, i) => {
+    const lo = Math.max(0, c.win - c.err), hi = Math.min(1, c.win + c.err);
+    return `<button class="r" data-ch="${c.id}"><i><span class="sr">第 </span>${i + 1}<span class="sr"> 名</span></i><span>${esc(c.zh)}</span><b><span class="sr">通關率 </span>${pct(c.win)}</b><span class="bar" role="img" aria-label="誤差範圍 ${pct(lo)} 到 ${pct(hi)}"><s style="width:${100 * c.win}%"></s><u style="left:${100 * lo}%;width:${100 * (hi - lo)}%;--at:${hi > lo ? 100 * (c.win - lo) / (hi - lo) : 0}%"></u></span><em>第一幕 ${pct(c.act1)}</em></button>`;
+  }).join("");
+  $("rar").innerHTML = `<option value="">全部</option>` + RO.slice(0, 4).map((r) => `<option value="${r}">${RAR[r]}</option>`).join("");
+  $("scale").innerHTML = BANDS.map((b, k) => `<li ${vars(k)}><b>${b[0]}</b><span>${b[2]}</span></li>`).join("");
+
+  function detail(c) {
+    const kind = [RAR[c.r], KIND[c.k], c.c == null ? "" : c.c === -1 ? "不能打出" : `${c.c} 費`, c.s ? "共用卡" : ""].filter(Boolean).join("・");
+    const more = c.p == null ? "" : `，拿了比跳過${c.p < 0 ? "少" : "多"} ${Math.abs(c.p).toFixed(1)} 分`;
+    return `<div class="card" id="detail"><h4>${esc(c.t)}<span>${kind}</span></h4>
+      <p class="sum">強度 <b>${neg(c.v, 2)}</b>${more}${unsure(c) ? "（誤差大，還不能確定）" : ""}</p>
+      <pre>${esc(c.d)}</pre>${c.e ? `<pre class="mute">「${esc(c.t)}」：${esc(c.e)}</pre>` : ""}${c.u && c.u !== c.d ? `<pre class="mute">升級後：${esc(c.u)}</pre>` : ""}${/X/.test(c.d) && c.x ? `<p class="mute">X 依戰況變動。</p>` : ""}
+      ${c.a ? `<dl><div><dt>各幕拿到時</dt></div>${c.a.map((x, i) => x == null ? "" : `<div><dt>第${"一二三"[i]}幕</dt><dd>${sg(x)} 分</dd></div>`).join("")}</dl>` : ""}
+      <p class="mute fine">${[c.lo == null ? "" : `強度的誤差範圍 ${neg(c.lo, 2)}～${neg(c.hi, 2)}`, c.g != null ? `升級後約 ${neg(c.v + c.g, 2)}` : "", c.n ? `${c.n} 筆資料${c.src === "add" ? "（途中加入測得）" : ""}` : ""].filter(Boolean).join("，")}</p></div>`;
+  }
+  const hit = (c, q) => !q || (c.t + c.id + c.d + (c.u || "") + (c.e || "")).toLowerCase().includes(q), query = () => $("q").value.trim().toLowerCase();
+  function pool() {
+    const q = query(), r = $("rar").value, sh = $("shared").checked;
+    return cur().cards.filter((c) => (sh || !c.s) && (!r || c.r === r) && hit(c, q)).sort((a, b) => b.v - a.v);
+  }
+  const chip = (c) => `<button class="chip${unsure(c) ? " unsure" : ""}" data-card="${c.id}" aria-expanded="${c.id === S.open}"${c.id === S.open ? ' aria-controls="detail"' : ""}>${esc(c.t)} ${c.s ? "<small>共用</small> " : ""}<b><span class="sr">強度 </span>${neg(c.v, 2)}</b>${worse(c) ? " <small>不如跳過</small>" : ""}${unsure(c) ? `<span class="sr">，還不能確定</span>` : ""}</button>`;
+  function place() {   // the opened card sits right under the row of its chip
+    const c = document.querySelector(".chips .card"), b = document.querySelector('.chip[aria-expanded="true"]');
+    if (!c || !b) return;
+    b.parentNode.append(c);   // measured with the card at the end: taking it out would change the page height
+    let last = b; for (const x of b.parentNode.querySelectorAll(".chip")) if (Math.abs(x.offsetTop - b.offsetTop) < 8) last = x;
+    last.after(c);
+  }
+  function draw() {
+    const L = pool(), q = query(), filtered = q || $("rar").value, basics = S.mode === "band" && !$("rar").value ? cur().starters.filter((c) => hit(c, q)).sort((a, b) => b.v - a.v) : [];
+    if (S.open && ![...L, ...basics].some((c) => c.id === S.open)) { S.open = null; url(); }   // filtered out: the address must not name it
+    document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === S.mode));
+    const hidden = $("shared").checked || !q ? 0 : cur().cards.filter((c) => c.s && (!$("rar").value || c.r === $("rar").value) && hit(c, q)).length;
+    const more = hidden ? `<p class="none">共用卡有 ${hidden} 張符合。<button class="link" data-shared>顯示共用卡</button></p>` : "";
+    $("key").innerHTML = `強度 <b>1.00 是中間值</b>，不代表值得拿；標「<b>不如跳過</b>」的卡，平均來說拿了比不拿差。${S.mode === "band" ? "<i>虛線框</i>" : "「不確定」"}是誤差大，還不能確定偏強或偏弱。<a class="link" href="#how">怎麼算的</a>`;
+    $("count").textContent = filtered ? `${L.length} 張符合${hidden ? `，另有 ${hidden} 張共用卡` : ""}` : "";
+    if (!L.length) { $("cards").innerHTML = more || `<p class="none">沒有符合的卡。<button class="link" data-clear>清除搜尋條件</button></p>`; return; }
+    if (S.mode === "band") {
+      const st = basics, so = st.find((c) => c.id === S.open);
+      $("cards").innerHTML = more + BANDS.map((b, k) => {
+        const M = L.filter((c) => band(c) === k), o = M.find((c) => c.id === S.open);
+        return `<section class="band" ${vars(k)}><h3>${b[0]}<small>${M.length} 張</small><small>${b[2]}</small></h3><div class="chips">` + (M.map(chip).join("") || `<span class="none">${filtered ? "沒有符合的卡" : "沒有"}</span>`) + (o ? detail(o) : "") + `</div></section>`;
+      }).join("") + (st.length ? `<section class="band" id="start" style="--c:var(--sheet);--i:var(--ink)"><h3>起始牌<small>另一種測法<br>不能和上面比</small></h3><div class="chips">${st.map(chip).join("")}${so ? detail(so) : ""}</div></section>` : "");
+      place(); return;
+    }
+    const cols = [["t", "卡名"], ["v", "強度", 1], ["p", "比跳過多幾分", 1], ["r", "稀有度", 0, "opt"], ["k", "類型", 0, "opt"], ["c", "費用", 1, "opt"]];
+    const val = (c) => S.key === "r" ? RO.indexOf(c.r) : S.key === "c" ? (c.c === "X" ? 99 : c.c ?? -2) : S.key === "k" ? KIND[c.k] || "" : c[S.key];
+    L.sort((a, b) => { const x = val(a), y = val(b); return (typeof x === "string" ? x.localeCompare(y, "zh-Hant") : x - y) * S.dir || b.v - a.v; });
+    $("cards").innerHTML = more + `<div class="scroll"><table><thead><tr><th><span>強弱</span></th>${cols.map(([k, l, n, o]) => `<th class="${n ? "n" : ""} ${o || ""}"${S.key === k ? ` aria-sort="${S.dir > 0 ? "ascending" : "descending"}"` : ""}><button data-k="${k}">${l}${S.key === k ? `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 2h10L5 9z"/></svg>` : ""}</button></th>`).join("")}</tr></thead><tbody>`
+      + L.map((c) => `<tr data-row="${c.id}"><td class="k" ${vars(band(c))}><span>${BANDS[band(c)][0]}</span></td><td><button data-card="${c.id}" aria-expanded="${c.id === S.open}">${esc(c.t)}</button>${c.s ? ` <small class="mute">共用</small>` : ""}${worse(c) ? ` <small class="mute">不如跳過</small>` : ""}${unsure(c) ? ` <small class="mute">不確定</small>` : ""}</td><td class="n"><b>${neg(c.v, 2)}</b></td><td class="n">${sg(c.p)}</td><td class="opt">${RAR[c.r] || ""}</td><td class="opt">${KIND[c.k] || ""}</td><td class="n opt">${c.c ?? "–"}</td></tr>${c.id === S.open ? `<tr class="open"><td colspan="7">${detail(c)}</td></tr>` : ""}`).join("") + `</tbody></table></div>`;
+  }
+  function sheet() {
+    const c = cur();
+    document.querySelectorAll(".r").forEach((b) => b.dataset.ch === S.ch ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+    if ($("who").dataset.ch !== S.ch) $("who").innerHTML = `<h2 tabindex="-1">${esc(c.zh)}</h2><span><strong>${pct(c.win)}</strong>通關</span><span class="mute">${pct(c.act1)} 過第一幕，共 ${c.n} 局，誤差 ±${Math.round(100 * c.err)}%</span>`;
+    $("who").dataset.ch = S.ch;
+    const by = {};
+    for (const x of c.unscored) if (!x.s) (by[x.why] ??= []).push(esc(x.t));
+    $("note").innerHTML = Object.entries(by).map(([w, l]) => `${w}，沒有分數（${l.length} 張）：${l.join("、")}。`).join("<br>");
+    draw();
+  }
+  const narrow = matchMedia("(max-width: 900px)");
+  let listY = 0, enter = false, first = true;
+  const hash = () => { try { return decodeURIComponent(location.hash.slice(1)).split("/"); } catch { return [""]; } };   // #Character or #Character/Card
+  const url = () => history.replaceState(null, "", "#" + S.ch + (S.open ? "/" + S.open : ""));
+  function route() {
+    const [h, card] = hash(), ch = D.chars.some((c) => c.id === h), how = h === "how";
+    const was = $("app").dataset.open, before = S.ch;
+    if (ch) {
+      if (S.ch !== h) $("q").value = "";
+      S.ch = h;
+      const c = [...cur().cards, ...cur().starters].find((x) => x.id === card);
+      S.open = c ? c.id : null;
+      if (c?.s) $("shared").checked = true;
+      if (c) $("rar").value = "";
+      if (c && cur().starters.includes(c)) S.mode = "band";
+    }
+    $("howto").hidden = !how; $("app").hidden = how; $("app").dataset.open = ch ? "1" : "0";
+    document.querySelectorAll("[data-go]").forEach((a) => (a.dataset.go === "how") === how ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    document.title = how ? "怎麼算的｜Manosaba 強度表" : ch ? `${cur().zh}｜Manosaba 強度表` : "Manosaba 強度表";
+    if (!how) { sheet(); document.querySelector('[data-go="main"]').dataset.back = ch ? h : ""; $("count").textContent = `${cur().zh}，通關率 ${pct(cur().win)}`; }
+    else scrollTo(0, 0);
+    document.querySelector(".skip").hidden = how;
+    if (how) return;
+    if (narrow.matches && ch && was === "0") $("who").firstChild.focus({ preventScroll: true });
+    if (narrow.matches && !ch && was === "1") document.querySelector(`.r[data-ch="${S.ch}"]`).focus({ preventScroll: true });
+    if (enter || (!narrow.matches && before !== S.ch && $("who").getBoundingClientRect().top < 0)) scrollTo(0, 0);
+    if (S.open && (first || before !== S.ch)) document.querySelector(".card")?.scrollIntoView({ block: "center" });
+    const box = $("list").parentNode, row = document.querySelector(".r[aria-current]");
+    if (first && box.scrollHeight > box.clientHeight) box.scrollTop = row.offsetTop - box.clientHeight / 2;
+    enter = first = false;
+  }
+  function toggle(id) { S.open = S.open === id ? null : id; draw(); url(); const b = document.querySelector(`#cards [data-card="${id}"]`); b?.focus({ preventScroll: true }); if (S.open) document.querySelector("#cards .card")?.scrollIntoView({ block: "nearest" }); }
+  const root = document.documentElement, system = matchMedia("(prefers-color-scheme: dark)");
+  const paint = (t) => { root.dataset.theme = t; $("theme").lastChild.textContent = t === "dark" ? "白天模式" : "黑暗模式"; document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#0d0f12" : "#16181d"; };
+  paint(root.dataset.theme);
+  $("theme").addEventListener("click", () => { const t = root.dataset.theme === "dark" ? "light" : "dark"; paint(t); try { localStorage.setItem("theme", t); } catch {} });
+  system.addEventListener("change", (e) => { let t; try { t = localStorage.getItem("theme"); } catch {} if (!t) paint(e.matches ? "dark" : "light"); });
+  document.addEventListener("click", (e) => {
+    const t = (a) => e.target.closest(`[${a}]`), ch = t("data-ch"), k = t("data-k"), m = t("data-mode"), row = t("data-card") || t("data-row");
+    if (ch) { listY = scrollY; enter = narrow.matches; location.hash = ch.dataset.ch; }
+    else if (t("data-skip")) { e.preventDefault(); $("q").focus(); }
+    else if (t("data-shared")) { $("shared").checked = true; draw(); $("shared").focus(); }
+    else if (t("data-clear")) { $("q").value = ""; $("rar").value = ""; draw(); $("q").focus(); }
+    else if (m) { S.mode = m.dataset.mode; draw(); }
+    else if (k) { S.dir = S.key === k.dataset.k ? -S.dir : ["v", "p"].includes(k.dataset.k) ? -1 : 1; S.key = k.dataset.k; draw(); document.querySelector(`th [data-k="${S.key}"]`)?.focus(); }
+    else if (row) toggle(row.dataset.card || row.dataset.row);
+  });
+  document.querySelectorAll('a[href="#"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); history.pushState(null, "", location.pathname + location.search); const how = !$("howto").hidden; if (how && a.dataset.back) { location.hash = a.dataset.back; return; } route(); if (narrow.matches && !how) { scrollTo(0, listY); document.querySelector(`.r[data-ch="${S.ch}"]`).focus({ preventScroll: true }); } else scrollTo(0, 0); }));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.open && e.target !== $("q")) toggle(S.open); });
+  let W = innerWidth; addEventListener("resize", () => { if (innerWidth !== W) { W = innerWidth; place(); } });
+  ["q", "rar", "shared"].forEach((i) => $(i).addEventListener("input", draw));
+  addEventListener("hashchange", route); addEventListener("popstate", route);
+  route();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+# Builds the card strength page and publishes it for Cloudflare Pages.
+#
+#   push to master  -> build, then replace the branch "web" with the finished page (one commit, only the page)
+#   other pushes and pull requests -> build only, as a check
+#
+# Cloudflare Pages is connected to this repository with production branch "web", no build command and output directory "/".
+# The repository itself is far too large (1.5 GB of images and video) to be cloned for every deployment, hence the small branch.
+# No secret or API token is needed. The numbers come from committed files; nothing is simulated here (see tools/card_balance/SKILL.md).
+name: Card strength page
+
+on:
+  push:
+    branches: [master, pre]
+    paths:
+      - "tools/card_score/build_v2.py"
+      - "tools/card_score/report_template_v2.html"
+      - "tools/card_score/output/*.json"
+      - "tools/HeadlessSim/output/upgrade_gaps_detail.json"
+      - "Manosaba/Characters/Common/CommonCardExclusions.cs"
+      - ".github/workflows/card-web.yml"
+  pull_request:
+    paths:
+      - "tools/card_score/build_v2.py"
+      - "tools/card_score/report_template_v2.html"
+      - "tools/card_score/output/*.json"
+      - "tools/HeadlessSim/output/upgrade_gaps_detail.json"
+      - "Manosaba/Characters/Common/CommonCardExclusions.cs"
+      - ".github/workflows/card-web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: card-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/card_score/
+            /tools/HeadlessSim/output/upgrade_gaps_detail.json
+            /Manosaba/Characters/Common/CommonCardExclusions.cs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the page
+        run: python tools/card_score/build_v2.py --site site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: card-web
+          path: site
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: card-web
+          path: site
+      - name: Replace the branch "web"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s site/index.html
+          cd site
+          git init -q -b web
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Card strength page from ${GITHUB_SHA::8}"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" web

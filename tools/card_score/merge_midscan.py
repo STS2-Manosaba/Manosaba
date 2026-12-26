@@ -83,8 +83,20 @@ if _old.exists():
     for ch, v in _raw.get("base", {}).items():
         if ch not in have:
             bstat[ch] = v
-raw = {"cards": {f"{c}|{k}": [s[0], s[1] if s[1] == s[1] else None, *s[2:8]] for (c, k), s in S.items()},
-       "reach": {f"{c}|{k}": v for (c, k), v in reach.items()}, "base": bstat}
+# 隨機選牌資料（tools/card_values/fit.py --write → output/pick_stats.json）：量的是同一件事（拿到這張卡比不拿多幾分），
+# 誤差約為逐張掃描的三分之一。有這份資料的卡一律改用它；其餘（原版角色、不會出現在卡牌獎勵的卡）沿用中途加卡掃描。
+_ps = HERE / "output" / "pick_stats.json"
+from_picks = set()
+if _ps.exists():
+    _p = json.loads(_ps.read_text(encoding="utf-8"))
+    for key, v in _p["cards"].items():
+        ch, card = key.split("|")
+        S[(ch, card)] = (v[0], v[1], *v[2:8])
+        reach[(ch, card)] = [v[4], v[4]]
+        from_picks.add((ch, card))
+    bstat.update(_p["base"])
+raw = {"cards": {f"{c}|{k}": [s[0], s[1] if s[1] == s[1] else None, *s[2:8]] for (c, k), s in S.items() if (c, k) not in from_picks},
+       "reach": {f"{c}|{k}": v for (c, k), v in reach.items() if (c, k) not in from_picks}, "base": bstat}
 # 每位角色各自校正：1.00 = 該角色可拿到的卡（專屬＋共用）同稀有度中位數。
 # 強角色加卡容易到頂、弱角色容易受益，跨角色直接比 Δ 會混進角色強弱。
 anchor = "per_char"
