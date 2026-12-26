@@ -9,6 +9,10 @@
 # Round 1 also runs the basic-card gauntlet (+1/-1 copy of every starter card).
 # Then report.py writes report.md / report.json in the run folder.
 #
+# The bot picks cards by output/pick_run_values.json (value of a card measured in full runs, tools/card_values). For a changed card that
+# table still holds the value from BEFORE the change, so both sides play with a copy without the changed cards (changed_cards.py finds them
+# from the snapshot's commit, plus -Cards); their re-valued pick value from step 1 counts instead.
+#
 # Usage examples (from repo root):
 #   powershell -File tools/card_balance/check.ps1 -Character TonoHanna -Cards Suspicion,Thrifty -Baseline before_hanna
 #   powershell -File tools/card_balance/check.ps1 -Character TonoHanna -Cards AngelsDice -Variant angel_energy -Quick
@@ -31,6 +35,9 @@ param(
     [string]$CandPolicy = ""
 )
 $ErrorActionPreference = "Stop"
+# Python prints Chinese: without this it crashes on a console that is not UTF-8 (Japanese, Korean, ... Windows)
+$env:PYTHONUTF8 = "1"
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
 $sim = Resolve-Path (Join-Path $PSScriptRoot "..\HeadlessSim")
 Set-Location $sim
 if ($Quick) { $Iters = 1; $Runs = 120; $GSeeds = 6 }
@@ -38,6 +45,8 @@ if (-not $Baseline -and -not $Variant -and -not $Override -and -not $CandPolicy)
 if (-not $Tag) { $Tag = "$Character-$(Get-Date -Format MMdd-HHmm)" }
 $run = Join-Path $PSScriptRoot "runs\$Tag"
 New-Item -ItemType Directory -Force $run | Out-Null
+# Windows can refuse WaitForExit ("Access is denied") when a process ends at that very moment: then wait by its id
+function Wait-All($ps) { foreach ($x in $ps) { try { $x.WaitForExit() } catch { Wait-Process -Id $x.Id -ErrorAction SilentlyContinue } } }
 function Log($m) { "$(Get-Date -Format HH:mm:ss) $m" | Tee-Object -FilePath "$run\progress.log" -Append }
 
 # own HeadlessSim build so running sims elsewhere do not lock it
@@ -68,6 +77,12 @@ if ($Baseline) {
 @{ character = $Character; cards = $Cards; baseline = $Baseline; variant = $Variant; override = $Override; iters = $Iters; runs = $Runs; gseeds = $GSeeds; seed = $Seed } |
     ConvertTo-Json | Out-File "$run\config.json" -Encoding ascii
 
+# changed cards: their measured value is out of date -> both sides use a pick table without them
+$found = python (Join-Path $PSScriptRoot "changed_cards.py") --character $Character --baseline "$Baseline" --cards "$Cards" --table "$run\table.json"
+if ($LASTEXITCODE -ne 0) { throw "changed_cards.py failed: $found" }
+$found | ForEach-Object { Log $_ }
+$tab = "--pick-run-values `"$run\table.json`""
+
 function Start-Sim($side, $argline, $log) {
     # cmd sets MANOSABA_BIN per process (baseline side only) and redirects output to the log file
     $envset = if ($side -eq "base" -and $baseBin) { "set `"MANOSABA_BIN=$baseBin`"&& " } else { "set MANOSABA_BIN=&& " }
@@ -87,7 +102,7 @@ for ($it = 1; $it -le $Iters; $it++) {
             $p += Start-Sim $side "gauntlet $Character --runs $BSeeds --basic --ctx-tag cb_$Tag-$side --asc 10 --search 0 --policy $($pol[$side]) $gArgs $($sides[$side]) $($gx[$side])" "$run\b_$side.log"
         }
     }
-    $p | ForEach-Object { $_.WaitForExit() }
+    Wait-All $p
     Get-ChildItem output -Filter "ctxgauntlet_cb_$Tag-*" | Move-Item -Destination $run -Force
     Get-ChildItem output -Filter "vgauntlet_cb_$Tag-*" | Move-Item -Destination $run -Force
     Log "iter $it : re-value picks"
@@ -103,10 +118,10 @@ for ($it = 1; $it -le $Iters; $it++) {
         for ($s = 0; $s -lt $Shards; $s++) {
             $n = [Math]::Min($per, $Runs - $s * $per)
             if ($n -le 0) { break }
-            $p += Start-Sim $side "run $Character --runs $n --seed $($Seed + $s * $per) --asc 10 --search 0 --policy $($pol[$side]) $($sides[$side]) --sim-values `"$run\values_${side}_$it.json`" --json `"$run\it$it\${side}_$s.json`"" "$run\r_${side}_${it}_$s.log"
+            $p += Start-Sim $side "run $Character --runs $n --seed $($Seed + $s * $per) --asc 10 --search 0 --policy $($pol[$side]) $($sides[$side]) $tab --sim-values `"$run\values_${side}_$it.json`" --json `"$run\it$it\${side}_$s.json`"" "$run\r_${side}_${it}_$s.log"
         }
     }
-    $p | ForEach-Object { $_.WaitForExit() }
+    Wait-All $p
     foreach ($side in $sides.Keys) { python (Join-Path $PSScriptRoot "merge_runs.py") "$run\it$it\$side.json" "$run\it$it\${side}_*.json" }
 }
 # run-level strength of the changed cards (same measure as the web's main score): card added mid-run (floors 2-35),
@@ -117,10 +132,10 @@ if ($Cards) {
     $cl = $Cards.Split(",")
     foreach ($side in $sides.Keys) {
         for ($s = 0; $s -lt $cl.Count; $s++) {
-            $p += Start-Sim $side "midscan $Character --cards $($cl[$s]) --runs 120 --seed 1 --asc 10 --policy $($pol[$side]) --add-floor 2-35 --csv-prefix cb_$Tag-ms-$side-$s $($sides[$side]) --sim-values `"$run\values_${side}_$Iters.json`"" "$run\ms_${side}_$s.log"
+            $p += Start-Sim $side "midscan $Character --cards $($cl[$s]) --runs 120 --seed 1 --asc 10 --policy $($pol[$side]) --add-floor 2-35 --csv-prefix cb_$Tag-ms-$side-$s $($sides[$side]) $tab --sim-values `"$run\values_${side}_$Iters.json`"" "$run\ms_${side}_$s.log"
         }
     }
-    $p | ForEach-Object { $_.WaitForExit() }
+    Wait-All $p
     foreach ($side in $sides.Keys) {
         New-Item -ItemType Directory -Force "$run\midscan_$side" | Out-Null
         Get-ChildItem output -Directory -Filter "cb_$Tag-ms-$side-*" | ForEach-Object {

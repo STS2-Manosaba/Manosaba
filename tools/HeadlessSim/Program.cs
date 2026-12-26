@@ -261,6 +261,22 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                 Console.WriteLine("SHARD DONE");
                 return 0;
             }
+            case "cardvars":   // cardvars <out.json>: the real numbers of every mod card, plain and upgraded, for the text on the web page (card_score.py)
+            {
+                Dictionary<string, object> Vars(MegaCrit.Sts2.Core.Models.CardModel c) => c.DynamicVars.Values.GroupBy(v => v.Name).ToDictionary(g => g.Key, g =>
+                    g.First() is MegaCrit.Sts2.Core.Localization.DynamicVars.CalculatedVar ? (object)"calc" : g.First().BaseValue);
+                var table = new SortedDictionary<string, object>(StringComparer.Ordinal);
+                foreach (var c in MegaCrit.Sts2.Core.Models.ModelDb.AllCards.Where(c => c.GetType().Assembly.GetName().Name == "Manosaba"))
+                {
+                    var plain = c.ToMutable();
+                    Dictionary<string, object>? up = null;
+                    if (plain.IsUpgradable) { var m = c.ToMutable(); Policy.UpgradeInternalCompat(m); m.FinalizeUpgradeInternal(); up = Vars(m); }
+                    table[c.GetType().Name] = new { b = Vars(plain), u = up };
+                }
+                File.WriteAllText(who, System.Text.Json.JsonSerializer.Serialize(table).Replace("},\"", "},\n\"") + "\n");
+                Console.WriteLine($"{table.Count} cards -> {who}");
+                return 0;
+            }
             case "mprun":   // mprun A,B[,C] --runs N --seed S [--json out.json]: one party, N seeds
             {
                 var all = new List<RunResult>();

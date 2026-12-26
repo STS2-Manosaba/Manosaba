@@ -17,6 +17,9 @@ param(
     [switch]$NoApply
 )
 $ErrorActionPreference = "Stop"
+# Python prints Chinese: without this it crashes on a console that is not UTF-8 (Japanese, Korean, ... Windows)
+$env:PYTHONUTF8 = "1"
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
 $here = $PSScriptRoot
 $all = @("NikaidoHiro", "TonoHanna", "TachibanaSherry", "SawatariCoco", "ShitoAlisa", "HasumiLeia", "HikamiMeruru",
          "JogasakiNoah", "KurobeNanoka", "NatsumeAnan", "SaekiMiria", "SakurabaEma")

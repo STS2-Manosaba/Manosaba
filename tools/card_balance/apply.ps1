@@ -1,6 +1,8 @@
 # Sync an ACCEPTED card change (already in the game code and built) into the bot and the web report, for one character.
 #   1) card_score.py              -> static card data (titles, text, cost) for the web report
-#   2) pick values                -> merge the character's re-valued picks from a check.ps1 run into output/card_sim_values.json
+#   2) pick values                -> merge the character's re-valued picks from a check.ps1 run into output/card_sim_values.json, then measure
+#                                    this character's cards in full runs with random picks (tools/card_values) -> output/pick_run_values.json
+#                                    (what the bot picks by) and card_score/output/pick_stats.json (the web's main score)
 #   3) play effects               -> drop stale learned effects of the changed cards, re-learn with --learn-effects runs
 #   4) web scores                 -> refresh that character's 240 runs (act-1 / win rate + snapshots), snapshot gauntlet of its pool,
 #                                    basic-card gauntlet of its starter cards, then merge_dsim + build_report (other characters keep their data)
@@ -8,9 +10,13 @@
 # Usage: powershell -File tools/card_balance/apply.ps1 -Tag <check run tag> [-Cards A,B] [-SkipWeb]
 #        powershell -File tools/card_balance/apply.ps1 -Character <Char> [-Values <pick values json>]   (no check run: rebuild web data;
 #        pick values are merged only when -Values is given; play effects are relearned only for -Cards)
+#        -ExploreRuns 0: keep the present table (it was just measured for all characters); default 1800 runs
 # Keep this file ASCII.
-param([string]$Tag = "", [string]$Character = "", [string]$Values = "", [string]$Cards = "", [switch]$SkipWeb, [int]$LearnRuns = 60, [string]$Bin = "CB")
+param([string]$Tag = "", [string]$Character = "", [string]$Values = "", [string]$Cards = "", [switch]$SkipWeb, [int]$LearnRuns = 60, [int]$ExploreRuns = 1800, [string]$Bin = "CB")
 $ErrorActionPreference = "Stop"
+# Python prints Chinese: without this it crashes on a console that is not UTF-8 (Japanese, Korean, ... Windows)
+$env:PYTHONUTF8 = "1"
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
 if ($Tag) {
     $run = Join-Path $PSScriptRoot "runs\$Tag"
     $cfg = Get-Content "$run\config.json" -Raw | ConvertFrom-Json
@@ -27,14 +33,30 @@ $sim = Resolve-Path (Join-Path $PSScriptRoot "..\HeadlessSim")
 $score = Resolve-Path (Join-Path $PSScriptRoot "..\card_score")
 $bak = Join-Path $run "backup"
 New-Item -ItemType Directory -Force $bak | Out-Null
+# Windows can refuse WaitForExit ("Access is denied") when a process ends at that very moment: then wait by its id
+function Wait-All($ps) { foreach ($x in $ps) { try { $x.WaitForExit() } catch { Wait-Process -Id $x.Id -ErrorAction SilentlyContinue } } }
 function Log($m) { "$(Get-Date -Format HH:mm:ss) $m" | Tee-Object -FilePath "$run\apply.log" -Append }
+# run a python script, log its last line, and STOP when it fails (its output is in py.log)
+function Py {
+    $o = & python @args
+    $rc = $LASTEXITCODE
+    $o | Out-File "$run\py.log" -Append -Encoding utf8
+    if ($rc -ne 0) { throw "python $($args -join ' ') failed, see $run\py.log" }
+    $o | Select-Object -Last 1 | ForEach-Object { Log $_ }
+}
 if ($Tag -and -not $Values) {
     $it = (Get-ChildItem $run -Directory -Filter "it*" | ForEach-Object { [int]$_.Name.Substring(2) } | Measure-Object -Maximum).Maximum
     $Values = "$run\values_cand_$it.json"
 }
 
+# the simulator must hold the present bot rules
+Push-Location $sim; dotnet build . -o "bin/$Bin/net9.0" -nologo | Select-String " error " | ForEach-Object { Log $_.Line }; $rc = $LASTEXITCODE; Pop-Location
+if ($rc -ne 0) { throw "HeadlessSim did not build" }
+
 Log "1/4 static card data"
-Push-Location $score; python card_score.py | Select-Object -Last 1 | ForEach-Object { Log $_ }; Pop-Location
+Push-Location $sim; & dotnet "bin/$Bin/net9.0/HeadlessSim.dll" cardvars "$score\output\card_vars.json" | Select-Object -Last 1 | ForEach-Object { Log $_ }; $rc = $LASTEXITCODE; Pop-Location
+if ($rc -ne 0) { throw "cardvars failed" }
+Push-Location $score; Py card_score.py; Pop-Location
 
 if ($Values) {
     Log "2/4 pick values for $ch (from $Values)"
@@ -42,7 +64,22 @@ if ($Values) {
     python -c "import json,sys; a=json.load(open(r'$sim\output\card_sim_values.json',encoding='utf-8')); b=json.load(open(r'$Values',encoding='utf-8')); a['$ch']=b['$ch']; json.dump(a,open(r'$sim\output\card_sim_values.json','w',encoding='utf-8'),ensure_ascii=False,indent=1); print('merged',len(b['$ch']),'values')" | ForEach-Object { Log $_ }
 } else { Log "2/4 pick values: skipped (no -Values)" }
 
-$bin = "bin/$Bin/net9.0"   # -Bin: HeadlessSim build to use (pass a fresh one so the current bot rules apply)
+# measured pick values: full runs of this character with 30% random card choices, then a refit of its rows. The changed cards start without
+# their old value. The seed block comes from the clock, so a repeated apply adds new information instead of the same runs.
+$cv = Resolve-Path (Join-Path $PSScriptRoot "..\card_values")
+Copy-Item "$sim\output\pick_run_values.json" $bak -Force
+if (Test-Path "$score\output\pick_stats.json") { Copy-Item "$score\output\pick_stats.json" $bak -Force }
+$ctag = "apply_$(Split-Path $run -Leaf)"
+$cseed = 4000000 + [int]((Get-Date).DayOfYear * 1440 + (Get-Date).Hour * 60 + (Get-Date).Minute) * 1000
+if ($ExploreRuns -gt 0) {
+Log "2/4 measure the cards of $ch in full runs ($ExploreRuns runs, resumes if repeated)"
+python "$cv\explore.py" --tag $ctag --chars $ch --runs $ExploreRuns --seed $cseed --drop "$Cards" | Select-Object -Last 1 | ForEach-Object { Log $_ }
+if ($LASTEXITCODE -ne 0) { throw "explore.py failed" }
+python "$cv\fit.py" --tag $ctag --chars $ch --changed "$Cards" --write | Tee-Object -FilePath "$run\fit.txt" | Select-String "CHANGED|WARNING|check|random choices|written" | ForEach-Object { Log $_.Line }
+if ($LASTEXITCODE -ne 0) { throw "fit.py failed, see $run\fit.txt" }
+} else { Log "2/4 card values in full runs: skipped (-ExploreRuns 0), present table kept" }
+
+$bin = "bin/$Bin/net9.0"   # -Bin: name of the simulator build folder (built above)
 Set-Location $sim
 if (-not $Cards) { Log "3/4 play effects: skipped (no -Cards)" } else {
 Log "3/4 play effects for: $Cards"
@@ -56,7 +93,7 @@ for f in glob.glob(r'output\effects\*.json'):
 print('removed',n,'stale effect entries')" | ForEach-Object { Log $_ }
 & dotnet "$bin/HeadlessSim.dll" run $ch --runs $LearnRuns --seed 31000 --asc 10 --search 0 --policy output/policy.json --learn-effects | Select-Object -Last 1 | ForEach-Object { Log $_ }
 # merge output/effects into output/card_effects.json (embedded in the mod; rebuild the mod afterwards)
-python merge_effects.py | Select-Object -Last 1 | ForEach-Object { Log $_ }
+Py merge_effects.py
 }
 
 if ($SkipWeb) { Log "skip web"; exit 0 }
@@ -70,7 +107,15 @@ if (-not $snap) { $snap = "final1_a10"; New-Item -ItemType Directory -Force "out
 Log "web data folder: $snap"
 if (Test-Path "output\$snap\$ch.json") { Copy-Item "output\$snap\$ch.json" $bak -Force }
 # 240 runs (60 runs = +-6% on the act-1 rate shown on the web; 240 runs = +-3%)
-& dotnet "$bin/HeadlessSim.dll" run $ch --runs 240 --seed 11000 --asc 10 --search 0 --room-snapshots --policy output/policy.json --json "output\$snap\$ch.json" | Select-Object -Last 1 | ForEach-Object { Log $_ }
+# in shards of consecutive seeds (same result as one process), merged back in seed order
+$p = @()
+for ($s = 0; $s -lt 8; $s++) {
+    $p += Start-Process dotnet -ArgumentList "$bin/HeadlessSim.dll run $ch --runs 30 --seed $(11000 + 30 * $s) --asc 10 --search 0 --room-snapshots --policy output/policy.json --json `"$run\web_r_$s.json`"" -NoNewWindow -PassThru -RedirectStandardOutput "$run\web_r_$s.log"
+}
+foreach ($x in $p) { try { $x.PriorityClass = 'Idle' } catch {} }
+Wait-All $p
+python (Join-Path $PSScriptRoot "merge_runs.py") "output\$snap\$ch.json" "$run\web_r_*.json" | ForEach-Object { Log $_ }
+if ($LASTEXITCODE -ne 0) { throw "the 240 web runs failed, see $run\web_r_*.log" }
 Get-ChildItem output -Filter "dgauntlet_${ch}_*.csv" | Copy-Item -Destination $bak -Force
 Get-ChildItem output -Filter "dgauntlet_${ch}_*.csv" | Remove-Item
 Get-ChildItem output -Filter "bgauntlet_${ch}_*.csv" | Copy-Item -Destination $bak -Force
@@ -78,53 +123,71 @@ Get-ChildItem output -Filter "bgauntlet_${ch}_*.csv" | Remove-Item
 $act2 = @("JogasakiNoah", "KurobeNanoka", "HasumiLeia", "TachibanaSherry")
 $map = if ($act2 -contains $ch) { "--snap-act-map $ch=2" } else { "" }
 $p = @()
-for ($s = 0; $s -lt 3; $s++) {
-    $p += Start-Process dotnet -ArgumentList "$bin/HeadlessSim.dll gauntlet $ch --runs 6 --shard $s/3 --policy output/policy.json --snap-dir $snap --asc 10 --search 0 --anchor $map" -NoNewWindow -PassThru -RedirectStandardOutput "$run\web_g$s.log"
+for ($s = 0; $s -lt 9; $s++) {
+    $p += Start-Process dotnet -ArgumentList "$bin/HeadlessSim.dll gauntlet $ch --runs 6 --shard $s/9 --policy output/policy.json --snap-dir $snap --asc 10 --search 0 --anchor $map" -NoNewWindow -PassThru -RedirectStandardOutput "$run\web_g$s.log"
 }
 # characters whose cards scale with run-long accumulation (Coco: fan count on Live Streaming Equipment, ~14 fans at the
 # act-1 boss, ~30 at the act-2 boss): also test on act-2 boss snapshots (act-2 elites/boss + act-3 fights) and merge both.
-# Separate seed names (S100+) and 6 shards (file names *_Nof6) keep these rows apart from the act-1 rows (*_Nof3).
+# Separate seed names (S100+) and 6 shards (file names *_Nof6) keep these rows apart from the act-1 rows (*_Nof9).
 $accumulate = @("SawatariCoco")
 if ($accumulate -contains $ch) {
     for ($s = 0; $s -lt 6; $s++) {
         $p += Start-Process dotnet -ArgumentList "$bin/HeadlessSim.dll gauntlet $ch --runs 6 --seed 100 --shard $s/6 --policy output/policy.json --snap-dir $snap --snap-act-map $ch=2 --asc 10 --search 0 --anchor" -NoNewWindow -PassThru -RedirectStandardOutput "$run\web_g2_$s.log"
     }
 }
-# starter (Basic) cards: +1 / -1 copy of each starter card on the A10 starter deck -> bgauntlet_<ch>_0of1.csv
+# starter (Basic) cards: +1 / -1 copy of each starter card on the A10 starter deck -> bgauntlet_<ch>_*of5.csv
 $startState = @{ "SawatariCoco" = "--relic-state `"LiveStreamingEquipment|TotalFanCount=7`"" }   # same as check.ps1
 $gArgs = if ($startState.ContainsKey($ch)) { $startState[$ch] } else { "" }
-$p += Start-Process dotnet -ArgumentList "$bin/HeadlessSim.dll gauntlet $ch --runs 40 --basic --policy output/policy.json --asc 10 --search 0 $gArgs" -NoNewWindow -PassThru -RedirectStandardOutput "$run\web_basic.log"
-$p | ForEach-Object { $_.WaitForExit() }
+for ($s = 0; $s -lt 5; $s++) {
+    $p += Start-Process dotnet -ArgumentList "$bin/HeadlessSim.dll gauntlet $ch --runs 40 --basic --shard $s/5 --policy output/policy.json --asc 10 --search 0 $gArgs" -NoNewWindow -PassThru -RedirectStandardOutput "$run\web_basic_$s.log"
+}
+foreach ($x in $p) { try { $x.PriorityClass = 'Idle' } catch {} }
+Wait-All $p
+if (@(Get-ChildItem output -Filter "dgauntlet_${ch}_*of9.csv").Count -ne 9 -or @(Get-ChildItem output -Filter "bgauntlet_${ch}_*of5.csv").Count -ne 5) { throw "a gauntlet shard gave no file, see $run\web_g*.log and web_basic_*.log" }
 # upgrade gap for this character: same snapshot gauntlet with every tested card added UPGRADED (--upgraded);
 # keep the normal (A) files for merge_dsim, compare against the upgraded (B) run, merge into upgrade_gaps*.json
 Log "upgrade gap gauntlet for $ch"
 $ua = Join-Path $run "upgA"; $ub = Join-Path $run "upgB"
 New-Item -ItemType Directory -Force $ua, $ub | Out-Null
-Get-ChildItem output -Filter "dgauntlet_${ch}_*of3.csv" | Copy-Item -Destination $ua -Force
+Get-ChildItem output -Filter "dgauntlet_${ch}_*of9.csv" | Copy-Item -Destination $ua -Force
 $p = @()
-for ($s = 0; $s -lt 3; $s++) {
-    $p += Start-Process dotnet -ArgumentList "$bin/HeadlessSim.dll gauntlet $ch --runs 6 --shard $s/3 --policy output/policy.json --snap-dir $snap --asc 10 --search 0 --anchor --upgraded $map" -NoNewWindow -PassThru -RedirectStandardOutput "$run\web_u$s.log"
+for ($s = 0; $s -lt 9; $s++) {
+    $p += Start-Process dotnet -ArgumentList "$bin/HeadlessSim.dll gauntlet $ch --runs 6 --shard $s/9 --policy output/policy.json --snap-dir $snap --asc 10 --search 0 --anchor --upgraded $map" -NoNewWindow -PassThru -RedirectStandardOutput "$run\web_u$s.log"
 }
-$p | ForEach-Object { $_.WaitForExit() }
-Get-ChildItem output -Filter "dgauntlet_${ch}_*of3.csv" | Move-Item -Destination $ub -Force
+Wait-All $p
+Get-ChildItem output -Filter "dgauntlet_${ch}_*of9.csv" | Move-Item -Destination $ub -Force
 Get-ChildItem $ua -Filter "*.csv" | Copy-Item -Destination output -Force
+if (@(Get-ChildItem $ub -Filter "*.csv").Count -ne 9) { throw "an upgraded gauntlet shard gave no file, see $run\web_u*.log" }
 Copy-Item "output\upgrade_gaps*.json" $bak -Force -ErrorAction SilentlyContinue
-python upgrade_gaps.py $ua $ub --merge | Select-Object -First 1 | ForEach-Object { Log $_ }
-python upgrade_p.py "output\$snap" | ForEach-Object { Log $_ }
-# run-level strength (the web's main score): every pool card of this character added mid-run (floors 2-35), full A10 runs,
-# 120 seeds per card, paired with the same seed without it -> output/midscan_a1/midscan_<ch>_*.csv -> merge_midscan.py
-Log "run-level card scan for $ch"
-$ms = "output\midscan_a1"
-New-Item -ItemType Directory -Force $ms | Out-Null
-Get-ChildItem $ms -Filter "midscan_${ch}_*.csv" -ErrorAction SilentlyContinue | Copy-Item -Destination $bak -Force
-Get-ChildItem $ms -Filter "midscan_${ch}_*.csv" -ErrorAction SilentlyContinue | Remove-Item
-$msShards = [Math]::Max(3, [Environment]::ProcessorCount - 1)
-$p = @()
-for ($s = 0; $s -lt $msShards; $s++) {
-    $p += Start-Process dotnet -ArgumentList "$bin/HeadlessSim.dll midscan $ch --runs 120 --seed 1 --asc 10 --policy output/policy.json --add-floor 2-35 --shard $s/$msShards --csv-prefix midscan_a1" -NoNewWindow -PassThru -RedirectStandardOutput "$run\web_ms$s.log"
+Py upgrade_gaps.py $ua $ub --merge
+Py upgrade_p.py "output\$snap"
+# run-level strength (the web's main score) comes from pick_stats.json (step 2). Cards that are never offered as a reward (generated,
+# event or multiplayer cards) have no row there: they are added mid-run (floors 2-35, 120 paired seeds) as before.
+$rest = python "$cv\not_offered.py" $ch
+if ($rest) {
+    Log "run-level scan of cards that are never offered: $rest"
+    $ms = "output\midscan_a1"
+    New-Item -ItemType Directory -Force $ms | Out-Null
+    Get-ChildItem $ms -Filter "midscan_${ch}_*.csv" -ErrorAction SilentlyContinue | Copy-Item -Destination $bak -Force
+    Get-ChildItem $ms -Filter "midscan_${ch}_*.csv" -ErrorAction SilentlyContinue | Remove-Item
+    # 4 blocks of 30 seeds x card shards, each into its own folder, then renamed into one place
+    $msShards = [Math]::Min($rest.Split(",").Count, [Math]::Max(1, [Math]::Floor([Environment]::ProcessorCount / 4)))
+    $p = @()
+    for ($k = 0; $k -lt 4; $k++) {
+        for ($s = 0; $s -lt $msShards; $s++) {
+            $p += Start-Process dotnet -ArgumentList "$bin/HeadlessSim.dll midscan $ch --cards $rest --runs 30 --seed $(1 + 30 * $k) --asc 10 --policy output/policy.json --add-floor 2-35 --shard $s/$msShards --csv-prefix midscan_tmp_${ch}_$k" -NoNewWindow -PassThru -RedirectStandardOutput "$run\web_ms${k}_$s.log"
+        }
+    }
+    foreach ($x in $p) { try { $x.PriorityClass = 'Idle' } catch {} }
+    Wait-All $p
+    for ($k = 0; $k -lt 4; $k++) {
+        $t = "output\midscan_tmp_${ch}_$k"
+        if (Test-Path $t) {
+            Get-ChildItem $t -Filter "midscan_*.csv" | ForEach-Object { Move-Item $_.FullName (Join-Path $ms "midscan_${ch}_s${k}_$($_.Name)") -Force }
+            Remove-Item $t -Recurse -Force
+        }
+    }
 }
-foreach ($x in $p) { try { $x.PriorityClass = 'Idle' } catch {} }
-$p | ForEach-Object { $_.WaitForExit() }
 $env:PERF_RUNS = $snap
-Push-Location $score; python merge_midscan.py | Select-Object -Last 1 | ForEach-Object { Log $_ }; python merge_dsim.py | Select-Object -Last 1 | ForEach-Object { Log $_ }; python build_report.py | Select-Object -Last 1 | ForEach-Object { Log $_ }; Pop-Location
+Push-Location $score; Py merge_midscan.py; Py merge_dsim.py; Py build_report.py; Py build_v2.py; Pop-Location
 Log "done"
