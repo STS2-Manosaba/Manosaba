@@ -9,11 +9,13 @@ description: 新增或修改 Manosaba 卡牌（效果、數值、費用、起始
 
 腳本都在 `tools/card_balance/`，模擬器在 `tools/HeadlessSim/`。PowerShell 指令從 repo 根目錄執行。
 
+需要：Windows、已安裝遊戲、.NET 9、Python 3（`pip install numpy`），以及 `Manosaba/Local.Build.props`（照同資料夾的 `.example` 填遊戲路徑）。不需要 repo 以外的其他檔案。
+
 ## 何時使用、先問開發者
 
 新增或修改卡牌後，**先詢問開發者是否要跑這個流程**，並說明：
-- 會做什麼：對該角色跑「重新評分選牌價值 → 完整 A10 跑局」，候選與基準各一份；再對改動的卡跑**整局強度**（冒險途中拿到這張卡 vs 沒拿，與網頁主分數同一種測法），判定它比同角色同稀有度典型卡強或弱。
-- 時間：`-Quick` 約 40～50 分鐘（1 輪、每邊 120 局）；完整約 1.75～2.25 小時（2 輪、每邊 240 局）；每多一張改動卡，整局強度約再加 10 分鐘。同步網頁（apply）再約 1 小時。期間電腦 CPU 滿載，玩遊戲會變慢。
+- 會做什麼：對該角色跑「重新評分選牌價值 → 完整 A10 跑局」，候選與基準各一份；再量改動卡的**整局強度**（bot 隨機選牌跑完整局，拿這張卡比跳過多幾分，與網頁主分數同一種測法），判定它在這位角色的卡裡偏強或偏弱。
+- 時間（2026-12-27 在 6 核心電腦上實測，同時開著遊戲）：`-Quick` 約 20～35 分鐘；接受後同步評分（apply）再約 30～45 分鐘。完整版（2 輪、每邊 240 局、1,800 局隨機選牌）估計 1～1.5 小時。核心較少或電腦很忙時會更久。模擬以最低優先權執行，不影響一般使用，但會佔滿剩餘的 CPU。
 - token：腳本執行不耗 token；agent 只讀報告與寫建議，約數千 token。若要先試「還沒寫進遊戲的設計」，需要寫模擬用 patch，會多花一些 token（見下方「方案 B」）。
 
 開發者沒同意就不要跑。
@@ -24,13 +26,31 @@ description: 新增或修改 Manosaba 卡牌（效果、數值、費用、起始
    ```
    powershell -File tools/card_balance/snapshot.ps1 -Name before_<主題>
    ```
+   快照存的是**目前建置出來的 DLL**，所以要先確定現在的程式碼建置過（剛 clone 或剛切換分支時先 `dotnet build Manosaba/Manosaba.sln`）。
 2. 依 AGENTS.md 修改卡牌、五語本地化，`dotnet build Manosaba/Manosaba.sln`。
 3. 執行比較（背景執行，等完成通知，不要輪詢）：
    ```
    powershell -File tools/card_balance/check.ps1 -Character <角色類別名> -Cards <卡1,卡2> -Baseline before_<主題> [-Quick]
    ```
    角色類別名例如 `TonoHanna`、`SakurabaEma`（見 AGENTS.md 卡池表的目錄名）。
+   腳本會自己比對快照，找出這位角色與共用卡中改過的卡，並印在 `progress.log`（`also changed since the snapshot`）；`-Cards` 是要在報告裡看強度的卡。
+   **改的是能力（Power）、遺物或共用程式時，比對不到用到它的卡，必須自己把那些卡列進 `-Cards`**，否則 bot 會照改動前的價值選它們。
 4. 讀 `tools/card_balance/runs/<Tag>/report.md`，依下方「判讀與建議」回覆開發者。
+
+### bot 怎麼選牌，為什麼改過的卡要特別處理
+
+bot 選牌看 `tools/HeadlessSim/output/pick_run_values.json`：每張卡在卡牌獎勵裡「拿比跳過多幾分」，由三成隨機選牌的完整跑局實測（方法見 `tools/card_values/README.md`）。
+改過的卡在表裡仍是**改動前**的數值，所以 `check.ps1` 讓候選與基準兩邊都用一份拿掉這些卡的表，改由本次重新評分的選牌價值決定。開發者接受改動後，`apply.ps1` 才會重新實測並寫回表中。
+不要手動改這份表。
+
+### 新增一張卡
+
+步驟與改卡相同（先快照，再新增卡牌、五語文字、建置，然後 check），差別：
+- `-Cards` 填新卡的類別名。報告的「改動前強度」會是「新卡」；看改動後強度、贏過這位角色多少比例的卡，以及角色整體有沒有變化。
+- `被選／出現` 可以確認 bot 有沒有拿到、有沒有選它。
+- **bot 只會用它懂的效果。** 傷害、格擋、抽牌、能量、常見增減益它會自己評估；全新機制、需要配合特定牌或時機的卡，它可能不會用或用錯，測出來會偏弱。這時要告訴開發者「可能是 bot 不會用，不代表卡弱」，不要直接建議加強；先看 `tools/HeadlessSim/CharacterRules.cs` 與 `Policy.cs` 裡這位角色的規則，需要時補上打法再測。
+- 事件給的、戰鬥中產生的卡不會出現在獎勵，自動改用中途加卡的方式測；多人限定卡目前無法評分。
+- 五語文字缺漏或數值變數寫錯時，apply 最後產生網頁會停下並指出是哪張卡。
 
 ## 方案 B：先在模擬裡試設計，再決定要不要寫進遊戲
 
@@ -46,13 +66,17 @@ powershell -File tools/card_balance/check.ps1 -Character TonoHanna -Cards Angels
 
 `report.md` 有三段，**判斷太強／太弱以「整局強度」為主**：
 
-**整局強度**（與網頁主分數同一種測法）：每個種子在第 2～35 層隨機一層把這張卡加進牌組，跑完整 A10，和同種子沒拿這張卡比較整局分數（到達層數＋每幕 Boss 10＋通關 30＋剩餘生命比例）。強度 1.00 = 同角色（專屬＋共用）同稀有度卡的中位數（每位角色各自校正：強角色加卡的 Δ 普遍偏低、弱角色偏高，Δ 不能跨角色比）；95% 區間整段高於 1.00 判定偏強、整段低於 1.00 判定偏弱，跨過 1.00 視為在誤差內。它包含整局影響（副作用、拖慢牌組、引擎型卡的累積價值），2026-12 的整局驗證中比起始牌組戰鬥試煉更接近實際結果。
+**整局強度**（與網頁主分數同一種測法）：bot 在三成的卡牌獎勵隨機選牌，跑完整 A10，比較拿這張卡與跳過之後的整局分數（到達層數＋每隻頭目 10＋通關 30）。強度 1.00 = 同角色（專屬＋共用）同稀有度卡的中間值；分區與網頁相同：1.40 以上強、1.15～1.39 偏強、0.85～1.14 普通、0.60～0.84 偏弱、0.59 以下弱。報告同時列出改動前的強度、95% 區間、贏過這位角色多少比例的卡，以及「不如跳過」。看法：
+- 比較「改動前強度 → 改動後強度」，不是只看改動後落在哪一區。改動前的數字來自網頁現有資料。
+- 標「誤差大，還不能確定」時不要下結論；跑完整版（不加 `-Quick`）可縮小誤差。
+- 強度只能在同一位角色裡比，不能跨角色比。
+- 不會出現在卡牌獎勵的卡（戰鬥中產生、事件給的卡）自動改用「途中加入牌組」的方式測，誤差較大。起始卡看「卡牌強度」那一段。
 
 其餘兩段：
 
-**角色整體**：第一幕通關率、勝率、平均分（候選 − 基準，同種子配對 ± 標準誤），並列出其他角色的第一幕通關率作量級參考。差距小於 2 倍標準誤視為「沒有可測得的差異」。
+**角色整體**：第一幕通關率、勝率、平均分（候選 − 基準，同種子配對 ± 標準誤）。差距小於 2 倍標準誤視為「沒有可測得的差異」。
 
-**卡牌強度**（參考；起始牌組單卡試煉 Δ效用，與 mod 角色同稀有度卡牌比較，也是 bot 選牌價值的來源）：
+**卡牌強度**（參考；起始牌組單卡試煉 Δ效用，與這位角色同稀有度的其他卡比較，同一次試煉量到。表裡沒有實測值的卡，bot 用它推估選牌價值）：
 
 | 判定 | 百分位 | 建議方向 |
 |---|---|---|
@@ -76,17 +100,21 @@ powershell -File tools/card_balance/check.ps1 -Character TonoHanna -Cards Angels
 
 ## 開發者接受後：同步評分（apply）
 
-改動已寫進遊戲程式碼、建置完成、並用方案 A 驗證後，**再詢問一次**是否同步（約 30～40 分鐘）：
+改動已寫進遊戲程式碼、建置完成、並用方案 A 驗證後，**再詢問一次**是否同步（約 30～45 分鐘）：
 ```
 powershell -File tools/card_balance/apply.ps1 -Tag <check 的 Tag>
 ```
 會依序：
-1. 重跑靜態卡牌資料（全部卡牌，約 10 秒）。
-2. 把該角色重新評分後的選牌價值寫入 `card_sim_values.json`。
+1. 從遊戲讀出每張卡的實際數值（`cardvars`），再重跑靜態卡牌資料（全部卡牌，約 10 秒）。
+2. 把該角色重新評分後的選牌價值寫入 `card_sim_values.json`；再讓該角色跑 1,800 局三成隨機選牌的 A10 整局（`tools/card_values/explore.py`），（check 已跑過的局會接著用，前提是 mod 沒有再改過）重新估計它整個卡池的價值（`fit.py`），寫入 `pick_run_values.json`（bot 選牌）與 `tools/card_score/output/pick_stats.json`（網頁主分數）。改動的卡不沿用舊值。`runs/<Tag>/fit.txt` 有完整報告，`CHANGED` 開頭的行是改動卡的結果。
 3. 刪掉改動卡過時的出牌實測效果，並用 60 局重新學習。
-4. 重建該角色的網頁資料：A10 完整跑局 240 局（網頁的第一幕通過率、勝率與牌組快照）、卡池快照試煉、起始卡試煉（多一張／少一張），再合併所有角色產生 `tools/card_score/output/Manosaba_card_strength.html`。另跑一次「受測卡以升級版加入」的同一套試煉，更新該角色的升級差距與升級比例（網頁的升級欄位）。最後重跑該角色全部卡池的**整局強度**（每張卡 120 個種子，寫入 `tools/HeadlessSim/output/midscan_a1/`，`merge_midscan.py` 換算成網頁主分數，含第一幕／第二幕拿到的分期強度，並更新「角色強度」區塊與「跨角色」欄）。資料寫在最新一輪完整評分的資料夾（`tools/HeadlessSim/output/finalN_a10`，N 最大者，自動選取）；網頁的角色統計（中位數／平均／牌組期望、含共用卡開關）由合併結果自動產生，不需另外處理。
+4. 重建該角色的網頁資料：A10 完整跑局 240 局（網頁的第一幕通過率、通關率與牌組快照）、卡池快照試煉、起始卡試煉（多一張／少一張），再合併所有角色產生網頁：`tools/card_score/output/Manosaba_card_strength_v2.html`（主要看這個：通關率與卡牌強弱）與舊版 `Manosaba_card_strength.html`（含多人與原版角色）。另跑一次「受測卡以升級版加入」的同一套試煉，更新該角色的升級差距與升級比例（網頁的升級欄位）。網頁主分數（整局強度）來自第 2 步；只有很少或不會出現在卡牌獎勵的卡（戰鬥中產生、事件給的卡等，腳本自動列出）另外用中途加卡的方式補測，每張 120 個種子，寫入 `tools/HeadlessSim/output/midscan_a1/`。兩者都由 `merge_midscan.py` 換算成網頁分數（含第一幕／第二幕的分期強度、「角色強度」區塊與「跨角色」欄）。資料寫在最新一輪完整評分的資料夾（`tools/HeadlessSim/output/finalN_a10`，N 最大者，自動選取）；網頁由合併結果自動產生，不需另外處理。
 
-只重建**改動的那個角色**，其他角色沿用既有資料。覆蓋前的檔案都備份在 `runs/<Tag>/backup/`。模擬變體（方案 B）的結果不能 apply。
+線上網頁不會因此更新，要另外部署（見 `tools/card_score/README.md`）。
+
+完成後**重新建置 mod**（`dotnet build Manosaba/Manosaba.sln`），遊戲內自動戰鬥才會用到新的選牌價值。
+
+只重建**改動的那個角色**，其他角色沿用既有資料。中途失敗會直接停下並說明原因；修好後用同一個指令重跑，已完成的隨機選牌跑局會沿用。覆蓋前的檔案都備份在 `runs/<Tag>/backup/`。模擬變體（方案 B）的結果不能 apply。
 
 ## 影響所有角色的改動：全角色重算（apply_all）
 
@@ -100,17 +128,17 @@ powershell -File tools/card_balance/apply.ps1 -Tag <check 的 Tag>
 powershell -File tools/card_balance/apply_all.ps1 -Baseline before_<主題> -Prefix <主題> [-Cards <共用卡>] [-Quick] [-Characters A,B] [-NoApply]
 ```
 - 依序對每個角色跑 check（重新評分選牌價值＋完整跑局，候選 vs 基準）再 apply（同步評分與網頁），最後寫 `runs/<Prefix>_summary.md` 彙整各角色的第一幕通關率、勝率、平均分差與改動卡的百分位。
-- 預設 12 位角色（瑪格拿不到共用卡，略過）。時間：每位約 3～3.5 小時（含整局強度重掃），全部約 1.5 天；`-Quick` 每位約 1.5 小時。先用 `-NoApply` 只看結果、開發者接受後再 apply 也可以（apply 時用 `apply.ps1 -Tag <Prefix>_<角色>` 逐一同步）。
+- 預設 12 位角色（瑪格拿不到共用卡，略過）。時間：每位角色估計 1.5～2 小時（check＋apply），12 位約一天；`-Quick` 每位約 1 小時，全部約半天。先用 `-NoApply` 只看結果、開發者接受後再 apply 也可以（apply 時用 `apply.ps1 -Tag <Prefix>_<角色>` 逐一同步）。
 - 權重／排除只改了某幾位角色時，用 `-Characters` 只跑那幾位；網頁的「共用卡在卡牌獎勵中的占比」直接讀這兩個檔案，重建網頁就會更新。
 - 判讀：改共用卡時看各角色的卡牌百分位是否落在合理區間；改權重／排除時看角色整體分數與勝率（平均分差大於 2 倍標準誤才算有差）。
 
 ## 只重建網頁
 
-`python tools/card_score/merge_midscan.py`、`python tools/card_score/merge_dsim.py`，再 `python tools/card_score/build_report.py`。整局強度的原始資料 `HeadlessSim/output/midscan_a1/*.csv` 很大（數百 MB）不進 git；`merge_midscan.py` 把每張卡的統計與各角色基準局存在 `tools/card_score/output/midscan.json`（有進 git）的 `raw`，本機沒有某角色的 CSV 就沿用它，所以 apply 只重跑一位角色也能在任何一台電腦重建完整網頁（含角色強度與「拿到後通關率」「卡本身貢獻」欄）。全部角色從頭重跑用 `tools/HeadlessSim/midscan_all.ps1`（約 6～8 小時，含原版 5 角色時另加 2～3 小時）。原始試煉結果（`HeadlessSim/output/dgauntlet_*.csv`、`bgauntlet_*.csv`）有進 git，所以在任何一台電腦都能重建全部角色；完整跑局資料夾（`finalN_a10`）太大不進 git，沒有的角色沿用 `sim.json` 裡的第一幕通過率與勝率。
+`python tools/card_score/merge_midscan.py`、`python tools/card_score/merge_dsim.py`，再 `python tools/card_score/build_report.py` 與 `python tools/card_score/build_v2.py`。只改版面、數字沒變時，單獨跑 `build_v2.py` 就好。網頁的自動部署見 `tools/card_score/README.md`。整局強度的來源是 `tools/card_score/output/pick_stats.json`（有進 git，13 位角色），以及 `midscan.json` 裡的 `raw`（有進 git：原版角色與不會出現在獎勵的卡），所以任何一台電腦都能重建完整網頁。全部角色從頭重量：`explore.py` 全角色一輪加 `fit.py --write`（見 `tools/card_values/README.md`），再對每位角色執行 `apply.ps1 -Character <角色> -ExploreRuns 0`。原始試煉結果（`HeadlessSim/output/dgauntlet_*.csv`、`bgauntlet_*.csv`）有進 git，所以在任何一台電腦都能重建全部角色；完整跑局資料夾（`finalN_a10`）太大不進 git，沒有的角色沿用 `sim.json` 裡的第一幕通過率與勝率。
 
 ## 注意事項
 
-- 腳本用自己的 HeadlessSim 建置目錄 `bin/CB`，不會和其他正在跑的模擬搶檔案；但同時跑太多模擬會互相拖慢。
+- 腳本用自己的 HeadlessSim 建置目錄 `bin/CB`（隨機選牌用 `bin/CV`），不會和其他正在跑的模擬搶檔案；但同時跑太多模擬會互相拖慢。
 - `.ps1` 檔只用 ASCII（Windows PowerShell 5.1 會把無 BOM 的中文讀成亂碼並吞掉下一行）。改中文原始碼用編輯工具或明確 UTF-8 的 Python，不要用 PowerShell Get-Content/Set-Content。
 - 跑局紀錄的 `Act` 從 0 起算：通過第一幕 = `Won` 或 `Act ≥ 1`。
 - 不要自行 commit；完成後回報修改、數據與尚待開發者決定的事項。
