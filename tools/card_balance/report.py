@@ -142,7 +142,7 @@ if ref:
 L += ['', '## 卡牌強度', '', '| 卡 | 類型 | 基準 Δ | 候選 Δ | 同稀有度百分位 | 判定 | 被選／出現（基準被選） |', '|---|---|---|---|---|---|---|']
 for r in card_rows:
     if r['kind'] == 'pool':
-        L.append(f'| {r["card"]} | {r["rarity"]} | {r["base"]:+.3f} | {r["cand"]:+.3f} ± {r["se"]:.3f} | {r["pct"]:.0%} | {r["verdict"]} | {r["picks"]}／{r["offered"]}（{r["base_picks"]}） |')
+        L.append(f'| {r["card"]} | {r["rarity"]} | {"新卡" if r["base"] != r["base"] else format(r["base"], "+.3f")} | {r["cand"]:+.3f} ± {r["se"]:.3f} | {r["pct"]:.0%} | {r["verdict"]} | {r["picks"]}／{r["offered"]}（{r["base_picks"]}） |')
     elif r['kind'] == 'basic':
         L.append(f'| {r["card"]} | 起始卡（邊際價值） | {r["base"]:+.3f} | {r["cand"]:+.3f} | — | {r["verdict"]} | — |')
     else:
