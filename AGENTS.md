@@ -145,5 +145,5 @@
 
 ## 建置要求
 
-- 每次完成 Manosaba 專案的程式碼修改後，必須執行 `dotnet build` 建置專案，優先使用 `Manosaba.sln`。
+- 每次完成 Manosaba 專案的程式碼修改後，必須執行 `dotnet build` 建置專案，優先使用 `Manosaba.sln`。建置會把 DLL 複製到遊戲的 `mods/` 資料夾；不想動到遊戲時加 `-p:ModsPath=<別的資料夾>/`。
 - 修正本次修改造成的建置錯誤後再交付；若環境問題導致無法成功建置，須在交付摘要中明確說明。

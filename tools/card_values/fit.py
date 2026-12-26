@@ -26,8 +26,11 @@ ap.add_argument("--write", action="store_true")
 ap.add_argument("--mod-bin", default=None)
 ap.add_argument("--sim-values", default="", help="as in explore.py")
 ap.add_argument("--extra", default="", help="as in explore.py")
+ap.add_argument("--log", default="", help="write the report to this file instead of the screen")
 ap.add_argument("--json", default="", help="write the statistics of all cards of these characters to this file")
 a_ = ap.parse_args()
+if a_.log:
+    sys.stdout = open(a_.log, "w", encoding="utf-8")
 dirs = [OUT / f"explore_{t}" for t in a_.tag.split(",")]
 for d in dirs:
     if not d.is_dir():
@@ -108,7 +111,7 @@ print(f"{files} files, {len(runs)} runs ({dropped} with errors left out), win {R
 for c in present:
     n = int((R[:, 0] == c).sum())
     if n < 1000:
-        print(f"  WARNING {CH[c]}: only {n} runs; 1800 are recommended, fewer leave most cards at their old value")
+        print(f"  WARNING {CH[c]}: only {n} runs; 1800 are recommended, fewer leave most cards at their old value" if not a_.json else f"  {CH[c]}: {n} runs (quick check; the changed cards do not use an old value)")
 ids = {"-": 0}
 for d in dec:
     for x in d[9]:

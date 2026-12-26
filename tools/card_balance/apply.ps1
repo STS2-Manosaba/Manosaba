@@ -38,6 +38,7 @@ New-Item -ItemType Directory -Force $bak | Out-Null
 # Windows can refuse WaitForExit ("Access is denied") when a process ends at that very moment: then wait by its id
 function Wait-All($ps) { foreach ($x in $ps) { try { $x.WaitForExit() } catch { Wait-Process -Id $x.Id -ErrorAction SilentlyContinue } } }
 function Log($m) { $t = "$(Get-Date -Format HH:mm:ss) $m"; $t; [IO.File]::AppendAllText("$run\apply.log", "$t`r`n") }   # UTF-8
+trap { Log "FAILED: $_"; exit 1 }   # so that a waiting agent sees it in the log
 # run a python script, log its last line, and STOP when it fails (its output is in py.log)
 function Py {
     $o = & python @args
@@ -76,9 +77,10 @@ $cseed = 4000000 + [int]((Get-Date).DayOfYear * 1440 + (Get-Date).Hour * 60 + (G
 # the check of this very mod build already played half or all of these runs: continue with them
 $dll = Join-Path $PSScriptRoot "..\..\Manosaba\.godot\mono\temp\bin\Debug\Manosaba.dll"
 if ($Tag -and $cfg.dll -and $cfg.dll -eq (Get-FileHash $dll).Hash -and (Test-Path "$sim\output\explore_check_$Tag")) { $ctag = "check_$Tag"; Log "continuing the runs of the check" }
+elseif ($Tag) { Log "the mod was built from other code after the check: its random-pick runs are not used, all $ExploreRuns runs are played again" }
 if ($ExploreRuns -gt 0) {
 Log "2/4 measure the cards of $ch in full runs ($ExploreRuns runs, resumes if repeated)"
-python "$cv\explore.py" --tag $ctag --chars $ch --runs $ExploreRuns --seed $cseed --drop "$Cards" | Select-Object -Last 1 | ForEach-Object { Log $_ }
+python "$cv\explore.py" --tag $ctag --chars $ch --runs $ExploreRuns --seed $cseed --drop "$Cards" | ForEach-Object { Log $_ }
 if ($LASTEXITCODE -ne 0) { throw "explore.py failed" }
 python "$cv\fit.py" --tag $ctag --chars $ch --changed "$Cards" --write | Tee-Object -FilePath "$run\fit.txt" | Select-String "CHANGED|WARNING|check|random choices|written" | ForEach-Object { Log $_.Line }
 if ($LASTEXITCODE -ne 0) { throw "fit.py failed, see $run\fit.txt" }

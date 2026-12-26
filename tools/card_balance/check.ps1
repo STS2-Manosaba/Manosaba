@@ -50,6 +50,7 @@ New-Item -ItemType Directory -Force $run | Out-Null
 # Windows can refuse WaitForExit ("Access is denied") when a process ends at that very moment: then wait by its id
 function Wait-All($ps) { foreach ($x in $ps) { try { $x.WaitForExit() } catch { Wait-Process -Id $x.Id -ErrorAction SilentlyContinue } } }
 function Log($m) { $t = "$(Get-Date -Format HH:mm:ss) $m"; $t; [IO.File]::AppendAllText("$run\progress.log", "$t`r`n") }   # UTF-8
+trap { Log "FAILED: $_"; exit 1 }   # so that a waiting agent sees it in the log
 
 # own HeadlessSim build so running sims elsewhere do not lock it
 $bin = "bin/CB/net9.0"
@@ -77,6 +78,11 @@ if ($Baseline) {
     $baseBin = Join-Path $PSScriptRoot "baselines\$Baseline"
     if (-not (Test-Path "$baseBin\Manosaba.dll")) { throw "baseline not found: $baseBin (run snapshot.ps1 first)" }
 }
+if ((Test-Path "$run\config.json") -and (Test-Path "$sim\output\explore_check_$Tag")) {
+    $old = Get-Content "$run\config.json" -Raw | ConvertFrom-Json
+    if ($old.dll -ne (Get-FileHash (Join-Path $PSScriptRoot "..\..\Manosaba\.godot\mono\temp\bin\Debug\Manosaba.dll")).Hash -or $old.cards -ne $Cards -or $old.variant -ne $Variant -or $old.override -ne $Override) { throw "Tag $Tag belongs to another build of the mod or other cards: use a new -Tag" }
+    Log "same tag as before: the random-pick runs of the first check are continued"
+}
 $dllHash = (Get-FileHash (Join-Path $PSScriptRoot "..\..\Manosaba\.godot\mono\temp\bin\Debug\Manosaba.dll")).Hash
 @{ dll = $dllHash; character = $Character; cards = $Cards; baseline = $Baseline; variant = $Variant; override = $Override; iters = $Iters; runs = $Runs; gseeds = $GSeeds; seed = $Seed } |
     ConvertTo-Json | Out-File "$run\config.json" -Encoding ascii
@@ -95,7 +101,7 @@ function Start-Sim($side, $argline, $log) {
 }
 
 for ($it = 1; $it -le $Iters; $it++) {
-    Log "iter $it : pool gauntlet ($GSeeds seeds x $Shards shards per side)"
+    Log "iter $it : pool gauntlet ($GSeeds seeds x $Shards shards per side), 5 to 17 minutes without further messages"
     $p = @()
     foreach ($side in $sides.Keys) {
         $sv = if ($it -eq 1) { "" } else { "--sim-values `"$run\values_${side}_$($it - 1).json`"" }
@@ -135,10 +141,10 @@ if ($Cards) {
     $er = if ($Quick) { 900 } else { 1800 }
     $cseed = 4000000 + [int]((Get-Date).DayOfYear * 1440 + (Get-Date).Hour * 60 + (Get-Date).Minute) * 1000
     $extra = $candArgs.Replace('"', '').Trim()
-    Log "strength of $Cards in full runs ($er runs with random card choices)"
-    python "$cv\explore.py" --tag "check_$Tag" --chars $Character --runs $er --seed $cseed --drop "$Cards" "--extra=$extra" --sim-values "$run\values_cand_$Iters.json" | Select-Object -Last 1 | ForEach-Object { Log $_ }
+    Log "strength of $Cards in full runs ($er runs with random card choices), 5 to 25 minutes"
+    python "$cv\explore.py" --tag "check_$Tag" --chars $Character --runs $er --seed $cseed --drop "$Cards" "--extra=$extra" --sim-values "$run\values_cand_$Iters.json" | ForEach-Object { Log $_ }
     if ($LASTEXITCODE -ne 0) { throw "explore.py failed" }
-    python "$cv\fit.py" --tag "check_$Tag" --chars $Character --changed "$Cards" "--extra=$extra" --sim-values "$run\values_cand_$Iters.json" --json "$run\fit.json" | Out-File "$run\fit.txt" -Encoding utf8
+    python "$cv\fit.py" --tag "check_$Tag" --chars $Character --changed "$Cards" "--extra=$extra" --sim-values "$run\values_cand_$Iters.json" --json "$run\fit.json" --log "$run\fit.txt"
     if ($LASTEXITCODE -ne 0) { throw "fit.py failed, see $run\fit.txt" }
     # cards that are never offered as a reward (generated, given by events): added mid-run instead (floors 2-35), 240 paired seeds, both sides
     $fit = Get-Content "$run\fit.json" -Raw -Encoding UTF8 | ConvertFrom-Json

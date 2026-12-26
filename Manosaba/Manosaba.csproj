@@ -12,6 +12,8 @@
 		<Platforms>AnyCPU</Platforms>
 		<PlatformTarget>AnyCPU</PlatformTarget>
 		<Prefer32Bit>false</Prefer32Bit>
+		<!-- Without this the DLL holds the git commit: the same code would be another file after every commit (tools/card_balance compares the file). -->
+		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 	</PropertyGroup>
 
 	<!-- OS Detection -->

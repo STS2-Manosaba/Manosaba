@@ -148,8 +148,19 @@ static class SimFix
             try { return await bot.GetSelectedCards(options, minSelect, maxSelect); }
             finally { bot.Context = old; }
         }
-        public CardRewardSelection GetSelectedCardReward(IReadOnlyList<CardCreationResult> options, IReadOnlyList<MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative> alternatives) =>
-            bot.GetSelectedCardReward(options, alternatives);
+        public CardRewardSelection GetSelectedCardReward(IReadOnlyList<CardCreationResult> options, IReadOnlyList<MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative> alternatives)
+        {
+            int np = bot.Picks.Count, ns = bot.Skips.Count, no = bot.Offers.Count;
+            var r = bot.GetSelectedCardReward(options, alternatives);
+            // a party shares one selector: mark whose choice it was, Mine() gives every player their own list at the end of the run
+            if (RunSim.Party is { Count: > 1 } party && bot.Player != null)
+                foreach (var (list, n) in new[] { (bot.Picks, np), (bot.Skips, ns), (bot.Offers, no) })
+                    for (int i = n; i < list.Count; i++) list[i] += "@" + party.IndexOf(bot.Player);
+            return r;
+        }
+        /// <summary>The entries of player i of a party without their mark; entries without a mark (single player) stay.</summary>
+        public static List<string> Mine(List<string> all, int i) =>
+            all.Where(x => x.LastIndexOf('@') is var k && (k < 0 || x[(k + 1)..] == i.ToString())).Select(x => x.LastIndexOf('@') is var k && k >= 0 ? x[..k] : x).ToList();
     }
 
     // ───────────── one thread, as in the game ─────────────

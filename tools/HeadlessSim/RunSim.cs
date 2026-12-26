@@ -637,9 +637,10 @@ static partial class RunSim
         res.MultiplayerOnlyInDeck = player.Deck.Cards.Where(CardValues.IsMultiplayerOnly).Select(c => c.GetType().Name).ToList();
         // 有等級的 Manosaba 遺物（LevelingPathCustomRelicModel.RelicLevel）記為 名稱@等級
         res.Relics = player.Relics.Select(r => r.GetType().Name + (r.GetType().GetProperty("RelicLevel")?.GetValue(r) is int lv ? "@" + lv : "")).ToList();
-        res.Picks = sel.Picks.ToList();
-        res.Offers = sel.Offers.ToList();
-        res.Skips = sel.Skips.ToList();
+        int me = Party is { Count: > 1 } ? Party.IndexOf(player) : 0;
+        res.Picks = SimFix.Selector.Mine(sel.Picks, me);
+        res.Offers = SimFix.Selector.Mine(sel.Offers, me);
+        res.Skips = SimFix.Selector.Mine(sel.Skips, me);
         return res;
     }
 

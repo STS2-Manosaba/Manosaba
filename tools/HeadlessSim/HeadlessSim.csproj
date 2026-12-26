@@ -5,9 +5,23 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <PlatformTarget>x64</PlatformTarget>
-    <GameData Condition="'$(STS2_GAME_DATA)' != ''">$(STS2_GAME_DATA)</GameData>
-    <GameData Condition="'$(GameData)' == ''">F:\SteamLibrary\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64</GameData>
   </PropertyGroup>
+  <!-- Where the game is: STS2_GAME_DATA, else the same rules as Manosaba.csproj (Steam's own folder, Local.Build.props, D:\SteamLibrary) -->
+  <Import Project="..\..\Manosaba\Local.Build.props" Condition="Exists('..\..\Manosaba\Local.Build.props')" />
+  <PropertyGroup>
+    <AutoSteamPath>$(registry:HKEY_CURRENT_USER\Software\Valve\Steam@SteamPath)\steamapps</AutoSteamPath>
+    <SteamLibraryPath Condition="Exists('$(AutoSteamPath)/common/Slay the Spire 2')">$(AutoSteamPath)</SteamLibraryPath>
+    <SteamLibraryPath Condition="'$(SteamLibraryPath)' == ''">D:\SteamLibrary\steamapps</SteamLibraryPath>
+    <GameData Condition="'$(STS2_GAME_DATA)' != ''">$(STS2_GAME_DATA)</GameData>
+    <GameData Condition="'$(GameData)' == ''">$(SteamLibraryPath)\common\Slay the Spire 2\data_sts2_windows_x86_64</GameData>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="GameData" Value="$(GameData)" />
+    <AssemblyMetadata Include="SteamLibrary" Value="$(SteamLibraryPath)" />
+  </ItemGroup>
+  <Target Name="CheckGame" BeforeTargets="ResolveAssemblyReferences">
+    <Error Text="Slay the Spire 2 not found in '$(GameData)'. Set SteamLibraryPath in Manosaba/Local.Build.props (see Local.Build.props.example)." Condition="!Exists('$(GameData)\sts2.dll')" />
+  </Target>
   <ItemGroup>
     <Reference Include="sts2"><HintPath>$(GameData)\sts2.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="GodotSharp"><HintPath>$(GameData)\GodotSharp.dll</HintPath><Private>false</Private></Reference>

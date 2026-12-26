@@ -14,8 +14,7 @@ static class ModLoader
         : Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, @"..\..\..\..\..\Manosaba\.godot\mono\temp\bin\Debug"));
 
     /// <summary>實際遊戲從 Steam 工作坊載入 BaseLib（附 BaseLibCompatibilityHelper），這裡沿用同一份。</summary>
-    public static readonly string BaseLibDir = Environment.GetEnvironmentVariable("BASELIB_DIR")
-        ?? @"F:\SteamLibrary\steamapps\workshop\content\2868840\3737335127\BaseLib";
+    public static readonly string BaseLibDir = SimPaths.BaseLib();
 
     /// <summary>回傳 [BaseLib, Manosaba]；helper 只登記不初始化。</summary>
     public static List<Assembly> Load()

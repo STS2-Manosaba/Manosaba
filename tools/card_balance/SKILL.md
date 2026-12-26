@@ -9,7 +9,9 @@ description: 新增或修改 Manosaba 卡牌（效果、數值、費用、起始
 
 腳本都在 `tools/card_balance/`，模擬器在 `tools/HeadlessSim/`。PowerShell 指令從 repo 根目錄執行。
 
-需要：Windows、已安裝遊戲、.NET 9、Python 3（`pip install numpy`），以及 `Manosaba/Local.Build.props`（照同資料夾的 `.example` 填遊戲路徑）。不需要 repo 以外的其他檔案。
+需要：Windows、已安裝遊戲、.NET 9、Python 3（`pip install numpy`），以及 `Manosaba/Local.Build.props`（照同資料夾的 `.example` 填遊戲路徑；模擬器也讀它）。BaseLib 用 Steam 工作坊訂閱的那份，沒訂閱時用建置 mod 時複製到遊戲 `mods/` 的那份。
+
+**每次 `dotnet build` 都會把 DLL 複製到遊戲的 `mods/` 資料夾**，遊戲下次啟動就會載入。不想動到遊戲時加 `-p:ModsPath=<別的資料夾>/`。
 
 ## 何時使用、先問開發者
 
@@ -28,10 +30,13 @@ description: 新增或修改 Manosaba 卡牌（效果、數值、費用、起始
    ```
    快照存的是**目前建置出來的 DLL**，所以要先確定現在的程式碼建置過（剛 clone 或剛切換分支時先 `dotnet build Manosaba/Manosaba.sln`）。
 2. 依 AGENTS.md 修改卡牌、五語本地化，`dotnet build Manosaba/Manosaba.sln`。
-3. 執行比較（背景執行，等完成通知，不要輪詢）：
+   開發者沒指定幅度時，先參考同角色同稀有度、同費用的卡，一次小改一步；想比較兩三個數值，用方案 B 的 `-Override` 先試。
+3. 執行比較（背景執行）：
    ```
-   powershell -File tools/card_balance/check.ps1 -Character <角色類別名> -Cards <卡1,卡2> -Baseline before_<主題> [-Quick]
+   powershell -File tools/card_balance/check.ps1 -Character <角色類別名> -Cards <卡1,卡2> -Baseline before_<主題> -Tag <名稱> [-Quick]
    ```
+   `-Tag` 是這次結果的資料夾名稱，之後同步要用；不填就是 `<角色>-月日-時分`。
+   會收到背景工作完成通知就等通知；不會的話，隔幾分鐘看一次 `tools/card_balance/runs/<Tag>/progress.log`，出現 `done ->` 是完成，`FAILED` 是失敗（後面有原因）。
    角色類別名例如 `TonoHanna`、`SakurabaEma`（見 AGENTS.md 卡池表的目錄名）。
    腳本會自己比對快照，找出這位角色與共用卡中改過的卡，並印在 `progress.log`（`also changed since the snapshot`）；`-Cards` 是要在報告裡看強度的卡。
    **改的是能力（Power）、遺物或共用程式時，比對不到用到它的卡，必須自己把那些卡列進 `-Cards`**，否則 bot 會照改動前的價值選它們。
@@ -64,19 +69,20 @@ powershell -File tools/card_balance/check.ps1 -Character TonoHanna -Cards Angels
 
 ## 判讀與建議
 
-`report.md` 有三段，**判斷太強／太弱以「整局強度」為主**：
+`report.md` 有三段（整局強度、角色整體、起始牌組試煉），**判斷太強／太弱以「整局強度」為主**：
 
 **整局強度**（與網頁主分數同一種測法）：bot 在三成的卡牌獎勵隨機選牌，跑完整 A10，比較拿這張卡與跳過之後的整局分數（到達層數＋每隻頭目 10＋通關 30）。強度 1.00 = 同角色（專屬＋共用）同稀有度卡的中間值；分區與網頁相同：1.40 以上強、1.15～1.39 偏強、0.85～1.14 普通、0.60～0.84 偏弱、0.59 以下弱。報告同時列出改動前的強度、95% 區間、贏過這位角色多少比例的卡，以及「不如跳過」。看法：
 - 比較「改動前強度 → 改動後強度」，不是只看改動後落在哪一區。改動前的數字來自網頁現有資料。
-- 標「誤差大，還不能確定」時不要下結論；跑完整版（不加 `-Quick`）可縮小誤差。
+- 標「誤差大，還不能確定」時不要下結論。要縮小誤差：用**同一個 `-Tag`**、不加 `-Quick` 再跑一次 check，隨機選牌的局會從 900 接著跑到 1,800（mod、`-Cards` 不能變，否則會要求換 Tag）。
+- 「有沒有變」是和網頁資料比，兩者不是同一批跑局，只看它有沒有超出誤差，不要引用確切差距。
 - 強度只能在同一位角色裡比，不能跨角色比。
-- 不會出現在卡牌獎勵的卡（戰鬥中產生、事件給的卡）自動改用「途中加入牌組」的方式測，誤差較大。起始卡看「卡牌強度」那一段。
+- 不會出現在卡牌獎勵的卡（戰鬥中產生、事件給的卡）自動改用「途中加入牌組」的方式測，誤差較大。起始卡看「起始牌組試煉」那一段。
 
 其餘兩段：
 
-**角色整體**：第一幕通關率、勝率、平均分（候選 − 基準，同種子配對 ± 標準誤）。差距小於 2 倍標準誤視為「沒有可測得的差異」。
+**角色整體**：第一幕通關率、勝率、平均分（候選 − 基準，同種子配對 ± 標準誤）。差距小於 2 倍標準誤視為「沒有可測得的差異」。bot 很少拿這張卡時，兩邊幾乎每局都一樣（報告會寫明有幾局不同），這段就不能用來判斷卡的強弱。
 
-**卡牌強度**（參考；起始牌組單卡試煉 Δ效用，與這位角色同稀有度的其他卡比較，同一次試煉量到。表裡沒有實測值的卡，bot 用它推估選牌價值）：
+**起始牌組試煉**（只作參考；單卡加進起始牌組的 Δ效用，與這位角色同稀有度的其他卡比較，同一次試煉量到。表裡沒有實測值的卡，bot 用它推估選牌價值）：
 
 | 判定 | 百分位 | 建議方向 |
 |---|---|---|
@@ -106,7 +112,7 @@ powershell -File tools/card_balance/apply.ps1 -Tag <check 的 Tag>
 ```
 會依序：
 1. 從遊戲讀出每張卡的實際數值（`cardvars`），再重跑靜態卡牌資料（全部卡牌，約 10 秒）。
-2. 把該角色重新評分後的選牌價值寫入 `card_sim_values.json`；再讓該角色跑 1,800 局三成隨機選牌的 A10 整局（`tools/card_values/explore.py`），（check 已跑過的局會接著用，前提是 mod 沒有再改過）重新估計它整個卡池的價值（`fit.py`），寫入 `pick_run_values.json`（bot 選牌）與 `tools/card_score/output/pick_stats.json`（網頁主分數）。改動的卡不沿用舊值。`runs/<Tag>/fit.txt` 有完整報告，`CHANGED` 開頭的行是改動卡的結果。
+2. 把該角色重新評分後的選牌價值寫入 `card_sim_values.json`；再讓該角色跑 1,800 局三成隨機選牌的 A10 整局（`tools/card_values/explore.py`），（check 已跑過的局會接著用，前提是 mod 程式碼沒有再改過；commit 或重新建置沒關係，`apply.log` 會寫有沒有接著用）重新估計它整個卡池的價值（`fit.py`），寫入 `pick_run_values.json`（bot 選牌）與 `tools/card_score/output/pick_stats.json`（網頁主分數）。改動的卡不沿用舊值。`runs/<Tag>/fit.txt` 有完整報告，`CHANGED` 開頭的行是改動卡的結果。
 3. 刪掉改動卡過時的出牌實測效果，並用 60 局重新學習。
 4. 重建該角色的網頁資料：A10 完整跑局 240 局（網頁的第一幕通過率、通關率與牌組快照）、卡池快照試煉、起始卡試煉（多一張／少一張），再合併所有角色產生網頁：`tools/card_score/output/Manosaba_card_strength_v2.html`（主要看這個：通關率與卡牌強弱）與舊版 `Manosaba_card_strength.html`（含多人與原版角色）。另跑一次「受測卡以升級版加入」的同一套試煉，更新該角色的升級差距與升級比例（網頁的升級欄位）。網頁主分數（整局強度）來自第 2 步；只有很少或不會出現在卡牌獎勵的卡（戰鬥中產生、事件給的卡等，腳本自動列出）另外用中途加卡的方式補測，每張 120 個種子，寫入 `tools/HeadlessSim/output/midscan_a1/`。兩者都由 `merge_midscan.py` 換算成網頁分數（含第一幕／第二幕的分期強度、「角色強度」區塊與「跨角色」欄）。資料寫在最新一輪完整評分的資料夾（`tools/HeadlessSim/output/finalN_a10`，N 最大者，自動選取）；網頁由合併結果自動產生，不需另外處理。
 
@@ -139,6 +145,6 @@ powershell -File tools/card_balance/apply_all.ps1 -Baseline before_<主題> -Pre
 ## 注意事項
 
 - 腳本用自己的 HeadlessSim 建置目錄 `bin/CB`（隨機選牌用 `bin/CV`），不會和其他正在跑的模擬搶檔案；但同時跑太多模擬會互相拖慢。
-- `.ps1` 檔只用 ASCII（Windows PowerShell 5.1 會把無 BOM 的中文讀成亂碼並吞掉下一行）。改中文原始碼用編輯工具或明確 UTF-8 的 Python，不要用 PowerShell Get-Content/Set-Content。
+- `.ps1` 檔只用 ASCII（Windows PowerShell 5.1 會把無 BOM 的中文讀成亂碼並吞掉下一行）。改中文原始碼用編輯工具或明確 UTF-8 的 Python，不要用 PowerShell Get-Content/Set-Content。有些環境的 Git Bash 指令含中文會直接失敗（exit 127），改用編輯工具。
 - 跑局紀錄的 `Act` 從 0 起算：通過第一幕 = `Won` 或 `Act ≥ 1`。
 - 不要自行 commit；完成後回報修改、數據與尚待開發者決定的事項。
