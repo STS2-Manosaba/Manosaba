@@ -123,7 +123,10 @@
   "loop_hold": 1,
   "loop_again": 1,
   "loop_engine": 1,
-  "ema_loop_magic": 1
+  "ema_loop_magic": 1,
+  "common_burn": 1,
+  "hanna_miria": 2,
+  "hanna_sherry": 1
  },
  "SaekiMiria": {
   "w_self_debuff": 0.3,
