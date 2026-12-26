@@ -16,6 +16,7 @@ output/*
 !output/relic_values.json
 !output/relic_char_values.json
 !output/potion_values.json
+!output/pick_run_values.json
 !output/late_values.json
 !output/policy_char.json
 !output/mp_card_quality.json
