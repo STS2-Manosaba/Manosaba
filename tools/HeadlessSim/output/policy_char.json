@@ -302,6 +302,8 @@
   "hiro8_heal_boss": 1,
   "hiro8_heal_safe": 1.4,
   "hiro_mk_heal": 1.0,
-  "hiro_life": 1.0
+  "hiro_life": 1.0,
+  "pick_run_values": 0.5,
+  "pick_run_skip": 0
  }
 }
