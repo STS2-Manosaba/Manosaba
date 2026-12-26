@@ -77,7 +77,8 @@ if ($Baseline) {
     $baseBin = Join-Path $PSScriptRoot "baselines\$Baseline"
     if (-not (Test-Path "$baseBin\Manosaba.dll")) { throw "baseline not found: $baseBin (run snapshot.ps1 first)" }
 }
-@{ character = $Character; cards = $Cards; baseline = $Baseline; variant = $Variant; override = $Override; iters = $Iters; runs = $Runs; gseeds = $GSeeds; seed = $Seed } |
+$dllHash = (Get-FileHash (Join-Path $PSScriptRoot "..\..\Manosaba\.godot\mono\temp\bin\Debug\Manosaba.dll")).Hash
+@{ dll = $dllHash; character = $Character; cards = $Cards; baseline = $Baseline; variant = $Variant; override = $Override; iters = $Iters; runs = $Runs; gseeds = $GSeeds; seed = $Seed } |
     ConvertTo-Json | Out-File "$run\config.json" -Encoding ascii
 
 # changed cards: their measured value is out of date -> both sides use a pick table without them
@@ -127,25 +128,39 @@ for ($it = 1; $it -le $Iters; $it++) {
     Wait-All $p
     foreach ($side in $sides.Keys) { python (Join-Path $PSScriptRoot "merge_runs.py") "$run\it$it\$side.json" "$run\it$it\${side}_*.json" }
 }
-# run-level strength of the changed cards (same measure as the web's main score): card added mid-run (floors 2-35),
-# 240 seeds per card, paired with the same seed without it; both sides with their last re-valued picks.
-# Seed blocks in parallel; one process tests all cards, so the runs without a card are played only once per block.
+# run-level strength of the changed cards, measured like the main score of the web page (tools/card_values): full runs of the candidate in
+# which 30% of the card rewards are answered at random. apply.ps1 continues with these runs when the mod was not rebuilt with other code.
 if ($Cards) {
-    Log "run-level scan of $Cards (240 seeds per card per side)"
-    $p = @()
-    $mb = [Math]::Min(8, [Math]::Max(2, [Math]::Floor([Environment]::ProcessorCount / 2)))
-    $per = [Math]::Ceiling(240 / $mb)
-    foreach ($side in $sides.Keys) {
-        for ($s = 0; $s -lt $mb; $s++) {
-            $p += Start-Sim $side "midscan $Character --cards $Cards --runs $per --seed $(1 + $s * $per) --asc 10 --policy $($pol[$side]) --add-floor 2-35 --csv-prefix cb_$Tag-ms-$side-$s $($sides[$side]) $tab --sim-values `"$run\values_${side}_$Iters.json`"" "$run\ms_${side}_$s.log"
+    $cv = Resolve-Path (Join-Path $PSScriptRoot "..\card_values")
+    $er = if ($Quick) { 900 } else { 1800 }
+    $cseed = 4000000 + [int]((Get-Date).DayOfYear * 1440 + (Get-Date).Hour * 60 + (Get-Date).Minute) * 1000
+    $extra = $candArgs.Replace('"', '').Trim()
+    Log "strength of $Cards in full runs ($er runs with random card choices)"
+    python "$cv\explore.py" --tag "check_$Tag" --chars $Character --runs $er --seed $cseed --drop "$Cards" "--extra=$extra" --sim-values "$run\values_cand_$Iters.json" | Select-Object -Last 1 | ForEach-Object { Log $_ }
+    if ($LASTEXITCODE -ne 0) { throw "explore.py failed" }
+    python "$cv\fit.py" --tag "check_$Tag" --chars $Character --changed "$Cards" "--extra=$extra" --sim-values "$run\values_cand_$Iters.json" --json "$run\fit.json" | Out-File "$run\fit.txt" -Encoding utf8
+    if ($LASTEXITCODE -ne 0) { throw "fit.py failed, see $run\fit.txt" }
+    # cards that are never offered as a reward (generated, given by events): added mid-run instead (floors 2-35), 240 paired seeds, both sides
+    $fit = Get-Content "$run\fit.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    $rest = @($Cards.Split(",") | Where-Object { -not $fit."$Character|$_" })
+    if ($rest) {
+        $rc = $rest -join ","
+        Log "run-level scan of $rc (240 seeds per card per side)"
+        $p = @()
+        $mb = [Math]::Min(8, [Math]::Max(2, [Math]::Floor([Environment]::ProcessorCount / 2)))
+        $per = [Math]::Ceiling(240 / $mb)
+        foreach ($side in $sides.Keys) {
+            for ($s = 0; $s -lt $mb; $s++) {
+                $p += Start-Sim $side "midscan $Character --cards $rc --runs $per --seed $(1 + $s * $per) --asc 10 --policy $($pol[$side]) --add-floor 2-35 --csv-prefix cb_$Tag-ms-$side-$s $($sides[$side]) $tab --sim-values `"$run\values_${side}_$Iters.json`"" "$run\ms_${side}_$s.log"
+            }
         }
-    }
-    Wait-All $p
-    foreach ($side in $sides.Keys) {
-        New-Item -ItemType Directory -Force "$run\midscan_$side" | Out-Null
-        Get-ChildItem output -Directory -Filter "cb_$Tag-ms-$side-*" | ForEach-Object {
-            Get-ChildItem $_.FullName -Filter "*.csv" | ForEach-Object { Move-Item $_.FullName "$run\midscan_$side\$($_.Directory.Name)_$($_.Name)" -Force }
-            Remove-Item $_.FullName -Recurse -Force
+        Wait-All $p
+        foreach ($side in $sides.Keys) {
+            New-Item -ItemType Directory -Force "$run\midscan_$side" | Out-Null
+            Get-ChildItem output -Directory -Filter "cb_$Tag-ms-$side-*" | ForEach-Object {
+                Get-ChildItem $_.FullName -Filter "*.csv" | ForEach-Object { Move-Item $_.FullName "$run\midscan_$side\$($_.Directory.Name)_$($_.Name)" -Force }
+                Remove-Item $_.FullName -Recurse -Force
+            }
         }
     }
 }

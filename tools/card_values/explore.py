@@ -16,6 +16,8 @@ ap.add_argument("--par", type=int, default=max(1, (os.cpu_count() or 4) - 3), he
 ap.add_argument("--seed", type=int, default=3000000, help="first seed; use another block for every new round")
 ap.add_argument("--mod-bin", default=None, help="folder of another Manosaba.dll (a snapshot); default: the current build")
 ap.add_argument("--drop", default="", help="changed cards: their row of the present table is not used while playing")
+ap.add_argument("--sim-values", default="", help="other card_sim_values.json, e.g. with the re-valued new or changed cards")
+ap.add_argument("--extra", default="", help="more options for the simulator, e.g. a sim-only variant (card_balance/check.ps1)")
 ap.add_argument("--no-build", action="store_true")
 a = ap.parse_args()
 chars = names(a.chars)
@@ -48,7 +50,7 @@ def run(j):
         return 0
     tmp = str(f) + ".tmp"
     r = subprocess.run(["dotnet", str(BIN / "HeadlessSim.dll"), "run", c, "--runs", "60", "--seed", str(s), "--asc", "10", "--policy", str(pol), "--char-policy", str(chp),
-                        "--pick-run-values", str(tab), "--json", tmp], cwd=OUT, env=E, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, creationflags=IDLE)
+                        "--pick-run-values", str(tab), "--json", tmp, *(["--sim-values", a.sim_values] if a.sim_values else []), *a.extra.split()], cwd=OUT, env=E, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, creationflags=IDLE)
     if r.returncode != 0 or not os.path.exists(tmp):
         print(f"FAILED {c} seed {s}: {r.stderr.decode('utf-8', 'replace')[-400:]}", flush=True)
         return 1

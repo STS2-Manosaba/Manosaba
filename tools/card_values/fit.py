@@ -24,6 +24,9 @@ ap.add_argument("--chars", default="")
 ap.add_argument("--changed", default="")
 ap.add_argument("--write", action="store_true")
 ap.add_argument("--mod-bin", default=None)
+ap.add_argument("--sim-values", default="", help="as in explore.py")
+ap.add_argument("--extra", default="", help="as in explore.py")
+ap.add_argument("--json", default="", help="write the statistics of all cards of these characters to this file")
 a_ = ap.parse_args()
 dirs = [OUT / f"explore_{t}" for t in a_.tag.split(",")]
 for d in dirs:
@@ -131,7 +134,7 @@ def xcpick(spec):
     for q in range(0, len(spec), 20000):
         f = dirs[0] / "fit_spec.txt"
         save(spec[q:q + 20000], f)
-        r = subprocess.run(["dotnet", str(BIN / "HeadlessSim.dll"), "xcpick", "X", "--spec", str(f), "--policy", str(pol), "--char-policy", str(chp)], cwd=OUT, env=env(a_.mod_bin),
+        r = subprocess.run(["dotnet", str(BIN / "HeadlessSim.dll"), "xcpick", "X", "--spec", str(f), "--policy", str(pol), "--char-policy", str(chp), *(["--sim-values", a_.sim_values] if a_.sim_values else []), *a_.extra.split()], cwd=OUT, env=env(a_.mod_bin),
                            capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=IDLE)
         n = 0
         for l in r.stdout.splitlines():
@@ -465,6 +468,8 @@ for c in present:
                                       round(b0[0] + dl, 2), round(min(1, max(0, b0[1] + dl * kwin)), 4), round(b0[1], 4)]
 save(T, dirs[0] / "table_new.txt")
 save(W, dirs[0] / "stats_new.txt")
+if a_.json:
+    save({k: v for k, v in W["cards"].items() if k.split("|")[0] in {CH[c] for c in present}}, a_.json)
 if a_.write:
     save(T, TABLE)
     save(W, STATS)

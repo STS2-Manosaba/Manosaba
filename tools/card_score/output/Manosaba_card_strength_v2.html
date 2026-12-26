@@ -163,7 +163,7 @@ tbody tr[data-row] { cursor: pointer } tbody tr[data-row]:hover { background: va
   const r2 = (x) => Math.round(x * 100) / 100, band = (c) => BANDS.findIndex((b) => r2(c.v) >= b[1]);
   const unsure = (c) => { const b = band(c); return c.lo == null || (b === 2 && c.hi - c.lo > .8) || (b < 2 && !(c.lo > 1)) || (b > 2 && !(c.hi < 1)); };
   const vars = (k) => `style="--c:var(--b${k});--i:var(--i${k})"`;
-  const worse = (c) => c.p != null && c.p + 1.64 * (c.se || 0) < 0;
+  const worse = (c) => c.p != null && c.p + 1.64 * Math.hypot(c.se || 0, 1) < 0;   // 1: the level of a whole character (its "skip" point) moves by about 1 point between measurements
   const S = { ch: D.chars[0].id, mode: "band", key: "v", dir: -1, open: null };
   const cur = () => D.chars.find((c) => c.id === S.ch);
 

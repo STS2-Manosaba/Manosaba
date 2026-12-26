@@ -73,6 +73,9 @@ Copy-Item "$sim\output\pick_run_values.json" $bak -Force
 if (Test-Path "$score\output\pick_stats.json") { Copy-Item "$score\output\pick_stats.json" $bak -Force }
 $ctag = "apply_$(Split-Path $run -Leaf)"
 $cseed = 4000000 + [int]((Get-Date).DayOfYear * 1440 + (Get-Date).Hour * 60 + (Get-Date).Minute) * 1000
+# the check of this very mod build already played half or all of these runs: continue with them
+$dll = Join-Path $PSScriptRoot "..\..\Manosaba\.godot\mono\temp\bin\Debug\Manosaba.dll"
+if ($Tag -and $cfg.dll -and $cfg.dll -eq (Get-FileHash $dll).Hash -and (Test-Path "$sim\output\explore_check_$Tag")) { $ctag = "check_$Tag"; Log "continuing the runs of the check" }
 if ($ExploreRuns -gt 0) {
 Log "2/4 measure the cards of $ch in full runs ($ExploreRuns runs, resumes if repeated)"
 python "$cv\explore.py" --tag $ctag --chars $ch --runs $ExploreRuns --seed $cseed --drop "$Cards" | Select-Object -Last 1 | ForEach-Object { Log $_ }

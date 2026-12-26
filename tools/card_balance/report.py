@@ -149,7 +149,7 @@ for r in card_rows:
         L.append(f'| {r["card"]} | — | — | — | — | {r["verdict"]} | — |')
 L += ['', '判定尺度：與這位角色同稀有度的其他卡相比，< 25 百分位偏弱、25–90 合理、90–95 偏強、> 95 過強；起始卡邊際價值 > +0.13 偏強、> +0.24 過強（各角色核心起始卡約 +0.13～+0.24）。']
 
-# ---- 整局強度（網頁主分數同一種測法）：冒險途中（第 2～35 層）拿到這張卡 vs 同種子沒拿，整局分數差 ----
+# ---- 整局強度（網頁主分數同一種測法）：隨機選牌的完整跑局，拿這張卡比跳過多幾分；不會出現在獎勵的卡改用途中加卡 ----
 MS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'card_score', 'output', 'midscan.json')
 
 
@@ -163,29 +163,52 @@ def run_delta(side):
     return out
 
 
-
+FIT = os.path.join(RUN, 'fit.json')
+fit = {k.split('|')[1]: v for k, v in json.load(open(FIT, encoding='utf-8-sig')).items() if v} if os.path.exists(FIT) else {}
 mc, mb = run_delta('cand'), run_delta('base')
-if mc and os.path.exists(MS):
+if (fit or mc) and os.path.exists(MS):
     ms = json.load(open(MS, encoding='utf-8'))
     med, sd = ms['meta']['median'], ms['meta']['sd']
     mch = med.get(CH, {})  # 每位角色各自校正
-    rel = lambda d, rar: 1 + 0.4 * (d - mch.get(rar, mch.get('_all', 0))) / sd
-    rar_of = {r['card']: r.get('rarity') for r in card_rows}
-    allrel = sorted(x for k, e in ms['cards'].items() if k.startswith('mod|') for x in [e['run_rel']])
+    rel = lambda d, rar, m=mch: 1 + 0.4 * (d - m.get(rar, m.get('_all', 0))) / sd
+    data = json.load(open(os.path.join(os.path.dirname(MS), 'data.json'), encoding='utf-8'))['cards']
+    rar_of = {c['name']: c.get('rarity') for c in data if c.get('source') == 'mod' and c['pool'] in (CH, 'Common')}
+    old = {}   # 改動前：網頁現有的強度
+    for k, e in ms['cards'].items():
+        src, pool, name = k.split('|')
+        if src == 'mod' and pool == CH:
+            old[name] = e['run_rel']
+        elif src == 'mod' and pool == 'Common' and (e.get('run_per_char') or {}).get(CH):
+            old[name] = e['run_per_char'][CH]['rel']
+    # 「比跳過多幾分」的整體水位每一輪會浮動約 1 分，所以改動卡要跟同一輪量到的其他卡比，不能跟網頁舊資料的中間值比
+    mfit, others = {}, sorted(v for k, v in old.items() if k not in cards)
+    if fit:
+        by = {}
+        for k, v in fit.items():
+            by.setdefault(rar_of.get(k), []).append(v[0])
+        mfit = {r: statistics.median(v) for r, v in by.items() if len(v) >= 5}
+        mfit['_all'] = statistics.median(v[0] for v in fit.values())
+        fit_rel = sorted(rel(v[0], rar_of.get(k), mfit) for k, v in fit.items() if k not in cards)
+    band = lambda x: '強' if x >= 1.4 else '偏強' if x >= 1.15 else '普通' if x >= .85 else '偏弱' if x >= .6 else '弱'
     L += ['', '## 整局強度（與網頁主分數相同測法）', '',
-          '冒險途中（第 2～35 層隨機一層）把這張卡加進牌組，跑完整 A10；同種子沒拿這張卡的整局分數相減。強度 1.00 = 同角色（專屬＋共用）同稀有度卡的中位數。', '',
-          '| 卡 | 改動前 Δ 整局分數 | 改動後 Δ 整局分數 | 改動後強度（95% 區間） | 全 mod 卡百分位 | 判定 |', '|---|---|---|---|---|---|']
+          'bot 在三成的卡牌獎勵隨機選牌，跑完整 A10，比較拿這張卡與跳過之後的整局分數。強度 1.00 = 這位角色（專屬＋共用）同稀有度卡的中間值；'
+          '分區與網頁相同：1.40 以上強、1.15 偏強、0.85 普通、0.60 偏弱、以下弱。', '',
+          '| 卡 | 改動前強度（網頁） | 改動後強度（95% 區間） | 贏過這位角色的卡 | 比跳過多幾分 | 判定 |', '|---|---|---|---|---|---|']
     res['run'] = {}
-    for c in sorted(mc):
-        m, se = mse(mc[c])
-        b = statistics.fmean(mb[c]) if mb.get(c) else float('nan')
+    for c in [c for c in cards if c in fit] + sorted(k for k in mc if k not in fit):
+        if c in fit:
+            m, se, src, md, oth = fit[c][0], fit[c][1], '', mfit, fit_rel
+        else:
+            m, se = mse(mc[c])
+            src, md, oth = '（途中加入測得）', mch, others
         rar = rar_of.get(c) or ''
-        r_, lo, hi = rel(m, rar), rel(m - 1.96 * se, rar), rel(m + 1.96 * se, rar)
-        p = sum(1 for x in allrel if x <= r_) / len(allrel) if allrel else float('nan')
-        v = '偏強（區間整段 > 1.00）' if lo > 1 else '偏弱（區間整段 < 1.00）' if hi < 1 else '在誤差內'
-        res['run'][c] = {'cand': m, 'se': se, 'base': b, 'rel': r_, 'lo': lo, 'hi': hi, 'pct': p, 'verdict': v}
-        L.append(f'| {c} | {b:+.2f} | {m:+.2f} ± {se:.2f} | {r_:.2f}（{lo:.2f}～{hi:.2f}） | {p:.0%} | {v} |')
-    L += ['', '整局強度包含整局影響（副作用、拖慢牌組、後期才發揮），是判斷太強／太弱的主要依據；上方「卡牌強度」是起始牌組戰鬥試煉，只作參考。']
+        r_, lo, hi = rel(m, rar, md), rel(m - 1.96 * se, rar, md), rel(m + 1.96 * se, rar, md)
+        p = sum(1 for x in oth if x <= r_) / len(oth) if oth else float('nan')
+        sure = lo > 1 if r_ >= 1.15 else hi < 1 if r_ < .85 else True
+        v = band(r_) + ('' if sure else '（誤差大，還不能確定）') + ('；不如跳過' if m + 1.64 * math.hypot(se, 1) < 0 else '')   # 1 = 整體水位的浮動
+        res['run'][c] = {'points': m, 'se': se, 'before': old.get(c), 'rel': r_, 'lo': lo, 'hi': hi, 'pct': p, 'verdict': v}
+        L.append(f'| {c}{src} | {"新卡" if c not in old else f"{old[c]:.2f}"} | {r_:.2f}（{lo:.2f}～{hi:.2f}） | {p:.0%} | {m:+.1f} ± {se:.1f} | {v} |')
+    L += ['', '整局強度包含整局影響（副作用、拖慢牌組、後期才發揮），是判斷太強／太弱的主要依據；上方「卡牌強度」是起始牌組戰鬥試煉，只作參考。各幕分數見 `fit.txt` 裡 `CHANGED` 開頭的行。']
     json.dump(res, open(os.path.join(RUN, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
 open(os.path.join(RUN, 'report.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print('\n'.join(L))
