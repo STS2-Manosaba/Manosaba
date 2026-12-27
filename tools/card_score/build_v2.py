@@ -32,6 +32,11 @@ CHAR_ZH = {"NikaidoHiro": "二階堂希羅", "TonoHanna": "遠野漢娜", "Tachi
            "SakurabaEma": "櫻羽艾瑪"}
 
 
+# 只在戰鬥中由別張卡產生的卡 -> 產生它的卡。牌組裡不會有它們，「直接放進牌組」量出來的分數會虛高，所以不列分數，
+# 效果寫在產生它的卡（與提到它的卡）的說明裡。
+MADE_BY = {"SimpleSpear": "ForgeSpear", "GushaGusha2": "GushaGusha1", "GushaGusha3": "GushaGusha1"}
+
+
 def exclusions():
     """各角色排除的共用卡（直接讀遊戲程式碼）"""
     src = (HERE.parents[1] / "Manosaba" / "Characters" / "Common" / "CommonCardExclusions.cs").read_text(encoding="utf-8")
@@ -73,6 +78,8 @@ for ch, zh in CHAR_ZH.items():
             continue
         base = {"id": name, "t": c.get("title") or name, "r": c.get("rarity"), "k": c.get("type"), "c": "X" if c.get("x_ec") is not None else c.get("cost"),
                 "d": c.get("desc") or "", "u": c.get("desc_upg") or "", "e": c.get("power_desc") or "", "s": int(shared)}
+        if name in MADE_BY:
+            continue
         if c.get("rarity") == "Basic":
             e = sim["cards"].get(f"mod|{pool}|{name}")
             if e and e.get("rel_sim") is not None and not shared:
@@ -104,6 +111,9 @@ for r in (r for c in chars for r in c["cards"] + c["starters"] + c["unscored"]):
         r[f], n = re.subn(r" ?（依當下數值） ?", " X ", r[f])
         r["x"] = int(n > 0 or r.get("x", 0))
         r[f] = r[f].replace(" X %", " X%").strip()
+for r in (r for c in chars for r in c["cards"] + c["starters"] + c["unscored"]):
+    r["y"] = [[m.get("title") or n, re.sub(r" ?（依當下數值） ?", " X ", m.get("desc") or "").strip()] for (p, n), m in cards.items()
+              if n in MADE_BY and (r["id"] == MADE_BY[n] or p == "Common" and (m.get("title") or n) in r["d"])]
 # ---- two players ----
 duo = None
 if (OUT / "party.json").exists() and (OUT / "pick_stats_mp.json").exists():
@@ -139,7 +149,8 @@ if (OUT / "party.json").exists() and (OUT / "pick_stats_mp.json").exists():
                 r["x"] = int(n > 0 or r["x"]); r[f] = r[f].replace(" X %", " X%").strip()
         half = 1.96 * math.sqrt(max(v["win"] * (1 - v["win"]), .01) / v["n"])
         duo["chars"].append({"id": ch, "zh": CHAR_ZH[ch], "win": v["win"], "err": round(half, 4), "act1": v["act1"], "n": v["n"],
-                             "with": sorted(([CHAR_ZH[m], x[0]] for m, x in v["with"].items()), key=lambda t: -t[1]), "cards": rows, "texts": texts})
+                             "with": sorted(([CHAR_ZH[m], x[0]] for m, x in v["with"].items()), key=lambda t: -t[1]), "cards": rows, "texts": texts,
+                             "none": [c.get("title") or n for (p, n), c in cards.items() if p == ch and c.get("rarity") != "Basic" and n not in MADE_BY and f"{ch}|{n}" not in pm]})
     duo["chars"].sort(key=lambda c: -c["win"])
     duo["avg"] = {"win": sum(c["win"] for c in duo["chars"]) / len(duo["chars"])}
     if len(duo["chars"]) < len(CHAR_ZH) or any(not c["cards"] for c in duo["chars"]):

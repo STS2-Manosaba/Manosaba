@@ -153,7 +153,8 @@ tbody tr[data-row] { cursor: pointer } tbody tr[data-row]:hover { background: va
     <li>結果包含「bot 會不會用」。需要複雜配合的卡可能被低估。</li>
     <li>很少或不會出現在卡牌獎勵的卡，是途中直接加進牌組測的，誤差約為三倍。</li>
     <li>起始牌的強度來自另一種測試：起始牌組多一張或少一張時，第一幕的戰鬥差多少。</li>
-    <li>單人的頁面沒有多人限定的卡。</li></ul></section>
+    <li>單人的頁面沒有多人限定的卡。</li>
+    <li>只在戰鬥中由別張卡產生的卡（例如簡易長矛）沒有自己的分數；它的價值已經算在產生它的卡裡。</li></ul></section>
 </main>
 
 <noscript><p style="padding:24px">這個頁面需要開啟 JavaScript 才能顯示資料。</p></noscript>
@@ -164,7 +165,7 @@ tbody tr[data-row] { cursor: pointer } tbody tr[data-row]:hover { background: va
   if (ALL.duo) for (const c of ALL.duo.chars) {   // same shape as the single-player cards; the text comes from there
     const solo = new Map(ALL.chars.find((x) => x.id === c.id).cards.map((x) => [x.id, x]));
     c.cards = c.cards.map(([id, v, lo, hi, p, se, n, a]) => ({ ...(solo.get(id) || c.texts[id]), id, v, lo, hi, p, se, n, a, g: null, src: "pick" }));
-    c.starters = []; c.unscored = [];
+    c.starters = []; c.unscored = c.none.map((t) => ({ t, why: "雙人時沒有足夠資料" }));
   }
   let D = ALL;
   const RAR = { Common: "普通", Uncommon: "罕見", Rare: "稀有", Ancient: "先古", Basic: "起始" }, KIND = { Attack: "攻擊", Skill: "技能", Power: "能力" }, RO = Object.keys(RAR);
@@ -197,7 +198,7 @@ tbody tr[data-row] { cursor: pointer } tbody tr[data-row]:hover { background: va
     const more = c.p == null ? "" : `，拿了比跳過${c.p < 0 ? "少" : "多"} ${Math.abs(c.p).toFixed(1)} 分`;
     return `<div class="card" id="detail"><h4>${esc(c.t)}<span>${kind}</span></h4>
       <p class="sum">強度 <b>${neg(c.v, 2)}</b>${more}${unsure(c) ? "（誤差大，還不能確定）" : ""}</p>
-      <pre>${esc(c.d)}</pre>${c.e ? `<pre class="mute">「${esc(c.t)}」：${esc(c.e)}</pre>` : ""}${c.u && c.u !== c.d ? `<pre class="mute">升級後：${esc(c.u)}</pre>` : ""}${/X/.test(c.d) && c.x ? `<p class="mute">X 依戰況變動。</p>` : ""}
+      <pre>${esc(c.d)}</pre>${c.e ? `<pre class="mute">「${esc(c.t)}」：${esc(c.e)}</pre>` : ""}${(c.y || []).map(([t, d]) => `<pre class="mute">產生的「${esc(t)}」：${esc(d)}</pre>`).join("")}${c.u && c.u !== c.d ? `<pre class="mute">升級後：${esc(c.u)}</pre>` : ""}${/X/.test(c.d) && c.x ? `<p class="mute">X 依戰況變動。</p>` : ""}
       ${c.a ? `<dl><div><dt>各幕拿到時</dt></div>${c.a.map((x, i) => x == null ? "" : `<div><dt>第${"一二三"[i]}幕</dt><dd>${sg(x)} 分</dd></div>`).join("")}</dl>` : ""}
       <p class="mute fine">${[c.lo == null ? "" : `強度的誤差範圍 ${neg(c.lo, 2)}～${neg(c.hi, 2)}`, c.g != null ? `升級後約 ${neg(c.v + c.g, 2)}` : "", c.n ? `${c.n} 筆資料${c.src === "add" ? "（途中加入測得）" : ""}` : ""].filter(Boolean).join("，")}</p></div>`;
   }
