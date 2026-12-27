@@ -666,13 +666,13 @@ public sealed class TheMistakeIsYours : HiroBadEndingTokenBase
             .GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint)
             .Where(card => card.Pool is NikaidoHiroCardPool)
             .Where(card => card.Type == CardType.Attack && card.Rarity != CardRarity.Token && card.CanBeGeneratedInCombat);
-        CardModel? canonical = CardFactory
+        // GetDistinctForCombat already creates the card in this combat; creating it again throws.
+        CardModel? card = CardFactory
             .GetDistinctForCombat(Owner, attacks, 1, Owner.RunState.Rng.CombatCardGeneration)
             .FirstOrDefault();
-        if (canonical == null)
+        if (card == null)
             return;
 
-        CardModel card = CombatState.CreateCard(canonical, Owner);
         CardPileAddResult result = await WitchEncyclopediaState.AddForImmediatePlay(card, Owner);
         CardCmd.PreviewCardPileAdd(result);
         if (result.success && !card.HasBeenRemovedFromState)
