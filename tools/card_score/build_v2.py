@@ -9,11 +9,14 @@
   output/pick_stats.json   每張卡「拿比跳過多幾分」，分三幕（tools/card_values/fit.py --write）
   output/midscan.json      強度換算（merge_midscan.py）；不會出現在卡牌獎勵的卡的補測
   HeadlessSim/output/upgrade_gaps_detail.json   升級差距
-多人模式的資料目前不放（使用者 2026-12-26 決定：先完成單人）。
+雙人（有這兩個檔案才會出現切換鈕）：
+  output/party.json          每位角色和每位隊友一起的通關率（tools/card_values/party.py win --write）
+  output/pick_stats_mp.json  雙人時每張卡「拿比跳過多幾分」（tools/card_values/fit.py --party --write）
 """
 import json
 import math
 import re
+import statistics
 import sys
 from pathlib import Path
 
@@ -101,7 +104,47 @@ for r in (r for c in chars for r in c["cards"] + c["starters"] + c["unscored"]):
         r[f], n = re.subn(r" ?（依當下數值） ?", " X ", r[f])
         r["x"] = int(n > 0 or r.get("x", 0))
         r[f] = r[f].replace(" X %", " X%").strip()
-data = {"chars": chars, "built": sim["meta"].get("built", ""), "avg": {"win": sum(c["win"] for c in chars) / len(chars), "act1": sum(c["act1"] for c in chars) / len(chars)}}
+# ---- two players ----
+duo = None
+if (OUT / "party.json").exists() and (OUT / "pick_stats_mp.json").exists():
+    pt, pm = load(OUT / "party.json"), load(OUT / "pick_stats_mp.json")["cards"]
+    solo = {c["id"]: {r["id"]: r for r in c["cards"]} for c in chars}
+    med, dl = {}, []       # as in merge_midscan.py: 1.00 = middle of the cards of the same rarity of this character, 0.4 = one standard deviation
+    for ch in CHAR_ZH:
+        by = {}
+        for k, v in pm.items():
+            c = cards.get((ch, k.split("|")[1])) or cards.get(("Common", k.split("|")[1]))
+            if k.startswith(ch + "|") and c:
+                by.setdefault(c["rarity"], []).append(v[0])
+        allv = [x for v in by.values() for x in v]
+        med[ch] = {r: statistics.median(v) if len(v) >= 5 else statistics.median(allv) for r, v in by.items()}
+        dl += [x - med[ch][r] for r, v in by.items() for x in v]
+    sd = statistics.pstdev(dl)
+    duo = {"chars": [], "built": pt["built"]}
+    for ch, v in pt["chars"].items():
+        rows, texts = [], {}
+        for k, p in pm.items():
+            name = k.split("|")[1]
+            c = cards.get((ch, name)) or cards.get(("Common", name))
+            if not k.startswith(ch + "|") or not c or c.get("rarity") == "Basic" or (ch, name) not in cards and name in excl.get(ch, ()):
+                continue
+            rel = lambda x: r3(1 + .4 * (x - med[ch][c["rarity"]]) / sd)
+            rows.append([name, rel(p[0]), rel(p[0] - 1.96 * p[1]), rel(p[0] + 1.96 * p[1]), round(p[0], 1), r3(p[1]), p[4], [round(p[3][a]["d"], 1) if p[3][a]["n"] >= 25 else None for a in ("act1", "act2", "act3")]])
+            if name not in solo[ch]:       # only with teammates: its text is not in the single-player list
+                texts[name] = {"t": c.get("title") or name, "r": c.get("rarity"), "k": c.get("type"), "c": "X" if c.get("x_ec") is not None else c.get("cost"), "d": c.get("desc") or "", "u": c.get("desc_upg") or "",
+                               "e": c.get("power_desc") or "", "s": int((ch, name) not in cards), "m": int(c.get("mp") == "MultiplayerOnly"), "x": 0}
+        for r in texts.values():
+            for f in ("d", "u"):
+                r[f], n = re.subn(r" ?（依當下數值） ?", " X ", r[f])
+                r["x"] = int(n > 0 or r["x"]); r[f] = r[f].replace(" X %", " X%").strip()
+        half = 1.96 * math.sqrt(max(v["win"] * (1 - v["win"]), .01) / v["n"])
+        duo["chars"].append({"id": ch, "zh": CHAR_ZH[ch], "win": v["win"], "err": round(half, 4), "act1": v["act1"], "n": v["n"],
+                             "with": sorted(([CHAR_ZH[m], x[0]] for m, x in v["with"].items()), key=lambda t: -t[1]), "cards": rows, "texts": texts})
+    duo["chars"].sort(key=lambda c: -c["win"])
+    duo["avg"] = {"win": sum(c["win"] for c in duo["chars"]) / len(duo["chars"])}
+    if len(duo["chars"]) < len(CHAR_ZH) or any(not c["cards"] for c in duo["chars"]):
+        sys.exit("incomplete two-player data: party.json and pick_stats_mp.json need every character")
+data = {"duo": duo, "chars": chars, "built": sim["meta"].get("built", ""), "avg": {"win": sum(c["win"] for c in chars) / len(chars), "act1": sum(c["act1"] for c in chars) / len(chars)}}
 tpl = (HERE / "report_template_v2.html").read_text(encoding="utf-8")
 html = tpl.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 sys.stdout.reconfigure(encoding="utf-8")
