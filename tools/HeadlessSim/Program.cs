@@ -155,6 +155,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
         if (!args.Contains("--no-relic-values") && File.Exists(Path.Combine(OutDir, "relic_values.json"))) Decisions.RelicValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(Path.Combine(OutDir, "relic_values.json")));
         if ((Opt("--relic-char-values") ?? Path.Combine(OutDir, "relic_char_values.json")) is var rcv && File.Exists(rcv)) Decisions.RelicCharValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(rcv));
         if ((Opt("--potion-values") ?? Path.Combine(OutDir, "potion_values.json")) is var pvf && File.Exists(pvf)) Decisions.PotionValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(pvf));
+        if (Opt("--force-event")?.Split(':') is { Length: 2 } fev) RunSim.ForceEvent = (fev[0], fev[1].Split('+'));
         var evPath = Opt("--event-values") ?? Path.Combine(OutDir, "event_values.json");  // --event-values <path>: A/B a candidate table
         if (!args.Contains("--no-event-values") && File.Exists(evPath)) RunSim.EventValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(evPath));
         CharacterRules.Enabled = args.Contains("--rules");

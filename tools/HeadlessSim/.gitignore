@@ -32,3 +32,4 @@ output/*
 !output/stage_scores.json
 # measured effect of every card play: read by the simulator and embedded in the mod (merge_effects.py)
 !output/card_effects.json
+!output/pick_run_values_mp.json

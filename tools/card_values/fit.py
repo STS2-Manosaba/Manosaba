@@ -42,9 +42,9 @@ if os.name == "nt":
     ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x40)
 ROOM = {"Monster": 0, "Elite": 1, "Boss": 2}
 NOT_CARDS = {k.split("|")[-1] for f in ("relic_char_values.json", "potion_values.json") for k in load(OUT / f)}
-if a_.party:   # first time: the single-player table is the starting point
+if a_.party:   # the single-player table is the starting point
     solo = load(TABLE)
-    OLD = {**solo, **(load(TABLE_MP) if TABLE_MP.exists() else {})}
+    OLD = solo
     TABLE, STATS = TABLE_MP, STATS_MP
 else:
     OLD = load(TABLE)
@@ -480,6 +480,20 @@ for c in present:
         W["cards"][f"{CH[c]}|{k}"] = [round(dl, 3), round((sd[0] ** 2 + sd[1] ** 2) ** .5 / 2, 3), round(dl * kwin, 4),
                                       {f"act{x + 1}": {"n": n[x], "d": round(p[x], 3), "se": round(sd[x], 3)} for x in range(3)}, sum(n),
                                       round(b0[0] + dl, 2), round(min(1, max(0, b0[1] + dl * kwin)), 4), round(b0[1], 4)]
+if a_.party:
+    # The bot plays with half the single-player value and half the order measured in a party, brought to the level and spread of the single-player
+    # table. Tested 12/27 in 3100 runs of pairs: the party values alone -2.7 +- 0.6 points a run against the single-player table (the bot skipped too
+    # often), this mixture +2.0 +- 0.6. The statistics for the web page stay the pure party measurement.
+    for c in present:
+        a, b = solo[CH[c]], T[CH[c]]
+        both = [k for k in b if k in a and k[0] != "#"]
+        m = [(np.mean([a[k][x] for k in both]), np.mean([b[k][x] for k in both]), np.std([a[k][x] for k in both]), np.std([b[k][x] for k in both])) for x in range(3)]
+        mix = {k: list(v) for k, v in a.items() if k[0] == "#"}
+        for k, v in b.items():
+            if k[0] != "#":
+                n = [m[x][0] + min(1.6, m[x][2] / max(.3, m[x][3])) * (v[x] - m[x][1]) for x in range(3)]
+                mix[k] = [round(float((n[x] + a[k][x]) / 2 if k in a else n[x]), 2) for x in range(3)] + list(v[3:])
+        T[CH[c]] = mix
 save(T, dirs[0] / "table_new.txt")
 save(W, dirs[0] / "stats_new.txt")
 if a_.json:

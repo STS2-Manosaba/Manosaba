@@ -798,6 +798,12 @@ static partial class RunSim
         var blacklist = BuildBlacklist.Invoke(RunManager.Instance, new object?[] { run.CurrentMapPointHistoryEntry, point.Children });
         var roomType = (RoomType)RollRoomTypeFor.Invoke(RunManager.Instance, new[] { point.PointType, blacklist })!;
         var room = (AbstractRoom)CreateRoom.Invoke(RunManager.Instance, new object?[] { roomType, point.PointType, null })!;
+        // --force-event Class:KEY+KEY: the first event room of act 2 becomes this event, answered with these options (value of an option, paired by seed)
+        if (ForceEvent is { } fe && !ReferenceEquals(ForcedRun, run) && run.CurrentActIndex >= 1 && room is EventRoom)
+        {
+            ForcedRun = run;
+            room = new EventRoom(ModelDb.AllEvents.First(e => e.GetType().Name == fe.name));
+        }
         run.AppendToMapPointHistory(point.PointType, room.RoomType, room.ModelId);
         log.Type = room.RoomType.ToString();
         run.PushRoom(room);
@@ -1255,6 +1261,8 @@ static partial class RunSim
 
     // ───────────── 其他房間 ─────────────
 
+    public static (string name, string[] keys)? ForceEvent;
+    static RunState? ForcedRun;
     /// <summary>事件選項學習值（output/event_values.json，--event-values 開啟）。</summary>
     public static Dictionary<string, double>? EventValues { get => Decisions.EventValues; set => Decisions.EventValues = value; }
 
@@ -1307,6 +1315,8 @@ static partial class RunSim
         {
             var opts = ev.CurrentOptions.Where(o => !o.IsLocked && !failed.Contains(o.TextKey)).ToList();
             var opt = Decisions.EventPick(ev.Id.Entry, opts, player, policy0, res.Character, run.CurrentActIndex, i == 0, rng, CombatEvents);
+            if (ForceEvent is { } fe && fe.name == ev.GetType().Name)
+                opt = opts.FirstOrDefault(o => fe.keys.Any(k => o.TextKey.EndsWith("." + k))) ?? (opts.Count == 1 ? opts[0] : opt);
             if (opt != null && Party != null && room.CanonicalEvent.IsShared && policy0["mp_event_vote"] > 0)
             {
                 // shared event: every living player votes with its own planner; majority wins, ties go to the weakest player's choice

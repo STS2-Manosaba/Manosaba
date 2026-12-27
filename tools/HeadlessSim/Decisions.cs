@@ -443,7 +443,8 @@ static class Decisions
         var opt = opts[rng.Next(opts.Count)];
         if (p["cl_tinker"] > 0 && eventId == "TINKER_TIME" && opts.Any(o => ColorlessRules.TinkerRank(o.TextKey) < 99))
             return opts.OrderBy(o => ColorlessRules.TinkerRank(o.TextKey)).First();
-        if (EventValues != null && firstChoice)
+        // measured options that come after a first page (the first page has only "go on")
+        if (EventValues != null && (firstChoice || eventId is "MUSEUM_OF_TORTURE" or "WATERFALL_OF_OBVIOUS_SECRETS"))
         {
             // 學到的選項價值（event_values.py）：只在本事件有任何選項上榜時使用，未上榜選項視為 0
             // 情境值（event_ctx）：依血量比例 lo(<50%)／hi 學到的值優先，沒有再用整體值

@@ -57,6 +57,8 @@ internal static class AutopilotBrain
                 Decisions.PotionValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(ptv);
             if (ReadResource("pick_run_values.json") is { } prv)   // measured value of taking a card, per character and act
                 Policy.PickRunValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double[]>>>(prv);
+            if (ReadResource("pick_run_values_mp.json") is { } prm)   // measured value of taking a card, per character and act
+                Policy.PickRunValuesMp = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double[]>>>(prm);
 
             // 與模擬器預設一致（tools/HeadlessSim/Program.cs）
             Policy.PileAware = true;
