@@ -112,7 +112,7 @@ if bad:   # run "HeadlessSim cardvars" and card_score.py again; new kinds of num
     sys.exit(f"card text missing or with an unresolved number: {bad}")
 out = OUT / "Manosaba_card_strength_v2.html"
 out.write_text(html, encoding="utf-8", newline="\n")
-if "--site" in sys.argv:   # folder to publish (.github/workflows/card-web.yml)
+if "--site" in sys.argv:   # folder that can be uploaded to a static web host
     site = Path(sys.argv[sys.argv.index("--site") + 1])
     site.mkdir(parents=True, exist_ok=True)
     (site / "index.html").write_text(html, encoding="utf-8", newline="\n")

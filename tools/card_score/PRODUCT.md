@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-One self-contained static HTML file. `build_v2.py` (Python standard library) fills `report_template_v2.html` with committed JSON; plain CSS and JavaScript, no framework, no bundler. Published on Cloudflare Pages from the branch `web` (see README.md).
+One self-contained static HTML file. `build_v2.py` (Python standard library) fills `report_template_v2.html` with committed JSON; plain CSS and JavaScript, no framework, no bundler. Published by another project (see README.md).
 
 ## Users
 

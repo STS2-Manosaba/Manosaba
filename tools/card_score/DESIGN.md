@@ -1,6 +1,6 @@
 # 強度表網頁的設計（report_template_v2.html）
 
-改版面前先讀這份；要給誰看、要解決什麼問題寫在 [PRODUCT.md](PRODUCT.md)，資料與部署寫在 [README.md](README.md)。
+改版面前先讀這份；要給誰看、要解決什麼問題寫在 [PRODUCT.md](PRODUCT.md)，資料與檔案寫在 [README.md](README.md)。
 
 ## 方向
 

@@ -17,26 +17,12 @@
 - `incomplete data`：有角色沒有跑局資料或沒有卡，先對該角色執行 `apply.ps1`。
 - `card text missing or with an unresolved number`：某張卡的效果文字有代不出來的數值。先重跑 `cardvars` 與 `card_score.py`；若是新的寫法，在 `card_score.py` 的 `render_desc` 處理。
 
-## 自動部署（GitHub Actions + Cloudflare Pages）
+## 要放上網站時
 
-`.github/workflows/card-web.yml`：
+`python tools/card_score/build_v2.py --site <資料夾>` 會產生可以直接上傳到任何靜態網站空間的資料夾：`index.html`（整個網頁）與 `_headers`（Cloudflare Pages 用的快取設定，其他空間可忽略）。
 
-- 推送到 `pre` 或開 PR：只建置，確認網頁產得出來。
-- 推送到 `master`：建置後，把成品放到 `web` 分支（永遠只有一個 commit，只有網頁檔案），Cloudflare Pages 看到更新就自動部署。
-- 資料不完整（缺角色或缺卡）時建置會失敗，線上維持上一版。
-- 也可以在 GitHub 的 Actions 頁面手動執行。
+這個專案不負責部署，也沒有 CI；線上網站由另外的專案同步。它需要的只有上面這個指令，以及下列檔案（不必下載整個 repo，裡面有 1.5 GB 圖片與影片）：
 
-repo 本身有 1.5 GB 圖片與影片，所以 Cloudflare 接的是小小的 `web` 分支，不是 `master`。不需要任何金鑰或 secret。
-
-### Cloudflare Pages 第一次設定
-
-先讓 workflow 在 `master` 跑過一次，`web` 分支才會出現。然後在 Cloudflare 的 Workers & Pages 建立 Pages 專案、連接這個 repo：
-
-| 欄位 | 值 |
-|---|---|
-| Production branch | `web` |
-| Framework preset | None |
-| Build command | 留空 |
-| Build output directory | `/` |
-
-建立後到 Settings → Builds，把 **Preview deployments（非正式分支的部署）關掉**，否則每次推送 `master`、`pre` 都會讓 Cloudflare 下載整個 repo。
+- `tools/card_score/`
+- `tools/HeadlessSim/output/upgrade_gaps_detail.json`
+- `Manosaba/Characters/Common/CommonCardExclusions.cs`
