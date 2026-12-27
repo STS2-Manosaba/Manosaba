@@ -6412,8 +6412,19 @@ sealed class Policy
         if (clSet && pcs.Hand.Cards.FirstOrDefault(k => k.GetType().Name == "Normality") is { } norm
             && norm.DynamicVars.TryGetValue("CalculatedCards", out var nv) && nv is MegaCrit.Sts2.Core.Localization.DynamicVars.CalculatedVar ncv)
             slothSlots = Math.Min(slothSlots, Math.Max(0, (int)ncv.Calculate(null)));
+        // Equal cards (copies with the same values, target and state): any choice of k of them is worth the same, so only the first k are tried.
+        // The lowest mask comes first and wins ties, so the plan is the one the full enumeration finds. Twelve EgoSearch: 12 sets instead of 4095.
+        var twin = new int[n];   // the closest earlier candidate that is equal, as a bit
+        for (int i = 1; i < n; i++)
+            for (int j = i - 1; j >= 0; j--)
+                if (Twins(cands[i], cands[j]) && Alone(i) && Alone(j) && kCost[i] == kCost[j] && kGain[i] == kGain[j] && kX[i] == kX[j] && locked.Contains(cands[i].Card) == locked.Contains(cands[j].Card)) { twin[i] = 1 << j; break; }
+        bool Alone(int i) => cands.Count(k => ReferenceEquals(k.Card, cands[i].Card)) == 1;   // a card listed once per target: "one copy on each enemy" has no first-k form
+        static bool Twins(Cand a, Cand b) => !ReferenceEquals(a.Card, b.Card) && a.Card.GetType() == b.Card.GetType() && a.Card.CurrentUpgradeLevel == b.Card.CurrentUpgradeLevel
+            && a.Card.Enchantment == null && b.Card.Enchantment == null && a.Card.Affliction == null && b.Card.Affliction == null && (a with { Card = b.Card }).Equals(b);
+        bool Redundant(int mask) { for (int i = 1; i < n; i++) if (twin[i] != 0 && (mask & 1 << i) != 0 && (mask & twin[i]) == 0) return true; return false; }
         for (int mask = 1; mask < 1 << n; mask++)
         {
+            if (Redundant(mask)) continue;
             if (oneCard && (mask & (mask - 1)) != 0) continue;
             if (slothSlots < n && System.Numerics.BitOperations.PopCount((uint)mask) > slothSlots) continue;
             int cost = 0; bool hasX = false;
@@ -7384,7 +7395,7 @@ sealed class Policy
                 bool playsGambit = set.Any(k => k.Card.GetType().Name == "TheGambit");
                 if ((gambitOn || playsGambit) && !noAttack) lethalSet = Math.Min(lethalSet, 1);
                 if (playsGambit && !gambitOn)
-                    v -= this["plan_lethal_penalty"] * Math.Min(1, this["gambit_risk"] * Math.Max(0, RemainingTurns(player, pcs, enemies) - 1));
+                    v -= this["plan_lethal_penalty"] * Math.Min(1, this["gambit_risk"] * Math.Max(0, (remAll ??= RemainingTurns(player, pcs, enemies)) - 1));
             }
             if (nr.Heal > 0)
             {
