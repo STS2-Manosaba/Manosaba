@@ -636,7 +636,7 @@ static partial class RunSim
         res.Deck = player.Deck.Cards.Select(c => c.GetType().Name + (c.IsUpgraded ? "+" : "")).ToList();
         res.MultiplayerOnlyInDeck = player.Deck.Cards.Where(CardValues.IsMultiplayerOnly).Select(c => c.GetType().Name).ToList();
         // 有等級的 Manosaba 遺物（LevelingPathCustomRelicModel.RelicLevel）記為 名稱@等級
-        res.Relics = player.Relics.Select(r => r.GetType().Name + (r.GetType().GetProperty("RelicLevel")?.GetValue(r) is int lv ? "@" + lv : "")).ToList();
+        res.Relics = player.Relics.Select(r => r.GetType().Name + ((r.GetType().GetProperty("RelicLevel") ?? r.GetType().GetProperty("Stacks"))?.GetValue(r) is int lv ? "@" + lv : "")).ToList();
         int me = Party is { Count: > 1 } ? Party.IndexOf(player) : 0;
         res.Picks = SimFix.Selector.Mine(sel.Picks, me);
         res.Offers = SimFix.Selector.Mine(sel.Offers, me);
@@ -836,6 +836,9 @@ static partial class RunSim
 
     /// <summary>Multiplayer: all players in the run, each with its own policy and character (null = single player).</summary>
     public static List<Player>? Party;
+    static Policy? PolicyOf(Player p) => PartyInfo.TryGetValue(p, out var i) ? i.pol : null;
+    /// <summary>Plays given up for a teammate who wants the kill (mp_ema_kill).</summary>
+    public static int KillsLeft;
     public static Dictionary<Player, (Policy pol, string ch)> PartyInfo = new();
     /// <summary>Switch the acting player (net id, selector, card values); returns that player's policy.</summary>
     static Policy? SwitchTo(Player q, BotSelector sel)
@@ -962,9 +965,10 @@ static partial class RunSim
                     }
             }
             else
-                foreach (var q in party.Where(q => !q.Creature.IsDead))
+                foreach (var q in PartyRules.Order(party.Where(q => !q.Creature.IsDead), policy).ToList())
                 {
                     if (!CombatManager.Instance.IsInProgress) break;
+                    if (q.Creature.IsDead) continue;
                     await PlayerTurn(q, PolOf(q));
                 }
             if (Party != null) SwitchTo(player, sel);
@@ -1038,6 +1042,12 @@ static partial class RunSim
             {
                 if (player.PlayerCombatState?.Phase != PlayerTurnPhase.Play) break;
                 var pick = policy.ChoosePlay(player, combat, turns, tried);
+                if (Party != null && pick is { } pk && PartyRules.Avoid(policy, player, combat, pk.card, pk.target, Party, turns, PolicyOf))
+                {
+                    var ex = new HashSet<CardModel>(tried);   // not marked as tried: the card may still go to another enemy later
+                    for (int lk = 0; lk < 12 && pick is { } p2 && PartyRules.Avoid(policy, player, combat, p2.card, p2.target, Party, turns, PolicyOf); lk++) { ex.Add(p2.card); pick = policy.ChoosePlay(player, combat, turns, ex); }
+                    KillsLeft++;
+                }
                 if (CfxTurn > 0 && turns == CfxTurn && guard == 0 && pre && Party == null)
                 {
                     // j-th ranked first card: the bot's best plan after excluding its first j choices

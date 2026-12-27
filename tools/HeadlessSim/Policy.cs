@@ -186,6 +186,14 @@ sealed class Policy
         ["enchant_keep"] = (0, 0, 1),           // removal / hand-over order counts the enchantment (RelicRules.EnchantWorth)
         ["enchant_play"] = (0, 0, 1),           // turn plan counts Replay, draw, energy, Block, Weak and HP loss of the enchantment
         ["enchant_fit"] = (1.0, 0, 1),          // enchant target chosen by enchantment type (SelectIntent.EnchantFit)
+        ["mp_ema_kill"] = (0, 0, 1),            // party (PartyRules.cs): Ema acts last and the others leave her the kills she can make this turn (her relic counts them)
+        ["mp_ema_margin"] = (1.15, 0.8, 2),     //   ...her damage must beat the enemy's HP by this factor
+        ["mp_team"] = (0, 0, 2),                // party (PartyRules.TeamValue): what a card does for the teammates counts, the right one is chosen, harmful gifts are held back; who gives energy, cards or Strength acts first. Weight
+        ["mp_heal"] = (0, 0, 1),                // party: hiro8_heal also with teammates - they do not kill the last enemy (PartyRules.cs) and must be able to take or block its hits meanwhile
+        ["mp_heal_mate"] = (0.4, 0, 1),         //   ...every teammate keeps at least this share of max HP
+        ["mp_heal_full"] = (0, 0, 1),           //   ...a teammate who waits spends the whole turn on block (they may not attack anyway), not only the usual share
+        ["mp_heal_cost"] = (0.7, 0, 2),         //   ...their HP lost counts against the HP Hiro gains with this weight
+        ["pick_run_mp"] = (0.0, 0, 1),          // use the measured values in a party too: pick_run_values_mp.json where it has the character, else the single-player table
         ["pick_run_values"] = (0.0, 0, 1),      // rewards / shop: measured run-score value of taking the card (pick_run_values.json) in place of the text / nudge value; weight
         ["pick_run_scale"] = (5.0, 1, 20),      // points of run score per 1.0 pick value (relic_pv uses 5 too)
         ["pick_run_dyn"] = (1.0, 0, 3),         // weight of the deck-dependent part of the old value (old value now - its usual value in this act)
@@ -757,6 +765,7 @@ sealed class Policy
         ["ema_pick_majoka"] = (0, 0, 3),      // UNTESTED (needs full runs): card pick, per Fever / PsychicPhotograph while the deck has fewer than two such cards
         // study _9ema (12/26), all off by default, Ema only
         ["ema9_foe"] = (0, 0, 1),             // Magic plan (ema_magic) only at Aeonglass, cast at the first chance there; with 13 stacks never at Majoka 100 elsewhere
+        ["ema9_hp"] = (0, 0, 2000),           //   ...and only while its HP is at most this (0 = any): the plan was measured on 535 HP, with teammates Aeonglass has more than twice as much
         ["ema9_chase"] = (0, 0, 20),          //   a Majoka card is worth this x the share of the Majoka still missing to 100; played first
         ["ema9_dig"] = (0, 0, 20),            //   draw cards while Majoka 100 is there and the Magic is in the draw pile
         ["ema9_block"] = (0, 0, 1),           // SuspiciousIWasntInvited / NanokaIsARobot: real block (Unpowered, + AllyBlock x Suspicion at interrogation progress)
@@ -1326,6 +1335,18 @@ sealed class Policy
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ICombatState, HealState> HealStates = new();
     /// <summary>The state HealStall decided for the current turn (no recompute).</summary>
     public static bool HealActive(ICombatState combat) => HealStates.TryGetValue(combat, out var st) && st.Active;
+    /// <summary>HP the last enemy should keep while the party waits for Hiro's revive (HealStall); 0 = no wait. Want: do not finish the last one with an area attack.</summary>
+    public static double HealKeep(ICombatState combat) => HealStates.TryGetValue(combat, out var st) && !st.Aborted ? st.Active ? Math.Max(1, st.Keep) : st.Want ? 1 : 0 : 0;
+
+    /// <summary>Block of an average turn when everything goes into it: five cards of the deck, the block cards among them, limited by the energy.</summary>
+    static double FullBlock(PlayerCombatState pcs)
+    {
+        var all = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).ToList();
+        var b = all.Select(k => (b: Var(k, "Block") + Var(k, "CalculatedBlock"), c: Math.Max(0, k.EnergyCost.CostsX ? 3 : k.EnergyCost.GetResolved()))).Where(x => x.b > 0).ToList();
+        if (b.Count == 0) return 0;
+        double drawn = 5.0 * b.Count / all.Count, cost = b.Average(x => x.c), energy = Math.Max(1, pcs.MaxEnergy);
+        return b.Average(x => x.b) * (cost <= 0 ? drawn : Math.Min(drawn, energy / cost));
+    }
 
     /// <summary>
     /// hiro8_heal: DeathLoopPower turns the lethal hit into HP = min(Majoka, 100)% of max HP, whatever HP was left before. With one
@@ -1334,7 +1355,8 @@ sealed class Policy
     /// </summary>
     public int HealStall(Player player, ICombatState combat, int turn)
     {
-        if (this["hiro8_heal"] <= 0 || !IsHiro(player) || player.RunState.Players.Count > 1 || player.PlayerCombatState is not { } pcs) return 0;
+        if (this["hiro8_heal"] <= 0 || !IsHiro(player) || player.PlayerCombatState is not { } pcs) return 0;
+        if (player.RunState.Players.Count > 1 && (this["mp_heal"] <= 0 || player.RunState.Players.Count(IsHiro) > 1)) return 0;
         var st = HealStates.GetOrCreateValue(combat);
         var me = player.Creature;
         bool up = HasPw(me, "DeathLoopPower");
@@ -1390,11 +1412,27 @@ sealed class Policy
             if (!st.Active && foe <= st.Keep - (this["hiro8_heal_grow"] > 0 ? 5 : 0)) return false;
             // the attacks go on until only Keep is left; the rest is killed after the revive, the hits of those turns come off the heal
             double ptd = PerTurnDamage(pcs), ptd2 = ptd * MajokaMul(mk) / MajokaMul(MajokaOf(player));
+            // the teammates bring the enemy down to its reserve and finish it with us
+            double team = this["mp_heal_full"] > 0 ? combat.Players.Where(m => m != player && !m.Creature.IsDead && m.PlayerCombatState != null).Sum(m => PerTurnDamage(m.PlayerCombatState!)) : 0;
+            ptd += team; ptd2 += team;
             double foe2 = Math.Max(Math.Min(foe, st.Keep), foe - 0.8 * ptd * (tDl + tDie));
             double after = Math.Max(0, Math.Ceiling(foe2 / ptd2) - 1) * avg * 0.7;
             double end = mk / 100 * mx - after;
             if (grow && !st.Active && foe2 > 0.7 * ptd2) return false;
             if (Trace) Console.WriteLine($"      [healstall] T{turn} HP {hp}/{mx} up {up} foe {e.Monster?.GetType().Name} {foe} avg {avg:F1} tDL {tDl:F1} tDie {tDie} mk {MajokaOf(player)}->{mk:F0} end {end:F0} active {st.Active}");
+            if (combat.Players.Count > 1)
+            {
+                // every enemy attack hits every player: what the others lose until the revive and the kill
+                double lost = 0;
+                foreach (var m in combat.Players.Where(m => m != player && !m.Creature.IsDead))
+                {
+                    if (m.PlayerCombatState is not { } mp) return false;
+                    double each = Math.Max(0.1 * avg, avg - (this["mp_heal_full"] > 0 ? 0.85 * FullBlock(mp) : 0.8 * PerTurnBlock(mp))), mateEnd = m.Creature.CurrentHp + m.Creature.Block - each * (tDl + tDie + 1);
+                    if (m.Creature.CurrentHp <= 1.5 * big || mateEnd < this["mp_heal_mate"] * m.Creature.MaxHp) { if (Trace) Console.WriteLine($"      [healno] mate {m.Creature.CurrentHp}/{m.Creature.MaxHp} end {mateEnd:F0} big {big} each {each:F1} t {tDl + tDie:F1} gain {end - hp:F0}"); return false; }
+                    lost += Math.Max(0, m.Creature.CurrentHp - mateEnd);
+                }
+                if (!st.Active && end < hp + this["hiro8_heal_gain"] * mx + this["mp_heal_cost"] * lost) { if (Trace) Console.WriteLine($"      [healno] cost {lost:F0} gain {end - hp:F0}"); return false; }
+            }
             if (st.Active) return end >= hp - 0.1 * mx;
             return tDl + tDie <= this["hiro8_heal_turns"] && end >= hp + this["hiro8_heal_gain"] * mx;
         }
@@ -2471,7 +2509,17 @@ sealed class Policy
     }
 
     /// <summary>估計打出 card 的即時價值（未除以費用）。</summary>
+    /// <summary>Set by the simulator for a party: value of a card with its effect on the teammates, may change the target.</summary>
+    public delegate double TeamHook(Policy policy, CardModel c, Player player, ICombatState combat, double value, ref Creature? target);
+    public static TeamHook? Team;
+
     public double PlayValue(CardModel c, Player player, ICombatState combat, int turn, int unmetIncoming, out Creature? target)
+    {
+        double v = PlayValueSelf(c, player, combat, turn, unmetIncoming, out target);
+        return Team != null && v > -1000 && this["mp_team"] > 0 ? Team(this, c, player, combat, v, ref target) : v;
+    }
+
+    double PlayValueSelf(CardModel c, Player player, ICombatState combat, int turn, int unmetIncoming, out Creature? target)
     {
         target = null;
         var enemies = combat.Enemies.Where(e => e.IsAlive).ToList();
@@ -8007,6 +8055,8 @@ sealed class Policy
     /// #size [points per card, usual size] x 3 acts; #dyn [points per 1.0 of the deck-dependent part] x 3 acts.
     /// </summary>
     public static Dictionary<string, Dictionary<string, double[]>>? PickRunValues;
+    /// <summary>The same table measured with two players (pick_run_mp).</summary>
+    public static Dictionary<string, Dictionary<string, double[]>>? PickRunValuesMp;
 
     /// <summary>
     /// pick_run_values: old value blended with threshold + points / pick_run_scale, so every caller's comparison with PickThreshold becomes
@@ -8015,8 +8065,10 @@ sealed class Policy
     /// </summary>
     double PickRun(CardModel c, Player player, double q)
     {
-        if (PickRunValues == null || CardValues.Multiplayer || c.Type is CardType.Status or CardType.Curse
-            || CardValues.Character is not { } ch || !PickRunValues.TryGetValue(ch, out var tbl)) return q;
+        if (PickRunValues == null || CardValues.Multiplayer && this["pick_run_mp"] <= 0 || c.Type is CardType.Status or CardType.Curse
+            || CardValues.Character is not { } ch) return q;
+        Dictionary<string, double[]>? tbl = null;
+        if (!(CardValues.Multiplayer && PickRunValuesMp?.TryGetValue(ch, out tbl) == true) && !PickRunValues.TryGetValue(ch, out tbl)) return q;
         int act = Math.Clamp(player.RunState?.CurrentActIndex ?? 0, 0, 2);
         double th = PickThreshold(player), pts;
         if (tbl.TryGetValue(c.GetType().Name, out var row))

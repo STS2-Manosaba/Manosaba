@@ -27,6 +27,7 @@ ap.add_argument("--mod-bin", default=None)
 ap.add_argument("--sim-values", default="", help="as in explore.py")
 ap.add_argument("--extra", default="", help="as in explore.py")
 ap.add_argument("--log", default="", help="write the report to this file instead of the screen")
+ap.add_argument("--party", action="store_true", help="runs of two characters (explore_party.py); reads and writes the multiplayer table")
 ap.add_argument("--json", default="", help="write the statistics of all cards of these characters to this file")
 a_ = ap.parse_args()
 if a_.log:
@@ -41,7 +42,12 @@ if os.name == "nt":
     ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x40)
 ROOM = {"Monster": 0, "Elite": 1, "Boss": 2}
 NOT_CARDS = {k.split("|")[-1] for f in ("relic_char_values.json", "potion_values.json") for k in load(OUT / f)}
-OLD = load(TABLE)
+if a_.party:   # first time: the single-player table is the starting point
+    solo = load(TABLE)
+    OLD = {**solo, **(load(TABLE_MP) if TABLE_MP.exists() else {})}
+    TABLE, STATS = TABLE_MP, STATS_MP
+else:
+    OLD = load(TABLE)
 
 # ───────────── 1 decisions ─────────────
 runs, dec = [], []      # runs: char, seed id, score, won, half, folder ; dec: run, act, floor, room, hp, picks, own copies, random, chosen, options, deck
@@ -49,10 +55,14 @@ seeds, files, dropped, stats = {}, 0, 0, collections.defaultdict(list)
 for di, d in enumerate(dirs):
     for f in sorted(d.glob("*.json")):
         ch = f.name.split("_")[0]
-        if ch not in sel:
+        if not a_.party and ch not in sel:
             continue
         files += 1
-        for r in load(f):
+        rows = load(f)
+        for n_, r in enumerate(rows):
+            mate = CH.index(rows[n_ ^ 1]["Character"]) + 1 if a_.party else 0      # two rows a run
+            if r["Character"] not in sel:
+                continue
             off = r.get("Offers") or []
             if not off:
                 continue
@@ -76,7 +86,7 @@ for di, d in enumerate(dirs):
                     by.setdefault(int(p[0].split("-")[0]), []).append(p)
             q = seeds.setdefault((c, r["Seed"]), len(seeds))
             ri = len(runs)
-            runs.append((c, q, score, int(r["Won"]), (q * 2654435761 % 2 ** 32 >> 9) % 2, di))
+            runs.append((c, q, score, int(r["Won"]), (q * 2654435761 % 2 ** 32 >> 9) % 2, di * 20 + mate))
             deck, own, picks = [], collections.Counter(), 0
             shop.sort()
             for act, L in sorted(by.items()):
@@ -153,6 +163,7 @@ def xcpick(spec):
 
 if not (BIN / "HeadlessSim.dll").exists():
     build()
+PARTY = {"party": 1} if a_.party else {}
 rnd = np.nonzero(D[:, RND] == 1)[0]
 uniq, spec, where = {}, [], np.zeros(len(rnd), int)
 for j, i in enumerate(rnd):
@@ -160,7 +171,7 @@ for j, i in enumerate(rnd):
     k = (int(DC[i]), d[1], d[10], d[9])
     if k not in uniq:
         uniq[k] = len(spec)
-        spec.append({"character": CH[k[0]], "start": 1, "act": d[1] + 1, "deck": ["AscendersBane", *d[10]], "relics": [], "offered": list(d[9])})
+        spec.append({"character": CH[k[0]], "start": 1, "act": d[1] + 1, "deck": ["AscendersBane", *d[10]], "relics": [], "offered": list(d[9]), **PARTY})
     where[j] = uniq[k]
 # usual value of every card of the pool: average over decks of the runs themselves (12 decks per character and act)
 rng = np.random.default_rng(1)
@@ -171,7 +182,7 @@ for c in present:
         q = np.nonzero((DC == c) & (D[:, ACT] == act))[0]
         for i in rng.choice(q, min(12, len(q)), replace=False) if len(q) else []:
             mark.append((c, act, len(spec)))
-            spec.append({"character": CH[c], "start": 1, "act": act + 1, "deck": ["AscendersBane", *dec[i][10]], "relics": [], "offered": pool[c]})
+            spec.append({"character": CH[c], "start": 1, "act": act + 1, "deck": ["AscendersBane", *dec[i][10]], "relics": [], "offered": pool[c], **PARTY})
 XP = xcpick(spec)
 acc, thr = collections.defaultdict(list), collections.defaultdict(list)
 for c, act, i in mark:

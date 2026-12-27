@@ -17,6 +17,7 @@ static partial class RunSim
             try
             {
                 CardValues.Character = ch;
+                CardValues.Multiplayer = f.TryGetProperty("party", out _);   // values as in a run with a teammate
                 var policy = policy0.ForCharacter(ch);
                 var player = Player.CreateForNewRun(Boot.Character(ch), UnlockState.all, 1uL);
                 CardModel? Find(string n) => found.TryGetValue(ch + n, out var k) ? k : found[ch + n] = FindCard(player, n);
@@ -44,6 +45,7 @@ static partial class RunSim
                 Console.WriteLine($"XP|{i}|{policy.PickThreshold(player):F3}|{string.Join(",", vals)}");
             }
             catch (Exception e) { Console.WriteLine($"XP|{i}|err|{e.GetType().Name} {e.Message}"); }
+            CardValues.Multiplayer = false;
             i++;
         }
     }

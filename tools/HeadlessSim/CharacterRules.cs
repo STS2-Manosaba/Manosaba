@@ -386,7 +386,7 @@ static class EmaRules
     /// it stands up), 0 in its last; act 2 bosses 0. With 13 YouDidWell stacks the Magic at Majoka 100 is never cast anywhere else.
     /// </summary>
     static bool MagicFoe(Policy p, Player player) => p["ema9_foe"] <= 0
-        || (player.Creature.CombatState?.Enemies.Any(e => e.IsAlive && e.Monster?.GetType().Name == "Aeonglass") ?? false);
+        || (player.Creature.CombatState?.Enemies.Any(e => e.IsAlive && e.Monster?.GetType().Name == "Aeonglass" && (p["ema9_hp"] <= 0 || e.CurrentHp + e.Block <= p["ema9_hp"])) ?? false);
 
     // ---------- order ----------
     /// <summary>Cards that end the turn when played now: play them after everything else in the plan.</summary>
