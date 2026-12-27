@@ -26,6 +26,7 @@ static partial class RunSim
         var results = characters.Select(c => new RunResult { Character = c, Seed = seed }).ToList();
         var res = results[0];
         var leader = players[0];
+        CardValues.Multiplayer = true;   // before ForCharacter: it adds the "+mp" values
         PartyInfo = players.Select((p, i) => (p, i)).ToDictionary(x => x.p, x => (policy.ForCharacter(characters[x.i]), characters[x.i]));
         Party = players; Policy.Team = PartyRules.TeamValue; CardValues.Multiplayer = true;
         var run = RunState.CreateForTest(players.ToArray(), acts: RunSim.ActsFor(seed), ascensionLevel: Ascension, seed: seed);
@@ -149,6 +150,7 @@ static partial class RunSim
             if (i == target) foreach (var id in extra) AddCardToDeck(p, id.TrimEnd('+'), id.EndsWith('+'));
             players.Add(p);
         }
+        CardValues.Multiplayer = true;   // before ForCharacter: it adds the "+mp" values
         PartyInfo = players.Select((p, i) => (p, i)).ToDictionary(x => x.p, x => (policy.ForCharacter(team[x.i].Character), team[x.i].Character));
         Party = players; Policy.Team = PartyRules.TeamValue; CardValues.Multiplayer = true;
         var leader = players[0];
@@ -199,6 +201,7 @@ static partial class RunSim
         var sb = new System.Text.StringBuilder();
         if (AuditPath != null) AuditContext.Value = new { characters, seed, encId };
         Party = players; Policy.Team = PartyRules.TeamValue;
+        CardValues.Multiplayer = true;   // before ForCharacter: it adds the "+mp" values
         PartyInfo = players.Select((p, i) => (p, i)).ToDictionary(x => x.p, x => (policy.ForCharacter(characters[x.i]), characters[x.i]));
         CardValues.Multiplayer = true;
         try

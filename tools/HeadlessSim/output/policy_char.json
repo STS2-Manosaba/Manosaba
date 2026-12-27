@@ -315,5 +315,12 @@
   "hiro_life": 1.0,
   "pick_run_values": 0.5,
   "pick_run_skip": 0
+ },
+ "SakurabaEma+mp": {
+  "ema_magic": 0,
+  "ema9_chase": 0,
+  "ema9_dig": 0,
+  "ema9_aeo_pick": 0,
+  "ema9_aeo_upg": 0
  }
 }

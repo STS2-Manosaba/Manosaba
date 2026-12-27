@@ -1494,9 +1494,14 @@ sealed class Policy
     /// <summary>套用該角色的參數覆寫；沒有覆寫則回傳自己。</summary>
     public Policy ForCharacter(string? character)
     {
-        if (character == null || CharOverrides == null || !CharOverrides.TryGetValue(character, out var ov) || ov.Count == 0) return this;
+        if (character == null || CharOverrides == null) return this;
+        CharOverrides.TryGetValue(character, out var ov);
+        Dictionary<string, double>? party = null;   // "<Character>+mp": on top of it, only in a run with teammates
+        if (CardValues.Multiplayer) CharOverrides.TryGetValue(character + "+mp", out party);
+        if ((ov?.Count ?? 0) + (party?.Count ?? 0) == 0) return this;
         var q = Clone();
-        foreach (var kv in ov) if (q.P.ContainsKey(kv.Key)) q.P[kv.Key] = kv.Value;
+        foreach (var o in new[] { ov, party })
+            if (o != null) foreach (var kv in o) if (q.P.ContainsKey(kv.Key)) q.P[kv.Key] = kv.Value;
         XcRules.Vars = q["xc_vars"] > 0; CardEffects.Guests = q["xc_fx"] > 0; CardValues.NativeWeight = q["xc_native"];
         CardValues.OffMode = q["ov_values"]; RelicRules.EnchantKeep = q["enchant_keep"] > 0; RelicRules.Mago8Remove = q["mago8_remove"] > 0; SpireOn = q["coco_spire"] > 0;
         ClVars = q["cl_vars"] > 0; GenFix = q["gen_cards_fix"] > 0; MajokaReqFix = q["majoka_req_fix"] > 0; CommonPrepare = q["common_prepare"] > 0; CommonAlibi = q["common_alibi"] > 0; CalcFix = q["calc_fix"] > 0; CalcFix2 = q["calc_fix2"] > 0; CalcFix3 = q["calc_fix3"] > 0; RelicRules.HiroRemove = (int)q["hiro_remove"]; RelicRules.AtkKeep = q["atk_keep"]; RelicRules.MiriaRemove = q["miria2_remove"] > 0;
