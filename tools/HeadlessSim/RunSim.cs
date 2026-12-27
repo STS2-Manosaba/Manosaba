@@ -726,7 +726,7 @@ static partial class RunSim
         // replay/snapshot decks name MadScience without its Tinker Time setup (type None throws on play -> the fight counted as a loss):
         // default to the plain Attack form, no rider
         if (card is MegaCrit.Sts2.Core.Models.Cards.MadScience ms && ms.TinkerTimeType == CardType.None) ms.TinkerTimeType = CardType.Attack;
-        if (upgraded && card.IsUpgradable) { try { card.UpgradeInternal(); card.FinalizeUpgradeInternal(); } catch { } }
+        if (upgraded && card.IsUpgradable) { try { Policy.UpgradeInternalCompat(card); card.FinalizeUpgradeInternal(); } catch { } }
         card.FloorAddedToDeck = 1;
         player.Deck.AddInternal(card);
         if (ench != null)
@@ -1471,12 +1471,7 @@ static partial class RunSim
     static async Task Shop(RunState run, Player player, MerchantRoom room, Policy p, BotSelector sel, RoomLog log)
     {
         // the room is not entered through EnterInternal: give it its run and inventories first (Lord's Parasol buys from them on entry)
-        if (room.Inventories.Count == 0)
-        {
-            AccessTools.Field(typeof(MerchantRoom), "_runState").SetValue(room, run);
-            foreach (var pl in run.Players) room.Inventories.Add(MerchantInventory.CreateForNormalMerchant(pl));
-        }
-        var inv = room.Inventories[run.GetPlayerSlotIndex(player)];
+        var inv = SimCompat.ShopInventory(run, player, room);
         // the shop screen marks the removal as used (one per shop); without it the entry stayed for sale after LordsParasol's free removal
         if (SimFix.On("removal_used") && inv.CardRemovalEntry is { } re0) re0.PurchaseCompleted += (_, _) => re0.SetUsed();
         if (!RoomHookDone)

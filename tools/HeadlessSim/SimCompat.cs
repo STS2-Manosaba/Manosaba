@@ -33,6 +33,32 @@ static class SimCompat
     public static Task<bool> TryPurchase(MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry e, MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory? inv, bool free = false) =>
         (Task<bool>)PurchaseMethod!.Invoke(e, new object?[] { inv, free })!;
 
+    // main: MerchantRoom.Inventories; beta: RunManager.Instance.MerchantSynchronizer holds them for the room that is open.
+    static readonly PropertyInfo? InventoriesProperty = typeof(MegaCrit.Sts2.Core.Rooms.MerchantRoom).GetProperty("Inventories");
+    static MegaCrit.Sts2.Core.Rooms.MerchantRoom? _shop;
+    /// <summary>The shop of this player in a room that was not entered through EnterInternal; made at the first call for the room.</summary>
+    public static MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory ShopInventory(RunState run, Player player, MegaCrit.Sts2.Core.Rooms.MerchantRoom room)
+    {
+        if (InventoriesProperty != null)
+        {
+            var list = (List<MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory>)InventoriesProperty.GetValue(room)!;
+            if (list.Count == 0)
+            {
+                HarmonyLib.AccessTools.Field(typeof(MegaCrit.Sts2.Core.Rooms.MerchantRoom), "_runState").SetValue(room, run);
+                foreach (var pl in run.Players) list.Add(MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.CreateForNormalMerchant(pl));
+            }
+            return list[run.GetPlayerSlotIndex(player)];
+        }
+        var sync = typeof(RunManager).GetProperty("MerchantSynchronizer")?.GetValue(RunManager.Instance) ?? throw new MissingMemberException("RunManager", "MerchantSynchronizer");
+        if (!ReferenceEquals(_shop, room))
+        {
+            _shop = room;
+            sync.GetType().GetMethod("OnMerchantExited")!.Invoke(sync, null);      // the last shop was not left through the room either
+            sync.GetType().GetMethod("OnMerchantEntered")!.Invoke(sync, new object?[] { null });
+        }
+        return (MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory)sync.GetType().GetMethod("GetInventoryFor")!.Invoke(sync, new object[] { player })!;
+    }
+
     public static IDisposable UseSelector(Player player, ICardSelector selector) => UseSelector(new[] { player }, selector);
 
     sealed class Multi(List<IDisposable> scopes) : IDisposable

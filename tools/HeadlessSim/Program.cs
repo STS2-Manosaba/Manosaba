@@ -323,7 +323,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                             int cost0 = m.EnergyCost.GetResolved();
                             var kw0 = m.Keywords.ToHashSet();
                             var v0 = m.DynamicVars.Values.ToDictionary(v => v.Name, v => v.BaseValue);
-                            m.UpgradeInternal(); m.FinalizeUpgradeInternal();
+                            Policy.UpgradeInternalCompat(m); m.FinalizeUpgradeInternal();
                             int cost1 = m.EnergyCost.GetResolved();
                             var kw1 = m.Keywords.ToHashSet();
                             var vc = m.DynamicVars.Values.Where(v => !v0.TryGetValue(v.Name, out var b) || b != v.BaseValue)
@@ -338,6 +338,9 @@ RunSim.LossDepth = args.Contains("--loss-depth");
             }
             case "probe":   // probe Char [--only A,B]: every relic / potion on its own, what it changes (SimProbe.cs)
                 foreach (var c in chars) await RunSim.Probe(c, policy, Opt("--only")?.Split(',').ToHashSet(), Opt("--kind") ?? "RPDNC");
+                return 0;
+            case "eventprobe":   // eventprobe Char [--only A,B]: every path of options of the events (SimEventProbe.cs)
+                foreach (var c in chars) await RunSim.EventProbe(c, policy, Opt("--only")?.Split(',').ToHashSet());
                 return 0;
             case "potiongen":
                 // 列出打出時可能產生藥水的卡（PotionGen 的 IL 掃描結果）

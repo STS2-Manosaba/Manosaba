@@ -50,6 +50,10 @@ static class EventFixes
         // Trial.Accept 是同步方法，UI 都在 LocalContext.IsMe 之內：執行期間暫時讓 IsMe 為假即可跳過 UI
         h.Patch(AccessTools.Method(typeof(Trial), "Accept"),
             prefix: new HarmonyMethod(typeof(EventFixes), nameof(PreNotMe)), postfix: new HarmonyMethod(typeof(EventFixes), nameof(PostNotMe)));
+        // beta v0.115 (by name: the release version does not have it): its first option changes the picture of the event
+        if (AccessTools.TypeByName("MegaCrit.Sts2.Core.Models.Events.WaterfallOfObviousSecrets") is { } waterfall)
+            h.Patch(AccessTools.Method(waterfall, "EnterWaterfall"),
+                prefix: new HarmonyMethod(typeof(EventFixes), nameof(PreNotMe)), postfix: new HarmonyMethod(typeof(EventFixes), nameof(PostNotMe)));
     }
 
     static bool PreEnterCombat(EncounterModel canonicalEncounter, IReadOnlyList<Reward> extraRewards, bool shouldResumeAfterCombat)
