@@ -149,7 +149,7 @@ if (OUT / "party.json").exists() and (OUT / "pick_stats_mp.json").exists():
                 r["x"] = int(n > 0 or r["x"]); r[f] = r[f].replace(" X %", " X%").strip()
         half = 1.96 * math.sqrt(max(v["win"] * (1 - v["win"]), .01) / v["n"])
         duo["chars"].append({"id": ch, "zh": CHAR_ZH[ch], "win": v["win"], "err": round(half, 4), "act1": v["act1"], "n": v["n"],
-                             "with": sorted(([CHAR_ZH[m], x[0]] for m, x in v["with"].items()), key=lambda t: -t[1]), "cards": rows, "texts": texts,
+                             "with": sorted((["同角色" if m == ch else CHAR_ZH[m], x[0]] for m, x in v["with"].items()), key=lambda t: -t[1]), "cards": rows, "texts": texts,
                              "none": [c.get("title") or n for (p, n), c in cards.items() if p == ch and c.get("rarity") != "Basic" and n not in MADE_BY and f"{ch}|{n}" not in pm]})
     duo["chars"].sort(key=lambda c: -c["win"])
     duo["avg"] = {"win": sum(c["win"] for c in duo["chars"]) / len(duo["chars"])}

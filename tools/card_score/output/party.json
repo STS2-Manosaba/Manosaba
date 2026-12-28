@@ -1,0 +1,772 @@
+{
+ "built": "2026-12-28",
+ "chars": {
+  "HasumiLeia": {
+   "n": 480,
+   "win": 0.3729,
+   "act1": 0.95,
+   "with": {
+    "HasumiLeia": [
+     0.3,
+     40
+    ],
+    "HikamiMeruru": [
+     0.525,
+     40
+    ],
+    "HoshoMago": [
+     0.3,
+     40
+    ],
+    "JogasakiNoah": [
+     0.7,
+     40
+    ],
+    "KurobeNanoka": [
+     0.35,
+     40
+    ],
+    "NatsumeAnan": [
+     0.2,
+     40
+    ],
+    "NikaidoHiro": [
+     0.125,
+     40
+    ],
+    "SaekiMiria": [
+     0.4,
+     40
+    ],
+    "SakurabaEma": [
+     0.225,
+     40
+    ],
+    "SawatariCoco": [
+     0.35,
+     40
+    ],
+    "ShitoAlisa": [
+     0.5,
+     40
+    ],
+    "TachibanaSherry": [
+     0.3,
+     40
+    ],
+    "TonoHanna": [
+     0.5,
+     40
+    ]
+   }
+  },
+  "HikamiMeruru": {
+   "n": 480,
+   "win": 0.4021,
+   "act1": 0.8479,
+   "with": {
+    "HasumiLeia": [
+     0.525,
+     40
+    ],
+    "HikamiMeruru": [
+     0.275,
+     40
+    ],
+    "HoshoMago": [
+     0.35,
+     40
+    ],
+    "JogasakiNoah": [
+     0.75,
+     40
+    ],
+    "KurobeNanoka": [
+     0.4,
+     40
+    ],
+    "NatsumeAnan": [
+     0.3,
+     40
+    ],
+    "NikaidoHiro": [
+     0.125,
+     40
+    ],
+    "SaekiMiria": [
+     0.425,
+     40
+    ],
+    "SakurabaEma": [
+     0.4,
+     40
+    ],
+    "SawatariCoco": [
+     0.35,
+     40
+    ],
+    "ShitoAlisa": [
+     0.45,
+     40
+    ],
+    "TachibanaSherry": [
+     0.35,
+     40
+    ],
+    "TonoHanna": [
+     0.4,
+     40
+    ]
+   }
+  },
+  "HoshoMago": {
+   "n": 480,
+   "win": 0.3583,
+   "act1": 0.875,
+   "with": {
+    "HasumiLeia": [
+     0.3,
+     40
+    ],
+    "HikamiMeruru": [
+     0.35,
+     40
+    ],
+    "HoshoMago": [
+     0.3,
+     40
+    ],
+    "JogasakiNoah": [
+     0.6,
+     40
+    ],
+    "KurobeNanoka": [
+     0.35,
+     40
+    ],
+    "NatsumeAnan": [
+     0.25,
+     40
+    ],
+    "NikaidoHiro": [
+     0.15,
+     40
+    ],
+    "SaekiMiria": [
+     0.35,
+     40
+    ],
+    "SakurabaEma": [
+     0.225,
+     40
+    ],
+    "SawatariCoco": [
+     0.425,
+     40
+    ],
+    "ShitoAlisa": [
+     0.375,
+     40
+    ],
+    "TachibanaSherry": [
+     0.35,
+     40
+    ],
+    "TonoHanna": [
+     0.575,
+     40
+    ]
+   }
+  },
+  "JogasakiNoah": {
+   "n": 480,
+   "win": 0.675,
+   "act1": 0.9625,
+   "with": {
+    "HasumiLeia": [
+     0.7,
+     40
+    ],
+    "HikamiMeruru": [
+     0.75,
+     40
+    ],
+    "HoshoMago": [
+     0.6,
+     40
+    ],
+    "JogasakiNoah": [
+     0.875,
+     40
+    ],
+    "KurobeNanoka": [
+     0.85,
+     40
+    ],
+    "NatsumeAnan": [
+     0.6,
+     40
+    ],
+    "NikaidoHiro": [
+     0.275,
+     40
+    ],
+    "SaekiMiria": [
+     0.825,
+     40
+    ],
+    "SakurabaEma": [
+     0.575,
+     40
+    ],
+    "SawatariCoco": [
+     0.775,
+     40
+    ],
+    "ShitoAlisa": [
+     0.7,
+     40
+    ],
+    "TachibanaSherry": [
+     0.65,
+     40
+    ],
+    "TonoHanna": [
+     0.8,
+     40
+    ]
+   }
+  },
+  "KurobeNanoka": {
+   "n": 480,
+   "win": 0.4229,
+   "act1": 0.9354,
+   "with": {
+    "HasumiLeia": [
+     0.35,
+     40
+    ],
+    "HikamiMeruru": [
+     0.4,
+     40
+    ],
+    "HoshoMago": [
+     0.35,
+     40
+    ],
+    "JogasakiNoah": [
+     0.85,
+     40
+    ],
+    "KurobeNanoka": [
+     0.375,
+     40
+    ],
+    "NatsumeAnan": [
+     0.25,
+     40
+    ],
+    "NikaidoHiro": [
+     0.05,
+     40
+    ],
+    "SaekiMiria": [
+     0.45,
+     40
+    ],
+    "SakurabaEma": [
+     0.175,
+     40
+    ],
+    "SawatariCoco": [
+     0.65,
+     40
+    ],
+    "ShitoAlisa": [
+     0.6,
+     40
+    ],
+    "TachibanaSherry": [
+     0.4,
+     40
+    ],
+    "TonoHanna": [
+     0.55,
+     40
+    ]
+   }
+  },
+  "NatsumeAnan": {
+   "n": 480,
+   "win": 0.3708,
+   "act1": 0.8583,
+   "with": {
+    "HasumiLeia": [
+     0.2,
+     40
+    ],
+    "HikamiMeruru": [
+     0.3,
+     40
+    ],
+    "HoshoMago": [
+     0.25,
+     40
+    ],
+    "JogasakiNoah": [
+     0.6,
+     40
+    ],
+    "KurobeNanoka": [
+     0.25,
+     40
+    ],
+    "NatsumeAnan": [
+     0.225,
+     40
+    ],
+    "NikaidoHiro": [
+     0.05,
+     40
+    ],
+    "SaekiMiria": [
+     0.625,
+     40
+    ],
+    "SakurabaEma": [
+     0.325,
+     40
+    ],
+    "SawatariCoco": [
+     0.425,
+     40
+    ],
+    "ShitoAlisa": [
+     0.4,
+     40
+    ],
+    "TachibanaSherry": [
+     0.5,
+     40
+    ],
+    "TonoHanna": [
+     0.525,
+     40
+    ]
+   }
+  },
+  "NikaidoHiro": {
+   "n": 480,
+   "win": 0.1354,
+   "act1": 0.8229,
+   "with": {
+    "HasumiLeia": [
+     0.125,
+     40
+    ],
+    "HikamiMeruru": [
+     0.125,
+     40
+    ],
+    "HoshoMago": [
+     0.15,
+     40
+    ],
+    "JogasakiNoah": [
+     0.275,
+     40
+    ],
+    "KurobeNanoka": [
+     0.05,
+     40
+    ],
+    "NatsumeAnan": [
+     0.05,
+     40
+    ],
+    "NikaidoHiro": [
+     0.0,
+     40
+    ],
+    "SaekiMiria": [
+     0.1,
+     40
+    ],
+    "SakurabaEma": [
+     0.075,
+     40
+    ],
+    "SawatariCoco": [
+     0.175,
+     40
+    ],
+    "ShitoAlisa": [
+     0.225,
+     40
+    ],
+    "TachibanaSherry": [
+     0.0,
+     40
+    ],
+    "TonoHanna": [
+     0.275,
+     40
+    ]
+   }
+  },
+  "SaekiMiria": {
+   "n": 480,
+   "win": 0.4583,
+   "act1": 0.875,
+   "with": {
+    "HasumiLeia": [
+     0.4,
+     40
+    ],
+    "HikamiMeruru": [
+     0.425,
+     40
+    ],
+    "HoshoMago": [
+     0.35,
+     40
+    ],
+    "JogasakiNoah": [
+     0.825,
+     40
+    ],
+    "KurobeNanoka": [
+     0.45,
+     40
+    ],
+    "NatsumeAnan": [
+     0.625,
+     40
+    ],
+    "NikaidoHiro": [
+     0.1,
+     40
+    ],
+    "SaekiMiria": [
+     0.625,
+     40
+    ],
+    "SakurabaEma": [
+     0.35,
+     40
+    ],
+    "SawatariCoco": [
+     0.525,
+     40
+    ],
+    "ShitoAlisa": [
+     0.4,
+     40
+    ],
+    "TachibanaSherry": [
+     0.625,
+     40
+    ],
+    "TonoHanna": [
+     0.425,
+     40
+    ]
+   }
+  },
+  "SakurabaEma": {
+   "n": 480,
+   "win": 0.3208,
+   "act1": 0.9271,
+   "with": {
+    "HasumiLeia": [
+     0.225,
+     40
+    ],
+    "HikamiMeruru": [
+     0.4,
+     40
+    ],
+    "HoshoMago": [
+     0.225,
+     40
+    ],
+    "JogasakiNoah": [
+     0.575,
+     40
+    ],
+    "KurobeNanoka": [
+     0.175,
+     40
+    ],
+    "NatsumeAnan": [
+     0.325,
+     40
+    ],
+    "NikaidoHiro": [
+     0.075,
+     40
+    ],
+    "SaekiMiria": [
+     0.35,
+     40
+    ],
+    "SakurabaEma": [
+     0.325,
+     40
+    ],
+    "SawatariCoco": [
+     0.25,
+     40
+    ],
+    "ShitoAlisa": [
+     0.275,
+     40
+    ],
+    "TachibanaSherry": [
+     0.45,
+     40
+    ],
+    "TonoHanna": [
+     0.525,
+     40
+    ]
+   }
+  },
+  "SawatariCoco": {
+   "n": 480,
+   "win": 0.4729,
+   "act1": 0.9125,
+   "with": {
+    "HasumiLeia": [
+     0.35,
+     40
+    ],
+    "HikamiMeruru": [
+     0.35,
+     40
+    ],
+    "HoshoMago": [
+     0.425,
+     40
+    ],
+    "JogasakiNoah": [
+     0.775,
+     40
+    ],
+    "KurobeNanoka": [
+     0.65,
+     40
+    ],
+    "NatsumeAnan": [
+     0.425,
+     40
+    ],
+    "NikaidoHiro": [
+     0.175,
+     40
+    ],
+    "SaekiMiria": [
+     0.525,
+     40
+    ],
+    "SakurabaEma": [
+     0.25,
+     40
+    ],
+    "SawatariCoco": [
+     0.7,
+     40
+    ],
+    "ShitoAlisa": [
+     0.7,
+     40
+    ],
+    "TachibanaSherry": [
+     0.475,
+     40
+    ],
+    "TonoHanna": [
+     0.575,
+     40
+    ]
+   }
+  },
+  "ShitoAlisa": {
+   "n": 480,
+   "win": 0.4917,
+   "act1": 0.8771,
+   "with": {
+    "HasumiLeia": [
+     0.5,
+     40
+    ],
+    "HikamiMeruru": [
+     0.45,
+     40
+    ],
+    "HoshoMago": [
+     0.375,
+     40
+    ],
+    "JogasakiNoah": [
+     0.7,
+     40
+    ],
+    "KurobeNanoka": [
+     0.6,
+     40
+    ],
+    "NatsumeAnan": [
+     0.4,
+     40
+    ],
+    "NikaidoHiro": [
+     0.225,
+     40
+    ],
+    "SaekiMiria": [
+     0.4,
+     40
+    ],
+    "SakurabaEma": [
+     0.275,
+     40
+    ],
+    "SawatariCoco": [
+     0.7,
+     40
+    ],
+    "ShitoAlisa": [
+     0.7,
+     40
+    ],
+    "TachibanaSherry": [
+     0.475,
+     40
+    ],
+    "TonoHanna": [
+     0.8,
+     40
+    ]
+   }
+  },
+  "TachibanaSherry": {
+   "n": 480,
+   "win": 0.4396,
+   "act1": 0.9146,
+   "with": {
+    "HasumiLeia": [
+     0.3,
+     40
+    ],
+    "HikamiMeruru": [
+     0.35,
+     40
+    ],
+    "HoshoMago": [
+     0.35,
+     40
+    ],
+    "JogasakiNoah": [
+     0.65,
+     40
+    ],
+    "KurobeNanoka": [
+     0.4,
+     40
+    ],
+    "NatsumeAnan": [
+     0.5,
+     40
+    ],
+    "NikaidoHiro": [
+     0.0,
+     40
+    ],
+    "SaekiMiria": [
+     0.625,
+     40
+    ],
+    "SakurabaEma": [
+     0.45,
+     40
+    ],
+    "SawatariCoco": [
+     0.475,
+     40
+    ],
+    "ShitoAlisa": [
+     0.475,
+     40
+    ],
+    "TachibanaSherry": [
+     0.4,
+     40
+    ],
+    "TonoHanna": [
+     0.7,
+     40
+    ]
+   }
+  },
+  "TonoHanna": {
+   "n": 480,
+   "win": 0.5542,
+   "act1": 0.95,
+   "with": {
+    "HasumiLeia": [
+     0.5,
+     40
+    ],
+    "HikamiMeruru": [
+     0.4,
+     40
+    ],
+    "HoshoMago": [
+     0.575,
+     40
+    ],
+    "JogasakiNoah": [
+     0.8,
+     40
+    ],
+    "KurobeNanoka": [
+     0.55,
+     40
+    ],
+    "NatsumeAnan": [
+     0.525,
+     40
+    ],
+    "NikaidoHiro": [
+     0.275,
+     40
+    ],
+    "SaekiMiria": [
+     0.425,
+     40
+    ],
+    "SakurabaEma": [
+     0.525,
+     40
+    ],
+    "SawatariCoco": [
+     0.575,
+     40
+    ],
+    "ShitoAlisa": [
+     0.8,
+     40
+    ],
+    "TachibanaSherry": [
+     0.7,
+     40
+    ],
+    "TonoHanna": [
+     0.725,
+     40
+    ]
+   }
+  }
+ }
+}
