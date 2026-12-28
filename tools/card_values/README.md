@@ -71,6 +71,7 @@ python tools/card_values/fit.py --tag <名稱>[,<前一輪>] --party            
 python tools/card_values/party.py win --tag <另一個名稱> --seed <新種子> --mirror --write  # 用現在的 bot 量通關率，--mirror 加上兩人同角色
 ```
 
+- `explore --few 150`：到目前為止被選不到 150 次的卡（稀有卡、多人限定卡）會被額外放進隨機選項，選到就直接加入牌組；多人限定卡的機率是三倍。這樣少見的卡也有足夠樣本。
 - 稀有卡在一輪裡常常被選不到 15 次；把前一輪的名稱一起放進 `--tag` 可以補足。
 - 換選牌表之前，一樣要用新種子跑整局比較（`party.py win` 兩個資料夾、同樣的種子，各放一份 `pick_run_values_mp_used.txt`）。只用雙人量到的價值取代單人表，實測每局差 2.7±0.6 分，所以才各取一半。
 - 只對一位角色生效的多人設定寫在 `policy_char.json` 的 `<角色>+mp`。
