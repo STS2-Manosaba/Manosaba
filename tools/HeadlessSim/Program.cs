@@ -157,7 +157,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
             BotSelector.ExploreExtra = (p, offered, rng) =>
             {
                 if (p == null || !few.TryGetValue(p.Character.GetType().Name, out var l)) return null;
-                var left = l.Where(n => offered.All(c => c.GetType().Name != n)).ToList();
+                var left = l.Where(n => offered.All(c => c.GetType().Name != n) && p.Deck.Cards.All(c => c.GetType().Name != n)).ToList();
                 if (left.Distinct().Count() < 2) return null;
                 var extra = left.OrderBy(_ => rng.Next()).Distinct().Take(2).ToList();   // a card may be in the list several times: more likely
                 return (offered.OrderBy(_ => rng.Next()).Take(2).ToList(), extra, n => RunSim.AddCardInRun(p, n));
