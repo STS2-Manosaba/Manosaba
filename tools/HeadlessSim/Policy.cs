@@ -9065,6 +9065,8 @@ sealed class BotSelector : ICardSelector
     public readonly List<string> Offers = new();
     /// <summary>探索選卡的亂數（每局由 RunSim 依種子設定，結果可重現）。</summary>
     public System.Random ExploreRng = new(1);
+    /// <summary>Set by the simulator (--explore-extra): which of the offered cards stay and which others join them in a random decision.</summary>
+    public static Func<Player?, List<CardModel>, System.Random, (List<CardModel> kept, List<string> extra, Action<string> add)?>? ExploreExtra;
 
     public CardRewardSelection GetSelectedCardReward(IReadOnlyList<CardCreationResult> options, IReadOnlyList<CardRewardAlternative> alternatives)
     {
@@ -9073,6 +9075,15 @@ sealed class BotSelector : ICardSelector
         // 探索：以 pick_explore 機率在「提供的卡＋略過」中均勻隨機選（產生無偏的對照資料）
         if (Policy["pick_explore"] > 0 && offered.Count > 0 && ExploreRng.NextDouble() < Policy["pick_explore"])
         {
+            if (ExploreExtra?.Invoke(Player, offered, ExploreRng) is { } more)
+            {   // two cards that are seldom offered take part in the draw (explore.py / party.py: --boost); a chosen one goes straight into the deck
+                var opts = more.kept.Select(c => c.GetType().Name).Concat(more.extra).ToList();
+                int j = ExploreRng.Next(opts.Count + 1);
+                Offers.Add($"{floor}|{string.Join("/", opts)}|{(j < opts.Count ? opts[j] : "-")}|1");
+                if (j < more.kept.Count) { Picks.Add(opts[j]); return new CardRewardSelection { card = more.kept[j] }; }
+                if (j < opts.Count) { more.add(opts[j]); Picks.Add(opts[j]); } else Skips.Add(string.Join("/", opts));
+                return new CardRewardSelection();
+            }
             int k = ExploreRng.Next(offered.Count + 1);
             var pick = k < offered.Count ? offered[k] : null;
             Offers.Add($"{floor}|{string.Join("/", offered.Select(c => c.GetType().Name))}|{pick?.GetType().Name ?? "-"}|1");

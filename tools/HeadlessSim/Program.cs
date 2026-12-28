@@ -151,6 +151,18 @@ RunSim.LossDepth = args.Contains("--loss-depth");
         if ((Opt("--late-values") ?? Path.Combine(OutDir, "late_values.json")) is var lvp && File.Exists(lvp)) Policy.LateValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(lvp));
         if ((Opt("--pick-run-values") ?? Path.Combine(OutDir, "pick_run_values.json")) is var prv && File.Exists(prv)) Policy.PickRunValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double[]>>>(File.ReadAllText(prv));
         if ((Opt("--pick-run-values-mp") ?? Path.Combine(OutDir, "pick_run_values_mp.json")) is var prm && File.Exists(prm)) Policy.PickRunValuesMp = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double[]>>>(File.ReadAllText(prm));
+        if (Opt("--explore-extra") is { } xx)   // {"Character": ["Card", ...]}: cards that are seldom offered, drawn into the random card choices
+        {
+            var few = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, List<string>>>(File.ReadAllText(xx))!;
+            BotSelector.ExploreExtra = (p, offered, rng) =>
+            {
+                if (p == null || !few.TryGetValue(p.Character.GetType().Name, out var l)) return null;
+                var left = l.Where(n => offered.All(c => c.GetType().Name != n)).ToList();
+                if (left.Distinct().Count() < 2) return null;
+                var extra = left.OrderBy(_ => rng.Next()).Distinct().Take(2).ToList();   // a card may be in the list several times: more likely
+                return (offered.OrderBy(_ => rng.Next()).Take(2).ToList(), extra, n => RunSim.AddCardInRun(p, n));
+            };
+        }
         var charPol = Opt("--char-policy") ?? Path.Combine(OutDir, "policy_char.json");
         if (!args.Contains("--no-char-policy") && File.Exists(charPol))
             Policy.CharOverrides = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double>>>(File.ReadAllText(charPol));

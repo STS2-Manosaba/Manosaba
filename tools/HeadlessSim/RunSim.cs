@@ -717,6 +717,14 @@ static partial class RunSim
                ?? all.FirstOrDefault(c => c.GetType().Namespace?.StartsWith("MegaCrit") == true) ?? all[0];
     }
 
+    /// <summary>A card that joins the deck during a run (known to the run, unlike a card of the starting deck).</summary>
+    internal static void AddCardInRun(Player player, string cardClass)
+    {
+        var card = player.RunState.CreateCard(FindCard(player, cardClass) ?? throw new ArgumentException("card not found " + cardClass), player);
+        card.FloorAddedToDeck = player.RunState.TotalFloor;
+        player.Deck.AddInternal(card);
+    }
+
     static void AddCardToDeck(Player player, string cardClass, bool upgraded = false)
     {
         // "StrikeX@Spiral:1" = enchanted copy (study decks)

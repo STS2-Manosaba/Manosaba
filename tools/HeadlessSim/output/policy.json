@@ -166,5 +166,8 @@
   "mp_team": 1,
   "mp_ff": 1,
   "mp_ff_self": 1,
-  "mp_ff_inh": 1
+  "mp_ff_inh": 1,
+  "mp_mahou": 1,
+  "mp_heal": 1,
+  "mp_heal_full": 1
 }
