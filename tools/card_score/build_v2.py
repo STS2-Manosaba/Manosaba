@@ -130,7 +130,7 @@ if (OUT / "party.json").exists() and (OUT / "pick_stats_mp.json").exists():
         med[ch] = {r: statistics.median(v) if len(v) >= 5 else statistics.median(allv) for r, v in by.items()}
         dl += [x - med[ch][r] for r, v in by.items() for x in v]
     sd = statistics.pstdev(dl)
-    duo = {"chars": [], "built": pt["built"]}
+    duo = {"chars": [], "built": pt["built"], "note": pt.get("note", "")}   # note: shown on every two-player page (party.json)
     for ch, v in pt["chars"].items():
         rows, texts = [], {}
         for k, p in pm.items():

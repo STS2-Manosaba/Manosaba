@@ -245,7 +245,7 @@ tbody tr[data-row] { cursor: pointer } tbody tr[data-row]:hover { background: va
     if ($("who").dataset.ch !== key) $("who").innerHTML = `<h2 tabindex="-1">${esc(c.zh)}</h2><span><strong>${pct(c.win)}</strong>通關</span><span class="mute">${pct(c.act1)} 過第一幕，共 ${c.n} 局${S.duo ? "（12 位隊友平均）" : ""}，誤差 ±${Math.round(100 * c.err)}%</span>`;
     $("who").dataset.ch = key;
     $("mates").hidden = !S.duo;
-    if (S.duo) $("mates").innerHTML = `<b>和誰搭</b> ${c.with.map(([z, w]) => `<span>${esc(z)} <b>${pct(w)}</b></span>`).join("")}`;
+    if (S.duo) $("mates").innerHTML = `<b>和誰搭</b> ${c.with.map(([z, w]) => `<span>${esc(z)} <b>${pct(w)}</b></span>`).join("")}${D.note ? `<span>${esc(D.note)}</span>` : ""}`;
     const by = {};
     for (const x of c.unscored) if (!x.s) (by[x.why] ??= []).push(esc(x.t));
     $("note").innerHTML = Object.entries(by).map(([w, l]) => `${w}，沒有分數（${l.length} 張）：${l.join("、")}。`).join("<br>");
