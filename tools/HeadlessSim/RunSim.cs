@@ -69,6 +69,8 @@ static partial class RunSim
     public static bool Trace => Policy.Trace;
     public static int MaxActs = 99;
     /// <summary>A fight still running after this many player turns counts as a loss (SIM_MAX_TURNS: lower it to test that path).</summary>
+    /// <summary>SIM_FF=1: print what the attacks of a player take from the teammates (Murderous Impulse).</summary>
+    static readonly bool FfLog = Environment.GetEnvironmentVariable("SIM_FF") == "1";
     static readonly int MaxTurns = int.TryParse(Environment.GetEnvironmentVariable("SIM_MAX_TURNS"), out var mt) ? mt : 60;
     /// <summary>
     /// Default on (12/22): roll each act from every act model of its index, seeded per run, like a real run with all acts unlocked
@@ -963,11 +965,17 @@ static partial class RunSim
                         }
                 }
                 var active = alive.ToList();
-                for (int round = 0; round < 40 && active.Count > 0 && CombatManager.Instance.IsInProgress; round++)
+                var done = new Dictionary<Player, (int energy, int cards)>();   // what a player who has finished still had
+                (int energy, int cards) Means(Player q) => (q.PlayerCombatState?.Energy ?? 0, q.PlayerCombatState?.Hand.Cards.Count ?? 0);
+                for (int round = 0; round < (policy["mp_ff_wait"] > 0 ? 80 : 40) && active.Count > 0 && CombatManager.Instance.IsInProgress; round++)
                     foreach (var q in active.ToList())
                     {
                         if (!CombatManager.Instance.IsInProgress) break;
-                        if (q.Creature.IsDead || await PlayerTurn(q, PolOf(q), false, 1, triedOf[q]) == 0) active.Remove(q);
+                        if (policy["mp_ff_wait"] > 0 && !q.Creature.IsDead && PartyRules.Wait(q, active, combat)) continue;
+                        if (q.Creature.IsDead || await PlayerTurn(q, PolOf(q), false, 1, triedOf[q]) == 0) { active.Remove(q); done[q] = Means(q); }
+                        if (policy["mp_resume"] > 0)
+                            foreach (var o in alive.Where(o => o != q && !active.Contains(o) && !o.Creature.IsDead && done.ContainsKey(o)).ToList())
+                                if (Means(o) is var m && (m.energy > done[o].energy || m.cards > done[o].cards)) { triedOf[o].Clear(); active.Add(o); }
                     }
             }
             else
@@ -1106,11 +1114,15 @@ static partial class RunSim
                 var fxSnap = CardEffects.Before(player, combat, pick.Value.card);
                 EnsureCardId(pick.Value.card);
                 if (policy["zuma_gap"] > 0) NoahRules.BeforePlay(pick.Value.card, player);
+                var ffHp = FfLog && Party != null ? party.Where(q => q != player && !q.Creature.IsDead).Select(q => (q, hp: q.Creature.CurrentHp, blk: q.Creature.Block)).ToList() : null;
                 bool accepted = pick.Value.card.TryManualPlay(pick.Value.target);
                 if (AuditPath != null && !giveRewards) Audit(new { context = AuditContext.Value, play = pick.Value.card.GetType().Name, upgraded = pick.Value.card.IsUpgraded });
                 playedN++;
                 await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
                 loop.Played(pick.Value.card, accepted);
+                if (ffHp != null && pick.Value.card.Type == CardType.Attack)
+                    foreach (var (q, hp, blk) in ffHp)
+                        if (q.Creature.CurrentHp < hp || q.Creature.Block < blk) Console.WriteLine($"FF {res.Seed} {room.RoomType} T{turns} {player.Character.GetType().Name} -> {q.Character.GetType().Name} hp {hp - q.Creature.CurrentHp} block {blk - q.Creature.Block} dead {q.Creature.IsDead}");
                 if (Trace) Console.WriteLine($"        -> [{string.Join(", ", combat.Enemies.Where(e => e.IsAlive).Select(e => $"{e.Monster?.GetType().Name} {e.CurrentHp} {string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))}"))}]");
                 try { CardEffects.After(player, combat, pick.Value.card, fxSnap); } catch { }
                 // 出牌後技能才就緒（例如雪莉 打出能力牌後可用「搜查・分析・解明」）：當回合就發動，不等下回合

@@ -189,6 +189,11 @@ sealed class Policy
         ["mp_ema_kill"] = (0, 0, 1),            // party (PartyRules.cs): Ema acts last and the others leave her the kills she can make this turn (her relic counts them)
         ["mp_ema_margin"] = (1.15, 0.8, 2),     //   ...her damage must beat the enemy's HP by this factor
         ["mp_team"] = (0, 0, 2),                // party (PartyRules.TeamValue): what a card does for the teammates counts, the right one is chosen, harmful gifts are held back; who gives energy, cards or Strength acts first. Weight
+        ["mp_ff_wait"] = (0, 0, 1),             // party: a player whose attacks also hit the teammates waits until they have played their block (12/28: worse, -0.6+-0.4: off)
+        ["mp_ff_inh"] = (0, 0, 2),              // party: Inhibition / GrandHeal / PrisonForTwo are worth the friendly fire they stop; Inhibition is kept while there is none (with mp_ff and mp_ff_self: +0.71+-0.23 in 4680 runs: on)
+        ["mp_judge"] = (0, 0, 1),               // party: JudgeJogasakiNoah / BadDraw (Majoka 100 for Noah) and TraumaReveal are valued by the damage the Majoka adds (with mp_resume -0.05+-0.24 in 4680 runs: off)
+        ["mp_resume"] = (0, 0, 1),              // party: a player who had finished plays on when a teammate gives energy or cards
+        ["mp_loop_pilot"] = (0, 0, 1),          // party: LoopPilot also with teammates (-0.06+-0.06: off)
         ["mp_heal"] = (0, 0, 1),                // party: hiro8_heal also with teammates - they do not kill the last enemy (PartyRules.cs) and must be able to take or block its hits meanwhile
         ["mp_heal_mate"] = (0.4, 0, 1),         //   ...every teammate keeps at least this share of max HP
         ["mp_heal_full"] = (0, 0, 1),           //   ...a teammate who waits spends the whole turn on block (they may not attack anyway), not only the usual share
@@ -1597,6 +1602,11 @@ sealed class Policy
     /// <summary>mp_ff (set in ChooseCard): add teammates' expected Murderous Impulse friendly fire to incoming damage.</summary>
     public static bool FriendlyFireAware;
     static double? ffMult;
+    /// <summary>Real damage of an attack on an enemy (PartyRules.Hit; only set in the simulator).</summary>
+    public static Func<CardModel, Creature, double>? HitHook;
+    /// <summary>Expected friendly fire of a player on an ally this turn / in a later turn, and of one attack (PartyRules; only set in the simulator).</summary>
+    public static Func<Player, Creature, ICombatState, (double now, double turn)>? FfHook;
+    public static Func<Player, Creature, double, double>? FfHitHook;
 
     /// <summary>Lobby friendly-fire multiplier per Murderous Impulse stack (Manosaba lobby setting, default 10%).</summary>
     public static double FriendlyFireMult()
@@ -1777,6 +1787,7 @@ sealed class Policy
     /// <summary>Expected friendly fire on `me` from teammates still in their play phase: their hand's affordable attack damage x stacks x multiplier, split over valid targets.</summary>
     public static int ExpectedFriendlyFire(Player me, ICombatState combat)
     {
+        if (FfHook != null) return (int)Math.Round(combat.Players.Where(m => m != me && !m.Creature.IsDead).Sum(m => FfHook(m, me.Creature, combat).now));
         var allies = combat.PlayerCreatures.Where(a => a.IsAlive && a.Player != null).ToList();
         double total = 0;
         foreach (var m in allies)
@@ -1791,7 +1802,7 @@ sealed class Policy
                 int cost = Math.Max(0, k.EnergyCost.GetResolved());
                 if (cost > energy) break;
                 energy -= cost;
-                dmg += AttackDamage(k) * Hits(k);
+                dmg += HitHook != null && combat.Enemies.FirstOrDefault(e => e.IsAlive) is { } fe ? HitHook(k, fe) : AttackDamage(k) * Hits(k);
             }
             int targets = allies.Count(a => a != m);
             if (targets > 0) total += dmg * per / targets;
@@ -3397,7 +3408,7 @@ sealed class Policy
     static readonly System.Reflection.MethodInfo? MajokaMultM = AppDomain.CurrentDomain.GetAssemblies()
         .Select(a => a.GetType("Manosaba.Characters.Common.Powers.MajokaPower")).FirstOrDefault(t => t != null)?.GetMethod("GetMajokaDamageMultiplier");
     /// <summary>Majoka damage multiplier at the given stacks (the game's curve).</summary>
-    static double MajokaMul(double stacks)
+    internal static double MajokaMul(double stacks)
     {
         if (stacks <= 0) return 1;
         try { if (MajokaMultM != null) return (double)(decimal)MajokaMultM.Invoke(null, new object[] { (decimal)stacks })!; } catch { }
@@ -5517,9 +5528,17 @@ sealed class Policy
                 other += this["w_block"] * Math.Min(block, need) / 10.0 + this["w_block_excess"] * Math.Max(0, block - need) / 10.0;
                 block = 0;
             }
-            if (this["mp_ff_self"] > 0 && c.Type == CardType.Attack && dmg > 0 && FfPerDamage(player.Creature) is var ffp && ffp > 0
+            if (this["mp_ff_self"] > 0 && c.Type == CardType.Attack && dmg > 0 && enemies.Count > 0 && FfPerDamage(player.Creature) is var ffp && ffp > 0
                 && combat.PlayerCreatures.Any(a => a != player.Creature && a.IsAlive))
-                other -= this["mp_ff_self"] * this["w_block"] * dmg * ffp / 10.0;   // our attack also hits a teammate
+            {   // our attack also hits a teammate: what their block does not stop is HP lost; never the blow that kills them, unless it ends the fight
+                double full = HitHook == null ? 0 : c.TargetType == TargetType.AllEnemies ? enemies.Sum(e => HitHook(c, e)) : HitHook(c, tgt ?? enemies[0]);
+                double hit = (full > 0 ? full : dmg * (c.TargetType == TargetType.AllEnemies ? enemies.Count : 1));
+                var mates = combat.PlayerCreatures.Where(a => a != player.Creature && a.IsAlive && a.Player != null).ToList();
+                double On(Creature a) => FfHitHook != null ? FfHitHook(player, a, hit) : hit * ffp / mates.Count;
+                other -= this["mp_ff_self"] * this["w_block"] * mates.Sum(a => 0.4 * On(a) + 0.6 * Math.Max(0, On(a) - a.Block)) / 10.0;   // their block is needed against the enemies as well
+                if (mates.Any(a => On(a) * mates.Count >= a.CurrentHp + a.Block) && !enemies.All(e => dmg >= e.CurrentHp + e.Block && (enemies.Count == 1 || c.TargetType == TargetType.AllEnemies)))
+                    other -= 20 * this["mp_ff_self"];
+            }
             // Alisa RestrictionRelease: exhausts the hand and adds 8 zero-cost Fireballs -> treat their total damage as a
             // single-target damage pool (the set planner spreads it and counts kills), minus the value of the exhausted hand
             if (this["gen_burst"] > 0 && c.GetType().Name == "RestrictionRelease" && dmg <= 0)

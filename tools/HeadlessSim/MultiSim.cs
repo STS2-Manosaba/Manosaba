@@ -28,7 +28,7 @@ static partial class RunSim
         var leader = players[0];
         CardValues.Multiplayer = true;   // before ForCharacter: it adds the "+mp" values
         PartyInfo = players.Select((p, i) => (p, i)).ToDictionary(x => x.p, x => (policy.ForCharacter(characters[x.i]), characters[x.i]));
-        Party = players; Policy.Team = PartyRules.TeamValue; CardValues.Multiplayer = true;
+        Party = players; Policy.Team = PartyRules.TeamValue; Policy.HitHook = PartyRules.Hit; Policy.FfHook = PartyRules.FfOn; Policy.FfHitHook = PartyRules.FfHit; CardValues.Multiplayer = true;
         var run = RunState.CreateForTest(players.ToArray(), acts: RunSim.ActsFor(seed), ascensionLevel: Ascension, seed: seed);
         LocalContext.NetId = leader.NetId;
         RunManager.Instance.SetUpTest(run, new NetSingleplayerGameService());
@@ -152,7 +152,7 @@ static partial class RunSim
         }
         CardValues.Multiplayer = true;   // before ForCharacter: it adds the "+mp" values
         PartyInfo = players.Select((p, i) => (p, i)).ToDictionary(x => x.p, x => (policy.ForCharacter(team[x.i].Character), team[x.i].Character));
-        Party = players; Policy.Team = PartyRules.TeamValue; CardValues.Multiplayer = true;
+        Party = players; Policy.Team = PartyRules.TeamValue; Policy.HitHook = PartyRules.Hit; Policy.FfHook = PartyRules.FfOn; Policy.FfHitHook = PartyRules.FfHit; CardValues.Multiplayer = true;
         var leader = players[0];
         var run = RunState.CreateForTest(players.ToArray(), ascensionLevel: Ascension, seed: seed + "/" + encId);
         LocalContext.NetId = leader.NetId;
@@ -200,7 +200,7 @@ static partial class RunSim
         using var selScope = SimCompat.UseSelector(players, sel);
         var sb = new System.Text.StringBuilder();
         if (AuditPath != null) AuditContext.Value = new { characters, seed, encId };
-        Party = players; Policy.Team = PartyRules.TeamValue;
+        Party = players; Policy.Team = PartyRules.TeamValue; Policy.HitHook = PartyRules.Hit; Policy.FfHook = PartyRules.FfOn; Policy.FfHitHook = PartyRules.FfHit;
         CardValues.Multiplayer = true;   // before ForCharacter: it adds the "+mp" values
         PartyInfo = players.Select((p, i) => (p, i)).ToDictionary(x => x.p, x => (policy.ForCharacter(characters[x.i]), characters[x.i]));
         CardValues.Multiplayer = true;

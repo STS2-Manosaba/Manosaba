@@ -52,5 +52,25 @@ python tools/card_score/merge_midscan.py ; python tools/card_score/merge_dsim.py
 
 - 只有會出現在卡牌獎勵的卡才量得到。被選不到 15 次的卡（`common.py` 的 `MIN_TAKEN`）不算量到，不會寫入 `pick_stats.json`。事件給的卡、戰鬥中產生的卡也沒有資料；`not_offered.py` 會列出這些卡（多人限定卡除外），由 `card_balance/apply.ps1` 用中途加卡的方式補測。
 - 很少出現的稀有卡誤差較大（看 `sd`）。如果 bot 根本不會用某張卡，量出來的價值會偏低；這種情況要先修 bot 的打法（`tools/HeadlessSim/Policy.cs`），再重量。
-- 只代表單人 A10、由 bot 操作的結果。多人模式的選牌用另一套分數。
+- `explore.py` 只代表單人 A10、由 bot 操作的結果。雙人另外量，見下一節。
 - 原版五位角色沒有用這個方法量，網頁上仍是舊的逐張掃描資料。
+
+## 雙人
+
+兩個 bot 一起打，同樣是 A10 整局。結果是另外兩個檔案，不會動到單人的數字：
+
+| 檔案（都在 git 裡） | 用途 |
+|---|---|
+| `tools/HeadlessSim/output/pick_run_values_mp.json` | bot 有隊友時的選牌表：單人的價值與雙人量到的排序各半。沒有這個檔案時沿用單人表 |
+| `tools/card_score/output/pick_stats_mp.json` | 網頁「雙人」的卡牌強度，只用雙人量到的數字 |
+| `tools/card_score/output/party.json` | 網頁「雙人」的通關率：每位角色、每種搭配 |
+
+```
+python tools/card_values/party.py explore --tag <名稱> --seed <沒用過的起始種子>       # 78 種組合各 130 局、三成隨機選牌，約 5 小時
+python tools/card_values/fit.py --tag <名稱>[,<前一輪>] --party                         # 只看報告；加 --write 寫入前兩個檔案
+python tools/card_values/party.py win --tag <另一個名稱> --seed <新種子> --mirror --write  # 用現在的 bot 量通關率，--mirror 加上兩人同角色
+```
+
+- 稀有卡在一輪裡常常被選不到 15 次；把前一輪的名稱一起放進 `--tag` 可以補足。
+- 換選牌表之前，一樣要用新種子跑整局比較（`party.py win` 兩個資料夾、同樣的種子，各放一份 `pick_run_values_mp_used.txt`）。只用雙人量到的價值取代單人表，實測每局差 2.7±0.6 分，所以才各取一半。
+- 只對一位角色生效的多人設定寫在 `policy_char.json` 的 `<角色>+mp`。

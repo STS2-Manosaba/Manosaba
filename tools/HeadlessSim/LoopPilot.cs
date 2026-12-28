@@ -309,7 +309,7 @@ static class LoopPilot
 
     public static (CardModel card, Creature? target)? Pick(Policy p, Player pl, ICombatState combat, int turn, ISet<CardModel> tried)
     {
-        if (pl.PlayerCombatState is not { } pcs || pl.RunState.Players.Count > 1) return null;
+        if (pl.PlayerCombatState is not { } pcs || pl.RunState.Players.Count > 1 && p["mp_loop_pilot"] <= 0) return null;
         if (!Gate(pcs, pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).ToList(), out bool wv)) return null;
         var foes = combat.Enemies.Where(e => e.IsAlive && e.IsHittable).ToList();
         if (foes.Count == 0) return null;

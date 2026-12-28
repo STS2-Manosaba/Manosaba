@@ -105,6 +105,75 @@ static class PartyRules
     static double Share(Player p) => p.Creature.CurrentHp / (double)Math.Max(1, p.Creature.MaxHp);
     const double Card = 0.5, Energy = 1.1;     // one more card / energy for a teammate who still plays, in the units of Policy.PlayValue
 
+    // Friendly fire: Majoka 100 brings Murderous Impulse, every attack then also hits a teammate for 10% of its damage a stack (blockable).
+
+    static readonly System.Reflection.MethodInfo? resolve = AppDomain.CurrentDomain.GetAssemblies().Where(a => a.GetName().Name == "Manosaba").Select(a => a.GetTypes().FirstOrDefault(t => t.Name == "MurderousImpulsePower"))
+        .FirstOrDefault(t => t != null)?.GetMethod("ResolveTargets", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+
+    /// <summary>What one attack with this total damage does to this ally on average: who can be hit (Scabbard, PrisonForTwo, pets) and what the
+    /// ally's own effects leave of it (Friendly, SkyIsland, StandOut, Intangible, the cap of Scabbard) come from the game itself.</summary>
+    public static double FfHit(Player attacker, Creature victim, double damage)
+    {
+        double per = Policy.FfPerDamage(attacker.Creature);
+        if (per <= 0 || damage <= 0 || attacker.Creature.CombatState is not { } combat) return 0;
+        try
+        {
+            var valid = combat.Allies.Where(a => a != attacker.Creature && !a.IsDead).ToArray();
+            if (resolve?.Invoke(null, new object[] { attacker.Creature, valid }) is Creature[] r) valid = r;
+            if (!valid.Contains(victim)) return 0;
+            return (double)MegaCrit.Sts2.Core.Hooks.Hook.ModifyDamage(attacker.RunState, combat, victim, attacker.Creature, (decimal)(damage * per), ValueProp.Unpowered, null, null,
+                MegaCrit.Sts2.Core.Hooks.ModifyDamageHookType.All, CardPreviewMode.None, out _) / valid.Length;
+        }
+        catch { return damage * per; }
+    }
+
+    /// <summary>Damage this player's attacks are expected to do to one ally: the rest of this turn, and in an average later turn (about three attacks).</summary>
+    public static (double now, double turn) FfOn(Player p, Creature victim, ICombatState combat)
+    {
+        if (p.Creature == victim || Policy.FfPerDamage(p.Creature) <= 0 || p.PlayerCombatState is not { } ps) return (0, 0);
+        double now = 0;
+        if (Playing(p) && combat.Enemies.Where(e => e.IsAlive).OrderBy(e => e.CurrentHp).FirstOrDefault() is { } foe)
+        {
+            int energy = ps.Energy;
+            foreach (var (cost, dmg) in ps.Hand.Cards.Where(k => k.CanPlay(out _, out _) && !k.EnergyCost.CostsX).Select(k => (cost: Math.Max(0, k.EnergyCost.GetResolved()), dmg: Hit(k, foe)))
+                         .Where(x => x.dmg > 0).OrderByDescending(x => x.dmg / (x.cost + .3)))
+                if (cost <= energy) { energy -= cost; now += FfHit(p, victim, dmg); }
+        }
+        return (now, 3 * FfHit(p, victim, Policy.PerTurnDamage(ps) * Policy.MajokaMul(Policy.MajokaOf(p)) / 3));
+    }
+
+    /// <summary>The same for all other players together.</summary>
+    static (double now, double turn) FriendlyFire(Player p, ICombatState combat)
+    {
+        double now = 0, turn = 0;
+        if (Policy.FfPerDamage(p.Creature) > 0)
+            foreach (var o in combat.Players.Where(o => o != p && !o.Creature.IsDead)) { var (a, b) = FfOn(p, o.Creature, combat); now += a; turn += b; }
+        return (now, turn);
+    }
+
+    /// <summary>Turns the fight still takes, as far as a card played now should count them.</summary>
+    static double TurnsLeft(Player p, ICombatState combat) => p.PlayerCombatState is not { } ps ? 0
+        : Math.Clamp(Policy.RemainingTurns(p, ps, combat.Enemies.Where(e => e.IsAlive).ToList()) / Math.Max(1, combat.Players.Count(o => !o.Creature.IsDead)), 0, 4);
+
+    /// <summary>True while this player should hold back: the attacks would hit a teammate who still has block to play.</summary>
+    public static bool Wait(Player me, IEnumerable<Player> active, ICombatState combat)
+    {
+        double mine = FriendlyFire(me, combat).now;
+        if (mine <= 0) return false;
+        return active.Any(o => o != me && !o.Creature.IsDead && FriendlyFire(o, combat).now is var theirs && (theirs < mine || theirs == mine && o.NetId < me.NetId)
+            && o.PlayerCombatState is { } os && os.Hand.Cards.Any(k => (Policy.Var(k, "Block") > 0 || Policy.Var(k, "CalculatedBlock") > 0) && k.CanPlay(out _, out _)));
+    }
+
+    /// <summary>What this much more Majoka is worth to a player: the extra damage of the turns left (at most four).</summary>
+    static double MajokaWorth(Policy policy, Player p, ICombatState combat, double gain)
+    {
+        if (p.PlayerCombatState is not { } ps) return 0;
+        double now = Policy.MajokaOf(p), then = Math.Min(100, now + gain);
+        if (then <= now) return 0;
+        double turns = Math.Clamp(Policy.RemainingTurns(p, ps, combat.Enemies.Where(e => e.IsAlive).ToList()) / 2 - .5, 0, 4);
+        return policy["w_damage"] / 10 * Policy.PerTurnDamage(ps) * (Policy.MajokaMul(then) / Policy.MajokaMul(now) - 1) * turns;
+    }
+
     static int AttackHits(Creature e)
     {
         try { return e.Monster?.NextMove.Intents.Sum(i => i.GetType().Name.Contains("Attack") ? i.GetType().GetProperty("Repeats")?.GetValue(i) is int n && n > 0 ? n : 1 : 0) ?? 0; }
@@ -135,14 +204,33 @@ static class PartyRules
         double BestAttack(Player p) => !Playing(p) ? 0 : p.PlayerCombatState!.Hand.Cards.Where(k => k.Type == CardType.Attack && k.CanPlay(out _, out _))
             .Select(k => combat.Enemies.Where(e => e.IsAlive).Select(e => Hit(k, e)).DefaultIfEmpty(0).Max()).DefaultIfEmpty(0).Max();
         bool Is(Player p, string n) => Name(p) == n;
-        double add = 0; Player t;
+        double add = 0, ff = policy["mp_ff_inh"] * block; Player t;
+        double FfAll() => mates.Append(me).Sum(p => FriendlyFire(p, combat).turn);
+        double FfOnMe() => mates.Sum(p => FfOn(p, me.Creature, combat).turn);
         switch (c.GetType().Name)
         {
             // everyone
             case "Aspiration": { double b = me.Creature.Block + V("Block"); add = mates.Sum(p => Blk(p, b)); break; }
             case "CybercatHeadwear": { double b = V("CalculatedBlock") + V("Block"); add = mates.Sum(p => Blk(p, b)); break; }
-            case "GrandHeal": add = mates.Sum(p => heal * Math.Min(V("Heal"), p.Creature.MaxHp - p.Creature.CurrentHp)); break;
-            case "SkyIsland" or "LiquidManipulation" or "Clairvoyance": add = policy["w_power"] * 0.6 * mates.Count; break;
+            case "GrandHeal": add = mates.Sum(p => heal * Math.Min(V("Heal"), p.Creature.MaxHp - p.Creature.CurrentHp)) + (ff > 0 ? ff * TurnsLeft(me, combat) * FfAll() : 0); break;
+            // less damage from everything, friendly fire included
+            case "Friendly": if (ff > 0) add = ff * 0.2 * TurnsLeft(me, combat) * FfOnMe(); break;
+            case "Justice": if (ff > 0) add = ff * Math.Min(TurnsLeft(me, combat), me.PlayerCombatState!.Hand.Cards.Count - 1) * FriendlyFire(me, combat).turn; break;
+            // no Majoka, no friendly fire; the Sabbath takes the Majoka of the teammates too
+            case "RefuseMajo": if (ff > 0) add = ff * TurnsLeft(me, combat) * FriendlyFire(me, combat).turn; break;
+            case "WitchesSabbath":
+                if (ff > 0) add = ff * TurnsLeft(me, combat) * FfAll()
+                    - mates.Sum(p => p.PlayerCombatState is { } ps ? dmg * Policy.PerTurnDamage(ps) * (Policy.MajokaMul(Policy.MajokaOf(p)) - 1) * TurnsLeft(p, combat) : 0); break;
+            case "Inhibition":      // stops the friendly fire of one player for two turns
+            {
+                if (policy["mp_ff_inh"] <= 0) break;
+                double F(Player p) { var (now, turn) = FriendlyFire(p, combat); return now + turn; }
+                t = mates.Append(me).OrderByDescending(F).First();
+                if (F(t) < 3) return -1000;
+                target = t.Creature; add = ff * F(t); break;
+            }
+            case "SkyIsland" or "LiquidManipulation" or "Clairvoyance":
+                add = policy["w_power"] * 0.6 * mates.Count + (ff > 0 && c.GetType().Name == "SkyIsland" ? ff * 0.5 * TurnsLeft(me, combat) * FfAll() : 0); break;
             case "DrugDealer": add = 1.5 * mates.Count; break;
             case "JointInvestigation": add = mates.Sum(p => Later(p, 4, 0)); break;
             case "SnsExchange": add = mates.Sum(p => Later(p, V("Cards"), 0)); break;
@@ -224,10 +312,32 @@ static class PartyRules
             case "AttractAttention":    // for the whole fight: the others take half, the owner half as much again
                 add = 3 * (Share(me) - mates.Average(Share)) - 0.7; break;
             case "Scabbard":
-                if (!mates.Any(p => Pw(p.Creature, "MurderousImpulsePower") > 0)) return -1000; add = 1.5; break;
-            case "PrisonForTwo": t = Best(p => Name(p) is "NikaidoHiro" or "KurobeNanoka" or "SaekiMiria" ? 1 : 0); target = t.Creature; add = .5; break;
+                if (!mates.Any(p => Pw(p.Creature, "MurderousImpulsePower") > 0)) return -1000;
+                add = ff > 0 ? ff * TurnsLeft(me, combat) * mates.Sum(p => mates.Where(o => o != p).Append(me).Sum(o => FfOn(p, o.Creature, combat).turn) - Math.Min(30, FfOn(p, me.Creature, combat).turn)) : 1.5; break;
+            case "PrisonForTwo": t = Best(p => Name(p) is "NikaidoHiro" or "KurobeNanoka" or "SaekiMiria" ? 1 : 0); target = t.Creature; add = .5 + (ff > 0 ? ff * TurnsLeft(me, combat) * (FfOn(me, t.Creature, combat).turn + FfOn(t, me.Creature, combat).turn) : 0); break;
             case "MovieInvitation": t = Best(p => Later(p, 1, 0)); target = t.Creature; add = Card; break;
             case "TheCenter": add = Math.Min(2, 0.35 * mates.Sum(p => p.PlayerCombatState?.AllCards.Count(k => k.TargetType is TargetType.AnyAlly or TargetType.AnyPlayer) ?? 0)) - .5; break;
+            case "JudgeJogasakiNoah":   // three free cards for a teammate; one of them played on Noah gives her Majoka 100 at once
+            {
+                if (policy["mp_judge"] <= 0) { break; }
+                if (MajokaWorth(policy, me, combat, 100) is var worth && worth <= 0 || !mates.Any(p => Playing(p) && p.PlayerCombatState!.Hand.Cards.Count <= 7)) return -1000;
+                add = worth; break;
+            }
+            case "BadDrawA" or "BadDrawB" or "BadDrawC":
+            {
+                if (policy["mp_judge"] <= 0) break;
+                if (mates.Where(p => Is(p, "JogasakiNoah") && Policy.MajokaOf(p) < 100).OrderBy(p => Policy.MajokaOf(p)).FirstOrDefault() is not { } noah) return -1000;
+                target = noah.Creature; add = 2 + MajokaWorth(policy, noah, combat, 100); break;
+            }
+            case "TraumaReveal":        // the Trauma card of every teammate is played for them, wherever it is
+            {
+                if (policy["mp_judge"] <= 0) break;
+                foreach (var p in mates)
+                    if (Name(p) is not ("SakurabaEma" or "SawatariCoco" or "TachibanaSherry") && p.PlayerCombatState?.AllCards.FirstOrDefault(k => k.GetType().Name == "Trauma" + Name(p) && k.Pile?.Type != PileType.Exhaust) is { } tr)
+                        add += MajokaWorth(policy, p, combat, V("Repeat") * Policy.Var(tr, "MajokaPower"));
+                if (add <= 0) return -1000;
+                break;
+            }
             case "TrialStart": add = .3 * mates.Count; break;
             case "Agreement":
             {

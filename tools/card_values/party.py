@@ -1,6 +1,6 @@
 """Full A10 runs of two characters together (every pair of the 13, or --chars).
 
-  python tools/card_values/party.py win     --tag <name> [--runs 40]  [--seed 900000] [--write]
+  python tools/card_values/party.py win     --tag <name> [--runs 40]  [--seed 900000] [--mirror] [--write]
         clear rates with the bot as it is; --write puts them into tools/card_score/output/party.json (web page, "multiplayer")
   python tools/card_values/party.py explore --tag <name> [--runs 130] [--seed 950000]
         30% random card choices, for: python tools/card_values/fit.py --tag <name> --party --write
@@ -19,6 +19,7 @@ ap.add_argument("--par", type=int, default=max(1, (os.cpu_count() or 4) - 3))
 ap.add_argument("--seed", type=int, default=0, help="first seed; a new block for every new round of explore")
 ap.add_argument("--mod-bin", default=None, help="folder of another Manosaba.dll")
 ap.add_argument("--no-build", action="store_true")
+ap.add_argument("--mirror", action="store_true", help="also two players with the same character (listed as teammate, not part of the character's average)")
 ap.add_argument("--write", action="store_true")
 a = ap.parse_args()
 sel = set(names(a.chars))
@@ -52,7 +53,7 @@ def run(j):
     return 1
 
 
-jobs = [(p, seed + 10 * k) for k in range(-(-runs // 10)) for p in itertools.combinations(CH, 2) if sel & set(p)]
+jobs = [(p, seed + 10 * k) for k in range(-(-runs // 10)) for p in [*itertools.combinations(CH, 2), *([(c, c) for c in CH] if a.mirror else [])] if sel & set(p)]
 t0, done, bad = time.time(), 0, 0
 with cf.ThreadPoolExecutor(a.par) as ex:
     for r in ex.map(run, jobs):
@@ -70,7 +71,7 @@ if a.mode == "win":
     for c in CH:
         mine = {p: v for p, v in R.items() if c in p}
         if mine:
-            allv = [x for v in mine.values() for x in v]
+            allv = [x for p, v in mine.items() if p[0] != p[1] for x in v]
             P["chars"][c] = {"n": len(allv), "win": rate(allv, 0), "act1": rate(allv, 1), "with": {p[1] if p[0] == c else p[0]: [rate(v, 0), len(v)] for p, v in mine.items()}}
     for c, v in sorted(P["chars"].items(), key=lambda t: -t[1]["win"]):
         w = sorted(v["with"].items(), key=lambda t: -t[1][0])

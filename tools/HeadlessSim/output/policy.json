@@ -163,5 +163,8 @@
  "pick_run_values": 1,
  "pick_run_skip": 1,
   "pick_run_mp": 1,
-  "mp_team": 1
+  "mp_team": 1,
+  "mp_ff": 1,
+  "mp_ff_self": 1,
+  "mp_ff_inh": 1
 }
