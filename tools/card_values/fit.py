@@ -175,7 +175,7 @@ for j, i in enumerate(rnd):
     where[j] = uniq[k]
 # usual value of every card of the pool: average over decks of the runs themselves (12 decks per character and act)
 rng = np.random.default_rng(1)
-pool = {c: sorted({nm[k] for k, n in collections.Counter(ids[x] for i in np.nonzero(DC == c)[0] for x in dec[i][9]).items() if n >= 10 and k}) for c in present}
+pool = {c: sorted({nm[k] for k, n in collections.Counter(ids[x] for i in np.nonzero(DC == c)[0] for x in dec[i][9]).items() if n >= 10 and k and nm[k] not in REALTIME}) for c in present}
 mark = []
 for c in present:
     for act in range(3):
@@ -305,14 +305,19 @@ def shrink(E, say=False):
             line[c, act] = tuple(b)
             for z, r in zip(q, y - X @ b):
                 res[z[0]][c, act] = (r, z[2][1] ** 2 + .01)
-    T, W, TC, WC = (np.zeros((3, 3)) for _ in range(4))
+    # cards of several characters: their change is a shared part (SC) and a part of the character (SI); cards of one character have one variance of their own (SO)
+    T, W, TC, WC, TO, WO = (np.zeros((3, 3)) for _ in range(6))
     for d in res.values():
         L = list(d.items())
+        one = len({c for c, _ in d}) == 1
         for i, ((c, x), (z, s)) in enumerate(L):
             for (c2, x2), (z2, s2) in L[i:]:
                 w = 1 / ((s + 4) * (s2 + 4))
                 p, q = min(x, x2), max(x, x2)
-                if c == c2:
+                if one:
+                    TO[p, q] += w * (z * z2 - (s if x == x2 else 0))
+                    WO[p, q] += w
+                elif c == c2:
                     T[p, q] += w * (z * z2 - (s if x == x2 else 0))
                     W[p, q] += w
                 else:
@@ -320,9 +325,10 @@ def shrink(E, say=False):
                     WC[p, q] += w
     sym = lambda A, B: (lambda M: np.triu(M) + np.triu(M, 1).T)(A / np.maximum(1e-12, B))
     SC = psd(sym(TC, WC)) if len(E) > 1 else np.eye(3) * .05
-    SI = psd(sym(T, W) - SC)
+    SI = psd(sym(T, W) - SC, .1)
+    SO = psd(sym(TO, WO), .3)
     if say:
-        print("  change against the old table, sd by act: shared by the characters", np.sqrt(np.diag(SC)).round(2), "of one character", np.sqrt(np.diag(SI)).round(2),
+        print("  change against the old table, sd by act: shared by the characters", np.sqrt(np.diag(SC)).round(2), "of one character", np.sqrt(np.diag(SI)).round(2), "own cards", np.sqrt(np.diag(SO)).round(2),
               "| slope new on old", [round(float(SL[x]), 2) for x in range(3)])
     post = {}
     for k in {k for c in E for k in pool[c]}:
@@ -331,7 +337,8 @@ def shrink(E, say=False):
         o = list(d)
         # a changed card has no old value worth keeping: its effect may be anything
         big = 25. if k in CHANGED or not any(k in OLD.get(CH[c], {}) for c in E) else 0.
-        C = lambda A, B: np.array([[SC[x, z] + (SI[x, z] if c == e else 0) + big for e, z in B] for c, x in A]).reshape(len(A), len(B))
+        single = len({c for c, _ in L}) == 1
+        C = lambda A, B: np.array([[SO[x, z] + big if single else SC[x, z] + (SI[x, z] if c == e else 0) + big for e, z in B] for c, x in A]).reshape(len(A), len(B))
         v = np.diag(C(L, L))
         mm = np.zeros(len(L))
         if o:
@@ -403,12 +410,15 @@ def points(V, k):
 
 print("values")
 fitv = {c: values(c) for c in present}
+for v, _ in fitv.values():      # known to the regression, but no result and no part of the spread of the cards
+    for k in [k for k in v if k[0] in REALTIME]:
+        del v[k]
 post = shrink({c: v[0] for c, v in fitv.items()}, True)
 ALL = np.ones(len(rnd), bool)
 V = option_values(post)
 cal, ok = calibrate(V, ALL, True)
 # table, "take the best option above 0" by the values of the other half of the seeds, against the present table
-halves = [shrink({c: values(c, h)[0] for c in present}) for h in (0, 1)]
+halves = [shrink({c: {k: v for k, v in values(c, h)[0].items() if k[0] not in REALTIME} for c in present}) for h in (0, 1)]
 HV = [option_values(p) for p in halves]
 HP_ = [points(HV[h], calibrate(HV[h], rh == h)[0]) for h in (0, 1)]
 old = np.array([[(lambda row, c=int(c), x=int(x): (row[x] if row else -1e9))(OLD.get(CH[int(c)], {}).get(nm[o])) if o else -1e9 for o in op] for c, x, op in zip(rc, ra, opt)])

@@ -11,6 +11,7 @@ STATS = REPO / "tools" / "card_score" / "output" / "pick_stats.json"   # what th
 TABLE_MP = OUT / "pick_run_values_mp.json"    # the same for runs with a teammate
 STATS_MP = REPO / "tools" / "card_score" / "output" / "pick_stats_mp.json"
 BIN = SIM / "bin" / "CV" / "net9.0"           # own build of the simulator, so that other running simulations are not disturbed
+REALTIME = {"WitchIslandExpedition"}          # played by pressing a key in time (CardValues.Realtime): the bot cannot, no value for it
 MIN_TAKEN = 15                                # fewer choices than this in the random-pick runs: not a measurement, scanned mid-run instead
 IDLE = 0x40 if os.name == "nt" else 0         # Idle priority: long runs must not slow the computer down
 CH = ("HasumiLeia HikamiMeruru HoshoMago JogasakiNoah KurobeNanoka NatsumeAnan NikaidoHiro SaekiMiria SakurabaEma "

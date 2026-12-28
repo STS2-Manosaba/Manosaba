@@ -46,7 +46,7 @@ def few_cards(limit):
     excl = {m[1]: set(re.findall(r"typeof\((\w+)\)", m[2])) for m in re.finditer(r"(\w+)CardPool\)\]\s*=\s*\[([\s\S]*?)\]", src)}
     made = set(re.findall(r'"(\w+)": "', re.search(r"^MADE_BY = \{(.*)\}", (REPO / "tools" / "card_score" / "build_v2.py").read_text(encoding="utf-8"), re.M)[1]))   # exist only during a fight
     return {ch: [c["name"] for c in cards for _ in range(3 if c.get("mp") == "MultiplayerOnly" or c["rarity"] == "Ancient" else 1)
-                 if c["name"] not in made and (c["pool"] == ch or c["pool"] == "Common" and ch != "HoshoMago" and c["name"] not in excl.get(ch, ()))   # Mago draws tarot cards only
+                 if c["name"] not in made | REALTIME and (c["pool"] == ch or c["pool"] == "Common" and ch != "HoshoMago" and c["name"] not in excl.get(ch, ()))   # Mago draws tarot cards only
                  and seen.get(f"{ch}|{c['name']}", [0] * 5)[4] < limit] for ch in CH}
 
 
