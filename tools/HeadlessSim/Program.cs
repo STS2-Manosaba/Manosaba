@@ -33,6 +33,8 @@ static class Cli
         string mode = args[0], who = args[1];
         string? Opt(string name) { int i = Array.IndexOf(args, name); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
         int runs = int.Parse(Opt("--runs") ?? "5");
+        if (Environment.GetEnvironmentVariable("SIM_EXCEPTIONS") == "1")   // every exception, also the ones the game swallows
+            AppDomain.CurrentDomain.FirstChanceException += (_, e) => { if (e.Exception is not (OperationCanceledException or FileNotFoundException)) Console.WriteLine($"    [exception] {e.Exception.GetType().Name}: {e.Exception.Message} @ {string.Join(" < ", (Environment.StackTrace ?? "").Split((char)10).Skip(3).Take(9).Select(l => l.Trim()))}"); };
         RunSim.Verbose = args.Contains("-v");
         RunSim.MaxActs = int.Parse(Opt("--acts") ?? "99");
         GodotShims.Verbose = args.Contains("-vv");

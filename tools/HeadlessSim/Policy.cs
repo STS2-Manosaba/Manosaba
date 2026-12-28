@@ -189,6 +189,8 @@ sealed class Policy
         ["mp_ema_kill"] = (0, 0, 1),            // party (PartyRules.cs): Ema acts last and the others leave her the kills she can make this turn (her relic counts them)
         ["mp_ema_margin"] = (1.15, 0.8, 2),     //   ...her damage must beat the enemy's HP by this factor
         ["mp_team"] = (0, 0, 2),                // party (PartyRules.TeamValue): what a card does for the teammates counts, the right one is chosen, harmful gifts are held back; who gives energy, cards or Strength acts first. Weight
+        ["mp_mahou"] = (0, 0, 1),               // party: mahou_stall for Hiro also with teammates (they leave the last weak enemy alive): Majoka 100 once puts DeathLoop into the deck for the rest of the run
+        ["mp_mahou_cost"] = (0.25, 0, 1),       //   ...share of max HP a teammate may lose for it
         ["mp_ff_wait"] = (0, 0, 1),             // party: a player whose attacks also hit the teammates waits until they have played their block (12/28: worse, -0.6+-0.4: off)
         ["mp_ff_inh"] = (0, 0, 2),              // party: Inhibition / GrandHeal / PrisonForTwo are worth the friendly fire they stop; Inhibition is kept while there is none (with mp_ff and mp_ff_self: +0.71+-0.23 in 4680 runs: on)
         ["mp_judge"] = (0, 0, 1),               // party: JudgeJogasakiNoah / BadDraw (Majoka 100 for Noah) and TraumaReveal are valued by the damage the Majoka adds (with mp_resume -0.05+-0.24 in 4680 runs: off)
@@ -1215,7 +1217,7 @@ sealed class Policy
         return true;
     }
 
-    sealed class MkStallState { public int Turn = -1, StartTurn = -1, StartHp = -1; public bool Active, Aborted; }
+    sealed class MkStallState { public int Left, Turn = -1, StartTurn = -1, StartHp = -1; public bool Active, Aborted; }
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ICombatState, MkStallState> MkStallStates = new();
 
     /// <summary>
@@ -1225,10 +1227,12 @@ sealed class Policy
     /// </summary>
     public bool MajokaStall(Player player, ICombatState combat, int turn)
     {
-        if (this["mahou_stall"] <= 0 || HasMahou(player) || player.RunState.Players.Count > 1) return false;
+        bool party = player.RunState.Players.Count > 1;
+        if (this["mahou_stall"] <= 0 || HasMahou(player) || player.Creature.IsDead || party && (this["mp_mahou"] <= 0 || !IsHiro(player) || player.RunState.Players.Count(IsHiro) > 1)) return false;
         var st = MkStallStates.GetOrCreateValue(combat);
-        if (st.Turn == turn) return st.Active;
-        st.Turn = turn;
+        int left = party ? combat.Enemies.Count(e => e.IsAlive) : 0;      // in a party the others may kill all but one during the turn
+        if (st.Turn == turn && st.Left == left) return st.Active;
+        st.Turn = turn; st.Left = left;
         var c = player.Creature;
         var pcs = player.PlayerCombatState;
         int majoka = MajokaOf(player);
@@ -1261,6 +1265,13 @@ sealed class Policy
             var all = pcs!.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).ToList();
             double perTurn = all.Count == 0 ? 0 : all.Sum(k => MajokaGain(k)) * 5.0 / all.Count;
             ok = perTurn > 0 && (100 - majoka) / perTurn <= this["mahou_stall_turns"] - (st.Active ? turn - st.StartTurn : 0);
+            // every attack hits every player: the others must be able to wait
+            if (ok && party)
+            {
+                double avg = FutureAttacks(alive[0], player, 4).Average(), t = (100 - majoka) / perTurn;
+                ok = combat.Players.Where(m => m != player && !m.Creature.IsDead).All(m => m.PlayerCombatState is { } mp && m.Creature.CurrentHp > 0.35 * m.Creature.MaxHp
+                    && t * Math.Max(0.1 * avg, avg - 0.8 * FullBlock(mp)) <= (st.Active ? 1.3 : 1) * this["mp_mahou_cost"] * m.Creature.MaxHp);
+            }
         }
         if (ok && st.Active && st.StartHp - c.CurrentHp > this["mahou_stall_hp"]) { st.Aborted = true; ok = false; }
         if (ok && !st.Active) { st.StartTurn = turn; st.StartHp = c.CurrentHp; }

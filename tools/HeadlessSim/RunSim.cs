@@ -912,17 +912,21 @@ static partial class RunSim
             lock (DmgRows) DmgRows.Add($"{dmgRow},{dmgHp - hpNow}");
             dmgRow = null;
         }
+        // an extra turn belongs to one player: the others are marked ready by the engine and do not start a turn
+        var seenTurn = new Dictionary<Player, int>();
+        bool Fresh(Player q) => !q.Creature.IsDead && q.PlayerCombatState?.Phase == PlayerTurnPhase.Play && q.PlayerCombatState.TurnNumber > seenTurn.GetValueOrDefault(q);
         while (turns < MaxTurns)
         {
             // won before the first play phase (Whispering Earring plays cards by itself, Fur Coat enemies start at 1 HP): over as well
             await WaitUntil(() => !CombatManager.Instance.IsInProgress && (turns > 0 || !combat.Enemies.Any(e => e.IsAlive)) || Wiped()
-                                  || party.Any(q => !q.Creature.IsDead) && party.Where(q => !q.Creature.IsDead).All(q => q.PlayerCombatState?.Phase == PlayerTurnPhase.Play && q.PlayerCombatState.TurnNumber > turns)
+                                  || party.Any(Fresh) && party.All(q => q.Creature.IsDead || Fresh(q) || Party != null && CombatManager.Instance.IsPlayerReadyToEndTurn(q))
                                   || Party != null && party.Any(q => q.PlayerCombatState?.TurnNumber > turns + 30));
             // multiplayer runaway: the engine keeps cycling turns without a play phase (seen after a teammate dies) -> stalemate
             if (Party != null && CombatManager.Instance.IsInProgress && party.Any(q => q.PlayerCombatState?.TurnNumber > turns + 30)) { turns = MaxTurns; break; }
             if (!CombatManager.Instance.IsInProgress || Wiped()) break;
             DmgFlush(Math.Max(0, player.Creature.CurrentHp));
             turns++;
+            foreach (var q in party.Where(Fresh)) seenTurn[q] = q.PlayerCombatState!.TurnNumber;
             Policy PolOf(Player q)
             {
                 var qp = SwitchTo(q, sel) ?? policy;

@@ -24,6 +24,11 @@ static class GodotShims
         // 平台／版本資訊鏈（PlatformUtil、GodotFileIo）大量依賴 Godot，單人模擬只需要一個固定值
         Skip(h, AccessTools.Method(typeof(MegaCrit.Sts2.Core.Multiplayer.PeerVersionInfo), "LocalDefault"), nameof(FixedVersion));
 
+        // A party is simulated through the single-player service, where the engine lets one ended turn count for everybody: a teammate who died in the
+        // middle of a turn ended it for all, and at the start of a fight nobody got to play. Count the players as in a real online game.
+        foreach (var m in AccessTools.GetDeclaredMethods(typeof(MegaCrit.Sts2.Core.Combat.CombatManager)).Where(m => m.Name == "AllPlayersReadyToEndTurn" && m.GetParameters().Length == 1))
+            Skip(h, m, nameof(AllReady));
+
         // 模擬不需要文字；LocManager 未初始化時直接回傳 key
         var loc = typeof(MegaCrit.Sts2.Core.Localization.LocString);
         Skip(h, AccessTools.Method(loc, "GetFormattedText"), nameof(LocKey));
@@ -139,6 +144,12 @@ static class GodotShims
     static bool EmptyStrings(ref string[] __result) { __result = Array.Empty<string>(); return false; }
     static bool NoArgValue(ref bool __result, ref string? value) { value = null; __result = false; return false; }
     static bool NullString(ref string? __result) { __result = null; return false; }
+    static bool AllReady(ref bool __result)
+    {
+        if (RunSim.Party is not { } party || party.Count < 2) return true;
+        __result = MegaCrit.Sts2.Core.Combat.CombatManager.Instance.DebugOnlyGetState()?.CurrentSide != MegaCrit.Sts2.Core.Combat.CombatSide.Enemy && party.All(MegaCrit.Sts2.Core.Combat.CombatManager.Instance.IsPlayerReadyToEndTurn);
+        return false;
+    }
     static bool FixedVersion(ref MegaCrit.Sts2.Core.Multiplayer.PeerVersionInfo __result)
     {
         __result = new MegaCrit.Sts2.Core.Multiplayer.PeerVersionInfo { version = "headless" };

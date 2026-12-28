@@ -76,6 +76,9 @@ static class PartyRules
     {
         if (party == null) return false;
         if (LeaveKill(policy, me, combat, card, target, party)) return true;
+        // Hiro builds Majoka to 100 on the last enemy (mp_mahou): the others do not kill it
+        if (policy["mp_mahou"] > 0 && card.Type == CardType.Attack && party.FirstOrDefault(p => Name(p) == "NikaidoHiro") is { } hi && hi != me && policyOf(hi) is { } hip && hip.MajokaStall(hi, combat, turn)
+            && combat.Enemies.Where(e => e.IsAlive).ToList() is { Count: 1 } last && Hit(card, last[0]) >= last[0].CurrentHp + last[0].Block - 4) return true;
         return policy["mp_heal"] > 0 && card.Type == CardType.Attack && party.FirstOrDefault(p => Name(p) == "NikaidoHiro") is { } h && policyOf(h) is { } hp
             && SpoilsHeal(hp, me, combat, card, target, party, turn);
     }
