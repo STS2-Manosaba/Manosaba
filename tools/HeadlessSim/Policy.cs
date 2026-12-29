@@ -6772,7 +6772,7 @@ sealed class Policy
                 single += burstPer * rest.Count;
                 v -= burstLoss * rest.Sum(k => k.Type is CardType.Status or CardType.Curse ? -0.3 : Math.Max(0, CardValues.Quality(k)));
             }
-            if (leiaUfo && set.FirstOrDefault(k => k.Card.GetType().Name == "LookUfo") is { } ufo)
+            if (leiaUfo && enemies.Count > 0 && set.FirstOrDefault(k => k.Card.GetType().Name == "LookUfo") is { } ufo)   // none between the phases of Test Subject
             {
                 bool on = HasPw(ufo.Target ?? enemies[0], "IncomeDamageMultiplyPower");
                 single *= on ? 1.5 : 2;
