@@ -16,6 +16,7 @@ Run score = floors + 10 per boss + 30 for a win. Method:
 import argparse, collections, ctypes, json, os, subprocess, sys, warnings
 import numpy as np
 from common import *
+from card_sig import sigs
 
 warnings.filterwarnings("ignore")
 ap = argparse.ArgumentParser()
@@ -29,6 +30,7 @@ ap.add_argument("--extra", default="", help="as in explore.py")
 ap.add_argument("--log", default="", help="write the report to this file instead of the screen")
 ap.add_argument("--party", action="store_true", help="runs of two characters (explore_party.py); reads and writes the multiplayer table")
 ap.add_argument("--size", type=int, default=2, help="with --party: players in a run. 4 = only the statistics for the web page (pick_stats_4p.json); the bot uses the two-player table")
+ap.add_argument("--only-changed", action="store_true", help="--write the --changed cards only and leave the rows of all others (few runs made for these cards)")
 ap.add_argument("--json", default="", help="write the statistics of all cards of these characters to this file")
 a_ = ap.parse_args()
 if a_.log:
@@ -289,6 +291,10 @@ if a_.party and a_.size > 2:
     print(f"four players: slope on the two-player points {b[0]:.3f}, power cards {b[1]:+.2f}; own variance {tau:.3f}, explained {m.var():.3f}, noise {np.mean(A[:, 3] ** 2):.2f}")
     W = {"cards": {}, "base": {CH[c]: {"n": len(stats[CH[c]]), "win": round(float(np.mean([v[1] for v in stats[CH[c]]])), 4)} for c in present}, "from_two": round(float(b[0]), 3)}
     seen = collections.Counter((int(c), nm[int(k)]) for c, k in zip(DC, D[:, CHO]) if k)
+    # all that team_update.py needs to turn a new two-player value into one for four players, without these runs
+    share = {c: float(np.mean([(kind.get((CH[c], k)) or kind.get(("Common", k))) == "Power" for q, k, *_ in rows if q == c])) for c in present}
+    W["model"] = {"slope": round(float(b[0]), 4), "power": round(float(b[1]), 4), "tau": round(tau, 4), "chars": {
+        CH[c]: {"two": round(float(np.mean([two[f"{CH[c]}|{k}"][0] for q, k, *_ in rows if q == c])), 4), "power": round(share[c], 4), "base": round(base[c], 4)} for c in present}}
     level = {c: np.mean([two[f"{CH[c]}|{k}"][0] for q, k, *_ in rows if q == c]) for c in present}
     est = {(c, k): m[i] + tau / (tau + A[i, 3] ** 2) * (A[i, 2] - m[i]) for i, (c, k, *_) in enumerate(rows)}
     err = {(c, k): (tau * A[i, 3] ** 2 / (tau + A[i, 3] ** 2)) ** .5 for i, (c, k, *_) in enumerate(rows)}
@@ -298,6 +304,7 @@ if a_.party and a_.size > 2:
             continue
         a, e = (est[c, k], err[c, k]) if (c, k) in est else (b[0] * (v[0] - level[c]), tau ** .5)
         W["cards"][key] = [round(float(a) + base[c], 3), round(float((e ** 2 + (b[0] * v[1]) ** 2) ** .5), 3), 0, {f"act{x}": {"n": 0, "d": 0, "se": 0} for x in (1, 2, 3)}, seen[c, k]]
+    W["sig"] = sigs(load(STATS.parent / "data.json"), W["cards"])
     save(W, STATS if a_.write else dirs[0] / "stats_new.txt")
     print(f"{len(W['cards'])} cards ->", STATS if a_.write else dirs[0] / "stats_new.txt")
     sys.exit()
@@ -556,6 +563,19 @@ save(T, dirs[0] / "table_new.txt")
 save(W, dirs[0] / "stats_new.txt")
 if a_.json:
     save({k: v for k, v in W["cards"].items() if k.split("|")[0] in {CH[c] for c in present}}, a_.json)
+if a_.party:
+    W["sig"] = {**W.get("sig", {}), **sigs(load(STATS.parent / "data.json"), [k for k in W["cards"] if k.split("|")[0] in {CH[c] for c in present}])}
+if a_.only_changed:
+    T0, W0 = load(TABLE), load(STATS)
+    for c in present:
+        for k in CHANGED:
+            key = f"{CH[c]}|{k}"
+            if key in W["cards"]:
+                T0[CH[c]][k], W0["cards"][key], W0.setdefault("sig", {})[key] = T[CH[c]][k], W["cards"][key], W["sig"][key]
+                print(f"  NEW {key}: {W['cards'][key][0]:+.1f} points over skipping (error {W['cards'][key][1]:.1f}, taken {W['cards'][key][4]} times)")
+            elif key in W0["cards"]:
+                print(f"  {key}: too few choices, the old value stays and is marked as outdated")
+    T, W = T0, W0
 if a_.write:
     save(T, TABLE)
     save(W, STATS)

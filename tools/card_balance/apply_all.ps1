@@ -42,7 +42,13 @@ foreach ($ch in $chars) {
     } else { "## $ch : check FAILED (no report.md)`n" | Out-File $summary -Append -Encoding utf8; continue }
     if (-not $NoApply) {
         "$(Get-Date -Format 'MM/dd HH:mm') apply $ch"
-        & powershell -File "$here\apply.ps1" -Tag $tag | Select-Object -Last 1
+        & powershell -File "$here\apply.ps1" -Tag $tag -PartyRuns 0 | Select-Object -Last 1
     }
+}
+if (-not $NoApply) {
+    # multiplayer once for all characters: every pair is played only once
+    "$(Get-Date -Format 'MM/dd HH:mm') multiplayer"
+    python "$here\team_update.py" --chars ($chars -join ",") --cards "$Cards" --tag "${Prefix}_all" --runs 60 | Tee-Object -FilePath "$here\runs\${Prefix}_team.txt" | Select-String "NEW|written|four players" | ForEach-Object { $_.Line }
+    if ($LASTEXITCODE -ne 0) { "team_update.py FAILED, see runs\${Prefix}_team.txt" } else { python "$here\..\card_score\build_v2.py" | Select-Object -Last 1 }
 }
 "$(Get-Date -Format 'MM/dd HH:mm') done -> $summary"

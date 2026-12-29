@@ -169,7 +169,7 @@ tbody tr[data-row] { cursor: pointer } tbody tr[data-row]:hover { background: va
   const TEAMS = ALL.teams, SIZE = { 1: "單人", 2: "雙人", 4: "四人" };
   for (const n in TEAMS) for (const c of TEAMS[n].chars) {   // same shape as the single-player cards; the text comes from there
     const solo = new Map(ALL.chars.find((x) => x.id === c.id).cards.map((x) => [x.id, x]));
-    c.cards = c.cards.map(([id, v, lo, hi, p, se, n, a]) => ({ ...(solo.get(id) || c.texts[id]), id, v, lo, hi, p, se, n, a, g: null, src: "pick" }));
+    c.cards = c.cards.map(([id, v, lo, hi, p, se, n, a, old]) => ({ ...(solo.get(id) || c.texts[id]), id, v, lo, hi, p, se, n, a, old, g: null, src: "pick" }));
     c.starters = []; c.unscored = c.none.map((t) => ({ t, why: `${SIZE[n]}時沒有足夠資料` }));
   }
   let D = ALL;
@@ -205,6 +205,7 @@ tbody tr[data-row] { cursor: pointer } tbody tr[data-row]:hover { background: va
     const more = c.p == null ? "" : `，拿了比跳過${c.p < 0 ? "少" : "多"} ${Math.abs(c.p).toFixed(1)} 分`;
     return `<div class="card" id="detail"><h4>${esc(c.t)}<span>${kind}</span></h4>
       <p class="sum">強度 <b>${neg(c.v, 2)}</b>${more}${unsure(c) ? "（誤差大，還不能確定）" : ""}</p>
+      ${c.old ? `<p><b>這張卡在測量之後改過，${SIZE[S.n]}的分數還沒重測，先別當真。</b></p>` : ""}
       <pre>${esc(c.d)}</pre>${c.e ? `<pre class="mute">「${esc(c.t)}」：${esc(c.e)}</pre>` : ""}${(c.y || []).map(([t, d]) => `<pre class="mute">產生的「${esc(t)}」：${esc(d)}</pre>`).join("")}${c.u && c.u !== c.d ? `<pre class="mute">升級後：${esc(c.u)}</pre>` : ""}${/X/.test(c.d) && c.x ? `<p class="mute">X 依戰況變動。</p>` : ""}
       ${c.a ? `<dl><div><dt>各幕拿到時</dt></div>${c.a.map((x, i) => x == null ? "" : `<div><dt>第${"一二三"[i]}幕</dt><dd>${sg(x)} 分</dd></div>`).join("")}</dl>` : ""}
       <p class="mute fine">${[c.lo == null ? "" : `強度的誤差範圍 ${neg(c.lo, 2)}～${neg(c.hi, 2)}`, c.g != null ? `升級後約 ${neg(c.v + c.g, 2)}` : "", c.n ? `${c.n} 筆資料${c.src === "add" ? "（途中加入測得）" : ""}` : ""].filter(Boolean).join("，")}</p></div>`;
@@ -214,7 +215,7 @@ tbody tr[data-row] { cursor: pointer } tbody tr[data-row]:hover { background: va
     const q = query(), r = $("rar").value, sh = $("shared").checked;
     return cur().cards.filter((c) => (sh || !c.s) && (!r || c.r === r) && hit(c, q)).sort((a, b) => b.v - a.v);
   }
-  const chip = (c) => `<button class="chip${unsure(c) ? " unsure" : ""}" data-card="${c.id}" aria-expanded="${c.id === S.open}"${c.id === S.open ? ' aria-controls="detail"' : ""}>${esc(c.t)} ${c.m ? "<small>多人</small> " : c.s ? "<small>共用</small> " : ""}<b><span class="sr">強度 </span>${neg(c.v, 2)}</b>${worse(c) ? " <small>不如跳過</small>" : ""}${unsure(c) ? `<span class="sr">，還不能確定</span>` : ""}</button>`;
+  const chip = (c) => `<button class="chip${unsure(c) ? " unsure" : ""}" data-card="${c.id}" aria-expanded="${c.id === S.open}"${c.id === S.open ? ' aria-controls="detail"' : ""}>${esc(c.t)} ${c.old ? "<small>改過</small> " : ""}${c.m ? "<small>多人</small> " : c.s ? "<small>共用</small> " : ""}<b><span class="sr">強度 </span>${neg(c.v, 2)}</b>${worse(c) ? " <small>不如跳過</small>" : ""}${unsure(c) ? `<span class="sr">，還不能確定</span>` : ""}</button>`;
   function place() {   // the opened card sits right under the row of its chip
     const c = document.querySelector(".chips .card"), b = document.querySelector('.chip[aria-expanded="true"]');
     if (!c || !b) return;
@@ -243,7 +244,7 @@ tbody tr[data-row] { cursor: pointer } tbody tr[data-row]:hover { background: va
     const val = (c) => S.key === "r" ? RO.indexOf(c.r) : S.key === "c" ? (c.c === "X" ? 99 : c.c ?? -2) : S.key === "k" ? KIND[c.k] || "" : c[S.key];
     L.sort((a, b) => { const x = val(a), y = val(b); return (typeof x === "string" ? x.localeCompare(y, "zh-Hant") : x - y) * S.dir || b.v - a.v; });
     $("cards").innerHTML = more + `<div class="scroll"><table><thead><tr><th><span>強弱</span></th>${cols.map(([k, l, n, o]) => `<th class="${n ? "n" : ""} ${o || ""}"${S.key === k ? ` aria-sort="${S.dir > 0 ? "ascending" : "descending"}"` : ""}><button data-k="${k}">${l}${S.key === k ? `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 2h10L5 9z"/></svg>` : ""}</button></th>`).join("")}</tr></thead><tbody>`
-      + L.map((c) => `<tr data-row="${c.id}"><td class="k" ${vars(band(c))}><span>${BANDS[band(c)][0]}</span></td><td><button data-card="${c.id}" aria-expanded="${c.id === S.open}">${esc(c.t)}</button>${c.s ? ` <small class="mute">共用</small>` : ""}${worse(c) ? ` <small class="mute">不如跳過</small>` : ""}${unsure(c) ? ` <small class="mute">不確定</small>` : ""}</td><td class="n"><b>${neg(c.v, 2)}</b></td><td class="n">${sg(c.p)}</td><td class="opt">${RAR[c.r] || ""}</td><td class="opt">${KIND[c.k] || ""}</td><td class="n opt">${c.c ?? "–"}</td></tr>${c.id === S.open ? `<tr class="open"><td colspan="7">${detail(c)}</td></tr>` : ""}`).join("") + `</tbody></table></div>`;
+      + L.map((c) => `<tr data-row="${c.id}"><td class="k" ${vars(band(c))}><span>${BANDS[band(c)][0]}</span></td><td><button data-card="${c.id}" aria-expanded="${c.id === S.open}">${esc(c.t)}</button>${c.old ? ` <small class="mute">改過</small>` : ""}${c.s ? ` <small class="mute">共用</small>` : ""}${worse(c) ? ` <small class="mute">不如跳過</small>` : ""}${unsure(c) ? ` <small class="mute">不確定</small>` : ""}</td><td class="n"><b>${neg(c.v, 2)}</b></td><td class="n">${sg(c.p)}</td><td class="opt">${RAR[c.r] || ""}</td><td class="opt">${KIND[c.k] || ""}</td><td class="n opt">${c.c ?? "–"}</td></tr>${c.id === S.open ? `<tr class="open"><td colspan="7">${detail(c)}</td></tr>` : ""}`).join("") + `</tbody></table></div>`;
   }
   function sheet() {
     const c = cur();

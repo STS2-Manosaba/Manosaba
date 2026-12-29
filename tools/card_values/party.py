@@ -23,6 +23,7 @@ ap.add_argument("--mod-bin", default=None, help="folder of another Manosaba.dll"
 ap.add_argument("--no-build", action="store_true")
 ap.add_argument("--mirror", action="store_true", help="also two players with the same character (listed as teammate, not part of the character's average)")
 ap.add_argument("--few", type=int, default=0, help="explore: cards taken fewer times than this in pick_stats_mp.json join the random choices as extra options")
+ap.add_argument("--force", default="", help="explore: these cards are an extra option of every random choice of the --chars (a card that was just changed)")
 ap.add_argument("--write", action="store_true")
 a = ap.parse_args()
 sel = set(names(a.chars))
@@ -52,8 +53,19 @@ def few_cards(limit):
                  and seen.get(f"{ch}|{c['name']}", [0] * 5)[4] < limit] for ch in CH}
 
 
+def allowed(cards):
+    """{character of --chars: the cards of this list it can have}"""
+    data = {(c["pool"], c["name"]) for c in load(STATS.parent / "data.json")["cards"] if c.get("source") == "mod"}
+    src = re.sub(r"//[^\n]*", "", (REPO / "Manosaba" / "Characters" / "Common" / "CommonCardExclusions.cs").read_text(encoding="utf-8-sig"))
+    excl = {m[1]: set(re.findall(r"typeof\((\w+)\)", m[2])) for m in re.finditer(r"(\w+)CardPool\)\]\s*=\s*\[([\s\S]*?)\]", src)}
+    return {ch: [n for n in cards if n not in REALTIME and ((ch, n) in data or ("Common", n) in data and ch != "HoshoMago" and n not in excl.get(ch, ()))] if ch in sel else [] for ch in CH}
+
+
 EXTRA = []
-if a.few and a.mode == "explore":
+if a.force and a.mode == "explore":
+    save(allowed(a.force.split(",")), D / "extra_cards.txt", 1)
+    EXTRA = ["--explore-extra", str(D / "extra_cards.txt")]
+elif a.few and a.mode == "explore":
     if not (D / "extra_cards.txt").exists():
         save(few_cards(a.few), D / "extra_cards.txt", 1)
     EXTRA = ["--explore-extra", str(D / "extra_cards.txt")]
@@ -121,9 +133,22 @@ if a.mode == "win":
         w = sorted(v["with"].items(), key=lambda t: -t[1][0])
         print(f"{c:16s} clear {v['win']:.0%}  act 1 {v['act1']:.0%}  runs {v['n']}  best with {w[0][0]} {w[0][1][0]:.0%}, worst with {w[-1][0]} {w[-1][1][0]:.0%}")
     if a.write:
-        if len(P["chars"]) < len(CH) or bad:
-            sys.exit("not written: not every pair has been played")
         name = "party.json" if a.size == 2 else f"party{a.size}.json"
+        old = REPO / "tools" / "card_score" / "output" / name
+        if a.chars and a.size == 2 and not bad and old.exists():     # some characters again: the rates of their pairs replace the old ones
+            Q = load(old)
+            for c in sel:
+                for m, v in P["chars"][c]["with"].items():
+                    Q["chars"][c]["with"][m] = Q["chars"][m]["with"][c] = v
+            for c, q in Q["chars"].items():
+                v = [x for m, x in q["with"].items() if m != c]
+                q["n"], q["win"] = sum(n for _, n in v), round(sum(w * n for w, n in v) / sum(n for _, n in v), 4)
+                if c in sel:
+                    q["act1"] = P["chars"][c]["act1"]
+            Q["built"] = P["built"]
+            P = Q
+        elif len(P["chars"]) < len(CH) or bad:
+            sys.exit("not written: not every pair has been played")
         save(P, REPO / "tools" / "card_score" / "output" / name, 1)
         print(f"written: tools/card_score/output/{name}")
 sys.exit(1 if bad else 0)

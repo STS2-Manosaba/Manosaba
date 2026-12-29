@@ -22,6 +22,8 @@ import statistics
 import sys
 from pathlib import Path
 
+from card_sig import sigs
+
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "output"
 HS = HERE.parent / "HeadlessSim" / "output"
@@ -121,7 +123,9 @@ def team(size, rates, values):
     """page of one team size; without a file of card values the page has the clear rates only"""
     if not (OUT / rates).exists():
         return None
-    pt, pm = load(OUT / rates), load(OUT / values)["cards"] if (OUT / values).exists() else {}
+    pt, pf = load(OUT / rates), load(OUT / values) if (OUT / values).exists() else {"cards": {}}
+    pm, was = pf["cards"], pf.get("sig", {})
+    now = sigs(load(OUT / "data.json"), pm)      # a card that is different now: its strength is outdated
     solo = {c["id"]: {r["id"]: r for r in c["cards"]} for c in chars}
     med, dl = {}, []       # as in merge_midscan.py: 1.00 = middle of the cards of the same rarity of this character, 0.4 = one standard deviation
     for ch in CHAR_ZH:
@@ -143,7 +147,7 @@ def team(size, rates, values):
             if not k.startswith(ch + "|") or not c or c.get("rarity") == "Basic" or (ch, name) not in cards and name in excl.get(ch, ()):
                 continue
             rel = lambda x: r3(1 + .4 * (x - med[ch][c["rarity"]]) / sd)
-            rows.append([name, rel(p[0]), rel(p[0] - 1.96 * p[1]), rel(p[0] + 1.96 * p[1]), round(p[0], 1), r3(p[1]), p[4], [round(p[3][a]["d"], 1) if p[3][a]["n"] >= 25 else None for a in ("act1", "act2", "act3")] if any(x["n"] for x in p[3].values()) else None])
+            rows.append([name, rel(p[0]), rel(p[0] - 1.96 * p[1]), rel(p[0] + 1.96 * p[1]), round(p[0], 1), r3(p[1]), p[4], [round(p[3][a]["d"], 1) if p[3][a]["n"] >= 25 else None for a in ("act1", "act2", "act3")] if any(x["n"] for x in p[3].values()) else None, *([1] if k in was and was[k] != now.get(k) else [])])
             if name not in solo[ch]:       # only with teammates: its text is not in the single-player list
                 texts[name] = {"t": c.get("title") or name, "r": c.get("rarity"), "k": c.get("type"), "c": "X" if c.get("x_ec") is not None else c.get("cost"), "d": c.get("desc") or "", "u": c.get("desc_upg") or "",
                                "e": c.get("power_desc") or "", "s": int((ch, name) not in cards), "m": int(c.get("mp") == "MultiplayerOnly"), "x": 0}

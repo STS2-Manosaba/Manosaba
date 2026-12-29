@@ -6,13 +6,15 @@
 #   3) play effects               -> drop stale learned effects of the changed cards, re-learn with --learn-effects runs
 #   4) web scores                 -> refresh that character's 240 runs (act-1 / win rate + snapshots), snapshot gauntlet of its pool,
 #                                    basic-card gauntlet of its starter cards, then merge_dsim + build_report (other characters keep their data)
+#   5) multiplayer             -> two-player strength of the changed cards and clear rates of this character with every teammate (team_update.py),
+#                                    four-player strength derived from it. -PartyRuns 0: skip; the web page then marks the cards as outdated
 # Every overwritten file is backed up under tools/card_balance/runs/<Tag>/backup first.
 # Usage: powershell -File tools/card_balance/apply.ps1 -Tag <check run tag> [-Cards A,B] [-SkipWeb]
 #        powershell -File tools/card_balance/apply.ps1 -Character <Char> [-Values <pick values json>]   (no check run: rebuild web data;
 #        pick values are merged only when -Values is given; play effects are relearned only for -Cards)
 #        -ExploreRuns 0: keep the present table (it was just measured for all characters); default 1800 runs
 # Keep this file ASCII.
-param([string]$Tag = "", [string]$Character = "", [string]$Values = "", [string]$Cards = "", [switch]$SkipWeb, [int]$LearnRuns = 60, [int]$ExploreRuns = 1800, [string]$Bin = "CB")
+param([string]$Tag = "", [string]$Character = "", [string]$Values = "", [string]$Cards = "", [switch]$SkipWeb, [int]$LearnRuns = 60, [int]$ExploreRuns = 1800, [int]$PartyRuns = 100, [string]$Bin = "CB")
 $ErrorActionPreference = "Stop"
 # Python prints Chinese: without this it crashes on a console that is not UTF-8 (Japanese, Korean, ... Windows)
 $env:PYTHONUTF8 = "1"
@@ -104,6 +106,15 @@ print('removed',n,'stale effect entries')" | ForEach-Object { Log $_ }
 # merge output/effects into output/card_effects.json (embedded in the mod; rebuild the mod afterwards)
 Py merge_effects.py
 }
+
+# two players: measured again for the changed cards; four players follow from it. Before the web page is built
+foreach ($f in "pick_stats_mp.json", "pick_stats_4p.json", "party.json") { if (Test-Path "$score\output\$f") { Copy-Item "$score\output\$f" $bak -Force } }
+Copy-Item "$sim\output\pick_run_values_mp.json" $bak -Force -ErrorAction SilentlyContinue
+if ($PartyRuns -gt 0) {
+    Log "multiplayer: $ch with every teammate ($PartyRuns runs a pair for the changed cards, 40 for the clear rates)"
+    python (Join-Path $PSScriptRoot "team_update.py") --chars $ch --cards "$Cards" --tag "apply_$(Split-Path $run -Leaf)" --runs $PartyRuns | Tee-Object -FilePath "$run\team.txt" | Select-String "NEW|too few|written|four players|FAILED|two players" | ForEach-Object { Log $_.Line }
+    if ($LASTEXITCODE -ne 0) { throw "team_update.py failed, see $run\team.txt" }
+} else { Log "multiplayer: skipped (-PartyRuns 0)" }
 
 if ($SkipWeb) { Log "skip web"; exit 0 }
 Log "4/4 web scores for $ch"

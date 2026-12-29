@@ -15,6 +15,7 @@ BIN = SIM / "bin" / "CV" / "net9.0"           # own build of the simulator, so t
 REALTIME = {"WitchIslandExpedition"}          # played by pressing a key in time (CardValues.Realtime): the bot cannot, no value for it
 MIN_TAKEN = 15                                # fewer choices than this in the random-pick runs: not a measurement, scanned mid-run instead
 IDLE = 0x40 if os.name == "nt" else 0         # Idle priority: long runs must not slow the computer down
+sys.path.insert(0, str(REPO / "tools" / "card_score"))      # card_sig.py
 CH = ("HasumiLeia HikamiMeruru HoshoMago JogasakiNoah KurobeNanoka NatsumeAnan NikaidoHiro SaekiMiria SakurabaEma "
       "SawatariCoco ShitoAlisa TachibanaSherry TonoHanna").split()
 
