@@ -2991,6 +2991,16 @@ sealed class Policy
     /// <summary>Expected attack damage per turn from the whole combat deck (min 6).</summary>
     internal static double PerTurnDamage(PlayerCombatState pcs)
     {
+        if (ptdCache == null) return PerTurnDamageNow(pcs);
+        if (!ptdCache.TryGetValue(pcs, out var d)) ptdCache[pcs] = d = PerTurnDamageNow(pcs);
+        return d;
+    }
+
+    /// <summary>Set while one card is chosen: nothing is played meanwhile, so the value of the deck stays the same (a deck of hundreds of copies was read again for every card).</summary>
+    [ThreadStatic] static Dictionary<PlayerCombatState, double>? ptdCache;
+
+    static double PerTurnDamageNow(PlayerCombatState pcs)
+    {
         var all = pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards)
             .Where(k => k.Type is not (CardType.Status or CardType.Curse)).ToList();
         double perTurn = 6;
@@ -4642,6 +4652,14 @@ sealed class Policy
 
     public (CardModel card, Creature? target)? ChooseCard(Player player, ICombatState combat, int turn, ISet<CardModel> tried)
     {
+        if (ptdCache != null) return ChooseCardIn(player, combat, turn, tried);
+        ptdCache = new();
+        try { return ChooseCardIn(player, combat, turn, tried); }
+        finally { ptdCache = null; }
+    }
+
+    (CardModel card, Creature? target)? ChooseCardIn(Player player, ICombatState combat, int turn, ISet<CardModel> tried)
+    {
         if (LoopPick(player, combat, turn, tried) is { } lp) return lp;
         SetMagoFlags(player);
         if (this["mago8_world"] > 0 && VirtualHand == null && IsMago(player) && WorldNow(player, tried) is { } wn) return wn;
@@ -4812,9 +4830,17 @@ sealed class Policy
             || chName == "JogasakiNoah" && this["noah_wlm"] > 0;
         bool setBuff = this["common_setbuff"] > 0 && !(coco && this["coco_seq"] > 0) && !(hiro && this["hiro_seq"] > 0) && !(isMago && this["mago_setbuff"] > 0)
             && !(anan && this["anan_setbuff"] > 0) && !(sherry && this["sherry_seq"] > 0) && !(chName == "JogasakiNoah" && this["noah_seq"] > 0);
+        // A set has at most 12 cards: of plain copies of one card (EgoSearch in an unlimited hand) more than 12 change nothing.
+        var copies = pcs.Hand.Cards.Count > 12 ? new Dictionary<(Type, int, int), int>() : null;
         foreach (var c in VirtualHand == null ? pcs.Hand.Cards : pcs.Hand.Cards.Append(VirtualHand))
         {
             if (tried.Contains(c)) continue;
+            if (copies != null && c.Enchantment == null && c.Affliction == null)
+            {
+                var ck = (c.GetType(), c.CurrentUpgradeLevel, c.EnergyCost.GetResolved());
+                copies[ck] = copies.GetValueOrDefault(ck) + 1;
+                if (copies[ck] > 12) continue;
+            }
             string? xf = gP != null ? XcRules.Foreign(c, player) : null;
             bool leiaC = leia || xf == "HasumiLeia", miriaC = miria || xf == "SaekiMiria";
             bool cocoLocked = false;
