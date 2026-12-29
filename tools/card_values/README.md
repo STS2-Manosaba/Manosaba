@@ -75,3 +75,13 @@ python tools/card_values/party.py win --tag <另一個名稱> --seed <新種子>
 - 稀有卡在一輪裡常常被選不到 15 次；把前一輪的名稱一起放進 `--tag` 可以補足。
 - 換選牌表之前，一樣要用新種子跑整局比較（`party.py win` 兩個資料夾、同樣的種子，各放一份 `pick_run_values_mp_used.txt`）。只用雙人量到的價值取代單人表，實測每局差 2.7±0.6 分，所以才各取一半。
 - 只對一位角色生效的多人設定寫在 `policy_char.json` 的 `<角色>+mp`。
+
+## 四人
+
+```
+python tools/card_values/party.py win     --tag <名稱> --size 4 --teams 208 --seed <新種子> --write      # 208 支隨機隊伍各 10 局，約 2 小時 → party4.json
+python tools/card_values/party.py explore --tag <名稱> --size 4 --teams 650 --seed <新種子> --few 300    # 約 7 小時
+python tools/card_values/fit.py --tag <名稱> --party --size 4 --write                                    # → pick_stats_4p.json（只給網頁用）
+```
+
+2026-12-29 的結論：四人時一張卡對勝負的影響約為雙人的四分之一。6500 局分成兩半各自計算，相關只有 0.14（雙人 0.74），單獨測量大多是雜訊；但真正的強弱順序和雙人幾乎相同，能力牌稍強。所以 `--size 4` 是用雙人的實測推算，再用四人資料微調。bot 在四人時沿用雙人的選牌表。

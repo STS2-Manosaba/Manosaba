@@ -143,7 +143,7 @@ def team(size, rates, values):
             if not k.startswith(ch + "|") or not c or c.get("rarity") == "Basic" or (ch, name) not in cards and name in excl.get(ch, ()):
                 continue
             rel = lambda x: r3(1 + .4 * (x - med[ch][c["rarity"]]) / sd)
-            rows.append([name, rel(p[0]), rel(p[0] - 1.96 * p[1]), rel(p[0] + 1.96 * p[1]), round(p[0], 1), r3(p[1]), p[4], [round(p[3][a]["d"], 1) if p[3][a]["n"] >= 25 else None for a in ("act1", "act2", "act3")]])
+            rows.append([name, rel(p[0]), rel(p[0] - 1.96 * p[1]), rel(p[0] + 1.96 * p[1]), round(p[0], 1), r3(p[1]), p[4], [round(p[3][a]["d"], 1) if p[3][a]["n"] >= 25 else None for a in ("act1", "act2", "act3")] if any(x["n"] for x in p[3].values()) else None])
             if name not in solo[ch]:       # only with teammates: its text is not in the single-player list
                 texts[name] = {"t": c.get("title") or name, "r": c.get("rarity"), "k": c.get("type"), "c": "X" if c.get("x_ec") is not None else c.get("cost"), "d": c.get("desc") or "", "u": c.get("desc_upg") or "",
                                "e": c.get("power_desc") or "", "s": int((ch, name) not in cards), "m": int(c.get("mp") == "MultiplayerOnly"), "x": 0}

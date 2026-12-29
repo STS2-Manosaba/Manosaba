@@ -47,8 +47,6 @@ if a_.party:   # the single-player table is the starting point
     solo = load(TABLE)
     OLD = solo
     TABLE, STATS = (TABLE_MP, STATS_MP) if a_.size == 2 else (dirs[0] / "table_4p.txt", STATS_4P)
-    if a_.size > 2:
-        OLD = load(TABLE_MP)      # nearer to a team of four than the single-player values
 else:
     OLD = load(TABLE)
 
@@ -147,6 +145,8 @@ save({c: {k: v for k, v in x.items() if k != "pick_run_values"} for c, x in load
 def xcpick(spec):
     """-> per entry (threshold, {card: value}) or None"""
     out = [None] * len(spec)
+    if a_.size > 2:       # not needed there
+        return out
     for q in range(0, len(spec), 20000):
         f = dirs[0] / "fit_spec.txt"
         save(spec[q:q + 20000], f)
@@ -256,6 +256,51 @@ def values(c, half=None, minn=25):
     y = DY[m] - DY[m].mean()
     b, s = solve(X, y, DS[m], np.arange(len(ks) + 4))
     return {(nm[k // 3], int(k % 3)): (b[i], s[i], int(n[k])) for i, k in enumerate(ks)}, (b[len(ks) + 1:], s[len(ks) + 1:])
+
+
+if a_.party and a_.size > 2:
+    # One card moves the result of a team of four about a quarter as much as that of a pair: measured alone the strengths are mostly noise (12/29: two
+    # halves of 6500 runs correlate 0.14; two players 0.74), but the order is nearly the one of two players, which predicts them as well as any
+    # measurement could. So: strength = slope x points with two players + a bonus for power cards (long fights), moved a little by the runs of four.
+    two = load(STATS_MP)["cards"]
+    kind = {(c["pool"], c["name"]): c.get("type") for c in load(STATS.parent / "data.json")["cards"]}
+    mean = lambda v, k: ((v[k, 0][0] + v[k, 1][0]) / 2, (v[k, 0][1] ** 2 + v[k, 1][1] ** 2) ** .5 / 2)
+    rows, base = [], {}
+    for c in present:
+        full, h0, h1 = values(c)[0], values(c, 0)[0], values(c, 1)[0]
+        ks = [k for k in {k for k, _ in full} if k not in REALTIME and f"{CH[c]}|{k}" in two and all((k, x) in full for x in (0, 1))]
+        x = np.array([[two[f"{CH[c]}|{k}"][0], float((kind.get((CH[c], k)) or kind.get(("Common", k))) == "Power")] for k in ks])
+        y = np.array([mean(full, k) for k in ks])
+        base[c] = float(np.average(y[:, 0], weights=1 / (y[:, 1] ** 2 + .5)))      # the average card against skipping
+        for i, k in enumerate(ks):
+            halves = [mean(h, k)[0] if all((k, z) in h for z in (0, 1)) else np.nan for h in (h0, h1)]
+            rows.append((c, k, *(x[i] - x.mean(0)), y[i, 0] - y[:, 0].mean(), y[i, 1], *halves))
+    A = np.array([r_[2:] for r_ in rows], float)
+    cs = np.array([r_[0] for r_ in rows])
+    w = 1 / (A[:, 3] ** 2 + .1)
+    b = np.linalg.solve((A[:, :2] * w[:, None]).T @ A[:, :2], (A[:, :2] * w[:, None]).T @ A[:, 2])
+    m = A[:, :2] @ b
+    ok = np.isfinite(A[:, 4:]).all(1)
+    res = [A[ok, 4 + h] - m[ok] for h in (0, 1)]
+    for v in res:
+        for c in present:
+            v[cs[ok] == c] -= v[cs[ok] == c].mean()
+    tau = max(.03, float((res[0] * res[1] * w[ok] ** 2).sum() / (w[ok] ** 2).sum()))      # what is really different with four, free of noise
+    print(f"four players: slope on the two-player points {b[0]:.3f}, power cards {b[1]:+.2f}; own variance {tau:.3f}, explained {m.var():.3f}, noise {np.mean(A[:, 3] ** 2):.2f}")
+    W = {"cards": {}, "base": {CH[c]: {"n": len(stats[CH[c]]), "win": round(float(np.mean([v[1] for v in stats[CH[c]]])), 4)} for c in present}, "from_two": round(float(b[0]), 3)}
+    seen = collections.Counter((int(c), nm[int(k)]) for c, k in zip(DC, D[:, CHO]) if k)
+    level = {c: np.mean([two[f"{CH[c]}|{k}"][0] for q, k, *_ in rows if q == c]) for c in present}
+    est = {(c, k): m[i] + tau / (tau + A[i, 3] ** 2) * (A[i, 2] - m[i]) for i, (c, k, *_) in enumerate(rows)}
+    err = {(c, k): (tau * A[i, 3] ** 2 / (tau + A[i, 3] ** 2)) ** .5 for i, (c, k, *_) in enumerate(rows)}
+    for key, v in two.items():
+        c, k = CH.index(key.split("|")[0]), key.split("|")[1]
+        if c not in present:
+            continue
+        a, e = (est[c, k], err[c, k]) if (c, k) in est else (b[0] * (v[0] - level[c]), tau ** .5)
+        W["cards"][key] = [round(float(a) + base[c], 3), round(float((e ** 2 + (b[0] * v[1]) ** 2) ** .5), 3), 0, {f"act{x}": {"n": 0, "d": 0, "se": 0} for x in (1, 2, 3)}, seen[c, k]]
+    save(W, STATS if a_.write else dirs[0] / "stats_new.txt")
+    print(f"{len(W['cards'])} cards ->", STATS if a_.write else dirs[0] / "stats_new.txt")
+    sys.exit()
 
 
 # ───────────── 4 shrinkage ─────────────

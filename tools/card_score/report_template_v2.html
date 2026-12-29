@@ -66,7 +66,7 @@ header small { margin-left: auto; margin-right: -14px; font-size: 13px; color: #
 #sheet { padding: 20px max(28px, env(safe-area-inset-right)) 48px 28px; min-width: 0 }
 .back { display: none; color: inherit; font-weight: 700; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px }
 .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 22px } .who h2, .who strong { font-size: 28px; font-weight: 900 } .who strong { margin-right: 4px }
-#mates { max-width: none; display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 8px; font-size: 14.5px; color: var(--mute) } #mates b { color: var(--ink) }
+#mates { max-width: none; display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 8px; font-size: 14.5px; color: var(--mute) } #mates b { color: var(--ink) } #mates .about { flex-basis: 100% }
 #sheet.rates :is(.tools, #key, #cards) { display: none }
 .tools { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 12px 0 14px }
 .tools input[type="search"], .tools select { border: 2px solid var(--line); background: var(--sheet); padding: 6px 10px; border-radius: 0; min-height: 40px } .tools input[type="search"] { width: 230px } .tools ::placeholder { color: var(--mute); opacity: 1 }
@@ -148,7 +148,7 @@ tbody tr[data-row] { cursor: pointer } tbody tr[data-row]:hover { background: va
   <section><h2>比跳過多幾分</h2><p>bot 在三成的卡牌獎勵隨機選牌，再比較「拿這張卡」和「跳過」之後的整局分數。整局分數是到達的層數，加上每打倒一隻頭目 10 分、通關 30 分。0 分代表拿不拿都一樣，負分代表拿了反而比較差。</p></section>
   <section><h2>強度</h2><p>把第一、二幕「比跳過多幾分」的平均，和同一位角色、同稀有度的卡相比：正好在中間是 1.00，多得越多數字越大。比中間差很多時會低於 0，不是錯誤。第三幕只列出來參考，不算進強度。這是強弱，不是官方的禁止或限制。</p><ol id="scale"></ol></section>
   <section data-team="2" hidden><h2>雙人</h2><p>兩位角色由 bot 一起打，每種組合各跑幾十局；角色的通關率是和其他 12 位隊友的平均。bot 會互相配合，例如替隊友擋傷害、把能量給需要的人、避免魔女化滿 100 後誤傷隊友，但不如真人溝通得好，所以雙人的通關率可能比實際低。希羅差最多：她靠拖回合等死亡回溯復活補血，雙人時隊友也會挨打，比較難這樣做。「和誰搭」的每個數字只有 40 局，誤差約 ±15%，看大概就好。卡牌強度是和這位角色的其他卡相比，不能拿單人的強度直接比。</p></section>
-  <section data-team="4" hidden><h2>四人</h2><p>四位不同的角色由 bot 一起打，隊伍隨機組成，每位角色出場次數相同。角色的通關率是「有這位角色的隊伍」的平均，所以差距比單人、雙人小。「隊伍裡有誰時」是再加上那位隊友的平均，每個數字約 160 局，誤差約 ±5%。敵人的血量會照遊戲規則放大。</p></section>
+  <section data-team="4" hidden><h2>四人</h2><p>四位不同的角色由 bot 一起打，隊伍隨機組成，每位角色出場次數相同。角色的通關率是「有這位角色的隊伍」的平均，所以差距比單人、雙人小。「隊伍裡有誰時」是再加上那位隊友的平均，每個數字約 160 局，誤差約 ±5%。敵人的血量會照遊戲規則放大。</p><p>四人時，一張卡對勝負的影響大約只有雙人的四分之一，單獨測量誤差太大。實測也顯示強弱順序和雙人幾乎相同，只有能力牌因為戰鬥較久而稍強。所以四人的卡牌強度是由雙人的實測推算，再用 6500 局四人對局微調。</p></section>
   <section><h2>看的時候要注意</h2><ul>
     <li>強度只能在同一位角色裡比，不能拿不同角色的卡互相比。</li>
     <li>中間值的卡也可能不如跳過。</li>
@@ -252,7 +252,7 @@ tbody tr[data-row] { cursor: pointer } tbody tr[data-row]:hover { background: va
     if ($("who").dataset.ch !== key) $("who").innerHTML = `<h2 tabindex="-1">${esc(c.zh)}</h2><span><strong>${pct(c.win)}</strong>通關</span><span class="mute">${pct(c.act1)} 過第一幕，共 ${c.n} 局${S.n === 2 ? "（12 位隊友平均）" : ""}，誤差 ±${Math.round(100 * c.err)}%</span>`;
     $("who").dataset.ch = key;
     $("mates").hidden = S.n === 1; $("sheet").classList.toggle("rates", !c.cards.length);
-    if (S.n > 1) $("mates").innerHTML = `<b>${S.n === 2 ? "和誰搭" : "隊伍裡有誰時"}</b> ${c.with.map(([z, w]) => `<span>${esc(z)} <b>${pct(w)}</b></span>`).join("")}${D.note ? `<span>${esc(D.note)}</span>` : ""}`;
+    if (S.n > 1) $("mates").innerHTML = `<b>${S.n === 2 ? "和誰搭" : "隊伍裡有誰時"}</b> ${c.with.map(([z, w]) => `<span>${esc(z)} <b>${pct(w)}</b></span>`).join("")}${D.note || S.n === 4 && c.cards.length ? `<span class="about">${esc(D.note || "四人的卡牌強度主要由雙人推算，一張卡的影響約為雙人的四分之一。")}</span>` : ""}`;
     const by = {};
     for (const x of c.unscored) if (!x.s) (by[x.why] ??= []).push(esc(x.t));
     if (!c.cards.length) $("note").textContent = `${SIZE[S.n]}的卡牌強度還在測量，目前只有通關率。單人與雙人的卡牌強度可以先參考。`;
