@@ -48,6 +48,9 @@ sealed class RunResult
     public List<string> ErrorMessages = new();
     /// <summary>Engine errors that did not reach the simulator: Log.Error lines, exceptions swallowed by fire-and-forget tasks (SimFix.Note).</summary>
     public List<string> Silent = new();
+    /// <summary>--card-use: card class -> [playable turns, turns played, plays, plays without a visible effect] (CardUse).</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Dictionary<string, int[]>? CardUse;
     /// <summary>適合排序／調參的單一分數：每推進一層 +1，每幕 Boss +10，勝利 +30，加上剩餘 HP 比例。</summary>
     public double Score => Floor + BossesKilled * 10 + (Won ? 30 : 0) + (double)Hp / Math.Max(1, MaxHp);
 }
@@ -1064,6 +1067,7 @@ static partial class RunSim
             var tried = triedIn ?? new HashSet<CardModel>();
             int genTries = 0;
             var loop = new LoopGuard(policy, player, combat, tried);
+            var useStart = CardUse.On && player.PlayerCombatState != null ? CardUse.TurnStart(res, player) : null;
             for (int guard = 0; (maxCards < 40 ? guard < maxCards : loop.Next()) && CombatManager.Instance.IsInProgress && !player.Creature.IsDead; guard++)
             {
                 if (player.PlayerCombatState?.Phase != PlayerTurnPhase.Play) break;
@@ -1124,6 +1128,8 @@ static partial class RunSim
                     }
                 }
                 var fxSnap = CardEffects.Before(player, combat, pick.Value.card);
+                var useSnap = useStart != null ? CardUse.State(player, combat) : null;
+                int useCost = useSnap == null ? 0 : useSnap.Energy - fxSnap.Energy;
                 EnsureCardId(pick.Value.card);
                 if (policy["zuma_gap"] > 0) NoahRules.BeforePlay(pick.Value.card, player);
                 var ffHp = FfLog && Party != null ? party.Where(q => q != player && !q.Creature.IsDead).Select(q => (q, hp: q.Creature.CurrentHp, blk: q.Creature.Block)).ToList() : null;
@@ -1137,6 +1143,7 @@ static partial class RunSim
                         if (q.Creature.CurrentHp < hp || q.Creature.Block < blk) Console.WriteLine($"FF {res.Seed} {room.RoomType} T{turns} {player.Character.GetType().Name} -> {q.Character.GetType().Name} hp {hp - q.Creature.CurrentHp} block {blk - q.Creature.Block} dead {q.Creature.IsDead}");
                 if (Trace) Console.WriteLine($"        -> [{string.Join(", ", combat.Enemies.Where(e => e.IsAlive).Select(e => $"{e.Monster?.GetType().Name} {e.CurrentHp} {string.Join("/", e.Monster!.NextMove.Intents.Select(i => i.GetType().Name.Replace("Intent", "")))}"))}]");
                 try { CardEffects.After(player, combat, pick.Value.card, fxSnap); } catch { }
+                if (useSnap != null && accepted && player.PlayerCombatState != null) CardUse.Played(res, pick.Value.card, useStart, useCost, useSnap, CardUse.State(player, combat));
                 // 出牌後技能才就緒（例如雪莉 打出能力牌後可用「搜查・分析・解明」）：當回合就發動，不等下回合
                 if (policy["use_skills"] > 0 && policy["skill_recheck"] > 0 && CombatManager.Instance.IsInProgress && CharacterSkills.TryUse(player))
                 {

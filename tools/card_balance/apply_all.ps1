@@ -14,7 +14,8 @@ param(
     [string]$Cards = "",
     [string]$Characters = "",
     [switch]$Quick,
-    [switch]$NoApply
+    [switch]$NoApply,
+    [switch]$SkipBotCheck
 )
 $ErrorActionPreference = "Stop"
 # Python prints Chinese: without this it crashes on a console that is not UTF-8 (Japanese, Korean, ... Windows)
@@ -32,7 +33,10 @@ foreach ($ch in $chars) {
     $a = @("-File", "$here\check.ps1", "-Character", $ch, "-Baseline", $Baseline, "-Tag", $tag)
     if ($Cards) { $a += @("-Cards", $Cards) }
     if ($Quick) { $a += "-Quick" }
+    # whether the bot can play the cards is tried with the first character only, and stops everything before the long part
+    if ($SkipBotCheck -or $ch -ne $chars[0]) { $a += "-SkipBotCheck" }
     & powershell @a | Select-Object -Last 1
+    if ($LASTEXITCODE -eq 3) { "STOPPED: the bot may not know how to play these cards, see runs\$tag\bot_check.md (-SkipBotCheck goes on anyway)"; exit 3 }
     $rep = Join-Path $here "runs\$tag\report.md"
     if (Test-Path $rep) {
         "## $ch`n" | Out-File $summary -Append -Encoding utf8

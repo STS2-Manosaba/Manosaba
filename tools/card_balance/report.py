@@ -224,5 +224,21 @@ if (fit or mc) and os.path.exists(MS):
     L[L.index('@@RUN@@'):L.index('@@RUN@@') + 1] = run_part[1:]
     json.dump(res, open(os.path.join(RUN, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
 L = [x for x in L if x != '@@RUN@@']
+# check.ps1 -Apply：沒有需要開發者決定的事才自動接著同步
+why = [f'{c}：{e["verdict"]}' for c, e in res.get('run', {}).items() if '不能確定' not in e['verdict'] and (e['verdict'][0] in '強弱' or '不如跳過' in e['verdict'])]
+if dscore[0] < -2 * dscore[1]:
+    why.append(f'角色整體變差：平均分 {dscore[0]:+.2f} ± {dscore[1]:.2f}')
+BC = os.path.join(RUN, 'bot_check.json')
+bot = json.load(open(BC, encoding='utf-8')) if os.path.exists(BC) else {'bad': [], 'cards': {}}
+for c in cards:
+    b = bot['cards'].get(c, {})
+    why += [f'{c}：{p}' for p in b.get('problems', [])]
+    if c not in res.get('run', {}) and not b.get('mp_only') and not any(r['card'] == c and r['kind'] == 'basic' for r in card_rows):
+        why.append(f'{c}：沒有量到整局強度')
+res['auto'] = {'ok': not why, 'why': why}
+json.dump(res, open(os.path.join(RUN, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
+if bot['bad']:
+    L += ['', '## bot 會不會打這張卡', ''] + [f'- **{c}**：{p}' for c in bot['bad'] for p in bot['cards'][c]['problems']] + ['', '上面的卡測出的強度可能偏低，不要直接當成卡弱。']
+L += ['', '這份報告不會更新網頁。同步（apply）只更新這台電腦上的 HTML；線上網頁由另外的專案發布，不在這個 repo 進行。']
 open(os.path.join(RUN, 'report.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print('\n'.join(L))

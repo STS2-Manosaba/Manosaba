@@ -100,6 +100,7 @@ CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality
         RunSim.RestoreRelicState = !args.Contains("--no-relic-state");
         RunSim.BossTrace = args.Contains("--boss-trace");
         RunSim.BlockAudit = args.Contains("--block-audit");
+        CardUse.On = args.Contains("--card-use");   // how each card is used, into the --json results (card_balance/bot_check.py)
         RunSim.CfxTurns = int.Parse(Opt("--cfx") ?? "0");
         RunSim.CfxAlts = int.Parse(Opt("--cfx-alts") ?? "3");
         RunSim.CfxAct = int.Parse(Opt("--cfx-act") ?? "1");
@@ -174,6 +175,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
         if (!args.Contains("--no-event-values") && File.Exists(evPath)) RunSim.EventValues = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(File.ReadAllText(evPath));
         CharacterRules.Enabled = args.Contains("--rules");
         CardEffects.Learning = args.Contains("--learn-effects");
+        if (Opt("--learn-only") is { } lo) CardEffects.LearnOnly = lo.Split(',').ToHashSet();
         if (CardEffects.Learning) AppDomain.CurrentDomain.ProcessExit += (_, _) => CardEffects.Save(fxDir);
 
         var chars = who switch

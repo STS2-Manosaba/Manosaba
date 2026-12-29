@@ -41,7 +41,7 @@ if a.baseline:
     files = git("diff", "--name-only", commit, "--", *dirs).split() + git("ls-files", "--others", "--exclude-standard", "--", *dirs).split()
     for f in sorted({x for x in files if x.endswith(".cs")}):
         p = REPO / f
-        new = classes(p.read_text(encoding="utf-8-sig")) if p.exists() else {}
+        new = classes(p.read_text(encoding="utf-8-sig", errors="replace")) if p.exists() else {}
         old = classes(git("show", f"{commit}:{f}").lstrip("﻿"))
         found |= {k for k, v in new.items() if old.get(k) != v}
 given = {c.strip() for c in a.cards.split(",") if c.strip()}

@@ -69,8 +69,13 @@ static class CardEffects
     }
 
 #if !MANOSABA_MOD   // simulator-only file I/O; kept out of the mod DLL (Workshop rule 5)
+    /// <summary>--learn-only: record these card classes only.</summary>
+    public static HashSet<string>? LearnOnly;
+
     public static void Save(string dir)
     {
+        if (LearnOnly != null)
+            foreach (var k in Session.Keys.Where(k => !LearnOnly.Contains(k.Split('|')[1].TrimEnd('+'))).ToList()) Session.Remove(k);
         if (Session.Count == 0) return;
         Directory.CreateDirectory(dir);
         File.WriteAllText(Path.Combine(dir, $"fx_{Environment.ProcessId}_{Guid.NewGuid():N}.json"), JsonSerializer.Serialize(Session));

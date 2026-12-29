@@ -566,12 +566,33 @@ if a_.json:
 if a_.party:
     W["sig"] = {**W.get("sig", {}), **sigs(load(STATS.parent / "data.json"), [k for k in W["cards"] if k.split("|")[0] in {CH[c] for c in present}])}
 if a_.only_changed:
+    # Few runs know the difference between two cards better than the level of all cards against skipping. So the level comes from the cards that
+    # did not change: new value = regression value - what the regression says too much about them (their old values are well measured).
     T0, W0 = load(TABLE), load(STATS)
+    now = sigs(load(STATS.parent / "data.json"), W["cards"])
     for c in present:
+        fv, old = fitv[c][0], {k.split("|")[1]: v for k, v in W0["cards"].items() if k.startswith(CH[c] + "|") and k.split("|")[1] not in CHANGED}
+        off, conv = {}, {}
+        for x in range(3):
+            q = [(fv[k, x][0] - old[k][3][f"act{x + 1}"]["d"], fv[k, x][1] ** 2 + old[k][3][f"act{x + 1}"]["se"] ** 2 + 1) for k in old if (k, x) in fv and old[k][3][f"act{x + 1}"]["n"] >= 25]
+            off[x] = (sum(d / v for d, v in q) / sum(1 / v for _, v in q), sum(1 / v for _, v in q) ** -.5) if len(q) >= 5 else None
+            z = [(old[k][3][f"act{x + 1}"]["d"], T0[CH[c]][k][x]) for k in old if k in T0[CH[c]]]     # the bot's table has its own scale
+            conv[x] = np.polyfit([u for u, _ in z], [v for _, v in z], 1) if len(z) >= 5 else (1., 0.)
         for k in CHANGED:
             key = f"{CH[c]}|{k}"
-            if key in W["cards"]:
-                T0[CH[c]][k], W0["cards"][key], W0.setdefault("sig", {})[key] = T[CH[c]][k], W["cards"][key], W["sig"][key]
+            acts = {x: (fv[k, x][0] - off[x][0], (max(fv[k, x][1], 20 / fv[k, x][2] ** .5) ** 2 + off[x][1] ** 2) ** .5) for x in range(3) if (k, x) in fv and off[x]}
+            if key in W["cards"] and (0 in acts or 1 in acts):
+                near = lambda x: acts.get(x) or acts.get(1 if x != 1 else 0) or acts[min(acts)]
+                v = W["cards"][key]
+                for x in range(3):
+                    # drawn towards the average card by what cards differ at all (about 3 points): a few runs must not give an extreme value
+                    w = 9 / (9 + near(x)[1] ** 2)
+                    mid = np.mean([o[3][f"act{x + 1}"]["d"] for o in old.values()])
+                    v[3][f"act{x + 1}"].update(d=round(float(mid + w * (near(x)[0] - mid)), 3), se=round(float((9 * near(x)[1] ** 2 / (9 + near(x)[1] ** 2)) ** .5), 3))
+                e = [v[3][f"act{x}"] for x in (1, 2)]
+                v[0], v[1] = round((e[0]["d"] + e[1]["d"]) / 2, 3), round((e[0]["se"] ** 2 + e[1]["se"] ** 2) ** .5 / 2, 3)
+                T0[CH[c]][k] = [round(float(np.polyval(conv[x], v[3][f"act{x + 1}"]["d"])), 2) for x in range(3)] + list(T[CH[c]][k][3:])
+                W0["cards"][key], W0.setdefault("sig", {})[key] = v, now[key]
                 print(f"  NEW {key}: {W['cards'][key][0]:+.1f} points over skipping (error {W['cards'][key][1]:.1f}, taken {W['cards'][key][4]} times)")
             elif key in W0["cards"]:
                 print(f"  {key}: too few choices, the old value stays and is marked as outdated")

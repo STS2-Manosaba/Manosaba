@@ -13,6 +13,10 @@
 # table still holds the value from BEFORE the change, so both sides play with a copy without the changed cards (changed_cards.py finds them
 # from the snapshot's commit, plus -Cards); their re-valued pick value from step 1 counts instead.
 #
+# First of all bot_check.py lets the bot play the cards for a few minutes. Cards that it does not seem to understand stop the script
+# (exit code 3, "STOPPED" in progress.log, reasons in bot_check.md) before the long part; -SkipBotCheck goes on anyway.
+# -Apply: continue with apply.ps1 without asking when the result is inconspicuous (report.json "auto"); only with the developer's consent.
+#
 # Usage examples (from repo root):
 #   powershell -File tools/card_balance/check.ps1 -Character TonoHanna -Cards Suspicion,Thrifty -Baseline before_hanna
 #   powershell -File tools/card_balance/check.ps1 -Character TonoHanna -Cards AngelsDice -Variant angel_energy -Quick
@@ -32,7 +36,9 @@ param(
     [int]$Seed = 15000,
     [string]$GExtra = "",
     [int]$Shards = 0,
-    [string]$CandPolicy = ""
+    [string]$CandPolicy = "",
+    [switch]$SkipBotCheck,
+    [switch]$Apply
 )
 $ErrorActionPreference = "Stop"
 # Python prints Chinese: without this it crashes on a console that is not UTF-8 (Japanese, Korean, ... Windows)
@@ -44,6 +50,7 @@ $sim = Resolve-Path (Join-Path $PSScriptRoot "..\HeadlessSim")
 Set-Location $sim
 if ($Quick) { $Iters = 1; $Runs = 120; $GSeeds = 6 }
 if (-not $Baseline -and -not $Variant -and -not $Override -and -not $CandPolicy) { throw "Need -Baseline (pre-change snapshot) or a sim-only -Variant/-Override to compare." }
+if ($Apply -and ($Variant -or $Override -or $CandPolicy -or -not $Cards)) { throw "-Apply needs -Cards and works only for changes that are in the game code (no -Variant, -Override, -CandPolicy)" }
 if (-not $Tag) { $Tag = "$Character-$(Get-Date -Format MMdd-HHmm)" }
 $run = Join-Path $PSScriptRoot "runs\$Tag"
 New-Item -ItemType Directory -Force $run | Out-Null
@@ -92,6 +99,16 @@ $found = python (Join-Path $PSScriptRoot "changed_cards.py") --character $Charac
 if ($LASTEXITCODE -ne 0) { throw "changed_cards.py failed: $found" }
 $found | ForEach-Object { Log $_ }
 $tab = "--pick-run-values `"$run\table.json`""
+
+if ($Cards -and -not $SkipBotCheck) {
+    Log "does the bot know how to play $Cards ? (about 5 minutes)"
+    $bx = $candArgs.Replace('"', '').Trim()
+    $o = python (Join-Path $PSScriptRoot "bot_check.py") --character $Character --cards "$Cards" --out "$run" --bin "$bin" "--extra=$bx"
+    $rc = $LASTEXITCODE
+    $o | ForEach-Object { Log $_ }
+    if ($rc -eq 3) { Log "STOPPED before the long simulations -> $run\bot_check.md"; exit 3 }
+    if ($rc -ne 0) { throw "bot_check.py failed" }
+}
 
 function Start-Sim($side, $argline, $log) {
     # cmd sets MANOSABA_BIN per process (baseline side only) and redirects output to the log file
@@ -173,4 +190,16 @@ if ($Cards) {
 Log "report"
 python (Join-Path $PSScriptRoot "report.py") $run
 if ($LASTEXITCODE -ne 0) { throw "report.py failed" }
-Log "done -> $run\report.md"
+if (-not $Apply) { Log "done -> $run\report.md" } else {
+    Log "report -> $run\report.md"
+    $auto = (Get-Content "$run\report.json" -Raw -Encoding UTF8 | ConvertFrom-Json).auto
+    if ($auto.ok) {
+        Log "inconspicuous result: continuing with apply.ps1 (progress in apply.log)"
+        powershell -File (Join-Path $PSScriptRoot "apply.ps1") -Tag $Tag
+        if ($LASTEXITCODE -ne 0) { throw "apply.ps1 failed, see $run\apply.log" }
+        Log "done -> applied. Rebuild the mod; the web page was updated on this computer only"
+    } else {
+        Log "done -> NOT applied, the developer has to decide:"
+        $auto.why | ForEach-Object { Log "  $_" }
+    }
+}

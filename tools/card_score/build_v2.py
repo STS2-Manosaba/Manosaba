@@ -184,3 +184,5 @@ if "--site" in sys.argv:   # folder that can be uploaded to a static web host
     (site / "index.html").write_text(html, encoding="utf-8", newline="\n")
     (site / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Cache-Control: public, max-age=0, must-revalidate\n", encoding="utf-8", newline="\n")
 print(f"{out} ({out.stat().st_size / 1024:.0f} KB)：" + "、".join(f"{c['zh']} {c['win']:.0%}（{len(c['cards'])} 張，{c['date']}）" for c in chars))
+if "--site" not in sys.argv:
+    print("以上只更新這台電腦上的 HTML；線上網頁由另外的專案（manosaba-tier）從 GitHub 的 pre 分支發布，不在這個 repo 進行。")
