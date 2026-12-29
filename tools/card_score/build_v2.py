@@ -9,9 +9,11 @@
   output/pick_stats.json   每張卡「拿比跳過多幾分」，分三幕（tools/card_values/fit.py --write）
   output/midscan.json      強度換算（merge_midscan.py）；不會出現在卡牌獎勵的卡的補測
   HeadlessSim/output/upgrade_gaps_detail.json   升級差距
-雙人（有這兩個檔案才會出現切換鈕）：
+多人（有通關率的檔案才會出現那個人數的切換鈕；沒有卡牌分數的檔案時只顯示通關率）：
   output/party.json          每位角色和每位隊友一起的通關率（tools/card_values/party.py win --write）
   output/pick_stats_mp.json  雙人時每張卡「拿比跳過多幾分」（tools/card_values/fit.py --party --write）
+  output/party4.json         四人的通關率（tools/card_values/party.py win --size 4 --write）
+  output/pick_stats_4p.json  四人時每張卡的分數
 """
 import json
 import math
@@ -114,10 +116,12 @@ for r in (r for c in chars for r in c["cards"] + c["starters"] + c["unscored"]):
 for r in (r for c in chars for r in c["cards"] + c["starters"] + c["unscored"]):
     r["y"] = [[m.get("title") or n, re.sub(r" ?（依當下數值） ?", " X ", m.get("desc") or "").strip()] for (p, n), m in cards.items()
               if n in MADE_BY and (r["id"] == MADE_BY[n] or p == "Common" and (m.get("title") or n) in r["d"])]
-# ---- two players ----
-duo = None
-if (OUT / "party.json").exists() and (OUT / "pick_stats_mp.json").exists():
-    pt, pm = load(OUT / "party.json"), load(OUT / "pick_stats_mp.json")["cards"]
+# ---- teams ----
+def team(size, rates, values):
+    """page of one team size; without a file of card values the page has the clear rates only"""
+    if not (OUT / rates).exists():
+        return None
+    pt, pm = load(OUT / rates), load(OUT / values)["cards"] if (OUT / values).exists() else {}
     solo = {c["id"]: {r["id"]: r for r in c["cards"]} for c in chars}
     med, dl = {}, []       # as in merge_midscan.py: 1.00 = middle of the cards of the same rarity of this character, 0.4 = one standard deviation
     for ch in CHAR_ZH:
@@ -129,8 +133,8 @@ if (OUT / "party.json").exists() and (OUT / "pick_stats_mp.json").exists():
         allv = [x for v in by.values() for x in v]
         med[ch] = {r: statistics.median(v) if len(v) >= 5 else statistics.median(allv) for r, v in by.items()}
         dl += [x - med[ch][r] for r, v in by.items() for x in v]
-    sd = statistics.pstdev(dl)
-    duo = {"chars": [], "built": pt["built"], "note": pt.get("note", "")}   # note: shown on every two-player page (party.json)
+    sd = statistics.pstdev(dl) if dl else 1
+    duo = {"chars": [], "built": pt["built"], "note": pt.get("note", "")}   # note: shown on every page of this team size
     for ch, v in pt["chars"].items():
         rows, texts = [], {}
         for k, p in pm.items():
@@ -150,12 +154,16 @@ if (OUT / "party.json").exists() and (OUT / "pick_stats_mp.json").exists():
         half = 1.96 * math.sqrt(max(v["win"] * (1 - v["win"]), .01) / v["n"])
         duo["chars"].append({"id": ch, "zh": CHAR_ZH[ch], "win": v["win"], "err": round(half, 4), "act1": v["act1"], "n": v["n"],
                              "with": sorted((["同角色" if m == ch else CHAR_ZH[m], x[0]] for m, x in v["with"].items()), key=lambda t: -t[1]), "cards": rows, "texts": texts,
-                             "none": [c.get("title") or n for (p, n), c in cards.items() if p == ch and c.get("rarity") != "Basic" and n not in MADE_BY and f"{ch}|{n}" not in pm]})
+                             "none": [c.get("title") or n for (p, n), c in cards.items() if pm and p == ch and c.get("rarity") != "Basic" and n not in MADE_BY and f"{ch}|{n}" not in pm]})
     duo["chars"].sort(key=lambda c: -c["win"])
     duo["avg"] = {"win": sum(c["win"] for c in duo["chars"]) / len(duo["chars"])}
-    if len(duo["chars"]) < len(CHAR_ZH) or any(not c["cards"] for c in duo["chars"]):
-        sys.exit("incomplete two-player data: party.json and pick_stats_mp.json need every character")
-data = {"duo": duo, "chars": chars, "built": sim["meta"].get("built", ""), "avg": {"win": sum(c["win"] for c in chars) / len(chars), "act1": sum(c["act1"] for c in chars) / len(chars)}}
+    if len(duo["chars"]) < len(CHAR_ZH) or pm and any(not c["cards"] for c in duo["chars"]):
+        sys.exit(f"incomplete data for {size} players: {rates} and {values} need every character")
+    return duo
+
+
+teams = {n: t for n, t in ((2, team(2, "party.json", "pick_stats_mp.json")), (4, team(4, "party4.json", "pick_stats_4p.json"))) if t}
+data = {"teams": teams, "chars": chars, "built": sim["meta"].get("built", ""), "avg": {"win": sum(c["win"] for c in chars) / len(chars), "act1": sum(c["act1"] for c in chars) / len(chars)}}
 tpl = (HERE / "report_template_v2.html").read_text(encoding="utf-8")
 html = tpl.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 sys.stdout.reconfigure(encoding="utf-8")

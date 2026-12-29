@@ -28,6 +28,7 @@ ap.add_argument("--sim-values", default="", help="as in explore.py")
 ap.add_argument("--extra", default="", help="as in explore.py")
 ap.add_argument("--log", default="", help="write the report to this file instead of the screen")
 ap.add_argument("--party", action="store_true", help="runs of two characters (explore_party.py); reads and writes the multiplayer table")
+ap.add_argument("--size", type=int, default=2, help="with --party: players in a run. 4 = only the statistics for the web page (pick_stats_4p.json); the bot uses the two-player table")
 ap.add_argument("--json", default="", help="write the statistics of all cards of these characters to this file")
 a_ = ap.parse_args()
 if a_.log:
@@ -45,7 +46,9 @@ NOT_CARDS = {k.split("|")[-1] for f in ("relic_char_values.json", "potion_values
 if a_.party:   # the single-player table is the starting point
     solo = load(TABLE)
     OLD = solo
-    TABLE, STATS = TABLE_MP, STATS_MP
+    TABLE, STATS = (TABLE_MP, STATS_MP) if a_.size == 2 else (dirs[0] / "table_4p.txt", STATS_4P)
+    if a_.size > 2:
+        OLD = load(TABLE_MP)      # nearer to a team of four than the single-player values
 else:
     OLD = load(TABLE)
 
@@ -60,7 +63,7 @@ for di, d in enumerate(dirs):
         files += 1
         rows = load(f)
         for n_, r in enumerate(rows):
-            mate = CH.index(rows[n_ ^ 1]["Character"]) + 1 if a_.party else 0      # two rows a run
+            mate = CH.index(rows[n_ ^ 1]["Character"]) + 1 if a_.party and a_.size == 2 else 0      # two rows a run; in a team of four one teammate says little
             if r["Character"] not in sel:
                 continue
             off = r.get("Offers") or []
@@ -490,7 +493,7 @@ for c in present:
         W["cards"][f"{CH[c]}|{k}"] = [round(dl, 3), round((sd[0] ** 2 + sd[1] ** 2) ** .5 / 2, 3), round(dl * kwin, 4),
                                       {f"act{x + 1}": {"n": n[x], "d": round(p[x], 3), "se": round(sd[x], 3)} for x in range(3)}, sum(n),
                                       round(b0[0] + dl, 2), round(min(1, max(0, b0[1] + dl * kwin)), 4), round(b0[1], 4)]
-if a_.party:
+if a_.party and a_.size == 2:
     # The bot plays with half the single-player value and half the order measured in a party, brought to the level and spread of the single-player
     # table. Tested 12/27 in 3100 runs of pairs: the party values alone -2.7 +- 0.6 points a run against the single-player table (the bot skipped too
     # often), this mixture +2.0 +- 0.6. The statistics for the web page stay the pure party measurement.

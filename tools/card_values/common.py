@@ -9,6 +9,7 @@ OUT = SIM / "output"
 TABLE = OUT / "pick_run_values.json"          # what the bot reads (simulator and game)
 STATS = REPO / "tools" / "card_score" / "output" / "pick_stats.json"   # what the web page reads
 TABLE_MP = OUT / "pick_run_values_mp.json"    # the same for runs with a teammate
+STATS_4P = REPO / "tools" / "card_score" / "output" / "pick_stats_4p.json"
 STATS_MP = REPO / "tools" / "card_score" / "output" / "pick_stats_mp.json"
 BIN = SIM / "bin" / "CV" / "net9.0"           # own build of the simulator, so that other running simulations are not disturbed
 REALTIME = {"WitchIslandExpedition"}          # played by pressing a key in time (CardValues.Realtime): the bot cannot, no value for it

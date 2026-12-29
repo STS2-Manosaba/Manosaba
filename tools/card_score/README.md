@@ -5,6 +5,7 @@
 | `build_v2.py`、`report_template_v2.html` | 新版網頁（單人與雙人）：角色勝率 → 各角色哪些卡強、哪些卡弱 |
 | `output/Manosaba_card_strength_v2.html` | 新版成品，單檔，直接用瀏覽器打開 |
 | `output/party.json`、`output/pick_stats_mp.json` | 雙人的通關率與每張卡的分數，由 `tools/card_values/party.py win --write` 與 `fit.py --party --write` 產生；兩個都在才會出現「單人／雙人」切換鈕 |
+| `output/party4.json`、`output/pick_stats_4p.json` | 四人的通關率與卡牌分數，由 `party.py win --size 4 --write` 與 `fit.py --party --size 4 --write` 產生 |
 | `DESIGN.md`、`PRODUCT.md` | 版面規則、給誰看；改版面前先讀 |
 | `card_score.py` | 卡牌靜態資料（名稱、費用、效果文字）→ `output/data.json` |
 | `output/card_vars.json` | 每張卡在遊戲裡的實際數值，供效果文字代入；由 `HeadlessSim.dll cardvars <輸出檔>` 產生（`apply.ps1` 會自動更新） |
