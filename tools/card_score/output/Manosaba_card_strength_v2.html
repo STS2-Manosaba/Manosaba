@@ -269,7 +269,7 @@ tbody tr[data-row] { cursor: pointer } tbody tr[data-row]:hover { background: va
     if (!how) {
       const n = TEAMS[parts[0]] ? +parts[0] : 1;
       if (n !== S.n) { S.n = n; D = TEAMS[n] || ALL; ranking(); }
-      if (parts[0] === "2") parts.shift();
+      if (TEAMS[parts[0]]) parts.shift();
     }
     document.querySelectorAll("[data-party]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.party === S.n));
     const [h, card] = [parts[0] || "", parts[1]], ch = D.chars.some((c) => c.id === h);
