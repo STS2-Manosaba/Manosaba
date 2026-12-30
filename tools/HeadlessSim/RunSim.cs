@@ -481,6 +481,7 @@ static partial class RunSim
         await RunManager.Instance.SetUpSavedSingleplayer(st, snap);
         var pl = st.Players[0];
         LocalContext.NetId = pl.NetId;
+        SimCompat.ReattachSelector(pl);
         await RunManager.Instance.GenerateMap();
         return (st, pl);
     }

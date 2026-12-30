@@ -12,8 +12,17 @@ static class SimCompat
         .FirstOrDefault(m => m.Name == "UseSelector" && m.GetParameters().Length >= 1);
     static readonly PropertyInfo? StackProperty = typeof(RunManager).GetProperty("CardSelectorStack");
 
+    static readonly AsyncLocal<ICardSelector?> lastSelector = new();
+    /// <summary>beta: the selectors belong to the player objects of the loaded run. After a run was loaded from a save its player has none, and every
+    /// choice (card rewards too) silently picked nothing.</summary>
+    public static void ReattachSelector(Player player)
+    {
+        if (UseSelectorMethod == null && lastSelector.Value is { } s) UseSelector(player, s);
+    }
+
     public static IDisposable UseSelector(IEnumerable<Player> players, ICardSelector selector)
     {
+        lastSelector.Value = selector;
         if (UseSelectorMethod != null)
         {
             var ps = UseSelectorMethod.GetParameters();

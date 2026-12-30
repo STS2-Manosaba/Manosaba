@@ -121,6 +121,7 @@ CardValues.LoadMpSim(Opt("--mp-values") ?? Path.Combine(OutDir, "mp_card_quality
         Pimc.N2 = int.Parse(Opt("--pimc-n2") ?? "8");
         Pimc.Se = double.Parse(Opt("--pimc-se") ?? "2", System.Globalization.CultureInfo.InvariantCulture);
         Pimc.LogPath = Opt("--pimc-log");
+        Pimc.Cap = int.Parse(Opt("--pimc-cap") ?? "0");
         if (Pimc.Enabled) AppDomain.CurrentDomain.ProcessExit += (_, _) =>
         {
             Console.WriteLine($"PIMC fights {Pimc.Fights} searched {Pimc.Searched} switched {Pimc.Switched} fallbacks {Pimc.Fallbacks} rollouts {Pimc.Rollouts} invalid {Pimc.InvalidRollouts}");

@@ -27,6 +27,10 @@ static class Pimc
     public static int K = 4, N1 = 4, N2 = 8;
     public static double Se = 2.0, MinGain = 0.5;
     public static string? LogPath;
+    /// <summary>--pimc-cap N: search only where a card takes part that was compared fewer than N times in this process (starter cards never count);
+    /// for judging the play of every single card instead of winning fights.</summary>
+    public static int Cap;
+    static readonly Dictionary<string, int> Seen = new();
     public static readonly List<string> LogRows = new();
 
     // ---- per-replay state ----
@@ -73,6 +77,15 @@ static class Pimc
             PauseRanks.Clear(); PauseNames.Clear();
             var dc = policy.DistillCandidates(player, combat, turn, tried, K);
             if (dc.Count == 0 || !ReferenceEquals(dc[0].Pick.card, pick.card)) { Invalid = true; throw new PimcPause(); }   // ChooseCard must be repeatable
+            if (Cap > 0)
+            {
+                bool Fresh(CardModel c) => c.Rarity is not (CardRarity.Basic or CardRarity.Status or CardRarity.Curse) && Seen.GetValueOrDefault(c.GetType().Name) < Cap;
+                bool first = Fresh(dc[0].Pick.card);
+                var keep = dc.Where((x, i) => i == 0 || Fresh(x.Pick.card) || first && i <= 2).Take(4).ToList();
+                if (!keep.Any(x => Fresh(x.Pick.card)) || keep.Count < 2) { PauseRanks.Clear(); Script.Add(0); return pick; }
+                foreach (var n in keep.Select(x => x.Pick.card.GetType().Name).Distinct()) Seen[n] = Seen.GetValueOrDefault(n) + 1;
+                dc = keep;
+            }
             var cand = new List<string>();
             foreach (var x in dc) { PauseRanks.Add(x.Rank); PauseNames.Add(x.Key); cand.Add($"{x.Pick.card.Type}:{x.Cost}"); }
             // distillation features of each candidate vs the bot's first choice (same function the in-game re-ranker uses)
