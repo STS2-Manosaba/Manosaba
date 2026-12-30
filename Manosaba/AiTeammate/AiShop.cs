@@ -28,6 +28,7 @@ internal static class AiShop
     internal static MegaCrit.Sts2.Core.Runs.RunLocation Location => Buffer(RunManager.Instance.RewardSynchronizer).CurrentLocation;
 
     private static MerchantRoom? _shopped;
+    private static Task _visit = Task.CompletedTask;
 
     // ── version adapters ──
     // main: MerchantRoom.Inventories + MerchantEntry.OnTryPurchaseWrapper (synchronized).
@@ -63,10 +64,30 @@ internal static class AiShop
         return await (Task<bool>)tryBuy.Invoke(inv, [id])!;
     }
 
-    internal static async Task Visit(RunState run, MerchantRoom room)
+    internal static Task Visit(RunState run, MerchantRoom room)
     {
-        if (ReferenceEquals(_shopped, room)) return;
+        if (ReferenceEquals(_shopped, room)) return Task.CompletedTask;
         _shopped = room;
+        return _visit = Shop(run, room);
+    }
+
+    /// <summary>beta: nobody leaves the shop before every machine has said that its player is leaving; the host says it for the AI, after its purchases.</summary>
+    internal static async Task Leave()
+    {
+        try { await _visit; }
+        catch (Exception e) { Log.Error($"[Manosaba AI] shop failed: {e}"); }
+        var type = AccessTools.TypeByName("MegaCrit.Sts2.Core.Multiplayer.Messages.Game.Sync.ExitingMerchantRoomMessage");
+        if (type == null) return;
+        foreach (ulong id in AiPeer.Ids.ToList())
+        {
+            object msg = Activator.CreateInstance(type)!;
+            AccessTools.Property(type, "Location")!.SetValue(msg, RunManager.Instance.RunLocationTargetedBuffer.CurrentLocation);
+            AccessTools.Method(typeof(AiPeer), nameof(AiPeer.Send))!.MakeGenericMethod(type).Invoke(null, [msg, id]);
+        }
+    }
+
+    private static async Task Shop(RunState run, MerchantRoom room)
+    {
         await Task.Delay(1000);
         if (AutopilotBrain.BasePolicy is not { } basePolicy) return;
         foreach (var ai in run.Players.Where(p => AiPeer.IsAi(p.NetId) && !p.Creature.IsDead).ToList())
@@ -99,6 +120,22 @@ internal static class AiShop
         if (Acting is not { } ai) return true;
         AiPeer.SendToClients(m, ai.NetId);
         return false;
+    }
+}
+
+[HarmonyPatch]
+internal static class Patch_AiLeavesShop
+{
+    private static System.Reflection.MethodBase? Target() =>
+        AccessTools.TypeByName("MegaCrit.Sts2.Core.Multiplayer.Game.MerchantSynchronizer") is { } t ? AccessTools.Method(t, "BeforeLocalMerchantExited") : null;
+
+    private static bool Prepare() => Target() != null;   // main has no such step
+
+    private static System.Reflection.MethodBase TargetMethod() => Target()!;
+
+    private static void Postfix()
+    {
+        if (AiEvents.Active) MegaCrit.Sts2.Core.Helpers.TaskHelper.RunSafely(AiShop.Leave());
     }
 }
 

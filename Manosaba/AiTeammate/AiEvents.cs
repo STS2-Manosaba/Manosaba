@@ -89,9 +89,10 @@ internal static class AiEvents
             string? prev = CardValues.Character;
             try
             {
-                for (int step = 0; step < 20; step++)
+                EventModel ev = sync.GetEventForPlayer(ai);
+                bool Here() => RunManager.Instance.IsInProgress && !sync.IsShared && ReferenceEquals(sync.GetEventForPlayer(ai), ev);
+                for (int step = 0; step < 20 && Here(); step++)
                 {
-                    EventModel ev = sync.GetEventForPlayer(ai);
                     if (ev.IsFinished) break;
                     var opts = ev.CurrentOptions.Where(o => !o.IsLocked).ToList();
                     if (opts.Count == 0) break;
@@ -100,7 +101,8 @@ internal static class AiEvents
                     int idx = ev.CurrentOptions.ToList().IndexOf(opt);
                     Log.Info($"[Manosaba AI] {ai.NetId} event {ev.Id.Entry}: {opt.TextKey}");
                     AiPeer.Send(new OptionIndexChosenMessage { type = OptionIndexType.Event, optionIndex = (uint)idx, location = EventBuffer(sync).CurrentLocation }, ai.NetId);
-                    await sync.AwaitPendingOptionTasks();
+                    // an option can take a while (rewards first): choose again only when the event shows its next page
+                    for (int w = 0; w < 100 && Here() && !ev.IsFinished && ev.CurrentOptions.Contains(opt); w++) await Task.Delay(100);
                     await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
                     await Task.Delay(300);
                 }
@@ -117,6 +119,18 @@ internal static class Patch_AiTreasure
     private static void Postfix(TreasureRoomRelicSynchronizer __instance)
     {
         if (AiEvents.Active) AiEvents.AfterTreasurePick(__instance);
+    }
+}
+
+/// <summary>The gold of a treasure chest: every machine opens the chest for its own player, the host also for the AI.</summary>
+[HarmonyPatch(typeof(OneOffSynchronizer), nameof(OneOffSynchronizer.DoLocalTreasureRoomRewards))]
+internal static class Patch_AiTreasureGold
+{
+    private static void Postfix()
+    {
+        if (!AiEvents.Active) return;
+        foreach (ulong id in AiPeer.Ids.ToList())
+            AiPeer.Send(new MegaCrit.Sts2.Core.Multiplayer.Messages.Game.TreasureChestOpenedMessage { Location = RunManager.Instance.RunLocationTargetedBuffer.CurrentLocation }, id);
     }
 }
 

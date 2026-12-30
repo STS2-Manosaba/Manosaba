@@ -89,6 +89,7 @@ static class AiHostProbe
             var enc = ModelDb.AllEncounters.First(e => e.Id.Entry == encId).ToMutable();
             var room = new CombatRoom(enc, run);
             run.PushRoom(room);
+            run.AppendToMapPointHistory(MegaCrit.Sts2.Core.Map.MapPointType.Monster, RoomType.Monster, null);
             var combat = room.CombatState;
             foreach (var p in run.Players) if (!combat.Players.Contains(p)) combat.AddPlayer(p);
             if (!enc.HaveMonstersBeenGenerated) enc.GenerateMonstersWithSlots(run);
@@ -129,6 +130,67 @@ static class AiHostProbe
             }
             Console.WriteLine($"OK {string.Join("+", characters)} {encId}: {turns} turns, AI played {aiPlays} cards, {together} turns together with the human, "
                 + $"HP {human.Creature.CurrentHp}/{ai.Creature.CurrentHp}, enemies left {combat.Enemies.Count(e => e.IsAlive)}, over {Over()}");
+            if (human.Creature.IsDead || ai.Creature.IsDead) return aiPlays > 0 && Over();
+            // the chest: the AI gets its gold too
+            int gold = ai.Gold;
+            await RunManager.Instance.OneOffSynchronizer.DoLocalTreasureRoomRewards();
+            await Until(() => ai.Gold > gold, "no chest gold for the AI", 5000);
+            // the shop: the AI buys, and the party can leave
+            await MegaCrit.Sts2.Core.Commands.PlayerCmd.GainGold(400, ai);
+            int cards = ai.Deck.Cards.Count, relics = ai.Relics.Count, potions = ai.Potions.Count(), rich = ai.Gold;
+            var shops = RunManager.Instance.MerchantSynchronizer;
+            shops.OnMerchantEntered();
+            _ = (Task)AccessTools.Method(AccessTools.TypeByName("Manosaba.AiTeammate.AiShop"), "Visit").Invoke(null, [run, new MerchantRoom()])!;
+            shops.BeforeLocalMerchantExited();
+            var left = shops.WaitForAllPlayersLeaving();
+            await Until(() => left.IsCompleted, "the party cannot leave the shop");
+            Console.WriteLine($"   chest gold {rich - 400 - gold}; shop: spent {rich - ai.Gold}, cards +{ai.Deck.Cards.Count - cards}, relics +{ai.Relics.Count - relics}, potions {ai.Potions.Count() - potions:+0;-0;0}; left the shop");
+            // rewards of a fight
+            cards = ai.Deck.Cards.Count; rich = ai.Gold;
+            var offered = MegaCrit.Sts2.Core.Commands.RewardsCmd.OfferForRoomEnd(ai, room);
+            await Until(() => offered.IsCompleted, "the AI does not finish its rewards");
+            Console.WriteLine($"   rewards: gold +{ai.Gold - rich}, cards +{ai.Deck.Cards.Count - cards}");
+            // rest site: everybody rests, then the party goes on
+            int hp = ai.Creature.CurrentHp, up = ai.Deck.Cards.Count(c => c.IsUpgraded);
+            var rest = RunManager.Instance.RestSiteSynchronizer;
+            rest.BeginRestSite();
+            var chosen = rest.ChooseLocalOption(0);
+            await Until(() => chosen.IsCompleted, "the human cannot rest");
+            rest.BeforeLocalRestSiteExited();
+            var rested = rest.AfterAllRestSitesCompleted();
+            await Until(() => rested.IsCompleted, "the party cannot leave the rest site");
+            Console.WriteLine($"   rest site: HP {hp} -> {ai.Creature.CurrentHp}, upgraded cards +{ai.Deck.Cards.Count(c => c.IsUpgraded) - up}");
+            // relics of a treasure room
+            relics = ai.Relics.Count;
+            var chest = RunManager.Instance.TreasureRoomRelicSynchronizer;
+            chest.BeginRelicPicking();
+            chest.PickRelicLocally(0);
+            await Until(() => chest.CurrentRelics == null, "the relics are not handed out");
+            Console.WriteLine("   treasure: every vote received");   // the relics themselves are handed out by the screen (RelicsAwarded)
+            // events: its own copy, and one in which the party votes
+            var events = RunManager.Instance.EventSynchronizer;
+            foreach (bool shared in new[] { false, true })
+                foreach (var ev in ModelDb.AllEvents.Where(e => e.IsShared == shared && e.LayoutType == MegaCrit.Sts2.Core.Events.EventLayoutType.Default && e.IsAllowed(run)).OrderBy(e => e.Id.Entry).Take(200))
+                {
+                    try
+                    {
+                        events.BeginEvent(ev);
+                        if (shared)
+                            for (int step = 0; step < 6 && !events.GetEventForPlayer(ai).IsFinished; step++)
+                            {
+                                var opts = events.GetLocalEvent().CurrentOptions.ToList();
+                                int o = opts.FindLastIndex(x => !x.IsLocked);
+                                if (o < 0) break;
+                                events.ChooseLocalOption(o);
+                                await Until(() => run.Players.All(p => !events.GetPlayerVote(p).HasValue), "shared event waits for votes", 5000);
+                                await events.AwaitPendingOptionTasks();
+                            }
+                        else await Until(() => events.GetEventForPlayer(ai).IsFinished, "the AI does not finish its event", 12000);
+                        Console.WriteLine($"   event {ev.Id.Entry} (shared {shared}): AI finished {events.GetEventForPlayer(ai).IsFinished}");
+                    }
+                    catch (Exception e) { while (e is TargetInvocationException { InnerException: { } i }) e = i; Console.WriteLine($"   event {ev.Id.Entry} (shared {shared}) FAILED: {e.GetType().Name} {e.Message.Split(';')[0]}"); }
+                    if (!CombatManager.Instance.IsInProgress) try { events.BeforeExitingRoom(); } catch { }
+                }
             return aiPlays > 0 && Over();
         }
         catch (Exception e)
