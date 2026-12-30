@@ -348,6 +348,9 @@ static class PartyRules
                 t = Best(p => Blk(p, B(p)) + Blk(me, B(p))); target = t.Creature; add = Blk(t, B(t)) + Blk(me, B(t)) - Blk(me, V("Block")); break;
             }
             case "InformationSharing": t = Best(p => Blk(p, V("Block")) + Later(p, 1, 0)); target = t.Creature; add = Blk(t, V("Block")) + Later(t, Ready(c) ? 2 : 1, 0); break;
+            // two cards that turn into Guilt, which only strengthens Trial attacks: they belong to Ema
+            case "GuiltQuestion" when policy["mp_self_target"] > 0 && Name(me) != "SakurabaEma" && mates.FirstOrDefault(p => Is(p, "SakurabaEma")) is { } ema:
+                target = ema.Creature; add = Card; break;
             case "FaceInCourt": t = Best(p => Later(p, 1, 0)); target = t.Creature; add = Later(t, 1.5, 0); break;
             case "SuspiciousIWasntInvited":
             {

@@ -188,6 +188,7 @@ sealed class Policy
         ["enchant_keep"] = (0, 0, 1),           // removal / hand-over order counts the enchantment (RelicRules.EnchantWorth)
         ["enchant_play"] = (0, 0, 1),           // turn plan counts Replay, draw, energy, Block, Weak and HP loss of the enchantment
         ["enchant_fit"] = (1.0, 0, 1),          // enchant target chosen by enchantment type (SelectIntent.EnchantFit)
+        ["mp_self_target"] = (1, 0, 1),         // party: a card for "a player" (GuiltQuestion, QuickHeal, Instigate, ...) names its owner; the game refuses it without a target (alone it picks the owner by itself)
         ["mp_ema_kill"] = (0, 0, 1),            // party (PartyRules.cs): Ema acts last and the others leave her the kills she can make this turn (her relic counts them)
         ["mp_ema_margin"] = (1.15, 0.8, 2),     //   ...her damage must beat the enemy's HP by this factor
         ["mp_team"] = (0, 0, 2),                // party (PartyRules.TeamValue): what a card does for the teammates counts, the right one is chosen, harmful gifts are held back; who gives energy, cards or Strength acts first. Weight
@@ -4258,8 +4259,8 @@ sealed class Policy
     /// <summary>Card play entry point: ChooseCard, then (distill on) the re-ranker may swap to one of the next distinct choices.</summary>
     public (CardModel card, Creature? target)? ChoosePlay(Player player, ICombatState combat, int turn, ISet<CardModel> tried)
     {
-        if (this["loop_engine"] > 0 && LoopEngine.First(this, player, combat, turn, tried) is { } eng) return eng;
-        if (this["loop_pilot"] > 0 && LoopPilot.Pick(this, player, combat, turn, tried) is { } loopPick) return loopPick;
+        if (this["loop_engine"] > 0 && LoopEngine.First(this, player, combat, turn, tried) is { } eng) return OnSelf(eng, player, combat);
+        if (this["loop_pilot"] > 0 && LoopPilot.Pick(this, player, combat, turn, tried) is { } loopPick) return OnSelf(loopPick, player, combat);
         if (this["distill"] <= 0 || DistillW == null) return ChooseCard(player, combat, turn, tried);
         var cs = DistillCandidates(player, combat, turn, tried, (int)this["distill_k"]);
         if (cs.Count == 0) return null;
@@ -4654,11 +4655,14 @@ sealed class Policy
 
     public (CardModel card, Creature? target)? ChooseCard(Player player, ICombatState combat, int turn, ISet<CardModel> tried)
     {
-        if (ptdCache != null) return ChooseCardIn(player, combat, turn, tried);
+        if (ptdCache != null) return OnSelf(ChooseCardIn(player, combat, turn, tried), player, combat);
         ptdCache = new();
-        try { return ChooseCardIn(player, combat, turn, tried); }
+        try { return OnSelf(ChooseCardIn(player, combat, turn, tried), player, combat); }
         finally { ptdCache = null; }
     }
+
+    (CardModel card, Creature? target)? OnSelf((CardModel card, Creature? target)? pick, Player player, ICombatState combat) =>
+        pick is { target: null, card.TargetType: TargetType.AnyPlayer } p && combat.Players.Count > 1 && this["mp_self_target"] > 0 ? (p.card, player.Creature) : pick;
 
     (CardModel card, Creature? target)? ChooseCardIn(Player player, ICombatState combat, int turn, ISet<CardModel> tried)
     {

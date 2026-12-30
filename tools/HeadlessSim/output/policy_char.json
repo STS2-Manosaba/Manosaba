@@ -164,6 +164,7 @@
   "status_payoff": 1.0
  },
  "HikamiMeruru": {
+  "shop_remove_value": 0.5,
   "meruru_select": 1.0,
   "meruru_pot_free": 2.0,
   "meruru_v2": 1.0,
