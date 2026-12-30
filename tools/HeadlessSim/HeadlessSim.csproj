@@ -27,4 +27,7 @@
     <Reference Include="GodotSharp"><HintPath>$(GameData)\GodotSharp.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(GameData)\0Harmony.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
+  <!-- AiHostProbe.cs (command aihost) implements a class whose methods differ between game versions: built only on request, dotnet build -p:AiProbe=1 (beta) -->
+  <PropertyGroup Condition="'$(AiProbe)' == '1'"><DefineConstants>$(DefineConstants);AI_PROBE</DefineConstants></PropertyGroup>
+  <ItemGroup Condition="'$(AiProbe)' != '1'"><Compile Remove="AiHostProbe.cs" /></ItemGroup>
 </Project>

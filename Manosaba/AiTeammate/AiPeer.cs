@@ -22,6 +22,9 @@ internal static class AiPeer
     /// <summary>Net ids reserved for AI teammates (high range, never a Steam id).</summary>
     internal const ulong FirstAiId = 0xA1A1_0000_0000_0001UL;
 
+    /// <summary>At most this many AI teammates in a lobby.</summary>
+    internal const int MaxAi = 1;
+
     private static readonly HashSet<ulong> _ids = [];
 
     internal static IReadOnlyCollection<ulong> Ids => _ids;
@@ -32,12 +35,12 @@ internal static class AiPeer
     internal static bool IsAiRange(ulong id) => id >= FirstAiId && id < FirstAiId + 64;
 
     /// <summary>
-    /// Master switch for the AI teammate feature. Off for now (known issues: several AIs can be added, the AI's name
-    /// shows as "anonymous", and in combat the AI only plays after the human ends the turn, then the turn never
-    /// passes to the enemies). With it off no lobby controls are shown and no AI id is ever registered, so every
-    /// other AI patch stays idle.
+    /// Master switch for the AI teammate feature: off unless the game is started with --manosaba-ai-teammate (Steam launch
+    /// options), until it has been tried in real games. With it off no lobby controls are shown and no AI id is ever
+    /// registered, so every other AI patch stays idle.
     /// </summary>
-    internal const bool Enabled = false;
+    internal static readonly bool Enabled =
+        Environment.GetCommandLineArgs().Contains("--manosaba-ai-teammate", StringComparer.OrdinalIgnoreCase);
 
     internal static void Register(ulong id) { if (Enabled) _ids.Add(id); }
 
@@ -105,12 +108,18 @@ internal static class AiPeer
     }
 }
 
-/// <summary>Messages the host addresses to an AI teammate have no connection behind them: drop them.</summary>
-[HarmonyPatch(typeof(NetHostGameService), "SendMessageToClientInternal")]
+/// <summary>
+/// Messages the host addresses to an AI teammate have no connection behind them: drop them at the transport.
+/// (NetHostGameService.SendMessageToClientInternal is generic, which Harmony cannot patch.)
+/// </summary>
+[HarmonyPatch]
 internal static class Patch_NetHost_DropMessagesToAi
 {
-    // The target is generic (SendMessageToClientInternal<T>), which Harmony cannot patch; skip it while the feature is off.
-    private static bool Prepare() => AiPeer.Enabled;
+    private static IEnumerable<MethodBase> TargetMethods() =>
+        AccessTools.GetTypesFromAssembly(typeof(NetHost).Assembly)
+            .Where(t => !t.IsAbstract && typeof(NetHost).IsAssignableFrom(t))
+            .Select(t => AccessTools.DeclaredMethod(t, "SendMessageToClient"))
+            .Where(m => m != null)!;
 
     private static bool Prefix(ulong peerId) => !AiPeer.IsAi(peerId);
 }

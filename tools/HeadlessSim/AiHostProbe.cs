@@ -1,0 +1,147 @@
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Context;
+using MegaCrit.Sts2.Core.Entities.Multiplayer;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.GameActions;
+using MegaCrit.Sts2.Core.Hooks;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Multiplayer;
+using MegaCrit.Sts2.Core.Multiplayer.Transport;
+using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.TestSupport;
+using MegaCrit.Sts2.Core.Unlocks;
+
+/// <summary>
+/// aihost A,B [--enc ENC_ID] [--runs N] --manosaba-ai-teammate: a fight hosted like an online game (NetHostGameService without a network) in which
+/// player 1 is a human (played by the simulator's bot, slowly) and player 2 the mod's AI teammate (Manosaba/AiTeammate) driven by its own code.
+/// Checks that both play in the same turn and that the turn passes to the enemies.
+/// </summary>
+static class AiHostProbe
+{
+    /// <summary>A host nobody is connected to.</summary>
+    sealed class NoNetHost(INetHostHandler handler) : AbstractTestNetHost(handler)
+    {
+        public override IEnumerable<ulong> ConnectedPeerIds => [];
+        public override bool IsConnected => true;
+        public override ulong NetId => 1;
+        public override void Update() { }
+        public override void SetHostIsClosed(bool isClosed) { }
+        public override void SendMessageToClient(ulong peerId, byte[] bytes, int length, NetTransferMode mode, int channel = 0) => throw new InvalidOperationException($"message to {peerId}");
+        public override void SendMessageToAll(byte[] bytes, int length, NetTransferMode mode, int channel = 0) { }
+        public override void DisconnectClient(ulong peerId, NetError reason, bool now = false, string? debugReason = null) { }
+        public override void StopHost(NetError reason, bool now = false) { }
+        public override string? GetRawLobbyIdentifier() => null;
+        public override Task<NetErrorInfo?> StartHost(int maxClients) => Task.FromResult<NetErrorInfo?>(null);
+    }
+
+    static bool NoName(ref string __result) { __result = "?"; return false; }
+
+    public static async Task<bool> Run(string[] characters, string seed, Policy policy, string encId)
+    {
+        var peer = AccessTools.TypeByName("Manosaba.AiTeammate.AiPeer") ?? throw new Exception("this Manosaba.dll has no AI teammate");
+        if (AccessTools.Field(peer, "Enabled").GetValue(null) is not true) throw new Exception("start with --manosaba-ai-teammate");
+        ulong aiId = (ulong)AccessTools.Field(peer, "FirstAiId").GetRawConstantValue()!;
+        var human = Player.CreateForNewRun(Boot.Character(characters[0]), UnlockState.all, 1UL);
+        var ai = Player.CreateForNewRun(Boot.Character(characters[1]), UnlockState.all, aiId);
+        var run = RunState.CreateForTest([human, ai], ascensionLevel: RunSim.Ascension, seed: seed + "/" + encId);
+        LocalContext.NetId = 1;
+        foreach (var t in new[] { "Multiplayer.Serialization.MessageTypes", "GameActions.Multiplayer.ActionTypes" })
+            AccessTools.Method(AccessTools.TypeByName("MegaCrit.Sts2.Core." + t), "Initialize")?.Invoke(null, null);
+        var net = new NetHostGameService(PeerVersionInfo.LocalDefault());
+        await net.StartTestHost(new NoNetHost(net), 4);
+        RunManager.Instance.SetUpTest(run, net);
+        AccessTools.Method(peer, "Register").Invoke(null, [aiId]);
+        // player names come from Steam or, here, from files the engine would have to open
+        new Harmony("probe").Patch(AccessTools.PropertyGetter(typeof(MegaCrit.Sts2.Core.Entities.Creatures.Creature), "Name"), prefix: new HarmonyMethod(typeof(AiHostProbe), nameof(NoName)));
+        if (Environment.GetCommandLineArgs().Contains("--without-ready"))   // shows that the test finds the fault it was written for
+            new Harmony("probe").Unpatch(AccessTools.Method(typeof(CombatManager), "SetReadyToBeginEnemyTurn"), HarmonyPatchType.Postfix, "Manosaba");
+        var sel = new BotSelector(policy.ForCharacter(characters[0])) { Player = human };
+        using var scope = SimCompat.UseSelector(human, sel);
+        // the driver is a Godot node; without the engine its _Process is called from here
+        var dt = AccessTools.TypeByName("Manosaba.AiTeammate.AiTeammateDriver")!;
+        object driver = RuntimeHelpers.GetUninitializedObject(dt);
+        foreach (var f in dt.GetFields(BindingFlags.Instance | BindingFlags.NonPublic).Where(f => f.DeclaringType == dt && f.FieldType.IsGenericType))
+            f.SetValue(driver, Activator.CreateInstance(f.FieldType));
+        var process = dt.GetMethod("_Process")!;
+        void Tick() => process.Invoke(driver, [0.016]);
+        async Task Until(Func<bool> cond, string what, int ms = 20000)
+        {
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            while (!cond())
+            {
+                if (sw.ElapsedMilliseconds > ms) throw new TimeoutException($"stuck: {what}; human {human.PlayerCombatState?.Phase} T{human.PlayerCombatState?.TurnNumber}, ai {ai.PlayerCombatState?.Phase} T{ai.PlayerCombatState?.TurnNumber}"
+                    + $" ready {CombatManager.Instance.IsPlayerReadyToEndTurn(human)}/{CombatManager.Instance.IsPlayerReadyToEndTurn(ai)}"
+                    + $" running {RunManager.Instance.ActionExecutor.CurrentlyRunningAction}, state {RunManager.Instance.ActionExecutor.CurrentlyRunningAction?.State}, ai potions {string.Join("/", ai.Potions.Select(p => p.GetType().Name))}"
+                    + $" hand {string.Join("/", ai.PlayerCombatState?.Hand.Cards.Select(c => c.GetType().Name) ?? [])} E {ai.PlayerCombatState?.Energy}");
+                Tick();
+                await Task.Delay(5);
+            }
+        }
+        int aiPlays = 0, together = 0, turns = 0;
+        try
+        {
+            RunManager.Instance.GenerateRooms();
+            await RunManager.Instance.SetActInternal(0);
+            var enc = ModelDb.AllEncounters.First(e => e.Id.Entry == encId).ToMutable();
+            var room = new CombatRoom(enc, run);
+            run.PushRoom(room);
+            var combat = room.CombatState;
+            foreach (var p in run.Players) if (!combat.Players.Contains(p)) combat.AddPlayer(p);
+            if (!enc.HaveMonstersBeenGenerated) enc.GenerateMonstersWithSlots(run);
+            foreach (var (monster, slot) in enc.MonstersWithSlots) combat.AddCreature(combat.CreateCreature(monster, CombatSide.Enemy, slot));
+            CombatManager.Instance.SetUpCombat(combat);
+            await Hook.AfterRoomEntered(run, room);
+            CombatManager.Instance.AfterCombatRoomLoaded();
+            CardValues.Character = characters[0];
+            bool Over() => !CombatManager.Instance.IsInProgress || human.Creature.IsDead && ai.Creature.IsDead;
+            while (turns < 40)
+            {
+                await Until(() => Over() || (human.Creature.IsDead || human.PlayerCombatState is { Phase: PlayerTurnPhase.Play } h && h.TurnNumber > turns)
+                                       && (ai.Creature.IsDead || ai.PlayerCombatState is { Phase: PlayerTurnPhase.Play } b && b.TurnNumber > turns), "start of the players' turn");
+                if (Over()) break;
+                turns++;
+                int Played(Player p) => CombatManager.Instance.History.CardPlaysFinished.Count(e => e.CardPlay.Card.Owner == p);
+                int aiBefore = Played(ai);
+                if (!human.Creature.IsDead)
+                {
+                    var tried = new HashSet<CardModel>();
+                    for (int g = 0; g < 40 && human.PlayerCombatState?.Phase == PlayerTurnPhase.Play && !Over(); g++)
+                    {
+                        if (policy.ForCharacter(characters[0]).ChooseCard(human, combat, turns, tried) is not { } pick) break;
+                        tried.Add(pick.card);
+                        pick.card.TryManualPlay(pick.target);
+                        await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+                        for (int w = 0; w < 60; w++) { Tick(); await Task.Delay(5); }   // a human thinks: the AI has to play meanwhile
+                    }
+                    if (Over()) break;
+                    if (Played(ai) > aiBefore) together++;
+                    if (CardValues.Character != characters[0]) throw new Exception("the AI left its own settings behind: " + CardValues.Character);
+                    int t = turns;
+                    RunManager.Instance.ActionQueueSynchronizer.RequestEnqueue(new EndPlayerTurnAction(human, human.PlayerCombatState!.TurnNumber));
+                    await Until(() => Over() || human.PlayerCombatState?.Phase != PlayerTurnPhase.Play || human.PlayerCombatState.TurnNumber > t || human.Creature.IsDead, "the turn does not pass to the enemies");
+                }
+                else await Until(() => Over() || ai.PlayerCombatState?.TurnNumber > turns || ai.PlayerCombatState?.Phase != PlayerTurnPhase.Play, "the AI alone does not end its turn");
+                aiPlays += Math.Max(0, Played(ai) - aiBefore);   // the history is empty when the fight is over
+            }
+            Console.WriteLine($"OK {string.Join("+", characters)} {encId}: {turns} turns, AI played {aiPlays} cards, {together} turns together with the human, "
+                + $"HP {human.Creature.CurrentHp}/{ai.Creature.CurrentHp}, enemies left {combat.Enemies.Count(e => e.IsAlive)}, over {Over()}");
+            return aiPlays > 0 && Over();
+        }
+        catch (Exception e)
+        {
+            while (e is TargetInvocationException { InnerException: { } i }) e = i;
+            Console.WriteLine($"FAILED {string.Join("+", characters)} {encId} turn {turns}, AI plays {aiPlays}: {e.GetType().Name} {e.Message}\n{e.StackTrace?.Split('\n').FirstOrDefault()}");
+            return false;
+        }
+        finally
+        {
+            AccessTools.Method(peer, "Clear").Invoke(null, null);
+            try { CombatManager.Instance.Reset(graceful: true); } catch { }
+            try { RunManager.Instance.CleanUp(graceful: true); } catch { }
+        }
+    }
+}

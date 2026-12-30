@@ -213,6 +213,14 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                 Console.WriteLine($"結果：{path}");
                 return 0;
             }
+#if AI_PROBE
+            case "aihost":    // aihost Human,Ai --enc ENC_ID --runs N --manosaba-ai-teammate: the AI teammate of the mod in a hosted fight
+            {
+                int bad = 0;
+                for (int i = 0; i < runs; i++) if (!await AiHostProbe.Run(chars.ToArray(), $"H{seedBase + i}", policy, Opt("--enc") ?? "SHRINKER_BEETLE_WEAK")) bad++;
+                return bad == 0 ? 0 : 1;
+            }
+#endif
             case "mpprobe":   // mpprobe A,B --enc ENC_ID
                 Console.WriteLine(await RunSim.MultiProbe(chars.ToArray(), $"M{seedBase}", policy, Opt("--enc") ?? "SHRINKER_BEETLE_WEAK"));
                 return 0;

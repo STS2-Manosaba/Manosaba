@@ -34,6 +34,7 @@ internal static class AiLobby
     internal static bool Add(StartRunLobby lobby, CharacterModel character)
     {
         if (lobby.NetService.Type != NetGameType.Host || TryAddSlot == null) return false;
+        if (lobby.Players.Count(p => AiPeer.IsAi(p.id)) >= AiPeer.MaxAi) return false;
         var host = lobby.LocalPlayer;
         ulong id = AiPeer.NextFreeId();
         object?[] slotArgs = TryAddSlot.GetParameters().Length >= 5
@@ -83,13 +84,21 @@ internal static class Patch_CharacterSelect_AiTeammateControls
         foreach (var c in chars) picker.AddItem(c.Title.GetFormattedText());
         var add = new Button { Text = AiLobby.Text("AI_TEAMMATE.add", "Add AI teammate") };
         var remove = new Button { Text = AiLobby.Text("AI_TEAMMATE.remove", "Remove AI teammate") };
+        remove.Disabled = true;
+        void Refresh()
+        {
+            add.Disabled = AiPeer.Ids.Count >= AiPeer.MaxAi;
+            remove.Disabled = AiPeer.Ids.Count == 0;
+        }
         add.Pressed += () =>
         {
             if (__instance.Lobby is { } lobby && picker.Selected >= 0) AiLobby.Add(lobby, chars[picker.Selected]);
+            Refresh();
         };
         remove.Pressed += () =>
         {
             if (__instance.Lobby is { } lobby) AiLobby.RemoveLast(lobby);
+            Refresh();
         };
         box.AddChild(picker);
         box.AddChild(add);
@@ -125,9 +134,17 @@ internal static class Patch_LoadRunLobby_RestoreAiTeammates
 /// AI teammates have no platform account: show "character name(AI)" on every machine (recognised by id range).
 /// The character comes from the run when one is in progress, otherwise from the character-select lobby.
 /// </summary>
-[HarmonyPatch(typeof(MegaCrit.Sts2.Core.Platform.PlatformUtil), nameof(MegaCrit.Sts2.Core.Platform.PlatformUtil.GetPlayerNameRaw))]
+[HarmonyPatch]
 internal static class Patch_AiTeammateName
 {
+    // the platform classes and not PlatformUtil.GetPlayerNameRaw: that one is a single call, which the runtime builds into its
+    // callers, so a patch on it is never reached
+    private static IEnumerable<System.Reflection.MethodBase> TargetMethods() =>
+        AccessTools.GetTypesFromAssembly(typeof(MegaCrit.Sts2.Core.Platform.PlatformUtil).Assembly)
+            .Where(t => t.IsClass && !t.IsAbstract && t.GetInterface("IPlatformUtilStrategy") != null)
+            .Select(t => AccessTools.DeclaredMethod(t, "GetPlayerName", [typeof(ulong)]))
+            .Where(m => m != null)!;
+
     internal static WeakReference<NCharacterSelectScreen>? Screen;
 
     private static bool Prefix(ulong playerId, ref string __result)

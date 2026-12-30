@@ -39,8 +39,28 @@ internal static class AiChoices
     /// <summary>The AI's next player-target choice (e.g. the MEND rest option) picks this player.</summary>
     internal static void CaptureTarget(Player player, Player target) => _pendingTarget[player.NetId] = target.NetId;
 
+    private static readonly Dictionary<ulong, int> _pendingIndex = [];
+
+    /// <summary>The AI's next choice is this entry (relics, card bundles).</summary>
+    internal static void CaptureBest<T>(Player player, IReadOnlyList<T> options, Func<Policy, T, double> value)
+    {
+        if (!AiPeer.IsAi(player.NetId) || options.Count == 0) return;
+        int best = 0;
+        string? prev = CardValues.Character;
+        CardValues.Character = player.Character.GetType().Name;
+        try
+        {
+            if (AutopilotBrain.BasePolicy?.ForCharacter(CardValues.Character) is { } policy)
+                best = Enumerable.Range(0, options.Count).MaxBy(i => value(policy, options[i]));
+        }
+        catch (Exception e) { Log.Warn($"[Manosaba AI] choice failed, taking the first option: {e.Message}"); }
+        finally { CardValues.Character = prev; }
+        _pendingIndex[player.NetId] = best;
+    }
+
     internal static PlayerChoiceResult? Answer(Player player)
     {
+        if (_pendingIndex.Remove(player.NetId, out int index)) return PlayerChoiceResult.FromIndex(index);
         if (_pendingTarget.Remove(player.NetId, out var target)) return PlayerChoiceResult.FromPlayerId(target);
         if (!_pending.Remove(player.NetId, out var p)) return null;
         List<CardModel> picked;
@@ -155,6 +175,74 @@ internal static class Patch_AiCapture_DeckGeneric
 {
     private static void Prefix(Player player, CardSelectorPrefs prefs, Func<CardModel, bool>? filter) =>
         AiChoices.Capture(player, player.Deck.Cards.Where(c => filter == null || filter(c)), prefs.MinSelect, prefs.MaxSelect, AiChoices.Kind.DeckCards, BotSelector.Ctx.Remove);
+}
+
+[HarmonyPatch(typeof(CardSelectCmd), nameof(CardSelectCmd.FromDeckForTransformation))]
+internal static class Patch_AiCapture_DeckTransform
+{
+    private static void Prefix(Player player, CardSelectorPrefs prefs) =>
+        AiChoices.Capture(player, player.Deck.Cards.Where(c => c.Type != CardType.Quest && c.IsTransformable), prefs.MinSelect, prefs.MaxSelect,
+            AiChoices.Kind.DeckCards, BotSelector.Ctx.Remove);   // the worst cards, as for a removal
+}
+
+[HarmonyPatch(typeof(CardSelectCmd), nameof(CardSelectCmd.FromDeckForEnchantment),
+    [typeof(IReadOnlyList<CardModel>), typeof(EnchantmentModel), typeof(int), typeof(CardSelectorPrefs)])]
+internal static class Patch_AiCapture_DeckEnchant
+{
+    private static void Prefix(IReadOnlyList<CardModel> cards, CardSelectorPrefs prefs)
+    {
+        if (cards.Count > 0) AiChoices.Capture(cards[0].Owner, cards, prefs.MinSelect, prefs.MaxSelect, AiChoices.Kind.DeckCards, BotSelector.Ctx.Upgrade);
+    }
+}
+
+[HarmonyPatch(typeof(CardSelectCmd), nameof(CardSelectCmd.FromChooseABundleScreen))]
+internal static class Patch_AiCapture_Bundle
+{
+    private static void Prefix(Player player, IReadOnlyList<IReadOnlyList<CardModel>> bundles) =>
+        AiChoices.CaptureBest(player, bundles, (_, b) => b.Sum(CardValues.Quality));
+}
+
+[HarmonyPatch(typeof(RelicSelectCmd), nameof(RelicSelectCmd.FromChooseARelicScreen))]
+internal static class Patch_AiCapture_Relic
+{
+    private static void Prefix(Player player, IReadOnlyList<RelicModel> relics) =>
+        AiChoices.CaptureBest(player, relics, (policy, r) => Decisions.RelicValue(r, policy));
+}
+
+/// <summary>
+/// An action that asks its owner to choose is paused until the owner's machine requests that it goes on. For an AI's action the host
+/// requests it; without this the action, and every later one of the AI (its end of turn too), waits for ever.
+/// </summary>
+[HarmonyPatch(typeof(GameActionPlayerChoiceContext), nameof(GameActionPlayerChoiceContext.SignalPlayerChoiceEnded))]
+internal static class Patch_AiResumesAction
+{
+    private static void Prefix(GameActionPlayerChoiceContext __instance)
+    {
+        if (AiEvents.Active && AiPeer.IsAi(__instance.Action.OwnerId))
+            RunManager.Instance.ActionQueueSynchronizer.RequestResumeActionAfterPlayerChoice(__instance.Action);
+    }
+}
+
+/// <summary>The same for a choice asked by a hook (a relic or power of the AI).</summary>
+[HarmonyPatch(typeof(HookPlayerChoiceContext), nameof(HookPlayerChoiceContext.SignalPlayerChoiceEnded))]
+internal static class Patch_AiResumesHook
+{
+    private static void Prefix(HookPlayerChoiceContext __instance)
+    {
+        if (AiEvents.Active && __instance.GameAction is { } action && AiPeer.IsAi(action.OwnerId))
+            RunManager.Instance.ActionQueueSynchronizer.RequestResumeActionAfterPlayerChoice(action);
+    }
+}
+
+/// <summary>The hook's action itself is also sent out by its owner's machine.</summary>
+[HarmonyPatch(typeof(GenericHookGameAction), nameof(GenericHookGameAction.SetChoiceContext))]
+internal static class Patch_AiEnqueuesHook
+{
+    private static void Postfix(GenericHookGameAction __instance)
+    {
+        if (AiEvents.Active && AiPeer.IsAi(__instance.OwnerId))
+            RunManager.Instance.ActionQueueSynchronizer.RequestEnqueueHookAction(__instance);
+    }
 }
 
 /// <summary>Card rewards wait for the owner's choice directly (not through CardSelectCmd): capture the offered cards.</summary>

@@ -12,8 +12,8 @@ namespace Manosaba.AiTeammate;
 
 /// <summary>
 /// Drives every registered AI teammate on the host (P5): combat turns with the autopilot planner, map votes and
-/// act-change votes. AI turns start after every human player has ended their turn (they act last, like the
-/// simulator's mp_interleave 1), and the AI's map vote copies the humans' majority. Idle unless AiPeer has ids.
+/// act-change votes. The AI plays alongside the humans, looks again whenever it gets cards or energy, and ends its turn
+/// when every human has ended theirs. Its map vote copies the humans' majority. Idle unless AiPeer has ids.
 /// </summary>
 public sealed partial class AiTeammateDriver : Node
 {
@@ -69,8 +69,6 @@ public sealed partial class AiTeammateDriver : Node
         if (combat == null || pcs == null || pcs.Phase != PlayerTurnPhase.Play) return false;
         if (_played.TryGetValue(ai.NetId, out var last) && ReferenceEquals(last.combat, combat) && last.turn >= pcs.TurnNumber) return false;
         if (CombatManager.Instance.IsPlayerReadyToEndTurn(ai)) return false;
-        // humans first: wait until every living human has ended the turn
-        if (run.Players.Any(p => !AiPeer.IsAi(p.NetId) && !p.Creature.IsDead && !CombatManager.Instance.IsPlayerReadyToEndTurn(p))) return false;
         _played[ai.NetId] = (combat, pcs.TurnNumber);
         _busy = true;
         TaskHelperRun(PlayTurn(run, ai, combat, pcs.TurnNumber));
@@ -94,94 +92,147 @@ public sealed partial class AiTeammateDriver : Node
         CombatManager.Instance.IsInProgress && !ai.Creature.IsDead
         && ai.PlayerCombatState is { Phase: PlayerTurnPhase.Play } pcs && pcs.TurnNumber == turn;
 
-    private async Task PlayTurn(RunState run, Player ai, ICombatState combat, int turn)
+    private static bool HumansDone(RunState run) =>
+        run.Players.All(p => AiPeer.IsAi(p.NetId) || p.Creature.IsDead || CombatManager.Instance.IsPlayerReadyToEndTurn(p));
+
+    /// <summary>
+    /// The planner's settings belong to one player at a time. They are the AI's only while the planner is asked, never across an
+    /// await, because the human's own autopilot uses the same planner during the same turn.
+    /// </summary>
+    private static T As<T>(RunState run, Player ai, Func<T> ask)
     {
-        if (AutopilotBrain.BasePolicy is not { } basePolicy) { AiPeer.Enqueue(new EndPlayerTurnAction(ai, turn), ai.NetId); return; }
-        string? prevChar = CardValues.Character;
-        string[] prevMates = CardValues.Mates;
-        bool prevMp = CardValues.Multiplayer;
+        string? character = CardValues.Character;
+        string[] mates = CardValues.Mates;
+        bool multiplayer = CardValues.Multiplayer, allyAware = PotionRules.AllyAware;
+        var (team, hit, ff, ffHit) = (Policy.Team, Policy.HitHook, Policy.FfHook, Policy.FfHitHook);
         CardValues.Character = ai.Character.GetType().Name;
         CardValues.Multiplayer = true;
         CardValues.Mates = run.Players.Where(p => p != ai).Select(p => p.Character.GetType().Name).ToArray();
-        try
-        {
-            var roomType = run.CurrentRoom?.RoomType;
-            bool boss = roomType == MegaCrit.Sts2.Core.Rooms.RoomType.Boss;
-            bool big = boss || roomType == MegaCrit.Sts2.Core.Rooms.RoomType.Elite;
-            var policy = Policy.Style(basePolicy.ForCharacter(CardValues.Character), CardValues.Character, boss);
-            PotionRules.AllyAware = policy["mp_potion_ally"] > 0;
-            await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
-
-            // same order as the autopilot (AutopilotController.PlayTurn); Meruru potion crafting is left out (not a synced action)
-            if (policy["use_skills"] > 0) await UseSkill(ai, turn);
-            if (ai.Potions.Any() && policy["potion_smart"] > 0)
-            {
-                if (policy.PotSeq(ai))
-                    for (int pq = 0; pq < 15 && StillTurn(ai, turn); pq++)
-                    {
-                        var one = policy.SmartPotions(ai, combat, turn, big, AutopilotBrain.NeverUsePotions);
-                        if (one.Count == 0) break;
-                        await UsePotions(ai, combat, [one[0]], turn);
-                        if (ai.Potions.Contains(one[0])) break;   // not used: stop instead of retrying
-                    }
-                else await UsePotions(ai, combat, policy.SmartPotions(ai, combat, turn, big, AutopilotBrain.NeverUsePotions), turn);
-            }
-            for (int pg = 0; pg < 5 && StillTurn(ai, turn) && policy.NextPlanPotion(ai, combat, turn, big, AutopilotBrain.NeverUsePotions) is { } planPot; pg++)
-                await UsePotions(ai, combat, [planPot], turn);
-
-            var tried = new HashSet<MegaCrit.Sts2.Core.Models.CardModel>();
-            for (int guard = 0; guard < 40 && StillTurn(ai, turn); guard++)
-            {
-                var pick = policy.ChooseCard(ai, combat, turn, tried);
-                if (pick == null) break;
-                tried.Add(pick.Value.card);
-                // potion slots full and this card may make a potion: drink the most useful one first
-                if (policy.NeedsRoom(ai, pick.Value.card))
-                    await UsePotions(ai, combat, policy.SmartPotions(ai, combat, turn, big, AutopilotBrain.NeverUsePotions, freeOne: true), turn);
-                if (!StillTurn(ai, turn)) break;
-                if (!pick.Value.card.CanPlayTargeting(pick.Value.target)) continue;
-                if (policy["zuma_gap"] > 0) NoahRules.BeforePlay(pick.Value.card, ai);
-                // PaletteGap carries its insert slot in its own action (Patch_CardModel_EnqueueManualPlay_PaletteGap)
-                GameAction play = pick.Value.card is Characters.JogasakiNoah.Cards.PaletteGap gap
-                    ? new Characters.JogasakiNoah.Cards.PaletteGapPlayCardAction(gap, pick.Value.target, gap.PendingInsertIndex)
-                    : new PlayCardAction(pick.Value.card, pick.Value.target);
-                AiPeer.Enqueue(play, ai.NetId);
-                await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
-                if (policy["use_skills"] > 0 && policy["skill_recheck"] > 0) await UseSkill(ai, turn);
-                if (policy["potion_recheck"] > 0 && policy["potion_smart"] > 0 && StillTurn(ai, turn) && ai.Potions.Any())
-                    await UsePotions(ai, combat, policy.SmartPotions(ai, combat, turn, big, AutopilotBrain.NeverUsePotions), turn);
-            }
-            if (StillTurn(ai, turn) && policy.FortifyLatePotion(ai, combat, big) is { } fort)
-                await UsePotions(ai, combat, [fort], turn);
-            if (StillTurn(ai, turn) && ai.Potions.Any() && policy["potion_last_stand"] > 0) await RelicRules.CraftPotions(ai);
-            if (StillTurn(ai, turn) && policy.LastStandPotions(ai, combat, AutopilotBrain.NeverUsePotions) is { Count: > 0 } last)
-                await UsePotions(ai, combat, last, turn);
-            if (StillTurn(ai, turn)) AiPeer.Enqueue(new EndPlayerTurnAction(ai, turn), ai.NetId);
-        }
+        // what the players of a party do for each other (tested in full two-player runs of the simulator)
+        Policy.Team = PartyRules.TeamValue;
+        Policy.HitHook = PartyRules.Hit;
+        Policy.FfHook = PartyRules.FfOn;
+        Policy.FfHitHook = PartyRules.FfHit;
+        try { return ask(); }
         finally
         {
-            CardValues.Character = prevChar;
-            CardValues.Mates = prevMates;
-            CardValues.Multiplayer = prevMp;
+            CardValues.Character = character;
+            CardValues.Mates = mates;
+            CardValues.Multiplayer = multiplayer;
+            PotionRules.AllyAware = allyAware;
+            Policy.Team = team;
+            Policy.HitHook = hit;
+            Policy.FfHook = ff;
+            Policy.FfHitHook = ffHit;
         }
     }
 
-    private static async Task UseSkill(Player ai, int turn)
+    private async Task PlayTurn(RunState run, Player ai, ICombatState combat, int turn)
     {
-        if (!StillTurn(ai, turn) || CharacterSkills.MakeAction(ai) is not { } act) return;
+        if (AutopilotBrain.BasePolicy is { } basePolicy)
+            try { await PlayCards(run, ai, combat, turn, basePolicy); }
+            // whatever goes wrong with a card, the turn must still end: everybody waits for it
+            catch (Exception e) { Log.Error($"[Manosaba AI] cards failed, ending the turn: {e}"); }
+        while (StillTurn(ai, turn) && !HumansDone(run)) await Task.Delay(200);
+        if (StillTurn(ai, turn) && !CombatManager.Instance.IsPlayerReadyToEndTurn(ai)) AiPeer.Enqueue(new EndPlayerTurnAction(ai, turn), ai.NetId);
+    }
+
+    private static async Task PlayCards(RunState run, Player ai, ICombatState combat, int turn, Policy basePolicy)
+    {
+        var roomType = run.CurrentRoom?.RoomType;
+        bool boss = roomType == MegaCrit.Sts2.Core.Rooms.RoomType.Boss;
+        bool big = boss || roomType == MegaCrit.Sts2.Core.Rooms.RoomType.Elite;
+        string name = ai.Character.GetType().Name;
+        var policy = As(run, ai, () => Policy.Style(basePolicy.ForCharacter(name), name, boss));
+        T Ask<T>(Func<T> f) => As(run, ai, () => { PotionRules.AllyAware = policy["mp_potion_ally"] > 0; return f(); });
+        Task Drink(List<MegaCrit.Sts2.Core.Models.PotionModel> potions) => UsePotions(run, ai, combat, potions, turn);
+        List<MegaCrit.Sts2.Core.Models.PotionModel> Smart(bool freeOne = false) =>
+            Ask(() => policy.SmartPotions(ai, combat, turn, big, AutopilotBrain.NeverUsePotions, freeOne: freeOne));
+        await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+
+        // same order as the autopilot (AutopilotController.PlayTurn); potion crafting is left out (not a synced action)
+        if (policy["use_skills"] > 0) await UseSkill(run, ai, turn);
+        if (ai.Potions.Any() && policy["potion_smart"] > 0)
+        {
+            if (Ask(() => policy.PotSeq(ai)))
+                for (int pq = 0; pq < 15 && StillTurn(ai, turn); pq++)
+                {
+                    var one = Smart();
+                    if (one.Count == 0) break;
+                    await Drink([one[0]]);
+                    if (ai.Potions.Contains(one[0])) break;   // not used: stop instead of retrying
+                }
+            else await Drink(Smart());
+        }
+        for (int pg = 0; pg < 5 && StillTurn(ai, turn) && Ask(() => policy.NextPlanPotion(ai, combat, turn, big, AutopilotBrain.NeverUsePotions)) is { } planPot; pg++)
+            await Drink([planPot]);
+
+        var tried = new HashSet<MegaCrit.Sts2.Core.Models.CardModel>();
+        var party = run.Players.ToList();
+        (int energy, int cards) Means() => (ai.PlayerCombatState?.Energy ?? 0, ai.PlayerCombatState?.Hand.Cards.Count ?? 0);
+        for (int guard = 0; guard < 60 && StillTurn(ai, turn); guard++)
+        {
+            var pick = Ask(() =>
+            {
+                var p = policy.ChooseCard(ai, combat, turn, tried);
+                // give up plays that hurt a teammate
+                var skip = new HashSet<MegaCrit.Sts2.Core.Models.CardModel>(tried);
+                for (int i = 0; i < 12 && p is { } x && PartyRules.Avoid(policy, ai, combat, x.card, x.target, party, turn, q => q == ai ? policy : null); i++)
+                {
+                    skip.Add(x.card);
+                    p = policy.ChooseCard(ai, combat, turn, skip);
+                }
+                return p;
+            });
+            if (pick == null)
+            {
+                // nothing to play now: a teammate may still give cards or energy before ending the turn
+                var had = Means();
+                bool More() => Means() is var now && (now.energy > had.energy || now.cards > had.cards);
+                while (StillTurn(ai, turn) && !HumansDone(run) && !More()) await Task.Delay(200);
+                if (!StillTurn(ai, turn) || !More()) break;
+                tried.Clear();
+                await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+                continue;
+            }
+            tried.Add(pick.Value.card);
+            // potion slots full and this card may make a potion: drink the most useful one first
+            if (Ask(() => policy.NeedsRoom(ai, pick.Value.card))) await Drink(Smart(freeOne: true));
+            if (!StillTurn(ai, turn)) break;
+            if (!pick.Value.card.CanPlayTargeting(pick.Value.target)) continue;
+            if (policy["zuma_gap"] > 0) Ask(() => { NoahRules.BeforePlay(pick.Value.card, ai); return true; });
+            // PaletteGap carries its insert slot in its own action (Patch_CardModel_EnqueueManualPlay_PaletteGap)
+            GameAction play = pick.Value.card is Characters.JogasakiNoah.Cards.PaletteGap gap
+                ? new Characters.JogasakiNoah.Cards.PaletteGapPlayCardAction(gap, pick.Value.target, gap.PendingInsertIndex)
+                : new PlayCardAction(pick.Value.card, pick.Value.target);
+            AiPeer.Enqueue(play, ai.NetId);
+            await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
+            await Task.Delay(250);   // the humans play at the same time: let them see what happens
+            if (policy["use_skills"] > 0 && policy["skill_recheck"] > 0) await UseSkill(run, ai, turn);
+            if (policy["potion_recheck"] > 0 && policy["potion_smart"] > 0 && StillTurn(ai, turn) && ai.Potions.Any()) await Drink(Smart());
+        }
+        // the last potions are judged when the humans are done, with the Block and the enemies that are left then
+        while (StillTurn(ai, turn) && !HumansDone(run)) await Task.Delay(200);
+        if (StillTurn(ai, turn) && Ask(() => policy.FortifyLatePotion(ai, combat, big)) is { } fort) await Drink([fort]);
+        if (StillTurn(ai, turn) && Ask(() => policy.LastStandPotions(ai, combat, AutopilotBrain.NeverUsePotions)) is { Count: > 0 } last) await Drink(last);
+    }
+
+    private static async Task UseSkill(RunState run, Player ai, int turn)
+    {
+        if (!StillTurn(ai, turn) || As(run, ai, () => CharacterSkills.MakeAction(ai)) is not { } act) return;
         Log.Info($"[Manosaba AI] {ai.NetId} skill {act.GetType().Name}");
         AiPeer.Enqueue(act, ai.NetId);
         await RunManager.Instance.ActionExecutor.FinishedExecutingActions();
     }
 
-    private static async Task UsePotions(Player ai, ICombatState combat, List<MegaCrit.Sts2.Core.Models.PotionModel> potions, int turn)
+    private static async Task UsePotions(RunState run, Player ai, ICombatState combat, List<MegaCrit.Sts2.Core.Models.PotionModel> potions, int turn)
     {
         foreach (var potion in potions)
         {
             if (!StillTurn(ai, turn)) return;
-            var target = potion.TargetType == MegaCrit.Sts2.Core.Entities.Cards.TargetType.AnyEnemy
+            var target = As(run, ai, () => potion.TargetType == MegaCrit.Sts2.Core.Entities.Cards.TargetType.AnyEnemy
                 ? PotionRules.EnemyTarget(potion, ai, combat)
-                : PotionRules.AllyTarget(potion, ai, combat) ?? ai.Creature;
+                : PotionRules.AllyTarget(potion, ai, combat) ?? ai.Creature);
             if (target == null) continue;
             Log.Info($"[Manosaba AI] {ai.NetId} potion {potion.GetType().Name}");
             AiPeer.Enqueue(new UsePotionAction(potion, target, true), ai.NetId);
@@ -205,5 +256,23 @@ public sealed partial class AiTeammateDriver : Node
         var pick = votes.GroupBy(v => v!.Value.coord).OrderByDescending(g => g.Count()).First().First();
         AiPeer.Enqueue(new VoteForMapCoordAction(ai, run.MapLocation, pick), ai.NetId);
         return true;
+    }
+}
+
+/// <summary>
+/// After the players' turn every machine reports its own player with ReadyToBeginEnemyTurnAction, and the enemies wait for all of
+/// them. The AI has no machine of its own (without this the turn never passed): the host reports it together with the host's player.
+/// </summary>
+[HarmonyLib.HarmonyPatch(typeof(CombatManager), nameof(CombatManager.SetReadyToBeginEnemyTurn))]
+internal static class Patch_AiReadyForEnemyTurn
+{
+    private static void Postfix(Player player)
+    {
+        if (AiPeer.Ids.Count == 0 || RunManager.Instance.NetService?.Type != NetGameType.Host) return;
+        if (!MegaCrit.Sts2.Core.Context.LocalContext.IsMe(player)) return;
+        var run = RunManager.Instance.DebugOnlyGetState();
+        if (run == null) return;
+        foreach (var ai in run.Players.Where(p => AiPeer.IsAi(p.NetId)).ToList())
+            AiPeer.Enqueue(new ReadyToBeginEnemyTurnAction(ai), ai.NetId);
     }
 }
