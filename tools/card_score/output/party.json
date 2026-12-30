@@ -1,9 +1,9 @@
 {
- "built": "2026-12-30",
+ "built": "2026-12-31",
  "chars": {
   "HasumiLeia": {
    "n": 480,
-   "win": 0.6333,
+   "win": 0.6229,
    "act1": 0.9792,
    "with": {
     "HasumiLeia": [
@@ -31,7 +31,7 @@
      40
     ],
     "NikaidoHiro": [
-     0.275,
+     0.15,
      40
     ],
     "SaekiMiria": [
@@ -62,7 +62,7 @@
   },
   "HikamiMeruru": {
    "n": 480,
-   "win": 0.5208,
+   "win": 0.5292,
    "act1": 0.9313,
    "with": {
     "HasumiLeia": [
@@ -90,7 +90,7 @@
      40
     ],
     "NikaidoHiro": [
-     0.25,
+     0.35,
      40
     ],
     "SaekiMiria": [
@@ -121,7 +121,7 @@
   },
   "HoshoMago": {
    "n": 480,
-   "win": 0.6083,
+   "win": 0.6,
    "act1": 0.9625,
    "with": {
     "HasumiLeia": [
@@ -149,7 +149,7 @@
      40
     ],
     "NikaidoHiro": [
-     0.45,
+     0.35,
      40
     ],
     "SaekiMiria": [
@@ -180,7 +180,7 @@
   },
   "JogasakiNoah": {
    "n": 480,
-   "win": 0.8292,
+   "win": 0.8458,
    "act1": 0.9958,
    "with": {
     "HasumiLeia": [
@@ -208,7 +208,7 @@
      40
     ],
     "NikaidoHiro": [
-     0.525,
+     0.725,
      40
     ],
     "SaekiMiria": [
@@ -239,7 +239,7 @@
   },
   "KurobeNanoka": {
    "n": 480,
-   "win": 0.6896,
+   "win": 0.7021,
    "act1": 0.9854,
    "with": {
     "HasumiLeia": [
@@ -267,7 +267,7 @@
      40
     ],
     "NikaidoHiro": [
-     0.525,
+     0.675,
      40
     ],
     "SaekiMiria": [
@@ -357,27 +357,27 @@
   },
   "NikaidoHiro": {
    "n": 480,
-   "win": 0.4062,
-   "act1": 0.9625,
+   "win": 0.4146,
+   "act1": 0.9604,
    "with": {
     "HasumiLeia": [
-     0.275,
+     0.15,
      40
     ],
     "HikamiMeruru": [
-     0.25,
+     0.35,
      40
     ],
     "HoshoMago": [
-     0.45,
+     0.35,
      40
     ],
     "JogasakiNoah": [
-     0.525,
+     0.725,
      40
     ],
     "KurobeNanoka": [
-     0.525,
+     0.675,
      40
     ],
     "NatsumeAnan": [
@@ -389,7 +389,7 @@
      40
     ],
     "SaekiMiria": [
-     0.5,
+     0.45,
      40
     ],
     "SakurabaEma": [
@@ -397,11 +397,11 @@
      40
     ],
     "SawatariCoco": [
-     0.55,
+     0.375,
      40
     ],
     "ShitoAlisa": [
-     0.45,
+     0.55,
      40
     ],
     "TachibanaSherry": [
@@ -416,7 +416,7 @@
   },
   "SaekiMiria": {
    "n": 480,
-   "win": 0.6917,
+   "win": 0.6875,
    "act1": 0.9688,
    "with": {
     "HasumiLeia": [
@@ -444,7 +444,7 @@
      40
     ],
     "NikaidoHiro": [
-     0.5,
+     0.45,
      40
     ],
     "SaekiMiria": [
@@ -534,7 +534,7 @@
   },
   "SawatariCoco": {
    "n": 480,
-   "win": 0.7271,
+   "win": 0.7125,
    "act1": 0.9688,
    "with": {
     "HasumiLeia": [
@@ -562,7 +562,7 @@
      40
     ],
     "NikaidoHiro": [
-     0.55,
+     0.375,
      40
     ],
     "SaekiMiria": [
@@ -593,7 +593,7 @@
   },
   "ShitoAlisa": {
    "n": 480,
-   "win": 0.7604,
+   "win": 0.7688,
    "act1": 0.9583,
    "with": {
     "HasumiLeia": [
@@ -621,7 +621,7 @@
      40
     ],
     "NikaidoHiro": [
-     0.45,
+     0.55,
      40
     ],
     "SaekiMiria": [
