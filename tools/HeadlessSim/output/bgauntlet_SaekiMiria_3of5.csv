@@ -167,7 +167,7 @@ SaekiMiria,Exchange-1,Basic,Skill,0,G10,CEREMONIAL_BEAST_BOSS,0,1.0000,10,0,1.00
 SaekiMiria,Exchange-1,Basic,Skill,0,G10,CUBEX_CONSTRUCT_NORMAL,1,0.2000,6,1,0.2000,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G10,FLYCONID_NORMAL,1,0.0625,4,1,0.0625,4
 SaekiMiria,Exchange-1,Basic,Skill,0,G10,FOGMOG_NORMAL,1,0.2625,7,1,0.2625,7
-SaekiMiria,Exchange-1,Basic,Skill,0,G10,INKLETS_NORMAL,1,0.2875,5,1,0.2875,5
+SaekiMiria,Exchange-1,Basic,Skill,0,G10,INKLETS_NORMAL,1,0.3625,5,1,0.3625,5
 SaekiMiria,Exchange-1,Basic,Skill,0,G10,MAWLER_NORMAL,1,0.2875,6,1,0.2875,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G10,NIBBITS_NORMAL,1,0.3250,6,1,0.3250,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G10,OVERGROWTH_CRAWLERS,1,0.1875,6,1,0.1875,6
@@ -196,14 +196,14 @@ SaekiMiria,Exchange-1,Basic,Skill,0,G11,SLITHERING_STRANGLER_NORMAL,1,0.3375,5,1
 SaekiMiria,Exchange-1,Basic,Skill,0,G11,SNAPPING_JAXFRUIT_NORMAL,1,0.3250,6,1,0.3250,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G11,THE_KIN_BOSS,0,1.0000,8,0,1.0000,8
 SaekiMiria,Exchange-1,Basic,Skill,0,G11,VANTOM_BOSS,0,1.0000,10,0,1.0000,10
-SaekiMiria,Exchange-1,Basic,Skill,0,G11,VINE_SHAMBLER_NORMAL,1,0.3000,5,1,0.3000,5
+SaekiMiria,Exchange-1,Basic,Skill,0,G11,VINE_SHAMBLER_NORMAL,1,0.3375,6,1,0.3375,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G12,BYGONE_EFFIGY_ELITE,1,0.3500,6,1,0.3500,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G12,BYRDONIS_ELITE,1,0.8000,6,1,0.8000,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G12,CEREMONIAL_BEAST_BOSS,1,0.8250,10,1,0.8250,10
 SaekiMiria,Exchange-1,Basic,Skill,0,G12,CUBEX_CONSTRUCT_NORMAL,1,0.3500,6,1,0.3500,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G12,FLYCONID_NORMAL,1,0.3625,6,1,0.3625,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G12,FOGMOG_NORMAL,1,0.2500,6,1,0.2500,6
-SaekiMiria,Exchange-1,Basic,Skill,0,G12,INKLETS_NORMAL,1,0.2875,5,1,0.2875,5
+SaekiMiria,Exchange-1,Basic,Skill,0,G12,INKLETS_NORMAL,1,0.2375,4,1,0.2375,4
 SaekiMiria,Exchange-1,Basic,Skill,0,G12,MAWLER_NORMAL,1,0.0500,5,1,0.0500,5
 SaekiMiria,Exchange-1,Basic,Skill,0,G12,NIBBITS_NORMAL,1,0.2875,7,1,0.2875,7
 SaekiMiria,Exchange-1,Basic,Skill,0,G12,OVERGROWTH_CRAWLERS,1,0.4250,7,1,0.4250,7
@@ -311,7 +311,7 @@ SaekiMiria,Exchange-1,Basic,Skill,0,G18,CEREMONIAL_BEAST_BOSS,0,1.0000,10,0,1.00
 SaekiMiria,Exchange-1,Basic,Skill,0,G18,CUBEX_CONSTRUCT_NORMAL,1,0.2875,6,1,0.2875,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G18,FLYCONID_NORMAL,1,0.0750,5,1,0.0750,5
 SaekiMiria,Exchange-1,Basic,Skill,0,G18,FOGMOG_NORMAL,1,0.0125,5,1,0.0125,5
-SaekiMiria,Exchange-1,Basic,Skill,0,G18,INKLETS_NORMAL,1,0.3000,5,1,0.3000,5
+SaekiMiria,Exchange-1,Basic,Skill,0,G18,INKLETS_NORMAL,1,0.3250,4,1,0.3250,4
 SaekiMiria,Exchange-1,Basic,Skill,0,G18,MAWLER_NORMAL,1,0.4125,7,1,0.4125,7
 SaekiMiria,Exchange-1,Basic,Skill,0,G18,NIBBITS_NORMAL,1,0.4125,6,1,0.4125,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G18,OVERGROWTH_CRAWLERS,1,0.3625,6,1,0.3625,6
@@ -421,7 +421,7 @@ SaekiMiria,Exchange-1,Basic,Skill,0,G24,FLYCONID_NORMAL,1,0.3875,6,1,0.3875,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G24,FOGMOG_NORMAL,1,0.2250,5,1,0.2250,5
 SaekiMiria,Exchange-1,Basic,Skill,0,G24,INKLETS_NORMAL,1,0.2375,5,1,0.2375,5
 SaekiMiria,Exchange-1,Basic,Skill,0,G24,MAWLER_NORMAL,1,0.1750,4,1,0.1750,4
-SaekiMiria,Exchange-1,Basic,Skill,0,G24,NIBBITS_NORMAL,1,0.3875,7,1,0.3875,7
+SaekiMiria,Exchange-1,Basic,Skill,0,G24,NIBBITS_NORMAL,1,0.4500,7,1,0.4500,7
 SaekiMiria,Exchange-1,Basic,Skill,0,G24,OVERGROWTH_CRAWLERS,0,1.0000,4,0,1.0000,4
 SaekiMiria,Exchange-1,Basic,Skill,0,G24,PHROG_PARASITE_ELITE,1,0.4250,7,1,0.4250,7
 SaekiMiria,Exchange-1,Basic,Skill,0,G24,RUBY_RAIDERS_NORMAL,1,0.4500,4,1,0.4500,4
@@ -466,7 +466,7 @@ SaekiMiria,Exchange-1,Basic,Skill,0,G26,SLITHERING_STRANGLER_NORMAL,1,0.2375,7,1
 SaekiMiria,Exchange-1,Basic,Skill,0,G26,SNAPPING_JAXFRUIT_NORMAL,1,0.3750,5,1,0.3750,5
 SaekiMiria,Exchange-1,Basic,Skill,0,G26,THE_KIN_BOSS,0,1.0000,10,0,1.0000,10
 SaekiMiria,Exchange-1,Basic,Skill,0,G26,VANTOM_BOSS,0,1.0000,10,0,1.0000,10
-SaekiMiria,Exchange-1,Basic,Skill,0,G26,VINE_SHAMBLER_NORMAL,1,0.3000,6,1,0.3000,6
+SaekiMiria,Exchange-1,Basic,Skill,0,G26,VINE_SHAMBLER_NORMAL,1,0.2250,8,1,0.2250,8
 SaekiMiria,Exchange-1,Basic,Skill,0,G27,BYGONE_EFFIGY_ELITE,1,0.6250,7,1,0.6250,7
 SaekiMiria,Exchange-1,Basic,Skill,0,G27,BYRDONIS_ELITE,1,0.6375,6,1,0.6375,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G27,CEREMONIAL_BEAST_BOSS,0,1.0000,10,0,1.0000,10
@@ -486,7 +486,7 @@ SaekiMiria,Exchange-1,Basic,Skill,0,G27,THE_KIN_BOSS,0,1.0000,6,0,1.0000,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G27,VANTOM_BOSS,0,1.0000,10,0,1.0000,10
 SaekiMiria,Exchange-1,Basic,Skill,0,G27,VINE_SHAMBLER_NORMAL,1,0.2750,6,1,0.2750,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G28,BYGONE_EFFIGY_ELITE,1,0.5625,7,1,0.5625,7
-SaekiMiria,Exchange-1,Basic,Skill,0,G28,BYRDONIS_ELITE,1,0.7750,6,1,0.7750,6
+SaekiMiria,Exchange-1,Basic,Skill,0,G28,BYRDONIS_ELITE,1,0.7000,5,1,0.7000,5
 SaekiMiria,Exchange-1,Basic,Skill,0,G28,CEREMONIAL_BEAST_BOSS,0,1.0000,9,0,1.0000,9
 SaekiMiria,Exchange-1,Basic,Skill,0,G28,CUBEX_CONSTRUCT_NORMAL,1,0.0750,3,1,0.0750,3
 SaekiMiria,Exchange-1,Basic,Skill,0,G28,FLYCONID_NORMAL,1,0.1500,5,1,0.1500,5
@@ -594,7 +594,7 @@ SaekiMiria,Exchange-1,Basic,Skill,0,G33,THE_KIN_BOSS,0,1.0000,7,0,1.0000,7
 SaekiMiria,Exchange-1,Basic,Skill,0,G33,VANTOM_BOSS,0,1.0000,11,0,1.0000,11
 SaekiMiria,Exchange-1,Basic,Skill,0,G33,VINE_SHAMBLER_NORMAL,1,0.2625,5,1,0.2625,5
 SaekiMiria,Exchange-1,Basic,Skill,0,G34,BYGONE_EFFIGY_ELITE,1,0.4000,5,1,0.4000,5
-SaekiMiria,Exchange-1,Basic,Skill,0,G34,BYRDONIS_ELITE,1,0.6250,5,1,0.6250,5
+SaekiMiria,Exchange-1,Basic,Skill,0,G34,BYRDONIS_ELITE,1,0.5625,5,1,0.5625,5
 SaekiMiria,Exchange-1,Basic,Skill,0,G34,CEREMONIAL_BEAST_BOSS,0,1.0000,8,0,1.0000,8
 SaekiMiria,Exchange-1,Basic,Skill,0,G34,CUBEX_CONSTRUCT_NORMAL,1,0.2750,5,1,0.2750,5
 SaekiMiria,Exchange-1,Basic,Skill,0,G34,FLYCONID_NORMAL,1,0.3500,6,1,0.3500,6
@@ -643,7 +643,7 @@ SaekiMiria,Exchange-1,Basic,Skill,0,G36,PHROG_PARASITE_ELITE,1,0.5000,8,1,0.5000
 SaekiMiria,Exchange-1,Basic,Skill,0,G36,RUBY_RAIDERS_NORMAL,1,0.2750,5,1,0.2750,5
 SaekiMiria,Exchange-1,Basic,Skill,0,G36,SLIMES_NORMAL,1,0.1125,5,1,0.1125,5
 SaekiMiria,Exchange-1,Basic,Skill,0,G36,SLITHERING_STRANGLER_NORMAL,1,0.3000,6,1,0.3000,6
-SaekiMiria,Exchange-1,Basic,Skill,0,G36,SNAPPING_JAXFRUIT_NORMAL,1,0.2750,5,1,0.2750,5
+SaekiMiria,Exchange-1,Basic,Skill,0,G36,SNAPPING_JAXFRUIT_NORMAL,1,0.1500,4,1,0.1500,4
 SaekiMiria,Exchange-1,Basic,Skill,0,G36,THE_KIN_BOSS,0,1.0000,9,0,1.0000,9
 SaekiMiria,Exchange-1,Basic,Skill,0,G36,VANTOM_BOSS,1,0.7500,10,1,0.7500,10
 SaekiMiria,Exchange-1,Basic,Skill,0,G36,VINE_SHAMBLER_NORMAL,1,0.2375,5,1,0.2375,5
@@ -684,7 +684,7 @@ SaekiMiria,Exchange-1,Basic,Skill,0,G38,THE_KIN_BOSS,0,1.0000,9,0,1.0000,9
 SaekiMiria,Exchange-1,Basic,Skill,0,G38,VANTOM_BOSS,0,1.0000,9,0,1.0000,9
 SaekiMiria,Exchange-1,Basic,Skill,0,G38,VINE_SHAMBLER_NORMAL,1,0.2625,8,1,0.2625,8
 SaekiMiria,Exchange-1,Basic,Skill,0,G39,BYGONE_EFFIGY_ELITE,1,0.7250,7,1,0.7250,7
-SaekiMiria,Exchange-1,Basic,Skill,0,G39,BYRDONIS_ELITE,1,0.5875,6,1,0.5875,6
+SaekiMiria,Exchange-1,Basic,Skill,0,G39,BYRDONIS_ELITE,1,0.4500,5,1,0.4500,5
 SaekiMiria,Exchange-1,Basic,Skill,0,G39,CEREMONIAL_BEAST_BOSS,0,1.0000,9,0,1.0000,9
 SaekiMiria,Exchange-1,Basic,Skill,0,G39,CUBEX_CONSTRUCT_NORMAL,1,0.1875,6,1,0.1875,6
 SaekiMiria,Exchange-1,Basic,Skill,0,G39,FLYCONID_NORMAL,1,0.0125,3,1,0.0125,3
@@ -779,14 +779,14 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,CEREMONIAL_BEAST_BOSS,0,1.0000,7
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,CUBEX_CONSTRUCT_NORMAL,1,0.2375,6,1,0.1125,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,FLYCONID_NORMAL,1,0.1875,7,1,0.2750,7
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,FOGMOG_NORMAL,1,0.2750,5,1,0.2750,5
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,INKLETS_NORMAL,1,0.2250,5,1,0.2250,5
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,INKLETS_NORMAL,1,0.3625,5,1,0.2250,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,MAWLER_NORMAL,1,0.1500,4,1,0.1500,4
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,NIBBITS_NORMAL,1,0.2250,5,1,0.2750,7
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,OVERGROWTH_CRAWLERS,1,0.2875,6,1,0.4375,8
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,PHROG_PARASITE_ELITE,1,0.8500,10,0,1.0000,9
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,RUBY_RAIDERS_NORMAL,1,0.2625,5,1,0.2500,4
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,SLIMES_NORMAL,1,0.2000,4,1,0.0500,4
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,SLITHERING_STRANGLER_NORMAL,1,0.2250,7,1,0.0625,6
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,SLITHERING_STRANGLER_NORMAL,1,0.3000,7,1,0.0625,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,SNAPPING_JAXFRUIT_NORMAL,1,0.4125,6,1,0.2875,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,THE_KIN_BOSS,1,0.6375,9,1,0.7000,9
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G4,VANTOM_BOSS,0,1.0000,10,0,1.0000,11
@@ -842,11 +842,11 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G7,RUBY_RAIDERS_NORMAL,0,1.0000,4,0
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G7,SLIMES_NORMAL,1,0.2750,5,1,0.3375,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G7,SLITHERING_STRANGLER_NORMAL,1,0.2500,5,1,0.2125,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G7,SNAPPING_JAXFRUIT_NORMAL,1,0.3125,6,1,0.3125,7
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G7,THE_KIN_BOSS,1,0.8500,10,1,0.6875,8
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G7,THE_KIN_BOSS,1,0.7875,10,1,0.6875,8
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G7,VANTOM_BOSS,0,1.0000,11,0,1.0000,10
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G7,VINE_SHAMBLER_NORMAL,1,0.3750,5,1,0.2875,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G8,BYGONE_EFFIGY_ELITE,1,0.3500,5,1,0.4000,6
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G8,BYRDONIS_ELITE,1,0.9250,7,0,1.0000,6
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G8,BYRDONIS_ELITE,1,0.7875,6,0,1.0000,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G8,CEREMONIAL_BEAST_BOSS,0,1.0000,9,0,1.0000,12
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G8,CUBEX_CONSTRUCT_NORMAL,1,0.1500,4,1,0.1500,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G8,FLYCONID_NORMAL,1,0.2750,7,1,0.5000,7
@@ -887,9 +887,9 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G10,CEREMONIAL_BEAST_BOSS,0,1.0000,
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G10,CUBEX_CONSTRUCT_NORMAL,1,0.1375,6,1,0.2000,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G10,FLYCONID_NORMAL,1,0.1500,4,1,0.0625,4
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G10,FOGMOG_NORMAL,1,0.1125,6,1,0.2625,7
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G10,INKLETS_NORMAL,1,0.2000,6,1,0.2875,5
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G10,INKLETS_NORMAL,1,0.2000,6,1,0.3625,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G10,MAWLER_NORMAL,1,0.4125,8,1,0.2875,6
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G10,NIBBITS_NORMAL,1,0.4000,7,1,0.3250,6
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G10,NIBBITS_NORMAL,1,0.4625,7,1,0.3250,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G10,OVERGROWTH_CRAWLERS,1,0.4500,6,1,0.1875,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G10,PHROG_PARASITE_ELITE,1,0.5375,8,1,0.9250,11
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G10,RUBY_RAIDERS_NORMAL,1,0.1750,5,1,0.1375,4
@@ -916,14 +916,14 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G11,SLITHERING_STRANGLER_NORMAL,1,0
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G11,SNAPPING_JAXFRUIT_NORMAL,1,0.4000,6,1,0.3250,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G11,THE_KIN_BOSS,0,1.0000,7,0,1.0000,8
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G11,VANTOM_BOSS,0,1.0000,11,0,1.0000,10
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G11,VINE_SHAMBLER_NORMAL,1,0.2750,5,1,0.3000,5
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G11,VINE_SHAMBLER_NORMAL,1,0.2750,5,1,0.3375,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G12,BYGONE_EFFIGY_ELITE,1,0.5625,7,1,0.3500,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G12,BYRDONIS_ELITE,1,0.8125,6,1,0.8000,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G12,CEREMONIAL_BEAST_BOSS,0,1.0000,9,1,0.8250,10
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G12,CUBEX_CONSTRUCT_NORMAL,1,0.1500,6,1,0.3500,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G12,FLYCONID_NORMAL,1,0.2625,5,1,0.3625,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G12,FOGMOG_NORMAL,1,0.2375,7,1,0.2500,6
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G12,INKLETS_NORMAL,1,0.2875,5,1,0.2875,5
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G12,INKLETS_NORMAL,1,0.2375,4,1,0.2375,4
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G12,MAWLER_NORMAL,1,0.1875,6,1,0.0500,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G12,NIBBITS_NORMAL,1,0.2250,5,1,0.2875,7
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G12,OVERGROWTH_CRAWLERS,1,0.4250,7,1,0.4250,7
@@ -942,7 +942,7 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G13,CUBEX_CONSTRUCT_NORMAL,1,0.2125
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G13,FLYCONID_NORMAL,1,0.2375,5,1,0.4000,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G13,FOGMOG_NORMAL,1,0.3250,7,1,0.1500,4
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G13,INKLETS_NORMAL,1,0.2125,5,1,0.2375,5
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G13,MAWLER_NORMAL,1,0.1125,5,1,0.0500,6
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G13,MAWLER_NORMAL,1,0.1125,6,1,0.0500,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G13,NIBBITS_NORMAL,1,0.3250,6,1,0.3625,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G13,OVERGROWTH_CRAWLERS,1,0.1375,6,1,0.3625,7
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G13,PHROG_PARASITE_ELITE,1,0.6750,11,1,0.2125,8
@@ -990,7 +990,7 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G15,THE_KIN_BOSS,0,1.0000,7,0,1.000
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G15,VANTOM_BOSS,1,0.8500,11,1,0.9875,11
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G15,VINE_SHAMBLER_NORMAL,1,0.3625,5,1,0.2500,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,BYGONE_EFFIGY_ELITE,1,0.6125,6,1,0.5875,7
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,BYRDONIS_ELITE,1,0.9750,7,1,0.9000,7
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,BYRDONIS_ELITE,1,0.9000,7,1,0.9000,7
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,CEREMONIAL_BEAST_BOSS,0,1.0000,9,0,1.0000,13
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,CUBEX_CONSTRUCT_NORMAL,1,0.0875,4,1,0.0250,4
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,FLYCONID_NORMAL,1,0.3500,6,1,0.1500,6
@@ -1000,7 +1000,7 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,MAWLER_NORMAL,1,0.0875,4,1,0.08
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,NIBBITS_NORMAL,1,0.3625,6,1,0.1375,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,OVERGROWTH_CRAWLERS,0,1.0000,7,0,1.0000,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,PHROG_PARASITE_ELITE,1,0.8875,10,0,1.0000,9
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,RUBY_RAIDERS_NORMAL,1,0.1500,5,1,0.1000,5
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,RUBY_RAIDERS_NORMAL,1,0.1125,5,1,0.1000,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,SLIMES_NORMAL,1,0.3625,9,1,0.2250,7
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,SLITHERING_STRANGLER_NORMAL,1,0.2250,5,1,0.0750,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G16,SNAPPING_JAXFRUIT_NORMAL,1,0.3375,7,1,0.3500,8
@@ -1031,7 +1031,7 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G18,CEREMONIAL_BEAST_BOSS,0,1.0000,
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G18,CUBEX_CONSTRUCT_NORMAL,1,0.1625,7,1,0.2875,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G18,FLYCONID_NORMAL,1,0.2625,5,1,0.0750,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G18,FOGMOG_NORMAL,1,0.1125,5,1,0.0125,5
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G18,INKLETS_NORMAL,1,0.2500,5,1,0.3000,5
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G18,INKLETS_NORMAL,1,0.2500,5,1,0.3250,4
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G18,MAWLER_NORMAL,1,0.4625,7,1,0.4125,7
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G18,NIBBITS_NORMAL,1,0.4750,6,1,0.4125,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G18,OVERGROWTH_CRAWLERS,1,0.2750,6,1,0.3625,6
@@ -1067,7 +1067,7 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G20,CEREMONIAL_BEAST_BOSS,0,1.0000,
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G20,CUBEX_CONSTRUCT_NORMAL,1,0.0750,4,1,0.3000,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G20,FLYCONID_NORMAL,1,0.2125,5,1,0.1125,4
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G20,FOGMOG_NORMAL,1,0.1875,6,1,0.1875,6
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G20,INKLETS_NORMAL,1,0.1375,5,1,0.2375,4
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G20,INKLETS_NORMAL,1,0.1875,5,1,0.2375,4
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G20,MAWLER_NORMAL,1,0.2125,6,1,0.1250,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G20,NIBBITS_NORMAL,1,0.2125,5,1,0.3375,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G20,OVERGROWTH_CRAWLERS,1,0.1750,4,1,0.1750,4
@@ -1114,7 +1114,7 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G22,SLITHERING_STRANGLER_NORMAL,1,0
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G22,SNAPPING_JAXFRUIT_NORMAL,1,0.5250,7,1,0.4375,7
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G22,THE_KIN_BOSS,0,1.0000,11,0,1.0000,13
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G22,VANTOM_BOSS,0,1.0000,11,0,1.0000,11
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G22,VINE_SHAMBLER_NORMAL,1,0.2375,4,1,0.2125,5
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G22,VINE_SHAMBLER_NORMAL,1,0.2875,6,1,0.2125,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G23,BYGONE_EFFIGY_ELITE,1,0.6250,6,1,0.6250,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G23,BYRDONIS_ELITE,1,0.9375,7,1,0.7375,7
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G23,CEREMONIAL_BEAST_BOSS,0,1.0000,13,0,1.0000,13
@@ -1141,7 +1141,7 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G24,FLYCONID_NORMAL,1,0.2875,5,1,0.
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G24,FOGMOG_NORMAL,1,0.1500,5,1,0.2250,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G24,INKLETS_NORMAL,1,0.2000,4,1,0.2375,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G24,MAWLER_NORMAL,1,0.1625,5,1,0.1750,4
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G24,NIBBITS_NORMAL,1,0.4625,7,1,0.3875,7
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G24,NIBBITS_NORMAL,1,0.4625,7,1,0.4500,7
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G24,OVERGROWTH_CRAWLERS,0,1.0000,5,0,1.0000,4
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G24,PHROG_PARASITE_ELITE,1,0.6500,9,1,0.4250,7
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G24,RUBY_RAIDERS_NORMAL,1,0.4875,5,1,0.4500,4
@@ -1186,7 +1186,7 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G26,SLITHERING_STRANGLER_NORMAL,1,0
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G26,SNAPPING_JAXFRUIT_NORMAL,1,0.4125,5,1,0.3750,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G26,THE_KIN_BOSS,0,1.0000,7,0,1.0000,10
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G26,VANTOM_BOSS,0,1.0000,10,0,1.0000,10
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G26,VINE_SHAMBLER_NORMAL,1,0.1875,7,1,0.3000,6
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G26,VINE_SHAMBLER_NORMAL,1,0.1875,7,1,0.2250,8
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G27,BYGONE_EFFIGY_ELITE,1,0.8250,8,1,0.6250,7
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G27,BYRDONIS_ELITE,1,0.7000,6,1,0.6375,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G27,CEREMONIAL_BEAST_BOSS,0,1.0000,9,0,1.0000,10
@@ -1206,7 +1206,7 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G27,THE_KIN_BOSS,0,1.0000,7,0,1.000
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G27,VANTOM_BOSS,0,1.0000,11,0,1.0000,10
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G27,VINE_SHAMBLER_NORMAL,1,0.2875,6,1,0.2750,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G28,BYGONE_EFFIGY_ELITE,1,0.5625,6,1,0.5625,7
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G28,BYRDONIS_ELITE,0,1.0000,7,1,0.7750,6
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G28,BYRDONIS_ELITE,0,1.0000,7,1,0.7000,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G28,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,9
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G28,CUBEX_CONSTRUCT_NORMAL,1,0.2250,4,1,0.0750,3
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G28,FLYCONID_NORMAL,1,0.1750,4,1,0.1500,5
@@ -1314,7 +1314,7 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G33,THE_KIN_BOSS,0,1.0000,7,0,1.000
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G33,VANTOM_BOSS,1,0.9500,8,0,1.0000,11
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G33,VINE_SHAMBLER_NORMAL,1,0.3375,5,1,0.2625,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G34,BYGONE_EFFIGY_ELITE,1,0.6375,6,1,0.4000,5
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G34,BYRDONIS_ELITE,1,0.9750,7,1,0.6250,5
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G34,BYRDONIS_ELITE,1,0.9750,7,1,0.5625,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G34,CEREMONIAL_BEAST_BOSS,0,1.0000,7,0,1.0000,8
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G34,CUBEX_CONSTRUCT_NORMAL,1,0.2375,6,1,0.2750,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G34,FLYCONID_NORMAL,1,0.0625,5,1,0.3500,6
@@ -1363,7 +1363,7 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G36,PHROG_PARASITE_ELITE,1,0.6750,8
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G36,RUBY_RAIDERS_NORMAL,1,0.3375,5,1,0.2750,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G36,SLIMES_NORMAL,1,0.0125,4,1,0.1125,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G36,SLITHERING_STRANGLER_NORMAL,1,0.3000,6,1,0.3000,6
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G36,SNAPPING_JAXFRUIT_NORMAL,1,0.1500,4,1,0.2750,5
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G36,SNAPPING_JAXFRUIT_NORMAL,1,0.1500,4,1,0.1500,4
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G36,THE_KIN_BOSS,0,1.0000,11,0,1.0000,9
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G36,VANTOM_BOSS,1,0.9375,11,1,0.7500,10
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G36,VINE_SHAMBLER_NORMAL,1,0.2375,5,1,0.2375,5
@@ -1404,7 +1404,7 @@ SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G38,THE_KIN_BOSS,0,1.0000,8,0,1.000
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G38,VANTOM_BOSS,0,1.0000,9,0,1.0000,9
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G38,VINE_SHAMBLER_NORMAL,1,0.3500,5,1,0.2625,8
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G39,BYGONE_EFFIGY_ELITE,1,0.7250,7,1,0.7250,7
-SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G39,BYRDONIS_ELITE,1,0.6250,5,1,0.5875,6
+SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G39,BYRDONIS_ELITE,1,0.6875,6,1,0.4500,5
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G39,CEREMONIAL_BEAST_BOSS,0,1.0000,9,0,1.0000,9
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G39,CUBEX_CONSTRUCT_NORMAL,1,0.2250,5,1,0.1875,6
 SaekiMiria,StrikeSaekiMiria+1,Basic,Attack,1,G39,FLYCONID_NORMAL,1,0.1750,4,1,0.0125,3

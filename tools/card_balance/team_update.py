@@ -42,7 +42,9 @@ def four():
     m, n = F["model"], 0
     for key, v in two["cards"].items():
         ch, k = key.split("|")
-        if ch not in m["chars"] or key in F["cards"] and F["sig"].get(key) == two["sig"].get(key):
+        # measured again although the card is the same: the bot plays it differently now
+        again = ch in a.chars.split(",") and k in a.cards.split(",")
+        if ch not in m["chars"] or not again and key in F["cards"] and F["sig"].get(key) == two["sig"].get(key):
             continue
         c = m["chars"][ch]
         power = float((kind.get((ch, k)) or kind.get(("Common", k))) == "Power")

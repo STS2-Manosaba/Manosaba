@@ -171,6 +171,8 @@ sealed class Policy
         ["nano_hallu_val"] = (0, 0, 3),      // Nanoka HallucinationMagic play value
         ["nano_vars"] = (0, 0, 1),           // Nanoka: Snipe extra damage counted twice, BouncingShot also hits the others, BestInfoMagic does nothing, Cooking per status
         ["nano_elec"] = (0, 0, 1),           // Nanoka: Electrocution hits random enemies, not all of them
+        ["nano_supp"] = (0, 0, 1.5),         // Nanoka: SurppressiveShooting hits three times and stuns (the attack it stops counts as Block)
+        ["maxhp_rule"] = (0, 0, 3),          // BalancedNutrition: value of 1 permanent Max HP
         ["nano_wlm"] = (0, 0, 3),            // Nanoka: WitchLanguageMastery returns every hit taken (blocked too) to all enemies
         ["nano_seq"] = (0, 0, 1),            // Nanoka: 0-cost Majoka skills (Trauma) before the attacks they raise
         ["nano_safe"] = (0, 0, 1.5),         // Nanoka: a turn without any unblocked damage heals / revives the guard: value of 1 guard HP relative to 1 own HP
@@ -4059,7 +4061,7 @@ sealed class Policy
         if (this["leia9_hold"] > 0 && n == "GazeGuiding" && c.Keywords.Contains(CardKeyword.Retain) && enemies.Count > 0)
         {
             double pct = 0.5 + 0.5 * Math.Min(1, majoka / 100.0);
-            double nowHit = enemies.Max(e => (double)ThreatOf(e, player)), next = enemies.Max(e => (double)NextThreat(e, player));
+            double nowHit = enemies.Select(e => (double)ThreatOf(e, player)).DefaultIfEmpty(0).Max(), next = enemies.Select(e => (double)NextThreat(e, player)).DefaultIfEmpty(0).Max();
             if (RemainingTurns(player, pcs, enemies) > 1.3) other -= this["leia9_hold"] * this["w_hp_taken"] * 0.7 * pct * Math.Max(0, next - nowHit);
         }
         double mk = MajokaGain(c);
@@ -4996,7 +4998,7 @@ sealed class Policy
                     }
                     dmg += this["guil_exact"] * best;
                 }
-                else dmg += bt / 100.0 * enemies.Min(e => e.MaxHp);
+                else dmg += bt / 100.0 * enemies.Select(e => e.MaxHp).DefaultIfEmpty(0).Min();
             }
             double block = CardBlock(c); block += RelicRules.ExtraBlock(c, player);
             if (leia && this["leia_true_blk"] > 0 && c.Type != CardType.Power)
@@ -5037,6 +5039,8 @@ sealed class Policy
             if (this["warden_rule"] > 0 && c.GetType().Name == "WardenCommand")
                 other += this["warden_rule"] * pcs.Hand.Cards.Concat(pcs.DrawPile.Cards).Concat(pcs.DiscardPile.Cards).Count(IsExecution);
             // 持家：本回合力量（HouseKeepingPower），不是永久力量 → 只算本回合手上付得起的其他攻擊段數
+            if (this["maxhp_rule"] > 0 && c.GetType().Name == "BalancedNutrition")
+                other += this["maxhp_rule"] * Var(c, "MaxHp") - (this["power_turns"] > 0 ? 0.5 : 0);
             if (this["temp_str_rule"] > 0 && c.GetType().Name == "HouseKeeping")
             {
                 int leftE = energy - cost;
@@ -5943,8 +5947,8 @@ sealed class Policy
                 noah.Adjust(c, remTurns.Value, ref dmg, ref block, ref other, ref prio, ref gain);
             }
             double nAoe = 0;
-            if (nano && !NanokaRules.Adjust(this, c, player, combat, pcs, enemies, energy - cost, ref dmg, ref nAoe, ref block, ref other, ref prio)) continue;
-            if (xf == "KurobeNanoka" && !NanokaRules.Adjust(gP![xf], c, player, combat, pcs, enemies, energy - cost, ref dmg, ref nAoe, ref block, ref other, ref prio)) continue;
+            if (nano && !NanokaRules.Adjust(this, c, player, combat, pcs, enemies, energy - cost, ref dmg, ref nAoe, ref block, ref other, ref prio, ref tgt)) continue;
+            if (xf == "KurobeNanoka" && !NanokaRules.Adjust(gP![xf], c, player, combat, pcs, enemies, energy - cost, ref dmg, ref nAoe, ref block, ref other, ref prio, ref tgt)) continue;
             if (sherry || xf == "TachibanaSherry")
             {
                 remTurns ??= RemainingTurns(player, pcs, enemies);
@@ -6862,7 +6866,7 @@ sealed class Policy
                     // Doom kills at HP <= stacks and stays: worth its stacks in damage; Unlucky hits every turn for the rest of the fight
                     double worth = mul * (mDoom + S("DoomPower")) + Dot(mul * (mPoison + S("PoisonPower"))) + Dot(mul * (mBurn + S("BurnPower")))
                                    + mul * (mUnlucky + S("UnluckyPower")) * turnsT;
-                    double cap = lt.Target != null ? lt.Target.CurrentHp + lt.Target.Block : enemies.Max(e => e.CurrentHp + e.Block);
+                    double cap = lt.Target != null ? lt.Target.CurrentHp + lt.Target.Block : enemies.Select(e => e.CurrentHp + e.Block).DefaultIfEmpty(0).Max();   // a boss between two forms: nobody there
                     double soft2 = this["w_vuln"] * Math.Min(mul * (mVuln + S("VulnerablePower")), turnsT) + this["w_weak"] * Math.Min(mul * (mWeak + S("WeakPower")), turnsT);
                     v += mP["miria_luck"] * (this["w_damage"] * Math.Min(worth, cap) / 10.0 + soft2);
                     if (worth + soft2 <= 0) v -= 10;

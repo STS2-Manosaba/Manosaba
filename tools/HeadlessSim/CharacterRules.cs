@@ -437,7 +437,7 @@ static class EmaRules
             if (burn > 0 && enemies.Count > 0)
             {
                 int k = c.TargetType == TargetType.AllEnemies ? enemies.Count : 1;
-                double perFoe = Math.Min(burn * ticks, 0.7 * enemies.Max(e => e.CurrentHp));
+                double perFoe = Math.Min(burn * ticks, 0.7 * enemies.Select(e => e.CurrentHp).DefaultIfEmpty(0).Max());
                 other += k * w10 * perFoe - (n == "WhatIsEmasMagic" ? 0 : k * p["w_dot"] * burn);
             }
         }
@@ -1294,7 +1294,8 @@ static class NanokaRules
 
     /// <summary>Correct one candidate. false = do not play it now.</summary>
     public static bool Adjust(Policy p, CardModel c, Player player, ICombatState combat, PlayerCombatState pcs,
-        List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies, int energyLeft, ref double dmg, ref double aoeDmg, ref double block, ref double other, ref int prio)
+        List<MegaCrit.Sts2.Core.Entities.Creatures.Creature> enemies, int energyLeft, ref double dmg, ref double aoeDmg, ref double block, ref double other, ref int prio,
+        ref MegaCrit.Sts2.Core.Entities.Creatures.Creature? tgt)
     {
         if (p["nano_acc"] > 0 && GivesAccurate(c))
         {
@@ -1345,6 +1346,14 @@ static class NanokaRules
             case "Electrocution" when p["nano_elec"] > 0 && enemies.Count > 1:
                 dmg /= enemies.Count;
                 break;
+            case "SurppressiveShooting" when p["nano_supp"] > 0 && enemies.Count > 0:
+            {
+                dmg *= 3;
+                var foe = enemies.OrderByDescending(e => (double)Policy.ThreatOf(e, player)).First();
+                tgt = foe;
+                block += p["nano_supp"] * Math.Min((double)Policy.ThreatOf(foe, player), Math.Max(0, Policy.IncomingDamage(player, combat) - player.Creature.Block));
+                break;
+            }
             case "WitchLanguageMastery" when p["nano_wlm"] > 0:
             {
                 double turns = Policy.RemainingTurns(player, pcs, enemies);

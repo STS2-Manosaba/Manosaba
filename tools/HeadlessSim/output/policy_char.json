@@ -60,6 +60,7 @@
   "nano_suicide": 1,
   "nano_vars": 1,
   "nano_elec": 1,
+  "nano_supp": 1,
   "nano_wlm": 1,
   "nano_guard": 1,
   "guard_cost": 0.8,
@@ -136,6 +137,7 @@
   "hanna_sherry": 1
  },
  "SaekiMiria": {
+  "maxhp_rule": 1,
   "w_self_debuff": 0.3,
   "pp_elite_death_pen": 0,
   "miria_shard": 12,

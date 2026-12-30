@@ -202,7 +202,7 @@ KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G12,BYRDONIS_ELITE,1,0.7667,5,1,
 KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G12,CEREMONIAL_BEAST_BOSS,0,1.0000,5,0,1.0000,6
 KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G12,CUBEX_CONSTRUCT_NORMAL,1,0.0333,4,1,0.0333,4
 KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G12,FLYCONID_NORMAL,1,0.2167,5,1,0.1333,5
-KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G12,FOGMOG_NORMAL,1,0.9000,11,1,0.4833,8
+KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G12,FOGMOG_NORMAL,1,0.8500,10,1,0.4833,8
 KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G12,INKLETS_NORMAL,1,0.2333,4,1,0.2333,4
 KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G12,MAWLER_NORMAL,1,0.0000,3,1,0.3000,5
 KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G12,NIBBITS_NORMAL,1,0.1333,5,1,0.1333,5
@@ -585,7 +585,7 @@ KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G33,INKLETS_NORMAL,1,0.2167,4,1,
 KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G33,MAWLER_NORMAL,1,0.0667,4,1,0.1333,5
 KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G33,NIBBITS_NORMAL,1,0.5333,6,1,0.2667,6
 KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G33,OVERGROWTH_CRAWLERS,1,0.0833,5,1,0.0833,6
-KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G33,PHROG_PARASITE_ELITE,1,0.2833,7,1,0.2667,9
+KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G33,PHROG_PARASITE_ELITE,1,0.2833,7,1,0.3333,9
 KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G33,RUBY_RAIDERS_NORMAL,1,0.2500,4,1,0.3667,5
 KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G33,SLIMES_NORMAL,1,0.2000,6,1,0.2000,6
 KurobeNanoka,DefendKurobeNanoka-1,Basic,Skill,1,G33,SLITHERING_STRANGLER_NORMAL,1,0.2500,5,1,0.1833,5
@@ -767,7 +767,7 @@ KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G3,NIBBITS_NORMAL,1,0.2000,6,1,0
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G3,OVERGROWTH_CRAWLERS,1,0.3167,6,1,0.0833,6
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G3,PHROG_PARASITE_ELITE,1,0.4167,7,1,0.3167,9
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G3,RUBY_RAIDERS_NORMAL,1,0.0833,5,1,0.2000,4
-KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G3,SLIMES_NORMAL,1,0.1833,6,1,0.3500,7
+KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G3,SLIMES_NORMAL,1,0.1833,7,1,0.3500,7
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G3,SLITHERING_STRANGLER_NORMAL,1,0.1667,6,1,0.0000,6
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G3,SNAPPING_JAXFRUIT_NORMAL,1,0.4000,6,1,0.0333,5
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G3,THE_KIN_BOSS,0,1.0000,9,0,1.0000,8
@@ -824,7 +824,7 @@ KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G6,RUBY_RAIDERS_NORMAL,1,0.4333,
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G6,SLIMES_NORMAL,1,0.3667,7,1,0.3667,6
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G6,SLITHERING_STRANGLER_NORMAL,1,0.0000,5,1,0.0000,5
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G6,SNAPPING_JAXFRUIT_NORMAL,1,0.2000,5,1,0.1167,5
-KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G6,THE_KIN_BOSS,0,1.0000,9,0,1.0000,7
+KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G6,THE_KIN_BOSS,0,1.0000,7,0,1.0000,7
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G6,VANTOM_BOSS,0,1.0000,9,0,1.0000,10
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G6,VINE_SHAMBLER_NORMAL,1,0.2667,4,1,0.2667,4
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G7,BYGONE_EFFIGY_ELITE,1,0.8333,7,1,0.8333,7
@@ -1017,7 +1017,7 @@ KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G17,INKLETS_NORMAL,1,0.2000,5,1,
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G17,MAWLER_NORMAL,1,0.3000,5,1,0.1333,5
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G17,NIBBITS_NORMAL,1,0.3667,5,1,0.2833,6
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G17,OVERGROWTH_CRAWLERS,1,0.0833,6,1,0.5000,7
-KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G17,PHROG_PARASITE_ELITE,1,0.6000,9,1,0.6500,8
+KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G17,PHROG_PARASITE_ELITE,1,0.5500,9,1,0.6500,8
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G17,RUBY_RAIDERS_NORMAL,1,0.2667,5,1,0.2667,5
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G17,SLIMES_NORMAL,1,0.4333,6,1,0.3500,6
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G17,SLITHERING_STRANGLER_NORMAL,1,0.1000,5,1,0.0333,6
@@ -1057,7 +1057,7 @@ KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G19,PHROG_PARASITE_ELITE,1,0.416
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G19,RUBY_RAIDERS_NORMAL,1,0.3667,4,1,0.3333,4
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G19,SLIMES_NORMAL,1,0.1000,6,1,0.1833,6
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G19,SLITHERING_STRANGLER_NORMAL,1,0.1333,5,1,0.1000,6
-KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G19,SNAPPING_JAXFRUIT_NORMAL,1,0.3333,6,1,0.1000,6
+KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G19,SNAPPING_JAXFRUIT_NORMAL,1,0.3833,5,1,0.1000,6
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G19,THE_KIN_BOSS,0,1.0000,7,0,1.0000,10
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G19,VANTOM_BOSS,0,1.0000,7,0,1.0000,10
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G19,VINE_SHAMBLER_NORMAL,1,0.2667,4,1,0.1833,4
@@ -1125,7 +1125,7 @@ KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G23,INKLETS_NORMAL,1,0.1667,5,1,
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G23,MAWLER_NORMAL,1,0.2000,5,1,0.2000,5
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G23,NIBBITS_NORMAL,1,0.1333,5,1,0.0500,5
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G23,OVERGROWTH_CRAWLERS,1,0.1667,5,1,0.1000,6
-KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G23,PHROG_PARASITE_ELITE,1,0.2000,9,1,0.6833,9
+KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G23,PHROG_PARASITE_ELITE,1,0.2500,8,1,0.6833,9
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G23,RUBY_RAIDERS_NORMAL,1,0.3000,5,1,0.2000,4
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G23,SLIMES_NORMAL,1,0.0167,6,1,0.1833,6
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G23,SLITHERING_STRANGLER_NORMAL,1,0.3333,6,1,0.1667,6
@@ -1155,7 +1155,7 @@ KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G25,BYGONE_EFFIGY_ELITE,0,1.0000
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G25,BYRDONIS_ELITE,1,0.6833,5,1,0.9000,6
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G25,CEREMONIAL_BEAST_BOSS,0,1.0000,6,0,1.0000,6
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G25,CUBEX_CONSTRUCT_NORMAL,1,0.2667,5,1,0.2667,5
-KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G25,FLYCONID_NORMAL,1,0.3667,6,1,0.3167,5
+KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G25,FLYCONID_NORMAL,1,0.2000,5,1,0.3167,5
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G25,FOGMOG_NORMAL,1,0.3833,7,0,1.0000,10
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G25,INKLETS_NORMAL,1,0.1167,4,1,0.2667,5
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G25,MAWLER_NORMAL,1,0.0167,4,1,0.0167,4
@@ -1305,7 +1305,7 @@ KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G33,INKLETS_NORMAL,1,0.2667,5,1,
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G33,MAWLER_NORMAL,1,0.0000,4,1,0.1333,5
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G33,NIBBITS_NORMAL,1,0.1333,5,1,0.2667,6
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G33,OVERGROWTH_CRAWLERS,1,0.1500,6,1,0.0833,6
-KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G33,PHROG_PARASITE_ELITE,1,0.2000,8,1,0.2667,9
+KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G33,PHROG_PARASITE_ELITE,1,0.2000,8,1,0.3333,9
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G33,RUBY_RAIDERS_NORMAL,1,0.1000,5,1,0.3667,5
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G33,SLIMES_NORMAL,1,0.2000,6,1,0.2000,6
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G33,SLITHERING_STRANGLER_NORMAL,1,0.1833,5,1,0.1833,5
@@ -1361,7 +1361,7 @@ KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G36,NIBBITS_NORMAL,1,0.0500,5,1,
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G36,OVERGROWTH_CRAWLERS,1,0.2500,5,1,0.1667,5
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G36,PHROG_PARASITE_ELITE,1,0.1833,8,1,0.9167,10
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G36,RUBY_RAIDERS_NORMAL,1,0.4500,4,1,0.3000,4
-KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G36,SLIMES_NORMAL,1,0.0167,5,1,0.1000,5
+KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G36,SLIMES_NORMAL,1,0.0167,6,1,0.1000,5
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G36,SLITHERING_STRANGLER_NORMAL,1,0.1667,5,1,0.1667,5
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G36,SNAPPING_JAXFRUIT_NORMAL,1,0.0833,4,1,0.1833,5
 KurobeNanoka,TraumaKurobeNanoka+1,Basic,Skill,0,G36,THE_KIN_BOSS,0,1.0000,10,0,1.0000,10

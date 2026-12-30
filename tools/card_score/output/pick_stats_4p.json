@@ -6073,8 +6073,8 @@
 302
 ],
 "KurobeNanoka|SurppressiveShooting": [
-0.18,
-0.414,
+0.434,
+0.386,
 0,
 {
 "act1": {
@@ -6093,7 +6093,7 @@
 "se": 0
 }
 },
-232
+0
 ],
 "KurobeNanoka|TakeCover": [
 0.393,
@@ -8994,8 +8994,8 @@
 457
 ],
 "SaekiMiria|BalancedNutrition": [
-0.196,
-0.434,
+1.169,
+0.405,
 0,
 {
 "act1": {
@@ -9014,7 +9014,7 @@
 "se": 0
 }
 },
-104
+0
 ],
 "SaekiMiria|BodySlam": [
 0.2,
