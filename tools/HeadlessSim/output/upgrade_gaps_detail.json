@@ -785,270 +785,6 @@
   "n": 132,
   "used": 0.048
  },
- "HikamiMeruru|Alibi": {
-  "gap": -0.006,
-  "se": 0.127,
-  "n": 132,
-  "used": -0.0
- },
- "HikamiMeruru|AutomatedPotionMix": {
-  "gap": -0.205,
-  "se": 0.168,
-  "n": 132,
-  "used": -0.122
- },
- "HikamiMeruru|Boulders": {
-  "gap": 0.394,
-  "se": 0.15,
-  "n": 132,
-  "used": 0.344
- },
- "HikamiMeruru|Bullseye": {
-  "gap": 0.398,
-  "se": 0.134,
-  "n": 132,
-  "used": 0.357
- },
- "HikamiMeruru|CollectData": {
-  "gap": -0.125,
-  "se": 0.142,
-  "n": 132,
-  "used": -0.054
- },
- "HikamiMeruru|CollectPotions": {
-  "gap": 0.147,
-  "se": 0.106,
-  "n": 132,
-  "used": 0.097
- },
- "HikamiMeruru|ConcentratedFire": {
-  "gap": 0.225,
-  "se": 0.124,
-  "n": 132,
-  "used": 0.172
- },
- "HikamiMeruru|DeathPendulum": {
-  "gap": 0.249,
-  "se": 0.143,
-  "n": 132,
-  "used": 0.188
- },
- "HikamiMeruru|Dissolve": {
-  "gap": -0.051,
-  "se": 0.082,
-  "n": 132,
-  "used": -0.014
- },
- "HikamiMeruru|Electrocution": {
-  "gap": 0.449,
-  "se": 0.124,
-  "n": 132,
-  "used": 0.417
- },
- "HikamiMeruru|ForgeSpear": {
-  "gap": -0.148,
-  "se": 0.172,
-  "n": 132,
-  "used": -0.063
- },
- "HikamiMeruru|FortuneTelling": {
-  "gap": 0.058,
-  "se": 0.137,
-  "n": 132,
-  "used": 0.009
- },
- "HikamiMeruru|FutureOfPotions": {
-  "gap": 0.503,
-  "se": 0.137,
-  "n": 132,
-  "used": 0.469
- },
- "HikamiMeruru|Gallows": {
-  "gap": 0.821,
-  "se": 0.183,
-  "n": 132,
-  "used": 0.782
- },
- "HikamiMeruru|GrandHeal": {
-  "gap": 0.232,
-  "se": 0.105,
-  "n": 132,
-  "used": 0.192
- },
- "HikamiMeruru|Guillotine": {
-  "gap": 0.217,
-  "se": 0.092,
-  "n": 132,
-  "used": 0.184
- },
- "HikamiMeruru|HikamiMeruruExaid": {
-  "gap": 0.246,
-  "se": 0.104,
-  "n": 132,
-  "used": 0.208
- },
- "HikamiMeruru|Hotpot": {
-  "gap": 0.544,
-  "se": 0.155,
-  "n": 132,
-  "used": 0.504
- },
- "HikamiMeruru|HouseKeeping": {
-  "gap": -0.003,
-  "se": 0.018,
-  "n": 132,
-  "used": -0.0
- },
- "HikamiMeruru|Immolation": {
-  "gap": 0.449,
-  "se": 0.143,
-  "n": 132,
-  "used": 0.408
- },
- "HikamiMeruru|Incitement": {
-  "gap": -0.131,
-  "se": 0.104,
-  "n": 132,
-  "used": -0.081
- },
- "HikamiMeruru|IronMaiden": {
-  "gap": 0.303,
-  "se": 0.124,
-  "n": 132,
-  "used": 0.259
- },
- "HikamiMeruru|MeruruInfirmary": {
-  "gap": 0.071,
-  "se": 0.073,
-  "n": 132,
-  "used": 0.035
- },
- "HikamiMeruru|NanokaPuzzle": {
-  "gap": 0.052,
-  "se": 0.064,
-  "n": 132,
-  "used": 0.021
- },
- "HikamiMeruru|OpeningStatement": {
-  "gap": 0.116,
-  "se": 0.083,
-  "n": 132,
-  "used": 0.078
- },
- "HikamiMeruru|PicnicTime": {
-  "gap": 0.351,
-  "se": 0.191,
-  "n": 132,
-  "used": 0.272
- },
- "HikamiMeruru|PiercingDeathSpear": {
-  "gap": 0.436,
-  "se": 0.152,
-  "n": 132,
-  "used": 0.389
- },
- "HikamiMeruru|PotionFactory": {
-  "gap": 0.434,
-  "se": 0.205,
-  "n": 132,
-  "used": 0.355
- },
- "HikamiMeruru|PotionThrow": {
-  "gap": 0.322,
-  "se": 0.109,
-  "n": 132,
-  "used": 0.289
- },
- "HikamiMeruru|Prepare": {
-  "gap": 0.19,
-  "se": 0.129,
-  "n": 132,
-  "used": 0.129
- },
- "HikamiMeruru|PrimalPotionPower": {
-  "gap": -0.014,
-  "se": 0.015,
-  "n": 132,
-  "used": -0.007
- },
- "HikamiMeruru|Prison": {
-  "gap": 0.417,
-  "se": 0.144,
-  "n": 132,
-  "used": 0.372
- },
- "HikamiMeruru|QuickHeal": {
-  "gap": 0.467,
-  "se": 0.133,
-  "n": 132,
-  "used": 0.432
- },
- "HikamiMeruru|RawTellOwk": {
-  "gap": 0.118,
-  "se": 0.158,
-  "n": 132,
-  "used": 0.042
- },
- "HikamiMeruru|ShotsFired": {
-  "gap": 0.613,
-  "se": 0.169,
-  "n": 132,
-  "used": 0.569
- },
- "HikamiMeruru|SimpleSpear": {
-  "gap": 0.427,
-  "se": 0.122,
-  "n": 132,
-  "used": 0.395
- },
- "HikamiMeruru|SleepingPill": {
-  "gap": -0.251,
-  "se": 0.208,
-  "n": 132,
-  "used": -0.149
- },
- "HikamiMeruru|Suicide": {
-  "gap": -0.068,
-  "se": 0.06,
-  "n": 132,
-  "used": -0.038
- },
- "HikamiMeruru|Wall": {
-  "gap": 0.158,
-  "se": 0.132,
-  "n": 132,
-  "used": 0.094
- },
- "HikamiMeruru|WardenCommand": {
-  "gap": 0.666,
-  "se": 0.227,
-  "n": 132,
-  "used": 0.596
- },
- "HikamiMeruru|WitchLanguageMastery": {
-  "gap": 0.385,
-  "se": 0.124,
-  "n": 132,
-  "used": 0.348
- },
- "HikamiMeruru|WitchesCauldron": {
-  "gap": 0.507,
-  "se": 0.182,
-  "n": 132,
-  "used": 0.449
- },
- "HikamiMeruru|WorldVanquisher": {
-  "gap": 0.442,
-  "se": 0.154,
-  "n": 132,
-  "used": 0.394
- },
- "HikamiMeruru|YukiBackflip": {
-  "gap": 0.233,
-  "se": 0.121,
-  "n": 132,
-  "used": 0.184
- },
  "HasumiLeia|AdvancedProjection": {
   "gap": -0.041,
   "se": 0.125,
@@ -4138,5 +3874,269 @@
   "se": 0.089,
   "n": 132,
   "used": 0.092
+ },
+ "HikamiMeruru|Alibi": {
+  "gap": 0.374,
+  "se": 0.192,
+  "n": 132,
+  "used": 0.296
+ },
+ "HikamiMeruru|AutomatedPotionMix": {
+  "gap": 0.203,
+  "se": 0.152,
+  "n": 132,
+  "used": 0.13
+ },
+ "HikamiMeruru|Boulders": {
+  "gap": 0.304,
+  "se": 0.095,
+  "n": 132,
+  "used": 0.277
+ },
+ "HikamiMeruru|Bullseye": {
+  "gap": 0.282,
+  "se": 0.131,
+  "n": 132,
+  "used": 0.232
+ },
+ "HikamiMeruru|CollectData": {
+  "gap": 0.217,
+  "se": 0.157,
+  "n": 132,
+  "used": 0.142
+ },
+ "HikamiMeruru|CollectPotions": {
+  "gap": 0.032,
+  "se": 0.077,
+  "n": 132,
+  "used": 0.005
+ },
+ "HikamiMeruru|ConcentratedFire": {
+  "gap": 0.437,
+  "se": 0.161,
+  "n": 132,
+  "used": 0.384
+ },
+ "HikamiMeruru|DeathPendulum": {
+  "gap": 0.142,
+  "se": 0.116,
+  "n": 132,
+  "used": 0.085
+ },
+ "HikamiMeruru|Dissolve": {
+  "gap": 0.149,
+  "se": 0.102,
+  "n": 132,
+  "used": 0.101
+ },
+ "HikamiMeruru|Electrocution": {
+  "gap": 0.356,
+  "se": 0.131,
+  "n": 132,
+  "used": 0.313
+ },
+ "HikamiMeruru|ForgeSpear": {
+  "gap": -0.235,
+  "se": 0.133,
+  "n": 132,
+  "used": -0.178
+ },
+ "HikamiMeruru|FortuneTelling": {
+  "gap": 0.154,
+  "se": 0.164,
+  "n": 132,
+  "used": 0.072
+ },
+ "HikamiMeruru|FutureOfPotions": {
+  "gap": 0.473,
+  "se": 0.129,
+  "n": 132,
+  "used": 0.44
+ },
+ "HikamiMeruru|Gallows": {
+  "gap": 0.239,
+  "se": 0.122,
+  "n": 132,
+  "used": 0.19
+ },
+ "HikamiMeruru|GrandHeal": {
+  "gap": 0.332,
+  "se": 0.153,
+  "n": 132,
+  "used": 0.274
+ },
+ "HikamiMeruru|Guillotine": {
+  "gap": 0.129,
+  "se": 0.088,
+  "n": 132,
+  "used": 0.087
+ },
+ "HikamiMeruru|HikamiMeruruExaid": {
+  "gap": 0.457,
+  "se": 0.173,
+  "n": 132,
+  "used": 0.4
+ },
+ "HikamiMeruru|Hotpot": {
+  "gap": 0.277,
+  "se": 0.108,
+  "n": 132,
+  "used": 0.24
+ },
+ "HikamiMeruru|HouseKeeping": {
+  "gap": -0.013,
+  "se": 0.071,
+  "n": 132,
+  "used": -0.0
+ },
+ "HikamiMeruru|Immolation": {
+  "gap": 0.367,
+  "se": 0.102,
+  "n": 132,
+  "used": 0.34
+ },
+ "HikamiMeruru|Incitement": {
+  "gap": -0.143,
+  "se": 0.096,
+  "n": 132,
+  "used": -0.098
+ },
+ "HikamiMeruru|IronMaiden": {
+  "gap": 0.232,
+  "se": 0.109,
+  "n": 132,
+  "used": 0.19
+ },
+ "HikamiMeruru|MeruruInfirmary": {
+  "gap": 0.172,
+  "se": 0.093,
+  "n": 132,
+  "used": 0.133
+ },
+ "HikamiMeruru|NanokaPuzzle": {
+  "gap": 0.091,
+  "se": 0.077,
+  "n": 132,
+  "used": 0.053
+ },
+ "HikamiMeruru|OpeningStatement": {
+  "gap": 0.053,
+  "se": 0.039,
+  "n": 132,
+  "used": 0.034
+ },
+ "HikamiMeruru|PicnicTime": {
+  "gap": 0.308,
+  "se": 0.155,
+  "n": 132,
+  "used": 0.246
+ },
+ "HikamiMeruru|PiercingDeathSpear": {
+  "gap": 0.518,
+  "se": 0.196,
+  "n": 132,
+  "used": 0.454
+ },
+ "HikamiMeruru|PotionFactory": {
+  "gap": 0.348,
+  "se": 0.162,
+  "n": 132,
+  "used": 0.285
+ },
+ "HikamiMeruru|PotionThrow": {
+  "gap": 0.488,
+  "se": 0.149,
+  "n": 132,
+  "used": 0.446
+ },
+ "HikamiMeruru|Prepare": {
+  "gap": 0.112,
+  "se": 0.124,
+  "n": 132,
+  "used": 0.05
+ },
+ "HikamiMeruru|PrimalPotionPower": {
+  "gap": 0.014,
+  "se": 0.055,
+  "n": 132,
+  "used": 0.001
+ },
+ "HikamiMeruru|Prison": {
+  "gap": 0.555,
+  "se": 0.173,
+  "n": 132,
+  "used": 0.506
+ },
+ "HikamiMeruru|QuickHeal": {
+  "gap": 0.641,
+  "se": 0.141,
+  "n": 132,
+  "used": 0.611
+ },
+ "HikamiMeruru|RawTellOwk": {
+  "gap": 0.245,
+  "se": 0.166,
+  "n": 132,
+  "used": 0.169
+ },
+ "HikamiMeruru|ShotsFired": {
+  "gap": 0.283,
+  "se": 0.136,
+  "n": 132,
+  "used": 0.23
+ },
+ "HikamiMeruru|SimpleSpear": {
+  "gap": 0.663,
+  "se": 0.168,
+  "n": 132,
+  "used": 0.623
+ },
+ "HikamiMeruru|SleepingPill": {
+  "gap": 0.098,
+  "se": 0.147,
+  "n": 132,
+  "used": 0.03
+ },
+ "HikamiMeruru|Suicide": {
+  "gap": 0.026,
+  "se": 0.052,
+  "n": 132,
+  "used": 0.005
+ },
+ "HikamiMeruru|Wall": {
+  "gap": 0.149,
+  "se": 0.091,
+  "n": 132,
+  "used": 0.109
+ },
+ "HikamiMeruru|WardenCommand": {
+  "gap": 0.549,
+  "se": 0.185,
+  "n": 132,
+  "used": 0.493
+ },
+ "HikamiMeruru|WitchLanguageMastery": {
+  "gap": 0.518,
+  "se": 0.144,
+  "n": 132,
+  "used": 0.481
+ },
+ "HikamiMeruru|WitchesCauldron": {
+  "gap": 0.302,
+  "se": 0.163,
+  "n": 132,
+  "used": 0.234
+ },
+ "HikamiMeruru|WorldVanquisher": {
+  "gap": 0.456,
+  "se": 0.203,
+  "n": 132,
+  "used": 0.381
+ },
+ "HikamiMeruru|YukiBackflip": {
+  "gap": 0.194,
+  "se": 0.086,
+  "n": 132,
+  "used": 0.163
  }
 }

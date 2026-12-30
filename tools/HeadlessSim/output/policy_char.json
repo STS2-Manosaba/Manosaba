@@ -184,7 +184,7 @@
   "ps_heal_end": 1,
   "ps_heal_cat": 1,
   "ps_heal_cat_turns": 3,
-  "w_heal": 0.15,
+  "w_heal": 0.33,
   "true_amount": 1,
   "meruru_wlm": 1,
   "meruru_infirm": 1,

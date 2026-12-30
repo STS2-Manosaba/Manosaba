@@ -2692,8 +2692,8 @@
 298
 ],
 "HikamiMeruru|QuickHeal": [
-0.369,
-0.335,
+0.303,
+0.422,
 0,
 {
 "act1": {
@@ -2712,7 +2712,7 @@
 "se": 0
 }
 },
-1071
+0
 ],
 "HikamiMeruru|RawTellOwk": [
 0.006,
@@ -2761,8 +2761,8 @@
 1014
 ],
 "HikamiMeruru|SleepingPill": [
-0.282,
-0.353,
+0.045,
+0.449,
 0,
 {
 "act1": {
@@ -2781,7 +2781,7 @@
 "se": 0
 }
 },
-336
+0
 ],
 "HikamiMeruru|Suicide": [
 -0.42,
