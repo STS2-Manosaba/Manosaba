@@ -32,7 +32,11 @@ static class AiHostProbe
         public override void SetHostIsClosed(bool isClosed) { }
         public override void SendMessageToClient(ulong peerId, byte[] bytes, int length, NetTransferMode mode, int channel = 0) => throw new InvalidOperationException($"message to {peerId}");
         public override void SendMessageToAll(byte[] bytes, int length, NetTransferMode mode, int channel = 0) { }
+#if AI_PROBE_BETA
         public override void DisconnectClient(ulong peerId, NetError reason, bool now = false, string? debugReason = null) { }
+#else
+        public override void DisconnectClient(ulong peerId, NetError reason, bool now = false) { }
+#endif
         public override void StopHost(NetError reason, bool now = false) { }
         public override string? GetRawLobbyIdentifier() => null;
         public override Task<NetErrorInfo?> StartHost(int maxClients) => Task.FromResult<NetErrorInfo?>(null);
@@ -138,13 +142,20 @@ static class AiHostProbe
             // the shop: the AI buys, and the party can leave
             await MegaCrit.Sts2.Core.Commands.PlayerCmd.GainGold(400, ai);
             int cards = ai.Deck.Cards.Count, relics = ai.Relics.Count, potions = ai.Potions.Count(), rich = ai.Gold;
+#if AI_PROBE_BETA
             var shops = RunManager.Instance.MerchantSynchronizer;
             shops.OnMerchantEntered();
             _ = (Task)AccessTools.Method(AccessTools.TypeByName("Manosaba.AiTeammate.AiShop"), "Visit").Invoke(null, [run, new MerchantRoom()])!;
             shops.BeforeLocalMerchantExited();
             var left = shops.WaitForAllPlayersLeaving();
             await Until(() => left.IsCompleted, "the party cannot leave the shop");
-            Console.WriteLine($"   chest gold {rich - 400 - gold}; shop: spent {rich - ai.Gold}, cards +{ai.Deck.Cards.Count - cards}, relics +{ai.Relics.Count - relics}, potions {ai.Potions.Count() - potions:+0;-0;0}; left the shop");
+#else
+            var shop = new MerchantRoom();
+            SimCompat.ShopInventory(run, ai, shop);
+            var visit = (Task)AccessTools.Method(AccessTools.TypeByName("Manosaba.AiTeammate.AiShop"), "Visit").Invoke(null, [run, shop])!;
+            await Until(() => visit.IsCompleted, "the AI does not finish its purchases");
+#endif
+            Console.WriteLine($"   chest gold {rich - 400 - gold}; shop: spent {rich - ai.Gold}, cards +{ai.Deck.Cards.Count - cards}, relics +{ai.Relics.Count - relics}, potions {ai.Potions.Count() - potions:+0;-0;0}; shop done");
             // rewards of a fight
             cards = ai.Deck.Cards.Count; rich = ai.Gold;
             var offered = MegaCrit.Sts2.Core.Commands.RewardsCmd.OfferForRoomEnd(ai, room);
