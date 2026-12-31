@@ -50,7 +50,7 @@ confidence：auto 純數值；partial 有額外邏輯（分數可能低估）；
 | mod | NatsumeAnan | Clipboard | 19 | 19 | 0.98 | 1.03 | 1.05 | 0.98 | 0.98 | 47.40 | 0 | 2 | 0 |
 | mod | NikaidoHiro | PenOfHiro | 23 | 23 | 1.13 | 1.07 | 1.11 | 1.13 | 1.13 | 51.17 | 5 | 3 | 0 |
 | mod | SaekiMiria | CabinetKey | 44 | 44 | 1.01 | 1.06 | 1.08 | 0.98 | 1.01 | 50.64 | 5 | 7 | 0 |
-| mod | SakurabaEma | LegRing | 46 | 46 | 1.24 | 1.24 | 1.24 | 1.17 | 1.24 | 60.75 | 14 | 9 | 0 |
+| mod | SakurabaEma | LegRing | 46 | 46 | 1.24 | 1.25 | 1.25 | 1.17 | 1.24 | 61.51 | 14 | 8 | 0 |
 | mod | SawatariCoco | LiveStreamingEquipment | 41 | 41 | 0.88 | 0.93 | 0.97 | 0.88 | 0.88 | 40.39 | 4 | 12 | 0 |
 | mod | ShitoAlisa | LegIrons | 24 | 24 | 1.23 | 1.25 | 1.26 | 1.10 | 1.23 | 58.41 | 8 | 5 | 0 |
 | mod | TachibanaSherry | MagnifyingGlass | 39 | 39 | 0.90 | 0.94 | 0.97 | 0.89 | 0.90 | 42.55 | 4 | 8 | 0 |
@@ -80,7 +80,7 @@ unmodeled＝含隨機但尚未建模（分數未反映隨機部分），可在 r
 |---|---|
 | model（30） | 藥水的未來？（Common）, 線性攻擊（HasumiLeia）, 星塵幻影（HasumiLeia）, 藥水蒐集（HikamiMeruru）, 藥頭（HikamiMeruru）, 解夢（HoshoMago）, 色彩迸發（JogasakiNoah）, 困惑（JogasakiNoah）, 調色（JogasakiNoah）, 祖瑪（JogasakiNoah）, 緊急防禦（KurobeNanoka）, 360 NO SCOPE（KurobeNanoka）, 交換（SaekiMiria）, 精神碎片（SaekiMiria）, 電影鑑賞（SaekiMiria）, 共同搜查（SakurabaEma）, 提問（SakurabaEma）, 搜查（SakurabaEma）, I want to play a game（SawatariCoco）, 來玩捉迷藏（SawatariCoco）, 十字弩（TachibanaSherry）, 冰塊（TachibanaSherry）, 萬能鑰匙（TachibanaSherry）, 天使的骰子（TonoHanna）, 升天電梯（TonoHanna）, 惡魔的骰子（TonoHanna）, 給漢娜一罐啤酒（TonoHanna）, 米莉亞人偶（TonoHanna）, 諾亞人偶（TonoHanna）, 風險骰子（TonoHanna） |
 | branch（1） | SIX SEVEN（TachibanaSherry） |
-| unmodeled（9） | 我 再生產（HasumiLeia）, 投影（HasumiLeia）, 模仿魔法（HoshoMago）, 隱者（HoshoMago）, 命運之輪（HoshoMago）, 幻視魔法（KurobeNanoka）, 讓他們看看（KurobeNanoka）, 審判之時已至（SakurabaEma）, 縫紉（TonoHanna） |
+| unmodeled（10） | 我 再生產（HasumiLeia）, 投影（HasumiLeia）, 模仿魔法（HoshoMago）, 隱者（HoshoMago）, 命運之輪（HoshoMago）, 幻視魔法（KurobeNanoka）, 讓他們看看（KurobeNanoka）, 審判之時已至（SakurabaEma）, 沒有邀請我很可疑（SakurabaEma）, 縫紉（TonoHanna） |
 
 ## 模組卡：可能過強
 
@@ -154,6 +154,7 @@ unmodeled＝含隨機但尚未建模（分數未反映隨機部分），可在 r
 | 卡池 | 卡名 | 稀有度 | 費用 | 分數 | 相對強度 | 升級後 | 百分位 | confidence | 數值 | 備註 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Deprecated | 不當判決 | Uncommon | 2 | 1.28 | 0.64 | 3.22 | 10 | agent-low | Cards=1 | Deprecated；目標受強化攻擊傷害×2至其回合結束，不疊乘。單人只翻倍剩餘能量的攻擊（2費剩1能量≈+6傷；升級1費剩2能量≈+12傷）；多人隊友攻擊也翻倍，約+2.0 |
+| SakurabaEma | 深思熟慮 | Uncommon | 0 | 1.27 | 0.64 | 1.55 | 9 | agent-medium |  | 棄任意張再抽等量，平均換約2.5張×0.3＋裁判進度+1(0.1)；升級去消耗 |
 | HikamiMeruru | 梅露露醫護室 | Uncommon | 2 | 1.25 | 0.63 | 2.59 | 9 | agent-low | MeruruInfirmary=1 | 止痛藥依層數分級生成（(層-1)/2 <5 輕止痛 2 血、5~11 止痛 5、≥12 強止痛 12），約每場 8 血，回血每點按逐次小額計；2 費貪婪少打（每場 0.04）樣本不足；升級改給全隊，多人 4 人×八折 |
 | HasumiLeia | 拋接 | Uncommon | 1 | 1.24 | 0.62 | 1.24 | 9 | agent-medium |  | 換牌約2張，品質提升有限 |
 | SakurabaEma | 精神創傷 | Basic | 0 | 0.71 | 0.61 | 1.06 | 0 | agent-medium | TraumaMajoka=10 | 你做得很好層數<5時才是此版本（前4場），魔女化倍率均≈70%→7/10.5層×0.07 |
@@ -166,7 +167,6 @@ unmodeled＝含隨機但尚未建模（分數未反映隨機部分），可在 r
 | HasumiLeia | 幽閉恐懼症 | Uncommon | 1 | 1.15 | 0.58 | 2.06 | 7 | agent-medium | Clusterphobia=1 | 20層魔女化 |
 | HasumiLeia | 舞台的中心 | Uncommon | 2 | 1.14 | 0.57 | 2.28 | 7 | agent-high | TheCenter=1 | 僅隊友指定你時觸發，單人0；MultiplayerOnly，單人null |
 | TachibanaSherry | 棉花 | Common | 0 | 0.96 | 0.57 | 1.32 | 7 | agent-medium | Clue=2 | 2 疑點+消耗手牌（清廢牌小正值） |
-| SakurabaEma | 魔女島的藏寶圖？ | Rare | 3 | 1.16 | 0.57 | 1.74 | 9 | agent-low | BadEndSkill=1 | 僅艾瑪可打出。技能壞結局可立即使用、之後冷卻3回合（重複打出縮短）：3費約第3回合打出，剩約3.5回合≈1.4次。每次從15種壞結局中隨機2選1：單人效果均值1.77、二選一期望2.4（地雷女20全體傷、一石二鳥10×2、不是你的錯灼燒10、浴室鏡下回合2能等）；壞結局代價：開始壞結局會塞1張不能打出的壞結局進抽牌堆，回合末在手中自傷5，剩餘回合約被抽到0.9次（占手牌位＋自傷）≈−0.6→每次≈1.8；升級僅降費 / 持續效果以期望剩餘 4.37 回合計 |
 | Common | 魔女島監獄 | Uncommon | 1 | 1.11 | 0.56 | 1.71 | 6 | agent-medium | Prison=10 | 魔女化增傷實測每場額外傷害 可可 9.8/艾瑪 8.5，雪莉 0（回合開始清空魔女化）；升級 14.5/13.1/0；條件加權（三宿主平均、扣打出率 0.96）約 6.4/9.6 傷≈1.1/1.6 / 持續效果以期望剩餘 4.37 回合計 |
 | TonoHanna | 惡魔的骰子 | Common | 1 | 0.94 | 0.56 | 1.69 | 7 | agent-medium | custom:EnemyTempStrengthDown=3.5 | 期望值模型：1d6 期望 3.5 點敵人暫時減力量（升級的額外效果未計） / 敵人本回合失去約3.5力量；升級額外生成虛無天使骰子。 |
 | SaekiMiria | 身體借一下 | Uncommon | 1 | 1.11 | 0.56 | 1.69 | 5 | agent-low |  | 限多人；借隊友力量一回合 |
@@ -193,7 +193,6 @@ unmodeled＝含隨機但尚未建模（分數未反映隨機部分），可在 r
 | HikamiMeruru | 冰↗上↘梅↗露↘露 | Rare | 3 | 0.96 | 0.47 | 1.44 | 5 | agent-low | Majoka=100 | 魔女化補到 100（倍率 1.84 整場保留）後結束回合；模擬僅在菁英/首領前 3 回合打出時每次 +12.9（剩餘傷害 ×0.84），抽到時可用率約 0.3；其餘情境約 1.5；期望 0.3×10+0.7×1.5≈4 扣結束回合手牌損失 → 3.0；單人殺人衝動無隊友可傷。升級降費 |
 | NatsumeAnan | 舊日支配者召喚書 | Rare | 3 | 0.94 | 0.46 | 1.76 | 4 | agent-low |  | 換成強力古神牌組但花能量達 X 即死；需約 14 言靈才可能集齊秒殺 |
 | SawatariCoco | 搗蛋貓咪上衣 | Common | 0 | 0.77 | 0.46 | 0.90 | 3 | agent-medium | Vulnerable=1, Weak=1 | 0 費 1 易傷+1 虛弱 |
-| SakurabaEma | 深思熟慮 | Uncommon | 1 | 0.91 | 0.46 | 1.19 | 2 | agent-medium |  | 棄任意張再抽等量，平均換約2.5張×0.3＋裁判進度+1(0.1)；升級去消耗 |
 | HasumiLeia | 長矛精通 | Uncommon | 1 | 0.90 | 0.45 | 1.08 | 2 | agent-medium | SpearMastery=1, custom:SpearDraw=1 | 簡易長矛 50→75；長矛牌組每次打出有效長矛傷 +14（≈2.3），死亡率 17.5%→14.6%；無長矛來源 0，以約五成折算 ≈1.1；升級 0 費（費用另計）；另強化巴比倫之門 |
 | KurobeNanoka | 最強情報魔法 | Uncommon | 1 | 0.90 | 0.45 | 1.08 | 2 | agent-low |  | 僅預覽牌堆頂（準確率 30%+魔女化×0.7%），無實際資源 |
 | SaekiMiria | 精神擴張 | Rare | 3 | 0.91 | 0.44 | 1.36 | 4 | agent-low |  | 每回合 3 選 1 能力牌入手但仍需付費 / 持續效果以期望剩餘 4.37 回合計 |
@@ -252,10 +251,10 @@ unmodeled＝含隨機但尚未建模（分數未反映隨機部分），可在 r
 | HikamiMeruru | 超級拼裝 | Rare | 3 | 0.22 | 0.11 | 0.35 | 0 | agent-medium | custom:NanokaPieces=35 | 隨機不影響期望值：只隨機插入位置 / 移除手牌與抽牌堆，塞 35/25 張無效拼圖+5 部件，部件全在手才勝利；模擬首領戰勝率 0.3%/1.3%（約需 8 回合空轉，期間無法防禦），死亡率不變，菁英戰啟發式不打；乘條件達成率後價值很低 |
 | HoshoMago | 節制 | Ancient | 3 | 0.20 | 0.11 | 0.31 | 0 | agent-medium | Temperance=30, custom:JusticeBlock=10 | relative<0.5 檢查：3 費能力只給戰鬥結束 30 金（約 0.3）；有正義(19～64%)+10 格擋；模擬每次 0.4～0.7，幾乎不被打出（0.04～0.09 次/場）；升級僅降費 |
 | SawatariCoco | 感謝打賞 | Uncommon | 1 | 0.21 | 0.10 | 0.34 | 0 | agent-medium |  | 只給金幣，戰鬥內無效 |
+| SakurabaEma | 要求再審 | Rare | 1 | 0.17 | 0.08 | 0.33 | 0 | agent-medium | custom:RequiredSuspicion=10 | 隨機不影響期望值：非隨機 / 需自身嫌疑≥10：模擬中嫌疑來源每次+1，抽到時≥10約3%→額外回合≈3.5×0.03≈0.1；升級保留可等待→+0.15 |
 | SakurabaEma | DArime | Rare | 2 | 0.17 | 0.08 | 0.32 | 0 | agent-medium | TrialDamage=13, custom:Progress=20 | 需進度≥20：抽到時可用23%；連抽裁判牌期望0.7段×13傷≈1.5並消耗被抽到的裁判牌；升級保留可等待，整場達20為40% |
 | TonoHanna | 蕾亞人偶 | Uncommon | 1 | 0.16 | 0.08 | 0.16 | 0 | agent-high | Gold=10 | 僅戰後金幣，戰鬥價值只剩收藏層數。 |
 | KurobeNanoka | 壓制射擊 | Uncommon | 3 | 0.15 | 0.08 | 0.23 | 0 | agent-low | Damage=4, custom:BulletCost=3 | 需 3 子彈+3 能量，回合開始平均僅 1.4~2.1 發，每場僅打出 0.02~0.05 次（抽到時可用率約 5%~15%）；可用時 12 傷+暈眩≈4、扣 3 子彈約 2 → 淨 2×0.15≈0.3，加存子彈打法上修至 0.4；升級降費不改善子彈門檻 |
 | KurobeNanoka | 牌堆射擊 | Uncommon | 0 | 0.14 | 0.07 | 0.33 | 0 | agent-medium | custom:ExhaustedCards=3, custom:BulletCost=1 | 消耗抽牌堆頂 3 張薄牌，但吃子彈 |
 | TachibanaSherry | 投降 | Uncommon | 1 | 0.12 | 0.06 | 0.83 | 0 | agent-medium | Block=13 |  |
-| SakurabaEma | 要求再審 | Rare | 3 | 0.06 | 0.03 | 0.12 | 0 | agent-medium | custom:RequiredSuspicion=10 | 隨機不影響期望值：非隨機 / 需自身嫌疑≥10：模擬中嫌疑來源每次+1，抽到時≥10約3%→額外回合≈3.5×0.03≈0.1；升級保留可等待→+0.15 |
 | ShitoAlisa | 終焉的倒數計時 | Rare | 3 | 0.03 | 0.01 | 0.05 | 0 | agent-medium | Damage=20, FinalCountdown=20 | 倒數20回合(每場燃燒歸零僅0.15~1.6次可加速)，模擬首領戰平均9~10回合，倒數勝利率0%；打出只付20自傷(火球可吸收部分)，實質死牌；升級降費不改變 |

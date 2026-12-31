@@ -5,44 +5,44 @@
 "logit": false,
 "anchor": true,
 "offset": {
-"Defect": 0.0675,
-"HikamiMeruru": 0.0661,
-"NikaidoHiro": -0.0004,
-"SakurabaEma": -0.0414,
-"HoshoMago": 0.0032,
-"SaekiMiria": 0.0,
-"NatsumeAnan": -0.0442,
-"SawatariCoco": -0.0229,
+"SawatariCoco": -0.0236,
+"ShitoAlisa": -0.0312,
 "TachibanaSherry": -0.02,
-"HasumiLeia": 0.0142,
-"Ironclad": 0.0233,
-"KurobeNanoka": 0.0098,
-"Regent": 0.0589,
-"JogasakiNoah": 0.0106,
-"TonoHanna": -0.0599,
+"Defect": 0.0675,
 "Silent": -0.0008,
-"ShitoAlisa": -0.0261,
-"Necrobinder": 0.008
+"SaekiMiria": -0.0016,
+"Regent": 0.0589,
+"HasumiLeia": 0.0142,
+"JogasakiNoah": 0.0106,
+"Necrobinder": 0.008,
+"NikaidoHiro": -0.0017,
+"SakurabaEma": -0.0075,
+"TonoHanna": -0.0599,
+"Ironclad": 0.0233,
+"HoshoMago": 0.0032,
+"HikamiMeruru": 0.0659,
+"NatsumeAnan": -0.0442,
+"KurobeNanoka": 0.0098
 },
 "base_win": {
-"Defect": 0.568,
-"HikamiMeruru": 0.545,
-"NikaidoHiro": 0.955,
-"SakurabaEma": 0.924,
-"HoshoMago": 0.856,
-"SaekiMiria": 0.886,
-"NatsumeAnan": 0.924,
 "SawatariCoco": 0.899,
-"TachibanaSherry": 0.96,
-"HasumiLeia": 0.905,
-"Ironclad": 0.5,
-"KurobeNanoka": 0.905,
-"Regent": 0.508,
-"JogasakiNoah": 0.96,
-"TonoHanna": 0.962,
-"Silent": 0.439,
 "ShitoAlisa": 1.0,
-"Necrobinder": 0.515
+"TachibanaSherry": 0.96,
+"Defect": 0.568,
+"Silent": 0.439,
+"SaekiMiria": 0.886,
+"Regent": 0.508,
+"HasumiLeia": 0.905,
+"JogasakiNoah": 0.96,
+"Necrobinder": 0.515,
+"NikaidoHiro": 0.955,
+"SakurabaEma": 0.864,
+"TonoHanna": 0.962,
+"Ironclad": 0.5,
+"HoshoMago": 0.856,
+"HikamiMeruru": 0.545,
+"NatsumeAnan": 0.924,
+"KurobeNanoka": 0.905
 },
 "asc": 10,
 "encounters": 37,
@@ -133,10 +133,10 @@
 },
 "SakurabaEma": {
 "runs": 240,
-"updated": "12/26 20:25",
-"act1": 0.975,
+"updated": "12/31 15:01",
+"act1": 0.967,
 "win": 0.671,
-"first2": 0.046
+"first2": 0.048
 },
 "SawatariCoco": {
 "runs": 240,
@@ -3906,10 +3906,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|PotionFactory": {
-"rel_sim": 1.7,
+"rel_sim": 1.701,
 "rel_lo": 0.503,
-"rel_hi": 2.897,
-"sim_du": 0.1531,
+"rel_hi": 2.898,
+"sim_du": 0.1533,
 "sim_se": 0.1335,
 "sim_dwin": 0.1364,
 "sim_by": {
@@ -3936,10 +3936,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|AutomatedPotionMix": {
-"rel_sim": 0.426,
-"rel_lo": -0.336,
-"rel_hi": 1.188,
-"sim_du": -0.1361,
+"rel_sim": 0.427,
+"rel_lo": -0.335,
+"rel_hi": 1.189,
+"sim_du": -0.1359,
 "sim_se": 0.085,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -3966,10 +3966,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|PotionThrow": {
-"rel_sim": 0.345,
-"rel_lo": -0.09,
+"rel_sim": 0.346,
+"rel_lo": -0.089,
 "rel_hi": 0.781,
-"sim_du": -0.1537,
+"sim_du": -0.1535,
 "sim_se": 0.0485,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -3996,10 +3996,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|Incitement": {
-"rel_sim": 0.764,
-"rel_lo": 0.421,
-"rel_hi": 1.107,
-"sim_du": -0.067,
+"rel_sim": 0.765,
+"rel_lo": 0.422,
+"rel_hi": 1.108,
+"sim_du": -0.0668,
 "sim_se": 0.0382,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -4026,10 +4026,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|PrimalPotionPower": {
-"rel_sim": 0.611,
-"rel_lo": 0.266,
+"rel_sim": 0.612,
+"rel_lo": 0.267,
 "rel_hi": 0.957,
-"sim_du": -0.0849,
+"sim_du": -0.0847,
 "sim_se": 0.0385,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -4057,9 +4057,9 @@
 },
 "mod|HikamiMeruru|CollectData": {
 "rel_sim": 0.725,
-"rel_lo": 0.161,
-"rel_hi": 1.288,
-"sim_du": -0.0708,
+"rel_lo": 0.162,
+"rel_hi": 1.289,
+"sim_du": -0.0706,
 "sim_se": 0.0628,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -4087,9 +4087,9 @@
 },
 "mod|HikamiMeruru|MeruruInfirmary": {
 "rel_sim": 1.008,
-"rel_lo": 0.1,
-"rel_hi": 1.915,
-"sim_du": -0.009,
+"rel_lo": 0.101,
+"rel_hi": 1.916,
+"sim_du": -0.0088,
 "sim_se": 0.1012,
 "sim_dwin": 0.0379,
 "sim_by": {
@@ -4116,10 +4116,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|WitchesCauldron": {
-"rel_sim": -0.34,
-"rel_lo": -0.608,
-"rel_hi": -0.073,
-"sim_du": -0.2928,
+"rel_sim": -0.339,
+"rel_lo": -0.607,
+"rel_hi": -0.072,
+"sim_du": -0.2926,
 "sim_se": 0.0298,
 "sim_dwin": -0.1364,
 "sim_by": {
@@ -4146,10 +4146,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|CollectPotions": {
-"rel_sim": 0.565,
-"rel_lo": 0.166,
+"rel_sim": 0.566,
+"rel_lo": 0.167,
 "rel_hi": 0.964,
-"sim_du": -0.1104,
+"sim_du": -0.1102,
 "sim_se": 0.0444,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -4176,10 +4176,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|GrandHeal": {
-"rel_sim": 0.973,
-"rel_lo": 0.585,
-"rel_hi": 1.36,
-"sim_du": -0.015,
+"rel_sim": 0.974,
+"rel_lo": 0.586,
+"rel_hi": 1.361,
+"sim_du": -0.0148,
 "sim_se": 0.0432,
 "sim_dwin": 0.053,
 "sim_by": {
@@ -4209,7 +4209,7 @@
 "rel_sim": 0.411,
 "rel_lo": -0.105,
 "rel_hi": 0.927,
-"sim_du": -0.1287,
+"sim_du": -0.1285,
 "sim_se": 0.0575,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -4236,10 +4236,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|QuickHeal": {
-"rel_sim": 1.135,
-"rel_lo": 0.733,
-"rel_hi": 1.538,
-"sim_du": 0.0189,
+"rel_sim": 1.136,
+"rel_lo": 0.734,
+"rel_hi": 1.539,
+"sim_du": 0.0191,
 "sim_se": 0.0449,
 "sim_dwin": 0.0455,
 "sim_by": {
@@ -4266,10 +4266,10 @@
 "sim_chars": 1
 },
 "mod|HikamiMeruru|HikamiMeruruExaid": {
-"rel_sim": 1.591,
+"rel_sim": 1.592,
 "rel_lo": 0.755,
-"rel_hi": 2.428,
-"sim_du": 0.1294,
+"rel_hi": 2.429,
+"sim_du": 0.1295,
 "sim_se": 0.0933,
 "sim_dwin": 0.1288,
 "sim_by": {
@@ -4298,8 +4298,8 @@
 "mod|HikamiMeruru|ShotsFired": {
 "rel_sim": 0.974,
 "rel_lo": 0.721,
-"rel_hi": 1.226,
-"sim_du": -0.0211,
+"rel_hi": 1.227,
+"sim_du": -0.0209,
 "sim_se": 0.0282,
 "sim_dwin": 0.0606,
 "sim_by": {
@@ -11886,10 +11886,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|Accomplice": {
-"rel_sim": 0.707,
-"rel_lo": 0.352,
-"rel_hi": 1.061,
-"sim_du": -0.064,
+"rel_sim": 0.712,
+"rel_lo": 0.358,
+"rel_hi": 1.067,
+"sim_du": -0.0627,
 "sim_se": 0.0395,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -11916,10 +11916,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|GoodSleep": {
-"rel_sim": 0.985,
-"rel_lo": 0.753,
-"rel_hi": 1.216,
-"sim_du": -0.0186,
+"rel_sim": 0.99,
+"rel_lo": 0.759,
+"rel_hi": 1.222,
+"sim_du": -0.0174,
 "sim_se": 0.0258,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -11946,10 +11946,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|WitchesSabbath": {
-"rel_sim": 1.295,
-"rel_lo": 0.845,
-"rel_hi": 1.746,
-"sim_du": 0.0647,
+"rel_sim": 1.301,
+"rel_lo": 0.85,
+"rel_hi": 1.752,
+"sim_du": 0.0659,
 "sim_se": 0.0502,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -11976,10 +11976,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|EmaDogAttack": {
-"rel_sim": 1.06,
-"rel_lo": 0.647,
-"rel_hi": 1.473,
-"sim_du": 0.0024,
+"rel_sim": 1.066,
+"rel_lo": 0.653,
+"rel_hi": 1.478,
+"sim_du": 0.0037,
 "sim_se": 0.046,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -12006,10 +12006,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|Perjury": {
-"rel_sim": 0.876,
-"rel_lo": 0.578,
-"rel_hi": 1.174,
-"sim_du": -0.0377,
+"rel_sim": 0.882,
+"rel_lo": 0.584,
+"rel_hi": 1.179,
+"sim_du": -0.0365,
 "sim_se": 0.0332,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -12036,10 +12036,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|BathroomTalk": {
-"rel_sim": 1.089,
-"rel_lo": 0.796,
-"rel_hi": 1.382,
-"sim_du": 0.0088,
+"rel_sim": 1.094,
+"rel_lo": 0.801,
+"rel_hi": 1.387,
+"sim_du": 0.01,
 "sim_se": 0.0327,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -12066,10 +12066,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|EmaDogBite": {
-"rel_sim": 0.954,
-"rel_lo": 0.605,
-"rel_hi": 1.303,
-"sim_du": -0.0208,
+"rel_sim": 0.959,
+"rel_lo": 0.61,
+"rel_hi": 1.308,
+"sim_du": -0.0196,
 "sim_se": 0.0389,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -12096,10 +12096,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|StrikeChi": {
-"rel_sim": 0.809,
-"rel_lo": 0.42,
-"rel_hi": 1.199,
-"sim_du": -0.057,
+"rel_sim": 0.815,
+"rel_lo": 0.425,
+"rel_hi": 1.205,
+"sim_du": -0.0558,
 "sim_se": 0.0435,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -12126,10 +12126,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|EmaDogRush": {
-"rel_sim": 1.046,
-"rel_lo": 0.705,
-"rel_hi": 1.387,
-"sim_du": -0.0053,
+"rel_sim": 1.052,
+"rel_lo": 0.711,
+"rel_hi": 1.393,
+"sim_du": -0.004,
 "sim_se": 0.038,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -12156,10 +12156,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|StrikeJin": {
-"rel_sim": 1.005,
-"rel_lo": 0.751,
-"rel_hi": 1.259,
-"sim_du": -0.0142,
+"rel_sim": 1.011,
+"rel_lo": 0.756,
+"rel_hi": 1.265,
+"sim_du": -0.013,
 "sim_se": 0.0284,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -12186,10 +12186,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|Flux": {
-"rel_sim": 0.883,
-"rel_lo": 0.48,
-"rel_hi": 1.286,
-"sim_du": -0.0362,
+"rel_sim": 0.889,
+"rel_lo": 0.486,
+"rel_hi": 1.292,
+"sim_du": -0.035,
 "sim_se": 0.0449,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -12216,10 +12216,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|StrikeTen": {
-"rel_sim": 1.177,
-"rel_lo": 0.728,
-"rel_hi": 1.627,
-"sim_du": 0.0234,
+"rel_sim": 1.183,
+"rel_lo": 0.733,
+"rel_hi": 1.632,
+"sim_du": 0.0246,
 "sim_se": 0.0501,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -12246,10 +12246,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|DeathLoop": {
-"rel_sim": 1.148,
-"rel_lo": 0.756,
-"rel_hi": 1.541,
-"sim_du": 0.0234,
+"rel_sim": 1.154,
+"rel_lo": 0.761,
+"rel_hi": 1.546,
+"sim_du": 0.0246,
 "sim_se": 0.0438,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -12276,10 +12276,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|LaboursOfHiro": {
-"rel_sim": 1.204,
-"rel_lo": 0.785,
-"rel_hi": 1.623,
-"sim_du": 0.0446,
+"rel_sim": 1.209,
+"rel_lo": 0.79,
+"rel_hi": 1.628,
+"sim_du": 0.0458,
 "sim_se": 0.0467,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -12306,10 +12306,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|LifeSentence": {
-"rel_sim": 1.242,
-"rel_lo": 0.759,
-"rel_hi": 1.725,
-"sim_du": 0.0529,
+"rel_sim": 1.247,
+"rel_lo": 0.764,
+"rel_hi": 1.73,
+"sim_du": 0.0542,
 "sim_se": 0.0539,
 "sim_dwin": 0.0379,
 "sim_by": {
@@ -12336,10 +12336,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|RonpaNikaidoHiro": {
-"rel_sim": 1.046,
-"rel_lo": 0.678,
-"rel_hi": 1.414,
-"sim_du": -0.0006,
+"rel_sim": 1.052,
+"rel_lo": 0.684,
+"rel_hi": 1.419,
+"sim_du": 0.0006,
 "sim_se": 0.041,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -12366,10 +12366,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|MusouKen": {
-"rel_sim": 0.547,
-"rel_lo": 0.18,
-"rel_hi": 0.914,
-"sim_du": -0.099,
+"rel_sim": 0.552,
+"rel_lo": 0.185,
+"rel_hi": 0.919,
+"sim_du": -0.0977,
 "sim_se": 0.0409,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -12396,10 +12396,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|SeveringSpin": {
-"rel_sim": 1.123,
-"rel_lo": 0.738,
-"rel_hi": 1.507,
-"sim_du": 0.0162,
+"rel_sim": 1.128,
+"rel_lo": 0.744,
+"rel_hi": 1.513,
+"sim_du": 0.0174,
 "sim_se": 0.0429,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -12426,10 +12426,10 @@
 "sim_chars": 1
 },
 "mod|NikaidoHiro|WellSleep": {
-"rel_sim": 0.923,
-"rel_lo": 0.555,
-"rel_hi": 1.291,
-"sim_du": -0.0322,
+"rel_sim": 0.929,
+"rel_lo": 0.561,
+"rel_hi": 1.296,
+"sim_du": -0.0309,
 "sim_se": 0.041,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -14916,10 +14916,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|AbsoluteCinema": {
-"rel_sim": 1.089,
-"rel_lo": 0.693,
-"rel_hi": 1.484,
-"sim_du": 0.0195,
+"rel_sim": 1.096,
+"rel_lo": 0.7,
+"rel_hi": 1.492,
+"sim_du": 0.0211,
 "sim_se": 0.0441,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -14946,10 +14946,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|Clumsy": {
-"rel_sim": 1.389,
-"rel_lo": 1.091,
-"rel_hi": 1.687,
-"sim_du": 0.0696,
+"rel_sim": 1.396,
+"rel_lo": 1.098,
+"rel_hi": 1.694,
+"sim_du": 0.0712,
 "sim_se": 0.0332,
 "sim_dwin": 0.0455,
 "sim_by": {
@@ -14976,10 +14976,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|Friendly": {
-"rel_sim": 1.557,
-"rel_lo": 1.378,
-"rel_hi": 1.735,
-"sim_du": 0.1218,
+"rel_sim": 1.564,
+"rel_lo": 1.385,
+"rel_hi": 1.743,
+"sim_du": 0.1234,
 "sim_se": 0.0199,
 "sim_dwin": 0.053,
 "sim_by": {
@@ -15006,10 +15006,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|Objection": {
-"rel_sim": 1.231,
-"rel_lo": 0.997,
-"rel_hi": 1.464,
-"sim_du": 0.0398,
+"rel_sim": 1.238,
+"rel_lo": 1.005,
+"rel_hi": 1.471,
+"sim_du": 0.0414,
 "sim_se": 0.026,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -15036,10 +15036,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|UncleWriting": {
-"rel_sim": 1.24,
-"rel_lo": 0.931,
-"rel_hi": 1.548,
-"sim_du": 0.0526,
+"rel_sim": 1.247,
+"rel_lo": 0.939,
+"rel_hi": 1.556,
+"sim_du": 0.0541,
 "sim_se": 0.0344,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -15066,10 +15066,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|LuckTransfer": {
-"rel_sim": 1.269,
-"rel_lo": 0.893,
-"rel_hi": 1.645,
-"sim_du": 0.059,
+"rel_sim": 1.277,
+"rel_lo": 0.901,
+"rel_hi": 1.653,
+"sim_du": 0.0606,
 "sim_se": 0.0419,
 "sim_dwin": 0.053,
 "sim_by": {
@@ -15096,10 +15096,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|Sabotage": {
-"rel_sim": 1.265,
-"rel_lo": 0.94,
-"rel_hi": 1.59,
-"sim_du": 0.0425,
+"rel_sim": 1.272,
+"rel_lo": 0.947,
+"rel_hi": 1.597,
+"sim_du": 0.0441,
 "sim_se": 0.0363,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -15126,10 +15126,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|WalkingMisfortune": {
-"rel_sim": 1.066,
-"rel_lo": 0.78,
-"rel_hi": 1.353,
-"sim_du": 0.0039,
+"rel_sim": 1.074,
+"rel_lo": 0.787,
+"rel_hi": 1.361,
+"sim_du": 0.0055,
 "sim_se": 0.032,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -15156,10 +15156,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|BalancedNutrition": {
-"rel_sim": 0.699,
-"rel_lo": 0.351,
-"rel_hi": 1.047,
-"sim_du": -0.0656,
+"rel_sim": 0.706,
+"rel_lo": 0.358,
+"rel_hi": 1.054,
+"sim_du": -0.064,
 "sim_se": 0.0388,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -15186,10 +15186,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|CutterKnife": {
-"rel_sim": 1.03,
-"rel_lo": 0.837,
-"rel_hi": 1.224,
-"sim_du": -0.0087,
+"rel_sim": 1.038,
+"rel_lo": 0.844,
+"rel_hi": 1.231,
+"sim_du": -0.0071,
 "sim_se": 0.0216,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -15216,10 +15216,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|Makeup": {
-"rel_sim": 1.371,
-"rel_lo": 1.074,
-"rel_hi": 1.669,
-"sim_du": 0.0705,
+"rel_sim": 1.379,
+"rel_lo": 1.082,
+"rel_hi": 1.676,
+"sim_du": 0.0721,
 "sim_se": 0.0331,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -15246,10 +15246,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|Peacemaker": {
-"rel_sim": 1.208,
-"rel_lo": 0.843,
-"rel_hi": 1.572,
-"sim_du": 0.0348,
+"rel_sim": 1.215,
+"rel_lo": 0.851,
+"rel_hi": 1.579,
+"sim_du": 0.0363,
 "sim_se": 0.0406,
 "sim_dwin": 0.0379,
 "sim_by": {
@@ -15276,10 +15276,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|BodySlam": {
-"rel_sim": 1.005,
-"rel_lo": 0.601,
-"rel_hi": 1.408,
-"sim_du": -0.0143,
+"rel_sim": 1.012,
+"rel_lo": 0.609,
+"rel_hi": 1.415,
+"sim_du": -0.0127,
 "sim_se": 0.045,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -15306,10 +15306,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|MemorySharing": {
-"rel_sim": 1.251,
-"rel_lo": 0.877,
-"rel_hi": 1.625,
-"sim_du": 0.0458,
+"rel_sim": 1.258,
+"rel_lo": 0.884,
+"rel_hi": 1.632,
+"sim_du": 0.0474,
 "sim_se": 0.0417,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -15336,10 +15336,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|PepperRamen": {
-"rel_sim": 1.206,
-"rel_lo": 0.935,
-"rel_hi": 1.477,
-"sim_du": 0.0345,
+"rel_sim": 1.214,
+"rel_lo": 0.943,
+"rel_hi": 1.485,
+"sim_du": 0.0361,
 "sim_se": 0.0302,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -15366,10 +15366,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|BombDefusalMaster": {
-"rel_sim": 1.257,
-"rel_lo": 0.903,
-"rel_hi": 1.61,
-"sim_du": 0.0455,
+"rel_sim": 1.264,
+"rel_lo": 0.91,
+"rel_hi": 1.618,
+"sim_du": 0.047,
 "sim_se": 0.0395,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -15396,10 +15396,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|HeartStopper": {
-"rel_sim": 1.05,
-"rel_lo": 0.857,
-"rel_hi": 1.244,
-"sim_du": 0.0004,
+"rel_sim": 1.058,
+"rel_lo": 0.864,
+"rel_hi": 1.251,
+"sim_du": 0.002,
 "sim_se": 0.0216,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -15426,10 +15426,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|MindExpansion": {
-"rel_sim": 0.762,
-"rel_lo": 0.411,
-"rel_hi": 1.113,
-"sim_du": -0.052,
+"rel_sim": 0.769,
+"rel_lo": 0.418,
+"rel_hi": 1.12,
+"sim_du": -0.0504,
 "sim_se": 0.0391,
 "sim_dwin": 0.0076,
 "sim_by": {
@@ -15456,10 +15456,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|Slimification": {
-"rel_sim": 1.234,
-"rel_lo": 1.071,
-"rel_hi": 1.397,
-"sim_du": 0.0513,
+"rel_sim": 1.241,
+"rel_lo": 1.078,
+"rel_hi": 1.405,
+"sim_du": 0.0529,
 "sim_se": 0.0182,
 "sim_dwin": 0.0227,
 "sim_by": {
@@ -15486,10 +15486,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|HitTweet": {
-"rel_sim": 1.27,
-"rel_lo": 1.012,
-"rel_hi": 1.529,
-"sim_du": 0.0592,
+"rel_sim": 1.277,
+"rel_lo": 1.019,
+"rel_hi": 1.536,
+"sim_du": 0.0608,
 "sim_se": 0.0288,
 "sim_dwin": 0.0606,
 "sim_by": {
@@ -15516,10 +15516,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|MindOverload": {
-"rel_sim": 0.713,
-"rel_lo": 0.361,
-"rel_hi": 1.066,
-"sim_du": -0.0625,
+"rel_sim": 0.721,
+"rel_lo": 0.368,
+"rel_hi": 1.073,
+"sim_du": -0.0609,
 "sim_se": 0.0393,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -15546,10 +15546,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|SnsExchange": {
-"rel_sim": 0.887,
-"rel_lo": 0.588,
-"rel_hi": 1.185,
-"sim_du": -0.0354,
+"rel_sim": 0.894,
+"rel_lo": 0.595,
+"rel_hi": 1.193,
+"sim_du": -0.0338,
 "sim_se": 0.0333,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -15576,10 +15576,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|EvidenceLooting": {
-"rel_sim": 1.091,
-"rel_lo": 0.876,
-"rel_hi": 1.307,
-"sim_du": 0.0093,
+"rel_sim": 1.098,
+"rel_lo": 0.883,
+"rel_hi": 1.314,
+"sim_du": 0.0109,
 "sim_se": 0.024,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -15606,10 +15606,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|MovieNoise": {
-"rel_sim": 1.332,
-"rel_lo": 1.052,
-"rel_hi": 1.613,
-"sim_du": 0.062,
+"rel_sim": 1.34,
+"rel_lo": 1.059,
+"rel_hi": 1.621,
+"sim_du": 0.0636,
 "sim_se": 0.0313,
 "sim_dwin": 0.0455,
 "sim_by": {
@@ -15636,10 +15636,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|CabinetExpansion": {
-"rel_sim": 1.051,
-"rel_lo": 0.794,
-"rel_hi": 1.308,
-"sim_du": 0.0113,
+"rel_sim": 1.058,
+"rel_lo": 0.801,
+"rel_hi": 1.315,
+"sim_du": 0.0129,
 "sim_se": 0.0287,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -15666,10 +15666,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|MovieViewing": {
-"rel_sim": 1.229,
-"rel_lo": 0.897,
-"rel_hi": 1.562,
-"sim_du": 0.0395,
+"rel_sim": 1.237,
+"rel_lo": 0.904,
+"rel_hi": 1.569,
+"sim_du": 0.0411,
 "sim_se": 0.037,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -15696,10 +15696,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|CleanUp": {
-"rel_sim": 1.147,
-"rel_lo": 0.827,
-"rel_hi": 1.466,
-"sim_du": 0.0214,
+"rel_sim": 1.154,
+"rel_lo": 0.835,
+"rel_hi": 1.473,
+"sim_du": 0.023,
 "sim_se": 0.0356,
 "sim_dwin": 0.0303,
 "sim_by": {
@@ -15726,10 +15726,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|NarehateFeeding": {
-"rel_sim": 1.237,
-"rel_lo": 0.872,
-"rel_hi": 1.601,
-"sim_du": 0.0364,
+"rel_sim": 1.244,
+"rel_lo": 0.88,
+"rel_hi": 1.608,
+"sim_du": 0.0379,
 "sim_se": 0.0406,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -15756,10 +15756,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|PrisonMeal": {
-"rel_sim": 1.103,
-"rel_lo": 0.805,
-"rel_hi": 1.4,
-"sim_du": 0.0071,
+"rel_sim": 1.11,
+"rel_lo": 0.812,
+"rel_hi": 1.408,
+"sim_du": 0.0087,
 "sim_se": 0.0332,
 "sim_dwin": 0.0152,
 "sim_by": {
@@ -15786,10 +15786,10 @@
 "sim_chars": 1
 },
 "mod|SaekiMiria|TraumaSharing": {
-"rel_sim": 0.903,
-"rel_lo": 0.606,
-"rel_hi": 1.2,
-"sim_du": -0.021,
+"rel_sim": 0.91,
+"rel_lo": 0.613,
+"rel_hi": 1.208,
+"sim_du": -0.0194,
 "sim_se": 0.0331,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -15816,762 +15816,462 @@
 "sim_chars": 1
 },
 "mod|SakurabaEma|AccUhEartsIndictment": {
-"rel_sim": 1.339,
-"rel_lo": 1.239,
-"rel_hi": 1.438,
-"sim_du": 0.0742,
-"sim_se": 0.0111,
+"rel_sim": 1.225,
+"rel_lo": 0.803,
+"rel_hi": 1.646,
+"sim_du": 0.0493,
+"sim_se": 0.047,
 "sim_dwin": 0.0227,
 "sim_by": {
 "normal": {
 "n": 60,
 "base_win": 1.0,
 "dwin": 0.0,
-"du": -0.0052
+"du": 0.0057
 },
 "elite": {
 "n": 36,
-"base_win": 0.806,
-"dwin": 0.111,
-"du": 0.1341
+"base_win": 0.833,
+"dwin": 0.028,
+"du": 0.0246
 },
 "boss": {
 "n": 36,
-"base_win": 0.917,
-"dwin": -0.028,
-"du": -0.0052
+"base_win": 0.667,
+"dwin": 0.056,
+"du": 0.1191
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|SakurabaEma|DeductionAfterDinner": {
-"rel_sim": 0.974,
-"rel_lo": 0.648,
-"rel_hi": 1.3,
-"sim_du": -0.0163,
-"sim_se": 0.0364,
-"sim_dwin": -0.0227,
+"rel_sim": 0.861,
+"rel_lo": 0.64,
+"rel_hi": 1.082,
+"sim_du": -0.041,
+"sim_se": 0.0246,
+"sim_dwin": 0.0,
 "sim_by": {
 "normal": {
 "n": 60,
 "base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0321
+"dwin": -0.017,
+"du": -0.1033
 },
 "elite": {
 "n": 36,
-"base_win": 0.806,
-"dwin": 0.056,
-"du": 0.0524
+"base_win": 0.833,
+"dwin": 0.028,
+"du": 0.0008
 },
 "boss": {
 "n": 36,
-"base_win": 0.917,
-"dwin": -0.139,
-"du": -0.2103
+"base_win": 0.667,
+"dwin": 0.0,
+"du": -0.0063
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|SakurabaEma|Flop": {
-"rel_sim": 1.06,
-"rel_lo": 0.656,
-"rel_hi": 1.464,
-"sim_du": -0.0022,
-"sim_se": 0.045,
-"sim_dwin": -0.0076,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0419
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.028,
-"du": 0.0012
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.056,
-"du": -0.0913
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|RequestRetrial": {
-"rel_sim": 0.752,
-"rel_lo": 0.455,
-"rel_hi": 1.049,
-"sim_du": -0.0541,
-"sim_se": 0.0332,
-"sim_dwin": -0.053,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0336
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": -0.028,
-"du": -0.0544
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.167,
-"du": -0.2397
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|SuspiciousIWasntInvited": {
-"rel_sim": 1.437,
-"rel_lo": 1.267,
-"rel_hi": 1.607,
-"sim_du": 0.0848,
-"sim_se": 0.019,
-"sim_dwin": 0.0076,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": 0.0193
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.056,
-"du": 0.106
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.028,
-"du": 0.021
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|Deliberation": {
-"rel_sim": 1.072,
-"rel_lo": 0.684,
-"rel_hi": 1.459,
-"sim_du": 0.005,
-"sim_se": 0.0432,
-"sim_dwin": -0.0227,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0159
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.056,
-"du": 0.0734
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.139,
-"du": -0.1802
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|InformationNetwork": {
-"rel_sim": 1.025,
-"rel_lo": 0.746,
-"rel_hi": 1.304,
-"sim_du": 0.0055,
-"sim_se": 0.0311,
-"sim_dwin": -0.0152,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0074
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.056,
-"du": 0.0524
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.111,
-"du": -0.1714
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|ScorchingMedicineBottle": {
-"rel_sim": 1.216,
-"rel_lo": 0.949,
-"rel_hi": 1.483,
-"sim_du": 0.0366,
-"sim_se": 0.0298,
-"sim_dwin": 0.0,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0086
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.111,
-"du": 0.1317
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.111,
-"du": -0.1349
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|TurnADeafEar": {
-"rel_sim": 1.455,
-"rel_lo": 1.182,
-"rel_hi": 1.728,
-"sim_du": 0.0841,
-"sim_se": 0.0305,
-"sim_dwin": -0.0076,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": 0.0541
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.083,
-"du": 0.1448
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.111,
-"du": -0.0782
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|BestFriendsGroup": {
-"rel_sim": 1.613,
-"rel_lo": 1.262,
-"rel_hi": 1.965,
-"sim_du": 0.1234,
-"sim_se": 0.0392,
+"rel_sim": 1.008,
+"rel_lo": 0.733,
+"rel_hi": 1.283,
+"sim_du": -0.0136,
+"sim_se": 0.0307,
 "sim_dwin": 0.0227,
 "sim_by": {
 "normal": {
 "n": 60,
 "base_win": 1.0,
 "dwin": 0.0,
-"du": 0.0455
+"du": -0.0721
 },
 "elite": {
 "n": 36,
-"base_win": 0.806,
-"dwin": 0.111,
-"du": 0.1984
+"base_win": 0.833,
+"dwin": 0.083,
+"du": 0.0286
 },
 "boss": {
 "n": 36,
-"base_win": 0.917,
-"dwin": -0.028,
-"du": 0.0266
+"base_win": 0.667,
+"dwin": 0.0,
+"du": 0.0143
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
-"mod|SakurabaEma|SillyLittleDog": {
-"rel_sim": 1.161,
-"rel_lo": 0.775,
-"rel_hi": 1.546,
-"sim_du": 0.0245,
-"sim_se": 0.043,
+"mod|SakurabaEma|RequestRetrial": {
+"rel_sim": 0.776,
+"rel_lo": 0.638,
+"rel_hi": 0.914,
+"sim_du": -0.0489,
+"sim_se": 0.0154,
 "sim_dwin": -0.0076,
 "sim_by": {
 "normal": {
 "n": 60,
 "base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0148
+"dwin": -0.017,
+"du": -0.0933
 },
 "elite": {
 "n": 36,
-"base_win": 0.806,
-"dwin": 0.111,
-"du": 0.1504
+"base_win": 0.833,
+"dwin": 0.0,
+"du": -0.0571
 },
 "boss": {
 "n": 36,
-"base_win": 0.917,
-"dwin": -0.139,
-"du": -0.1877
+"base_win": 0.667,
+"dwin": 0.0,
+"du": 0.006
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
-"mod|SakurabaEma|ValentineGift": {
-"rel_sim": 0.879,
-"rel_lo": 0.492,
-"rel_hi": 1.266,
-"sim_du": -0.0263,
-"sim_se": 0.0431,
-"sim_dwin": -0.0152,
+"mod|SakurabaEma|SuspiciousIWasntInvited": {
+"rel_sim": 1.473,
+"rel_lo": 1.237,
+"rel_hi": 1.709,
+"sim_du": 0.0928,
+"sim_se": 0.0263,
+"sim_dwin": 0.0379,
 "sim_by": {
 "normal": {
 "n": 60,
 "base_win": 1.0,
 "dwin": 0.0,
-"du": -0.0569
+"du": 0.0212
 },
 "elite": {
 "n": 36,
-"base_win": 0.806,
-"dwin": 0.056,
-"du": 0.0167
+"base_win": 0.833,
+"dwin": 0.0,
+"du": -0.0008
 },
 "boss": {
 "n": 36,
-"base_win": 0.917,
-"dwin": -0.111,
-"du": -0.1698
+"base_win": 0.667,
+"dwin": 0.139,
+"du": 0.2782
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
-"mod|SakurabaEma|BookBite": {
-"rel_sim": 1.031,
-"rel_lo": 0.916,
-"rel_hi": 1.146,
-"sim_du": -0.0085,
-"sim_se": 0.0128,
-"sim_dwin": -0.0152,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0364
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.028,
-"du": -0.0012
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.083,
-"du": -0.121
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|JointInvestigation": {
-"rel_sim": 0.992,
-"rel_lo": 0.737,
-"rel_hi": 1.247,
-"sim_du": -0.0016,
-"sim_se": 0.0285,
-"sim_dwin": -0.0227,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0245
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.056,
-"du": 0.0611
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.139,
-"du": -0.1778
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|EndlessEvidence": {
-"rel_sim": 0.913,
-"rel_lo": 0.624,
-"rel_hi": 1.202,
-"sim_du": -0.0296,
-"sim_se": 0.0322,
-"sim_dwin": -0.0227,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0462
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.056,
-"du": 0.0167
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.139,
-"du": -0.2
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|JudgmentHour": {
-"rel_sim": 0.836,
-"rel_lo": 0.646,
-"rel_hi": 1.026,
-"sim_du": -0.0358,
-"sim_se": 0.0212,
-"sim_dwin": -0.0303,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0514
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.028,
-"du": -0.0087
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.139,
-"du": -0.1885
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|EnoughRedTape": {
-"rel_sim": 1.442,
-"rel_lo": 1.276,
-"rel_hi": 1.609,
-"sim_du": 0.0861,
-"sim_se": 0.0186,
-"sim_dwin": 0.0152,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": 0.0371
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.111,
-"du": 0.1536
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.056,
-"du": -0.0516
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|Gluttony": {
-"rel_sim": 0.921,
-"rel_lo": 0.749,
-"rel_hi": 1.093,
-"sim_du": -0.0172,
-"sim_se": 0.0192,
-"sim_dwin": -0.0303,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0193
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.0,
-"du": -0.0163
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.111,
-"du": -0.1663
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|LaVIBavellabion": {
-"rel_sim": 0.83,
-"rel_lo": 0.486,
-"rel_hi": 1.174,
-"sim_du": -0.037,
-"sim_se": 0.0384,
-"sim_dwin": -0.0227,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0462
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.083,
-"du": 0.0508
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.167,
-"du": -0.2611
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|PsychicPhotograph": {
-"rel_sim": 0.743,
-"rel_lo": 0.485,
-"rel_hi": 1.0,
-"sim_du": -0.0561,
-"sim_se": 0.0287,
-"sim_dwin": -0.0152,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0938
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.083,
-"du": 0.0508
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.139,
-"du": -0.252
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|SmokeOutEvidence": {
-"rel_sim": 0.824,
-"rel_lo": 0.595,
-"rel_hi": 1.053,
-"sim_du": -0.0491,
-"sim_se": 0.0255,
-"sim_dwin": -0.0455,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.024
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.0,
-"du": -0.0413
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.167,
-"du": -0.2504
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|WhatIsEmasMagic": {
-"rel_sim": 1.104,
-"rel_lo": 0.966,
-"rel_hi": 1.243,
-"sim_du": 0.0121,
-"sim_se": 0.0155,
+"mod|SakurabaEma|Deliberation": {
+"rel_sim": 1.07,
+"rel_lo": 0.889,
+"rel_hi": 1.25,
+"sim_du": 0.0046,
+"sim_se": 0.0201,
 "sim_dwin": 0.0,
 "sim_by": {
 "normal": {
 "n": 60,
 "base_win": 1.0,
 "dwin": 0.0,
-"du": -0.0514
+"du": -0.061
 },
 "elite": {
 "n": 36,
-"base_win": 0.806,
+"base_win": 0.833,
+"dwin": 0.0,
+"du": 0.0246
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.0,
+"du": 0.0663
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|InformationNetwork": {
+"rel_sim": 1.178,
+"rel_lo": 0.898,
+"rel_hi": 1.458,
+"sim_du": 0.0391,
+"sim_se": 0.0312,
+"sim_dwin": 0.0303,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": -0.017,
+"du": -0.0593
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.056,
+"du": 0.0496
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.083,
+"du": 0.1651
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|ScorchingMedicineBottle": {
+"rel_sim": 1.225,
+"rel_lo": 0.919,
+"rel_hi": 1.53,
+"sim_du": 0.0384,
+"sim_se": 0.034,
+"sim_dwin": 0.0227,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": 0.0,
+"du": -0.0236
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.0,
+"du": -0.0107
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.083,
+"du": 0.1635
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|TurnADeafEar": {
+"rel_sim": 1.78,
+"rel_lo": 1.566,
+"rel_hi": 1.994,
+"sim_du": 0.1552,
+"sim_se": 0.0239,
+"sim_dwin": 0.0758,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": 0.0,
+"du": 0.0252
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.083,
+"du": 0.1468
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.194,
+"du": 0.3528
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|BestFriendsGroup": {
+"rel_sim": 1.802,
+"rel_lo": 1.385,
+"rel_hi": 2.22,
+"sim_du": 0.1647,
+"sim_se": 0.0465,
+"sim_dwin": 0.0833,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": 0.0,
+"du": 0.025
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.056,
+"du": 0.0905
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.25,
+"du": 0.4444
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|SillyLittleDog": {
+"rel_sim": 1.188,
+"rel_lo": 0.792,
+"rel_hi": 1.584,
+"sim_du": 0.0304,
+"sim_se": 0.0442,
+"sim_dwin": 0.0303,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": 0.0,
+"du": -0.0379
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.0,
+"du": -0.0183
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.111,
+"du": 0.1655
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|ValentineGift": {
+"rel_sim": 1.071,
+"rel_lo": 0.797,
+"rel_hi": 1.345,
+"sim_du": 0.0157,
+"sim_se": 0.0306,
+"sim_dwin": 0.0303,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": -0.017,
+"du": -0.0988
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.0,
+"du": -0.0496
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
 "dwin": 0.139,
-"du": 0.1758
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.139,
-"du": -0.1972
+"du": 0.2445
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
-"mod|SakurabaEma|EvidenceStrike": {
-"rel_sim": 1.253,
-"rel_lo": 1.092,
-"rel_hi": 1.414,
-"sim_du": 0.04,
-"sim_se": 0.0179,
-"sim_dwin": -0.0076,
+"mod|SakurabaEma|BookBite": {
+"rel_sim": 1.048,
+"rel_lo": 0.788,
+"rel_hi": 1.309,
+"sim_du": -0.0047,
+"sim_se": 0.029,
+"sim_dwin": 0.0152,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": -0.017,
+"du": -0.0783
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.028,
+"du": -0.0012
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.056,
+"du": 0.0869
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|JointInvestigation": {
+"rel_sim": 0.908,
+"rel_lo": 0.672,
+"rel_hi": 1.144,
+"sim_du": -0.0199,
+"sim_se": 0.0263,
+"sim_dwin": 0.0076,
 "sim_by": {
 "normal": {
 "n": 60,
 "base_win": 1.0,
 "dwin": 0.0,
-"du": 0.0136
+"du": -0.0748
 },
 "elite": {
 "n": 36,
-"base_win": 0.806,
-"dwin": 0.083,
-"du": 0.1365
+"base_win": 0.833,
+"dwin": 0.028,
+"du": 0.0345
 },
 "boss": {
 "n": 36,
-"base_win": 0.917,
-"dwin": -0.111,
-"du": -0.1643
+"base_win": 0.667,
+"dwin": 0.0,
+"du": -0.0103
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
-"mod|SakurabaEma|MagicToKillTheWitch": {
-"rel_sim": 1.044,
-"rel_lo": 0.748,
-"rel_hi": 1.339,
-"sim_du": 0.0006,
-"sim_se": 0.033,
-"sim_dwin": -0.0152,
+"mod|SakurabaEma|EndlessEvidence": {
+"rel_sim": 1.168,
+"rel_lo": 0.98,
+"rel_hi": 1.356,
+"sim_du": 0.0261,
+"sim_se": 0.021,
+"sim_dwin": 0.0303,
 "sim_by": {
 "normal": {
 "n": 60,
 "base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0179
+"dwin": -0.033,
+"du": -0.0976
 },
 "elite": {
 "n": 36,
-"base_win": 0.806,
-"dwin": 0.083,
-"du": 0.0841
+"base_win": 0.833,
+"dwin": 0.0,
+"du": -0.0091
 },
 "boss": {
 "n": 36,
-"base_win": 0.917,
-"dwin": -0.139,
-"du": -0.204
+"base_win": 0.667,
+"dwin": 0.167,
+"du": 0.2401
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
-"mod|SakurabaEma|Question": {
-"rel_sim": 1.259,
-"rel_lo": 1.16,
-"rel_hi": 1.358,
-"sim_du": 0.0413,
-"sim_se": 0.0111,
-"sim_dwin": -0.0152,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": 0.0114
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.0,
-"du": 0.0321
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.056,
-"du": -0.0516
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|Sophistry": {
-"rel_sim": 1.028,
-"rel_lo": 0.715,
-"rel_hi": 1.34,
-"sim_du": -0.0093,
-"sim_se": 0.0348,
-"sim_dwin": -0.0227,
+"mod|SakurabaEma|JudgmentHour": {
+"rel_sim": 1.351,
+"rel_lo": 0.936,
+"rel_hi": 1.765,
+"sim_du": 0.0767,
+"sim_se": 0.0462,
+"sim_dwin": 0.0455,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -16581,295 +16281,595 @@
 },
 "elite": {
 "n": 36,
-"base_win": 0.806,
-"dwin": 0.056,
-"du": 0.0583
+"base_win": 0.833,
+"dwin": 0.083,
+"du": 0.1365
 },
 "boss": {
 "n": 36,
-"base_win": 0.917,
-"dwin": -0.139,
-"du": -0.1857
+"base_win": 0.667,
+"dwin": 0.083,
+"du": 0.1758
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|EnoughRedTape": {
+"rel_sim": 1.451,
+"rel_lo": 1.132,
+"rel_hi": 1.769,
+"sim_du": 0.0879,
+"sim_se": 0.0355,
+"sim_dwin": 0.0379,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": 0.0,
+"du": 0.0293
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.056,
+"du": 0.0917
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.083,
+"du": 0.1544
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|Gluttony": {
+"rel_sim": 1.48,
+"rel_lo": 1.158,
+"rel_hi": 1.802,
+"sim_du": 0.105,
+"sim_se": 0.0359,
+"sim_dwin": 0.0455,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": 0.0,
+"du": 0.0343
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.056,
+"du": 0.0821
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.111,
+"du": 0.2183
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|LaVIBavellabion": {
+"rel_sim": 0.758,
+"rel_lo": 0.328,
+"rel_hi": 1.188,
+"sim_du": -0.0527,
+"sim_se": 0.0479,
+"sim_dwin": 0.0076,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": -0.017,
+"du": -0.1074
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.028,
+"du": -0.0635
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.028,
+"du": 0.0218
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|PsychicPhotograph": {
+"rel_sim": 0.737,
+"rel_lo": 0.431,
+"rel_hi": 1.042,
+"sim_du": -0.0575,
+"sim_se": 0.034,
+"sim_dwin": 0.0076,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": -0.017,
+"du": -0.1243
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.0,
+"du": -0.054
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.056,
+"du": 0.023
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|SmokeOutEvidence": {
+"rel_sim": 0.865,
+"rel_lo": 0.647,
+"rel_hi": 1.083,
+"sim_du": -0.0401,
+"sim_se": 0.0243,
+"sim_dwin": 0.0076,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": -0.017,
+"du": -0.0874
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.056,
+"du": -0.025
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.0,
+"du": -0.004
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|WhatIsEmasMagic": {
+"rel_sim": 1.266,
+"rel_lo": 0.933,
+"rel_hi": 1.598,
+"sim_du": 0.0474,
+"sim_se": 0.037,
+"sim_dwin": 0.0303,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": 0.0,
+"du": -0.0252
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.056,
+"du": 0.0809
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.056,
+"du": 0.1075
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|EvidenceStrike": {
+"rel_sim": 1.474,
+"rel_lo": 1.181,
+"rel_hi": 1.766,
+"sim_du": 0.0882,
+"sim_se": 0.0326,
+"sim_dwin": 0.053,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": 0.0,
+"du": 0.0038
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.111,
+"du": 0.1345
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.083,
+"du": 0.1552
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|MagicToKillTheWitch": {
+"rel_sim": 1.063,
+"rel_lo": 0.753,
+"rel_hi": 1.373,
+"sim_du": 0.0048,
+"sim_se": 0.0346,
+"sim_dwin": 0.0152,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": -0.017,
+"du": -0.0479
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.028,
+"du": -0.0075
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.056,
+"du": 0.0774
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|Question": {
+"rel_sim": 1.391,
+"rel_lo": 1.136,
+"rel_hi": 1.646,
+"sim_du": 0.0701,
+"sim_se": 0.0284,
+"sim_dwin": 0.0379,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": 0.0,
+"du": -0.0112
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.0,
+"du": 0.0167
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.139,
+"du": 0.2318
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|Sophistry": {
+"rel_sim": 1.138,
+"rel_lo": 0.943,
+"rel_hi": 1.333,
+"sim_du": 0.0148,
+"sim_se": 0.0218,
+"sim_dwin": 0.0152,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": 0.0,
+"du": -0.011
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.056,
+"du": 0.0274
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.0,
+"du": 0.0179
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|SakurabaEma|WitchHammer": {
-"rel_sim": 1.014,
-"rel_lo": 0.675,
-"rel_hi": 1.354,
-"sim_du": 0.0033,
-"sim_se": 0.0379,
-"sim_dwin": -0.0152,
+"rel_sim": 1.191,
+"rel_lo": 0.818,
+"rel_hi": 1.565,
+"sim_du": 0.0419,
+"sim_se": 0.0416,
+"sim_dwin": 0.0379,
 "sim_by": {
 "normal": {
 "n": 60,
 "base_win": 1.0,
 "dwin": 0.0,
-"du": -0.0162
+"du": -0.0138
 },
 "elite": {
 "n": 36,
-"base_win": 0.806,
-"dwin": 0.028,
-"du": 0.0087
+"base_win": 0.833,
+"dwin": 0.083,
+"du": 0.0678
 },
 "boss": {
 "n": 36,
-"base_win": 0.917,
-"dwin": -0.083,
-"du": -0.1214
+"base_win": 0.667,
+"dwin": 0.056,
+"du": 0.0813
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|SakurabaEma|DArime": {
-"rel_sim": 0.881,
-"rel_lo": 0.53,
-"rel_hi": 1.231,
-"sim_du": -0.0259,
-"sim_se": 0.0391,
-"sim_dwin": -0.0303,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0317
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.028,
-"du": 0.0298
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.139,
-"du": -0.2238
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|ExhaustiveMethod": {
-"rel_sim": 0.908,
-"rel_lo": 0.646,
-"rel_hi": 1.17,
-"sim_du": -0.0307,
-"sim_se": 0.0292,
-"sim_dwin": -0.0227,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0688
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.083,
-"du": 0.1059
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.167,
-"du": -0.2555
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|NanokaIsARobot": {
-"rel_sim": 1.564,
-"rel_lo": 1.408,
-"rel_hi": 1.719,
-"sim_du": 0.1126,
-"sim_se": 0.0174,
+"rel_sim": 0.972,
+"rel_lo": 0.797,
+"rel_hi": 1.147,
+"sim_du": -0.0059,
+"sim_se": 0.0195,
 "sim_dwin": 0.0227,
 "sim_by": {
 "normal": {
 "n": 60,
 "base_win": 1.0,
 "dwin": 0.0,
-"du": 0.0357
+"du": -0.0602
 },
 "elite": {
 "n": 36,
-"base_win": 0.806,
-"dwin": 0.111,
-"du": 0.2
+"base_win": 0.833,
+"dwin": 0.056,
+"du": 0.0151
 },
 "boss": {
 "n": 36,
-"base_win": 0.917,
-"dwin": -0.028,
-"du": 0.0016
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|Strangle": {
-"rel_sim": 1.11,
-"rel_lo": 0.847,
-"rel_hi": 1.373,
-"sim_du": 0.0087,
-"sim_se": 0.0293,
-"sim_dwin": -0.0076,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.025
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.111,
-"du": 0.1171
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.139,
-"du": -0.1952
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|WitchIslandTreasureMap": {
-"rel_sim": 0.595,
-"rel_lo": 0.206,
-"rel_hi": 0.983,
-"sim_du": -0.0885,
-"sim_se": 0.0433,
-"sim_dwin": -0.053,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0726
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.0,
-"du": -0.0472
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.194,
-"du": -0.3079
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|Fever": {
-"rel_sim": 1.118,
-"rel_lo": 0.901,
-"rel_hi": 1.334,
-"sim_du": 0.0104,
-"sim_se": 0.0241,
-"sim_dwin": -0.0076,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": -0.0226
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
+"base_win": 0.667,
 "dwin": 0.028,
-"du": 0.0107
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.056,
-"du": -0.0865
+"du": 0.0361
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
-"mod|SakurabaEma|Omurice": {
-"rel_sim": 1.081,
-"rel_lo": 0.789,
-"rel_hi": 1.373,
-"sim_du": 0.0179,
-"sim_se": 0.0326,
-"sim_dwin": -0.0152,
-"sim_by": {
-"normal": {
-"n": 60,
-"base_win": 1.0,
-"dwin": 0.0,
-"du": 0.0069
-},
-"elite": {
-"n": 36,
-"base_win": 0.806,
-"dwin": 0.083,
-"du": 0.0857
-},
-"boss": {
-"n": 36,
-"base_win": 0.917,
-"dwin": -0.139,
-"du": -0.1833
-}
-},
-"sim_snaps": 6,
-"sim_chars": 1
-},
-"mod|SakurabaEma|Rebuttal": {
-"rel_sim": 1.311,
-"rel_lo": 1.134,
-"rel_hi": 1.489,
-"sim_du": 0.0527,
-"sim_se": 0.0198,
+"mod|SakurabaEma|ExhaustiveMethod": {
+"rel_sim": 0.862,
+"rel_lo": 0.714,
+"rel_hi": 1.009,
+"sim_du": -0.0409,
+"sim_se": 0.0164,
 "sim_dwin": 0.0076,
 "sim_by": {
 "normal": {
 "n": 60,
 "base_win": 1.0,
 "dwin": 0.0,
-"du": 0.0048
+"du": -0.0881
 },
 "elite": {
 "n": 36,
-"base_win": 0.806,
-"dwin": 0.111,
-"du": 0.1341
+"base_win": 0.833,
+"dwin": 0.0,
+"du": -0.0619
 },
 "boss": {
 "n": 36,
-"base_win": 0.917,
+"base_win": 0.667,
+"dwin": 0.028,
+"du": 0.0314
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|NanokaIsARobot": {
+"rel_sim": 1.694,
+"rel_lo": 1.42,
+"rel_hi": 1.969,
+"sim_du": 0.1411,
+"sim_se": 0.0306,
+"sim_dwin": 0.0682,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": 0.0,
+"du": 0.024
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.028,
+"du": 0.0964
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.222,
+"du": 0.3536
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|Strangle": {
+"rel_sim": 1.2,
+"rel_lo": 0.823,
+"rel_hi": 1.577,
+"sim_du": 0.0284,
+"sim_se": 0.0421,
+"sim_dwin": 0.0152,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": 0.0,
+"du": 0.02
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.056,
+"du": 0.044
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.0,
+"du": -0.0008
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|WitchIslandTreasureMap": {
+"rel_sim": 0.418,
+"rel_lo": -0.056,
+"rel_hi": 0.893,
+"sim_du": -0.127,
+"sim_se": 0.0529,
+"sim_dwin": -0.0227,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": -0.033,
+"du": -0.1748
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.056,
+"du": -0.0107
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
 "dwin": -0.083,
-"du": -0.1004
+"du": -0.1913
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|Fever": {
+"rel_sim": 1.174,
+"rel_lo": 1.021,
+"rel_hi": 1.327,
+"sim_du": 0.0227,
+"sim_se": 0.0171,
+"sim_dwin": 0.0227,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": 0.0,
+"du": -0.0362
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.056,
+"du": 0.0603
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.028,
+"du": 0.056
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|Omurice": {
+"rel_sim": 1.167,
+"rel_lo": 0.882,
+"rel_hi": 1.452,
+"sim_du": 0.0366,
+"sim_se": 0.0318,
+"sim_dwin": 0.0152,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": -0.033,
+"du": -0.0662
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.028,
+"du": 0.0405
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.083,
+"du": 0.1766
+}
+},
+"sim_snaps": 6,
+"sim_chars": 1
+},
+"mod|SakurabaEma|Rebuttal": {
+"rel_sim": 1.396,
+"rel_lo": 1.175,
+"rel_hi": 1.616,
+"sim_du": 0.0711,
+"sim_se": 0.0246,
+"sim_dwin": 0.0455,
+"sim_by": {
+"normal": {
+"n": 60,
+"base_win": 1.0,
+"dwin": 0.0,
+"du": 0.0005
+},
+"elite": {
+"n": 36,
+"base_win": 0.833,
+"dwin": 0.056,
+"du": 0.0571
+},
+"boss": {
+"n": 36,
+"base_win": 0.667,
+"dwin": 0.111,
+"du": 0.1754
 }
 },
 "sim_snaps": 6,
 "sim_chars": 1
 },
 "mod|SawatariCoco|CutieCatsShoes": {
-"rel_sim": 1.124,
-"rel_lo": 0.978,
-"rel_hi": 1.269,
-"sim_du": 0.0271,
+"rel_sim": 1.127,
+"rel_lo": 0.981,
+"rel_hi": 1.273,
+"sim_du": 0.0279,
 "sim_se": 0.0163,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -16896,10 +16896,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|LucidDream": {
-"rel_sim": 0.927,
-"rel_lo": 0.755,
-"rel_hi": 1.098,
-"sim_du": -0.0267,
+"rel_sim": 0.93,
+"rel_lo": 0.758,
+"rel_hi": 1.102,
+"sim_du": -0.0259,
 "sim_se": 0.0192,
 "sim_dwin": -0.0233,
 "sim_by": {
@@ -16926,10 +16926,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|OnlineShopping": {
-"rel_sim": 0.903,
-"rel_lo": 0.751,
-"rel_hi": 1.055,
-"sim_du": -0.0319,
+"rel_sim": 0.906,
+"rel_lo": 0.754,
+"rel_hi": 1.059,
+"sim_du": -0.0311,
 "sim_se": 0.017,
 "sim_dwin": -0.0271,
 "sim_by": {
@@ -16956,10 +16956,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|PunkCatHeadwear": {
-"rel_sim": 0.868,
-"rel_lo": 0.713,
-"rel_hi": 1.023,
-"sim_du": -0.0395,
+"rel_sim": 0.871,
+"rel_lo": 0.716,
+"rel_hi": 1.026,
+"sim_du": -0.0388,
 "sim_se": 0.0173,
 "sim_dwin": -0.031,
 "sim_by": {
@@ -16986,10 +16986,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|ShowerStream": {
-"rel_sim": 1.387,
-"rel_lo": 1.21,
-"rel_hi": 1.564,
-"sim_du": 0.074,
+"rel_sim": 1.391,
+"rel_lo": 1.214,
+"rel_hi": 1.568,
+"sim_du": 0.0748,
 "sim_se": 0.0197,
 "sim_dwin": 0.0194,
 "sim_by": {
@@ -17016,10 +17016,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|ThanksForTheTip": {
-"rel_sim": 0.839,
-"rel_lo": 0.689,
-"rel_hi": 0.988,
-"sim_du": -0.0459,
+"rel_sim": 0.842,
+"rel_lo": 0.692,
+"rel_hi": 0.992,
+"sim_du": -0.0452,
 "sim_se": 0.0167,
 "sim_dwin": -0.0233,
 "sim_by": {
@@ -17046,10 +17046,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|WithoutThinking": {
-"rel_sim": 0.889,
-"rel_lo": 0.733,
-"rel_hi": 1.044,
-"sim_du": -0.0397,
+"rel_sim": 0.892,
+"rel_lo": 0.736,
+"rel_hi": 1.048,
+"sim_du": -0.0389,
 "sim_se": 0.0174,
 "sim_dwin": -0.0155,
 "sim_by": {
@@ -17076,10 +17076,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CybercatShoes": {
-"rel_sim": 1.258,
-"rel_lo": 1.119,
-"rel_hi": 1.397,
-"sim_du": 0.0457,
+"rel_sim": 1.261,
+"rel_lo": 1.122,
+"rel_hi": 1.401,
+"sim_du": 0.0465,
 "sim_se": 0.0155,
 "sim_dwin": 0.0116,
 "sim_by": {
@@ -17106,10 +17106,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|PunkCatTop": {
-"rel_sim": 1.412,
-"rel_lo": 1.256,
-"rel_hi": 1.567,
-"sim_du": 0.0901,
+"rel_sim": 1.415,
+"rel_lo": 1.259,
+"rel_hi": 1.571,
+"sim_du": 0.0909,
 "sim_se": 0.0174,
 "sim_dwin": 0.0233,
 "sim_by": {
@@ -17136,10 +17136,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CutieCatsTop": {
-"rel_sim": 1.127,
-"rel_lo": 0.961,
-"rel_hi": 1.293,
-"sim_du": 0.0124,
+"rel_sim": 1.13,
+"rel_lo": 0.965,
+"rel_hi": 1.296,
+"sim_du": 0.0131,
 "sim_se": 0.0185,
 "sim_dwin": -0.0039,
 "sim_by": {
@@ -17166,10 +17166,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|InfiniteMirror": {
-"rel_sim": 0.891,
-"rel_lo": 0.657,
-"rel_hi": 1.125,
-"sim_du": -0.0345,
+"rel_sim": 0.894,
+"rel_lo": 0.66,
+"rel_hi": 1.128,
+"sim_du": -0.0338,
 "sim_se": 0.0261,
 "sim_dwin": -0.0116,
 "sim_by": {
@@ -17196,10 +17196,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|MysteriousCatHeadwear": {
-"rel_sim": 1.181,
-"rel_lo": 1.062,
-"rel_hi": 1.3,
-"sim_du": 0.0242,
+"rel_sim": 1.184,
+"rel_lo": 1.065,
+"rel_hi": 1.304,
+"sim_du": 0.025,
 "sim_se": 0.0133,
 "sim_dwin": 0.0155,
 "sim_by": {
@@ -17226,10 +17226,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|PunkCatShoes": {
-"rel_sim": 1.033,
-"rel_lo": 0.846,
-"rel_hi": 1.219,
-"sim_du": -0.0082,
+"rel_sim": 1.036,
+"rel_lo": 0.849,
+"rel_hi": 1.223,
+"sim_du": -0.0075,
 "sim_se": 0.0208,
 "sim_dwin": -0.0116,
 "sim_by": {
@@ -17256,10 +17256,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|TreeHollow": {
-"rel_sim": 1.706,
-"rel_lo": 1.424,
-"rel_hi": 1.989,
-"sim_du": 0.1545,
+"rel_sim": 1.71,
+"rel_lo": 1.427,
+"rel_hi": 1.992,
+"sim_du": 0.1553,
 "sim_se": 0.0315,
 "sim_dwin": 0.0465,
 "sim_by": {
@@ -17286,10 +17286,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CybercatSkirt": {
-"rel_sim": 1.325,
-"rel_lo": 1.174,
-"rel_hi": 1.476,
-"sim_du": 0.0557,
+"rel_sim": 1.328,
+"rel_lo": 1.177,
+"rel_hi": 1.479,
+"sim_du": 0.0564,
 "sim_se": 0.0168,
 "sim_dwin": 0.0155,
 "sim_by": {
@@ -17316,10 +17316,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|IWantToPlayAGame": {
-"rel_sim": 1.207,
-"rel_lo": 0.963,
-"rel_hi": 1.451,
-"sim_du": 0.0453,
+"rel_sim": 1.21,
+"rel_lo": 0.967,
+"rel_hi": 1.454,
+"sim_du": 0.0461,
 "sim_se": 0.0272,
 "sim_dwin": 0.031,
 "sim_by": {
@@ -17346,10 +17346,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|Clairvoyance": {
-"rel_sim": 1.054,
-"rel_lo": 0.923,
-"rel_hi": 1.184,
-"sim_du": 0.0027,
+"rel_sim": 1.057,
+"rel_lo": 0.927,
+"rel_hi": 1.187,
+"sim_du": 0.0035,
 "sim_se": 0.0145,
 "sim_dwin": -0.0078,
 "sim_by": {
@@ -17376,10 +17376,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CybercatHeadwear": {
-"rel_sim": 1.172,
-"rel_lo": 1.013,
-"rel_hi": 1.331,
-"sim_du": 0.0377,
+"rel_sim": 1.175,
+"rel_lo": 1.016,
+"rel_hi": 1.335,
+"sim_du": 0.0385,
 "sim_se": 0.0178,
 "sim_dwin": 0.0078,
 "sim_by": {
@@ -17406,10 +17406,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|InmuKing": {
-"rel_sim": 1.123,
-"rel_lo": 0.891,
-"rel_hi": 1.354,
-"sim_du": 0.0269,
+"rel_sim": 1.126,
+"rel_lo": 0.895,
+"rel_hi": 1.357,
+"sim_du": 0.0277,
 "sim_se": 0.0258,
 "sim_dwin": 0.0039,
 "sim_by": {
@@ -17436,10 +17436,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|MysteriousCatPants": {
-"rel_sim": 1.21,
-"rel_lo": 1.044,
-"rel_hi": 1.375,
-"sim_du": 0.0459,
+"rel_sim": 1.213,
+"rel_lo": 1.047,
+"rel_hi": 1.378,
+"sim_du": 0.0467,
 "sim_se": 0.0185,
 "sim_dwin": 0.0039,
 "sim_by": {
@@ -17466,10 +17466,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|PunkCatSkirt": {
-"rel_sim": 1.042,
-"rel_lo": 0.859,
-"rel_hi": 1.226,
-"sim_du": -0.0014,
+"rel_sim": 1.046,
+"rel_lo": 0.862,
+"rel_hi": 1.229,
+"sim_du": -0.0006,
 "sim_se": 0.0205,
 "sim_dwin": -0.0116,
 "sim_by": {
@@ -17496,10 +17496,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|SimultaneousViewing": {
-"rel_sim": 1.015,
-"rel_lo": 0.876,
-"rel_hi": 1.154,
-"sim_du": 0.0035,
+"rel_sim": 1.019,
+"rel_lo": 0.88,
+"rel_hi": 1.158,
+"sim_du": 0.0042,
 "sim_se": 0.0155,
 "sim_dwin": -0.0039,
 "sim_by": {
@@ -17526,10 +17526,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|TurnDefenseToOffense": {
-"rel_sim": 0.84,
-"rel_lo": 0.665,
-"rel_hi": 1.014,
-"sim_du": -0.0457,
+"rel_sim": 0.843,
+"rel_lo": 0.669,
+"rel_hi": 1.017,
+"sim_du": -0.0449,
 "sim_se": 0.0194,
 "sim_dwin": -0.0194,
 "sim_by": {
@@ -17556,10 +17556,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CybercatTop": {
-"rel_sim": 1.589,
-"rel_lo": 1.374,
-"rel_hi": 1.805,
-"sim_du": 0.1181,
+"rel_sim": 1.593,
+"rel_lo": 1.377,
+"rel_hi": 1.808,
+"sim_du": 0.1189,
 "sim_se": 0.024,
 "sim_dwin": 0.0426,
 "sim_by": {
@@ -17586,10 +17586,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|LetsPlayHideAndSeek": {
-"rel_sim": 1.046,
-"rel_lo": 0.894,
-"rel_hi": 1.199,
-"sim_du": 0.0102,
+"rel_sim": 1.049,
+"rel_lo": 0.897,
+"rel_hi": 1.202,
+"sim_du": 0.0109,
 "sim_se": 0.017,
 "sim_dwin": 0.0039,
 "sim_by": {
@@ -17616,10 +17616,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|SharpTongue": {
-"rel_sim": 1.29,
-"rel_lo": 1.112,
-"rel_hi": 1.468,
-"sim_du": 0.0527,
+"rel_sim": 1.293,
+"rel_lo": 1.115,
+"rel_hi": 1.472,
+"sim_du": 0.0535,
 "sim_se": 0.0199,
 "sim_dwin": 0.0116,
 "sim_by": {
@@ -17646,10 +17646,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|EscapeWitchIsland": {
-"rel_sim": 0.803,
-"rel_lo": 0.644,
-"rel_hi": 0.961,
-"sim_du": -0.043,
+"rel_sim": 0.806,
+"rel_lo": 0.647,
+"rel_hi": 0.965,
+"sim_du": -0.0423,
 "sim_se": 0.0177,
 "sim_dwin": -0.0194,
 "sim_by": {
@@ -17676,10 +17676,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|MysteriousCatShoes": {
-"rel_sim": 1.059,
-"rel_lo": 0.876,
-"rel_hi": 1.242,
-"sim_du": 0.0023,
+"rel_sim": 1.062,
+"rel_lo": 0.879,
+"rel_hi": 1.245,
+"sim_du": 0.003,
 "sim_se": 0.0204,
 "sim_dwin": -0.0116,
 "sim_by": {
@@ -17706,10 +17706,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|SlayTheSpireIi": {
-"rel_sim": 0.783,
-"rel_lo": 0.662,
-"rel_hi": 0.904,
-"sim_du": -0.0473,
+"rel_sim": 0.786,
+"rel_lo": 0.665,
+"rel_hi": 0.907,
+"sim_du": -0.0465,
 "sim_se": 0.0135,
 "sim_dwin": -0.0194,
 "sim_by": {
@@ -17736,10 +17736,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CutieCatsHeadwear": {
-"rel_sim": 1.003,
-"rel_lo": 0.829,
-"rel_hi": 1.176,
-"sim_du": -0.0101,
+"rel_sim": 1.006,
+"rel_lo": 0.833,
+"rel_hi": 1.179,
+"sim_du": -0.0093,
 "sim_se": 0.0193,
 "sim_dwin": -0.0116,
 "sim_by": {
@@ -17766,10 +17766,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|FanService": {
-"rel_sim": 1.028,
-"rel_lo": 0.881,
-"rel_hi": 1.174,
-"sim_du": 0.0062,
+"rel_sim": 1.031,
+"rel_lo": 0.885,
+"rel_hi": 1.178,
+"sim_du": 0.0069,
 "sim_se": 0.0163,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -17796,10 +17796,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|MysteriousCatTop": {
-"rel_sim": 1.166,
-"rel_lo": 1.049,
-"rel_hi": 1.283,
-"sim_du": 0.0256,
+"rel_sim": 1.169,
+"rel_lo": 1.053,
+"rel_hi": 1.286,
+"sim_du": 0.0264,
 "sim_se": 0.013,
 "sim_dwin": 0.0078,
 "sim_by": {
@@ -17826,10 +17826,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|CutieCatsPants": {
-"rel_sim": 0.926,
-"rel_lo": 0.807,
-"rel_hi": 1.044,
-"sim_du": -0.0269,
+"rel_sim": 0.929,
+"rel_lo": 0.811,
+"rel_hi": 1.048,
+"sim_du": -0.0261,
 "sim_se": 0.0132,
 "sim_dwin": -0.0194,
 "sim_by": {
@@ -17856,10 +17856,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|FlameBait": {
-"rel_sim": 1.095,
-"rel_lo": 0.908,
-"rel_hi": 1.281,
-"sim_du": 0.0054,
+"rel_sim": 1.098,
+"rel_lo": 0.912,
+"rel_hi": 1.284,
+"sim_du": 0.0061,
 "sim_se": 0.0208,
 "sim_dwin": 0.0,
 "sim_by": {
@@ -17886,10 +17886,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|IGuessIHaveNoChoice": {
-"rel_sim": 0.87,
-"rel_lo": 0.626,
-"rel_hi": 1.113,
-"sim_du": -0.0392,
+"rel_sim": 0.873,
+"rel_lo": 0.629,
+"rel_hi": 1.117,
+"sim_du": -0.0384,
 "sim_se": 0.0272,
 "sim_dwin": -0.0233,
 "sim_by": {
@@ -17916,10 +17916,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|OnAir": {
-"rel_sim": 1.003,
-"rel_lo": 0.807,
-"rel_hi": 1.2,
-"sim_du": -0.0146,
+"rel_sim": 1.007,
+"rel_lo": 0.81,
+"rel_hi": 1.203,
+"sim_du": -0.0139,
 "sim_se": 0.0219,
 "sim_dwin": -0.0078,
 "sim_by": {
@@ -17946,10 +17946,10 @@
 "sim_chars": 1
 },
 "mod|SawatariCoco|TalkTrash": {
-"rel_sim": 1.205,
-"rel_lo": 1.058,
-"rel_hi": 1.352,
-"sim_du": 0.0341,
+"rel_sim": 1.208,
+"rel_lo": 1.061,
+"rel_hi": 1.355,
+"sim_du": 0.0348,
 "sim_se": 0.0164,
 "sim_dwin": -0.0039,
 "sim_by": {
@@ -17976,10 +17976,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|FinalCountdown": {
-"rel_sim": 0.913,
-"rel_lo": 0.75,
-"rel_hi": 1.077,
-"sim_du": -0.0188,
+"rel_sim": 0.937,
+"rel_lo": 0.773,
+"rel_hi": 1.1,
+"sim_du": -0.0137,
 "sim_se": 0.0182,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -18006,10 +18006,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|RestrictionRelease": {
-"rel_sim": 0.927,
-"rel_lo": 0.768,
-"rel_hi": 1.086,
-"sim_du": -0.0158,
+"rel_sim": 0.951,
+"rel_lo": 0.792,
+"rel_hi": 1.11,
+"sim_du": -0.0107,
 "sim_se": 0.0177,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -18036,10 +18036,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|FireJudgementCourt": {
-"rel_sim": 0.983,
-"rel_lo": 0.824,
-"rel_hi": 1.142,
-"sim_du": -0.0126,
+"rel_sim": 1.007,
+"rel_lo": 0.848,
+"rel_hi": 1.166,
+"sim_du": -0.0075,
 "sim_se": 0.0177,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -18066,10 +18066,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|ScaldingTouch": {
-"rel_sim": 0.916,
-"rel_lo": 0.785,
-"rel_hi": 1.048,
-"sim_du": -0.0182,
+"rel_sim": 0.94,
+"rel_lo": 0.808,
+"rel_hi": 1.071,
+"sim_du": -0.0131,
 "sim_se": 0.0147,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -18096,10 +18096,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|BurnCap": {
-"rel_sim": 1.133,
-"rel_lo": 1.046,
-"rel_hi": 1.22,
-"sim_du": 0.0137,
+"rel_sim": 1.156,
+"rel_lo": 1.07,
+"rel_hi": 1.243,
+"sim_du": 0.0189,
 "sim_se": 0.0097,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -18126,10 +18126,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|FireOnFire": {
-"rel_sim": 0.943,
-"rel_lo": 0.819,
-"rel_hi": 1.067,
-"sim_du": -0.0231,
+"rel_sim": 0.966,
+"rel_lo": 0.842,
+"rel_hi": 1.09,
+"sim_du": -0.018,
 "sim_se": 0.0138,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -18156,10 +18156,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|Scorching": {
-"rel_sim": 1.312,
-"rel_lo": 1.178,
-"rel_hi": 1.446,
-"sim_du": 0.0576,
+"rel_sim": 1.335,
+"rel_lo": 1.201,
+"rel_hi": 1.47,
+"sim_du": 0.0627,
 "sim_se": 0.015,
 "sim_dwin": -0.0076,
 "sim_by": {
@@ -18186,10 +18186,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|FireSword": {
-"rel_sim": 0.983,
-"rel_lo": 0.884,
-"rel_hi": 1.083,
-"sim_du": -0.019,
+"rel_sim": 1.007,
+"rel_lo": 0.908,
+"rel_hi": 1.106,
+"sim_du": -0.0138,
 "sim_se": 0.0111,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -18216,10 +18216,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|CounterViolence": {
-"rel_sim": 1.283,
-"rel_lo": 1.224,
-"rel_hi": 1.341,
-"sim_du": 0.0464,
+"rel_sim": 1.306,
+"rel_lo": 1.247,
+"rel_hi": 1.365,
+"sim_du": 0.0516,
 "sim_se": 0.0066,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -18246,10 +18246,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|FireTornado": {
-"rel_sim": 0.924,
-"rel_lo": 0.782,
-"rel_hi": 1.066,
-"sim_du": -0.0272,
+"rel_sim": 0.948,
+"rel_lo": 0.806,
+"rel_hi": 1.09,
+"sim_du": -0.022,
 "sim_se": 0.0158,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -18276,10 +18276,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|LoveFlame": {
-"rel_sim": 0.871,
-"rel_lo": 0.669,
-"rel_hi": 1.074,
-"sim_du": -0.0388,
+"rel_sim": 0.895,
+"rel_lo": 0.692,
+"rel_hi": 1.097,
+"sim_du": -0.0337,
 "sim_se": 0.0226,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -18306,10 +18306,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|SnakeFire": {
-"rel_sim": 0.93,
-"rel_lo": 0.659,
-"rel_hi": 1.201,
-"sim_du": -0.0307,
+"rel_sim": 0.953,
+"rel_lo": 0.682,
+"rel_hi": 1.224,
+"sim_du": -0.0256,
 "sim_se": 0.0302,
 "sim_dwin": -0.0455,
 "sim_by": {
@@ -18336,10 +18336,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|YouAreWeakEma": {
-"rel_sim": 0.979,
-"rel_lo": 0.767,
-"rel_hi": 1.192,
-"sim_du": -0.0152,
+"rel_sim": 1.003,
+"rel_lo": 0.79,
+"rel_hi": 1.215,
+"sim_du": -0.01,
 "sim_se": 0.0237,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -18366,10 +18366,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|Flaming": {
-"rel_sim": 1.041,
-"rel_lo": 0.944,
-"rel_hi": 1.137,
-"sim_du": -0.0018,
+"rel_sim": 1.064,
+"rel_lo": 0.968,
+"rel_hi": 1.16,
+"sim_du": 0.0033,
 "sim_se": 0.0107,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -18396,10 +18396,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|MagicianRed": {
-"rel_sim": 0.898,
-"rel_lo": 0.776,
-"rel_hi": 1.021,
-"sim_du": -0.0328,
+"rel_sim": 0.922,
+"rel_lo": 0.799,
+"rel_hi": 1.045,
+"sim_du": -0.0277,
 "sim_se": 0.0137,
 "sim_dwin": -0.0379,
 "sim_by": {
@@ -18426,10 +18426,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|SpreadBurn": {
-"rel_sim": 1.032,
-"rel_lo": 0.848,
-"rel_hi": 1.216,
-"sim_du": -0.0037,
+"rel_sim": 1.055,
+"rel_lo": 0.871,
+"rel_hi": 1.239,
+"sim_du": 0.0014,
 "sim_se": 0.0205,
 "sim_dwin": -0.0303,
 "sim_by": {
@@ -18456,10 +18456,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|DisasterGirl": {
-"rel_sim": 0.938,
-"rel_lo": 0.826,
-"rel_hi": 1.049,
-"sim_du": -0.0243,
+"rel_sim": 0.961,
+"rel_lo": 0.849,
+"rel_hi": 1.073,
+"sim_du": -0.0191,
 "sim_se": 0.0125,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -18486,10 +18486,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|SweepUp": {
-"rel_sim": 1.176,
-"rel_lo": 0.945,
-"rel_hi": 1.406,
-"sim_du": 0.0278,
+"rel_sim": 1.199,
+"rel_lo": 0.969,
+"rel_hi": 1.43,
+"sim_du": 0.0329,
 "sim_se": 0.0257,
 "sim_dwin": -0.0152,
 "sim_by": {
@@ -18516,10 +18516,10 @@
 "sim_chars": 1
 },
 "mod|ShitoAlisa|ThisIsFine": {
-"rel_sim": 1.059,
-"rel_lo": 0.833,
-"rel_hi": 1.285,
-"sim_du": 0.013,
+"rel_sim": 1.082,
+"rel_lo": 0.856,
+"rel_hi": 1.308,
+"sim_du": 0.0181,
 "sim_se": 0.0252,
 "sim_dwin": -0.0227,
 "sim_by": {
@@ -23046,11 +23046,11 @@
 "sim_chars": 1
 },
 "mod|Common|Boulders": {
-"rel_sim": 1.026,
-"rel_lo": 0.943,
-"rel_hi": 1.108,
-"sim_du": -0.0097,
-"sim_se": 0.0092,
+"rel_sim": 1.019,
+"rel_lo": 0.939,
+"rel_hi": 1.1,
+"sim_du": -0.0111,
+"sim_se": 0.009,
 "sim_dwin": -0.0047,
 "sim_by": {
 "normal": {
@@ -23083,7 +23083,7 @@
 "HikamiMeruru": {
 "rel": 1.013,
 "lo": 0.451,
-"hi": 1.574
+"hi": 1.575
 },
 "JogasakiNoah": {
 "rel": 1.109,
@@ -23101,29 +23101,29 @@
 "hi": 1.188
 },
 "NikaidoHiro": {
-"rel": 0.91,
-"lo": 0.545,
-"hi": 1.274
+"rel": 0.915,
+"lo": 0.551,
+"hi": 1.28
 },
 "SaekiMiria": {
-"rel": 0.999,
-"lo": 0.749,
-"hi": 1.248
+"rel": 1.006,
+"lo": 0.757,
+"hi": 1.255
 },
 "SakurabaEma": {
-"rel": 0.878,
-"lo": 0.561,
-"hi": 1.195
+"rel": 0.76,
+"lo": 0.528,
+"hi": 0.992
 },
 "SawatariCoco": {
-"rel": 1.033,
-"lo": 0.907,
-"hi": 1.159
+"rel": 1.037,
+"lo": 0.911,
+"hi": 1.163
 },
 "ShitoAlisa": {
-"rel": 0.979,
-"lo": 0.832,
-"hi": 1.126
+"rel": 1.003,
+"lo": 0.856,
+"hi": 1.15
 },
 "TachibanaSherry": {
 "rel": 1.079,
@@ -23138,12 +23138,12 @@
 }
 },
 "mod|Common|Bullseye": {
-"rel_sim": 1.073,
+"rel_sim": 1.072,
 "rel_lo": 1.002,
-"rel_hi": 1.144,
-"sim_du": 0.0007,
-"sim_se": 0.0079,
-"sim_dwin": 0.0001,
+"rel_hi": 1.141,
+"sim_du": 0.0003,
+"sim_se": 0.0077,
+"sim_dwin": 0.0014,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23173,9 +23173,9 @@
 "hi": 1.432
 },
 "HikamiMeruru": {
-"rel": 1.034,
-"lo": 0.66,
-"hi": 1.408
+"rel": 1.035,
+"lo": 0.661,
+"hi": 1.409
 },
 "JogasakiNoah": {
 "rel": 1.029,
@@ -23193,29 +23193,29 @@
 "hi": 1.371
 },
 "NikaidoHiro": {
-"rel": 0.973,
-"lo": 0.626,
-"hi": 1.32
+"rel": 0.978,
+"lo": 0.631,
+"hi": 1.325
 },
 "SaekiMiria": {
-"rel": 0.979,
-"lo": 0.693,
-"hi": 1.265
+"rel": 0.986,
+"lo": 0.7,
+"hi": 1.273
 },
 "SakurabaEma": {
-"rel": 1.133,
-"lo": 0.852,
-"hi": 1.414
+"rel": 1.072,
+"lo": 0.866,
+"hi": 1.278
 },
 "SawatariCoco": {
-"rel": 1.13,
-"lo": 1.017,
-"hi": 1.243
+"rel": 1.134,
+"lo": 1.02,
+"hi": 1.247
 },
 "ShitoAlisa": {
-"rel": 0.949,
-"lo": 0.848,
-"hi": 1.049
+"rel": 0.972,
+"lo": 0.872,
+"hi": 1.073
 },
 "TachibanaSherry": {
 "rel": 1.076,
@@ -23230,12 +23230,12 @@
 }
 },
 "mod|Common|ConcentratedFire": {
-"rel_sim": 1.015,
-"rel_lo": 0.929,
-"rel_hi": 1.102,
-"sim_du": 0.0035,
-"sim_se": 0.0097,
-"sim_dwin": -0.0005,
+"rel_sim": 1.026,
+"rel_lo": 0.943,
+"rel_hi": 1.11,
+"sim_du": 0.0059,
+"sim_se": 0.0093,
+"sim_dwin": 0.0021,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23265,9 +23265,9 @@
 "hi": 1.365
 },
 "HikamiMeruru": {
-"rel": 1.053,
-"lo": 0.406,
-"hi": 1.699
+"rel": 1.054,
+"lo": 0.407,
+"hi": 1.7
 },
 "JogasakiNoah": {
 "rel": 0.998,
@@ -23285,29 +23285,29 @@
 "hi": 1.076
 },
 "NikaidoHiro": {
-"rel": 0.829,
-"lo": 0.517,
-"hi": 1.141
+"rel": 0.834,
+"lo": 0.522,
+"hi": 1.146
 },
 "SaekiMiria": {
-"rel": 1.052,
-"lo": 0.83,
-"hi": 1.274
+"rel": 1.06,
+"lo": 0.837,
+"hi": 1.282
 },
 "SakurabaEma": {
-"rel": 1.007,
-"lo": 0.651,
-"hi": 1.362
+"rel": 1.101,
+"lo": 0.9,
+"hi": 1.302
 },
 "SawatariCoco": {
-"rel": 0.94,
-"lo": 0.814,
-"hi": 1.066
+"rel": 0.943,
+"lo": 0.817,
+"hi": 1.069
 },
 "ShitoAlisa": {
-"rel": 0.914,
-"lo": 0.765,
-"hi": 1.064
+"rel": 0.938,
+"lo": 0.789,
+"hi": 1.087
 },
 "TachibanaSherry": {
 "rel": 1.214,
@@ -23322,12 +23322,12 @@
 }
 },
 "mod|Common|ForgeSpear": {
-"rel_sim": 0.779,
-"rel_lo": 0.692,
-"rel_hi": 0.867,
-"sim_du": -0.0481,
-"sim_se": 0.0097,
-"sim_dwin": -0.0105,
+"rel_sim": 0.792,
+"rel_lo": 0.703,
+"rel_hi": 0.88,
+"sim_du": -0.0454,
+"sim_se": 0.0099,
+"sim_dwin": -0.0068,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23357,9 +23357,9 @@
 "hi": 1.007
 },
 "HikamiMeruru": {
-"rel": 1.169,
-"lo": 0.82,
-"hi": 1.518
+"rel": 1.17,
+"lo": 0.821,
+"hi": 1.519
 },
 "JogasakiNoah": {
 "rel": 0.708,
@@ -23377,29 +23377,29 @@
 "hi": 0.922
 },
 "NikaidoHiro": {
-"rel": 0.809,
-"lo": 0.381,
-"hi": 1.237
+"rel": 0.815,
+"lo": 0.387,
+"hi": 1.242
 },
 "SaekiMiria": {
-"rel": 0.893,
-"lo": 0.531,
-"hi": 1.256
+"rel": 0.901,
+"lo": 0.538,
+"hi": 1.263
 },
 "SakurabaEma": {
-"rel": 0.86,
-"lo": 0.56,
-"hi": 1.16
+"rel": 0.968,
+"lo": 0.616,
+"hi": 1.319
 },
 "SawatariCoco": {
-"rel": 0.75,
-"lo": 0.57,
-"hi": 0.93
+"rel": 0.753,
+"lo": 0.573,
+"hi": 0.934
 },
 "ShitoAlisa": {
-"rel": 0.47,
-"lo": 0.299,
-"hi": 0.64
+"rel": 0.493,
+"lo": 0.322,
+"hi": 0.664
 },
 "TachibanaSherry": {
 "rel": 0.795,
@@ -23414,12 +23414,12 @@
 }
 },
 "mod|Common|HouseKeeping": {
-"rel_sim": 0.864,
-"rel_lo": 0.744,
-"rel_hi": 0.984,
-"sim_du": -0.0451,
-"sim_se": 0.0133,
-"sim_dwin": -0.0182,
+"rel_sim": 0.882,
+"rel_lo": 0.769,
+"rel_hi": 0.994,
+"sim_du": -0.0412,
+"sim_se": 0.0125,
+"sim_dwin": -0.0106,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -23444,9 +23444,9 @@
 "sim_chars": 8,
 "sim_per_char": {
 "HikamiMeruru": {
-"rel": 0.719,
-"lo": 0.312,
-"hi": 1.126
+"rel": 0.72,
+"lo": 0.313,
+"hi": 1.127
 },
 "JogasakiNoah": {
 "rel": 1.026,
@@ -23464,19 +23464,19 @@
 "hi": 1.013
 },
 "NikaidoHiro": {
-"rel": 0.894,
-"lo": 0.4,
-"hi": 1.388
+"rel": 0.9,
+"lo": 0.406,
+"hi": 1.394
 },
 "SaekiMiria": {
-"rel": 0.851,
-"lo": 0.563,
-"hi": 1.14
+"rel": 0.859,
+"lo": 0.57,
+"hi": 1.147
 },
 "SakurabaEma": {
-"rel": 0.872,
-"lo": 0.491,
-"hi": 1.253
+"rel": 1.0,
+"lo": 0.802,
+"hi": 1.197
 },
 "TachibanaSherry": {
 "rel": 0.983,
@@ -23486,12 +23486,12 @@
 }
 },
 "mod|Common|Immolation": {
-"rel_sim": 1.222,
-"rel_lo": 1.144,
-"rel_hi": 1.3,
-"sim_du": 0.0486,
-"sim_se": 0.0087,
-"sim_dwin": 0.0223,
+"rel_sim": 1.238,
+"rel_lo": 1.15,
+"rel_hi": 1.325,
+"sim_du": 0.0521,
+"sim_se": 0.0098,
+"sim_dwin": 0.0255,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23521,8 +23521,8 @@
 "hi": 1.313
 },
 "HikamiMeruru": {
-"rel": 1.947,
-"lo": 1.529,
+"rel": 1.948,
+"lo": 1.53,
 "hi": 2.365
 },
 "JogasakiNoah": {
@@ -23541,29 +23541,29 @@
 "hi": 1.585
 },
 "NikaidoHiro": {
-"rel": 1.199,
-"lo": 0.997,
-"hi": 1.401
+"rel": 1.205,
+"lo": 1.003,
+"hi": 1.406
 },
 "SaekiMiria": {
-"rel": 1.156,
-"lo": 0.85,
-"hi": 1.463
+"rel": 1.164,
+"lo": 0.857,
+"hi": 1.47
 },
 "SakurabaEma": {
-"rel": 1.151,
-"lo": 0.918,
-"hi": 1.384
+"rel": 1.302,
+"lo": 0.767,
+"hi": 1.836
 },
 "SawatariCoco": {
-"rel": 1.363,
-"lo": 1.102,
-"hi": 1.624
+"rel": 1.367,
+"lo": 1.106,
+"hi": 1.627
 },
 "ShitoAlisa": {
-"rel": 0.979,
-"lo": 0.844,
-"hi": 1.114
+"rel": 1.003,
+"lo": 0.868,
+"hi": 1.138
 },
 "TachibanaSherry": {
 "rel": 1.111,
@@ -23578,12 +23578,12 @@
 }
 },
 "mod|Common|OpeningStatement": {
-"rel_sim": 1.113,
-"rel_lo": 1.042,
-"rel_hi": 1.184,
-"sim_du": 0.014,
-"sim_se": 0.0079,
-"sim_dwin": -0.002,
+"rel_sim": 1.112,
+"rel_lo": 1.036,
+"rel_hi": 1.188,
+"sim_du": 0.0138,
+"sim_se": 0.0084,
+"sim_dwin": -0.0007,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -23608,9 +23608,9 @@
 "sim_chars": 11,
 "sim_per_char": {
 "HikamiMeruru": {
-"rel": 0.95,
-"lo": 0.682,
-"hi": 1.218
+"rel": 0.951,
+"lo": 0.683,
+"hi": 1.219
 },
 "JogasakiNoah": {
 "rel": 0.871,
@@ -23628,29 +23628,29 @@
 "hi": 1.326
 },
 "NikaidoHiro": {
-"rel": 1.233,
-"lo": 1.003,
-"hi": 1.464
+"rel": 1.239,
+"lo": 1.008,
+"hi": 1.469
 },
 "SaekiMiria": {
-"rel": 1.162,
-"lo": 0.819,
-"hi": 1.504
+"rel": 1.169,
+"lo": 0.827,
+"hi": 1.511
 },
 "SakurabaEma": {
-"rel": 1.139,
-"lo": 0.931,
-"hi": 1.348
+"rel": 1.088,
+"lo": 0.737,
+"hi": 1.44
 },
 "SawatariCoco": {
-"rel": 1.054,
-"lo": 0.872,
-"hi": 1.236
+"rel": 1.057,
+"lo": 0.875,
+"hi": 1.24
 },
 "ShitoAlisa": {
-"rel": 1.183,
-"lo": 0.928,
-"hi": 1.438
+"rel": 1.207,
+"lo": 0.952,
+"hi": 1.461
 },
 "TachibanaSherry": {
 "rel": 1.081,
@@ -23665,12 +23665,12 @@
 }
 },
 "mod|Common|PiercingDeathSpear": {
-"rel_sim": 1.102,
-"rel_lo": 1.023,
-"rel_hi": 1.181,
-"sim_du": 0.0116,
-"sim_se": 0.0088,
-"sim_dwin": 0.0022,
+"rel_sim": 1.088,
+"rel_lo": 1.007,
+"rel_hi": 1.169,
+"sim_du": 0.0086,
+"sim_se": 0.009,
+"sim_dwin": 0.0028,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23700,9 +23700,9 @@
 "hi": 1.414
 },
 "HikamiMeruru": {
-"rel": 1.023,
-"lo": 0.56,
-"hi": 1.486
+"rel": 1.024,
+"lo": 0.561,
+"hi": 1.487
 },
 "JogasakiNoah": {
 "rel": 0.925,
@@ -23720,29 +23720,29 @@
 "hi": 1.61
 },
 "NikaidoHiro": {
-"rel": 1.085,
-"lo": 0.672,
-"hi": 1.497
+"rel": 1.09,
+"lo": 0.678,
+"hi": 1.503
 },
 "SaekiMiria": {
-"rel": 1.278,
-"lo": 1.026,
-"hi": 1.53
+"rel": 1.285,
+"lo": 1.033,
+"hi": 1.537
 },
 "SakurabaEma": {
-"rel": 1.23,
-"lo": 1.009,
-"hi": 1.45
+"rel": 1.024,
+"lo": 0.719,
+"hi": 1.328
 },
 "SawatariCoco": {
-"rel": 1.157,
-"lo": 1.059,
-"hi": 1.254
+"rel": 1.16,
+"lo": 1.062,
+"hi": 1.258
 },
 "ShitoAlisa": {
-"rel": 0.971,
-"lo": 0.845,
-"hi": 1.096
+"rel": 0.994,
+"lo": 0.869,
+"hi": 1.119
 },
 "TachibanaSherry": {
 "rel": 1.051,
@@ -23757,12 +23757,12 @@
 }
 },
 "mod|Common|Suicide": {
-"rel_sim": 0.938,
-"rel_lo": 0.852,
-"rel_hi": 1.024,
-"sim_du": -0.0289,
-"sim_se": 0.0096,
-"sim_dwin": -0.0155,
+"rel_sim": 0.939,
+"rel_lo": 0.856,
+"rel_hi": 1.022,
+"sim_du": -0.0287,
+"sim_se": 0.0093,
+"sim_dwin": -0.0124,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -23792,9 +23792,9 @@
 "hi": 1.318
 },
 "HikamiMeruru": {
-"rel": 0.557,
-"lo": 0.19,
-"hi": 0.923
+"rel": 0.558,
+"lo": 0.191,
+"hi": 0.924
 },
 "JogasakiNoah": {
 "rel": 1.013,
@@ -23812,29 +23812,29 @@
 "hi": 1.091
 },
 "NikaidoHiro": {
-"rel": 1.041,
-"lo": 0.68,
-"hi": 1.402
+"rel": 1.047,
+"lo": 0.685,
+"hi": 1.408
 },
 "SaekiMiria": {
-"rel": 0.898,
-"lo": 0.496,
-"hi": 1.299
+"rel": 0.905,
+"lo": 0.503,
+"hi": 1.306
 },
 "SakurabaEma": {
-"rel": 1.025,
-"lo": 0.732,
-"hi": 1.317
+"rel": 0.995,
+"lo": 0.852,
+"hi": 1.139
 },
 "SawatariCoco": {
-"rel": 1.02,
-"lo": 0.864,
-"hi": 1.177
+"rel": 1.024,
+"lo": 0.867,
+"hi": 1.18
 },
 "ShitoAlisa": {
-"rel": 0.979,
-"lo": 0.781,
-"hi": 1.177
+"rel": 1.002,
+"lo": 0.804,
+"hi": 1.2
 },
 "TachibanaSherry": {
 "rel": 0.945,
@@ -23849,12 +23849,12 @@
 }
 },
 "mod|Common|YukiBackflip": {
-"rel_sim": 1.142,
-"rel_lo": 1.062,
-"rel_hi": 1.222,
-"sim_du": 0.0158,
-"sim_se": 0.0089,
-"sim_dwin": -0.0046,
+"rel_sim": 1.134,
+"rel_lo": 1.048,
+"rel_hi": 1.219,
+"sim_du": 0.0139,
+"sim_se": 0.0096,
+"sim_dwin": -0.0025,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -23879,9 +23879,9 @@
 "sim_chars": 11,
 "sim_per_char": {
 "HikamiMeruru": {
-"rel": 1.077,
-"lo": 0.74,
-"hi": 1.414
+"rel": 1.078,
+"lo": 0.741,
+"hi": 1.415
 },
 "JogasakiNoah": {
 "rel": 1.232,
@@ -23899,29 +23899,29 @@
 "hi": 1.595
 },
 "NikaidoHiro": {
-"rel": 0.903,
-"lo": 0.591,
-"hi": 1.215
+"rel": 0.908,
+"lo": 0.597,
+"hi": 1.22
 },
 "SaekiMiria": {
-"rel": 1.194,
-"lo": 0.968,
-"hi": 1.42
+"rel": 1.201,
+"lo": 0.975,
+"hi": 1.427
 },
 "SakurabaEma": {
-"rel": 1.481,
-"lo": 1.418,
-"hi": 1.545
+"rel": 1.345,
+"lo": 0.996,
+"hi": 1.694
 },
 "SawatariCoco": {
-"rel": 1.174,
-"lo": 1.022,
-"hi": 1.326
+"rel": 1.178,
+"lo": 1.025,
+"hi": 1.33
 },
 "ShitoAlisa": {
-"rel": 1.228,
-"lo": 1.016,
-"hi": 1.44
+"rel": 1.252,
+"lo": 1.04,
+"hi": 1.464
 },
 "TachibanaSherry": {
 "rel": 1.077,
@@ -23936,12 +23936,12 @@
 }
 },
 "mod|Common|Alibi": {
-"rel_sim": 0.879,
-"rel_lo": 0.77,
-"rel_hi": 0.988,
-"sim_du": -0.037,
+"rel_sim": 0.831,
+"rel_lo": 0.722,
+"rel_hi": 0.94,
+"sim_du": -0.0475,
 "sim_se": 0.0122,
-"sim_dwin": -0.0183,
+"sim_dwin": -0.0221,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -23967,8 +23967,8 @@
 "sim_per_char": {
 "HikamiMeruru": {
 "rel": 0.466,
-"lo": 0.005,
-"hi": 0.926
+"lo": 0.006,
+"hi": 0.927
 },
 "JogasakiNoah": {
 "rel": 1.082,
@@ -23986,19 +23986,19 @@
 "hi": 1.232
 },
 "NikaidoHiro": {
-"rel": 0.655,
-"lo": 0.317,
-"hi": 0.994
+"rel": 0.661,
+"lo": 0.323,
+"hi": 0.999
 },
 "SaekiMiria": {
-"rel": 0.923,
-"lo": 0.657,
-"hi": 1.189
+"rel": 0.93,
+"lo": 0.665,
+"hi": 1.196
 },
 "SakurabaEma": {
-"rel": 1.205,
-"lo": 1.025,
-"hi": 1.385
+"rel": 0.807,
+"lo": 0.627,
+"hi": 0.986
 },
 "TachibanaSherry": {
 "rel": 0.946,
@@ -24008,12 +24008,12 @@
 }
 },
 "mod|Common|Dissolve": {
-"rel_sim": 1.082,
+"rel_sim": 1.079,
 "rel_lo": 0.995,
-"rel_hi": 1.168,
-"sim_du": 0.018,
-"sim_se": 0.0096,
-"sim_dwin": -0.0047,
+"rel_hi": 1.163,
+"sim_du": 0.0174,
+"sim_se": 0.0094,
+"sim_dwin": -0.0028,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -24043,9 +24043,9 @@
 "hi": 1.23
 },
 "HikamiMeruru": {
-"rel": 0.861,
-"lo": 0.308,
-"hi": 1.414
+"rel": 0.862,
+"lo": 0.309,
+"hi": 1.415
 },
 "JogasakiNoah": {
 "rel": 1.101,
@@ -24063,29 +24063,29 @@
 "hi": 1.478
 },
 "NikaidoHiro": {
-"rel": 1.106,
-"lo": 0.887,
-"hi": 1.325
+"rel": 1.112,
+"lo": 0.892,
+"hi": 1.331
 },
 "SaekiMiria": {
-"rel": 1.091,
-"lo": 0.755,
-"hi": 1.427
+"rel": 1.098,
+"lo": 0.762,
+"hi": 1.434
 },
 "SakurabaEma": {
-"rel": 1.174,
-"lo": 0.809,
-"hi": 1.539
+"rel": 1.102,
+"lo": 0.825,
+"hi": 1.379
 },
 "SawatariCoco": {
-"rel": 1.051,
-"lo": 0.904,
-"hi": 1.198
+"rel": 1.054,
+"lo": 0.907,
+"hi": 1.201
 },
 "ShitoAlisa": {
-"rel": 1.251,
-"lo": 1.061,
-"hi": 1.44
+"rel": 1.274,
+"lo": 1.085,
+"hi": 1.463
 },
 "TachibanaSherry": {
 "rel": 1.152,
@@ -24100,12 +24100,12 @@
 }
 },
 "mod|Common|Electrocution": {
-"rel_sim": 0.902,
-"rel_lo": 0.829,
-"rel_hi": 0.975,
-"sim_du": -0.032,
-"sim_se": 0.0081,
-"sim_dwin": -0.0115,
+"rel_sim": 0.929,
+"rel_lo": 0.856,
+"rel_hi": 1.003,
+"sim_du": -0.0261,
+"sim_se": 0.0082,
+"sim_dwin": -0.0077,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -24135,8 +24135,8 @@
 "hi": 1.21
 },
 "HikamiMeruru": {
-"rel": 0.985,
-"lo": 0.638,
+"rel": 0.986,
+"lo": 0.639,
 "hi": 1.332
 },
 "JogasakiNoah": {
@@ -24155,29 +24155,29 @@
 "hi": 1.311
 },
 "NikaidoHiro": {
-"rel": 1.067,
-"lo": 0.918,
-"hi": 1.215
+"rel": 1.072,
+"lo": 0.924,
+"hi": 1.221
 },
 "SaekiMiria": {
-"rel": 0.784,
-"lo": 0.508,
-"hi": 1.061
+"rel": 0.792,
+"lo": 0.515,
+"hi": 1.068
 },
 "SakurabaEma": {
-"rel": 0.483,
-"lo": 0.155,
-"hi": 0.811
+"rel": 0.767,
+"lo": 0.415,
+"hi": 1.119
 },
 "SawatariCoco": {
-"rel": 0.87,
-"lo": 0.702,
-"hi": 1.039
+"rel": 0.874,
+"lo": 0.705,
+"hi": 1.043
 },
 "ShitoAlisa": {
-"rel": 0.953,
-"lo": 0.852,
-"hi": 1.053
+"rel": 0.976,
+"lo": 0.876,
+"hi": 1.077
 },
 "TachibanaSherry": {
 "rel": 0.9,
@@ -24192,12 +24192,12 @@
 }
 },
 "mod|Common|FortuneTelling": {
-"rel_sim": 0.986,
-"rel_lo": 0.883,
-"rel_hi": 1.089,
-"sim_du": -0.0137,
-"sim_se": 0.0115,
-"sim_dwin": -0.0058,
+"rel_sim": 0.984,
+"rel_lo": 0.879,
+"rel_hi": 1.088,
+"sim_du": -0.0142,
+"sim_se": 0.0117,
+"sim_dwin": -0.0039,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -24222,8 +24222,8 @@
 "sim_chars": 8,
 "sim_per_char": {
 "HikamiMeruru": {
-"rel": 0.597,
-"lo": 0.153,
+"rel": 0.598,
+"lo": 0.154,
 "hi": 1.042
 },
 "JogasakiNoah": {
@@ -24242,19 +24242,19 @@
 "hi": 1.201
 },
 "NikaidoHiro": {
-"rel": 0.861,
-"lo": 0.441,
-"hi": 1.28
+"rel": 0.866,
+"lo": 0.446,
+"hi": 1.286
 },
 "SaekiMiria": {
-"rel": 1.227,
-"lo": 0.968,
-"hi": 1.486
+"rel": 1.234,
+"lo": 0.975,
+"hi": 1.494
 },
 "SakurabaEma": {
-"rel": 1.111,
-"lo": 0.949,
-"hi": 1.273
+"rel": 1.077,
+"lo": 0.864,
+"hi": 1.291
 },
 "TachibanaSherry": {
 "rel": 0.958,
@@ -24264,12 +24264,12 @@
 }
 },
 "mod|Common|FutureOfPotions": {
-"rel_sim": 0.931,
-"rel_lo": 0.824,
-"rel_hi": 1.038,
-"sim_du": -0.0257,
-"sim_se": 0.012,
-"sim_dwin": -0.0254,
+"rel_sim": 0.934,
+"rel_lo": 0.827,
+"rel_hi": 1.041,
+"sim_du": -0.0251,
+"sim_se": 0.0119,
+"sim_dwin": -0.0227,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -24295,8 +24295,8 @@
 "sim_per_char": {
 "HikamiMeruru": {
 "rel": 1.16,
-"lo": 0.856,
-"hi": 1.463
+"lo": 0.857,
+"hi": 1.464
 },
 "JogasakiNoah": {
 "rel": 1.067,
@@ -24314,29 +24314,29 @@
 "hi": 1.173
 },
 "NikaidoHiro": {
-"rel": 0.873,
-"lo": 0.428,
-"hi": 1.318
+"rel": 0.879,
+"lo": 0.434,
+"hi": 1.324
 },
 "SaekiMiria": {
-"rel": 1.196,
-"lo": 0.833,
-"hi": 1.558
+"rel": 1.203,
+"lo": 0.84,
+"hi": 1.566
 },
 "SakurabaEma": {
-"rel": 0.73,
+"rel": 0.721,
 "lo": 0.494,
-"hi": 0.967
+"hi": 0.948
 },
 "SawatariCoco": {
-"rel": 1.039,
-"lo": 0.741,
-"hi": 1.337
+"rel": 1.042,
+"lo": 0.744,
+"hi": 1.34
 },
 "ShitoAlisa": {
-"rel": 0.966,
-"lo": 0.829,
-"hi": 1.103
+"rel": 0.989,
+"lo": 0.853,
+"hi": 1.126
 },
 "TachibanaSherry": {
 "rel": 0.917,
@@ -24351,12 +24351,12 @@
 }
 },
 "mod|Common|Guillotine": {
-"rel_sim": 0.983,
+"rel_sim": 0.984,
 "rel_lo": 0.909,
-"rel_hi": 1.057,
-"sim_du": -0.0191,
-"sim_se": 0.0083,
-"sim_dwin": -0.0087,
+"rel_hi": 1.059,
+"sim_du": -0.0188,
+"sim_se": 0.0084,
+"sim_dwin": -0.0062,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -24386,8 +24386,8 @@
 "hi": 1.301
 },
 "HikamiMeruru": {
-"rel": 0.97,
-"lo": 0.697,
+"rel": 0.971,
+"lo": 0.698,
 "hi": 1.243
 },
 "JogasakiNoah": {
@@ -24406,29 +24406,29 @@
 "hi": 1.102
 },
 "NikaidoHiro": {
-"rel": 0.968,
-"lo": 0.568,
-"hi": 1.368
+"rel": 0.974,
+"lo": 0.574,
+"hi": 1.374
 },
 "SaekiMiria": {
-"rel": 0.889,
-"lo": 0.631,
-"hi": 1.147
+"rel": 0.896,
+"lo": 0.638,
+"hi": 1.154
 },
 "SakurabaEma": {
-"rel": 0.904,
-"lo": 0.612,
-"hi": 1.196
+"rel": 0.881,
+"lo": 0.553,
+"hi": 1.208
 },
 "SawatariCoco": {
-"rel": 0.968,
-"lo": 0.809,
-"hi": 1.127
+"rel": 0.971,
+"lo": 0.812,
+"hi": 1.13
 },
 "ShitoAlisa": {
-"rel": 0.975,
-"lo": 0.815,
-"hi": 1.134
+"rel": 0.998,
+"lo": 0.839,
+"hi": 1.158
 },
 "TachibanaSherry": {
 "rel": 1.061,
@@ -24443,12 +24443,12 @@
 }
 },
 "mod|Common|IronMaiden": {
-"rel_sim": 1.052,
-"rel_lo": 0.972,
-"rel_hi": 1.132,
-"sim_du": 0.0007,
-"sim_se": 0.0089,
-"sim_dwin": -0.0006,
+"rel_sim": 1.057,
+"rel_lo": 0.976,
+"rel_hi": 1.137,
+"sim_du": 0.0018,
+"sim_se": 0.009,
+"sim_dwin": 0.0025,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -24478,9 +24478,9 @@
 "hi": 1.272
 },
 "HikamiMeruru": {
-"rel": 1.029,
-"lo": 0.661,
-"hi": 1.397
+"rel": 1.03,
+"lo": 0.662,
+"hi": 1.398
 },
 "JogasakiNoah": {
 "rel": 1.183,
@@ -24498,29 +24498,29 @@
 "hi": 1.386
 },
 "NikaidoHiro": {
-"rel": 0.943,
-"lo": 0.409,
-"hi": 1.476
+"rel": 0.948,
+"lo": 0.415,
+"hi": 1.482
 },
 "SaekiMiria": {
-"rel": 1.003,
-"lo": 0.746,
-"hi": 1.26
+"rel": 1.01,
+"lo": 0.753,
+"hi": 1.267
 },
 "SakurabaEma": {
-"rel": 0.962,
-"lo": 0.727,
-"hi": 1.196
+"rel": 0.981,
+"lo": 0.714,
+"hi": 1.249
 },
 "SawatariCoco": {
-"rel": 1.222,
-"lo": 1.033,
-"hi": 1.41
+"rel": 1.225,
+"lo": 1.037,
+"hi": 1.414
 },
 "ShitoAlisa": {
-"rel": 1.128,
-"lo": 1.014,
-"hi": 1.241
+"rel": 1.151,
+"lo": 1.037,
+"hi": 1.265
 },
 "TachibanaSherry": {
 "rel": 1.031,
@@ -24535,12 +24535,12 @@
 }
 },
 "mod|Common|Prepare": {
-"rel_sim": 0.911,
-"rel_lo": 0.796,
-"rel_hi": 1.026,
-"sim_du": -0.0349,
-"sim_se": 0.0128,
-"sim_dwin": -0.0105,
+"rel_sim": 0.926,
+"rel_lo": 0.818,
+"rel_hi": 1.035,
+"sim_du": -0.0315,
+"sim_se": 0.0121,
+"sim_dwin": -0.0029,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -24565,9 +24565,9 @@
 "sim_chars": 8,
 "sim_per_char": {
 "HikamiMeruru": {
-"rel": 0.678,
-"lo": 0.322,
-"hi": 1.034
+"rel": 0.679,
+"lo": 0.323,
+"hi": 1.035
 },
 "JogasakiNoah": {
 "rel": 0.982,
@@ -24585,34 +24585,34 @@
 "hi": 1.155
 },
 "NikaidoHiro": {
-"rel": 0.929,
-"lo": 0.513,
-"hi": 1.346
+"rel": 0.935,
+"lo": 0.519,
+"hi": 1.351
 },
 "SaekiMiria": {
-"rel": 1.08,
-"lo": 0.746,
-"hi": 1.414
+"rel": 1.087,
+"lo": 0.754,
+"hi": 1.421
 },
 "SakurabaEma": {
-"rel": 0.891,
-"lo": 0.529,
-"hi": 1.253
+"rel": 0.998,
+"lo": 0.808,
+"hi": 1.189
 },
 "SawatariCoco": {
-"rel": 0.875,
-"lo": 0.696,
-"hi": 1.054
+"rel": 0.878,
+"lo": 0.7,
+"hi": 1.057
 }
 }
 },
 "mod|Common|SleepingPill": {
-"rel_sim": 1.152,
-"rel_lo": 1.069,
+"rel_sim": 1.148,
+"rel_lo": 1.062,
 "rel_hi": 1.235,
-"sim_du": 0.0179,
-"sim_se": 0.0092,
-"sim_dwin": 0.0018,
+"sim_du": 0.017,
+"sim_se": 0.0096,
+"sim_dwin": 0.0035,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -24637,9 +24637,9 @@
 "sim_chars": 9,
 "sim_per_char": {
 "HikamiMeruru": {
-"rel": 0.937,
-"lo": 0.607,
-"hi": 1.266
+"rel": 0.938,
+"lo": 0.608,
+"hi": 1.267
 },
 "JogasakiNoah": {
 "rel": 1.129,
@@ -24657,19 +24657,19 @@
 "hi": 1.455
 },
 "NikaidoHiro": {
-"rel": 1.013,
-"lo": 0.735,
-"hi": 1.292
+"rel": 1.019,
+"lo": 0.74,
+"hi": 1.297
 },
 "SaekiMiria": {
-"rel": 1.299,
-"lo": 0.982,
-"hi": 1.616
+"rel": 1.306,
+"lo": 0.989,
+"hi": 1.623
 },
 "SakurabaEma": {
-"rel": 1.266,
-"lo": 1.161,
-"hi": 1.372
+"rel": 1.218,
+"lo": 0.968,
+"hi": 1.469
 },
 "TachibanaSherry": {
 "rel": 1.24,
@@ -24684,12 +24684,12 @@
 }
 },
 "mod|Common|Wall": {
-"rel_sim": 1.08,
-"rel_lo": 0.971,
-"rel_hi": 1.19,
-"sim_du": 0.0069,
-"sim_se": 0.0122,
-"sim_dwin": 0.0184,
+"rel_sim": 1.096,
+"rel_lo": 0.986,
+"rel_hi": 1.206,
+"sim_du": 0.0103,
+"sim_se": 0.0123,
+"sim_dwin": 0.0237,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -24714,9 +24714,9 @@
 "sim_chars": 10,
 "sim_per_char": {
 "HikamiMeruru": {
-"rel": 1.915,
+"rel": 1.916,
 "lo": 1.39,
-"hi": 2.441
+"hi": 2.442
 },
 "JogasakiNoah": {
 "rel": 0.95,
@@ -24734,29 +24734,29 @@
 "hi": 1.495
 },
 "NikaidoHiro": {
-"rel": 1.028,
-"lo": 0.752,
-"hi": 1.305
+"rel": 1.034,
+"lo": 0.757,
+"hi": 1.31
 },
 "SaekiMiria": {
-"rel": 1.089,
-"lo": 0.933,
-"hi": 1.246
+"rel": 1.097,
+"lo": 0.941,
+"hi": 1.253
 },
 "SakurabaEma": {
-"rel": 0.99,
-"lo": 0.641,
-"hi": 1.34
+"rel": 1.105,
+"lo": 0.728,
+"hi": 1.482
 },
 "SawatariCoco": {
-"rel": 1.048,
-"lo": 0.811,
-"hi": 1.285
+"rel": 1.051,
+"lo": 0.814,
+"hi": 1.289
 },
 "ShitoAlisa": {
-"rel": 0.864,
-"lo": 0.65,
-"hi": 1.078
+"rel": 0.887,
+"lo": 0.673,
+"hi": 1.101
 },
 "TachibanaSherry": {
 "rel": 1.035,
@@ -24766,12 +24766,12 @@
 }
 },
 "mod|Common|WitchLanguageMastery": {
-"rel_sim": 1.218,
-"rel_lo": 1.11,
-"rel_hi": 1.326,
-"sim_du": 0.0478,
-"sim_se": 0.012,
-"sim_dwin": 0.037,
+"rel_sim": 1.254,
+"rel_lo": 1.138,
+"rel_hi": 1.37,
+"sim_du": 0.0556,
+"sim_se": 0.013,
+"sim_dwin": 0.0432,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -24796,9 +24796,9 @@
 "sim_chars": 11,
 "sim_per_char": {
 "HikamiMeruru": {
-"rel": 2.23,
-"lo": 1.622,
-"hi": 2.837
+"rel": 2.231,
+"lo": 1.623,
+"hi": 2.838
 },
 "JogasakiNoah": {
 "rel": 1.148,
@@ -24816,29 +24816,29 @@
 "hi": 1.765
 },
 "NikaidoHiro": {
-"rel": 0.71,
-"lo": 0.306,
-"hi": 1.114
+"rel": 0.716,
+"lo": 0.312,
+"hi": 1.12
 },
 "SaekiMiria": {
-"rel": 1.644,
-"lo": 1.429,
-"hi": 1.858
+"rel": 1.651,
+"lo": 1.436,
+"hi": 1.865
 },
 "SakurabaEma": {
-"rel": 1.112,
-"lo": 0.7,
-"hi": 1.525
+"rel": 1.467,
+"lo": 0.83,
+"hi": 2.105
 },
 "SawatariCoco": {
-"rel": 1.498,
-"lo": 1.22,
-"hi": 1.776
+"rel": 1.501,
+"lo": 1.223,
+"hi": 1.78
 },
 "ShitoAlisa": {
-"rel": 0.88,
-"lo": 0.712,
-"hi": 1.047
+"rel": 0.903,
+"lo": 0.736,
+"hi": 1.071
 },
 "TachibanaSherry": {
 "rel": 0.88,
@@ -24853,12 +24853,12 @@
 }
 },
 "mod|Common|DeathPendulum": {
-"rel_sim": 0.972,
-"rel_lo": 0.895,
-"rel_hi": 1.049,
-"sim_du": -0.0168,
-"sim_se": 0.0086,
-"sim_dwin": -0.0092,
+"rel_sim": 0.973,
+"rel_lo": 0.897,
+"rel_hi": 1.048,
+"sim_du": -0.0166,
+"sim_se": 0.0085,
+"sim_dwin": -0.008,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -24888,8 +24888,8 @@
 "hi": 1.218
 },
 "HikamiMeruru": {
-"rel": 1.083,
-"lo": 0.61,
+"rel": 1.084,
+"lo": 0.611,
 "hi": 1.556
 },
 "JogasakiNoah": {
@@ -24908,29 +24908,29 @@
 "hi": 1.13
 },
 "NikaidoHiro": {
-"rel": 0.947,
-"lo": 0.539,
-"hi": 1.354
+"rel": 0.952,
+"lo": 0.545,
+"hi": 1.36
 },
 "SaekiMiria": {
-"rel": 0.961,
-"lo": 0.693,
-"hi": 1.229
+"rel": 0.968,
+"lo": 0.7,
+"hi": 1.236
 },
 "SakurabaEma": {
-"rel": 0.962,
-"lo": 0.604,
-"hi": 1.32
+"rel": 0.931,
+"lo": 0.621,
+"hi": 1.241
 },
 "SawatariCoco": {
-"rel": 0.922,
-"lo": 0.759,
-"hi": 1.085
+"rel": 0.925,
+"lo": 0.762,
+"hi": 1.088
 },
 "ShitoAlisa": {
-"rel": 0.963,
-"lo": 0.936,
-"hi": 0.989
+"rel": 0.986,
+"lo": 0.96,
+"hi": 1.012
 },
 "TachibanaSherry": {
 "rel": 0.996,
@@ -24945,12 +24945,12 @@
 }
 },
 "mod|Common|Gallows": {
-"rel_sim": 0.91,
-"rel_lo": 0.833,
-"rel_hi": 0.987,
-"sim_du": -0.0196,
-"sim_se": 0.0086,
-"sim_dwin": -0.0094,
+"rel_sim": 0.916,
+"rel_lo": 0.837,
+"rel_hi": 0.995,
+"sim_du": -0.0182,
+"sim_se": 0.0088,
+"sim_dwin": -0.0057,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -24980,9 +24980,9 @@
 "hi": 1.147
 },
 "HikamiMeruru": {
-"rel": 1.015,
-"lo": 0.605,
-"hi": 1.425
+"rel": 1.016,
+"lo": 0.606,
+"hi": 1.426
 },
 "JogasakiNoah": {
 "rel": 1.042,
@@ -25000,29 +25000,29 @@
 "hi": 0.997
 },
 "NikaidoHiro": {
-"rel": 0.857,
-"lo": 0.47,
-"hi": 1.244
+"rel": 0.863,
+"lo": 0.475,
+"hi": 1.25
 },
 "SaekiMiria": {
-"rel": 0.949,
-"lo": 0.735,
-"hi": 1.163
+"rel": 0.956,
+"lo": 0.742,
+"hi": 1.17
 },
 "SakurabaEma": {
-"rel": 0.85,
-"lo": 0.557,
-"hi": 1.143
+"rel": 0.887,
+"lo": 0.534,
+"hi": 1.239
 },
 "SawatariCoco": {
-"rel": 0.876,
-"lo": 0.692,
-"hi": 1.06
+"rel": 0.88,
+"lo": 0.696,
+"hi": 1.063
 },
 "ShitoAlisa": {
-"rel": 0.897,
-"lo": 0.79,
-"hi": 1.004
+"rel": 0.921,
+"lo": 0.814,
+"hi": 1.027
 },
 "TachibanaSherry": {
 "rel": 0.933,
@@ -25037,12 +25037,12 @@
 }
 },
 "mod|Common|Hotpot": {
-"rel_sim": 1.02,
-"rel_lo": 0.949,
-"rel_hi": 1.092,
-"sim_du": -0.0109,
-"sim_se": 0.0079,
-"sim_dwin": -0.0086,
+"rel_sim": 1.031,
+"rel_lo": 0.962,
+"rel_hi": 1.099,
+"sim_du": -0.0086,
+"sim_se": 0.0076,
+"sim_dwin": -0.0054,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -25072,9 +25072,9 @@
 "hi": 1.259
 },
 "HikamiMeruru": {
-"rel": 0.968,
-"lo": 0.689,
-"hi": 1.247
+"rel": 0.969,
+"lo": 0.69,
+"hi": 1.248
 },
 "JogasakiNoah": {
 "rel": 1.026,
@@ -25092,29 +25092,29 @@
 "hi": 1.225
 },
 "NikaidoHiro": {
-"rel": 1.079,
-"lo": 0.662,
-"hi": 1.496
+"rel": 1.085,
+"lo": 0.668,
+"hi": 1.501
 },
 "SaekiMiria": {
-"rel": 0.909,
-"lo": 0.727,
-"hi": 1.092
+"rel": 0.917,
+"lo": 0.734,
+"hi": 1.099
 },
 "SakurabaEma": {
-"rel": 0.9,
-"lo": 0.587,
-"hi": 1.214
+"rel": 0.982,
+"lo": 0.779,
+"hi": 1.185
 },
 "SawatariCoco": {
-"rel": 1.045,
-"lo": 0.885,
-"hi": 1.204
+"rel": 1.048,
+"lo": 0.889,
+"hi": 1.207
 },
 "ShitoAlisa": {
-"rel": 1.065,
-"lo": 0.964,
-"hi": 1.165
+"rel": 1.088,
+"lo": 0.988,
+"hi": 1.189
 },
 "TachibanaSherry": {
 "rel": 1.095,
@@ -25129,12 +25129,12 @@
 }
 },
 "mod|Common|PicnicTime": {
-"rel_sim": 1.0,
-"rel_lo": 0.914,
-"rel_hi": 1.087,
-"sim_du": -0.0106,
-"sim_se": 0.0097,
-"sim_dwin": -0.0073,
+"rel_sim": 0.989,
+"rel_lo": 0.903,
+"rel_hi": 1.075,
+"sim_du": -0.013,
+"sim_se": 0.0096,
+"sim_dwin": -0.0065,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -25159,9 +25159,9 @@
 "sim_chars": 10,
 "sim_per_char": {
 "HikamiMeruru": {
-"rel": 0.818,
+"rel": 0.819,
 "lo": 0.407,
-"hi": 1.229
+"hi": 1.23
 },
 "JogasakiNoah": {
 "rel": 1.036,
@@ -25179,24 +25179,24 @@
 "hi": 1.237
 },
 "NikaidoHiro": {
-"rel": 0.909,
-"lo": 0.431,
-"hi": 1.387
+"rel": 0.915,
+"lo": 0.437,
+"hi": 1.392
 },
 "SaekiMiria": {
-"rel": 1.099,
-"lo": 0.914,
-"hi": 1.285
+"rel": 1.107,
+"lo": 0.921,
+"hi": 1.292
 },
 "SakurabaEma": {
-"rel": 1.095,
-"lo": 0.876,
-"hi": 1.314
+"rel": 0.967,
+"lo": 0.768,
+"hi": 1.166
 },
 "SawatariCoco": {
-"rel": 1.005,
-"lo": 0.878,
-"hi": 1.132
+"rel": 1.009,
+"lo": 0.881,
+"hi": 1.136
 },
 "TachibanaSherry": {
 "rel": 1.109,
@@ -25211,12 +25211,12 @@
 }
 },
 "mod|Common|Prison": {
-"rel_sim": 1.094,
-"rel_lo": 0.984,
+"rel_sim": 1.097,
+"rel_lo": 0.989,
 "rel_hi": 1.204,
-"sim_du": 0.0099,
-"sim_se": 0.0123,
-"sim_dwin": 0.0131,
+"sim_du": 0.0105,
+"sim_se": 0.012,
+"sim_dwin": 0.0164,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -25241,9 +25241,9 @@
 "sim_chars": 9,
 "sim_per_char": {
 "HikamiMeruru": {
-"rel": 1.003,
-"lo": 0.445,
-"hi": 1.562
+"rel": 1.004,
+"lo": 0.446,
+"hi": 1.563
 },
 "JogasakiNoah": {
 "rel": 1.021,
@@ -25261,24 +25261,24 @@
 "hi": 1.433
 },
 "NikaidoHiro": {
-"rel": 0.967,
-"lo": 0.715,
-"hi": 1.218
+"rel": 0.972,
+"lo": 0.721,
+"hi": 1.224
 },
 "SaekiMiria": {
-"rel": 1.302,
-"lo": 1.09,
-"hi": 1.514
+"rel": 1.309,
+"lo": 1.097,
+"hi": 1.521
 },
 "SakurabaEma": {
-"rel": 1.03,
-"lo": 0.64,
-"hi": 1.42
+"rel": 1.035,
+"lo": 0.72,
+"hi": 1.351
 },
 "SawatariCoco": {
-"rel": 1.219,
-"lo": 1.001,
-"hi": 1.436
+"rel": 1.222,
+"lo": 1.005,
+"hi": 1.44
 },
 "TachibanaSherry": {
 "rel": 0.96,
@@ -25288,12 +25288,12 @@
 }
 },
 "mod|Common|RawTellOwk": {
-"rel_sim": 1.321,
-"rel_lo": 1.221,
-"rel_hi": 1.421,
-"sim_du": 0.0594,
-"sim_se": 0.0111,
-"sim_dwin": 0.0254,
+"rel_sim": 1.352,
+"rel_lo": 1.247,
+"rel_hi": 1.456,
+"sim_du": 0.0663,
+"sim_se": 0.0117,
+"sim_dwin": 0.0316,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -25318,8 +25318,8 @@
 "sim_chars": 11,
 "sim_per_char": {
 "HikamiMeruru": {
-"rel": 1.793,
-"lo": 1.078,
+"rel": 1.794,
+"lo": 1.079,
 "hi": 2.508
 },
 "JogasakiNoah": {
@@ -25338,29 +25338,29 @@
 "hi": 1.656
 },
 "NikaidoHiro": {
-"rel": 1.039,
-"lo": 0.759,
-"hi": 1.319
+"rel": 1.045,
+"lo": 0.765,
+"hi": 1.325
 },
 "SaekiMiria": {
-"rel": 1.628,
-"lo": 1.484,
-"hi": 1.772
+"rel": 1.636,
+"lo": 1.492,
+"hi": 1.78
 },
 "SakurabaEma": {
-"rel": 1.451,
-"lo": 1.24,
-"hi": 1.661
+"rel": 1.754,
+"lo": 1.355,
+"hi": 2.153
 },
 "SawatariCoco": {
-"rel": 1.145,
-"lo": 0.997,
-"hi": 1.292
+"rel": 1.148,
+"lo": 1.001,
+"hi": 1.296
 },
 "ShitoAlisa": {
-"rel": 1.013,
-"lo": 0.844,
-"hi": 1.183
+"rel": 1.037,
+"lo": 0.867,
+"hi": 1.206
 },
 "TachibanaSherry": {
 "rel": 1.09,
@@ -25375,12 +25375,12 @@
 }
 },
 "mod|Common|WardenCommand": {
-"rel_sim": 1.105,
-"rel_lo": 0.999,
-"rel_hi": 1.212,
-"sim_du": 0.0232,
-"sim_se": 0.0119,
-"sim_dwin": 0.0182,
+"rel_sim": 1.122,
+"rel_lo": 1.013,
+"rel_hi": 1.231,
+"sim_du": 0.0269,
+"sim_se": 0.0122,
+"sim_dwin": 0.022,
 "sim_by": {
 "normal": {
 "n": 54,
@@ -25410,8 +25410,8 @@
 "hi": 1.235
 },
 "HikamiMeruru": {
-"rel": 1.882,
-"lo": 1.027,
+"rel": 1.883,
+"lo": 1.028,
 "hi": 2.737
 },
 "JogasakiNoah": {
@@ -25430,29 +25430,29 @@
 "hi": 1.357
 },
 "NikaidoHiro": {
-"rel": 1.072,
-"lo": 0.771,
-"hi": 1.374
+"rel": 1.078,
+"lo": 0.776,
+"hi": 1.38
 },
 "SaekiMiria": {
-"rel": 1.308,
-"lo": 1.016,
-"hi": 1.599
+"rel": 1.315,
+"lo": 1.024,
+"hi": 1.607
 },
 "SakurabaEma": {
-"rel": 0.959,
-"lo": 0.628,
-"hi": 1.29
+"rel": 1.12,
+"lo": 0.682,
+"hi": 1.559
 },
 "SawatariCoco": {
-"rel": 1.091,
-"lo": 0.946,
-"hi": 1.236
+"rel": 1.094,
+"lo": 0.949,
+"hi": 1.24
 },
 "ShitoAlisa": {
-"rel": 0.94,
-"lo": 0.788,
-"hi": 1.091
+"rel": 0.963,
+"lo": 0.812,
+"hi": 1.115
 },
 "TachibanaSherry": {
 "rel": 0.949,
@@ -25467,12 +25467,12 @@
 }
 },
 "mod|Common|WorldVanquisher": {
-"rel_sim": 1.052,
-"rel_lo": 0.984,
-"rel_hi": 1.12,
-"sim_du": 0.0115,
-"sim_se": 0.0076,
-"sim_dwin": 0.0059,
+"rel_sim": 1.025,
+"rel_lo": 0.948,
+"rel_hi": 1.101,
+"sim_du": 0.0056,
+"sim_se": 0.0085,
+"sim_dwin": 0.0026,
 "sim_by": {
 "normal": {
 "n": 60,
@@ -25497,8 +25497,8 @@
 "sim_chars": 9,
 "sim_per_char": {
 "HikamiMeruru": {
-"rel": 0.791,
-"lo": 0.606,
+"rel": 0.792,
+"lo": 0.607,
 "hi": 0.977
 },
 "JogasakiNoah": {
@@ -25517,24 +25517,24 @@
 "hi": 1.283
 },
 "NikaidoHiro": {
-"rel": 0.981,
-"lo": 0.721,
-"hi": 1.241
+"rel": 0.987,
+"lo": 0.727,
+"hi": 1.247
 },
 "SaekiMiria": {
-"rel": 1.197,
-"lo": 1.072,
-"hi": 1.322
+"rel": 1.205,
+"lo": 1.08,
+"hi": 1.33
 },
 "SakurabaEma": {
-"rel": 1.246,
-"lo": 1.125,
-"hi": 1.366
+"rel": 0.963,
+"lo": 0.633,
+"hi": 1.293
 },
 "ShitoAlisa": {
-"rel": 1.085,
-"lo": 0.923,
-"hi": 1.248
+"rel": 1.109,
+"lo": 0.946,
+"hi": 1.271
 },
 "TonoHanna": {
 "rel": 1.131,
@@ -26369,78 +26369,78 @@
 "sim_note": "基本卡用另一套試煉：在 A10 起始牌組中分別「多放一張」和「抽掉一張」，打第一幕全部遭遇，取兩者差的一半作為這張卡的邊際價值。1.00 = 原版角色起始卡的中位數；和其他稀有度（第一幕結束時的實戰牌組試煉）不能直接比較。"
 },
 "mod|SakurabaEma|DefendSakurabaEma": {
-"rel_sim": 0.748,
-"rel_lo": 0.7,
-"rel_hi": 0.795,
-"sim_du": -0.03,
-"sim_se": 0.0074,
-"sim_dwin": -0.0111,
+"rel_sim": 0.742,
+"rel_lo": 0.695,
+"rel_hi": 0.788,
+"sim_du": -0.0319,
+"sim_se": 0.0073,
+"sim_dwin": -0.0139,
 "sim_by": {},
 "sim_snaps": 40,
 "sim_chars": 1,
 "sim_kind": "basic",
-"sim_plus": -0.0816,
-"sim_minus": -0.0215,
+"sim_plus": -0.067,
+"sim_minus": -0.0031,
 "sim_note": "基本卡用另一套試煉：在 A10 起始牌組中分別「多放一張」和「抽掉一張」，打第一幕全部遭遇，取兩者差的一半作為這張卡的邊際價值。1.00 = 原版角色起始卡的中位數；和其他稀有度（第一幕結束時的實戰牌組試煉）不能直接比較。"
 },
 "mod|SakurabaEma|SearchSakurabaEma": {
-"rel_sim": 0.785,
-"rel_lo": 0.736,
-"rel_hi": 0.835,
-"sim_du": -0.0186,
-"sim_se": 0.0077,
-"sim_dwin": -0.0049,
+"rel_sim": 0.796,
+"rel_lo": 0.753,
+"rel_hi": 0.839,
+"sim_du": -0.0154,
+"sim_se": 0.0067,
+"sim_dwin": -0.0021,
 "sim_by": {},
 "sim_snaps": 40,
 "sim_chars": 1,
 "sim_kind": "basic",
-"sim_plus": -0.0476,
-"sim_minus": -0.0104,
+"sim_plus": -0.0279,
+"sim_minus": 0.0028,
 "sim_note": "基本卡用另一套試煉：在 A10 起始牌組中分別「多放一張」和「抽掉一張」，打第一幕全部遭遇，取兩者差的一半作為這張卡的邊際價值。1.00 = 原版角色起始卡的中位數；和其他稀有度（第一幕結束時的實戰牌組試煉）不能直接比較。"
 },
 "mod|SakurabaEma|StrikeSakurabaEma": {
-"rel_sim": 0.721,
-"rel_lo": 0.673,
-"rel_hi": 0.769,
-"sim_du": -0.0383,
-"sim_se": 0.0075,
-"sim_dwin": -0.0125,
+"rel_sim": 0.718,
+"rel_lo": 0.676,
+"rel_hi": 0.759,
+"sim_du": -0.0393,
+"sim_se": 0.0064,
+"sim_dwin": -0.016,
 "sim_by": {},
 "sim_snaps": 40,
 "sim_chars": 1,
 "sim_kind": "basic",
-"sim_plus": -0.0843,
-"sim_minus": -0.0077,
+"sim_plus": -0.0709,
+"sim_minus": 0.0077,
 "sim_note": "基本卡用另一套試煉：在 A10 起始牌組中分別「多放一張」和「抽掉一張」，打第一幕全部遭遇，取兩者差的一半作為這張卡的邊際價值。1.00 = 原版角色起始卡的中位數；和其他稀有度（第一幕結束時的實戰牌組試煉）不能直接比較。"
 },
 "mod|SakurabaEma|PresentEvidence": {
-"rel_sim": 1.523,
-"rel_lo": 1.48,
-"rel_hi": 1.565,
-"sim_du": 0.2074,
-"sim_se": 0.0066,
-"sim_dwin": 0.1028,
+"rel_sim": 1.519,
+"rel_lo": 1.465,
+"rel_hi": 1.573,
+"sim_du": 0.2062,
+"sim_se": 0.0085,
+"sim_dwin": 0.0993,
 "sim_by": {},
 "sim_snaps": 40,
 "sim_chars": 1,
 "sim_kind": "basic",
-"sim_plus": 0.1055,
-"sim_minus": -0.3092,
+"sim_plus": 0.1398,
+"sim_minus": -0.2726,
 "sim_note": "基本卡用另一套試煉：在 A10 起始牌組中分別「多放一張」和「抽掉一張」，打第一幕全部遭遇，取兩者差的一半作為這張卡的邊際價值。1.00 = 原版角色起始卡的中位數；和其他稀有度（第一幕結束時的實戰牌組試煉）不能直接比較。"
 },
 "mod|SakurabaEma|TraumaSakurabaEma": {
-"rel_sim": 0.596,
-"rel_lo": 0.542,
-"rel_hi": 0.65,
-"sim_du": -0.0766,
-"sim_se": 0.0084,
-"sim_dwin": -0.0299,
+"rel_sim": 0.619,
+"rel_lo": 0.575,
+"rel_hi": 0.664,
+"sim_du": -0.0694,
+"sim_se": 0.0069,
+"sim_dwin": -0.0229,
 "sim_by": {},
 "sim_snaps": 40,
 "sim_chars": 1,
 "sim_kind": "basic",
-"sim_plus": -0.1162,
-"sim_minus": 0.037,
+"sim_plus": -0.0942,
+"sim_minus": 0.0446,
 "sim_note": "基本卡用另一套試煉：在 A10 起始牌組中分別「多放一張」和「抽掉一張」，打第一幕全部遭遇，取兩者差的一半作為這張卡的邊際價值。1.00 = 原版角色起始卡的中位數；和其他稀有度（第一幕結束時的實戰牌組試煉）不能直接比較。"
 },
 "mod|SawatariCoco|DefendSawatariCoco": {

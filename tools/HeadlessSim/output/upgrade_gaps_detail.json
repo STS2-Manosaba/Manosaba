@@ -851,396 +851,6 @@
   "n": 126,
   "used": 0.032
  },
- "SakurabaEma|AccUhEartsIndictment": {
-  "gap": -0.022,
-  "se": 0.057,
-  "n": 132,
-  "used": -0.003
- },
- "SakurabaEma|Alibi": {
-  "gap": -0.172,
-  "se": 0.122,
-  "n": 132,
-  "used": -0.114
- },
- "SakurabaEma|BestFriendsGroup": {
-  "gap": 0.062,
-  "se": 0.091,
-  "n": 132,
-  "used": 0.02
- },
- "SakurabaEma|BookBite": {
-  "gap": -0.072,
-  "se": 0.12,
-  "n": 132,
-  "used": -0.019
- },
- "SakurabaEma|Boulders": {
-  "gap": -0.087,
-  "se": 0.106,
-  "n": 132,
-  "used": -0.035
- },
- "SakurabaEma|Bullseye": {
-  "gap": -0.119,
-  "se": 0.11,
-  "n": 132,
-  "used": -0.064
- },
- "SakurabaEma|ConcentratedFire": {
-  "gap": 0.135,
-  "se": 0.059,
-  "n": 132,
-  "used": 0.114
- },
- "SakurabaEma|DArime": {
-  "gap": 0.036,
-  "se": 0.104,
-  "n": 132,
-  "used": 0.004
- },
- "SakurabaEma|DeathPendulum": {
-  "gap": 0.071,
-  "se": 0.066,
-  "n": 132,
-  "used": 0.038
- },
- "SakurabaEma|DeductionAfterDinner": {
-  "gap": 0.069,
-  "se": 0.142,
-  "n": 132,
-  "used": 0.013
- },
- "SakurabaEma|Deliberation": {
-  "gap": -0.004,
-  "se": 0.065,
-  "n": 132,
-  "used": -0.0
- },
- "SakurabaEma|Dissolve": {
-  "gap": 0.034,
-  "se": 0.026,
-  "n": 132,
-  "used": 0.021
- },
- "SakurabaEma|Electrocution": {
-  "gap": 0.36,
-  "se": 0.133,
-  "n": 132,
-  "used": 0.317
- },
- "SakurabaEma|EndlessEvidence": {
-  "gap": 0.072,
-  "se": 0.03,
-  "n": 132,
-  "used": 0.061
- },
- "SakurabaEma|EnoughRedTape": {
-  "gap": 0.191,
-  "se": 0.09,
-  "n": 132,
-  "used": 0.156
- },
- "SakurabaEma|EvidenceStrike": {
-  "gap": 0.033,
-  "se": 0.021,
-  "n": 132,
-  "used": 0.023
- },
- "SakurabaEma|ExhaustiveMethod": {
-  "gap": 0.089,
-  "se": 0.098,
-  "n": 132,
-  "used": 0.04
- },
- "SakurabaEma|Fever": {
-  "gap": 0.112,
-  "se": 0.056,
-  "n": 132,
-  "used": 0.089
- },
- "SakurabaEma|Flop": {
-  "gap": 0.104,
-  "se": 0.048,
-  "n": 132,
-  "used": 0.085
- },
- "SakurabaEma|ForgeSpear": {
-  "gap": -0.129,
-  "se": 0.144,
-  "n": 132,
-  "used": -0.058
- },
- "SakurabaEma|FortuneTelling": {
-  "gap": 0.029,
-  "se": 0.117,
-  "n": 132,
-  "used": 0.002
- },
- "SakurabaEma|FutureOfPotions": {
-  "gap": 0.228,
-  "se": 0.144,
-  "n": 132,
-  "used": 0.163
- },
- "SakurabaEma|Gallows": {
-  "gap": 0.04,
-  "se": 0.133,
-  "n": 132,
-  "used": 0.003
- },
- "SakurabaEma|Gluttony": {
-  "gap": 0.109,
-  "se": 0.107,
-  "n": 132,
-  "used": 0.056
- },
- "SakurabaEma|Guillotine": {
-  "gap": 0.036,
-  "se": 0.055,
-  "n": 132,
-  "used": 0.011
- },
- "SakurabaEma|Hotpot": {
-  "gap": 0.162,
-  "se": 0.074,
-  "n": 132,
-  "used": 0.135
- },
- "SakurabaEma|HouseKeeping": {
-  "gap": 0.008,
-  "se": 0.019,
-  "n": 132,
-  "used": 0.001
- },
- "SakurabaEma|Immolation": {
-  "gap": 0.091,
-  "se": 0.035,
-  "n": 132,
-  "used": 0.079
- },
- "SakurabaEma|InformationNetwork": {
-  "gap": 0.323,
-  "se": 0.088,
-  "n": 132,
-  "used": 0.301
- },
- "SakurabaEma|IronMaiden": {
-  "gap": 0.146,
-  "se": 0.116,
-  "n": 132,
-  "used": 0.09
- },
- "SakurabaEma|JointInvestigation": {
-  "gap": 0.047,
-  "se": 0.092,
-  "n": 132,
-  "used": 0.01
- },
- "SakurabaEma|JudgmentHour": {
-  "gap": 0.015,
-  "se": 0.108,
-  "n": 132,
-  "used": 0.0
- },
- "SakurabaEma|LaVIBavellabion": {
-  "gap": 0.142,
-  "se": 0.076,
-  "n": 132,
-  "used": 0.11
- },
- "SakurabaEma|MagicToKillTheWitch": {
-  "gap": 0.207,
-  "se": 0.062,
-  "n": 132,
-  "used": 0.191
- },
- "SakurabaEma|NanokaIsARobot": {
-  "gap": 0.143,
-  "se": 0.068,
-  "n": 132,
-  "used": 0.117
- },
- "SakurabaEma|Omurice": {
-  "gap": 0.078,
-  "se": 0.042,
-  "n": 132,
-  "used": 0.06
- },
- "SakurabaEma|OpeningStatement": {
-  "gap": 0.012,
-  "se": 0.029,
-  "n": 132,
-  "used": 0.002
- },
- "SakurabaEma|PicnicTime": {
-  "gap": 0.105,
-  "se": 0.061,
-  "n": 132,
-  "used": 0.078
- },
- "SakurabaEma|PiercingDeathSpear": {
-  "gap": 0.038,
-  "se": 0.043,
-  "n": 132,
-  "used": 0.016
- },
- "SakurabaEma|Prepare": {
-  "gap": 0.091,
-  "se": 0.077,
-  "n": 132,
-  "used": 0.053
- },
- "SakurabaEma|Prison": {
-  "gap": 0.032,
-  "se": 0.069,
-  "n": 132,
-  "used": 0.006
- },
- "SakurabaEma|PsychicPhotograph": {
-  "gap": 0.139,
-  "se": 0.128,
-  "n": 132,
-  "used": 0.075
- },
- "SakurabaEma|Question": {
-  "gap": 0.246,
-  "se": 0.108,
-  "n": 132,
-  "used": 0.206
- },
- "SakurabaEma|RawTellOwk": {
-  "gap": 0.117,
-  "se": 0.117,
-  "n": 132,
-  "used": 0.059
- },
- "SakurabaEma|Rebuttal": {
-  "gap": 0.12,
-  "se": 0.074,
-  "n": 132,
-  "used": 0.087
- },
- "SakurabaEma|RequestRetrial": {
-  "gap": 0.131,
-  "se": 0.095,
-  "n": 132,
-  "used": 0.087
- },
- "SakurabaEma|ScorchingMedicineBottle": {
-  "gap": 0.265,
-  "se": 0.104,
-  "n": 132,
-  "used": 0.23
- },
- "SakurabaEma|SillyLittleDog": {
-  "gap": 0.016,
-  "se": 0.073,
-  "n": 132,
-  "used": 0.001
- },
- "SakurabaEma|SimpleSpear": {
-  "gap": 0.182,
-  "se": 0.069,
-  "n": 132,
-  "used": 0.159
- },
- "SakurabaEma|SleepingPill": {
-  "gap": 0.062,
-  "se": 0.092,
-  "n": 132,
-  "used": 0.019
- },
- "SakurabaEma|SmokeOutEvidence": {
-  "gap": -0.014,
-  "se": 0.013,
-  "n": 132,
-  "used": -0.008
- },
- "SakurabaEma|Sophistry": {
-  "gap": 0.015,
-  "se": 0.055,
-  "n": 132,
-  "used": 0.001
- },
- "SakurabaEma|Strangle": {
-  "gap": 0.197,
-  "se": 0.073,
-  "n": 132,
-  "used": 0.173
- },
- "SakurabaEma|Suicide": {
-  "gap": -0.029,
-  "se": 0.017,
-  "n": 132,
-  "used": -0.021
- },
- "SakurabaEma|SuspiciousIWasntInvited": {
-  "gap": 0.327,
-  "se": 0.1,
-  "n": 132,
-  "used": 0.299
- },
- "SakurabaEma|TurnADeafEar": {
-  "gap": 0.218,
-  "se": 0.082,
-  "n": 132,
-  "used": 0.191
- },
- "SakurabaEma|ValentineGift": {
-  "gap": 0.015,
-  "se": 0.079,
-  "n": 132,
-  "used": 0.001
- },
- "SakurabaEma|Wall": {
-  "gap": 0.235,
-  "se": 0.125,
-  "n": 132,
-  "used": 0.183
- },
- "SakurabaEma|WardenCommand": {
-  "gap": -0.116,
-  "se": 0.153,
-  "n": 132,
-  "used": -0.042
- },
- "SakurabaEma|WhatIsEmasMagic": {
-  "gap": 0.287,
-  "se": 0.096,
-  "n": 132,
-  "used": 0.258
- },
- "SakurabaEma|WitchHammer": {
-  "gap": 0.056,
-  "se": 0.054,
-  "n": 132,
-  "used": 0.029
- },
- "SakurabaEma|WitchIslandTreasureMap": {
-  "gap": -0.072,
-  "se": 0.124,
-  "n": 132,
-  "used": -0.018
- },
- "SakurabaEma|WitchLanguageMastery": {
-  "gap": 0.297,
-  "se": 0.083,
-  "n": 132,
-  "used": 0.275
- },
- "SakurabaEma|WorldVanquisher": {
-  "gap": 0.241,
-  "se": 0.104,
-  "n": 132,
-  "used": 0.203
- },
- "SakurabaEma|YukiBackflip": {
-  "gap": 0.075,
-  "se": 0.092,
-  "n": 132,
-  "used": 0.03
- },
  "NatsumeAnan|Alibi": {
   "gap": 0.191,
   "se": 0.14,
@@ -4138,5 +3748,395 @@
   "se": 0.105,
   "n": 132,
   "used": 0.113
+ },
+ "SakurabaEma|AccUhEartsIndictment": {
+  "gap": 0.304,
+  "se": 0.125,
+  "n": 132,
+  "used": 0.26
+ },
+ "SakurabaEma|Alibi": {
+  "gap": 0.341,
+  "se": 0.162,
+  "n": 132,
+  "used": 0.277
+ },
+ "SakurabaEma|BestFriendsGroup": {
+  "gap": 0.192,
+  "se": 0.062,
+  "n": 132,
+  "used": 0.174
+ },
+ "SakurabaEma|BookBite": {
+  "gap": 0.036,
+  "se": 0.075,
+  "n": 132,
+  "used": 0.007
+ },
+ "SakurabaEma|Boulders": {
+  "gap": 0.49,
+  "se": 0.133,
+  "n": 132,
+  "used": 0.457
+ },
+ "SakurabaEma|Bullseye": {
+  "gap": 0.04,
+  "se": 0.133,
+  "n": 132,
+  "used": 0.003
+ },
+ "SakurabaEma|ConcentratedFire": {
+  "gap": 0.087,
+  "se": 0.113,
+  "n": 132,
+  "used": 0.032
+ },
+ "SakurabaEma|DArime": {
+  "gap": 0.115,
+  "se": 0.174,
+  "n": 132,
+  "used": 0.035
+ },
+ "SakurabaEma|DeathPendulum": {
+  "gap": 0.191,
+  "se": 0.079,
+  "n": 132,
+  "used": 0.163
+ },
+ "SakurabaEma|DeductionAfterDinner": {
+  "gap": 0.079,
+  "se": 0.177,
+  "n": 132,
+  "used": 0.013
+ },
+ "SakurabaEma|Deliberation": {
+  "gap": 0.16,
+  "se": 0.113,
+  "n": 132,
+  "used": 0.106
+ },
+ "SakurabaEma|Dissolve": {
+  "gap": 0.13,
+  "se": 0.11,
+  "n": 132,
+  "used": 0.076
+ },
+ "SakurabaEma|Electrocution": {
+  "gap": 0.351,
+  "se": 0.121,
+  "n": 132,
+  "used": 0.314
+ },
+ "SakurabaEma|EndlessEvidence": {
+  "gap": 0.396,
+  "se": 0.132,
+  "n": 132,
+  "used": 0.356
+ },
+ "SakurabaEma|EnoughRedTape": {
+  "gap": 0.379,
+  "se": 0.107,
+  "n": 132,
+  "used": 0.351
+ },
+ "SakurabaEma|EvidenceStrike": {
+  "gap": 0.117,
+  "se": 0.06,
+  "n": 132,
+  "used": 0.092
+ },
+ "SakurabaEma|ExhaustiveMethod": {
+  "gap": 0.106,
+  "se": 0.123,
+  "n": 132,
+  "used": 0.045
+ },
+ "SakurabaEma|Fever": {
+  "gap": 0.144,
+  "se": 0.081,
+  "n": 132,
+  "used": 0.109
+ },
+ "SakurabaEma|Flop": {
+  "gap": -0.026,
+  "se": 0.051,
+  "n": 132,
+  "used": -0.005
+ },
+ "SakurabaEma|ForgeSpear": {
+  "gap": -0.309,
+  "se": 0.126,
+  "n": 132,
+  "used": -0.264
+ },
+ "SakurabaEma|FortuneTelling": {
+  "gap": -0.039,
+  "se": 0.118,
+  "n": 132,
+  "used": -0.004
+ },
+ "SakurabaEma|FutureOfPotions": {
+  "gap": 0.399,
+  "se": 0.134,
+  "n": 132,
+  "used": 0.358
+ },
+ "SakurabaEma|Gallows": {
+  "gap": -0.016,
+  "se": 0.127,
+  "n": 132,
+  "used": -0.0
+ },
+ "SakurabaEma|Gluttony": {
+  "gap": 0.076,
+  "se": 0.137,
+  "n": 132,
+  "used": 0.018
+ },
+ "SakurabaEma|Guillotine": {
+  "gap": -0.021,
+  "se": 0.139,
+  "n": 132,
+  "used": -0.0
+ },
+ "SakurabaEma|Hotpot": {
+  "gap": 0.247,
+  "se": 0.116,
+  "n": 132,
+  "used": 0.202
+ },
+ "SakurabaEma|HouseKeeping": {
+  "gap": 0.001,
+  "se": 0.027,
+  "n": 132,
+  "used": 0.0
+ },
+ "SakurabaEma|Immolation": {
+  "gap": 0.193,
+  "se": 0.072,
+  "n": 132,
+  "used": 0.169
+ },
+ "SakurabaEma|InformationNetwork": {
+  "gap": 0.223,
+  "se": 0.11,
+  "n": 132,
+  "used": 0.179
+ },
+ "SakurabaEma|IronMaiden": {
+  "gap": -0.002,
+  "se": 0.055,
+  "n": 132,
+  "used": -0.0
+ },
+ "SakurabaEma|JointInvestigation": {
+  "gap": 0.384,
+  "se": 0.116,
+  "n": 132,
+  "used": 0.352
+ },
+ "SakurabaEma|JudgmentHour": {
+  "gap": 0.147,
+  "se": 0.11,
+  "n": 132,
+  "used": 0.095
+ },
+ "SakurabaEma|LaVIBavellabion": {
+  "gap": 0.194,
+  "se": 0.106,
+  "n": 132,
+  "used": 0.149
+ },
+ "SakurabaEma|MagicToKillTheWitch": {
+  "gap": 0.264,
+  "se": 0.094,
+  "n": 132,
+  "used": 0.234
+ },
+ "SakurabaEma|NanokaIsARobot": {
+  "gap": 0.098,
+  "se": 0.064,
+  "n": 132,
+  "used": 0.069
+ },
+ "SakurabaEma|Omurice": {
+  "gap": 0.141,
+  "se": 0.086,
+  "n": 132,
+  "used": 0.103
+ },
+ "SakurabaEma|OpeningStatement": {
+  "gap": 0.046,
+  "se": 0.044,
+  "n": 132,
+  "used": 0.024
+ },
+ "SakurabaEma|PicnicTime": {
+  "gap": 0.149,
+  "se": 0.128,
+  "n": 132,
+  "used": 0.086
+ },
+ "SakurabaEma|PiercingDeathSpear": {
+  "gap": 0.137,
+  "se": 0.09,
+  "n": 132,
+  "used": 0.096
+ },
+ "SakurabaEma|Prepare": {
+  "gap": 0.1,
+  "se": 0.047,
+  "n": 132,
+  "used": 0.082
+ },
+ "SakurabaEma|Prison": {
+  "gap": 0.133,
+  "se": 0.057,
+  "n": 132,
+  "used": 0.112
+ },
+ "SakurabaEma|PsychicPhotograph": {
+  "gap": 0.25,
+  "se": 0.166,
+  "n": 132,
+  "used": 0.174
+ },
+ "SakurabaEma|Question": {
+  "gap": 0.068,
+  "se": 0.139,
+  "n": 132,
+  "used": 0.013
+ },
+ "SakurabaEma|RawTellOwk": {
+  "gap": -0.156,
+  "se": 0.157,
+  "n": 132,
+  "used": -0.077
+ },
+ "SakurabaEma|Rebuttal": {
+  "gap": 0.08,
+  "se": 0.077,
+  "n": 132,
+  "used": 0.042
+ },
+ "SakurabaEma|RequestRetrial": {
+  "gap": 0.272,
+  "se": 0.132,
+  "n": 132,
+  "used": 0.22
+ },
+ "SakurabaEma|ScorchingMedicineBottle": {
+  "gap": 0.315,
+  "se": 0.113,
+  "n": 132,
+  "used": 0.279
+ },
+ "SakurabaEma|SillyLittleDog": {
+  "gap": 0.065,
+  "se": 0.12,
+  "n": 132,
+  "used": 0.015
+ },
+ "SakurabaEma|SimpleSpear": {
+  "gap": 0.557,
+  "se": 0.145,
+  "n": 132,
+  "used": 0.521
+ },
+ "SakurabaEma|SleepingPill": {
+  "gap": 0.043,
+  "se": 0.152,
+  "n": 132,
+  "used": 0.003
+ },
+ "SakurabaEma|SmokeOutEvidence": {
+  "gap": 0.004,
+  "se": 0.083,
+  "n": 132,
+  "used": 0.0
+ },
+ "SakurabaEma|Sophistry": {
+  "gap": 0.018,
+  "se": 0.057,
+  "n": 132,
+  "used": 0.002
+ },
+ "SakurabaEma|Strangle": {
+  "gap": 0.127,
+  "se": 0.072,
+  "n": 132,
+  "used": 0.095
+ },
+ "SakurabaEma|Suicide": {
+  "gap": 0.003,
+  "se": 0.025,
+  "n": 132,
+  "used": 0.0
+ },
+ "SakurabaEma|SuspiciousIWasntInvited": {
+  "gap": 0.232,
+  "se": 0.099,
+  "n": 132,
+  "used": 0.196
+ },
+ "SakurabaEma|TurnADeafEar": {
+  "gap": 0.045,
+  "se": 0.087,
+  "n": 132,
+  "used": 0.009
+ },
+ "SakurabaEma|ValentineGift": {
+  "gap": 0.08,
+  "se": 0.164,
+  "n": 132,
+  "used": 0.015
+ },
+ "SakurabaEma|Wall": {
+  "gap": 0.174,
+  "se": 0.134,
+  "n": 132,
+  "used": 0.11
+ },
+ "SakurabaEma|WardenCommand": {
+  "gap": -0.015,
+  "se": 0.138,
+  "n": 132,
+  "used": -0.0
+ },
+ "SakurabaEma|WhatIsEmasMagic": {
+  "gap": 0.316,
+  "se": 0.155,
+  "n": 132,
+  "used": 0.254
+ },
+ "SakurabaEma|WitchHammer": {
+  "gap": 0.054,
+  "se": 0.066,
+  "n": 132,
+  "used": 0.022
+ },
+ "SakurabaEma|WitchIslandTreasureMap": {
+  "gap": 0.237,
+  "se": 0.16,
+  "n": 132,
+  "used": 0.162
+ },
+ "SakurabaEma|WitchLanguageMastery": {
+  "gap": 0.254,
+  "se": 0.087,
+  "n": 132,
+  "used": 0.228
+ },
+ "SakurabaEma|WorldVanquisher": {
+  "gap": 0.467,
+  "se": 0.167,
+  "n": 132,
+  "used": 0.414
+ },
+ "SakurabaEma|YukiBackflip": {
+  "gap": 0.085,
+  "se": 0.072,
+  "n": 132,
+  "used": 0.05
  }
 }
