@@ -189,6 +189,8 @@ sealed class Policy
         ["enchant_play"] = (0, 0, 1),           // turn plan counts Replay, draw, energy, Block, Weak and HP loss of the enchantment
         ["enchant_fit"] = (1.0, 0, 1),          // enchant target chosen by enchantment type (SelectIntent.EnchantFit)
         ["mp_self_target"] = (1, 0, 1),         // party: a card for "a player" (GuiltQuestion, QuickHeal, Instigate, ...) names its owner; the game refuses it without a target (alone it picks the owner by itself)
+        ["mp_elite_mult"] = (0, 0, 5),          // party: at most this for pp_elite_mult (a teammate makes elites cheaper): two batches, 2730 runs +0.8+-0.3
+        ["suture_empty"] = (1, 0, 1),           // EmergencySuture without a status card does nothing
         ["mp_ema_kill"] = (0, 0, 1),            // party (PartyRules.cs): Ema acts last and the others leave her the kills she can make this turn (her relic counts them)
         ["mp_ema_margin"] = (1.15, 0.8, 2),     //   ...her damage must beat the enemy's HP by this factor
         ["mp_team"] = (0, 0, 2),                // party (PartyRules.TeamValue): what a card does for the teammates counts, the right one is chosen, harmful gifts are held back; who gives energy, cards or Strength acts first. Weight
@@ -4862,6 +4864,7 @@ sealed class Policy
             if (Var(c, "HpLoss") >= player.Creature.CurrentHp) continue;
             if (this["mp_sacrifice"] > 0 && PlayValue(c, player, combat, turn, Math.Max(0, IncomingDamage(player, combat) - player.Creature.Block), out _) <= -1000) continue;
             if (this["mp_hold_suspicion"] > 0 && c.GetType().Name == "GuiltSuspicion") continue;
+            if (this["suture_empty"] > 0 && c.GetType().Name == "EmergencySuture" && !pcs.AllCards.Any(k => k.Type == CardType.Status && k.Pile?.Type != PileType.Exhaust)) continue;
             // BorrowYourBody copies the target ally's Strength: nothing happens when no ally has any
             if (this["mp_noop_skip"] > 0 && c.GetType().Name == "BorrowYourBody"
                 && !combat.PlayerCreatures.Any(a => a != player.Creature && a.IsAlive && (a.Powers.FirstOrDefault(pw => pw.GetType().Name == "StrengthPower")?.Amount ?? 0) > 0)) continue;

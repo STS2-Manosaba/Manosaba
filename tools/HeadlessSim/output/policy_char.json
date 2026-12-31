@@ -321,7 +321,7 @@
   "pp_elite_mult": 1.2
  },
  "SakurabaEma+mp": {
-  "ema_magic": 0,
+  "ema_magic": 1,
   "ema9_chase": 0,
   "ema9_dig": 0,
   "ema9_aeo_pick": 0,

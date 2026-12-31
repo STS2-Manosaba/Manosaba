@@ -6,7 +6,7 @@ values derived from them. Called by apply.ps1 (one character) and apply_all.ps1 
 
 --runs / --win-runs are per pair; one character has 12 pairs. 100 + 40 runs: about 40 minutes on 6 cores for one character. 0 skips that part.
 The same command continues after an interruption. Other cards keep their values."""
-import argparse, subprocess, sys, time
+import argparse, statistics, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -24,6 +24,7 @@ ap.add_argument("--win-runs", type=int, default=40)
 ap.add_argument("--par", type=int, default=0)
 ap.add_argument("--mod-bin", default="")
 ap.add_argument("--four", action="store_true")
+ap.add_argument("--all", action="store_true", help="with --four: every card, after a new measurement of all two-player values")
 a = ap.parse_args()
 
 
@@ -40,10 +41,13 @@ def four():
     F, two, data = load(STATS_4P), load(STATS_MP), load(STATS.parent / "data.json")
     kind = {(c["pool"], c["name"]): c.get("type") for c in data["cards"] if c.get("source") == "mod"}
     m, n = F["model"], 0
+    if a.all:       # the model compares a card with the average of its character
+        for ch, c in m["chars"].items():
+            c["two"] = round(statistics.fmean(v[0] for k, v in two["cards"].items() if k.startswith(ch + "|")), 4)
     for key, v in two["cards"].items():
         ch, k = key.split("|")
         # measured again although the card is the same: the bot plays it differently now
-        again = ch in a.chars.split(",") and k in a.cards.split(",")
+        again = a.all or ch in a.chars.split(",") and k in a.cards.split(",")
         if ch not in m["chars"] or not again and key in F["cards"] and F["sig"].get(key) == two["sig"].get(key):
             continue
         c = m["chars"][ch]

@@ -93,7 +93,7 @@ static class Decisions
             prior = erp[2];
         double L = (mons.Sum() + prior * 2) / (mons.Count + 2);
         var els = fights.Where(r => r.Act == act + 1 && r.Type == "Elite").Select(r => r.Loss).ToList();
-        double LE = Math.Max(EliteMin ? 0.35 : p["pp_elite_min"], (els.Sum() + L * p["pp_elite_mult"] * 2) / (els.Count + 2));
+        double LE = Math.Max(EliteMin ? 0.35 : p["pp_elite_min"], (els.Sum() + L * (CardValues.Multiplayer && p["mp_elite_mult"] > 0 ? Math.Min(p["pp_elite_mult"], p["mp_elite_mult"]) : p["pp_elite_mult"]) * 2) / (els.Count + 2));
         // 依角色 × 難度 × 幕的實測菁英風險（elite_risk.py 由完整跑局產生）：損失取較大者，死亡率另計懲罰
         double eliteDeath = 0;
         if (Risk(character, act, player) is { } er)

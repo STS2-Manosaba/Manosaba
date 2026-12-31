@@ -169,5 +169,7 @@
   "mp_ff_inh": 1,
   "mp_mahou": 1,
   "mp_heal": 1,
-  "mp_heal_full": 1
+  "mp_heal_full": 1,
+ "mp_elite_mult": 1.7,
+ "mp_hold_suspicion": 1
 }
