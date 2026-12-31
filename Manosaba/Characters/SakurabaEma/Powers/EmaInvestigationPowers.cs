@@ -60,10 +60,10 @@ public sealed class GluttonyPower : PathCustomPowerModel
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new PowerVar<StrengthPower>(1m), new PowerVar<DexterityPower>(1m), new PowerVar<MajokaPower>(10m),
+        [new PowerVar<FleetingStrengthPower>(1m), new PowerVar<FleetingDexterityPower>(1m), new PowerVar<MajokaPower>(10m),
             new DynamicVar("Heal", 1m), new PowerVar<GuiltPower>(1m)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<StrengthPower>(), HoverTipFactory.FromPower<DexterityPower>(),
+        [HoverTipFactory.FromKeyword(CardKeyword.Exhaust), HoverTipFactory.FromPower<FleetingStrengthPower>(), HoverTipFactory.FromPower<FleetingDexterityPower>(),
             HoverTipFactory.FromPower<MajokaPower>(), HoverTipFactory.FromPower<GuiltPower>()];
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext context, Player player)
     {
@@ -71,15 +71,19 @@ public sealed class GluttonyPower : PathCustomPowerModel
         var selected = (await CardSelectCmd.FromHand(context, player,
             new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, 1), null, this)).FirstOrDefault();
         if (selected == null) return;
-        CardType type = selected.Type;
         await CardCmd.Exhaust(context, selected);
+    }
+
+    public override async Task AfterCardExhausted(PlayerChoiceContext context, CardModel card, bool causedByEthereal)
+    {
+        if (card.Owner != Owner.Player || !Owner.IsAlive) return;
         Flash();
-        switch (type)
+        switch (card.Type)
         {
             case CardType.Attack:
-                await CommonActions.Apply<StrengthPower>(context, Owner, null, DynamicVars["StrengthPower"].BaseValue); break;
+                await CommonActions.Apply<FleetingStrengthPower>(context, Owner, null, DynamicVars["FleetingStrengthPower"].BaseValue); break;
             case CardType.Skill:
-                await CommonActions.Apply<DexterityPower>(context, Owner, null, DynamicVars["DexterityPower"].BaseValue); break;
+                await CommonActions.Apply<FleetingDexterityPower>(context, Owner, null, DynamicVars["FleetingDexterityPower"].BaseValue); break;
             case CardType.Power:
                 await CommonActions.Apply<MajokaPower>(context, Owner, null, DynamicVars["MajokaPower"].BaseValue); break;
             case CardType.Status:

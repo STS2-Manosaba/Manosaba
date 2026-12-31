@@ -78,6 +78,9 @@ namespace Manosaba.Characters.Common.Powers
                 return;
             }
 
+            if (ally.Player != null && ownerCreature.GetPower<ScabbardPower>() is { } scabbard)
+                allyDamage = Math.Min(allyDamage, scabbard.ImpulseCap);
+
             await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), ally, allyDamage, ValueProp.Unpowered, ownerCreature);
         }
 

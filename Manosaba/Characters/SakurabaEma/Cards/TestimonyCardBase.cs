@@ -93,6 +93,6 @@ public abstract class CharacterTestimonyCardBase : TestimonyCardBase
         }
     }
 
-    private bool IsTargetCharacter(Player player) =>
+    internal bool IsTargetCharacter(Player player) =>
         player.Character.Id.Entry.EndsWith(CharacterId, StringComparison.OrdinalIgnoreCase);
 }

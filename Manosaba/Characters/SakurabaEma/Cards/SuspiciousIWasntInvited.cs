@@ -1,4 +1,7 @@
 using BaseLib.Utils;
+using manosaba.Characters.SakurabaEma.Combat;
+using HikamiMeruruCharacter = manosaba.Characters.HikamiMeruru.HikamiMeruru;
+using MegaCrit.Sts2.Core.Models;
 using Manosaba.Characters.Common.Powers;
 using Manosaba.Extensions;
 using manosaba.Characters.SakurabaEma;
@@ -18,7 +21,8 @@ public sealed class SuspiciousIWasntInvited : EmaTrialCard
     public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(8m, ValueProp.Move), new DynamicVar("AllyBlock", 3m), new CardsVar(1), new PowerVar<SusPower>(1m)];
-    protected override IEnumerable<IHoverTip> TrialExtraHoverTips => [HoverTipFactory.FromPower<SusPower>()];
+    protected override IEnumerable<IHoverTip> TrialExtraHoverTips =>
+        [HoverTipFactory.FromPower<SusPower>(), HoverTipFactory.FromCard<EnaSan>(), HoverTipFactory.FromCard<AccompliceSakurabaEma>()];
     public SuspiciousIWasntInvited() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyPlayer, true) { }
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -32,6 +36,15 @@ public sealed class SuspiciousIWasntInvited : EmaTrialCard
             await CreatureCmd.GainBlock(Owner.Creature, new BlockVar(allyBlock, TrialMoveValueProp), cardPlay);
             if (cardPlay.Target != Owner.Creature)
                 await CreatureCmd.GainBlock(cardPlay.Target, new BlockVar(allyBlock, TrialMoveValueProp), cardPlay);
+        }
+
+        if (CombatState is { } combat && EmaCardTargeting
+            .FindTeammatesByCharacterIds(combat, Owner.Creature, HikamiMeruruCharacter.CharacterId)
+            .Any(player => player != Owner))
+        {
+            CardModel gift = Owner.RunState.Rng.CombatCardSelection.NextInt(2) == 0
+                ? combat.CreateCard<EnaSan>(Owner) : combat.CreateCard<AccompliceSakurabaEma>(Owner);
+            CardCmd.PreviewCardPileAdd(await EmaCardGeneration.Add(gift, PileType.Hand, Owner));
         }
     }
     protected override void OnUpgrade()

@@ -92,7 +92,8 @@ public sealed class JointInvestigation : PathCustomCardModel
 public sealed class JudgmentHour : EmaTrialCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [..base.CanonicalKeywords, CardKeyword.Exhaust];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(5)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(5), new DynamicVar("Replay", 2)];
+    protected override IEnumerable<IHoverTip> TrialExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.ReplayStatic)];
     public JudgmentHour() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self, true) { }
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
@@ -111,6 +112,7 @@ public sealed class JudgmentHour : EmaTrialCard
             CardModel option = combat.CreateCard(candidates[index], Owner);
             candidates.RemoveAt(index);
             if (IsUpgraded) CardCmd.Upgrade(option);
+            option.BaseReplayCount += DynamicVars["Replay"].IntValue;
             options.Add(option);
         }
 

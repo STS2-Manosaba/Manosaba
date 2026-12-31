@@ -30,7 +30,6 @@ public sealed partial class NBadEndSkillButton : Control
     private TextureRect? _image;
     private ShaderMaterial? _hsv;
     private MegaLabel? _label;
-    private HoverTip? _hoverTip;
     private Tween? _hoverTween;
     private bool _isHovered;
     private Vector2 _lastEndTurnGlobalPos = new(float.MinValue, float.MinValue);
@@ -112,9 +111,6 @@ public sealed partial class NBadEndSkillButton : Control
     private void BuildVisuals()
     {
         _cachedActivateLabel = new LocString("powers", "MANOSABA-BAD_END_SKILL_POWER.activateLabel").GetFormattedText();
-        _hoverTip = new HoverTip(
-            new LocString("powers", "MANOSABA-BAD_END_SKILL_POWER.title"),
-            new LocString("powers", "MANOSABA-BAD_END_SKILL_POWER.description"));
 
         Control visuals = new()
         {
@@ -205,12 +201,15 @@ public sealed partial class NBadEndSkillButton : Control
             ApplyHoverVisuals();
         }
 
-        if (_hoverTip == null || !Visible)
+        if (!Visible || _player?.Creature.GetPower<BadEndSkillPower>() is not { } skill)
         {
             return;
         }
 
-        NHoverTipSet.CreateAndShow(this, _hoverTip)?.SetGlobalPosition(GlobalPosition + HoverTipOffset);
+        var description = new LocString("powers", "MANOSABA-BAD_END_SKILL_POWER.smartDescription");
+        skill.DynamicVars.AddTo(description);
+        var tip = new HoverTip(skill.Title, description);
+        NHoverTipSet.CreateAndShow(this, tip)?.SetGlobalPosition(GlobalPosition + HoverTipOffset);
     }
 
     private void OnMouseExited()

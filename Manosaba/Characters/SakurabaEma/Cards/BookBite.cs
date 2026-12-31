@@ -20,14 +20,14 @@ public sealed class BookBite : PathCustomCardModel
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new PowerVar<VulnerablePower>(3m),
+        new PowerVar<VulnerablePower>(2m),
         new CardsVar(1),
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromPower<VulnerablePower>(),
-        HoverTipFactory.FromCard<LivingPage>(),
+        HoverTipFactory.FromCard<ManEatingBook>(),
     ];
 
     public BookBite() : base(2, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy, true)
@@ -46,7 +46,7 @@ public sealed class BookBite : PathCustomCardModel
         List<CardModel> cards = [];
         for (int i = 0; i < DynamicVars.Cards.IntValue; i++)
         {
-            cards.Add(CombatState.CreateCard<LivingPage>(Owner));
+            cards.Add(CombatState.CreateCard<ManEatingBook>(Owner));
         }
 
         IReadOnlyList<CardPileAddResult> results = await CardPileCmd.AddGeneratedCardsToCombat(cards, PileType.Hand, Owner);
@@ -55,6 +55,6 @@ public sealed class BookBite : PathCustomCardModel
 
     protected override void OnUpgrade()
     {
-        DynamicVars["VulnerablePower"].UpgradeValueBy(2m);
+        DynamicVars["VulnerablePower"].UpgradeValueBy(1m);
     }
 }

@@ -43,11 +43,12 @@ public sealed class LivingPage : PathCustomCardModel
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (cardPlay.Target == null)
+        if (cardPlay.Target is not { IsHittable: true })
         {
             return;
         }
 
+        bool grantsEnergy = cardPlay.Target.GetPowerAmount<VulnerablePower>() >= DynamicVars["VulnerableThreshold"].BaseValue;
         decimal previousUses = Owner.Creature.GetPowerAmount<LivingPageUseCountPower>();
         decimal damage = DynamicVars.Damage.BaseValue + previousUses * DynamicVars["DamagePerUse"].BaseValue;
 
@@ -58,7 +59,7 @@ public sealed class LivingPage : PathCustomCardModel
 
         await CommonActions.Apply<VulnerablePower>(choiceContext, cardPlay.Target, this, DynamicVars["VulnerablePower"].BaseValue);
 
-        if (cardPlay.Target.GetPowerAmount<VulnerablePower>() >= DynamicVars["VulnerableThreshold"].BaseValue)
+        if (grantsEnergy)
         {
             await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
         }

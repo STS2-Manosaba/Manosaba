@@ -1,3 +1,4 @@
+using manosaba.Characters.SakurabaEma.Combat;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
@@ -25,6 +26,24 @@ internal static class TestimonyCardHelper
         typeof(GuardTestimony),
         typeof(GrandWitchTestimony),
     ];
+
+    private const int PresentCharacterWeight = 3;
+    private const int OtherWeight = 1;
+
+    internal static CardModel RollQuestion(Player owner, Player[] livingPlayers)
+    {
+        var stored = WitchEncyclopediaState.Get(owner)?.Pile.Cards.Select(c => c.Id).ToHashSet();
+        var missing = Types.Where(t => stored?.Contains(ModelDb.GetId(t)) != true).ToArray();
+        List<CardModel> tickets = [];
+        foreach (Type type in missing.Length > 0 ? missing : Types)
+        {
+            var card = ModelDb.GetById<CardModel>(ModelDb.GetId(type));
+            int weight = card is CharacterTestimonyCardBase testimony && livingPlayers.Any(testimony.IsTargetCharacter)
+                ? PresentCharacterWeight : OtherWeight;
+            tickets.AddRange(Enumerable.Repeat(card, weight));
+        }
+        return tickets[owner.RunState.Rng.CombatCardSelection.NextInt(tickets.Count)];
+    }
 
     internal static CardModel CreateRandom(ICombatState combat, Player owner)
     {

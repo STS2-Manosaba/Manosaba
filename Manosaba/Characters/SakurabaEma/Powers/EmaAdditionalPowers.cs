@@ -1,4 +1,5 @@
 using Manosaba.Extensions;
+using MegaCrit.Sts2.Core.Combat;
 using manosaba.Characters.SakurabaEma.Cards;
 using manosaba.Characters.SakurabaEma.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -21,7 +22,9 @@ public class EndlessEvidencePower : PathCustomPowerModel
     {
         if (player != Owner.Player) return;
         Flash();
-        for (int i = 0; i < Amount; i++) await WitchEncyclopediaState.GenerateRandomEvidence(player, GeneratesUpgradedEvidence);
+        int stacks = Amount;
+        for (int i = 0; i < stacks && Owner.IsAlive && !CombatManager.Instance.IsOverOrEnding; i++)
+            await WitchEncyclopediaState.GenerateRandomEvidence(player, GeneratesUpgradedEvidence, context);
     }
 }
 

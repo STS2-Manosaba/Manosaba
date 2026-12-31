@@ -105,7 +105,11 @@ public sealed class WitchEncyclopediaState
             await network.AfterPresentEvidence(choiceContext);
         return selected;
     }
-    public static async Task GenerateRandomEvidence(Player player, bool upgraded = false)
+
+    public static Task GenerateRandomEvidence(Player player, bool upgraded = false) =>
+        GenerateRandomEvidence(player, upgraded, null);
+
+    internal static async Task GenerateRandomEvidence(Player player, bool upgraded, PlayerChoiceContext? autoPlayContext)
     {
         if (player.Creature.CombatState is not { } combat)
             return;
@@ -114,6 +118,22 @@ public sealed class WitchEncyclopediaState
         CardModel canonical = ModelDb.GetById<CardModel>(ModelDb.GetId(selected));
         CardModel card = combat.CreateCard(canonical, player);
         if (upgraded) CardCmd.Upgrade(card);
+        if (autoPlayContext != null && RemainingUses(card) > 0)
+        {
+            var added = await AddForImmediatePlay(card, player);
+            if (!added.success || card.HasBeenRemovedFromState || CombatManager.Instance.IsOverOrEnding || !player.Creature.IsAlive)
+                return;
+
+            CardCmd.PreviewCardPileAdd(added);
+            // AutoPlay selects a legal target and uses EvidenceCard's encyclopedia result pile.
+            if (card.TargetType != TargetType.AnyEnemy || combat.HittableEnemies.Any())
+                await CardCmd.AutoPlay(autoPlayContext, card, null);
+            if (!card.HasBeenRemovedFromState && !CombatManager.Instance.IsOverOrEnding && player.Creature.IsAlive &&
+                Get(player) is { } state && !state.Pile.Cards.Contains(card))
+                await CardPileCmd.Add(card, state.Pile, skipVisuals: true);
+            return;
+        }
+
         // Use the same entry point as other card generation. The pile patch captures it
         // before hand capacity is checked, including when the hand already has ten cards.
         CardPileAddResult result = await EmaCardGeneration.Add(card, MegaCrit.Sts2.Core.Entities.Cards.PileType.Hand, player);

@@ -17,7 +17,7 @@ public sealed class WitchIslandTreasureMap : PathCustomCardModel
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BadEndSkillPower>(), HoverTipFactory.FromCard<EmaIsEvil>()];
 
-    public WitchIslandTreasureMap() : base(3, CardType.Power, CardRarity.Rare, TargetType.Self, true)
+    public WitchIslandTreasureMap() : base(2, CardType.Power, CardRarity.Rare, TargetType.Self, true)
     {
     }
 

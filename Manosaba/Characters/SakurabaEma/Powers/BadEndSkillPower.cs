@@ -14,7 +14,7 @@ namespace manosaba.Characters.SakurabaEma.Powers;
 
 public sealed class BadEndSkillPower : PathCustomPowerModel
 {
-    public const int DefaultCooldownTurnsAfterUse = 3;
+    public const int DefaultCooldownTurnsAfterUse = 2;
     public const int MinimumCooldownTurnsAfterUse = 1;
 
     private const string CooldownVarName = "Cooldown";

@@ -1,3 +1,4 @@
+using Manosaba.Compatibility;
 using Manosaba.Extensions;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -24,17 +25,28 @@ public sealed class RetrialExtraTurnPower : PathCustomPowerModel
     }
 }
 
-public sealed class ScabbardPower : PathCustomPowerModel
+public sealed class ScabbardPower : PathCustomPowerModel, IHpLostAfterOstyModifier
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("DamageCap", 10m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DynamicVar("DamageCap", 10m), new DynamicVar("ImpulseCap", 5m)];
+    internal decimal ImpulseCap => DynamicVars["ImpulseCap"].BaseValue;
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<MurderousImpulsePower>()];
     public override decimal ModifyDamageCap(Creature? target, ValueProp props, Creature? dealer, CardModel? cardSource, MegaCrit.Sts2.Core.Entities.Cards.CardPlay? cardPlay)
     {
-        var attackingPlayer = dealer?.Player ?? cardSource?.Owner;
-        return target == Owner && attackingPlayer != null && attackingPlayer != Owner.Player &&
-               attackingPlayer.Creature.Side == Owner.Side
-            ? DynamicVars["DamageCap"].BaseValue : decimal.MaxValue;
+        return IsTeammateHit(target, dealer, cardSource) ? DynamicVars["DamageCap"].BaseValue : decimal.MaxValue;
+    }
+
+    public decimal ModifyHpLostAfterOstyCompat(Creature target, decimal amount, ValueProp props,
+        Creature? dealer, CardModel? cardSource, bool isPreview)
+    {
+        return IsTeammateHit(target, dealer, cardSource) ? Math.Min(amount, Math.Max(0, Owner.CurrentHp - 1)) : amount;
+    }
+
+    private bool IsTeammateHit(Creature? target, Creature? dealer, CardModel? cardSource)
+    {
+        var attacker = dealer?.Player ?? cardSource?.Owner;
+        return target == Owner && attacker != null && attacker != Owner.Player && attacker.Creature.Side == Owner.Side;
     }
 }

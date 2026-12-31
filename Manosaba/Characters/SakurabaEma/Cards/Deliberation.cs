@@ -1,12 +1,10 @@
 using BaseLib.Utils;
-using Manosaba.Characters.Common.Overrides;
 using Manosaba.Extensions;
 using manosaba.Characters.SakurabaEma;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 
 namespace manosaba.Characters.SakurabaEma.Cards;
@@ -14,13 +12,7 @@ namespace manosaba.Characters.SakurabaEma.Cards;
 [Pool(typeof(SakurabaEmaCardPool))]
 public sealed class Deliberation : EmaTrialCard
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords =>
-        IsUpgraded ? [ManosabaKeywords.Trial] : [ManosabaKeywords.Trial, CardKeyword.Exhaust];
-
-    protected override IEnumerable<IHoverTip> TrialExtraHoverTips =>
-        IsUpgraded ? [] : [HoverTipFactory.FromKeyword(CardKeyword.Exhaust)];
-
-    public Deliberation() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, true)
+    public Deliberation() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self, true)
     {
     }
 
@@ -46,5 +38,5 @@ public sealed class Deliberation : EmaTrialCard
         await CardPileCmd.Draw(choiceContext, cards.Count, Owner);
     }
 
-    protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Exhaust);
+    protected override void OnUpgrade() => AddKeyword(CardKeyword.Retain);
 }

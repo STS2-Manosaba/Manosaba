@@ -143,7 +143,7 @@ public sealed class RequestRetrial : EmaTrialCard
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("RequiredSuspicion", 10m)];
     protected override IEnumerable<IHoverTip> TrialExtraHoverTips => [HoverTipFactory.FromPower<SusPower>(), HoverTipFactory.FromPower<RetrialExtraTurnPower>()];
     protected override bool IsPlayable => base.IsPlayable && Owner?.Creature?.GetPowerAmount<SusPower>() >= DynamicVars["RequiredSuspicion"].BaseValue;
-    public RequestRetrial() : base(3, CardType.Power, CardRarity.Rare, TargetType.Self, true) { }
+    public RequestRetrial() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self, true) { }
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         if (Owner.Creature.GetPower<SusPower>() is not { } suspicion || suspicion.Amount < DynamicVars["RequiredSuspicion"].BaseValue)
