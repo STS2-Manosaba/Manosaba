@@ -20,6 +20,10 @@ public sealed partial class AiTeammateDriver : Node
     private static AiTeammateDriver? _instance;
     private static bool _installPending;
 
+    private static readonly System.Reflection.FieldInfo? MapVotes = HarmonyLib.AccessTools.Field(typeof(MapSelectionSynchronizer), "_votes");
+
+    private RunState? _run;
+    private Task? _turn;   // the turn being played
     private bool _busy;
     private readonly Dictionary<ulong, (ICombatState combat, int turn)> _played = [];
     private readonly Dictionary<ulong, (MapCoord? from, int gen)> _voted = [];
@@ -41,10 +45,12 @@ public sealed partial class AiTeammateDriver : Node
 
     public override void _Process(double delta)
     {
-        if (_busy || AiPeer.Ids.Count == 0 || !RunManager.Instance.IsInProgress) return;
+        if (AiPeer.Ids.Count == 0 || !RunManager.Instance.IsInProgress) return;
         if (RunManager.Instance.NetService?.Type != NetGameType.Host) return;
         var run = RunManager.Instance.DebugOnlyGetState();
         if (run == null) return;
+        if (!ReferenceEquals(run, _run)) Forget(run);
+        if (_busy) return;
         foreach (var ai in run.Players.Where(p => AiPeer.IsAi(p.NetId)))
         {
             if (ai.Creature.IsDead) continue;
@@ -60,6 +66,20 @@ public sealed partial class AiTeammateDriver : Node
         }
     }
 
+    /// <summary>
+    /// This node lives as long as the game. A new or loaded run starts at places that look the same as in the run before (same map
+    /// coordinate), so what was done there must not count: the AI would not vote and nobody could move on.
+    /// </summary>
+    private void Forget(RunState run)
+    {
+        _run = run;
+        _voted.Clear();
+        _played.Clear();
+        _turn = null;
+        _busy = false;
+        AiChoices.Forget();
+    }
+
     // ───────────── combat ─────────────
 
     private bool TryStartTurn(RunState run, Player ai)
@@ -71,7 +91,7 @@ public sealed partial class AiTeammateDriver : Node
         if (CombatManager.Instance.IsPlayerReadyToEndTurn(ai)) return false;
         _played[ai.NetId] = (combat, pcs.TurnNumber);
         _busy = true;
-        TaskHelperRun(PlayTurn(run, ai, combat, pcs.TurnNumber));
+        TaskHelperRun(_turn = PlayTurn(run, ai, combat, pcs.TurnNumber));
         return true;
     }
 
@@ -79,7 +99,7 @@ public sealed partial class AiTeammateDriver : Node
     {
         try { await t; }
         catch (Exception e) { Log.Error($"[Manosaba AI] turn failed: {e}"); }
-        finally { _busy = false; }
+        finally { if (_turn == t) _busy = false; }   // not the late end of a turn of an abandoned run
     }
 
     private static async void TaskHelperRunNoBusy(Task t)
@@ -245,7 +265,7 @@ public sealed partial class AiTeammateDriver : Node
     private bool TryMapVote(RunState run, Player ai)
     {
         var sync = RunManager.Instance.MapSelectionSynchronizer;
-        if (sync == null) return false;
+        if (sync == null || MapVotes?.GetValue(sync) is System.Collections.ICollection slots && slots.Count < run.Players.Count) return false;   // still loading
         var humans = run.Players.Where(p => !AiPeer.IsAi(p.NetId)).ToList();
         var votes = humans.Select(sync.GetVote).ToList();
         if (votes.Count == 0 || votes.Any(v => !v.HasValue) || sync.GetVote(ai).HasValue) return false;

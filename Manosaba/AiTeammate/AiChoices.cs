@@ -58,6 +58,14 @@ internal static class AiChoices
         _pendingIndex[player.NetId] = best;
     }
 
+    /// <summary>A new run: choices captured in the run before are void.</summary>
+    internal static void Forget()
+    {
+        _pending.Clear();
+        _pendingTarget.Clear();
+        _pendingIndex.Clear();
+    }
+
     internal static PlayerChoiceResult? Answer(Player player)
     {
         if (_pendingIndex.Remove(player.NetId, out int index)) return PlayerChoiceResult.FromIndex(index);
