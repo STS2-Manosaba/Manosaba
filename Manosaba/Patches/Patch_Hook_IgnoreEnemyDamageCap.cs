@@ -3,6 +3,8 @@ using Manosaba.Characters.Common.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
+using System.Reflection;
 
 namespace Manosaba.Patches;
 
@@ -58,6 +60,32 @@ internal static class Patch_Hook_IgnoreEnemyDamageCap
 
             // Skipping the original leaves its out parameter unassigned; callers AddRange / Contains it.
             modifiers = [];
+            __result = amount;
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// beta v0.115: Hard to Kill limits the HP loss (BeforeOsty) and no longer the damage, so stripping the cap does not reach it. That step
+    /// cannot be skipped as a whole: Hardened Shell, a limit per turn and not per hit, works there too. The release has no such method.
+    /// </summary>
+    [HarmonyPatch]
+    private static class HardToKillHpLost
+    {
+        private static MethodBase? Target => AccessTools.DeclaredMethod(typeof(HardToKillPower), "ModifyHpLostBeforeOstyLate");
+
+        private static bool Prepare() => Target != null;
+
+        private static MethodBase TargetMethod() => Target!;
+
+        [HarmonyPrefix]
+        private static bool KeepAmount(Creature target, decimal amount, CardModel? cardSource, ref decimal __result)
+        {
+            if (!ShouldBypass(cardSource, target))
+            {
+                return true;
+            }
+
             __result = amount;
             return false;
         }
