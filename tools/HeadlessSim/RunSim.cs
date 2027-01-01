@@ -926,6 +926,9 @@ static partial class RunSim
         }
         // an extra turn belongs to one player: the others are marked ready by the engine and do not start a turn
         var seenTurn = new Dictionary<Player, int>();
+        // ... so they must not act in it either: a potion with a card choice (Skill Potion, Gambler's Brew) drunk by a teammate who takes no part un-ended
+        // that teammate's turn and the fight hung (0.2% of the runs). The game itself has this hole in 0.111.1; the beta closed it (CanUnEndTurn).
+        bool InTurn(Player q) => !q.Creature.IsDead && (Party == null || q.PlayerCombatState?.Phase == PlayerTurnPhase.Play);
         bool Fresh(Player q) => !q.Creature.IsDead && q.PlayerCombatState?.Phase == PlayerTurnPhase.Play && q.PlayerCombatState.TurnNumber > seenTurn.GetValueOrDefault(q);
         while (turns < MaxTurns)
         {
@@ -948,7 +951,7 @@ static partial class RunSim
             if (Party != null && policy["mp_interleave"] > 0)
             {
                 // multiplayer: everyone plays at the same time; cards resolve in queue order -> round-robin one card per player
-                var alive = party.Where(q => !q.Creature.IsDead).ToList();
+                var alive = party.Where(InTurn).ToList();
                 var triedOf = alive.ToDictionary(q => q, _ => new HashSet<CardModel>());
                 foreach (var q in alive) { if (!CombatManager.Instance.IsInProgress) break; await PlayerTurn(q, PolOf(q), true, 0, triedOf[q]); }
                 if (policy["mp_interleave"] >= 2)
@@ -995,7 +998,7 @@ static partial class RunSim
                     }
             }
             else
-                foreach (var q in PartyRules.Order(party.Where(q => !q.Creature.IsDead), policy).ToList())
+                foreach (var q in PartyRules.Order(party.Where(InTurn), policy).ToList())
                 {
                     if (!CombatManager.Instance.IsInProgress) break;
                     if (q.Creature.IsDead) continue;
@@ -1259,7 +1262,7 @@ static partial class RunSim
     {
         foreach (var potion in potions)
         {
-            if (!CombatManager.Instance.IsInProgress) return;
+            if (!CombatManager.Instance.IsInProgress || player.Creature.IsDead) return;   // died by the card just played: the potion would never finish
             if (Trace) Console.WriteLine($"      potion {potion.GetType().Name}");
             Creature? target = null;
             if (potion.TargetType == TargetType.AnyEnemy)
@@ -1286,7 +1289,7 @@ static partial class RunSim
         while (!cond())
         {
             if (sw.ElapsedMilliseconds > timeoutMs)
-                throw new TimeoutException($"combat stuck (inProgress={CombatManager.Instance.IsInProgress})" + (Party == null ? "" : " party " + string.Join(";", Party.Select(q => $"{q.NetId}:{q.PlayerCombatState?.Phase}/{q.PlayerCombatState?.TurnNumber}/dead={q.Creature.IsDead}"))));
+                throw new TimeoutException($"combat stuck (inProgress={CombatManager.Instance.IsInProgress})" + (Party == null ? "" : " party " + string.Join(";", Party.Select(q => $"{q.NetId}:{q.PlayerCombatState?.Phase}/{q.PlayerCombatState?.TurnNumber}/dead={q.Creature.IsDead}/ready={CombatManager.Instance.IsPlayerReadyToEndTurn(q)}")) + $" side {CombatManager.Instance.DebugOnlyGetState()?.CurrentSide} action {RunManager.Instance.ActionExecutor.CurrentlyRunningAction}"));
             if (SimFix.Race) await Task.Yield(); else await Task.Delay(1);
         }
     }
