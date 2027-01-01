@@ -16,7 +16,7 @@ using MegaCrit.Sts2.Core.TestSupport;
 using MegaCrit.Sts2.Core.Unlocks;
 
 /// <summary>
-/// aihost A,B [--enc ENC_ID] [--runs N] --manosaba-ai-teammate: a fight hosted like an online game (NetHostGameService without a network) in which
+/// aihost A,B [--enc ENC_ID] [--runs N]: a fight hosted like an online game (NetHostGameService without a network) in which
 /// player 1 is a human (played by the simulator's bot, slowly) and player 2 the mod's AI teammate (Manosaba/AiTeammate) driven by its own code.
 /// Checks that both play in the same turn and that the turn passes to the enemies.
 /// </summary>
@@ -47,7 +47,6 @@ static class AiHostProbe
     public static async Task<bool> Run(string[] characters, string seed, Policy policy, string encId)
     {
         var peer = AccessTools.TypeByName("Manosaba.AiTeammate.AiPeer") ?? throw new Exception("this Manosaba.dll has no AI teammate");
-        if (AccessTools.Field(peer, "Enabled").GetValue(null) is not true) throw new Exception("start with --manosaba-ai-teammate");
         ulong aiId = (ulong)AccessTools.Field(peer, "FirstAiId").GetRawConstantValue()!;
         var human = Player.CreateForNewRun(Boot.Character(characters[0]), UnlockState.all, 1UL);
         var ai = Player.CreateForNewRun(Boot.Character(characters[1]), UnlockState.all, aiId);

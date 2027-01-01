@@ -215,7 +215,7 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                 return 0;
             }
 #if AI_PROBE
-            case "aihost":    // aihost Human,Ai --enc ENC_ID --runs N --manosaba-ai-teammate: the AI teammate of the mod in a hosted fight
+            case "aihost":    // aihost Human,Ai --enc ENC_ID --runs N: the AI teammate of the mod in a hosted fight
             {
                 int bad = 0;
                 for (int i = 0; i < runs; i++) if (!await AiHostProbe.Run(chars.ToArray(), $"H{seedBase + i}", policy, Opt("--enc") ?? "SHRINKER_BEETLE_WEAK")) bad++;

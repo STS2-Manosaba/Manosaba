@@ -34,15 +34,7 @@ internal static class AiPeer
     /// <summary>True for ids handed out by NextFreeId (used to recognise AI players in a save).</summary>
     internal static bool IsAiRange(ulong id) => id >= FirstAiId && id < FirstAiId + 64;
 
-    /// <summary>
-    /// Master switch for the AI teammate feature: off unless the game is started with --manosaba-ai-teammate (Steam launch
-    /// options), until it has been tried in real games. With it off no lobby controls are shown and no AI id is ever
-    /// registered, so every other AI patch stays idle.
-    /// </summary>
-    internal static readonly bool Enabled =
-        Environment.GetCommandLineArgs().Contains("--manosaba-ai-teammate", StringComparer.OrdinalIgnoreCase);
-
-    internal static void Register(ulong id) { if (Enabled) _ids.Add(id); }
+    internal static void Register(ulong id) => _ids.Add(id);
 
     internal static void Unregister(ulong id) => _ids.Remove(id);
 

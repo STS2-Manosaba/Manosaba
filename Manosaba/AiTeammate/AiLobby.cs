@@ -67,44 +67,23 @@ internal static class AiLobby
     }
 }
 
-/// <summary>Adds the AI teammate row (character picker + add / remove) to the host's multiplayer character select.</summary>
+/// <summary>The button for an AI teammate; ids of an earlier lobby are forgotten with every new one.</summary>
 [HarmonyPatch(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.InitializeMultiplayerAsHost))]
 internal static class Patch_CharacterSelect_AiTeammateControls
 {
     private static void Postfix(NCharacterSelectScreen __instance)
     {
         AiPeer.Clear();
-        if (!AiPeer.Enabled) return;
-        if (__instance.GetNodeOrNull("ManosabaAiTeammate") != null) return;
-        var chars = AiLobby.Characters();
-        if (chars.Count == 0) return;
-        var box = new HBoxContainer { Name = "ManosabaAiTeammate", Position = new Vector2(40, 40) };
-        box.AddThemeConstantOverride("separation", 8);
-        var picker = new OptionButton();
-        foreach (var c in chars) picker.AddItem(c.Title.GetFormattedText());
-        var add = new Button { Text = AiLobby.Text("AI_TEAMMATE.add", "Add AI teammate") };
-        var remove = new Button { Text = AiLobby.Text("AI_TEAMMATE.remove", "Remove AI teammate") };
-        remove.Disabled = true;
-        void Refresh()
-        {
-            add.Disabled = AiPeer.Ids.Count >= AiPeer.MaxAi;
-            remove.Disabled = AiPeer.Ids.Count == 0;
-        }
-        add.Pressed += () =>
-        {
-            if (__instance.Lobby is { } lobby && picker.Selected >= 0) AiLobby.Add(lobby, chars[picker.Selected]);
-            Refresh();
-        };
-        remove.Pressed += () =>
-        {
-            if (__instance.Lobby is { } lobby) AiLobby.RemoveLast(lobby);
-            Refresh();
-        };
-        box.AddChild(picker);
-        box.AddChild(add);
-        box.AddChild(remove);
-        __instance.AddChild(box);
+        try { NAiTeammateButton.Attach(__instance); }
+        catch (Exception e) { Log.Error($"[Manosaba AI] no lobby button: {e}"); }
     }
+}
+
+/// <summary>The screen was left without a run (a started run does not close it): no AI teammate remains.</summary>
+[HarmonyPatch(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.OnSubmenuClosed))]
+internal static class Patch_CharacterSelect_ForgetAiTeammate
+{
+    private static void Postfix() => AiPeer.Clear();
 }
 
 /// <summary>
@@ -117,7 +96,7 @@ internal static class Patch_LoadRunLobby_RestoreAiTeammates
     private static void Postfix(LoadRunLobby __instance)
     {
         AiPeer.Clear();
-        if (!AiPeer.Enabled || __instance.NetService.Type != NetGameType.Host) return;
+        if (__instance.NetService.Type != NetGameType.Host) return;
         foreach (var sp in __instance.Run.Players)
         {
             if (!AiPeer.IsAiRange(sp.NetId) || __instance.Players.Any(p => p.id == sp.NetId)) continue;
