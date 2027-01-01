@@ -214,8 +214,10 @@ RunSim.LossDepth = args.Contains("--loss-depth");
                 Console.WriteLine($"結果：{path}");
                 return 0;
             }
+            case "capcheck":  // capcheck A,B: Gallows against every power that limits damage
+                return await CapCheck.Run(chars.ToArray()) == 0 ? 0 : 1;
             case "compat":    // does the mod fit the game files in use (one build for the release and the beta)
-                return CompatCheck.Run() == 0 ? 0 : 1;
+                return CompatCheck.Run(Opt("--built-against")) == 0 ? 0 : 1;
 #if AI_PROBE
             case "aihost":    // aihost Human,Ai --enc ENC_ID --runs N: the AI teammate of the mod in a hosted fight
             {
