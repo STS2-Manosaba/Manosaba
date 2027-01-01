@@ -599,152 +599,152 @@
  },
  "HikamiMeruru": {
   "StrikeHikamiMeruru": {
-   "p": 0.077,
-   "n": 13997
+   "p": 0.076,
+   "n": 15330
   },
   "DefendHikamiMeruru": {
-   "p": 0.095,
-   "n": 11916
+   "p": 0.093,
+   "n": 12401
   },
   "TraumaHikamiMeruru": {
-   "p": 0.06,
-   "n": 4145
-  },
-  "PotionSelect": {
-   "p": 0.174,
+   "p": 0.061,
    "n": 4162
   },
+  "PotionSelect": {
+   "p": 0.159,
+   "n": 4182
+  },
   "AddFirewood": {
-   "p": 0.063,
-   "n": 4177
+   "p": 0.067,
+   "n": 4205
   },
   "AscendersBane": {
    "p": 0.0,
-   "n": 4194
+   "n": 4222
   },
   "Prison": {
-   "p": 0.48,
-   "n": 636
+   "p": 0.457,
+   "n": 644
   },
   "MeruruInfirmary": {
-   "p": 0.149,
-   "n": 2264
+   "p": 0.135,
+   "n": 2336
   },
   "IronMaiden": {
-   "p": 0.202,
-   "n": 930
+   "p": 0.224,
+   "n": 995
   },
   "Boulders": {
-   "p": 0.458,
-   "n": 2369
+   "p": 0.492,
+   "n": 2453
   },
   "YukiBackflip": {
-   "p": 0.417,
-   "n": 1491
+   "p": 0.409,
+   "n": 1580
   },
   "Bullseye": {
-   "p": 0.299,
-   "n": 2467
+   "p": 0.305,
+   "n": 2541
   },
   "PiercingDeathSpear": {
-   "p": 0.149,
-   "n": 863
+   "p": 0.138,
+   "n": 947
   },
   "GrandHeal": {
-   "p": 0.471,
-   "n": 556
+   "p": 0.497,
+   "n": 586
   },
   "WardenCommand": {
-   "p": 0.138,
-   "n": 145
+   "p": 0.194,
+   "n": 186
   },
   "UltimateDefend": {
-   "p": 0.172,
-   "n": 232
+   "p": 0.153,
+   "n": 268
   },
   "QuickHeal": {
-   "p": 0.647,
-   "n": 2507
+   "p": 0.678,
+   "n": 2518
   },
   "Guilty": {
    "p": 0.0,
-   "n": 39
+   "n": 45
   },
   "Electrocution": {
-   "p": 0.574,
-   "n": 467
+   "p": 0.57,
+   "n": 502
   },
   "FutureOfPotions": {
-   "p": 0.474,
-   "n": 2228
+   "p": 0.491,
+   "n": 2279
   },
   "AutomatedPotionMix": {
-   "p": 0.732,
-   "n": 3657
+   "p": 0.75,
+   "n": 3770
   },
   "CollectPotions": {
-   "p": 0.071,
-   "n": 2575
+   "p": 0.065,
+   "n": 2819
   },
   "PotionFactory": {
-   "p": 0.697,
-   "n": 1155
+   "p": 0.699,
+   "n": 1191
   },
   "ShotsFired": {
-   "p": 0.443,
-   "n": 1168
+   "p": 0.396,
+   "n": 1133
   },
   "RawTellOwk": {
-   "p": 0.109,
-   "n": 2138
-  },
-  "SleepingPill": {
-   "p": 0.169,
-   "n": 1612
+   "p": 0.1,
+   "n": 2131
   },
   "MadScience": {
-   "p": 0.026,
-   "n": 117
+   "p": 0.0,
+   "n": 104
   },
-  "Prepare": {
-   "p": 0.3,
-   "n": 437
+  "SleepingPill": {
+   "p": 0.177,
+   "n": 1681
   },
-  "Hotpot": {
-   "p": 0.405,
-   "n": 1281
+  "Wall": {
+   "p": 0.466,
+   "n": 204
   },
   "DeathPendulum": {
-   "p": 0.409,
-   "n": 954
+   "p": 0.362,
+   "n": 968
   },
   "OpeningStatement": {
-   "p": 0.154,
-   "n": 1678
+   "p": 0.144,
+   "n": 1748
   },
   "PrimalPotionPower": {
-   "p": 0.066,
-   "n": 241
+   "p": 0.07,
+   "n": 228
   },
   "PicnicTime": {
-   "p": 0.767,
-   "n": 133
+   "p": 0.787,
+   "n": 141
+  },
+  "Hotpot": {
+   "p": 0.448,
+   "n": 1378
   },
   "Clumsy": {
    "p": 0.0,
-   "n": 291
+   "n": 330
   },
   "Leap": {
-   "p": 0.263,
-   "n": 19
+   "p": 0.0,
+   "n": 12
   },
   "IceLance": {
-   "p": 0.0,
-   "n": 24
+   "p": 0.462,
+   "n": 26
   },
   "Suicide": {
-   "p": 0.847,
-   "n": 183
+   "p": 0.843,
+   "n": 217
   },
   "Stomp": {
    "p": 0.0,
@@ -755,92 +755,76 @@
    "n": 5
   },
   "WitchLanguageMastery": {
-   "p": 0.403,
-   "n": 469
+   "p": 0.372,
+   "n": 438
   },
   "Metamorphosis": {
-   "p": 0.133,
-   "n": 248
-  },
-  "Wall": {
-   "p": 0.424,
-   "n": 165
+   "p": 0.143,
+   "n": 245
   },
   "Injury": {
    "p": 0.0,
-   "n": 37
+   "n": 44
   },
   "ConcentratedFire": {
-   "p": 0.254,
-   "n": 338
+   "p": 0.25,
+   "n": 316
   },
   "Immolation": {
-   "p": 0.129,
-   "n": 824
+   "p": 0.137,
+   "n": 786
+  },
+  "Prepare": {
+   "p": 0.306,
+   "n": 448
   },
   "HandTrick": {
    "p": 0.0,
-   "n": 8
-  },
-  "ShrugItOff": {
-   "p": 0.0,
-   "n": 7
-  },
-  "TakeCover": {
-   "p": 0.0,
    "n": 6
   },
-  "Patter": {
+  "Glitterstream": {
    "p": 0.0,
-   "n": 16
+   "n": 17
   },
-  "ParallelSting": {
+  "CybercatTop": {
    "p": 1.0,
-   "n": 2
-  },
-  "HiddenCache": {
-   "p": 1.0,
-   "n": 1
+   "n": 3
   },
   "WorldVanquisher": {
-   "p": 0.08,
-   "n": 138
+   "p": 0.11,
+   "n": 136
   },
   "FlashOfSteel": {
    "p": 0.0,
-   "n": 18
+   "n": 24
   },
   "MindBlast": {
    "p": 0.0,
    "n": 15
   },
   "Incitement": {
-   "p": 1.0,
-   "n": 135
+   "p": 0.944,
+   "n": 124
   },
   "Stack": {
    "p": 0.0,
-   "n": 37
+   "n": 35
   },
   "FortuneTelling": {
-   "p": 0.122,
-   "n": 320
+   "p": 0.099,
+   "n": 335
   },
   "UltimateStrike": {
-   "p": 0.125,
-   "n": 112
-  },
-  "Doubt": {
-   "p": 0.0,
-   "n": 30
+   "p": 0.086,
+   "n": 140
   },
   "Guillotine": {
-   "p": 0.238,
-   "n": 42
+   "p": 0.268,
+   "n": 41
   },
   "Whistle": {
    "p": 0.0,
-   "n": 5
+   "n": 4
   },
   "DualWield": {
    "p": 0.0,
@@ -848,7 +832,7 @@
   },
   "HouseKeeping": {
    "p": 1.0,
-   "n": 67
+   "n": 76
   },
   "Distraction": {
    "p": 0.0,
@@ -856,107 +840,111 @@
   },
   "LanternKey": {
    "p": 0.0,
-   "n": 30
+   "n": 33
   },
   "WitchIslandExpedition": {
    "p": 0.0,
-   "n": 7
+   "n": 8
   },
   "Exterminate": {
-   "p": 0.066,
-   "n": 198
-  },
-  "Dissolve": {
-   "p": 0.185,
-   "n": 81
+   "p": 0.057,
+   "n": 192
   },
   "Caltrops": {
    "p": 0.0,
-   "n": 39
+   "n": 41
   },
   "HikamiMeruruExaid": {
    "p": 0.0,
-   "n": 22
+   "n": 24
   },
   "Relax": {
    "p": 0.0,
-   "n": 114
+   "n": 96
   },
   "WroughtInWar": {
    "p": 0.0,
-   "n": 12
-  },
-  "KinglyKick": {
-   "p": 0.0,
-   "n": 12
+   "n": 2
   },
   "Entrench": {
    "p": 0.0,
-   "n": 27
+   "n": 26
   },
   "Decay": {
    "p": 0.0,
-   "n": 150
+   "n": 172
+  },
+  "ForgeSpear": {
+   "p": 0.256,
+   "n": 39
   },
   "Sacrifice": {
    "p": 0.0,
-   "n": 15
+   "n": 6
   },
   "Prolong": {
    "p": 0.0,
    "n": 16
   },
+  "Dissolve": {
+   "p": 0.242,
+   "n": 62
+  },
   "Omnislice": {
    "p": 0.0,
-   "n": 111
+   "n": 122
+  },
+  "DarkShackles": {
+   "p": 0.038,
+   "n": 79
+  },
+  "Alibi": {
+   "p": 0.767,
+   "n": 90
   },
   "Finesse": {
-   "p": 0.073,
-   "n": 96
+   "p": 0.043,
+   "n": 115
+  },
+  "Regret": {
+   "p": 0.0,
+   "n": 22
   },
   "LightningRod": {
-   "p": 0.211,
-   "n": 38
-  },
-  "ForgeSpear": {
-   "p": 0.227,
-   "n": 44
+   "p": 0.286,
+   "n": 42
   },
   "NeowsFury": {
    "p": 0.0,
-   "n": 27
+   "n": 33
   },
   "GatherLight": {
    "p": 0.0,
-   "n": 32
+   "n": 28
   },
   "Bulwark": {
    "p": 0.0,
    "n": 9
   },
-  "Regret": {
-   "p": 0.0,
-   "n": 15
-  },
   "RipAndTear": {
    "p": 0.0,
    "n": 76
+  },
+  "Doubt": {
+   "p": 0.0,
+   "n": 19
   },
   "JackOfAllTrades": {
    "p": 0.0,
    "n": 19
   },
   "Gallows": {
-   "p": 0.286,
-   "n": 21
+   "p": 0.432,
+   "n": 44
   },
   "Clash": {
    "p": 0.0,
-   "n": 27
-  },
-  "Sabotage": {
-   "p": 1.0,
-   "n": 12
+   "n": 31
   },
   "SharpTongue": {
    "p": 1.0,
@@ -972,59 +960,43 @@
   },
   "PanicButton": {
    "p": 0.0,
-   "n": 50
+   "n": 59
   },
   "ThrummingHatchet": {
-   "p": 0.185,
-   "n": 27
+   "p": 0.188,
+   "n": 32
+  },
+  "Salvo": {
+   "p": 0.229,
+   "n": 83
   },
   "Fisticuffs": {
    "p": 0.0,
-   "n": 50
+   "n": 70
   },
   "SeekerStrike": {
    "p": 0.0,
-   "n": 48
+   "n": 60
   },
   "HelloWorld": {
-   "p": 0.102,
-   "n": 59
-  },
-  "DarkShackles": {
-   "p": 0.0,
+   "p": 0.133,
    "n": 45
+  },
+  "Patter": {
+   "p": 0.0,
+   "n": 15
   },
   "CurseOfTheBell": {
    "p": 0.0,
-   "n": 33
-  },
-  "Alibi": {
-   "p": 0.654,
-   "n": 78
-  },
-  "Panache": {
-   "p": 0.0,
-   "n": 6
+   "n": 14
   },
   "PoorSleep": {
    "p": 0.0,
-   "n": 68
-  },
-  "Shame": {
-   "p": 0.0,
-   "n": 26
+   "n": 97
   },
   "Alchemize": {
    "p": 0.0,
    "n": 6
-  },
-  "Salvo": {
-   "p": 0.7,
-   "n": 30
-  },
-  "Nostalgia": {
-   "p": 0.0,
-   "n": 4
   },
   "Discovery": {
    "p": 0.0,
@@ -1032,7 +1004,7 @@
   },
   "SpectrumShift": {
    "p": 1.0,
-   "n": 10
+   "n": 8
   },
   "Volley": {
    "p": 0.0,
@@ -1068,11 +1040,15 @@
   },
   "Defragment": {
    "p": 0.0,
-   "n": 14
+   "n": 15
   },
   "Compact": {
-   "p": 0.211,
-   "n": 19
+   "p": 0.545,
+   "n": 22
+  },
+  "Shame": {
+   "p": 0.0,
+   "n": 26
   },
   "Breakthrough": {
    "p": 0.0,
@@ -1081,10 +1057,6 @@
   "FlameBait": {
    "p": 0.0,
    "n": 15
-  },
-  "HelixDrill": {
-   "p": 0.0,
-   "n": 6
   },
   "MachineLearning": {
    "p": 0.0,
@@ -1100,23 +1072,19 @@
   },
   "CollectData": {
    "p": 0.0,
-   "n": 20
+   "n": 12
   },
   "Equilibrium": {
    "p": 0.0,
    "n": 44
   },
-  "Glitterstream": {
-   "p": 0.0,
-   "n": 3
-  },
   "Hegemony": {
    "p": 0.0,
-   "n": 3
+   "n": 12
   },
   "Shockwave": {
    "p": 0.0,
-   "n": 16
+   "n": 18
   },
   "NanokaPuzzle": {
    "p": 0.0,
@@ -1132,47 +1100,47 @@
   },
   "ChargeBattery": {
    "p": 0.0,
-   "n": 11
+   "n": 10
   },
   "PrepTime": {
    "p": 0.0,
-   "n": 2
+   "n": 4
   },
   "Anointed": {
    "p": 0.0,
-   "n": 2
+   "n": 4
+  },
+  "Calamity": {
+   "p": 0.0,
+   "n": 7
   },
   "Shrug": {
    "p": 0.0,
    "n": 7
   },
-  "SolarStrike": {
-   "p": 1.0,
-   "n": 12
+  "TheBomb": {
+   "p": 0.143,
+   "n": 21
   },
-  "CrashLanding": {
+  "SecretWeapon": {
    "p": 0.0,
-   "n": 12
+   "n": 6
   },
   "Rebound": {
    "p": 0.0,
-   "n": 8
+   "n": 21
   },
   "Writhe": {
    "p": 0.0,
-   "n": 4
+   "n": 9
   },
   "WitchesCauldron": {
    "p": 1.0,
-   "n": 1
+   "n": 2
   },
-  "TheBomb": {
+  "PillarOfCreation": {
    "p": 0.0,
-   "n": 7
-  },
-  "SwordSage": {
-   "p": 0.0,
-   "n": 3
+   "n": 14
   },
   "Greed": {
    "p": 0.0,
@@ -1180,7 +1148,7 @@
   },
   "Debt": {
    "p": 0.0,
-   "n": 6
+   "n": 3
   }
  },
  "HoshoMago": {
@@ -7211,56 +7179,56 @@
  },
  "Common": {
   "UltimateDefend": {
-   "p": 0.181,
-   "n": 2548
+   "p": 0.179,
+   "n": 2584
   },
   "Dissolve": {
-   "p": 0.165,
-   "n": 3069
+   "p": 0.166,
+   "n": 3050
   },
   "Immolation": {
-   "p": 0.217,
-   "n": 6265
+   "p": 0.219,
+   "n": 6227
   },
   "Boulders": {
-   "p": 0.657,
-   "n": 10599
+   "p": 0.663,
+   "n": 10683
   },
   "PiercingDeathSpear": {
-   "p": 0.353,
-   "n": 7263
+   "p": 0.349,
+   "n": 7347
   },
   "UltimateStrike": {
-   "p": 0.147,
-   "n": 1993
+   "p": 0.144,
+   "n": 2021
   },
   "IronMaiden": {
-   "p": 0.234,
-   "n": 11614
+   "p": 0.236,
+   "n": 11679
   },
   "Bullseye": {
    "p": 0.48,
-   "n": 14109
+   "n": 14183
   },
   "Electrocution": {
-   "p": 0.735,
-   "n": 3320
+   "p": 0.733,
+   "n": 3355
   },
   "Hotpot": {
-   "p": 0.606,
-   "n": 4611
+   "p": 0.614,
+   "n": 4708
   },
   "ConcentratedFire": {
    "p": 0.32,
-   "n": 1741
+   "n": 1719
   },
   "WardenCommand": {
    "p": 0.47,
-   "n": 5321
+   "n": 5362
   },
   "Fisticuffs": {
-   "p": 0.092,
-   "n": 1525
+   "p": 0.091,
+   "n": 1545
   },
   "Jackpot": {
    "p": 0.0,
@@ -7275,60 +7243,60 @@
    "n": 69
   },
   "Salvo": {
-   "p": 0.163,
-   "n": 893
+   "p": 0.152,
+   "n": 946
   },
   "Omnislice": {
-   "p": 0.125,
-   "n": 944
+   "p": 0.124,
+   "n": 955
   },
   "Finesse": {
-   "p": 0.059,
-   "n": 1444
+   "p": 0.057,
+   "n": 1463
   },
   "ThrummingHatchet": {
    "p": 0.207,
-   "n": 275
+   "n": 280
   },
   "DeathPendulum": {
-   "p": 0.703,
-   "n": 2899
+   "p": 0.686,
+   "n": 2913
   },
   "Prolong": {
    "p": 0.393,
    "n": 140
   },
   "DarkShackles": {
-   "p": 0.114,
-   "n": 632
+   "p": 0.113,
+   "n": 666
   },
   "Prowess": {
    "p": 0.132,
    "n": 281
   },
   "PanicButton": {
-   "p": 0.088,
-   "n": 362
+   "p": 0.086,
+   "n": 371
   },
   "Alchemize": {
    "p": 0.158,
    "n": 133
   },
   "RawTellOwk": {
-   "p": 0.151,
-   "n": 15641
+   "p": 0.15,
+   "n": 15634
   },
   "FlashOfSteel": {
    "p": 0.087,
-   "n": 721
+   "n": 727
   },
   "Purity": {
    "p": 0.086,
    "n": 152
   },
   "Guillotine": {
-   "p": 0.329,
-   "n": 425
+   "p": 0.333,
+   "n": 424
   },
   "Bolas": {
    "p": 0.0,
@@ -7339,12 +7307,12 @@
    "n": 682
   },
   "TheBomb": {
-   "p": 0.0,
-   "n": 65
+   "p": 0.038,
+   "n": 79
   },
   "SecretWeapon": {
-   "p": 0.03,
-   "n": 66
+   "p": 0.028,
+   "n": 72
   },
   "JackOfAllTrades": {
    "p": 0.0,
@@ -7364,15 +7332,15 @@
   },
   "PrepTime": {
    "p": 0.0,
-   "n": 16
+   "n": 18
   },
   "Anointed": {
    "p": 0.0,
-   "n": 12
+   "n": 14
   },
   "Calamity": {
    "p": 0.0,
-   "n": 82
+   "n": 89
   },
   "Stratagem": {
    "p": 0.0,
@@ -7383,88 +7351,80 @@
    "n": 435
   },
   "Prison": {
-   "p": 0.614,
-   "n": 7512
+   "p": 0.612,
+   "n": 7520
   },
   "YukiBackflip": {
-   "p": 0.481,
-   "n": 24942
+   "p": 0.48,
+   "n": 25031
   },
   "FutureOfPotions": {
-   "p": 0.498,
-   "n": 2508
+   "p": 0.513,
+   "n": 2559
   },
   "SleepingPill": {
-   "p": 0.137,
-   "n": 14629
-  },
-  "Prepare": {
-   "p": 0.395,
-   "n": 708
-  },
-  "OpeningStatement": {
-   "p": 0.161,
-   "n": 13409
-  },
-  "PicnicTime": {
-   "p": 0.649,
-   "n": 1639
-  },
-  "Suicide": {
-   "p": 0.55,
-   "n": 745
-  },
-  "WitchLanguageMastery": {
-   "p": 0.269,
-   "n": 4542
+   "p": 0.138,
+   "n": 14698
   },
   "Wall": {
-   "p": 0.373,
-   "n": 2631
+   "p": 0.377,
+   "n": 2670
+  },
+  "OpeningStatement": {
+   "p": 0.16,
+   "n": 13479
+  },
+  "PicnicTime": {
+   "p": 0.651,
+   "n": 1647
+  },
+  "Suicide": {
+   "p": 0.562,
+   "n": 779
+  },
+  "WitchLanguageMastery": {
+   "p": 0.266,
+   "n": 4511
+  },
+  "Prepare": {
+   "p": 0.398,
+   "n": 719
   },
   "WorldVanquisher": {
-   "p": 0.34,
-   "n": 689
+   "p": 0.346,
+   "n": 687
   },
   "MindBlast": {
    "p": 0.0,
    "n": 21
   },
   "FortuneTelling": {
-   "p": 0.395,
-   "n": 655
+   "p": 0.378,
+   "n": 670
   },
   "HouseKeeping": {
-   "p": 0.525,
-   "n": 299
+   "p": 0.539,
+   "n": 308
   },
   "WitchIslandExpedition": {
-   "p": 0.34,
-   "n": 47
+   "p": 0.333,
+   "n": 48
   },
   "ForgeSpear": {
-   "p": 0.109,
-   "n": 147
-  },
-  "Gallows": {
-   "p": 0.497,
-   "n": 171
-  },
-  "SeekerStrike": {
-   "p": 0.182,
-   "n": 554
+   "p": 0.113,
+   "n": 142
   },
   "Alibi": {
-   "p": 0.477,
-   "n": 298
+   "p": 0.516,
+   "n": 310
   },
-  "Panache": {
-   "p": 0.046,
-   "n": 241
+  "Gallows": {
+   "p": 0.505,
+   "n": 194
   },
-  "Nostalgia": {
-   "p": 0.0,
-   "n": 44
+  "SeekerStrike": {
+   "p": 0.178,
+   "n": 566
   },
   "Production": {
    "p": 0.091,
@@ -7476,7 +7436,7 @@
   },
   "Shockwave": {
    "p": 0.0,
-   "n": 19
+   "n": 21
   },
   "MasterOfStrategy": {
    "p": 0.143,
@@ -7485,6 +7445,10 @@
   "Rend": {
    "p": 0.429,
    "n": 14
+  },
+  "Panache": {
+   "p": 0.047,
+   "n": 235
   },
   "Mayhem": {
    "p": 0.0,
@@ -7521,6 +7485,10 @@
   "Catastrophe": {
    "p": 1.0,
    "n": 5
+  },
+  "Nostalgia": {
+   "p": 0.0,
+   "n": 40
   },
   "Restlessness": {
    "p": 0.0,
